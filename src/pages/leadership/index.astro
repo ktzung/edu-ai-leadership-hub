@@ -50,7 +50,13 @@ const CRITERIA = [
     <li><strong>90 ngày:</strong> đánh giá tác động so với baseline rồi mới quyết định nhân rộng. Chỉ tiêu ví dụ: giảm 20% thời gian báo cáo sau 4 tuần; không hứa trước kết quả.</li>
   </ul>
   <p>PLC: đăng mẫu đã kiểm duyệt, phản biện theo rubric, lưu phiên bản và ngày sửa, ghi nhận tác giả.</p>
-  <p><strong>{lessons.length}</strong> bài hướng dẫn lại theo cấp và môn đã có. Các bộ tập huấn theo môn được xây cùng Teaching Studio.</p>
+  <h2 id="lessons">Bài hướng dẫn lại và lãnh đạo chuyên môn</h2>
+  {lessons.length === 0 ? <p class="empty">Chưa có bài.</p> : (
+    <div class="grid">{lessons.sort((a, b) => a.data.id.localeCompare(b.data.id)).map((l) => (
+      <section class="card"><p class="meta">{l.data.levels.join(', ')} · {l.data.durationMinutes} phút</p><h3 style="margin:.2rem 0"><a href={u(`/leadership/${l.data.id}`)}>{l.data.title}</a></h3><p>{l.data.summary}</p></section>
+    ))}</div>
+  )}
+  <p>Mỗi lesson kit trong <a href={u('/teaching')}>Teaching Studio</a> cũng có mục <em>Hướng dẫn lại</em> để TTCM tập huấn cho tổ.</p>
 </BaseLayout>
 
 <script>

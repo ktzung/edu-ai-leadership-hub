@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import type { SearchDoc } from '../lib/search';
 import { u, lessonPath } from '../lib/url';
+import { isLabReady } from '../lib/labsReady';
 
 /** Chỉ mục tìm kiếm tĩnh, sinh khi build. Không chứa dữ liệu người dùng. */
 export const GET: APIRoute = async () => {
@@ -28,7 +29,7 @@ export const GET: APIRoute = async () => {
     docs.push({ id: r.data.id, type: 'resource', title: r.data.title, url: u(`/resources#${r.data.id}`), summary: r.data.description, tags: [r.data.type, r.data.format], levels: r.data.levels, text: '' });
   }
   for (const l of await getCollection('labs')) {
-    docs.push({ id: l.data.id, type: 'lab', title: `${l.data.id} ${l.data.title}`, url: u(l.data.status === 'ready' ? `/lab/${l.data.id}` : `/lab#${l.data.id}`), summary: l.data.purpose, tags: [l.data.status], levels: [], text: l.data.instructions.join(' ') });
+    docs.push({ id: l.data.id, type: 'lab', title: `${l.data.id} ${l.data.title}`, url: u(isLabReady(l.data.id) ? `/lab/${l.data.id}` : `/lab#${l.data.id}`), summary: l.data.purpose, tags: [isLabReady(l.data.id) ? 'chạy được' : 'đang xây dựng'], levels: [], text: l.data.instructions.join(' ') });
   }
   for (const g of await getCollection('legal')) {
     docs.push({ id: g.data.number, type: 'legal', title: `${g.data.number} – ${g.data.title}`, url: u(`/legal#${g.data.id}`), summary: g.data.scope, tags: [g.data.status], levels: [], text: g.data.articleRefs.join(' ') + ' ' + g.data.notes });

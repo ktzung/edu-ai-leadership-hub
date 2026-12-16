@@ -2,8 +2,9 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { u } from '../../lib/url';
+import { isLabReady } from '../../lib/labsReady';
 const labs = (await getCollection('labs')).sort((a, b) => a.data.id.localeCompare(b.data.id));
-const ready = labs.filter((l) => l.data.status === 'ready').length;
+const ready = labs.filter((l) => isLabReady(l.data.id)).length;
 const TOOLS = ['Google Workspace / Microsoft 365', 'Excel / Sheets', 'Trello / Planner', 'eOffice / chữ ký số', 'ChatGPT / Gemini', 'NotebookLM', 'Canva / Gamma / PowerPoint', 'Looker Studio / công cụ web', 'GeoGebra / PhET / lab tự xây', 'AI Agent môi trường làm việc', 'LMS / kho học liệu'];
 const tools = (await getCollection('lessons')).filter((l) => l.data.kind === 'tool');
 ---
@@ -14,8 +15,8 @@ const tools = (await getCollection('lessons')).filter((l) => l.data.kind === 'to
   <div class="grid">
     {labs.map((l) => (
       <section class="card" id={l.data.id}>
-        <p class="meta">{l.data.id} · <span class={`badge ${l.data.status === 'ready' ? 'ok' : 'muted'}`}>{l.data.status === 'ready' ? 'Chạy được' : 'Đang xây dựng'}</span></p>
-        <h2 style="font-size:1.1rem">{l.data.status === 'ready' ? <a href={u(`/lab/${l.data.id}`)}>{l.data.title}</a> : l.data.title}</h2>
+        <p class="meta">{l.data.id} · <span class={`badge ${isLabReady(l.data.id) ? 'ok' : 'muted'}`}>{isLabReady(l.data.id) ? 'Chạy được' : 'Đang xây dựng'}</span></p>
+        <h2 style="font-size:1.1rem">{isLabReady(l.data.id) ? <a href={u(`/lab/${l.data.id}`)}>{l.data.title}</a> : l.data.title}</h2>
         <p>{l.data.purpose}</p>
       </section>
     ))}
@@ -30,8 +31,12 @@ const tools = (await getCollection('lessons')).filter((l) => l.data.kind === 'to
       <tr><td>Tự động hóa</td><td>Chạy theo điều kiện kích hoạt đã định</td><td>Nhắc hạn nộp lúc 15:00 thứ Sáu</td><td>Phát hành báo cáo khi chưa có người duyệt</td></tr>
     </tbody>
   </table></div>
-  <h2>Hướng dẫn công cụ</h2>
-  <p>{tools.length}/11 nhóm công cụ đã có hướng dẫn thao tác. Danh mục cần làm:</p>
-  <ol>{TOOLS.map((t) => <li>{t}</li>)}</ol>
-  <p>Trong khi chờ, dùng <a href={u('/prompts')}>thư viện prompt có trình điền biến</a> và lab chạy trên trình duyệt.</p>
+  <h2 id="tools">Hướng dẫn công cụ</h2>
+  <p>{tools.length}/11 nhóm công cụ đã có hướng dẫn thao tác. Mỗi hướng dẫn ghi ngày kiểm, tài khoản cần có, mức miễn phí/trả phí và phương án ngoại tuyến.</p>
+  <ol>{TOOLS.map((t, i) => {
+    const code = `T${String(i + 1).padStart(2, '0')}`;
+    const g = tools.find((x) => x.data.code === code);
+    return <li>{g ? <a href={u(`/lab/tools/${code}`)}>{t}</a> : <>{t} <span class="badge muted">đang biên soạn</span></>}</li>;
+  })}</ol>
+  <p>Xem thêm: <a href={u('/prompts')}>thư viện prompt</a> · <a href={u('/skills')}>AI Skill</a>.</p>
 </BaseLayout>

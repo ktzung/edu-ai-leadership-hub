@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { u, ROLE_LABEL, lessonPath } from '../lib/url';
+import { isLabReady } from '../lib/labsReady';
 
 const sessions = (await getCollection('sessions')).sort((a, b) => a.data.order - b.data.order);
 const lessons = await getCollection('lessons');
@@ -12,7 +13,7 @@ const tasks = await getCollection('tasks');
 const recItems = [
   ...lessons.map((l) => ({ id: l.data.id, title: l.data.title, url: u(lessonPath(l.data)), kind: l.data.kind, levels: l.data.levels, roles: l.data.roles, prof: l.data.proficiency, minutes: l.data.durationMinutes, words: [...l.data.keywords, l.data.title, l.data.summary].join(' ') })),
   ...sessions.map((s) => ({ id: s.data.id, title: `Buổi ${s.data.order}: ${s.data.title}`, url: u(`/academy/session/${s.data.id}`), kind: 'session', levels: ['MN', 'TH', 'THCS', 'THPT'], roles: ['HT', 'PHT', 'TTCM', 'CV'], prof: 'co-ban', minutes: 210, words: `${s.data.title} ${s.data.focus} ${s.data.product}` })),
-  ...labs.filter((l) => l.data.status === 'ready').map((l) => ({ id: l.data.id, title: `Lab ${l.data.id}: ${l.data.title}`, url: u(`/lab/${l.data.id}`), kind: 'lab', levels: ['MN', 'TH', 'THCS', 'THPT'], roles: ['HT', 'PHT', 'TTCM', 'GV'], prof: 'co-ban', minutes: 20, words: `${l.data.title} ${l.data.purpose}` })),
+  ...labs.filter((l) => isLabReady(l.data.id)).map((l) => ({ id: l.data.id, title: `Lab ${l.data.id}: ${l.data.title}`, url: u(`/lab/${l.data.id}`), kind: 'lab', levels: ['MN', 'TH', 'THCS', 'THPT'], roles: ['HT', 'PHT', 'TTCM', 'GV'], prof: 'co-ban', minutes: 20, words: `${l.data.title} ${l.data.purpose}` })),
 ];
 const SPACES = [
   { href: '/academy', title: 'Management Academy', text: '8 buổi theo kịch bản 4 ngày, mỗi buổi có biến thể 4 cấp học, lab và sản phẩm P1–P7.' },

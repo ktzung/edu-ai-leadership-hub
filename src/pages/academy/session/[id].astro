@@ -4,6 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Badges from '../../../components/Badges.astro';
 import LegalRefs from '../../../components/LegalRefs.astro';
 import { u, LEVEL_LABEL, lessonPath } from '../../../lib/url';
+import { isLabReady } from '../../../lib/labsReady';
 
 export async function getStaticPaths() {
   const sessions = (await getCollection('sessions')).sort((a, b) => a.data.order - b.data.order);
@@ -68,8 +69,8 @@ const KIND: Record<string, string> = { lecture: 'Giảng giải', practice: 'Th�
       {lessons.map((l) => <li><a href={u(lessonPath(l.data))}>{l.data.code ? `${l.data.code} – ` : ''}{l.data.title}</a> <span class="badge muted">bài 10 cấu phần</span></li>)}
       {labs.map((l) => (
         <li id={l.data.id}>
-          {l.data.status === 'ready' ? <a href={u(`/lab/${l.data.id}`)}>Lab {l.data.id}: {l.data.title}</a> : <span>Lab {l.data.id}: {l.data.title}</span>}
-          {' '}<span class={`badge ${l.data.status === 'ready' ? 'ok' : 'muted'}`}>{l.data.status === 'ready' ? 'Chạy được' : 'Đang xây dựng'}</span>
+          {isLabReady(l.data.id) ? <a href={u(`/lab/${l.data.id}`)}>Lab {l.data.id}: {l.data.title}</a> : <span>Lab {l.data.id}: {l.data.title}</span>}
+          {' '}<span class={`badge ${isLabReady(l.data.id) ? 'ok' : 'muted'}`}>{isLabReady(l.data.id) ? 'Chạy được' : 'Đang xây dựng'}</span>
           <br /><span class="hint">{l.data.purpose}</span>
         </li>
       ))}

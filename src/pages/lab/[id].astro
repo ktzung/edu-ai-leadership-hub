@@ -2,19 +2,17 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Badges from '../../components/Badges.astro';
-import LabWeeklyReport from '../../components/labs/LabWeeklyReport.astro';
 import { u, lessonPath } from '../../lib/url';
+import { LAB_COMPONENTS, isLabReady } from '../../lib/labsReady';
 
-const COMPONENTS: Record<string, unknown> = { L04: LabWeeklyReport };
 export async function getStaticPaths() {
-  const labs = (await getCollection('labs')).filter((l) => l.data.status === 'ready');
+  const labs = (await getCollection('labs')).filter((l) => isLabReady(l.data.id));
   return labs.map((lab) => ({ params: { id: lab.data.id }, props: { lab } }));
 }
 interface Props { lab: CollectionEntry<'labs'> }
 const { lab } = Astro.props;
 const d = lab.data;
-const Comp = COMPONENTS[d.id] as typeof LabWeeklyReport;
-if (!Comp) throw new Error(`Lab ${d.id} đánh dấu ready nhưng chưa có component`);
+const Comp = LAB_COMPONENTS[d.id] as any;
 const lessons = (await getCollection('lessons')).filter((l) => d.lessonIds.includes(l.data.id) || l.data.labIds.includes(d.id));
 const sessions = (await getCollection('sessions')).filter((s) => d.sessionIds.includes(s.data.id));
 const datasets = (await getCollection('resources')).filter((r) => d.datasetIds.includes(r.data.id));
@@ -27,7 +25,8 @@ const datasets = (await getCollection('resources')).filter((r) => d.datasetIds.i
     <section class="card"><h2 style="font-size:1.1rem">Làm theo thứ tự</h2><ol>{d.instructions.map((x) => <li>{x}</li>)}</ol></section>
     <section class="card"><h2 style="font-size:1.1rem">Lab phải đúng các điều kiện</h2><ul>{d.checks.map((x) => <li>{x}</li>)}</ul></section>
     <section class="card"><h2 style="font-size:1.1rem">Liên quan</h2><ul>
-      {lessons.map((l) => <li><a href={u(lessonPath(l.data))}>Bài {l.data.code ?? ''} {l.data.title}</a></li>)}
+      {lessons.slice(0, 12).map((l) => <li><a href={u(lessonPath(l.data))}>{l.data.code ? `${l.data.code} – ` : ''}{l.data.title}</a></li>)}
+      {lessons.length > 12 && <li class="hint">và {lessons.length - 12} bài khác (tìm theo mã {d.id})</li>}
       {sessions.map((s) => <li><a href={u(`/academy/session/${s.data.id}`)}>Buổi {s.data.order}: {s.data.title}</a></li>)}
       {datasets.map((r) => <li><a href={u(`/${r.data.localPath}`)} download>Tải {r.data.title}</a></li>)}
     </ul></section>

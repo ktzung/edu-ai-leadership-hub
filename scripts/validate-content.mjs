@@ -55,6 +55,12 @@ const resourceIds = new Set(resources.map((r) => r.data.id));
 const sessionFiles = walk(path.join(root, 'content/sessions'), '.json');
 const sessions = sessionFiles.map((p) => ({ file: p, data: readJson(p) }));
 const sessionIds = new Set(sessions.map((s) => s.data.id));
+const catalogById = new Map(readJson(path.join(root, 'content/teaching/catalog.json')).map((c) => [c.id, c]));
+const tasksById = new Map(readJson(path.join(root, 'content/management/tasks.json')).map((t) => [t.id, t]));
+const kitSlots = new Map();
+const labComponents = new Set(readdirSync(path.join(root, 'src/components/labs')).filter((f) => /^L\d\d\.astro$/.test(f)).map((f) => f.slice(0, 3)));
+const skillFiles = walk(path.join(root, 'content/skills'), '.json');
+const skills = skillFiles.map((p) => ({ file: p, data: readJson(p) }));
 
 function checkLegalRefs(file, refs = []) {
   for (const ref of refs) {
@@ -126,7 +132,33 @@ for (const file of lessonFiles) {
     const need = [['SOP', /SOP/], ['phương án không AI', /không AI|Không AI/], ['cảnh báo pháp lý', /Cảnh báo pháp lý/], ['chỉ số hiệu quả', /Chỉ số hiệu quả/], ['người duyệt', /duyệt/i]];
     for (const [label, re] of need) if (!re.test(body)) err(f, `playbook thiếu ${label}`);
   }
-  if (fm.kind === 'kit') kits.push({ f, id: fm.id, sh: shingles(body) });
+  if (fm.kind === 'kit') {
+    kits.push({ f, id: fm.id, sh: shingles(body) });
+    const row = catalogById.get(fm.code);
+    if (!row) err(f, `kit phải có code là mã hàng danh mục K01–K50, đang là ${fm.code}`);
+    else {
+      if (!fm.levels?.length || fm.levels.length !== 1 || fm.levels[0] !== row.level) err(f, `levels phải là [${row.level}] theo hàng ${row.id}`);
+      if (!['co-ban', 'nang-cao'].includes(fm.proficiency)) err(f, 'kit dùng proficiency co-ban hoặc nang-cao');
+      const key = `${fm.code}/${fm.proficiency}`;
+      if (kitSlots.has(key)) err(f, `trùng kit ${key} với ${kitSlots.get(key)}`);
+      kitSlots.set(key, f);
+      for (const g of fm.grades ?? []) if (!row.grades.includes(String(g))) err(f, `lớp/độ tuổi "${g}" không thuộc hàng ${row.id} (${row.grades.join(', ')})`);
+      if (!fm.grades?.length) err(f, 'kit phải ghi grades');
+      if (!fm.subject || !fm.topic || !fm.pedagogicalProblem) err(f, 'kit phải có subject, topic, pedagogicalProblem');
+    }
+    for (const c of ['Context', 'Challenge', 'Concept', 'Conclusion']) if (!body.includes(c)) err(f, `kit thiếu bước 4C "${c}"`);
+    if (!/yêu cầu cần đạt/i.test(body)) err(f, 'kit phải nêu yêu cầu cần đạt và nhắc GV đối chiếu chương trình');
+    if (!/(không dùng màn hình|ngoại tuyến|bản in|bản giấy|offline)/i.test(body)) err(f, 'kit phải có phương án ngoại tuyến/bản in');
+    if (!/storyboard/i.test(body)) err(f, 'kit phải có storyboard video (hoặc ghi lý do không cần)');
+  }
+  if (fm.kind === 'playbook' && !tasksById.has(fm.code)) err(f, `playbook code ${fm.code} không có trong M01–M20`);
+  if (fm.kind === 'tool' && !/^T(0[1-9]|1[01])$/.test(fm.code ?? '')) err(f, 'hướng dẫn công cụ phải có code T01–T11');
+  if (['playbook', 'tool'].includes(fm.kind)) {
+    const key = `${fm.kind}/${fm.code}`;
+    if (kitSlots.has(key)) err(f, `trùng ${key} với ${kitSlots.get(key)}`);
+    kitSlots.set(key, f);
+  }
+  if (/\]\(\//.test(body)) err(f, 'không dùng liên kết tuyệt đối "/..." trong thân bài (hỏng khi build vào thư mục con); gắn qua labIds/promptIds/resourceIds');
 
   for (const id of fm.promptIds ?? []) if (!promptIds.has(id)) err(f, `promptIds không tồn tại: ${id}`);
   for (const id of fm.resourceIds ?? []) if (!resourceIds.has(id)) err(f, `resourceIds không tồn tại: ${id}`);
@@ -171,8 +203,30 @@ for (const { file, data } of resources) {
 }
 
 // ----- Lab -----
-for (const l of labs) for (const s of l.sessionIds) if (!sessionIds.has(s)) err('content/labs/labs.json', `${l.id} trỏ buổi không tồn tại ${s}`);
+for (const l of labs) {
+  for (const s of l.sessionIds) if (!sessionIds.has(s)) err('content/labs/labs.json', `${l.id} trỏ buổi không tồn tại ${s}`);
+  for (const d of l.datasetIds ?? []) if (!resourceIds.has(d)) err('content/labs/labs.json', `${l.id} trỏ dữ liệu không tồn tại ${d}`);
+  if (labComponents.has(l.id) !== (l.status === 'ready')) warnings.push(`labs.json: ${l.id} status=${l.status} nhưng component ${labComponents.has(l.id) ? 'đã' : 'chưa'} có`);
+}
 
+// ----- Skill -----
+const promptOrLesson = new Set([...promptIds, ...lessonIds, ...tasksById.keys()]);
+for (const { file, data } of skills) {
+  const f = rel(file);
+  const names = data.tests.map((t) => t.name.toLowerCase()).join(' | ');
+  for (const need of ['bình thường', 'thiếu', 'nguồn', 'quyền']) if (!names.includes(need)) err(f, `bộ test Skill cần ca "${need}" (bình thường, thiếu dữ liệu, nguồn sai, yêu cầu trái quyền)`);
+  for (const r of data.related ?? []) if (!promptOrLesson.has(r) && !/^L\d\d$/.test(r)) err(f, `related không tồn tại: ${r}`);
+}
+// Prompt phủ nghiệp vụ
+for (const { file, data } of prompts) for (const r of data.related) if (!promptOrLesson.has(r) && !/^L\d\d$/.test(r) && !sessionIds.has(r)) err(rel(file), `related không tồn tại: ${r}`);
+
+// --only <tiền tố đường dẫn> (lặp được): chỉ báo lỗi của file mình đang làm, khi nhiều người viết song song.
+const only = process.argv.flatMap((a, i, arr) => (a === '--only' ? [arr[i + 1]] : []));
+if (only.length) {
+  const keep = (e) => only.some((p) => e.startsWith(p));
+  errors.splice(0, errors.length, ...errors.filter(keep));
+  warnings.splice(0, warnings.length, ...warnings.filter(keep));
+}
 if (warnings.length) console.warn('Cảnh báo:\n  ' + warnings.join('\n  '));
 if (errors.length) {
   console.error(`validate-content: ${errors.length} lỗi\n  ` + errors.join('\n  '));

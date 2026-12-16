@@ -1,0 +1,32 @@
+{
+  "id": "p-t02",
+  "title": "Viết công thức kiểm tra dữ liệu bảng tính theo cột và quy tắc, kèm ca thử",
+  "problem": "Người làm dữ liệu cần công thức TRIM, kiểm tra trùng, thiếu, ngoài phạm vi đúng cú pháp của bảng tính mình dùng, mà không phải dán dữ liệu thật lên AI.",
+  "audience": ["PHT", "TTCM", "GV", "NV"],
+  "levels": ["MN", "TH", "THCS", "THPT"],
+  "related": ["tool-t02-bang-tinh-du-lieu-sach", "L05", "L09", "b4"],
+  "template": "Bạn là người hướng dẫn bảng tính cho cán bộ nhà trường mới làm quen.\nBối cảnh: tôi dùng {{cong_cu}}, dấu phân cách đối số trong công thức là \"{{dau_phan_cach}}\". Dữ liệu bắt đầu từ dòng 2, dòng 1 là tiêu đề. Các cột: {{mo_ta_cot}}.\nNhiệm vụ: viết công thức cho từng quy tắc kiểm tra sau: {{quy_tac}}. Mỗi công thức đặt ở một cột phụ, trả về chuỗi rỗng khi hợp lệ và một nhãn lỗi ngắn bằng tiếng Việt khi sai.\nRàng buộc: chỉ dùng hàm có sẵn trong {{cong_cu}}; dùng đúng dấu phân cách đã nêu; không đề xuất xóa dòng hay thay ô trống bằng 0; dòng trùng chỉ đánh dấu để người xác minh. Nếu một quy tắc không viết được bằng công thức, nói rõ và gợi ý cách làm tay.\nĐịnh dạng: (1) bảng gồm cột phụ, công thức, giải thích một câu; (2) 4 ca thử: một dòng hợp lệ và ba dòng sai, mỗi ca ghi kết quả mong đợi; (3) lưu ý nếu đổi dấu phân cách. Ghi \"BẢN NHÁP – tự chạy thử trên dữ liệu giả trước khi dùng\" ở dòng đầu.",
+  "variables": [
+    { "name": "cong_cu", "label": "Bảng tính đang dùng", "example": "Google Trang tính", "required": true },
+    { "name": "dau_phan_cach", "label": "Dấu phân cách đối số (; khi đặt ngôn ngữ Việt Nam, , khi đặt Hoa Kỳ)", "example": ";", "required": true },
+    { "name": "mo_ta_cot", "label": "Tên và ý nghĩa các cột (không dán dữ liệu thật)", "example": "A ma_hs (mã HS_DEMO), B lop, C khoi, D cau_lac_bo, E buoi_tham_gia, F buoi_ke_hoach", "required": true, "multiline": true },
+    { "name": "quy_tac", "label": "Quy tắc kiểm tra", "example": "lớp không được trống; buổi tham gia không trống và không lớn hơn kế hoạch; mã học sinh không trùng (đánh dấu lần xuất hiện thứ hai)", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Google Trang tính, dấu ;, cột A–F như ví dụ, ba quy tắc như ví dụ.",
+  "sampleOutput": "BẢN NHÁP – tự chạy thử trên dữ liệu giả trước khi dùng\n(1) G2 =TRIM(A2) – mã đã cắt khoảng trắng. H2 =IF(B2=\"\";\"THIẾU LỚP\";\"\") – báo lớp trống. I2 =IF(E2=\"\";\"THIẾU SỐ BUỔI\";IF(E2>F2;\"VƯỢT KẾ HOẠCH\";\"\")) – không coi ô trống là 0. J2 =IF(COUNTIF(G$2:G2;G2)>1;\"TRÙNG MÃ – chờ xác minh\";\"\") – chỉ đánh dấu lần thứ hai.\n(2) Ca 1: HS_DEMO_16, 8B, 7/10 → cả ba cột rỗng. Ca 2: lớp trống → THIẾU LỚP. Ca 3: 12/10 → VƯỢT KẾ HOẠCH. Ca 4: mã lặp lại → dòng thứ hai báo TRÙNG MÃ.\n(3) Nếu bảng tính đặt ngôn ngữ Hoa Kỳ, thay mọi ; bằng ,.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Dán từng công thức vào bản sao có dữ liệu giả ds-t02-cau-lac-bo; ca sai phải hiện đúng nhãn",
+    "Kiểm tra dấu phân cách khớp thiết lập ngôn ngữ của bảng tính",
+    "Kiểm tra AI không đề xuất tự xóa dòng trùng hay điền 0 vào ô trống",
+    "Dòng đầu có nhãn BẢN NHÁP"
+  ],
+  "safeguards": [
+    "Chỉ mô tả tên cột và quy tắc; không dán bảng dữ liệu thật có tên, ngày sinh, số điện thoại",
+    "Giữ trang gốc nguyên vẹn, thử công thức trên bản sao",
+    "Người phụ trách dữ liệu duyệt trước khi áp dụng cho tệp thật"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

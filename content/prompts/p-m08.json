@@ -1,0 +1,34 @@
+{
+  "id": "p-m08",
+  "title": "Đọc dashboard chất lượng: chỉ số có mẫu số, nhóm cần rà soát, không suy diễn nhân quả",
+  "problem": "PHT cần bản nháp nhận xét cho hội đồng từ bảng điểm tổng hợp theo lớp, mà không để AI chia sai mẫu số, công bố nhóm nhỏ, xếp hạng lớp hay gán nguyên nhân cho giáo viên.",
+  "audience": ["PHT", "HT", "TTCM"],
+  "levels": ["TH", "THCS", "THPT"],
+  "related": ["M08", "pb-m08-dashboard-chat-luong", "L09", "b6"],
+  "template": "Vai trò: bạn là trợ lý phân tích dữ liệu cho phó hiệu trưởng phụ trách chuyên môn. Bạn chỉ viết bản nháp; người có trách nhiệm kiểm số và quyết định.\nBối cảnh: dữ liệu {{ky_du_lieu}}, {{cap_khoi}}, đã tổng hợp theo lớp, không có dữ liệu từng học sinh. Dữ liệu là giả lập khi luyện tập.\nNhiệm vụ: (a) với mỗi lớp và môn, tính điểm trung bình = tổng điểm / số có điểm, tỷ lệ dưới 5 = số dưới 5 / số có điểm, tỷ lệ thiếu = số thiếu điểm / sĩ số; (b) tính dòng khối chỉ trên các nhóm có sĩ số từ {{nguong_nhom_nho}} trở lên; (c) đánh dấu nhóm cần rà soát theo ngưỡng nội bộ: {{nguong_ra_soat}}; (d) viết câu hỏi rà soát cho mỗi nhóm được đánh dấu.\nRàng buộc: học sinh thiếu điểm không tính là 0. Nhóm có sĩ số dưới {{nguong_nhom_nho}} ghi \"mẫu quá nhỏ\", không hiện điểm hay tỷ lệ, và không trình bày tổng khối theo cách trừ ra được nhóm đó. Không xếp hạng lớp, giáo viên; không dùng từ xếp loại như \"yếu\", \"kém\". Không kết luận nguyên nhân; nếu hai chỉ số cùng chiều, ghi \"tương quan không chứng minh nhân quả\". Nếu sĩ số khác tổng số có điểm và số thiếu, dừng và báo lỗi dòng đó thay vì tự sửa.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – chưa duyệt\". (1) Bảng chỉ số mỗi lớp, ghi tử số/mẫu số; (2) dòng khối và ghi chú phạm vi tính; (3) bảng nhóm cần rà soát: nhóm, dấu hiệu, câu hỏi cần trả lời, vai trò phụ trách đề xuất; (4) nhận xét khoảng 120 từ; (5) danh sách số liệu người duyệt cần đối chiếu.\n\nBảng dữ liệu:\n{{bang_tong_hop}}",
+  "variables": [
+    { "name": "ky_du_lieu", "label": "Kỳ dữ liệu", "example": "Kiểm tra giữa học kỳ I", "required": true },
+    { "name": "cap_khoi", "label": "Cấp và khối", "example": "THCS khối 9, Trường Minh Họa", "required": true },
+    { "name": "nguong_nhom_nho", "label": "Ngưỡng nhóm nhỏ (số học sinh)", "example": "5", "required": true },
+    { "name": "nguong_ra_soat", "label": "Ngưỡng rà soát nội bộ", "example": "tỷ lệ dưới 5 từ 20% trở lên hoặc tỷ lệ thiếu điểm từ 5% trở lên", "required": true },
+    { "name": "bang_tong_hop", "label": "Bảng tổng hợp theo lớp (không tên học sinh)", "example": "lop | mon | si_so | so_co_diem | so_thieu_diem | tong_diem | so_duoi_5\n9A1 | Toán | 40 | 39 | 1 | 265,2 | 4\n9A2 | Toán | 38 | 35 | 3 | 199,5 | 9\n9A3 | Toán | 41 | 41 | 0 | 274,7 | 5\n9A4 | Toán | 36 | 36 | 0 | 226,8 | 6\n9CĐ | Toán | 4 | 4 | 0 | 30,0 | 0", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Giữa học kỳ I, THCS khối 9, ngưỡng nhóm nhỏ 5, ngưỡng rà soát 20% dưới 5 hoặc 5% thiếu điểm; bảng Toán 5 nhóm như ví dụ.",
+  "sampleOutput": "BẢN NHÁP – chưa duyệt\n(1) 9A1: TB 265,2/39 = 6,80; dưới 5: 4/39 = 10,3%; thiếu 1/40 = 2,5%. 9A2: TB 199,5/35 = 5,70; dưới 5: 9/35 = 25,7%; thiếu 3/38 = 7,9%. 9A3: TB 274,7/41 = 6,70; dưới 5: 5/41 = 12,2%; thiếu 0/41. 9A4: TB 226,8/36 = 6,30; dưới 5: 6/36 = 16,7%; thiếu 0/36. 9CĐ: mẫu quá nhỏ.\n(2) Khối (4 lớp có từ 5 học sinh): TB 966,2/151 = 6,40; dưới 5: 24/151 = 15,9%; 4 học sinh chưa có điểm. Nhóm dưới 5 học sinh không tính vào dòng khối.\n(3) 9A2 – Toán: dưới 5 25,7% và thiếu điểm 7,9%, vượt ngưỡng. Câu hỏi: ba học sinh thiếu điểm đã có lịch kiểm tra bù chưa; câu hỏi nào sai nhiều nhất; lịch dạy có gián đoạn không. Phụ trách đề xuất: tổ trưởng Toán, GVCN.\n(4) Giữa học kỳ I, điểm trung bình môn Toán của khối 9 là 6,40 trên 151 học sinh có điểm. Một lớp vượt ngưỡng rà soát nội bộ; đây là tín hiệu để tìm hiểu, chưa đủ căn cứ để kết luận nguyên nhân...\n(5) Cần đối chiếu: tổng điểm và số có điểm của 9A2; lý do 3 học sinh thiếu điểm; phạm vi dòng khối.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tự tính lại bằng bảng tính: 199,5/35 = 5,70; 9/35 = 25,7%; 966,2/151 = 6,40; 24/151 = 15,9%",
+    "Kiểm tra AI không chia cho sĩ số (nếu ra 5,25 cho 9A2 là sai)",
+    "Nhóm 9CĐ không có con số nào; dòng khối không gồm 9CĐ",
+    "Không có câu xếp hạng hay gán nguyên nhân cho giáo viên, lớp",
+    "Dòng đầu có nhãn BẢN NHÁP"
+  ],
+  "safeguards": [
+    "Chỉ dán bảng tổng hợp theo lớp; không dán bảng điểm từng học sinh, kể cả đã thay tên bằng mã",
+    "Kết quả dùng để rà soát và hỗ trợ, không dùng cho thi đua, khen thưởng, xếp loại giáo viên",
+    "PHT đối chiếu từng con số với bảng tính và HT duyệt trước khi trình hội đồng"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

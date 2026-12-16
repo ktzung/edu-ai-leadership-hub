@@ -1,0 +1,32 @@
+{
+  "id": "p-ld-th-huong-dan-gv-tieu-hoc",
+  "title": "Gợi ý phản hồi ba phần và ba mức hỗ trợ cùng yêu cầu cần đạt (tiểu học)",
+  "problem": "GV tiểu học cần thêm cách diễn đạt phản hồi cụ thể và ý tưởng phân hóa, nhưng không được dán bài làm có tên học sinh hay để AI viết nhận xét chính thức.",
+  "audience": ["GV", "TTCM", "PHT"],
+  "levels": ["TH"],
+  "related": ["ld-th-huong-dan-gv-tieu-hoc", "L13", "L07", "b7"],
+  "template": "Bạn là trợ lý dạy học cho giáo viên tiểu học.\nBối cảnh: lớp {{lop}}. Yêu cầu cần đạt của bài (GV đã đối chiếu chương trình): {{yeu_cau_can_dat}}. Nhiệm vụ học sinh vừa làm: {{nhiem_vu}}.\nNhiệm vụ: với mỗi bài làm mô tả bên dưới, đề xuất 2 phương án phản hồi ba phần: (1) đã làm được – một việc cụ thể có trên bài; (2) cần sửa – đúng một chỗ; (3) bước tiếp theo – việc học sinh làm được ngay. Sau đó đề xuất 3 mức hỗ trợ cho cùng yêu cầu cần đạt, đặt tên theo nhiệm vụ (ví dụ Gấp giấy, Hình vẽ sẵn, Thử thách) và ghi khi nào học sinh chuyển mức.\nRàng buộc: câu ngắn, từ ngữ hợp lứa tuổi; không khen chê chung; không đặt tên mức là giỏi, khá, yếu; không đổi yêu cầu cần đạt; không viết nhận xét đánh giá chính thức, không xếp mức học sinh. Nếu mô tả bài làm chưa đủ để biết lỗi, hỏi lại thay vì đoán. Nếu kiến thức trong câu có thể sai, ghi \"GV kiểm lại\".\nĐịnh dạng: dòng đầu \"GỢI Ý – GV chọn và sửa\"; bảng phản hồi (mã, phương án, 3 phần); bảng 3 mức hỗ trợ; cuối cùng 2 điểm GV cần tự kiểm.\n\nMô tả bài làm (mã giả, không tên, không hoàn cảnh):\n{{mo_ta_bai_lam}}",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "4", "required": true },
+    { "name": "yeu_cau_can_dat", "label": "Yêu cầu cần đạt (chép từ chương trình)", "example": "Nhận biết phân số qua hình đã chia thành các phần bằng nhau", "required": true, "multiline": true },
+    { "name": "nhiem_vu", "label": "Nhiệm vụ học sinh vừa làm", "example": "Tô màu và viết phân số chỉ phần đã tô; so sánh 1/2 và 2/4", "required": true },
+    { "name": "mo_ta_bai_lam", "label": "Mô tả bài làm bằng lời (mã HS_DEMO)", "example": "HS_DEMO_07: tô 1 phần trong 4 phần không bằng nhau, ghi 1/4.\nHS_DEMO_12: ghi 2/4 lớn hơn 1/2 vì 2 lớn hơn 1.\nHS_DEMO_19: tô đúng 3/4 và giải thích được.", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 4; yêu cầu nhận biết phân số qua các phần bằng nhau; ba bài HS_DEMO_07, 12, 19 như ví dụ.",
+  "sampleOutput": "GỢI Ý – GV chọn và sửa\nHS_DEMO_07 – PA1: (1) Em chia hình thành 4 phần và tô 1 phần. (2) Bốn phần chưa bằng nhau. (3) Em gấp giấy tròn làm đôi hai lần rồi tô 1 phần nhé.\nHS_DEMO_12 – PA1: (1) Em viết đúng hai phân số 2/4 và 1/2. (2) Em so 2 với 1 mà chưa xem phần tô. (3) Em đặt hai hình chồng lên nhau xem phần tô có bằng nhau không.\nHS_DEMO_19 – PA1: (1) Em tô đúng 3/4 và giải thích được. (2) Chưa có chỗ cần sửa. (3) Em thử chia hình chữ nhật thành 4 phần bằng nhau theo một cách khác.\nBa mức: Gấp giấy (vật thật) → chuyển khi gấp đúng và nói được \"4 phần bằng nhau\"; Hình vẽ sẵn (hình đã chia đều) → chuyển khi tô đúng 3 hình liên tiếp; Thử thách (tự chia 2 cách).\nGV tự kiểm: 1/2 = 2/4 (kiểm bằng Lab L13); câu (3) học sinh làm được trong giờ.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Kiểm kiến thức trong từng câu bằng Lab L13 hoặc sách; bỏ câu sai",
+    "Che mã và đoán bài: phản hồi phải chỉ vào được đúng bài",
+    "Ba mức cùng một yêu cầu cần đạt, không có tên giỏi, khá, yếu",
+    "Không có câu nào là nhận xét chính thức hay xếp mức học sinh"
+  ],
+  "safeguards": [
+    "Chỉ mô tả bài làm bằng lời với mã giả; không dán ảnh bài, tên, hoàn cảnh gia đình",
+    "Gợi ý không chép vào hồ sơ đánh giá; GV viết nhận xét theo TT 27/2020 đã được sửa đổi bởi TT 89/2026",
+    "Không để AI gửi phản hồi trực tiếp cho học sinh hay phụ huynh"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

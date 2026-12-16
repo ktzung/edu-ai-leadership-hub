@@ -1,0 +1,34 @@
+{
+  "id": "p-k01-cb",
+  "title": "Nháp bộ thẻ hình vận động và lời dẫn cho giờ thể chất mầm non",
+  "problem": "GV mầm non cần nhanh chóng có mô tả hình cho 6 thẻ vận động và lời dẫn câu chuyện, nhưng không để AI thêm động tác nguy hiểm, không đưa màn hình vào giờ của trẻ và không nhận thông tin về trẻ.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["MN"],
+  "related": ["kit-k01-co-ban", "b7"],
+  "template": "Vai trò: bạn là trợ lý chuẩn bị bài cho giáo viên mầm non phụ trách giờ phát triển thể chất. Bạn chỉ hỗ trợ khâu chuẩn bị; trẻ không dùng màn hình và không tiếp xúc với AI.\nBối cảnh: lớp {{do_tuoi}}, khoảng {{so_tre}} trẻ, tập ở {{khong_gian}}. Đồ dùng có sẵn: {{do_dung}}. Hoạt động dài khoảng 25 phút, cả lớp vận động cùng lúc theo thẻ hình do GV giơ lên.\nNhiệm vụ: (1) với mỗi động tác trong danh sách {{danh_sach_dong_tac}}, mô tả hình vẽ người que cho một thẻ A5: tư thế, mũi tên hoặc chấm đếm, tên con vật, ký hiệu góc thẻ để phân biệt khi in đen trắng; (2) thêm đúng một thẻ dừng khác hẳn các thẻ còn lại; (3) viết lời dẫn câu chuyện ngắn theo khung 4C (Context, Challenge, Concept, Conclusion), mỗi câu không quá 12 từ; (4) với mỗi động tác, gợi ý một cách làm thay thế dễ hơn cho trẻ cần hỗ trợ.\nRàng buộc: chỉ dùng động tác trong danh sách, không thêm động tác lộn, trèo, nhảy từ trên cao hay thi đua tốc độ. Không đề xuất video, tivi, máy chiếu cho trẻ. Không hỏi và không dùng tên, ảnh, tình trạng sức khỏe của trẻ. Không gán mã yêu cầu cần đạt; ghi nhắc GV đối chiếu Chương trình Giáo dục mầm non. Nếu thiếu thông tin (độ tuổi, không gian), hỏi lại thay vì đoán.\nĐịnh dạng: dòng đầu ghi \"BẢN NHÁP – GV kiểm trước khi in\". Sau đó: bảng thẻ (Số | Tên | Mô tả hình | Ký hiệu | Cách làm thay thế); đoạn lời dẫn 4C; danh sách 3 điểm an toàn GV cần kiểm trên sân thật.",
+  "variables": [
+    { "name": "do_tuoi", "label": "Độ tuổi của lớp", "example": "mẫu giáo nhỡ 4-5 tuổi", "required": true },
+    { "name": "so_tre", "label": "Số trẻ (chỉ ghi số)", "example": "25", "required": true },
+    { "name": "khong_gian", "label": "Nơi tập", "example": "sân trường phẳng, khoảng 8 m x 10 m", "required": true },
+    { "name": "do_dung", "label": "Đồ dùng có sẵn", "example": "băng dính màu, 4 tấm thảm mỏng, trống lắc", "required": true },
+    { "name": "danh_sach_dong_tac", "label": "Danh sách động tác GV đã chọn", "example": "bò bằng bàn tay bàn chân; bật tại chỗ; đứng một chân; đi kiễng gót; đi và vẫy tay như cánh chim", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp mẫu giáo nhỡ 4-5 tuổi, 25 trẻ, sân phẳng 8 m x 10 m, đồ dùng: băng dính màu, 4 thảm, trống lắc; 5 động tác như ví dụ.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm trước khi in\n| Số | Tên | Mô tả hình | Ký hiệu | Cách làm thay thế |\n|---|---|---|---|---|\n| 1 | Gấu bò | Người que nằm ngang, hai tay hai chân chạm đất | ● | Gấu đi bằng hai chân, tay chống gối |\n| 2 | Ếch bật | Người ngồi xổm, mũi tên chỉ lên, 3 chấm | ▲ | Kiễng gót rồi hạ xuống 3 lần |\n| 3 | Cò đứng | Đứng một chân, tay dang ngang, 3 chấm | ■ | Vịn vai cô hoặc vịn tường |\n| 4 | Mèo nhón | Đi kiễng gót, mũi tên sang phải | ◆ | Đi chậm bằng cả bàn chân |\n| 5 | Chim bay | Đi, hai tay vẫy như cánh, mũi tên | ★ | Đứng tại chỗ vẫy tay |\n| 6 | Cây đứng yên | Đứng thẳng, tay giơ cao, viền kép, chữ DỪNG | viền kép | — |\nLời dẫn 4C – Context: Các bạn thú mời lớp mình vào rừng. Challenge: Nhìn thẻ, bạn thú muốn mình làm gì? Concept: Mỗi thẻ là một động tác, thẻ cây là dừng. Conclusion: Con giơ thẻ cho bạn làm nhé.\nAn toàn: nhặt sỏi, dán băng dính phẳng; trẻ cách nhau một vòng tay; kiểm tra giày dép.\nGV đối chiếu kết quả mong đợi của độ tuổi trong Chương trình Giáo dục mầm non.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đếm thẻ: đúng 5 động tác đã chọn và 1 thẻ dừng, không có động tác lạ",
+    "Mỗi thẻ có ký hiệu không phụ thuộc màu",
+    "Không có dòng nào cho trẻ xem video, tivi hay dùng thiết bị",
+    "Cách làm thay thế an toàn và GV tự làm thử được",
+    "Dòng đầu có nhãn BẢN NHÁP"
+  ],
+  "safeguards": [
+    "Không nhập tên, ảnh, tình trạng sức khỏe hay khuyết tật của trẻ",
+    "Chỉ dùng công cụ AI trên tài khoản được trường cho phép",
+    "GV duyệt và làm thử từng động tác trước khi in thẻ"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

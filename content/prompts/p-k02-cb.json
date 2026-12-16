@@ -1,0 +1,33 @@
+{
+  "id": "p-k02-cb",
+  "title": "Nháp câu hỏi mở và phản hồi cho hoạt động phân loại lá thật",
+  "problem": "GV mầm non chuẩn bị giờ phân loại lá cần bộ câu hỏi mở theo từng dấu hiệu và cách phản hồi khi trẻ chia khác dự kiến, nhưng không để AI quyết định lá nào an toàn hay biến hoạt động thành bài trên màn hình.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["MN"],
+  "related": ["kit-k02-co-ban", "L14", "b7"],
+  "template": "Vai trò: bạn là trợ lý giúp giáo viên mầm non chuẩn bị một hoạt động khám phá. Bạn chỉ viết bản nháp cho giáo viên đọc; trẻ không dùng màn hình.\nBối cảnh: lớp {{do_tuoi}}, chia {{so_nhom}} nhóm. Mỗi nhóm có một giỏ lá thật gồm: {{loai_la}}. Trẻ sẽ chia lá vào hai khay theo một dấu hiệu, rồi tự chọn dấu hiệu khác để chia lại. Các dấu hiệu dự kiến: {{dau_hieu}}.\nNhiệm vụ: (1) với mỗi dấu hiệu, viết 2 câu hỏi mở giúp trẻ quan sát bằng mắt và tay (không phải câu hỏi có/không); (2) viết lời dẫn ngắn theo khung 4C (Context, Challenge, Concept, Conclusion); (3) liệt kê 4 tình huống trẻ chia khác dự kiến (ví dụ \"lá đẹp – lá xấu\", lá nửa vàng nửa xanh) và câu GV có thể hỏi lại để trẻ tự giải thích; (4) gợi ý một cách làm dễ hơn và một cách khó hơn.\nRàng buộc: không khẳng định loài cây hay độ an toàn của lá; ghi rõ \"GV tự kiểm tra lá an toàn\". Không đề xuất tranh chiếu, video hay ứng dụng cho trẻ. Không chấm điểm, không xếp hạng trẻ, không nhận định về khả năng nhận thức của trẻ. Không hỏi và không dùng thông tin cá nhân của trẻ. Không gán mã yêu cầu cần đạt; nhắc GV đối chiếu Chương trình Giáo dục mầm non. Nếu thông tin về lá chưa đủ để chia theo hai dấu hiệu, nói rõ và đề nghị GV bổ sung.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – GV kiểm trước khi dùng\"; bảng câu hỏi (Dấu hiệu | Câu hỏi 1 | Câu hỏi 2); đoạn 4C; bảng tình huống (Trẻ làm | GV hỏi lại); hai dòng điều chỉnh.",
+  "variables": [
+    { "name": "do_tuoi", "label": "Độ tuổi của lớp", "example": "mẫu giáo nhỡ 4-5 tuổi", "required": true },
+    { "name": "so_nhom", "label": "Số nhóm trẻ", "example": "6", "required": true },
+    { "name": "loai_la", "label": "Mô tả lá có trong giỏ (không cần tên loài)", "example": "lá vàng to mép nhẵn, lá xanh nhỏ mép răng cưa, lá vàng nhỏ mép răng cưa, lá xanh to mép nhẵn", "required": true, "multiline": true },
+    { "name": "dau_hieu", "label": "Các dấu hiệu dự kiến", "example": "màu; kích thước; mép lá", "required": true }
+  ],
+  "sampleInput": "Mẫu giáo nhỡ 4-5 tuổi, 6 nhóm, giỏ lá như ví dụ, dấu hiệu: màu, kích thước, mép lá.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm trước khi dùng\n| Dấu hiệu | Câu hỏi 1 | Câu hỏi 2 |\n|---|---|---|\n| Màu | Con thấy lá này màu gì? | Hai chiếc lá này màu giống hay khác nhau? |\n| Kích thước | Con đặt hai lá chồng lên nhau, lá nào thò ra ngoài? | Lá nào nằm vừa trong lòng bàn tay con? |\n| Mép lá | Con vuốt ngón tay theo mép lá, thấy thế nào? | Mép lá này giống cái gì con từng thấy? |\n4C – Context: Bạn Sóc nhặt được giỏ lá. Challenge: Chia giỏ lá vào hai khay, rồi thử cách khác. Concept: Mỗi lần chia, mình chỉ nhìn một dấu hiệu. Conclusion: Nhóm con chia theo gì?\n| Trẻ làm | GV hỏi lại |\n|---|---|\n| Chia lá đẹp – lá xấu | Lá đẹp là lá thế nào? Con nhìn thấy gì? |\n| Lá nửa vàng nửa xanh | Con thấy màu nào nhiều hơn? Có cần thêm một khay không? |\n| Một lá xanh trong khay vàng | Lá này màu gì? Nó muốn về khay nào? |\n| Trộn hai dấu hiệu | Lần này nhóm mình đang nhìn thẻ nào? |\nDễ hơn: một dấu hiệu, 4 lá khác biệt rõ. Khó hơn: bảng 4 ô theo hai dấu hiệu.\nGV tự kiểm tra lá an toàn và đối chiếu kết quả mong đợi của độ tuổi trong Chương trình Giáo dục mầm non.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Không có câu hỏi dạng có/không hay câu hỏi gợi sẵn đáp án",
+    "Bản nháp không khẳng định tên loài cây hay lá nào an toàn",
+    "Không có tranh chiếu, video, ứng dụng cho trẻ",
+    "Mỗi tình huống có câu hỏi lại, không có câu \"sai rồi\"",
+    "Dòng đầu có nhãn BẢN NHÁP"
+  ],
+  "safeguards": [
+    "Không nhập tên, ảnh, nhận xét về từng trẻ",
+    "Độ an toàn của lá do GV và người am hiểu kiểm tra trên cây thật, không dựa vào AI",
+    "Dùng công cụ AI trên tài khoản trường cho phép"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

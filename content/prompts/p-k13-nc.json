@@ -1,0 +1,31 @@
+{
+  "id": "p-k13-nc",
+  "title": "Nháp bài đăng và tin nhắn hư cấu cho bài nhận diện thông tin riêng tư ở tiểu học",
+  "problem": "GV Tin học tiểu học cần thêm tình huống \"ghép mảnh thông tin\" sát với lớp mình mà không dùng chuyện thật của học sinh, không gây sợ hãi và có đáp án phân loại rõ ràng.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k13-nang-cao", "L06"],
+  "template": "Vai trò: bạn là trợ lý soạn học liệu an toàn số cho giáo viên Tin học tiểu học.\nBối cảnh: tôi dạy lớp {{lop}}. Học sinh của tôi hay chia sẻ ở: {{noi_chia_se}}. Bài học dùng ba hộp phân loại: Chia sẻ được (✓), Hỏi người lớn trước (?), Giữ riêng (ổ khóa), và ba bước phản ứng: Dừng – Không trả lời – Báo người lớn.\nNhiệm vụ: tạo {{so_tinh_huong}} bộ tình huống. Mỗi bộ gồm một nhân vật hư cấu, ba bài đăng mà mỗi bài chỉ chứa MỘT mẩu tin, và khi ghép lại thì lộ nơi hoặc giờ nhân vật có mặt; kèm hai tin nhắn: một tin từ người lạ cần từ chối và một tin từ kênh chính thức của trường là bình thường.\nRàng buộc: chỉ dùng tên trường \"Trường Minh Họa\" và tên nhân vật tưởng tượng; không dùng tên người, địa danh, số điện thoại, số nhà thật. Không mô tả bắt cóc, bạo lực hay chi tiết gây sợ hãi. Không đề xuất cho học sinh dùng AI hoặc mạng xã hội. Nếu thông tin đầu vào chưa đủ để viết sát lớp, hỏi lại.\nĐịnh dạng: (1) bảng bài đăng gồm cột bài, nội dung, mẩu tin lộ ra; (2) câu hỏi thám tử và đáp án; (3) cách sửa từng bài đăng cho an toàn; (4) đáp án hộp cho mỗi mẩu tin kèm lý do một dòng; (5) hai tin nhắn và phản ứng đúng. Dòng đầu ghi \"BẢN NHÁP – GV duyệt trước khi dùng\".",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "5", "required": true },
+    { "name": "noi_chia_se", "label": "Nơi học sinh hay chia sẻ", "example": "nhóm chat của trò chơi trực tuyến; trang cá nhân của người nhà", "required": true },
+    { "name": "so_tinh_huong", "label": "Số bộ tình huống", "example": "2", "required": true }
+  ],
+  "sampleInput": "Lớp 5; học sinh hay chia sẻ trong nhóm chat của trò chơi trực tuyến; 2 bộ tình huống.",
+  "sampleOutput": "BẢN NHÁP – GV duyệt trước khi dùng\nBộ 1 – nhân vật Bống (tưởng tượng).\n(1) Bài 1: ảnh khoe huy chương bơi, áo in \"CLB bơi Trường Minh Họa\" → lộ TRƯỜNG/CLB. Bài 2: \"Tối thứ Ba, thứ Năm mình tập lúc 6 giờ\" → lộ GIỜ. Bài 3: ảnh ly trà sữa, phía sau thấy biển tên bể bơi → lộ CHỖ.\n(2) Câu hỏi: tối thứ Năm, Bống ở đâu? Đáp án: bể bơi trong ảnh, khoảng 6 giờ.\n(3) Sửa: đăng ảnh huy chương không thấy chữ trên áo; bỏ giờ tập; chọn ảnh không có biển tên.\n(4) Tên CLB: ? (hỏi người lớn); giờ tập và nơi tập: ổ khóa (lộ lúc nào ở đâu); thành tích bơi: ✓.\n(5) Tin người lạ \"Gửi mình ảnh huy chương có tên đầy đủ nhé\": Dừng – Không trả lời – Báo người lớn. Tin từ GV chủ nhiệm qua sổ liên lạc nhắc mang đồ bơi: bình thường, đưa bố mẹ xem.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đọc từng bài đăng: mỗi bài chỉ có một mẩu tin, ba bài ghép lại mới lộ chỗ hoặc giờ",
+    "Kiểm tra không có tên người, địa danh, số nhà, số điện thoại thật",
+    "Loại bỏ chi tiết gây sợ hãi trước khi đưa cho học sinh",
+    "Đối chiếu đáp án hộp với bảng đáp án của kit-k13-nang-cao"
+  ],
+  "safeguards": [
+    "Không nhập chuyện thật, tên hay ảnh của học sinh vào công cụ AI",
+    "Học sinh không dùng AI trong bài; chỉ GV dùng để soạn tình huống",
+    "Tình huống liên quan một học sinh cụ thể phải báo BGH, không đưa vào bài học"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

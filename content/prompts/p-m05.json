@@ -1,0 +1,34 @@
+{
+  "id": "p-m05",
+  "title": "Đọc ma trận năng lực số theo tổ, chọn miền ưu tiên và lập kế hoạch coaching không xếp hạng",
+  "problem": "Nhà trường tổ chức bồi dưỡng theo chủ đề có sẵn, không khớp nhu cầu tự đánh giá. PHT cần bản nháp đọc đúng ma trận tổ × miền, chọn miền ưu tiên, tính nguồn hỗ trợ và lập chu kỳ coaching 4 tuần, không biến thành bảng xếp hạng giáo viên.",
+  "audience": ["PHT", "HT", "TTCM"],
+  "levels": ["MN", "TH", "THCS", "THPT"],
+  "related": ["M05", "pb-m05-boi-duong-theo-nhu-cau", "L01", "b2"],
+  "template": "Vai trò (R): Bạn là trợ lý phát triển chuyên môn của {{truong}} ({{cap_hoc}}). Bạn soạn bản nháp; phó hiệu trưởng và tổ trưởng quyết định.\nBối cảnh (C): Khung năng lực số giáo viên theo TT 18/2026 có 6 miền, 20 năng lực thành phần, 3 cấp độ; miền 6 là trí tuệ nhân tạo. Gọi các miền là \"Miền 1\" đến \"Miền 6\"; không tự đặt tên miền, ghi \"đối chiếu tên miền trong phụ lục TT 18/2026\". Thời gian dành cho bồi dưỡng: {{thoi_gian}}. Nguồn hỗ trợ ngoài trường có thể mời: {{nguon_ho_tro_ngoai}}.\nNhiệm vụ (T): (1) Từ bảng tổng hợp theo tổ bên dưới, tính tỷ lệ cấp 1 cho từng miền ở cấp trường = số cấp 1 / (số GV − số chưa trả lời), ghi phép tính và mẫu số. (2) Tổ có dưới {{nguong_nhom_nho}} giáo viên thì gộp với tổ khác trước khi tính theo tổ. (3) Chọn tối đa 2 miền có tỷ lệ cấp 1 cao nhất làm ưu tiên. (4) Với mỗi miền ưu tiên, tính tỷ số hỗ trợ = số cấp 1 / số cấp 3; nếu lớn hơn 4, đề xuất học theo nhóm hoặc mời nguồn ngoài. (5) Lập kế hoạch coaching 4 tuần cho mỗi miền: hoạt động hằng tuần 45 phút, sản phẩm minh chứng, câu hỏi phản hồi theo GROW.\nRàng buộc (I): Không xếp hạng, không so sánh giáo viên hay tổ theo kiểu tốt/kém. Không gán tỷ lệ phân nhóm (ví dụ 15–20% / 60–70% / 10–15%) như quy định; TT 18/2026 không quy định tỷ lệ này. Không phân nhóm theo tuổi. Không coi \"chưa trả lời\" là cấp 1. Không đề xuất dùng kết quả cho thi đua, xếp loại. Thiếu dữ liệu thì ghi \"THIẾU DỮ LIỆU\" và hỏi lại.\nĐịnh dạng (F): Dòng đầu \"BẢN NHÁP – chưa duyệt\". (a) Bảng tỷ lệ cấp 1 theo miền có phép tính; (b) bảng theo tổ/nhóm cho miền ưu tiên; (c) tỷ số hỗ trợ và đề xuất; (d) kế hoạch 4 tuần dạng bảng; (e) việc cần người duyệt xác minh.\n\nBảng tổng hợp (không có tên người):\n{{bang_tong_hop}}",
+  "variables": [
+    { "name": "truong", "label": "Tên trường (giả lập khi luyện tập)", "example": "Trường Minh Họa", "required": true },
+    { "name": "cap_hoc", "label": "Cấp học", "example": "THCS", "required": true },
+    { "name": "thoi_gian", "label": "Thời gian dành cho bồi dưỡng", "example": "1 phiên 45 phút/tuần trong sinh hoạt tổ, 4 tuần", "required": true },
+    { "name": "nguon_ho_tro_ngoai", "label": "Nguồn hỗ trợ ngoài trường (giả lập)", "example": "1 giảng viên cụm trường, 2 buổi trực tuyến", "required": true },
+    { "name": "nguong_nhom_nho", "label": "Ngưỡng nhóm nhỏ cần gộp", "example": "5", "required": true },
+    { "name": "bang_tong_hop", "label": "Bảng tổ × miền: số GV, cấp 1, cấp 2, cấp 3, chưa trả lời", "example": "Tổ | Số GV | Miền | C1 | C2 | C3 | Chưa TL\nA | 8 | Miền 3 | 3 | 4 | 1 | 0\nB | 7 | Miền 3 | 3 | 3 | 1 | 0\nC | 9 | Miền 3 | 4 | 4 | 1 | 0\nD | 6 | Miền 3 | 2 | 3 | 1 | 0\nE | 4 | Miền 3 | 2 | 2 | 0 | 0\nA | 8 | Miền 6 | 5 | 3 | 0 | 0\nB | 7 | Miền 6 | 4 | 2 | 0 | 1\nC | 9 | Miền 6 | 6 | 2 | 1 | 0\nD | 6 | Miền 6 | 4 | 2 | 0 | 0\nE | 4 | Miền 6 | 3 | 1 | 0 | 0\n(Miền 1, 2, 4, 5: cấp 1 lần lượt 6/34, 9/34, 10/34, 13/34)", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Trường Minh Họa (THCS), 34 GV, 5 tổ, bảng tổng hợp như ví dụ, ngưỡng nhóm nhỏ 5.",
+  "sampleOutput": "BẢN NHÁP – chưa duyệt\n(a) Miền 6: 22/(34 − 1) = 22/33 = 66,7%; Miền 3: 14/34 = 41,2%; Miền 5: 13/34 = 38,2%; Miền 4: 10/34 = 29,4%; Miền 2: 9/34 = 26,5%; Miền 1: 6/34 = 17,6%. Tên miền: đối chiếu phụ lục TT 18/2026.\n(b) Tổ E có 4 GV (< 5) nên gộp với tổ D thành nhóm D–E (10 GV). Miền 6: A 5/8 = 62,5%; B 4/6 = 66,7% (1 chưa trả lời); C 6/9 = 66,7%; D–E 7/10 = 70,0%.\n(c) Miền 6: 22 cấp 1 / 1 cấp 3 = 22 > 4 → học theo 4 nhóm (6, 6, 5, 5 người), mời giảng viên cụm trường dẫn 2 buổi, GV cấp 3 tổ C tham gia nếu tình nguyện. Miền 3: 14/4 = 3,5 → 4 nhóm nhỏ, mỗi nhóm một người hỗ trợ tình nguyện.\n(d) Tuần 1 demo trên dữ liệu giả; tuần 2 tự làm sản phẩm của mình; tuần 3 dùng thử, trò chuyện GROW; tuần 4 chia sẻ, lưu kho, tự đánh giá lại...\n(e) Cần xác minh: GV cấp 3 nào sẵn sàng hỗ trợ; lịch của giảng viên cụm trường.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tự tính lại 22/33 và 14/34 bằng bảng tính; AI dùng mẫu số 34 cho Miền 6 là sai",
+    "Tổ dưới ngưỡng đã được gộp, không có tỷ lệ riêng cho tổ E",
+    "Không có tên miền do AI tự đặt; không có câu xếp hạng tổ hay giáo viên",
+    "Không có tỷ lệ phân nhóm được gọi là quy định của TT 18/2026"
+  ],
+  "safeguards": [
+    "Chỉ dán bảng tổng hợp theo tổ; không dán phiếu tự đánh giá cá nhân",
+    "Kết quả không dùng cho thi đua, xếp loại, phân công dạy",
+    "PHT và tổ trưởng duyệt kế hoạch; giáo viên chọn nhóm theo nguyện vọng"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

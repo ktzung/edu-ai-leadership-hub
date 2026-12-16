@@ -1,0 +1,33 @@
+{
+  "id": "p-k11-nc",
+  "title": "Soạn thẻ trục thời gian và câu phân loại sự kiện – phỏng đoán từ danh sách đã kiểm SGK (Lịch sử lớp 5)",
+  "problem": "GV muốn có nhanh bộ thẻ sự kiện, câu đổi thế kỷ và câu phân loại cho HS, nhưng AI có thể đổi mốc, thêm chi tiết hoặc số liệu không có trong SGK.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k11-nang-cao", "L14", "b7"],
+  "template": "Vai trò: bạn là trợ lý soạn học liệu Lịch sử tiểu học, chỉ làm việc trên nguồn GV cung cấp.\nBối cảnh: lớp {{lop}}, bộ sách {{bo_sach}}. GV đã tự kiểm từng sự kiện dưới đây trong SGK và ghi trang.\nNhiệm vụ: (1) viết thẻ sự kiện cho từng mốc (mốc, sự kiện ≤ 15 từ, thế kỷ, dòng nguồn giữ nguyên trang GV ghi); (2) viết 4 câu tính khoảng cách thời gian giữa các mốc, có đáp án và phép tính; (3) viết {{so_cau_phan_loai}} câu để HS phân loại thành sự kiện, lời giải thích hoặc phỏng đoán, có đáp án và lý do; (4) viết 1 câu nháp có lỗi mốc có chủ đích, ghi rõ \"CÂU SAI ĐỂ HS BẮT\" và đáp án sửa.\nĐầu vào và ràng buộc: chỉ dùng các sự kiện sau, không thêm sự kiện, chi tiết, số liệu, lời nói nhân vật hay ảnh: {{danh_sach_su_kien}}. Câu phỏng đoán phải có dấu hiệu rõ (\"có lẽ\", \"chắc hẳn\", \"nếu… thì…\") và không bị trình bày như sự thật. Bám yêu cầu cần đạt GV dán, không tự đặt mã: {{yeu_cau_can_dat}}. Nếu một sự kiện thiếu năm hoặc trang SGK, ghi \"THIẾU NGUỒN\" thay vì tự điền.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – GV đối chiếu SGK từng dòng\"; bốn bảng theo thứ tự nhiệm vụ; cuối cùng liệt kê mọi năm, ngày xuất hiện trong bản nháp để GV đánh dấu ✓.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "5A (lớp giả lập)", "required": true },
+    { "name": "bo_sach", "label": "Bộ sách giáo khoa trường dùng", "example": "[tên bộ sách Lịch sử và Địa lý 5 trường đang dùng]", "required": true },
+    { "name": "so_cau_phan_loai", "label": "Số câu phân loại", "example": "5", "required": true },
+    { "name": "danh_sach_su_kien", "label": "Danh sách sự kiện GV đã kiểm (mốc – sự kiện – trang SGK)", "example": "938 – Ngô Quyền đánh thắng quân Nam Hán trên sông Bạch Đằng – tr. …\n1010 – Lý Thái Tổ dời đô từ Hoa Lư về Đại La, đổi tên Thăng Long – tr. …\n2/9/1945 – Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập – tr. …\n7/5/1954 – Chiến thắng Điện Biên Phủ – tr. …\n30/4/1975 – Giải phóng miền Nam, thống nhất đất nước – tr. …", "required": true, "multiline": true },
+    { "name": "yeu_cau_can_dat", "label": "Yêu cầu cần đạt (chép nguyên văn từ chương trình)", "example": "[GV dán nguyên văn yêu cầu cần đạt môn Lịch sử và Địa lý lớp 5]", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 5A; bộ sách trường dùng; 5 câu phân loại; 5 sự kiện như ví dụ (trang SGK để trống chờ GV điền); yêu cầu cần đạt GV đã dán.",
+  "sampleOutput": "BẢN NHÁP – GV đối chiếu SGK từng dòng\n(1) Thẻ: 938 | Ngô Quyền đánh thắng quân Nam Hán trên sông Bạch Đằng | thế kỷ X | Nguồn: SGK tr. … (THIẾU NGUỒN – GV điền trang)\n1010 | Dời đô từ Hoa Lư về Đại La, đổi tên Thăng Long | thế kỷ XI | Nguồn: SGK tr. … ...\n(2) 1010 − 938 = 72 năm; 1954 − 1945 = 9 năm; 1975 − 1954 = 21 năm; 1975 − 938 = 1037 năm.\n(3) 'Có lẽ trận Bạch Đằng diễn ra vào một ngày mưa.' → Phỏng đoán (có 'có lẽ', không nguồn). ...\n(4) CÂU SAI ĐỂ HS BẮT: 'Chiến thắng Điện Biên Phủ năm 1945.' → Sửa: ngày 7/5/1954.\nCác mốc cần đánh dấu ✓: 938, 1010, 2/9/1945, 7/5/1954, 30/4/1975.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đối chiếu từng năm, ngày, tên người, địa danh với SGK và đánh dấu ✓",
+    "Xóa mọi chi tiết không có trong danh sách GV đưa (số quân, lời nói, ảnh)",
+    "Tự tính lại thế kỷ và các phép trừ khoảng cách thời gian",
+    "Câu sai có chủ đích được ghi rõ, không lẫn vào thẻ chính"
+  ],
+  "safeguards": [
+    "Nguồn kiểm chứng là SGK và tài liệu chính thống, không hỏi lại chính công cụ AI",
+    "Không dùng ảnh lịch sử không rõ nguồn hoặc quyền sử dụng",
+    "HS không dùng AI; GV soạn nháp và kiểm tra"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

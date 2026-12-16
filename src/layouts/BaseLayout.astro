@@ -12,15 +12,15 @@ interface Props {
 const { title, description = 'Hệ sinh thái bồi dưỡng chuyển đổi số và AI cho cán bộ quản lý, giáo viên các cấp học.', breadcrumb = [], section = '' } = Astro.props;
 
 const NAV = [
-  { key: 'academy', label: 'Management Academy', href: '/academy', hint: '8 buổi, nghiệp vụ quản trị' },
-  { key: 'management', label: 'Nghiệp vụ', href: '/management', hint: '20 việc quản trị thực tế' },
-  { key: 'teaching', label: 'Teaching Studio', href: '/teaching', hint: 'bài dạy theo cấp, môn' },
-  { key: 'leadership', label: 'Leadership Academy', href: '/leadership', hint: 'hướng dẫn, dự giờ, nhân rộng' },
-  { key: 'lab', label: 'AI Lab & Agent Studio', href: '/lab', hint: 'lab, prompt, skill' },
-  { key: 'resources', label: 'Resource Center', href: '/resources', hint: 'tài nguyên, văn bản' },
-  { key: 'portfolio', label: 'Evidence & Portfolio', href: '/portfolio', hint: 'P1–P7, rubric' },
+  { key: 'academy', label: 'Chương trình 8 buổi', href: '/academy', hint: 'Lộ trình 4 ngày, 8 buổi học' },
+  { key: 'management', label: '20 việc quản trị', href: '/management', hint: 'Quy trình chuẩn và biểu mẫu thực tế' },
+  { key: 'teaching', label: 'Bài dạy theo cấp & môn', href: '/teaching', hint: 'Thiết kế bài dạy theo cấp, lớp, môn' },
+  { key: 'leadership', label: 'Dẫn dắt & Bồi dưỡng GV', href: '/leadership', hint: 'Hướng dẫn đồng nghiệp, dự giờ, nhân rộng' },
+  { key: 'lab', label: 'Phòng thực hành số & AI', href: '/lab', hint: 'Thực hành trực tiếp trên trình duyệt' },
+  { key: 'resources', label: 'Tài nguyên & Văn bản', href: '/resources', hint: 'Kho văn bản pháp lý, từ điển thuật ngữ' },
+  { key: 'portfolio', label: 'Hồ sơ sản phẩm (P1–P7)', href: '/portfolio', hint: 'Danh mục 7 sản phẩm và tiêu chí đánh giá' },
 ];
-const pageTitle = title === 'EDU AI Leadership Hub' ? title : `${title} · EDU AI Leadership Hub`;
+const pageTitle = title === 'Cổng Bồi dưỡng CĐS & AI Giáo dục' ? title : `${title} · Cổng Bồi dưỡng CĐS & AI`;
 ---
 <!doctype html>
 <html lang="vi">
@@ -42,7 +42,7 @@ const pageTitle = title === 'EDU AI Leadership Hub' ? title : `${title} · EDU A
     <a class="skip" href="#main">Bỏ qua, đến nội dung chính</a>
     <header class="site-header">
       <div class="bar">
-        <a class="brand" href={u('/')}>EDU AI Leadership Hub<small>CĐS và AI cho CBQL, GV các cấp · bản tự học</small></a>
+        <a class="brand" href={u('/')}>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục<small>Học liệu tự học dành cho Cán bộ quản lý và Giáo viên các cấp</small></a>
         <form class="search-form" role="search" action={u('/search')} method="get">
           <label class="sr-only" for="q-top">Tìm kiếm</label>
           <input id="q-top" type="search" name="q" placeholder="Tìm việc cần làm, có hoặc không dấu" autocomplete="off" />
@@ -56,7 +56,7 @@ const pageTitle = title === 'EDU AI Leadership Hub' ? title : `${title} · EDU A
       </div>
       <nav class="nav" aria-label="Không gian chính">
         <details open>
-          <summary>Menu</summary>
+          <summary>Danh mục trang</summary>
           <ul>
             {NAV.map((n) => (
               <li><a href={u(n.href)} title={n.hint} aria-current={section === n.key ? 'page' : undefined}>{n.label}</a></li>

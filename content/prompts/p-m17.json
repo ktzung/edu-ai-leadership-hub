@@ -1,0 +1,33 @@
+{
+  "id": "p-m17",
+  "title": "Đối chiếu suất ăn bán trú trong tuần, chỉ ra số thiếu và chênh lệch",
+  "problem": "Người phụ trách bán trú cần bản nháp nhận xét đối chiếu tuần từ bảng số lượng suất ăn mà không để AI đoán số của lớp chưa báo, không tư vấn dinh dưỡng hay y khoa và không xử lý dữ liệu sức khỏe của từng trẻ.",
+  "audience": ["PHT", "HT", "NV"],
+  "levels": ["MN", "TH", "THCS", "THPT"],
+  "related": ["M17", "pb-m17-suat-an-ban-tru", "L04", "b3"],
+  "template": "Vai trò: bạn là trợ lý của người phụ trách bán trú, chỉ làm việc với số lượng tổng hợp.\nBối cảnh: {{truong}} tổ chức bán trú cho các lớp/nhóm: {{danh_sach_lop}}. Tuần cần đối chiếu: {{tuan}}. Mỗi ngày giáo viên báo số trẻ có mặt; người phụ trách chốt số gửi bếp; bếp ghi số suất đã chia. Suất người lớn mỗi ngày: {{suat_nguoi_lon}}.\nNhiệm vụ: từ bảng bên dưới, (a) tính tổng suất trẻ từng ngày và cả tuần; (b) tính tổng chốt = suất trẻ + suất người lớn; (c) so với cột bếp đã chia, tính chênh lệch = bếp chia − tổng chốt; (d) tính tỷ lệ có mặt bán trú = tổng suất trẻ / (tổng số đăng ký × số ngày có dữ liệu), ghi mẫu số; (e) liệt kê ngày/lớp thiếu số, dòng có số có mặt lớn hơn số đăng ký, dòng trùng.\nRàng buộc: không đoán số của lớp chưa báo và không coi là 0; ghi \"thiếu dữ liệu\". Không tư vấn thực đơn, khẩu phần, dinh dưỡng, dị ứng hay bệnh; nếu bảng có thông tin sức khỏe hoặc tên trẻ, dừng lại và nhắc người dùng xóa trước khi tiếp tục. Không nhận xét, xếp loại giáo viên hay bếp. Không gửi thông báo.\nĐịnh dạng: dòng đầu ghi \"BẢN NHÁP – chưa duyệt\"; (1) bảng theo ngày: suất trẻ, người lớn, tổng chốt, bếp chia, chênh lệch; (2) tỷ lệ có mặt có mẫu số; (3) danh sách điểm cần giải trình, mỗi điểm ghi vai trò cần xác nhận; (4) nhận xét nháp khoảng 80 từ.\n\nBảng dữ liệu:\n{{bang_du_lieu}}",
+  "variables": [
+    { "name": "truong", "label": "Tên trường (giả lập khi luyện tập)", "example": "Trường Minh Họa", "required": true },
+    { "name": "danh_sach_lop", "label": "Danh sách lớp/nhóm và số đăng ký bán trú", "example": "NT1 (20), MGB1 (28), MGB2 (27), MGN1 (30), MGL1 (32), MGL2 (31) – tổng 168", "required": true },
+    { "name": "tuan", "label": "Tuần", "example": "14–18/12/2026 (5 ngày)", "required": true },
+    { "name": "suat_nguoi_lon", "label": "Số suất người lớn đăng ký mỗi ngày", "example": "14", "required": true },
+    { "name": "bang_du_lieu", "label": "Bảng tổng hợp theo ngày (không có tên trẻ, không có thông tin sức khỏe)", "example": "Ngày | Suất trẻ đã chốt | Bếp đã chia\nThứ Hai 14/12 | 163 | 177\nThứ Ba 15/12 | 160 | 174\nThứ Tư 16/12 | 157 | 171\nThứ Năm 17/12 | 160 | 174\nThứ Sáu 18/12 | 163 | 179", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Trường Minh Họa, 6 lớp mầm non tổng đăng ký 168, tuần 14–18/12/2026, 14 suất người lớn mỗi ngày; bảng như ví dụ.",
+  "sampleOutput": "BẢN NHÁP – chưa duyệt\n(1) Thứ Hai: 163 + 14 = 177, bếp 177, chênh 0. Thứ Ba: 160 + 14 = 174, bếp 174, chênh 0. Thứ Tư: 157 + 14 = 171, bếp 171, chênh 0. Thứ Năm: 160 + 14 = 174, bếp 174, chênh 0. Thứ Sáu: 163 + 14 = 177, bếp 179, chênh +2. Cộng tuần: suất trẻ 803, người lớn 70, tổng chốt 873, bếp chia 875, chênh +2.\n(2) Tỷ lệ có mặt bán trú = 803/(168 × 5) = 803/840 = 95,6%.\n(3) Cần giải trình: 2 suất chênh ngày thứ Sáu (bếp trưởng nêu lý do, người phụ trách bán trú xác nhận). Không có ngày thiếu số trong bảng.\n(4) Tuần 14–18/12 số suất chốt khớp số bếp chia ở 4/5 ngày. Thứ Sáu bếp chia nhiều hơn 2 suất so với số chốt, cần ghi lý do trước khi kế toán đối chiếu. Tỷ lệ có mặt bán trú tuần là 95,6% trên 840 lượt đăng ký...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tự cộng lại 803 và 873 bằng bảng tính; nếu AI ra số khác, không dùng bản nháp",
+    "Kiểm tra mẫu số tỷ lệ có mặt là 168 × số ngày có dữ liệu, không phải số ngày trong tuần khi có ngày thiếu",
+    "Đọc bản nháp: không có lời khuyên thực đơn, dinh dưỡng, dị ứng hay bệnh",
+    "Không có câu nhận xét cá nhân giáo viên hay bếp; dòng đầu có nhãn BẢN NHÁP"
+  ],
+  "safeguards": [
+    "Chỉ dán bảng số lượng tổng hợp theo ngày; không dán tên trẻ, danh sách dị ứng, kết quả cân đo hay ảnh",
+    "Không yêu cầu AI tính khẩu phần, xây thực đơn bệnh lý hay đưa lời khuyên y khoa; việc này thuộc người có chuyên môn",
+    "Không để AI gửi kết quả cho bếp, kế toán hay phụ huynh; người phụ trách duyệt rồi mới dùng"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

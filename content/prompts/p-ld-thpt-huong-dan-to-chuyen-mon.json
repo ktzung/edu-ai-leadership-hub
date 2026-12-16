@@ -1,0 +1,33 @@
+{
+  "id": "p-ld-thpt-huong-dan-to-chuyen-mon",
+  "title": "Nháp bảng mức dùng AI, tiêu chí trích nguồn và câu hỏi vấn đáp cho dự án (THPT)",
+  "problem": "TTCM THPT cần nháp nhanh quy định dùng AI theo giai đoạn của một dự án, tiêu chí trích nguồn và câu hỏi vấn đáp dựa trên bằng chứng quá trình, để tổ thảo luận và chốt. AI không được kết luận gian lận, không chấm, không đặt hình thức xử lý.",
+  "audience": ["TTCM", "GV", "PHT"],
+  "levels": ["THPT"],
+  "related": ["ld-thpt-huong-dan-to-chuyen-mon", "L08", "L10", "b7"],
+  "template": "Bạn là trợ lý chuyên môn hỗ trợ tổ trưởng chuyên môn THPT xây dựng quy định liêm chính cho một dự án học tập.\nBối cảnh: môn {{mon_hoc}}, lớp {{lop}}. Đề tài dự án: {{de_tai_du_an}}. Tổ dự kiến mức dùng AI: {{muc_ai_cho_phep}} (mức 0 không dùng; mức 1 gợi ý ý tưởng, sửa chính tả, có khai báo; mức 2 AI là một bước trong quy trình, khai báo kèm câu lệnh và tự kiểm).\nNhiệm vụ: (1) lập bảng các giai đoạn dự án với mức AI, việc học sinh được làm, sản phẩm nộp kèm; (2) viết mẫu khai báo dùng AI cho học sinh; (3) đề xuất tiêu chí rubric \"trích nguồn\" 4 mức (0–3); (4) đề xuất 5 câu hỏi vấn đáp 5 phút dựa trên quá trình làm, không hỏi mẹo; (5) với danh sách nguồn đã duyệt bên dưới, gợi ý cách học sinh ghi nguồn để người khác mở lại được.\nRàng buộc: chỉ dùng nguồn trong danh sách; nếu cần thông tin ngoài danh sách, ghi \"chưa đủ căn cứ\"; không bịa tên tài liệu, số liệu, văn bản; không kết luận học sinh gian lận; không đề xuất hình thức xử lý (do quy chế trường quyết định); không dựa vào công cụ phát hiện AI; không yêu cầu dữ liệu cá nhân của học sinh hay người được phỏng vấn.\nĐịnh dạng: dòng đầu \"NHÁP – tổ thảo luận và người có thẩm quyền duyệt\"; bảng giai đoạn; mẫu khai báo dạng bảng; rubric 4 mức; danh sách câu hỏi vấn đáp; cách ghi nguồn; cuối cùng 3 điểm tổ cần tự kiểm.\n\nNguồn đã duyệt:\n{{nguon_da_duyet}}",
+  "variables": [
+    { "name": "mon_hoc", "label": "Môn học", "example": "Địa lý (kết hợp Giáo dục địa phương)", "required": true },
+    { "name": "lop", "label": "Lớp", "example": "11", "required": true },
+    { "name": "de_tai_du_an", "label": "Đề tài dự án", "example": "Rác thải nhựa ở chợ xã Minh Họa (xã tưởng tượng, dữ liệu giả lập)", "required": true },
+    { "name": "muc_ai_cho_phep", "label": "Mức AI tổ dự kiến cho từng giai đoạn", "example": "Chọn câu hỏi: 1; thu số liệu: 0; đọc tài liệu: 2; viết báo cáo: 1; trình bày: 0", "required": true, "multiline": true },
+    { "name": "nguon_da_duyet", "label": "Danh sách nguồn đã duyệt", "example": "1. SGK Địa lý 11 (GV kiểm tra trang trong SGK).\n2. Báo cáo xã Minh Họa về rác thải (tài liệu giả lập do GV phát).\n3. Bảng đếm sạp do nhóm tự thu, có ngày.", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Địa lý lớp 11, dự án rác thải nhựa ở chợ xã Minh Họa; mức AI và 3 nguồn như ví dụ.",
+  "sampleOutput": "NHÁP – tổ thảo luận và người có thẩm quyền duyệt\nGiai đoạn | Mức | Được làm | Nộp kèm\nChọn câu hỏi | 1 | Nhờ AI gợi ý câu hỏi, nhóm chọn và sửa | Câu hỏi đã chọn, lý do\nThu số liệu | 0 | Tự đếm sạp theo phiếu, không ghi tên người bán | Bảng đếm gốc có ngày\nĐọc tài liệu | 2 | Nhờ AI tóm tắt nguồn 2, đối chiếu bản gốc | Câu lệnh, trang đã đối chiếu\nViết báo cáo | 1 | Sửa chính tả, gợi ý dàn ý | Khai báo, bản nháp có ngày\nTrình bày | 0 | Tự trình bày | —\nRubric trích nguồn: 0 – ghi \"theo mạng\" hoặc AI làm nguồn; 1 – có nguồn nhưng không mở lại được; 2 – mọi nguồn mở được, nhận định không nguồn ghi \"chưa đủ căn cứ\"; 3 – như mức 2 và tự kiểm nguồn của nhóm bạn.\nVấn đáp: (1) Nhóm đếm sạp vào lúc nào, cách đếm ra sao? (2) Trang nào của nguồn 2 nói về điều này? (3) Đếm vào buổi chiều có thể khác thế nào? (4) Phần nào AI tóm tắt chưa đúng bản gốc? (5) Nếu làm lại, nhóm đổi bước nào?\nThông tin về tỷ lệ rác nhựa toàn tỉnh: chưa đủ căn cứ (không có trong nguồn đã duyệt).\nTổ tự kiểm: mức AI khớp quy chế trường; câu hỏi vấn đáp không gài bẫy; không có ô ghi dữ liệu cá nhân.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Mọi nguồn trong đầu ra phải nằm trong danh sách nguồn đã duyệt; nguồn lạ thì xóa",
+    "Thông tin ngoài nguồn phải ghi \"chưa đủ căn cứ\"",
+    "Không có câu nào kết luận gian lận hay đề xuất hình thức xử lý",
+    "Bảng mức AI được tổ thảo luận, đối chiếu quy chế trường trước khi phổ biến cho học sinh"
+  ],
+  "safeguards": [
+    "Không nhập tên học sinh, bài làm có định danh, đề chưa thi vào công cụ AI công cộng",
+    "Không dùng kết quả công cụ phát hiện AI làm căn cứ; nghi vấn xử lý bằng nhật ký, bản nháp, vấn đáp theo quy chế trường",
+    "Quy định chỉ có hiệu lực sau khi tổ thống nhất và người có thẩm quyền duyệt, ký"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

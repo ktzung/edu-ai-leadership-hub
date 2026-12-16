@@ -20,7 +20,7 @@ test.describe('Trang chủ và hành trình chọn vai trò', () => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Bỏ qua, xem tất cả' }).click();
     await expect(page.locator('#recs')).toContainText('Đã bỏ qua khảo sát');
-    await expect(page.getByRole('link', { name: 'Teaching Studio' }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Bài dạy theo cấp & môn' }).first()).toBeVisible();
   });
 });
 

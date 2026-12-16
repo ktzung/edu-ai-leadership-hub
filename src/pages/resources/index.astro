@@ -13,8 +13,8 @@ const TYPE: Record<string, string> = { dataset: 'Dữ liệu mẫu', template: '
 const legalCount = (await getCollection('legal')).length;
 const glossaryCount = (await getCollection('glossary')).length;
 ---
-<BaseLayout title="Resource Center" section="resources" breadcrumb={[{ label: 'Resource Center' }]}>
-  <h1>Resource Center</h1>
+<BaseLayout title="Tài nguyên & Văn bản" section="resources" breadcrumb={[{ label: 'Tài nguyên & Văn bản' }]}>
+  <h1>Tài nguyên &amp; Kho văn bản pháp quy</h1>
   <p class="lead">Mọi tài nguyên tải được, có định dạng, kích thước, quyền sử dụng, nguồn, phiên bản và ngày cập nhật. Dữ liệu mẫu là hư cấu.</p>
   <div class="grid">
     <a class="card" href={u('/legal')}><h2 style="font-size:1.1rem">Kho văn bản pháp quy</h2><p>{legalCount} văn bản, có tình trạng hiệu lực và mức kiểm.</p></a>

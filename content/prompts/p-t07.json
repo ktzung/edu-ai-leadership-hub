@@ -1,0 +1,32 @@
+{
+  "id": "p-t07",
+  "title": "Gợi ý storyboard slide nhìn để hiểu: mỗi khung một ý, hình trung tâm, chữ ngắn, lời GV ở ghi chú",
+  "problem": "GV cần khung storyboard cho bộ học liệu trước khi dựng slide trên Canva, Gamma hoặc PowerPoint; bản nháp AI thường nhồi chữ, đề xuất ảnh giả sự kiện hoặc hình sai kiến thức.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["MN", "TH", "THCS", "THPT"],
+  "related": ["tool-t07-canva-gamma-powerpoint", "L07", "L14", "b6"],
+  "template": "Vai trò: bạn là trợ lý thiết kế học liệu cho giáo viên {{lop_hoac_do_tuoi}}; giáo viên tự kiểm kiến thức với SGK và chịu trách nhiệm nội dung.\nBối cảnh: giáo viên chuẩn bị bộ học liệu chủ đề \"{{chu_de}}\" gồm slide trình chiếu và thẻ in. Ý học sinh cần đạt: {{y_can_dat}}.\nNhiệm vụ: đề xuất storyboard đúng {{so_khung}} khung theo nguyên tắc slide nhìn để hiểu.\nRàng buộc: (a) mỗi khung đúng một ý chính; (b) mỗi khung mô tả một hình trung tâm có thể tự vẽ hoặc chụp vật thật, nêu chi tiết hình phải đúng kiến thức; (c) chữ trên slide không quá 8 từ; (d) lời giảng, câu hỏi gợi mở để ở cột ghi chú người trình bày; (e) không đề xuất ảnh mô tả người, trường, sự kiện có thật, không đề xuất bài hát hay nhân vật có bản quyền; (f) khung cuối là hoạt động kiểm tra dùng được với thẻ in; (g) chỗ nào không chắc kiến thức, ghi \"GV KIỂM TRA SGK\".\nĐịnh dạng: bảng Khung | Ý chính | Hình trung tâm | Chữ trên slide | Ghi chú người trình bày; sau bảng, 1 dòng gợi ý nội dung 4 thẻ in.",
+  "variables": [
+    { "name": "lop_hoac_do_tuoi", "label": "Lớp hoặc độ tuổi", "example": "lớp 3", "required": true },
+    { "name": "chu_de", "label": "Chủ đề", "example": "Vòng đời của bướm", "required": true },
+    { "name": "y_can_dat", "label": "Ý học sinh cần đạt", "example": "kể đúng thứ tự 4 giai đoạn trứng, sâu, nhộng, bướm", "required": true, "multiline": true },
+    { "name": "so_khung", "label": "Số khung", "example": "6", "required": true }
+  ],
+  "sampleInput": "Lớp 3; chủ đề Vòng đời của bướm; ý cần đạt: kể đúng thứ tự 4 giai đoạn; 6 khung.",
+  "sampleOutput": "| 1 | Bướm đẻ trứng trên lá | Lá xanh có vài quả trứng nhỏ | Trứng | \"Các con thấy những chấm nhỏ trên lá không?\" |\n| 2 | Trứng nở thành sâu, sâu ăn lá | Sâu trên lá bị ăn khuyết | Sâu ăn lá | \"Lá bị khuyết là do đâu?\" |\n| 3 | Sâu thành nhộng | Nhộng treo dưới cành | Nhộng | \"Lúc này nhộng không ăn.\" (GV KIỂM TRA SGK) |\n| 4 | Bướm chui ra | Bướm 6 chân, 4 cánh bên vỏ nhộng | Bướm | \"Đếm số chân của bướm.\" |\n| 5 | Bốn giai đoạn thành vòng | Sơ đồ vòng 4 ô có mũi tên | Trứng → Sâu → Nhộng → Bướm | Chỉ theo mũi tên |\n| 6 | Kiểm tra | 4 thẻ xáo trộn | Xếp đúng thứ tự | Đáp án: Trứng, Sâu, Nhộng, Bướm |\nThẻ in: 4 thẻ, mỗi thẻ một hình và một từ.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Mỗi khung chỉ một ý; khung nào có chữ 'và' nối hai ý thì tách hoặc bỏ",
+    "Đối chiếu từng chi tiết hình với SGK (số chân, số cánh, thứ tự giai đoạn)",
+    "Không có đề xuất ảnh người, trường, sự kiện thật hay bài hát thương mại",
+    "Mọi dòng 'GV KIỂM TRA SGK' đã được kiểm và xóa nhãn"
+  ],
+  "safeguards": [
+    "Không đưa ảnh, tên học sinh vào câu lệnh",
+    "Ảnh do AI tạo chỉ dùng cho hình minh họa chung, có nhãn; không dùng ảnh giả sự kiện",
+    "Storyboard là gợi ý; GV quyết định nội dung và ghi nhãn sản phẩm có AI hỗ trợ"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

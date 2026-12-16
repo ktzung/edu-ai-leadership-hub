@@ -22,8 +22,8 @@ const items = catalog.flatMap((c) => {
 const subjects = [...new Set(catalog.map((c) => c.data.subject))];
 const grades = [...new Set(catalog.flatMap((c) => c.data.grades))];
 ---
-<BaseLayout title="Teaching Studio" section="teaching" breadcrumb={[{ label: 'Teaching Studio' }]}>
-  <h1>Teaching Studio</h1>
+<BaseLayout title="Bài dạy theo cấp & môn" section="teaching" breadcrumb={[{ label: 'Bài dạy theo cấp & môn' }]}>
+  <h1>Bài dạy theo cấp học và môn học</h1>
   <p class="lead">Kho bài dạy theo cấp → lớp → môn/hoạt động → chủ đề → vấn đề sư phạm → sản phẩm. Mỗi môn có hai kit thật sự khác nhau (cơ bản, nâng cao), có 4C, phiếu, mô phỏng hoặc đồ dùng, phương án không màn hình và hướng dẫn tập huấn lại.</p>
   <p class="note" role="note">Mầm non tổ chức theo lĩnh vực phát triển và độ tuổi, không theo môn phổ thông; hoạt động làm bằng tay là chính, công nghệ hỗ trợ giáo viên chuẩn bị. Danh mục lớp/môn theo Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025); giáo viên đối chiếu yêu cầu cần đạt trước khi dùng.</p>
   <p><strong>{kits.length}/{catalog.length * 2}</strong> kit đã có bài đầy đủ.</p>

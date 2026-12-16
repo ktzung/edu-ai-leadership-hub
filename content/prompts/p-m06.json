@@ -1,0 +1,87 @@
+{
+  "id": "p-m06",
+  "title": "Rà kế hoạch bài dạy có AI hỗ trợ theo yêu cầu cần đạt và gợi ý câu hỏi phản hồi cho giáo viên",
+  "problem": "Tổ trưởng nhận nhiều kế hoạch bài dạy giống nhau do chép bản nháp AI, hoạt động không gắn yêu cầu cần đạt, nguồn chưa kiểm. Cần bản nháp rà soát giúp trao đổi với giáo viên, không chấm điểm và không kết luận giáo án do AI viết.",
+  "audience": [
+    "TTCM",
+    "PHT",
+    "GV"
+  ],
+  "levels": [
+    "MN",
+    "TH",
+    "THCS",
+    "THPT"
+  ],
+  "related": [
+    "M06",
+    "pb-m06-giao-an-ai-co-dieu-chinh",
+    "L07",
+    "b6"
+  ],
+  "template": "Vai trò (R): Bạn là trợ lý của tổ trưởng chuyên môn {{to}} tại {{truong}}. Bạn giúp rà soát để trao đổi với giáo viên, không chấm điểm, không xếp loại.\nBối cảnh (C): Kế hoạch bài dạy môn {{mon}}, lớp {{lop}}. Yêu cầu cần đạt do giáo viên chép từ chương trình (đã đối chiếu Chương trình GDPT 2018 hoặc Chương trình GDMN): {{yeu_cau_can_dat}}. Đặc điểm lớp (không có tên học sinh): {{dac_diem_lop}}.\nNhiệm vụ (T): (1) Lập bảng hoạt động → yêu cầu cần đạt mà hoạt động hướng tới → sản phẩm/bằng chứng học sinh; ghi \"chưa gắn\" nếu không thấy. (2) Chỉ ra yêu cầu cần đạt nào chưa có bằng chứng học sinh. (3) Chỉ ra phần nào còn chung chung, chưa điều chỉnh theo đặc điểm lớp đã nêu. (4) Liệt kê mọi nguồn học liệu được nhắc trong kế hoạch, mỗi nguồn ghi \"GV cần mở kiểm\"; không tự khẳng định nguồn có thật. (5) Kiểm có phương án khi không có thiết bị và có dòng khai báo phần AI hỗ trợ không. (6) Gợi ý 3 câu hỏi phản hồi theo dạng Ghi nhận – Câu hỏi – Đề xuất thử.\nRàng buộc (I): Không viết lại toàn bộ kế hoạch. Không chấm điểm, không xếp loại, không so sánh với giáo viên khác. Không kết luận kế hoạch \"do AI viết\". Không tự thêm hay sửa yêu cầu cần đạt; nếu yêu cầu cần đạt có vẻ không thuộc lớp này, ghi \"cần đối chiếu chương trình\". Nếu kế hoạch có tên hoặc thông tin cá nhân học sinh, dừng và nhắc xóa trước khi rà.\nĐịnh dạng (F): Dòng đầu \"BẢN NHÁP RÀ SOÁT – để trao đổi, không phải đánh giá\". Bảng (1); danh sách (2)–(5); 3 câu phản hồi (6); cuối cùng xếp một nhóm: Chờ kiểm / Dừng – sửa trước khi dùng / Bổ sung / Dùng được, kèm lý do.\n\nKế hoạch bài dạy (đã bỏ thông tin cá nhân):\n{{ke_hoach_bai_day}}",
+  "variables": [
+    {
+      "name": "truong",
+      "label": "Tên trường (giả lập khi luyện tập)",
+      "example": "Trường Minh Họa",
+      "required": true
+    },
+    {
+      "name": "to",
+      "label": "Tổ chuyên môn",
+      "example": "Tổ C",
+      "required": true
+    },
+    {
+      "name": "mon",
+      "label": "Môn",
+      "example": "Toán",
+      "required": true
+    },
+    {
+      "name": "lop",
+      "label": "Lớp",
+      "example": "Lớp 7 (lớp L2)",
+      "required": true
+    },
+    {
+      "name": "yeu_cau_can_dat",
+      "label": "Yêu cầu cần đạt GV chép từ chương trình",
+      "example": "(GV dán nguyên văn yêu cầu cần đạt từ chương trình môn Toán lớp 7 cho bài này. Khi luyện tập, dùng hai câu giả lập do nhóm biên soạn đặt, không phải trích chương trình: YCCĐ1 – thu thập và phân loại dữ liệu; YCCĐ2 – biểu diễn dữ liệu bằng bảng, biểu đồ)",
+      "required": true,
+      "multiline": true
+    },
+    {
+      "name": "dac_diem_lop",
+      "label": "Đặc điểm lớp (không tên học sinh)",
+      "example": "38 học sinh; khoảng 6 em cần hỗ trợ đọc bảng số liệu; phòng có 1 máy chiếu, không có máy tính cho học sinh",
+      "required": true,
+      "multiline": true
+    },
+    {
+      "name": "ke_hoach_bai_day",
+      "label": "Nội dung kế hoạch bài dạy (đã bỏ thông tin cá nhân)",
+      "example": "HĐ1 Khởi động (5'): xem video về dữ liệu.\nHĐ2 Hình thành kiến thức (15'): GV giảng khái niệm dữ liệu, chiếu ví dụ.\nHĐ3 Luyện tập (15'): học sinh làm bài 1–4 trên máy tính.\nHĐ4 Vận dụng (10'): học sinh tìm hiểu dữ liệu thực tế ở nhà.\nTài liệu tham khảo: \"Thống kê vui cho học sinh\" (2021).\n(Không có dòng khai báo AI, không có phương án không thiết bị.)",
+      "required": true,
+      "multiline": true
+    }
+  ],
+  "sampleInput": "Tổ C, Toán lớp 7 (L2), 2 YCCĐ luyện tập, lớp 38 học sinh, không có máy tính cho học sinh; kế hoạch 4 hoạt động như ví dụ.",
+  "sampleOutput": "BẢN NHÁP RÀ SOÁT – để trao đổi, không phải đánh giá\n(1) HĐ1 → chưa gắn → chưa có sản phẩm. HĐ2 → YCCĐ1 → chưa có sản phẩm học sinh (GV giảng). HĐ3 → YCCĐ2 → bài 1–4, nhưng cần máy tính trong khi lớp không có. HĐ4 → chưa gắn → không có tiêu chí sản phẩm.\n(2) YCCĐ1 chưa có bằng chứng học sinh trong giờ.\n(3) Chưa có hoạt động riêng cho khoảng 6 học sinh cần hỗ trợ đọc bảng số liệu.\n(4) Nguồn: video ở HĐ1 (không ghi nguồn – GV cần mở kiểm); \"Thống kê vui cho học sinh\" (2021) – GV cần mở kiểm.\n(5) Chưa có phương án không thiết bị cho HĐ3; chưa có dòng khai báo phần AI hỗ trợ.\n(6) Ghi nhận: kế hoạch đã chia đúng 4 hoạt động, tổng 45 phút. Câu hỏi: \"Ở HĐ2, nhìn vào đâu để biết học sinh đã phân loại được dữ liệu?\" Đề xuất thử: chuyển HĐ3 thành phiếu in với bảng số liệu của chính lớp (số học sinh đi bộ, đi xe đạp...).\nNhóm: Bổ sung – hoạt động gắn YCCĐ 2/4, chưa điều chỉnh theo lớp, chưa có phương án không thiết bị, chưa khai báo AI; nguồn cần GV mở kiểm trước khi xếp lại (nếu nguồn không có thật thì chuyển nhóm Dừng).\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tổ trưởng tự đối chiếu yêu cầu cần đạt với chương trình; AI không được thêm hay sửa yêu cầu cần đạt",
+    "Mở từng nguồn được liệt kê; nguồn không tìm thấy thì xếp nhóm Dừng",
+    "Bản rà không có câu chấm điểm, xếp loại hay kết luận do AI viết",
+    "Đếm lại số hoạt động gắn yêu cầu cần đạt và tổng thời lượng"
+  ],
+  "safeguards": [
+    "Xóa tên, ảnh, điểm của học sinh trước khi dán kế hoạch",
+    "Bản rà chỉ dùng để trao đổi với giáo viên, không đưa vào hồ sơ thi đua",
+    "Tổ trưởng chịu trách nhiệm nhận xét; AI không phê duyệt kế hoạch bài dạy"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

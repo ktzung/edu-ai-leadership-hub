@@ -1,0 +1,34 @@
+{
+  "id": "p-k03-nc",
+  "title": "Nháp storyboard 6 khung có dấu hiệu trình tự và lời thoại đóng vai cho trẻ mẫu giáo lớn",
+  "problem": "GV mẫu giáo lớn muốn tự tạo câu chuyện 6 tranh nguyên bản để trẻ xếp tranh có lý do, đóng vai hội thoại và làm sách tranh; AI hay tạo khung không có dấu hiệu thay đổi, chi tiết vô lý hoặc lời thoại dài, không hợp độ tuổi.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["MN"],
+  "related": ["kit-k03-nang-cao", "kit-k03-co-ban", "b7"],
+  "template": "Vai trò: bạn là trợ lý giúp giáo viên mầm non chuẩn bị học liệu kể chuyện. Bạn chỉ làm bản nháp cho giáo viên; trẻ không dùng màn hình, không nghe hay xem nội dung do AI tạo.\nBối cảnh: lớp {{do_tuoi}}. Giáo viên cần câu chuyện nguyên bản tên \"{{ten_cau_chuyen}}\" với các nhân vật: {{nhan_vat}}. Câu chuyện dùng cho ba hoạt động: nhóm trẻ xếp 6 thẻ tranh và giải thích thứ tự; cặp trẻ đóng vai hội thoại; nhóm làm sách gấp 6 trang có lời kể của trẻ do GV chép. Mục tiêu hội thoại: {{muc_tieu_hoi_thoai}}. Đạo cụ có sẵn: {{do_dung}}.\nNhiệm vụ: (1) viết storyboard 6 khung, mỗi khung một sự việc, mô tả hình đủ để GV vẽ người que hoặc con vật đơn giản; (2) với mỗi cặp khung liền nhau, nêu một dấu hiệu thay đổi nhìn thấy được, không dựa vào màu; (3) viết lời thoại cho các khung có hội thoại, mỗi câu dưới 12 từ, có cả phương án đồng ý và từ chối lịch sự; (4) viết lời dẫn theo khung 4C (Context, Challenge, Concept, Conclusion); (5) gợi ý một nhánh rẽ cho câu chuyện khi trẻ chọn lời từ chối.\nRàng buộc: không dùng nhân vật, cốt truyện, bài hát có bản quyền hay thương hiệu; không có chi tiết sai thực tế (con vật đúng số chân, đồ vật đúng công năng); không có cảnh nguy hiểm, bạo lực, chê bai. Không đề xuất video, ghi âm giọng trẻ, ứng dụng cho trẻ; không viết sẵn lời cho sách của trẻ. Không hỏi và không dùng thông tin cá nhân của trẻ. Không gán mã yêu cầu cần đạt; nhắc GV đối chiếu Chương trình Giáo dục mầm non. Nếu yêu cầu chưa rõ độ tuổi hay mục tiêu hội thoại, hỏi lại.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – GV kiểm và vẽ lại\"; bảng (Khung | Mô tả hình | Dấu hiệu so với khung trước | Lời thoại); đoạn 4C; đoạn nhánh rẽ.",
+  "variables": [
+    { "name": "do_tuoi", "label": "Độ tuổi", "example": "mẫu giáo lớn 5-6 tuổi", "required": true },
+    { "name": "ten_cau_chuyen", "label": "Tên câu chuyện (nguyên bản)", "example": "Chiếc ô xanh", "required": true },
+    { "name": "nhan_vat", "label": "Nhân vật", "example": "Gà con có ô xanh; Mèo con không mang ô", "required": true },
+    { "name": "muc_tieu_hoi_thoai", "label": "Mục tiêu hội thoại", "example": "lời mời, đồng ý, từ chối lịch sự, cảm ơn và đáp lời cảm ơn", "required": true },
+    { "name": "do_dung", "label": "Đạo cụ có sẵn", "example": "2 ô trẻ em gọng nhựa, băng đô giấy, bìa A3", "required": true }
+  ],
+  "sampleInput": "Mẫu giáo lớn 5-6 tuổi, câu chuyện Chiếc ô xanh, nhân vật Gà con và Mèo con, mục tiêu và đạo cụ như ví dụ.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm và vẽ lại\n| Khung | Mô tả hình | Dấu hiệu so với khung trước | Lời thoại |\n|---|---|---|---|\n| 1 | Mèo con, Gà con chơi bóng trên sân; trời có mây xám | — | — |\n| 2 | Mưa rơi; Gà con mở ô; Mèo con đứng dưới mưa | Từ mây sang mưa; ô đã mở | — |\n| 3 | Gà con quay sang Mèo con, Mèo vẫn ngoài ô | Gà con quay mặt về phía Mèo, có bóng thoại | Gà: \"Bạn có muốn đi chung ô không?\" |\n| 4 | Hai bạn đi dưới một ô, ô nghiêng về phía Mèo | Mèo từ ngoài ô vào dưới ô | Mèo: \"Có, tớ cảm ơn bạn.\" |\n| 5 | Trước cửa nhà Mèo | Xuất hiện ngôi nhà | Mèo: \"Cảm ơn bạn đã cho tớ đi chung.\" Gà: \"Không có gì.\" |\n| 6 | Trời tạnh, mặt trời, cầu vồng; ô đặt xuống phơi | Hết mưa; ô đã gập xuống | — |\n4C – Context: Hôm qua trời mưa lúc tan học. Challenge: Xếp 6 tranh và nói vì sao. Concept: Tìm chi tiết thay đổi giữa hai tranh. Conclusion: Đóng vai rồi kể cho cô chép vào sách.\nNhánh rẽ: Mèo nói \"Không cần đâu, mẹ tớ sắp đến đón. Cảm ơn bạn nhé.\" Khung 4 mới: mẹ Mèo cầm ô đến; Gà vẫy tay chào.\nGV đối chiếu kết quả mong đợi của độ tuổi trong Chương trình Giáo dục mầm non.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đưa 6 mô tả đã xáo cho đồng nghiệp xếp; mọi cặp phải xếp đúng nhờ dấu hiệu",
+    "Không dấu hiệu nào chỉ dựa vào màu",
+    "Lời thoại dưới 12 từ, có phương án từ chối lịch sự",
+    "Không có nhân vật hay cốt truyện giống truyện có bản quyền",
+    "Dòng đầu có nhãn BẢN NHÁP"
+  ],
+  "safeguards": [
+    "Không nhập tên, giọng nói, ảnh hay lời kể thật của trẻ",
+    "Hình in cho trẻ do GV vẽ hoặc kiểm từng chi tiết trước khi in",
+    "Dùng công cụ AI trên tài khoản trường cho phép"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "p-ld-du-gio-theo-minh-chung",
+  "title": "Sắp ghi chép dự giờ đã ẩn danh theo 7 tiêu chí và nháp phản hồi Thấy – Hỏi – Thử – Hẹn",
+  "problem": "Người dự giờ có nhiều ghi chép thô, cần tách minh chứng khỏi nhận định và soạn phản hồi ngắn cho GV, nhưng không được để AI chấm mức, xếp loại GV hay nhận dữ liệu định danh học sinh.",
+  "audience": ["HT", "PHT", "TTCM"],
+  "levels": ["MN", "TH", "THCS", "THPT"],
+  "related": ["ld-du-gio-theo-minh-chung", "L07", "b7"],
+  "template": "Bạn là trợ lý chuyên môn giúp người dự giờ sắp xếp ghi chép.\nBối cảnh: cấp học {{cap_hoc}}, môn hoặc hoạt động {{mon_hoat_dong}}. Yêu cầu cần đạt GV đã nêu: {{yeu_cau_can_dat}}. GV muốn được góp ý ở hai tiêu chí: {{tieu_chi_trong_tam}}.\nNhiệm vụ: (1) Xếp từng dòng ghi chép bên dưới vào một trong 7 tiêu chí: 1 yêu cầu cần đạt; 2 hoạt động và bằng chứng HS hiểu; 3 giá trị công nghệ so với không dùng; 4 phân hóa, tiếp cận; 5 nguồn và quyền riêng tư; 6 phản hồi cho HS; 7 GV thử điều chỉnh. (2) Đánh dấu dòng nào là minh chứng (thấy, nghe, đếm được) và dòng nào là nhận định cần người dự bổ sung minh chứng. (3) Với mỗi tiêu chí không có dòng nào, ghi \"chưa có ghi chép – người dự xem lại hoặc ghi KQS\". (4) Gợi ý 4 câu hỏi kiểm chứng gắn với tiết này: tại sao dùng, khi nào không dùng, sai ở đâu, ai duyệt. (5) Nháp phản hồi 4 phần Thấy – Hỏi – Thử – Hẹn, mỗi phần tối đa 2 câu, ưu tiên hai tiêu chí trọng tâm.\nRàng buộc: KHÔNG gán mức 0–3, KHÔNG cộng điểm, KHÔNG so sánh với GV khác, KHÔNG kết luận về năng lực GV. Không thêm sự việc không có trong ghi chép. Nếu ghi chép có tên người hoặc chi tiết nhận ra học sinh, dừng và nhắc người dự xóa trước.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – người dự tự chọn mức và sửa\"; bảng (dòng ghi chép, tiêu chí, minh chứng/nhận định); danh sách tiêu chí chưa có ghi chép; 4 câu hỏi; phản hồi 4 phần.\n\nGhi chép thô (mốc phút, mã giả):\n{{ghi_chep_tho}}",
+  "variables": [
+    { "name": "cap_hoc", "label": "Cấp học", "example": "THCS", "required": true },
+    { "name": "mon_hoat_dong", "label": "Môn hoặc hoạt động, lớp", "example": "Toán 8 – đồ thị hàm số bậc nhất", "required": true },
+    { "name": "yeu_cau_can_dat", "label": "Yêu cầu cần đạt GV nêu (chép từ chương trình)", "example": "Vẽ được đồ thị hàm số y = ax + b; nhận biết vai trò của a và b", "required": true, "multiline": true },
+    { "name": "tieu_chi_trong_tam", "label": "Hai tiêu chí GV muốn được góp ý", "example": "3 giá trị công nghệ; 7 thử điều chỉnh", "required": true },
+    { "name": "ghi_chep_tho", "label": "Ghi chép thô đã ẩn danh (mỗi dòng một mốc phút)", "example": "Phút 10: GV mở Lab L13, kéo thanh a từ 2 xuống -2.\nPhút 14: HS_DEMO_05 nói \"a âm thì đường đi xuống\".\nPhút 20: 7/9 nhóm vẽ đúng đồ thị y = -x + 3 trên giấy.\nPhút 31: Lớp sôi nổi.", "required": true, "multiline": true }
+  ],
+  "sampleInput": "THCS, Toán 8, yêu cầu vẽ đồ thị y = ax + b; trọng tâm tiêu chí 3 và 7; bốn dòng ghi chép như ví dụ.",
+  "sampleOutput": "BẢN NHÁP – người dự tự chọn mức và sửa\nPhút 10 → TC3, minh chứng (công cụ dùng để thay đổi a liên tục).\nPhút 14 → TC2, minh chứng (lời HS).\nPhút 20 → TC2, minh chứng (đếm 7/9 nhóm).\nPhút 31 → nhận định, cần bổ sung: lớp làm gì, bao nhiêu HS?\nChưa có ghi chép: TC1, TC4, TC5, TC6, TC7 – người dự xem lại hoặc ghi KQS.\nCâu hỏi: Vì sao kéo thanh a trên lab thay vì vẽ ba đồ thị trên bảng? Phần nào của tiết không cần lab? Khi chuẩn bị, phiếu có câu nào sai phải sửa? Ai đã xem phiếu trước giờ?\nThấy: phút 14 HS_DEMO_05 tự nói được quy luật dấu của a; phút 20 có 7/9 nhóm vẽ đúng.\nHỏi: Hai nhóm chưa vẽ đúng vướng ở bước nào?\nThử: tiết sau cho hai nhóm đó kiểm đồ thị bằng cách thay x = 0 trước khi mở lab.\nHẹn: người dự quay lại 10 phút đầu tiết sau nếu GV muốn.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đối chiếu từng dòng bảng với ghi chép gốc: AI không được thêm sự việc",
+    "Không có mức 0–3, tổng điểm hay câu so sánh GV trong bản nháp",
+    "Dòng nào AI xếp là minh chứng phải có mốc phút và điều thấy/nghe/đếm được",
+    "Người dự tự chọn mức trên phiếu giấy và sửa phản hồi thành lời của mình"
+  ],
+  "safeguards": [
+    "Chỉ dán ghi chép đã ẩn danh: mã HS_DEMO, mã GV; không tên, ảnh, lời kể về hoàn cảnh học sinh",
+    "AI không chấm mức, không xếp loại hay so sánh giáo viên; phiếu không dùng cho thi đua",
+    "Không để AI gửi phản hồi cho GV; người dự trao đổi trực tiếp"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

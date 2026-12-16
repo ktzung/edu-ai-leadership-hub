@@ -1,0 +1,37 @@
+{
+  "id": "p-m01",
+  "title": "Từ SWOT có minh chứng chọn tối đa 3 trọng tâm, viết SMART, ngân sách dự kiến và RACI",
+  "problem": "Kế hoạch năm học có quá nhiều mục tiêu ngang nhau, không có số đầu kỳ. Ban Giám hiệu cần bản nháp chọn trọng tâm có lý do, không để AI tự bịa số liệu hay căn cứ.",
+  "audience": ["HT", "PHT"],
+  "levels": ["MN", "TH", "THCS", "THPT"],
+  "related": ["M01", "pb-m01-trong-tam-nam-hoc", "L02", "b8"],
+  "template": "Vai trò (R): Bạn là trợ lý lập kế hoạch của Ban Giám hiệu {{truong}} ({{cap_hoc}}). Bạn chỉ soạn bản nháp; Hiệu trưởng quyết định.\nBối cảnh (C): Năm học {{nam_hoc}}. Nhà trường đã liệt kê các dữ kiện tổng hợp (không có tên người), mỗi dòng ghi nguồn:\n{{du_kien_swot}}\nCác phương án đang cân nhắc:\n{{phuong_an}}\nTrần ngân sách được thông báo: {{tran_ngan_sach}}.\nNhiệm vụ (T): (1) Xếp từng dữ kiện vào S, W (bên trong trường) hoặc O, T (bên ngoài); dòng không có nguồn đưa vào mục \"Cần kiểm tra\", không dùng để phân tích. (2) Chấm mỗi phương án theo thang 1–3: tác động, khả thi, cấp thiết; tính điểm = 0,5 × tác động + 0,3 × khả thi + 0,2 × cấp thiết, ghi phép tính. (3) Chọn tối đa 3 phương án điểm cao nhất; nếu hòa điểm ở vị trí thứ 3, nêu cả hai và để Ban Giám hiệu chọn. (4) Với mỗi phương án được chọn, viết một mục tiêu SMART có chỉ số, mẫu số, giá trị đầu kỳ lấy từ dữ kiện, giá trị đích, hạn, nguồn dữ liệu đo. (5) Lập bảng ngân sách dự kiến từ các hạng mục tôi cung cấp, cộng, thêm dự phòng 10%, so với trần. (6) Lập RACI cho các vai trò: {{vai_tro}}; mỗi việc đúng một A.\nRàng buộc (I): Không tự thêm số liệu, văn bản pháp luật, số điều khoản hay định mức chi. Thiếu giá trị đầu kỳ thì ghi \"CHƯA CÓ BASELINE – cần đo\" và không đặt đích. Không đưa phương án mua sắm vượt trần vào danh sách chọn. Không xếp hạng giáo viên hay tổ. Không tự gửi, không đăng.\nĐịnh dạng (F): Dòng đầu \"BẢN NHÁP – chưa duyệt\". Sáu bảng theo thứ tự (1)–(6), sau đó danh sách \"Cần người duyệt xác minh\". Hạng mục ngân sách:\n{{hang_muc_ngan_sach}}",
+  "variables": [
+    { "name": "truong", "label": "Tên trường (giả lập khi luyện tập)", "example": "Trường Minh Họa", "required": true },
+    { "name": "cap_hoc", "label": "Cấp học", "example": "THCS", "required": true },
+    { "name": "nam_hoc", "label": "Năm học / giai đoạn", "example": "2026–2027, học kỳ II", "required": true },
+    { "name": "du_kien_swot", "label": "Dữ kiện tổng hợp có nguồn (không có tên người)", "example": "- 28/34 GV đã dùng tài khoản công vụ hằng tuần (khảo sát nội bộ 10/2026)\n- Danh sách học sinh 620 dòng có 46 dòng lỗi (kiểm 9/2026)\n- PHT mất trung bình 180 phút/tuần tổng hợp báo cáo (đo 2 tuần, 11/2026)\n- Phòng Giáo dục giả lập mở lớp bồi dưỡng năng lực số học kỳ II (thông báo nội bộ)\n- Phụ huynh nhắn tin ngoài giờ tăng (chưa có số liệu)", "required": true, "multiline": true },
+    { "name": "phuong_an", "label": "Danh sách phương án", "example": "1. Giảm thời gian báo cáo lặp\n2. Bồi dưỡng GV dùng học liệu số có kiểm chứng\n3. Mua 10 màn hình tương tác\n4. Chuẩn hóa dữ liệu học sinh trước khi dùng học bạ số\n5. Xây phòng STEM\n6. Quy ước kênh liên lạc phụ huynh", "required": true, "multiline": true },
+    { "name": "tran_ngan_sach", "label": "Trần ngân sách (giả lập)", "example": "12.000 nghìn đồng", "required": true },
+    { "name": "vai_tro", "label": "Vai trò trong RACI", "example": "HT, PHT, Tổ trưởng, Kế toán, Văn thư, GVCN", "required": true },
+    { "name": "hang_muc_ngan_sach", "label": "Hạng mục ngân sách dự kiến", "example": "G1: 2 buổi tập huấn × 1.500; 25 bộ phiếu đối soát × 20\nG2: 15 bộ mẫu giấy × 20\nG3: 10 phiên PLC × 400; 60 bộ checklist × 20", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Trường Minh Họa (THCS), học kỳ II 2026–2027, dữ kiện và 6 phương án như ví dụ, trần 12.000 nghìn đồng.",
+  "sampleOutput": "BẢN NHÁP – chưa duyệt\n(1) S: 28/34 GV dùng tài khoản công vụ hằng tuần. W: 46/620 dòng dữ liệu lỗi (7,4%); báo cáo tuần 180 phút. O: lớp bồi dưỡng học kỳ II. Cần kiểm tra: \"tin nhắn ngoài giờ tăng\" – chưa có số.\n(2) PA4 (3,2,3) = 1,5 + 0,6 + 0,6 = 2,7; PA1 (2,3,3) = 2,5; PA2 (3,2,2) = 2,5; PA6 (2,3,2) = 2,3; PA3 (2,1,1) = 1,5; PA5 (2,1,1) = 1,5.\n(3) Chọn PA4, PA1, PA2.\n(4) G1: đến 28/02/2027, dòng lỗi giảm từ 46/620 (7,4%) xuống ≤ 10/620 (1,6%)...; G2: thời gian tổng hợp từ 180 xuống ≤ 144 phút/tuần sau 4 tuần...; G3: 5/5 tổ có ≥ 2 học liệu đã phản biện, đầu kỳ 0/5...\n(5) Cộng 9.000; dự phòng 900; tổng 9.900 ≤ 12.000, còn 2.100.\n(6) RACI: mỗi việc một A...\nCần người duyệt xác minh: nguồn chi phiên PLC; ngày đo baseline G1.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tự tính lại điểm từng phương án và tổng ngân sách bằng bảng tính; số khác thì không dùng bản nháp",
+    "Mỗi mục tiêu SMART có baseline lấy đúng từ dữ kiện đã nhập, không có số mới xuất hiện",
+    "Dòng không có nguồn nằm ở mục Cần kiểm tra, không vào SWOT",
+    "Mỗi dòng RACI có đúng một A; không có câu xếp hạng giáo viên hay tổ",
+    "Không có số hiệu văn bản hay định mức chi do AI tự thêm"
+  ],
+  "safeguards": [
+    "Chỉ dán số liệu tổng hợp; không dán danh sách giáo viên, học sinh, bảng lương",
+    "Ngân sách là dự kiến; kế toán đối chiếu quy chế chi tiêu nội bộ và quy định hiện hành trước khi trình",
+    "Hiệu trưởng duyệt; AI không phê duyệt, không gửi"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

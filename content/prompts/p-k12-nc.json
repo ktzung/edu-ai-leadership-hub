@@ -1,0 +1,33 @@
+{
+  "id": "p-k12-nc",
+  "title": "Soạn thẻ vai khoảng trống thông tin cho hội thoại mua đồ (Tiếng Anh lớp 4–5)",
+  "problem": "GV cần nhiều bộ thẻ vai người mua – người bán có ngân sách và bảng giá giả lập để mọi cặp HS cùng đóng vai, nhưng bản nháp AI hay sai is/are, viết \"thousands\", cộng sai tổng giá hoặc gợi ý ghi âm HS.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k12-nang-cao", "L14", "b7"],
+  "template": "Vai trò: bạn là trợ lý soạn học liệu giao tiếp Tiếng Anh tiểu học, viết câu ngắn, đúng ngữ pháp, lịch sự.\nBối cảnh: lớp {{lop}} đóng vai mua bán ở cửa hàng giả lập trong lớp. Mỗi cặp có một thẻ khách (biết ngân sách và món cần mua, không biết giá) và một thẻ người bán (biết bảng giá).\nNhiệm vụ: (1) soạn 4 bộ thẻ vai khác nhau từ bảng giá dưới đây; mỗi thẻ khách có ngân sách {{ngan_sach}} và yêu cầu mua hai món; (2) với mỗi bộ, liệt kê mọi tổ hợp hai món hợp lệ và tổng giá (số và chữ tiếng Anh); (3) viết một hội thoại mẫu 8–10 lượt chỉ dùng mẫu câu {{mau_cau}}; (4) viết 5 câu chọn is/are có đáp án.\nĐầu vào và ràng buộc: bảng giá giả lập: {{danh_sach_hang_va_gia}}. Chỉ dùng hàng và giá trong bảng, không thêm hàng mới. Dùng \"How much is it?\" cho một vật và \"How much are they?\" cho nhiều vật; viết số theo kiểu \"twelve thousand dong\", không thêm s sau thousand. Hội thoại phải có please, Here you are, Thank you, You're welcome đúng người nói. Không gợi ý in hình tiền thật, không đề xuất ghi âm hay quay HS, không đưa giọng HS lên AI. Bám yêu cầu cần đạt GV dán, không tự đặt mã: {{yeu_cau_can_dat}}. Nếu bảng giá không đủ để tạo tổ hợp hợp lệ, nói rõ.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – GV cộng lại giá và đọc to trước khi in\"; bốn phần đánh số; thẻ vai trình bày dạng bảng (bộ | thẻ khách | thẻ người bán | tổ hợp hợp lệ | tổng).",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "4A (lớp giả lập)", "required": true },
+    { "name": "ngan_sach", "label": "Ngân sách của khách", "example": "20.000 đồng", "required": true },
+    { "name": "mau_cau", "label": "Mẫu câu được dùng", "example": "Can I help you? / I'd like …, please. / Here you are. / How much is it? – It's … / How much are they? – They're … / Thank you. – You're welcome.", "required": true, "multiline": true },
+    { "name": "danh_sach_hang_va_gia", "label": "Bảng giá giả lập", "example": "ruler 8.000 đ; pencil 5.000 đ/cây; notebook 12.000 đ; eraser 4.000 đ; pen 7.000 đ; pencil case 25.000 đ", "required": true, "multiline": true },
+    { "name": "yeu_cau_can_dat", "label": "Yêu cầu cần đạt (chép nguyên văn từ chương trình)", "example": "[GV dán nguyên văn yêu cầu cần đạt môn Tiếng Anh lớp 4 hoặc 5 về hỏi giá, mua bán]", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 4A; ngân sách 20.000 đồng; mẫu câu như ví dụ; bảng giá giả lập 6 món; yêu cầu cần đạt GV đã dán.",
+  "sampleOutput": "BẢN NHÁP – GV cộng lại giá và đọc to trước khi in\n(1) Bộ 1 | Khách: You have 20.000 đ. Buy a notebook and one more thing. | Người bán: bảng giá 6 món | notebook + pencil, notebook + eraser, notebook + pen, notebook + ruler | 17.000 / 16.000 / 19.000 / 20.000 đ\n(2) notebook + pen = 19.000 đ = nineteen thousand dong; notebook + pencil case = 37.000 đ → vượt ngân sách ...\n(3) Shopkeeper: Hello. Can I help you? – Customer: Yes, please. I'd like a pen. ...\n(4) How much (is / are) the erasers? → are ...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Cộng lại bằng tay mọi tổ hợp giá và so với ngân sách",
+    "Soát is/are trong câu hỏi và câu trả lời; không có \"thousands\" sau số đếm",
+    "Thank you và You're welcome đúng người nói",
+    "Không có hàng, giá ngoài bảng; không có gợi ý ghi âm HS hay in tiền thật"
+  ],
+  "safeguards": [
+    "Giá và cửa hàng ghi rõ giả lập",
+    "Không đưa giọng nói, hình ảnh, tên HS lên công cụ AI",
+    "HS không dùng AI; GV soạn nháp và kiểm tra"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

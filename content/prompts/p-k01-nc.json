@@ -1,0 +1,34 @@
+{
+  "id": "p-k01-nc",
+  "title": "Nháp bố trí làn, thẻ luật và mức điều chỉnh cho trò chơi phối hợp mầm non",
+  "problem": "GV mẫu giáo lớn muốn tổ chức trò chơi chở bóng theo cặp qua nhiều trạm, cần bản nháp thứ tự trạm cho từng làn và luật bằng hình, nhưng AI thường đề xuất tính giờ, loại trẻ hoặc hình phạt.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["MN"],
+  "related": ["kit-k01-nang-cao", "kit-k01-co-ban", "b7"],
+  "template": "Vai trò: bạn là trợ lý giúp giáo viên mầm non chuẩn bị trò chơi vận động phối hợp. Bạn chỉ làm bản nháp cho giáo viên; trẻ không dùng màn hình.\nBối cảnh: lớp {{do_tuoi}}, {{so_tre}} trẻ chia đội 4 trẻ, sân {{kich_thuoc_san}}, chia {{so_lan}} làn. Đồ dùng có sẵn: {{do_dung}}. Trò chơi: hai trẻ cùng cầm một chiếc khăn chở quả bóng nhẹ qua các trạm theo thứ tự in trên thẻ chặng dán ở đầu làn; sau mỗi lượt các đội xoay làn và đổi vai (chở bóng, trọng tài thẻ, cổ vũ).\nNhiệm vụ: (1) đề xuất thứ tự 4 trạm cho từng làn, các làn cùng bộ trạm nhưng khác thứ tự, không làn nào khó hơn; (2) viết nội dung 2 thẻ luật bằng hình (bóng rơi; đổi vai), mỗi thẻ mô tả hình và một câu ngắn GV đọc; (3) đề xuất 3 mức điều chỉnh: dễ hơn, như cũ, khó hơn; (4) liệt kê điểm an toàn cần kiểm cho từng trạm.\nRàng buộc: không tính giờ, không xếp hạng hay loại đội, không dùng vận động làm hình phạt, không có dây căng ngang hay vật cản cao, không đeo dây quanh cổ. Không đề xuất video hay thiết bị cho trẻ. Không hỏi và không dùng thông tin cá nhân của trẻ. Không gán mã yêu cầu cần đạt; nhắc GV đối chiếu Chương trình Giáo dục mầm non. Nếu thiếu kích thước sân hoặc đồ dùng, hỏi lại.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – GV kiểm trước khi in\"; bảng làn (Làn | ① | ② | ③ | ④); 2 thẻ luật; bảng 3 mức điều chỉnh; danh sách an toàn.",
+  "variables": [
+    { "name": "do_tuoi", "label": "Độ tuổi", "example": "mẫu giáo lớn 5-6 tuổi", "required": true },
+    { "name": "so_tre", "label": "Số trẻ (chỉ ghi số)", "example": "28", "required": true },
+    { "name": "kich_thuoc_san", "label": "Kích thước sân", "example": "10 m x 12 m, nền xi măng phẳng", "required": true },
+    { "name": "so_lan", "label": "Số làn", "example": "4", "required": true },
+    { "name": "do_dung", "label": "Đồ dùng có sẵn", "example": "6 khăn bông nhỏ, 4 bóng nhựa nhẹ, 12 chai nhựa đựng cát, 4 gậy thể dục, 4 rổ", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Mẫu giáo lớn 5-6 tuổi, 28 trẻ, sân 10 m x 12 m, 4 làn, đồ dùng như ví dụ.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm trước khi in\n| Làn | ① | ② | ③ | ④ |\n|---|---|---|---|---|\n| ● | đường hẹp | vòng cọc | bước qua gậy | thả rổ |\n| ▲ | vòng cọc | bước qua gậy | đường hẹp | thả rổ |\n| ■ | bước qua gậy | đường hẹp | vòng cọc | thả rổ |\n| ◆ | đường hẹp | bước qua gậy | vòng cọc | thả rổ |\nThẻ luật 1 – Bóng rơi: hình quả bóng dưới đất, hai bạn cùng cúi nhặt, mũi tên đi tiếp. GV đọc: \"Bóng rơi, mình cùng nhặt rồi đi tiếp.\"\nThẻ luật 2 – Đổi vai: ba biểu tượng khăn, dấu ✓, bàn tay vỗ nối bằng mũi tên vòng. GV đọc: \"Hết lượt, mình đổi việc.\"\nĐiều chỉnh: dễ hơn – 2 trạm, chở túi đậu; như cũ – 4 trạm, bóng nhựa; khó hơn – đội tự xếp thứ tự 3 trạm giữa.\nAn toàn: gậy dán sát sàn; chai cát bọc nắp; làn cách nhau ít nhất 1 m; uống nước giữa lượt khi trời nắng.\nGV đối chiếu kết quả mong đợi của độ tuổi trong Chương trình Giáo dục mầm non.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Mỗi làn đủ 4 trạm giống nhau, chỉ khác thứ tự",
+    "Không có chữ tính giờ, thắng, thua, loại, phạt trong bản nháp",
+    "Mọi vật cản đều thấp hoặc đặt sát sàn",
+    "Thẻ luật hiểu được bằng hình, không cần biết chữ",
+    "Dòng đầu có nhãn BẢN NHÁP"
+  ],
+  "safeguards": [
+    "Không nhập tên, ảnh, đặc điểm sức khỏe hay vận động của từng trẻ",
+    "Dùng công cụ AI trên tài khoản trường cho phép; không dán phiếu quan sát vào AI",
+    "GV và đồng nghiệp chơi thử một làn trước khi cho trẻ chơi"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

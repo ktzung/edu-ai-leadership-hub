@@ -1,0 +1,32 @@
+{
+  "id": "p-k13-cb",
+  "title": "Soạn thêm lưới rô-bốt và chương trình có lỗi cho Tin học tiểu học, kèm đáp án đã chạy từng ô",
+  "problem": "GV Tin học tiểu học cần thêm đề luyện xếp lệnh cho nhóm học nhanh nhưng đề tự nghĩ dễ không có đường đi, hoặc đáp án sai vì không chạy thử từng ô.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k13-co-ban"],
+  "template": "Vai trò: bạn là trợ lý soạn học liệu cho giáo viên Tin học tiểu học, dạy theo cách \"rút phích\" (không cần máy tính).\nBối cảnh: tôi dạy lớp {{lop}}. Học sinh xếp thẻ mũi tên (→ ← ↑ ↓, mỗi thẻ đi đúng 1 ô) để dẫn rô-bốt giấy trên lưới {{kich_thuoc_luoi}}. Cột đặt tên bằng chữ cái từ trái sang phải, hàng đánh số từ trên xuống. Ô đá ở: {{o_da}}.\nNhiệm vụ: tạo {{so_bai}} bài luyện tập, gồm ít nhất một bài tìm lệnh sai đầu tiên trong chương trình có lỗi, sửa được bằng cách đổi chỗ hai thẻ cạnh nhau.\nRàng buộc: với mỗi bài, ghi ô xuất phát, ô đích, chương trình ngắn nhất và DÃY TÊN Ô sau từng lệnh để tôi kiểm. Nếu không có đường đi hoặc có nhiều chương trình ngắn nhất, nói rõ và liệt kê. Không dùng tên học sinh, không thêm nhân vật có bản quyền, không đề xuất cho học sinh dùng AI. Nếu vị trí ô đá chặn hết đường, báo lại thay vì tự đổi lưới.\nĐịnh dạng: (1) bảng lưới vẽ bằng ký tự, ô đá ghi \"Đá\"; (2) phiếu học sinh in A4, có chỗ trống ghi tên ô; (3) đáp án cho GV kèm dãy tên ô; (4) 2 lỗi thường gặp của học sinh lớp {{lop}} và câu hỏi gợi mở GV nên dùng. Dòng đầu ghi \"BẢN NHÁP – GV chạy tay đáp án trước khi in\".",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "3", "required": true },
+    { "name": "kich_thuoc_luoi", "label": "Kích thước lưới", "example": "5 × 5 (cột A–E, hàng 1–5)", "required": true },
+    { "name": "o_da", "label": "Vị trí các ô đá", "example": "B4, C2, C3", "required": true },
+    { "name": "so_bai", "label": "Số bài cần tạo", "example": "3", "required": true }
+  ],
+  "sampleInput": "Lớp 3; lưới 5 × 5 (cột A–E, hàng 1–5); ô đá B4, C2, C3; 3 bài.",
+  "sampleOutput": "BẢN NHÁP – GV chạy tay đáp án trước khi in\n(1) Lưới: hàng 2 có Đá ở C2, hàng 3 có Đá ở C3, hàng 4 có Đá ở B4.\n(2) Bài 1: xuất phát A5, đích D2. Bài 2: xuất phát E1, đích B3. Bài 3: chương trình lỗi → → ↑ ↑ → ↑ từ A5 tới D2; tìm lệnh sai đầu tiên.\n(3) Đáp án: Bài 1 có hai chương trình 6 lệnh: → → → ↑ ↑ ↑ (B5, C5, D5, D4, D3, D2) và → → ↑ → ↑ ↑ (B5, C5, C4, D4, D3, D2). Bài 2: ← ← ← ↓ ↓ (D1, C1, B1, B2, B3), cách 5 lệnh duy nhất. Bài 3: sai ở lệnh 4 vì vào C3; đổi chỗ thẻ 4 và 5.\n(4) Lỗi: đếm ô xuất phát là bước 1; gạch lệnh cuối thay vì tìm lệnh sai đầu tiên. Câu hỏi gợi mở: \"Sau lệnh thứ 3 rô-bốt đang ở ô nào?\"\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đặt rô-bốt giấy lên lưới, chạy từng thẻ của mọi đáp án và so với dãy tên ô AI đưa",
+    "Kiểm tra không đáp án nào đi qua ô đá hoặc ra khỏi lưới",
+    "Kiểm tra bài lỗi thật sự sửa được bằng đổi chỗ hai thẻ cạnh nhau",
+    "Dòng đầu có nhãn BẢN NHÁP"
+  ],
+  "safeguards": [
+    "Không nhập tên, ảnh hay kết quả bài làm của học sinh vào công cụ AI",
+    "Học sinh không dùng AI trong bài; chỉ GV dùng để soạn đề",
+    "GV chịu trách nhiệm đáp án cuối cùng sau khi tự chạy tay"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

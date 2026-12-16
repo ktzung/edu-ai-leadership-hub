@@ -1,0 +1,32 @@
+{
+  "id": "p-m14",
+  "title": "Rà soát quyền chia sẻ tệp theo đặc quyền tối thiểu và lập kịch bản diễn tập sự cố 6 bước",
+  "problem": "Đầu mối bảo vệ dữ liệu cần bản nháp danh sách tệp chia sẻ sai quyền theo mức ưu tiên thu hồi và một kịch bản diễn tập sự cố, mà AI không bịa thời hạn pháp lý, không tự gửi thông báo và không hướng dẫn thao tác tấn công.",
+  "audience": ["HT", "PHT", "NV"],
+  "levels": ["MN", "TH", "THCS", "THPT"],
+  "related": ["M14", "pb-m14-an-ninh-phan-quyen", "L06", "b4"],
+  "template": "Vai trò: bạn là trợ lý của đầu mối bảo vệ dữ liệu cá nhân tại {{truong}}, làm theo nguyên tắc đặc quyền tối thiểu.\nBối cảnh: trường dùng {{nen_tang}}. Quy tắc phạm vi tối đa: Công khai → Bất kỳ ai có liên kết (chỉ xem); Nội bộ → Trong tổ chức; Cá nhân → Người cụ thể; Nhạy cảm → Người cụ thể, tối thiểu người. Quyền không được cao hơn cột \"quyền cần\".\nNhiệm vụ: (A) chấm từng tệp trong bảng: ĐÚNG, QUÁ RỘNG (phạm vi hoặc quyền vượt mức) hoặc QUÁ CHẶT (quyền thấp hơn quyền cần); xếp mức ưu tiên: 1 = dữ liệu cá nhân/nhạy cảm đang mở Bất kỳ ai có liên kết, 2 = dữ liệu cá nhân/nhạy cảm mở Trong tổ chức, 3 = còn lại; ghi việc cần làm cho chủ sở hữu (vai trò). (B) viết kịch bản diễn tập trên bàn cho tình huống: {{tinh_huong}}, theo đúng 6 bước: phát hiện → ngăn chặn trong phạm vi quyền → báo đầu mối → đánh giá ảnh hưởng và nghĩa vụ pháp lý → khắc phục/khôi phục → ghi nhận rút kinh nghiệm; mỗi bước ghi người làm (vai trò), việc làm, bằng chứng cần lưu.\nRàng buộc: ở bước 4 chỉ được viết đúng câu: \"chậm nhất 72 giờ khi vi phạm có thể gây tổn hại, gửi cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an (Điều 23 Luật 91/2025; nội dung theo Điều 28, Mẫu 08 NĐ 356/2025)\" và ghi \"HT quyết định\"; không thêm thời hạn, mức phạt hay điều khoản khác. Không soạn sẵn thông báo gửi đi, không tự gửi. Không hướng dẫn truy cập tài khoản người khác, dò mật khẩu hay khai thác lỗ hổng. Không yêu cầu nội dung tệp, chỉ dùng bảng siêu dữ liệu.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – chưa duyệt\"; (1) bảng chấm có cột kết luận, ưu tiên, việc làm; (2) đếm ĐÚNG/QUÁ RỘNG/QUÁ CHẶT có mẫu số; (3) kịch bản 6 bước dạng bảng; (4) câu hỏi người duyệt cần trả lời.\n\nBảng tệp:\n{{bang_tep}}",
+  "variables": [
+    { "name": "truong", "label": "Tên trường (giả lập khi luyện tập)", "example": "Trường Minh Họa", "required": true },
+    { "name": "nen_tang", "label": "Nền tảng lưu trữ, chia sẻ", "example": "bộ công cụ văn phòng trực tuyến với tài khoản công vụ", "required": true },
+    { "name": "tinh_huong", "label": "Tình huống diễn tập (giả lập)", "example": "08:15 thứ Hai, phụ huynh báo liên kết danh sách lớp 6A (TEP_03) gửi trong nhóm lớp mở được và sửa được", "required": true, "multiline": true },
+    { "name": "bang_tep", "label": "Bảng siêu dữ liệu tệp (không có nội dung tệp, không tên người)", "example": "Mã | Tên tệp | Phân loại | Phạm vi | Quyền | Quyền cần\nTEP_01 | Thông báo lịch họp phụ huynh | Công khai | Bất kỳ ai có liên kết | Người xem | Người xem\nTEP_02 | Dự thảo kế hoạch năm học | Nội bộ | Bất kỳ ai có liên kết | Người chỉnh sửa | Người nhận xét\nTEP_03 | Danh sách lớp 6A kèm ngày sinh, tên cha mẹ | Cá nhân | Bất kỳ ai có liên kết | Người chỉnh sửa | Người xem\nTEP_04 | Bảng điểm lớp 7B | Cá nhân | Trong tổ chức | Người xem | Người xem\nTEP_05 | Sổ theo dõi sức khỏe | Nhạy cảm | Người cụ thể | Người chỉnh sửa | Người chỉnh sửa\nTEP_06 | Biên bản họp tổ B | Nội bộ | Trong tổ chức | Người xem | Người xem\nTEP_07 | Ghi chú tư vấn học sinh | Nhạy cảm | Trong tổ chức | Người nhận xét | Người xem\nTEP_08 | Sổ theo dõi thiết bị tổ C | Nội bộ | Người cụ thể | Người xem | Người chỉnh sửa\nTEP_09 | Ảnh ngoại khóa có mặt học sinh | Cá nhân | Bất kỳ ai có liên kết | Người xem | Người xem\nTEP_10 | Mẫu đơn xin nghỉ học (trống) | Công khai | Bất kỳ ai có liên kết | Người xem | Người xem", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Trường Minh Họa, bộ công cụ văn phòng trực tuyến, tình huống TEP_03 lúc 08:15 thứ Hai, bảng 10 tệp như ví dụ.",
+  "sampleOutput": "BẢN NHÁP – chưa duyệt\n(1) TEP_03: QUÁ RỘNG (phạm vi và quyền) – ưu tiên 1 – GVCN 6A chuyển về Người cụ thể, Người xem. TEP_09: QUÁ RỘNG – ưu tiên 1 – Tổng phụ trách Đội thu hồi liên kết; ảnh cần đăng công khai phải chọn lọc và có sự đồng ý. TEP_07: QUÁ RỘNG – ưu tiên 2. TEP_04: QUÁ RỘNG – ưu tiên 2. TEP_02: QUÁ RỘNG – ưu tiên 3 – chuyển Trong tổ chức, Người nhận xét. TEP_08: QUÁ CHẶT – ưu tiên 3 – cấp Người chỉnh sửa cho người cập nhật. TEP_01, 05, 06, 10: ĐÚNG.\n(2) ĐÚNG 4/10, QUÁ RỘNG 5/10, QUÁ CHẶT 1/10.\n(3) Bước 1 Phát hiện – GVCN 6A – ghi 08:15, nguồn tin, chụp phần cài đặt chia sẻ, không xóa tệp. Bước 2 Ngăn chặn – GVCN 6A – thu hồi liên kết, hạ quyền... Bước 4 Đánh giá – đầu mối + HT – loại dữ liệu: ngày sinh, tên cha mẹ của học sinh lớp 6A; tệp có bị sửa không (xem lịch sử phiên bản). Nghĩa vụ: chậm nhất 72 giờ khi vi phạm có thể gây tổn hại, gửi cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an (Điều 23 Luật 91/2025; nội dung theo Điều 28, Mẫu 08 NĐ 356/2025). HT quyết định...\n(4) Liên kết đã bị mở bởi tài khoản ngoài trường chưa? Có phiên bản nào bị sửa? Ai giữ bản sao lưu gần nhất?\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đếm lại bằng bảng tính: ĐÚNG 4, QUÁ RỘNG 5, QUÁ CHẶT 1; ưu tiên 1 chỉ gồm TEP_03 và TEP_09",
+    "Bước 4 chỉ có đúng câu về nghĩa vụ thông báo; không có thời hạn, mức phạt hay điều khoản nào khác do AI tự thêm",
+    "Kịch bản đủ 6 bước đúng thứ tự, mỗi bước có vai trò phụ trách",
+    "Không có hướng dẫn đăng nhập tài khoản người khác hay soạn sẵn thông báo gửi đi"
+  ],
+  "safeguards": [
+    "Chỉ dán bảng siêu dữ liệu tệp (tên chung, phân loại, quyền); không dán nội dung tệp hay danh sách học sinh",
+    "Không dán mật khẩu, mã OTP, mã dự phòng, đường liên kết thật",
+    "Kịch bản là bản nháp diễn tập; quyết định thông báo do HT, sau khi đánh giá theo văn bản hiện hành"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

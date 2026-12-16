@@ -1,0 +1,31 @@
+{
+  "id": "p-t11",
+  "title": "Soạn nháp rubric 3 tiêu chí và câu hỏi nhanh cho một học phần LMS, không dùng dữ liệu học sinh",
+  "problem": "GV cần rubric có mô tả mức rõ và câu hỏi kiểm tra hiểu cho học phần trên LMS; AI chat dễ viết mức mô tả chung chung, gợi ý công khai điểm hoặc coi điểm LMS là điểm chính thức.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH", "THCS", "THPT"],
+  "related": ["tool-t11-lms-kho-hoc-lieu", "b7"],
+  "template": "Vai trò: bạn là trợ lý thiết kế học phần cho giáo viên {{mon_hoc}} lớp {{lop}}.\nBối cảnh: học phần \"{{chu_de_hoc_phan}}\" trên lớp mẫu LMS (dữ liệu giả lập). Học sinh nộp: {{san_pham_nop}}.\nNhiệm vụ: soạn nháp (1) rubric 3 tiêu chí × 4 mức (0–3); (2) 3 câu hỏi nhanh trắc nghiệm kèm đáp án và giải thích; (3) 2 mẫu nhận xét dạng \"Em đã… Bước tiếp theo: …\".\nRàng buộc: (a) mỗi mức mô tả hành vi quan sát được, mức sau hơn mức trước một điều cụ thể; (b) không dùng tên học sinh, chỉ dùng mã HS_DEMO; (c) câu hỏi nhanh ghi \"không tính điểm chính thức\"; (d) nhận xét để phản hồi riêng tư, không công khai trên bảng tin; (e) nội dung kiến thức chưa chắc thì ghi \"GV KIỂM TRA\".\nĐịnh dạng: dòng đầu \"BẢN NHÁP – GV duyệt trước khi đưa lên LMS\"; bảng rubric; danh sách câu hỏi; hai mẫu nhận xét.",
+  "variables": [
+    { "name": "mon_hoc", "label": "Môn học", "example": "Khoa học xã hội – hoạt động trải nghiệm", "required": true },
+    { "name": "lop", "label": "Lớp", "example": "7", "required": true },
+    { "name": "chu_de_hoc_phan", "label": "Tên học phần", "example": "HP1 – Tiết kiệm nước ở trường", "required": true },
+    { "name": "san_pham_nop", "label": "Sản phẩm học sinh nộp", "example": "phiếu quan sát 4 vòi nước và một đề xuất", "required": true }
+  ],
+  "sampleInput": "Khoa học xã hội – hoạt động trải nghiệm, lớp 7; HP1 – Tiết kiệm nước ở trường; nộp phiếu quan sát 4 vòi nước và một đề xuất.",
+  "sampleOutput": "BẢN NHÁP – GV duyệt trước khi đưa lên LMS\nRubric. Quan sát: 0 chưa ghi; 1 ghi 1–2 vòi, thiếu vị trí; 2 đủ vị trí và trạng thái; 3 như 2, có số đo thời gian nhỏ giọt. Lập luận: 0 không đề xuất; 1 đề xuất chung chung; 2 đề xuất gắn với quan sát; 3 như 2, có thứ tự ưu tiên và người phụ trách. Trình bày: 0 khó đọc; 1 đọc được, lộn xộn; 2 rõ, có bảng; 3 như 2, có hình tự vẽ.\nCâu hỏi nhanh (không tính điểm chính thức): 1) Vòi nhỏ giọt cả đêm có làm mất nước không? A. Có B. Không – đáp án A, vì nước chảy liên tục dù chậm…\nNhận xét mẫu: \"Em đã ghi đủ vị trí 4 vòi. Bước tiếp theo: đo thời gian nhỏ giọt ở vòi nhà B để đề xuất có số liệu.\"\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Mỗi mức rubric mô tả hành vi quan sát được, không chỉ là 'tốt', 'khá'",
+    "Đáp án câu hỏi nhanh đúng kiến thức; đối chiếu yêu cầu cần đạt và SGK",
+    "Không có tên học sinh, không gợi ý công khai điểm; câu hỏi nhanh ghi không tính điểm chính thức"
+  ],
+  "safeguards": [
+    "Không dán bài làm, tên, điểm của học sinh vào công cụ AI; AI không chấm hay xếp loại",
+    "Dùng công cụ được nhà trường cho phép; kiểm tra điều khoản trên trang chính thức tại thời điểm dùng",
+    "GV và TTCM duyệt rubric trước khi đưa lên LMS; điểm LMS không thay sổ điểm chính thức"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

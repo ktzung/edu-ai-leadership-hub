@@ -1,0 +1,33 @@
+{
+  "id": "p-k12-cb",
+  "title": "Soạn thẻ từ, bài chant tự viết và phiếu a/an – this/that cho Tiếng Anh lớp 3",
+  "problem": "GV cần bộ thẻ từ đồ dùng học tập, một bài chant ngắn và phiếu học tập in được, nhưng bản nháp AI dễ trộn cách viết (eraser/rubber), sai a/an, thêm từ ngoài bài hoặc gợi ý ghi âm HS.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k12-co-ban", "b7"],
+  "template": "Vai trò: bạn là trợ lý soạn học liệu Tiếng Anh tiểu học cho giáo viên Việt Nam, viết đúng chính tả và phù hợp HS mới học.\nBối cảnh: lớp {{lop}}, tiết 35 phút về đồ dùng học tập. HS học bằng vật thật, nói theo cặp; không dùng thiết bị.\nNhiệm vụ: (1) viết thẻ từ cho các từ sau, mỗi thẻ gồm cụm có a/an và nghĩa tiếng Việt: {{danh_sach_tu}}; (2) viết một bài chant 4 dòng, nguyên bản, chỉ dùng các từ trên; (3) viết phiếu học tập một trang gồm phần khoanh a/an, phần điền this/that theo mô tả tranh, phần phiếu kiểm cặp đôi, kèm đáp án; (4) liệt kê 4 lỗi HS hay gặp và câu GV nhắc lại đúng.\nĐầu vào và ràng buộc: chỉ dùng mẫu câu {{mau_cau}}. Dùng thống nhất cách viết {{cach_viet}} như SGK. Không thêm từ mới, không chép lời bài hát có sẵn. Không đề xuất ghi âm, quay hình HS hay đưa giọng HS lên công cụ AI; luyện phát âm bằng nghe trực tiếp. Bám yêu cầu cần đạt GV dán, không tự đặt mã: {{yeu_cau_can_dat}}. Nếu một từ có hai cách viết mà GV chưa chọn, hỏi lại.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – GV đọc to và kiểm trước khi in\"; bốn phần đánh số theo nhiệm vụ; phần thẻ từ trình bày dạng bảng (cụm từ | nghĩa | trọng âm).",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "3B (lớp giả lập)", "required": true },
+    { "name": "danh_sach_tu", "label": "Danh sách từ", "example": "pen, pencil, ruler, eraser, book, notebook, school bag, pencil case", "required": true },
+    { "name": "mau_cau", "label": "Mẫu câu", "example": "What's this? / What's that? – It's a … / This is a … / That is a …", "required": true },
+    { "name": "cach_viet", "label": "Cách viết theo SGK", "example": "eraser (không dùng rubber trong cùng tiết)", "required": true },
+    { "name": "yeu_cau_can_dat", "label": "Yêu cầu cần đạt (chép nguyên văn từ chương trình)", "example": "[GV dán nguyên văn yêu cầu cần đạt môn Tiếng Anh lớp 3 liên quan chủ đề trường lớp]", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 3B; 8 từ như ví dụ; mẫu câu this/that; cách viết eraser; yêu cầu cần đạt GV đã dán.",
+  "sampleOutput": "BẢN NHÁP – GV đọc to và kiểm trước khi in\n(1) Thẻ từ: a pen | bút mực | PEN · a pencil | bút chì | PEN-cil · a ruler | thước kẻ | RU-ler · an eraser | cục tẩy | e-RA-ser · ...\n(2) Chant: 'My bag is red, my pen is blue...' (GV kiểm: chỉ dùng từ trong danh sách, sửa dòng có từ 'red', 'blue' nếu lớp chưa học màu)\n(3) Phiếu: A. Khoanh a/an: (a / an) eraser → an ... B. Tranh bạn cầm thước: '___ is a ruler.' → This ...\n(4) Lỗi: 'It's pen' → 'It's a pen.'; 'a eraser' → 'an eraser.' ...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đọc to từng thẻ, kiểm a/an và chính tả",
+    "Chỉ một cách viết cho cục tẩy, thống nhất với SGK",
+    "Bài chant không có từ ngoài danh sách và không chép lời bài hát có sẵn",
+    "Không có gợi ý ghi âm, quay hình HS"
+  ],
+  "safeguards": [
+    "Không đưa giọng nói, hình ảnh, tên HS lên công cụ AI",
+    "HS không dùng AI; GV soạn nháp và kiểm tra",
+    "Đáp án phiếu do GV tự làm lại trước khi in"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

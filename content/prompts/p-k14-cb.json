@@ -1,0 +1,32 @@
+{
+  "id": "p-k14-cb",
+  "title": "Nháp hình khai triển đồ dùng học tập bằng giấy kèm số đo kiểm được và quy tắc an toàn kéo, keo",
+  "problem": "GV Công nghệ tiểu học muốn đổi kích thước hoặc kiểu đồ dùng bằng giấy cho lớp mình nhưng hình khai triển tự vẽ hay cộng sai số đo, vượt khổ giấy, thiếu mép dán.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k14-co-ban"],
+  "template": "Vai trò: bạn là trợ lý soạn bài Công nghệ tiểu học, chú trọng làm theo bản vẽ và an toàn.\nBối cảnh: tôi dạy lớp {{lop}}. Học sinh làm {{do_dung}} từ giấy bìa khổ {{kho_giay}}, dùng kéo đầu tròn và keo dán giấy dạng thỏi. Không dùng dao rọc giấy, súng bắn keo nến, keo dán sắt.\nNhiệm vụ: mô tả hình khai triển cho đồ dùng có kích thước {{kich_thuoc}}: liệt kê từng mặt và mép dán (rộng 1 cm), vị trí đặt trên tờ giấy, đường cắt (nét liền) và đường gấp (nét đứt). Tính tổng chiều ngang và chiều cao của hình khai triển, so với khổ giấy, ghi rõ phép tính.\nRàng buộc: nếu hình khai triển không vừa khổ giấy, nói rõ và đề xuất đổi kích thước, không tự cắt bớt mép dán. Đếm đúng số nét đứt. Không dùng hình có bản quyền. Không giả định học sinh có dụng cụ ngoài danh sách trên; nếu cần dụng cụ khác, hỏi lại.\nĐịnh dạng: (1) bảng các mặt với kích thước; (2) phép tính kiểm tra khổ giấy; (3) các bước làm cho học sinh, mỗi bước một câu ngắn; (4) 4 quy tắc an toàn kéo và 3 quy tắc keo phù hợp lứa tuổi; (5) bảng lỗi thường gặp – cách sửa không phải làm lại từ đầu. Dòng đầu ghi \"BẢN NHÁP – GV đo lại bản in trước khi dùng\".",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "3", "required": true },
+    { "name": "do_dung", "label": "Đồ dùng cần làm", "example": "ống cắm bút hình hộp có đáy", "required": true },
+    { "name": "kich_thuoc", "label": "Kích thước sản phẩm", "example": "đáy 7 × 7 cm, cao 10 cm", "required": true },
+    { "name": "kho_giay", "label": "Khổ giấy", "example": "A4 (21 × 29,7 cm)", "required": true }
+  ],
+  "sampleInput": "Lớp 3; ống cắm bút hình hộp có đáy; đáy 7 × 7 cm, cao 10 cm; giấy A4 (21 × 29,7 cm).",
+  "sampleOutput": "BẢN NHÁP – GV đo lại bản in trước khi dùng\n(1) 4 mặt bên 7 × 10 cm xếp thành dải; mép dán 1 × 10 cm bên phải dải; đáy 7 × 7 cm gắn dưới mặt bên thứ hai; 3 mép dán đáy 1 cm.\n(2) Ngang: 4 × 7 + 1 = 29 cm < 29,7 cm. Cao: 10 + 7 + 1 = 18 cm < 21 cm. Vừa khổ A4, lề còn rất hẹp ở chiều ngang (0,7 cm) nên đặt hình sát mép giấy.\n(3) Tô nét cắt – cắt theo nét liền – miết thước rồi gấp 8 nét đứt – dán mép bên, giữ 20 giây – gấp đáy, dán 3 mép vào trong – thử với 5 bút chì.\n(4) Kéo: ngồi yên khi cắt; cắt hướng ra xa người; đi lại khép kéo, mũi chúc xuống; đưa kéo chìa tay cầm. Keo: bôi mỏng vào mép dán; không đưa lên mặt, đậy nắp; rửa tay sau tiết.\n(5) Thiếu mép dán → dán bù dải bìa 1 cm; mép bung → bôi lại, giữ 20 giây; hộp xoắn → miết thước, gấp lại.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tự cộng lại chiều ngang, chiều cao và so với khổ giấy",
+    "In thử một bản, đo cạnh đáy bằng thước xem đúng tỉ lệ 1:1",
+    "Đếm số nét đứt trên bản vẽ, so với số AI đưa",
+    "Kiểm tra danh sách dụng cụ không có dao rọc giấy, keo nóng"
+  ],
+  "safeguards": [
+    "Không nhập tên, ảnh học sinh vào công cụ AI",
+    "Quy tắc an toàn phải được GV làm mẫu và thực hành, không chỉ phát bản in",
+    "GV quyết định dụng cụ cuối cùng theo điều kiện lớp"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

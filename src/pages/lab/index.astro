@@ -8,8 +8,8 @@ const ready = labs.filter((l) => isLabReady(l.data.id)).length;
 const TOOLS = ['Google Workspace / Microsoft 365', 'Excel / Sheets', 'Trello / Planner', 'eOffice / chữ ký số', 'ChatGPT / Gemini', 'NotebookLM', 'Canva / Gamma / PowerPoint', 'Looker Studio / công cụ web', 'GeoGebra / PhET / lab tự xây', 'AI Agent môi trường làm việc', 'LMS / kho học liệu'];
 const tools = (await getCollection('lessons')).filter((l) => l.data.kind === 'tool');
 ---
-<BaseLayout title="AI Lab & Agent Studio" section="lab" breadcrumb={[{ label: 'AI Lab & Agent Studio' }]}>
-  <h1>AI Lab &amp; Agent Studio</h1>
+<BaseLayout title="Phòng thực hành số & AI" section="lab" breadcrumb={[{ label: 'Phòng thực hành số & AI' }]}>
+  <h1>Phòng thực hành số &amp; AI</h1>
   <p class="lead">Ba lớp: hiểu công nghệ → thao tác công cụ → tạo sản phẩm. Lab chạy trên trình duyệt bằng dữ liệu giả, lưu cục bộ, ghi rõ chế độ ngoại tuyến. Không lab nào giả kết quả gọi mô hình AI.</p>
   <p><strong>{ready}/{labs.length}</strong> lab đã chạy được. Các lab còn lại liệt kê mục đích và điều kiện kiểm tra để bạn biết phạm vi.</p>
   <div class="grid">

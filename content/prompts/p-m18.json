@@ -1,0 +1,35 @@
+{
+  "id": "p-m18",
+  "title": "Soạn nháp phiếu phản hồi kiểm tra nội bộ từ bảng liên kết minh chứng",
+  "problem": "PHT cần bản nháp phiếu phản hồi riêng cho từng tổ và báo cáo tổng hợp có mẫu số đúng, mà không để AI kết luận tổ làm đối phó, xếp loại giáo viên hay coi minh chứng chưa kiểm tra là không đạt.",
+  "audience": ["PHT", "HT", "TTCM"],
+  "levels": ["MN", "TH", "THCS", "THPT"],
+  "related": ["M18", "pb-m18-kiem-tra-noi-bo", "L01", "b3"],
+  "template": "Vai trò: bạn là trợ lý của trưởng ban kiểm tra nội bộ, chỉ làm việc với bảng liên kết minh chứng đã được ban kiểm tra chấm.\nBối cảnh: {{truong}} kiểm tra nội bộ đợt {{dot_kiem_tra}}. Đối tượng: {{danh_sach_to}}. Tiêu chí: {{tieu_chi}}. Ngày công bố kế hoạch: {{ngay_cong_bo}}. Trạng thái mỗi minh chứng chỉ có 4 giá trị: Đạt, Cần bổ sung, Thiếu, Chưa kiểm tra.\nNhiệm vụ: (a) đếm số minh chứng theo trạng thái cho cả trường và cho từng tổ; (b) tính tỷ lệ hoàn thành kiểm tra = (tổng − chưa kiểm tra)/tổng và tỷ lệ đạt = Đạt/(tổng − chưa kiểm tra), ghi mẫu số; (c) liệt kê dòng cần xác minh: ảnh chụp hoặc tệp có ngày tạo sau ngày công bố, dòng Đạt mà không có liên kết, dòng Thiếu mà có liên kết; (d) soạn nháp phiếu phản hồi cho tổ {{to_can_phan_hoi}} gồm điểm làm tốt có dẫn mã minh chứng, việc cần bổ sung kèm hạn đề xuất, việc chưa kiểm tra được và lý do.\nRàng buộc: chỉ dùng thông tin trong bảng; không suy diễn nội dung minh chứng chưa xem. Không kết luận tổ \"làm đối phó\" hay \"gian lận\"; chỉ ghi \"cần xác minh nguồn gốc\". Không coi Chưa kiểm tra là không đạt. Không xếp hạng tổ, không nhận xét cá nhân giáo viên. Nếu bảng có tên học sinh, điểm cá nhân hoặc thông tin sức khỏe, dừng lại và nhắc người dùng xóa. Không gửi phiếu.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – chưa duyệt\"; (1) bảng đếm trạng thái; (2) hai tỷ lệ có mẫu số; (3) danh sách cần xác minh có mã minh chứng; (4) phiếu phản hồi theo 4 mục: điểm làm tốt, cần bổ sung, chưa kiểm tra được, kiến nghị với nhà trường.\n\nBảng liên kết minh chứng:\n{{bang_minh_chung}}",
+  "variables": [
+    { "name": "truong", "label": "Tên trường (giả lập khi luyện tập)", "example": "Trường Minh Họa", "required": true },
+    { "name": "dot_kiem_tra", "label": "Đợt kiểm tra", "example": "Tháng 12/2026, hồ sơ chuyên môn tổ", "required": true },
+    { "name": "danh_sach_to", "label": "Danh sách tổ được kiểm tra", "example": "Tổ A, B, C, D, E", "required": true },
+    { "name": "tieu_chi", "label": "Tiêu chí kiểm tra", "example": "TC1 Kế hoạch dạy học của tổ; TC2 Biên bản sinh hoạt chuyên môn; TC3 Kế hoạch bài dạy có góp ý; TC4 Đánh giá thường xuyên đã cập nhật", "required": true },
+    { "name": "ngay_cong_bo", "label": "Ngày công bố kế hoạch kiểm tra", "example": "2026-12-01", "required": true },
+    { "name": "to_can_phan_hoi", "label": "Tổ cần soạn phiếu phản hồi", "example": "Tổ B", "required": true },
+    { "name": "bang_minh_chung", "label": "Bảng liên kết minh chứng (không có tên học sinh, không có điểm cá nhân)", "example": "Mã | Tổ | Tiêu chí | Loại | Ngày tạo gốc | Liên kết | Trạng thái | Nhận xét\nMC05 | B | TC1 | Gốc điện tử | 2026-09-14 | có | Đạt |\nMC06 | B | TC2 | Ảnh chụp | 2026-12-08 | có | Cần bổ sung | Thiếu tháng 9 và 11\nMC07 | B | TC3 | Gốc điện tử | 2026-10-25 | có | Đạt |\nMC08 | B | TC4 | Gốc điện tử | 2026-11-29 | có | Đạt |\nMC16 | D | TC4 | Gốc điện tử | 2026-11-30 | có | Chưa kiểm tra | Chưa được cấp quyền xem", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Trường Minh Họa, đợt tháng 12/2026, 5 tổ × 4 tiêu chí, ngày công bố 2026-12-01; dán đủ 20 dòng từ tệp ds-m18-lien-ket-minh-chung; soạn phiếu cho tổ B.",
+  "sampleOutput": "BẢN NHÁP – chưa duyệt\n(1) Cả trường: Đạt 13, Cần bổ sung 2, Thiếu 2, Chưa kiểm tra 3, tổng 20. Tổ B: Đạt 3, Cần bổ sung 1.\n(2) Tỷ lệ hoàn thành kiểm tra = 17/20 = 85%. Tỷ lệ đạt = 13/17 = 76,5% (tính trên 17 minh chứng đã kiểm tra; 3 minh chứng chưa kiểm tra không tính vào mẫu số).\n(3) Cần xác minh: MC06 – ảnh chụp, ngày tạo 2026-12-08 sau ngày công bố 2026-12-01, cần hỏi tổ B bản gốc lưu ở đâu. Không có dòng Đạt thiếu liên kết.\n(4) Phiếu phản hồi tổ B. Điểm làm tốt: kế hoạch dạy học đã duyệt lưu trên eOffice (MC05); thư mục KHBD có góp ý ghi ngày (MC07); đánh giá thường xuyên cập nhật trên hệ thống (MC08). Cần bổ sung: lưu bản quét biên bản SHCM giấy gốc tháng 9–11 vào thư mục tổ thay cho ảnh chụp trong nhóm tin nhắn (MC06), hạn đề xuất 2026-12-18, tổ trưởng B thực hiện. Chưa kiểm tra được: không có. Kiến nghị với nhà trường: thống nhất thư mục lưu biên bản SHCM cho các tổ.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tự đếm lại 13/2/2/3 bằng COUNTIF; nếu AI ra số khác, không dùng bản nháp",
+    "Kiểm tra mẫu số tỷ lệ đạt là 17 (đã kiểm tra), không phải 20",
+    "Đọc phiếu: không có từ đối phó, gian lận, yếu kém; không có tên giáo viên hay xếp hạng tổ",
+    "Mỗi điểm làm tốt và việc cần bổ sung đều dẫn đúng mã minh chứng có trong bảng"
+  ],
+  "safeguards": [
+    "Chỉ dán bảng trạng thái và nhận xét; không dán nội dung minh chứng, bảng điểm, học bạ hay tệp có tên học sinh",
+    "Không dán liên kết thật tới hệ thống của trường vào AI công cộng; dùng mã minh chứng",
+    "Trưởng ban kiểm tra đọc, sửa và ký phiếu trước khi gửi riêng cho tổ trưởng; AI không gửi"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

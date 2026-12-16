@@ -1,0 +1,33 @@
+{
+  "id": "p-ld-mn-huong-dan-gvmn",
+  "title": "Nháp storyboard, thẻ in và khung phiếu quan sát cho hoạt động mầm non không màn hình",
+  "problem": "GVMN cần bản nháp chuẩn bị hoạt động nhanh nhưng AI hay đề xuất video, máy tính bảng, hình sai hoặc câu nhận xét kiểu chẩn đoán về trẻ.",
+  "audience": ["GV", "PHT", "HT"],
+  "levels": ["MN"],
+  "related": ["ld-mn-huong-dan-gvmn", "L07", "L14", "b7"],
+  "template": "Bạn là trợ lý chuẩn bị hoạt động cho giáo viên mầm non.\nBối cảnh: lớp {{do_tuoi}}, lĩnh vực phát triển {{linh_vuc}}, hoạt động \"{{hoat_dong}}\". Đồ dùng sẵn có: {{do_dung_co_san}}. Trẻ không dùng màn hình, không dùng thiết bị, không tiếp xúc AI trong giờ.\nNhiệm vụ: (1) viết storyboard 4 khung, mỗi khung gồm: trẻ làm gì (bằng tay, chân, lời nói), cô nói gì (ít nhất 1 câu hỏi mở), đồ dùng là vật thật hoặc thẻ in; (2) đề xuất nội dung cho {{so_the}} thẻ in, mỗi thẻ mô tả hình bằng lời để giáo viên tự vẽ hoặc kiểm; (3) tạo khung phiếu quan sát gồm cột mã trẻ, lĩnh vực, hành vi thấy hoặc nghe được, việc cô thử tiếp.\nRàng buộc: không đề xuất video, tivi, máy tính bảng, trò chơi trên màn hình; đồ dùng an toàn với độ tuổi; không viết câu nhận xét, xếp loại hay chẩn đoán trẻ; không hỏi hoặc dùng thông tin về trẻ cụ thể. Nếu hoạt động không hợp độ tuổi, nói rõ và đề xuất điều chỉnh.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – GV kiểm trước khi dùng\"; bảng storyboard 4 hàng; danh sách thẻ đánh số; bảng phiếu quan sát trống có 1 dòng ví dụ dùng mã TRE_DEMO_01; cuối cùng 3 điểm GV cần tự kiểm.",
+  "variables": [
+    { "name": "do_tuoi", "label": "Độ tuổi", "example": "mẫu giáo nhỡ 4–5 tuổi", "required": true },
+    { "name": "linh_vuc", "label": "Lĩnh vực phát triển", "example": "nhận thức", "required": true },
+    { "name": "hoat_dong", "label": "Hoạt động trong kế hoạch tuần", "example": "Phân loại lá theo đặc điểm", "required": true },
+    { "name": "do_dung_co_san", "label": "Đồ dùng sẵn có (không ghi gì về trẻ)", "example": "giỏ lá sân trường đã rửa, 2 khay nhựa, bìa cứng, bút dạ", "required": true, "multiline": true },
+    { "name": "so_the", "label": "Số thẻ in", "example": "6", "required": true }
+  ],
+  "sampleInput": "Mẫu giáo nhỡ 4–5 tuổi, lĩnh vực nhận thức, hoạt động Phân loại lá theo đặc điểm, đồ dùng: giỏ lá đã rửa, 2 khay, bìa cứng; 6 thẻ.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm trước khi dùng\nStoryboard:\n| Khung | Trẻ làm gì | Cô nói gì | Đồ dùng |\n| 1 | Mỗi trẻ cầm một chiếc lá, sờ mặt và mép lá | \"Lá của con thế nào?\" | Giỏ lá |\n| 2 | So hai lá, chỉ lá to hơn | \"Vì sao con biết lá này to hơn?\" | Lá, thẻ \"to\", \"nhỏ\" |\n| 3 | Đặt lá vào khay có thẻ | \"Con đặt lá này vào khay nào?\" | 2 khay, 2 thẻ |\n| 4 | Kể lại cách xếp | \"Có lá nào khó xếp không?\" | Không thêm |\nThẻ: 1. Lá to (một lá rộng bằng bàn tay người lớn); 2. Lá nhỏ (bằng đầu ngón tay cái); 3. Mép răng cưa; 4. Mép trơn; 5. Lá dài; 6. Lá tròn.\nPhiếu quan sát: | Mã trẻ | Lĩnh vực | Hành vi thấy/nghe | Việc cô thử tiếp | — ví dụ: TRE_DEMO_01 | Nhận thức | Xếp 5/6 lá đúng khay | Hỏi thêm về mép lá |\nGV tự kiểm: hình thẻ đúng thực tế; lá sạch, không có gai; câu hỏi mở ở mọi khung.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đọc cột Trẻ làm gì: không có động từ xem, bấm, nhìn màn hình",
+    "Kiểm hình từng thẻ với vật thật (số chân, số cánh, màu, tỷ lệ) trước khi in",
+    "Phiếu quan sát không có câu nhận xét, xếp loại hay chẩn đoán",
+    "Dòng đầu có nhãn BẢN NHÁP"
+  ],
+  "safeguards": [
+    "Không dán tên, ảnh, giọng nói, tình trạng sức khỏe hay ghi chú về trẻ cụ thể",
+    "Không dùng AI để nhận xét, đánh giá hay chẩn đoán trẻ",
+    "Chỉ dùng công cụ AI được trường cho phép bằng tài khoản công vụ; PHT xem bộ chuẩn bị trước khi dùng"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "p-k06-cb",
+  "title": "Viết truyện ngắn tự soạn để HS tiểu học luyện xếp trình tự sự việc",
+  "problem": "GV Tiếng Việt cần thêm truyện ngắn nguyên bản có từ chỉ thời gian và cặp nguyên nhân – kết quả để HS luyện xếp trình tự, kèm thẻ câu, phiếu học tập và đáp án; không chép tác phẩm có bản quyền.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k06-co-ban"],
+  "template": "Vai trò: bạn là trợ lý soạn học liệu môn Tiếng Việt tiểu học.\nBối cảnh: HS lớp {{lop}} đang luyện nhận biết trình tự sự việc trong câu chuyện. GV cần một truyện ngắn nguyên bản chủ đề \"{{chu_de}}\", nhân vật: {{nhan_vat}}. HS sẽ xếp thẻ câu xáo trộn rồi kể lại.\nNhiệm vụ: (1) viết truyện gồm đúng {{so_su_viec}} sự việc, mỗi sự việc một câu; (2) dùng các từ chỉ thời gian sau ở đầu một số câu: {{tu_chi_thoi_gian}}; bắt buộc có ít nhất hai câu liền nhau không có từ chỉ thời gian, thứ tự của chúng chỉ suy ra được bằng quan hệ nguyên nhân – kết quả; (3) tạo bảng thẻ câu xáo trộn ghi chữ cái A, B, C…; (4) soạn phiếu học tập 4 bài: đánh số thứ tự, gạch chân từ chỉ thời gian, giải thích một cặp câu bằng \"Vì…\", viết tiếp một câu; (5) ghi đáp án và 3 mẫu nhận xét theo hướng hỗ trợ tiến bộ cho 3 kiểu bài làm (sai một cặp ở giữa, đúng nhưng chưa giải thích, đúng hết).\nRàng buộc: truyện hoàn toàn tự viết, không dựa theo hoặc trích truyện đã xuất bản, không dùng nhân vật có bản quyền; mỗi câu tối đa 15 tiếng, từ ngữ quen thuộc với HS lớp {{lop}}; không có chi tiết bạo lực, sợ hãi; nhận xét không so sánh HS với nhau, không chấm điểm xếp hạng. Không gán mã yêu cầu cần đạt; nếu cần, ghi \"GV đối chiếu chương trình\". Thiếu thông tin thì hỏi lại.\nĐịnh dạng: truyện đánh số; bảng thẻ (Chữ cái | Câu); phiếu học tập; đáp án; bảng nhận xét. Dòng đầu ghi \"BẢN NHÁP – GV kiểm trước khi dùng\".",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "2", "required": true },
+    { "name": "chu_de", "label": "Chủ đề truyện", "example": "Giúp bà tưới rau", "required": true },
+    { "name": "nhan_vat", "label": "Nhân vật (tên con vật hoặc tên tự đặt)", "example": "Gà Con và bà Gà Mái", "required": true },
+    { "name": "so_su_viec", "label": "Số sự việc", "example": "5", "required": true },
+    { "name": "tu_chi_thoi_gian", "label": "Từ chỉ thời gian muốn dùng", "example": "Buổi sáng, Lúc chiều, Hôm sau", "required": true }
+  ],
+  "sampleInput": "Lớp 2; Giúp bà tưới rau; Gà Con và bà Gà Mái; 5 sự việc; Buổi sáng, Lúc chiều, Hôm sau.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm trước khi dùng\nTruyện \"Gà Con tưới rau\":\n1. Buổi sáng, bà Gà Mái gieo hạt rau ngoài vườn.\n2. Lúc chiều, nắng to làm đất khô nứt.\n3. Gà Con thấy luống đất khô, vội đi lấy bình tưới.\n4. Gà Con tưới đều từng luống cho bà.\n5. Hôm sau, những mầm rau xanh nhú lên.\nThẻ: A (câu 4), B (câu 1), C (câu 5), D (câu 2), E (câu 3).\nĐáp án Bài 1: B – D – E – A – C. Bài 2: Buổi sáng, Lúc chiều, Hôm sau. Bài 3: \"Vì Gà Con phải lấy bình tưới trước rồi mới tưới được.\"\nNhận xét mẫu (sai cặp giữa): \"Em đặt đúng câu đầu và câu cuối. Em đọc lại E và A: Gà Con cần làm gì trước khi tưới?\"...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tự xếp lại thẻ theo đáp án; kiểm cặp không có từ chỉ thời gian chỉ có một thứ tự hợp lý",
+    "Đếm tiếng mỗi câu và đếm đủ số sự việc",
+    "Tìm thử vài câu trên công cụ tìm kiếm để chắc truyện không trùng truyện đã xuất bản",
+    "Đọc nhận xét mẫu: không có từ so sánh, xếp hạng HS"
+  ],
+  "safeguards": [
+    "Không nhập họ tên, bài làm có tên hay thông tin cá nhân của HS vào AI",
+    "Truyện và đáp án là bản nháp; GV chịu trách nhiệm nội dung trước khi dùng",
+    "Không dùng AI để chấm hay xếp loại HS"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

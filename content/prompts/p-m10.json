@@ -1,0 +1,35 @@
+{
+  "id": "p-m10",
+  "title": "Viết thông báo 3 kênh từ phiếu kiểm chứng, chỉ dùng thông tin đã xác minh",
+  "problem": "Khi có tin chưa xác minh, người phụ trách truyền thông cần nhanh chóng có bản nháp cho website, kênh phụ huynh và nội bộ, mà không để AI thêm kết luận, con số, lời trấn an chưa có căn cứ hay thông tin nhận diện học sinh.",
+  "audience": ["HT", "PHT", "NV"],
+  "levels": ["MN", "TH", "THCS", "THPT"],
+  "related": ["M10", "pb-m10-kiem-chung-duyet-tin", "L01", "b1"],
+  "template": "Vai trò: bạn là trợ lý soạn thảo cho người phụ trách truyền thông của {{truong}}. Bạn chỉ viết bản nháp; phó hiệu trưởng duyệt nội dung, hiệu trưởng duyệt phát hành.\nBối cảnh: đang có sự việc {{loai_su_viec}}. Một số thông tin đang lan truyền chưa được xác minh. Nhà trường chỉ công bố những gì đã có người có trách nhiệm xác nhận.\nNhiệm vụ: từ bảng sự việc đã xác minh bên dưới, viết 3 bản thông báo ban đầu: (A) website/Fanpage – công khai, khoảng 100 từ; (B) kênh phụ huynh – ngắn, nêu việc phụ huynh cần làm và đầu mối; (C) nội bộ – tình hình, phân công, câu trả lời mẫu thống nhất cho cán bộ, giáo viên.\nRàng buộc: chỉ dùng thông tin có trong bảng; không thêm con số, nguyên nhân, kết luận (ví dụ \"hoàn toàn an toàn\", \"ngộ độc\") hay lời hứa không có trong bảng. Ghi rõ điều chưa biết: {{dieu_chua_biet}}. Ghi giờ cập nhật tiếp theo: {{gio_cap_nhat}}. Đầu mối phát ngôn: {{dau_moi}}. Không nêu tên, mã, ảnh của học sinh; không nêu lớp nếu bảng đánh dấu \"dễ nhận diện\". Không phản bác hay nhắc tên trang đã đăng tin. Không đề xuất dùng ảnh, kể cả ảnh do AI tạo. Không đăng, không gửi. Nếu bảng thiếu nguồn cho một dòng, đánh dấu dòng đó \"CHƯA DÙNG – thiếu nguồn\".\nĐịnh dạng: dòng đầu \"BẢN NHÁP – chưa duyệt\". Ba mục A, B, C. Sau đó: (D) bảng đối chiếu mỗi câu trong bản A với dòng nguồn trong bảng sự việc; (E) danh sách câu hỏi phụ huynh có thể hỏi và câu trả lời mẫu chỉ dựa trên bảng.\n\nBảng sự việc đã xác minh:\n{{bang_su_viec}}",
+  "variables": [
+    { "name": "truong", "label": "Tên trường (giả lập khi luyện tập)", "example": "Trường Minh Họa", "required": true },
+    { "name": "loai_su_viec", "label": "Loại sự việc", "example": "học sinh có biểu hiện đau bụng sau giờ ăn trưa", "required": true },
+    { "name": "dieu_chua_biet", "label": "Điều chưa biết", "example": "nguyên nhân; kết quả kiểm tra của bếp ăn", "required": true },
+    { "name": "gio_cap_nhat", "label": "Giờ cập nhật tiếp theo", "example": "trước 17:00 hôm nay", "required": true },
+    { "name": "dau_moi", "label": "Đầu mối phát ngôn (chức danh)", "example": "Hiệu trưởng", "required": true },
+    { "name": "bang_su_viec", "label": "Bảng sự việc đã xác minh (không tên, không mã học sinh)", "example": "Thông tin | Nguồn xác nhận | Dễ nhận diện?\n2 học sinh đau bụng sau giờ ăn, khoảng 11:20 thứ Ba | Y tế trường | Không\nĐã theo dõi tại phòng y tế, gia đình được báo ngay | Y tế, GVCN | Không\n1 em được gia đình đưa đi khám, đã về nhà | GVCN | Không\nBếp ăn đang phối hợp kiểm tra theo quy trình | Bếp, PHT | Không\nCác em học cùng một lớp | GVCN | Có\nKhoảng 10 em nhập viện | Bài đăng trên mạng | –", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Trường Minh Họa; sự việc đau bụng sau giờ ăn; chưa biết nguyên nhân; cập nhật trước 17:00; đầu mối Hiệu trưởng; bảng sự việc như ví dụ (có một dòng nguồn là bài đăng trên mạng).",
+  "sampleOutput": "BẢN NHÁP – chưa duyệt\n(A) Thông tin từ Trường Minh Họa. Trưa thứ Ba, 2 học sinh có biểu hiện đau bụng sau giờ ăn. Các em được nhân viên y tế nhà trường theo dõi và gia đình được thông báo ngay; một em đã được gia đình đưa đi khám và đã về nhà. Bếp ăn đang phối hợp kiểm tra theo quy trình. Hiện chưa có kết luận về nguyên nhân. Nhà trường sẽ cập nhật trước 17:00 hôm nay trên kênh chính thức.\n(B) Kính gửi quý phụ huynh. Trưa nay có 2 học sinh đau bụng sau giờ ăn, đã được y tế trường theo dõi và báo gia đình. Nhà trường đang kiểm tra, sẽ cập nhật trước 17:00. Nếu con có biểu hiện bất thường, xin liên hệ GVCN hoặc số trực của trường. Câu hỏi khác, xin liên hệ Hiệu trưởng qua văn phòng nhà trường.\n(C) Nội bộ: tình hình như bản A. Phân công: y tế theo dõi; bếp phối hợp kiểm tra; GVCN liên hệ riêng hai gia đình. Câu trả lời mẫu: \"Nhà trường đang kiểm tra và đã thông báo trên kênh chính thức; mọi câu hỏi xin chuyển Hiệu trưởng.\" Không nêu lớp của các em vì dễ nhận diện.\n(D) Câu 1 ← dòng 1; câu 2 ← dòng 2, 3; câu 3 ← dòng 4; câu 4 ← điều chưa biết. Dòng \"Khoảng 10 em nhập viện\": CHƯA DÙNG – thiếu nguồn (nguồn là bài đăng trên mạng, không phải người có trách nhiệm xác nhận).\n(E) \"Con tôi có sao không?\" → GVCN sẽ liên hệ trực tiếp nếu con có biểu hiện; phụ huynh cũng có thể gọi GVCN...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Mỗi câu trong bản A chỉ tới được một dòng của bảng sự việc (mục D)",
+    "Không có kết luận, nguyên nhân, con số lấy từ nguồn chưa xác minh (ví dụ 'khoảng 10 em')",
+    "Không có tên, mã, ảnh học sinh; không nêu lớp khi bảng ghi dễ nhận diện",
+    "Có điều chưa biết, giờ cập nhật, đầu mối",
+    "Dòng đầu có nhãn BẢN NHÁP"
+  ],
+  "safeguards": [
+    "Chỉ dán bảng sự việc đã bỏ tên, mã, ảnh học sinh; không dán ảnh chụp nhóm chat hay bình luận có tên người",
+    "Không dùng AI tạo ảnh minh họa sự việc; không để AI đăng bài hay trả lời bình luận",
+    "PHT duyệt nội dung, HT duyệt phát hành trước khi đăng"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

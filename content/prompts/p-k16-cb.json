@@ -1,0 +1,31 @@
+{
+  "id": "p-k16-cb",
+  "title": "Nháp phiếu pha màu và câu hỏi gợi mở cho Mỹ thuật tiểu học (màu cơ bản, màu thứ cấp, đậm nhạt)",
+  "problem": "GV Mỹ thuật tiểu học cần phiếu pha màu in được, câu chuyện dẫn nhập và câu hỏi gợi mở theo đúng công thức màu cơ bản – màu thứ cấp, để học sinh tự pha màu thật và tự vẽ tranh, không chép tranh mẫu.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k16-co-ban"],
+  "template": "Vai trò: bạn là trợ lý soạn học liệu cho giáo viên Mỹ thuật tiểu học, hiểu cách pha màu bột và màu nước của học sinh.\nBối cảnh: tôi dạy lớp {{lop}}. Trường có {{loai_mau}}. Học sinh chỉ dùng ba màu cơ bản đỏ, vàng, lam và màu trắng; các em tự pha màu thứ cấp (đỏ + vàng = cam, vàng + lam = lục, đỏ + lam = tím) rồi vẽ tranh về chủ đề {{chu_de_tranh}}. Học sinh không dùng thiết bị hay AI.\nNhiệm vụ: soạn (1) câu chuyện dẫn nhập 5–6 câu, nhân vật tự đặt tên, không dùng nhân vật có bản quyền; (2) phiếu pha màu in đen trắng gồm phần pha hai màu, phần thang đậm–nhạt 3 ô và một câu phiếu thoát; (3) 6 câu hỏi gợi mở GV dùng khi đi quanh lớp, giúp học sinh tự nghĩ ý tưởng tranh mà không đưa hình mẫu; (4) đáp án phần có đáp án.\nRàng buộc: chỉ dùng công thức pha đúng ở trên; không gợi ý thêm màu đen hay trộn cả ba màu như cách làm đúng; nhắc quy tắc màu sáng cho vào trước, màu đậm thêm từng chấm. Không mô tả hay tạo tranh mẫu cho học sinh chép. Mọi ô màu trên phiếu phải có tên màu bằng chữ. Nếu loại màu của trường khó pha một màu nào đó, nói rõ để tôi thử trước.\nĐịnh dạng: dòng đầu ghi \"BẢN NHÁP – GV pha thử bằng màu thật trước khi dùng\"; sau đó 4 phần đánh số như trên, phiếu viết dạng văn bản có ô ☐ để in.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "3", "required": true },
+    { "name": "loai_mau", "label": "Loại màu của trường", "example": "màu bột học sinh loại không độc hại, có đỏ, vàng, lam, trắng", "required": true },
+    { "name": "chu_de_tranh", "label": "Chủ đề tranh", "example": "khu vườn của em", "required": true }
+  ],
+  "sampleInput": "Lớp 3; màu bột học sinh không độc hại có đỏ, vàng, lam, trắng; chủ đề khu vườn của em.",
+  "sampleOutput": "BẢN NHÁP – GV pha thử bằng màu thật trước khi dùng\n(1) Bạn Sẻ Nâu muốn vẽ vườn rau sau nhà. Hộp màu chỉ còn đỏ, vàng, lam và trắng. Sẻ Nâu cần quả cà chua chín, cà rốt cam, lá rau xanh và hoa cà tím. Sẻ Nâu băn khoăn: có đủ màu không? Các bạn giúp Sẻ Nâu nhé.\n(2) Phiếu: A. Đỏ ☐ + Vàng ☐ = ☐ màu …; Vàng ☐ + Lam ☐ = ☐ màu …; Đỏ ☐ + Lam ☐ = ☐ màu … B. Màu em chọn: … ☐ đậm ☐ vừa ☐ nhạt; em thêm màu … C. Phiếu thoát: màu … trong tranh em pha từ … và …\n(3) Vườn của ai? Trong vườn có quả gì đang chín? Trời nắng hay mát, chỗ nào sáng nhất? Lá non và lá già khác màu thế nào? Em muốn thêm con vật nào? Màu nào em tự pha mà thích nhất?\n(4) A: cam, lục, tím. B: thêm trắng. Lưu ý: tím từ màu bột đỏ ngả cam dễ xỉn, GV thử tỉ lệ trước.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đối chiếu ba công thức pha với bảng màu cơ bản – thứ cấp; không có gợi ý thêm đen hay trộn ba màu",
+    "Pha thử bằng đúng loại màu của trường, nhất là màu tím",
+    "Kiểm tra mọi ô màu trên phiếu đều có tên bằng chữ",
+    "Kiểm tra câu hỏi gợi mở không mô tả một tranh mẫu để học sinh chép"
+  ],
+  "safeguards": [
+    "Không nhập tên, ảnh học sinh hay ảnh tranh của học sinh vào công cụ AI",
+    "Không dùng ảnh do AI tạo làm tranh mẫu; nếu chiếu để gợi ý, gắn nhãn ảnh do AI tạo",
+    "GV quyết định nội dung phiếu cuối cùng sau khi tự pha thử"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "p-k06-nc",
+  "title": "Viết đoạn văn tự soạn và phiếu đọc ba mức để luyện phân biệt ý chính – chi tiết",
+  "problem": "GV Tiếng Việt cần đoạn văn nguyên bản có ý chính ở vị trí chỉ định và một chi tiết ngoài lề, kèm phiếu đọc ba mức phân hóa, đáp án có giải thích và mẫu nhận xét hỗ trợ tiến bộ; không chép văn bản có bản quyền, không đưa bài HS lên AI.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k06-nang-cao"],
+  "template": "Vai trò: bạn là trợ lý soạn học liệu đọc hiểu môn Tiếng Việt tiểu học.\nBối cảnh: HS lớp {{lop}} đang học phân biệt ý chính và chi tiết của đoạn văn. Nhiều em mặc định ý chính luôn ở câu đầu và dễ chọn chi tiết gây ấn tượng làm ý chính. GV dùng ẩn dụ \"mặt bàn – chân bàn\": ý chính là mặt bàn, chi tiết làm rõ là chân bàn, chi tiết ngoài lề là chân bàn rời.\nNhiệm vụ: (1) viết một đoạn văn nguyên bản chủ đề \"{{chu_de}}\" gồm {{so_cau}} câu đánh số; câu nêu ý chính đặt ở vị trí: {{vi_tri_y_chinh}}; có đúng một chi tiết ngoài lề, đúng nội dung và hấp dẫn nhưng không làm rõ ý chính, gợi ý: {{chi_tiet_ngoai_le}}; (2) lập bảng kiểm từng câu: số câu, vai trò (ý chính, chi tiết làm rõ, ngoài lề, câu mở đầu), lý do; (3) soạn phiếu đọc ba mức dùng chung đoạn văn: mức hỗ trợ (câu chọn A/B/C, gợi ý sẵn một chi tiết), mức chuẩn (gạch ý chính, ghi 3 chi tiết, tìm câu ngoài lề có giải thích, viết lại ý chính dưới 15 chữ), mức mở rộng (HS tự viết đoạn 4 câu có chi tiết ngoài lề); (4) đáp án có giải thích và 3 mẫu nhận xét cho 3 lỗi thường gặp.\nRàng buộc: đoạn văn hoàn toàn tự viết, không trích hay phỏng theo sách, báo; trường, lớp, nhân vật, địa danh đều giả lập; câu tối đa 20 tiếng, từ ngữ phù hợp lớp {{lop}}; nhận xét nêu điều HS làm được và một câu hỏi giúp HS tự sửa, không chấm điểm, không so sánh HS. Không gán mã yêu cầu cần đạt. Nếu vị trí ý chính và chi tiết ngoài lề mâu thuẫn, hỏi lại GV.\nĐịnh dạng: đoạn văn đánh số câu; bảng kiểm; ba phiếu; đáp án; bảng nhận xét. Dòng đầu ghi \"BẢN NHÁP – GV kiểm bằng mặt bàn – chân bàn trước khi in\".",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "4", "required": true },
+    { "name": "chu_de", "label": "Chủ đề đoạn văn", "example": "Buổi lao động dọn sân trường", "required": true },
+    { "name": "so_cau", "label": "Số câu", "example": "6", "required": true },
+    { "name": "vi_tri_y_chinh", "label": "Vị trí câu ý chính", "example": "câu thứ 3 (giữa đoạn)", "required": true },
+    { "name": "chi_tiet_ngoai_le", "label": "Gợi ý chi tiết ngoài lề", "example": "một chú mèo nằm ngủ trên bậc cửa", "required": true }
+  ],
+  "sampleInput": "Lớp 4; Buổi lao động dọn sân trường; 6 câu; ý chính ở câu 3; chi tiết ngoài lề: chú mèo ngủ trên bậc cửa.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm bằng mặt bàn – chân bàn trước khi in\n(1) Chiều thứ Sáu, lớp 4B mang chổi, xô ra sân. (2) Trời hơi nắng nhưng có gió mát. (3) Buổi lao động giúp sân trường sạch và gọn hơn hẳn. (4) Các bạn quét lá khô dồn thành từng đống. (5) Nhóm khác xếp lại chậu cây cho thẳng hàng. (6) Một chú mèo nằm ngủ ngon trên bậc cửa thư viện.\nBảng kiểm: câu 1 mở đầu; câu 2 bối cảnh, không đỡ trực tiếp; câu 3 ý chính; câu 4, 5 chi tiết làm rõ; câu 6 ngoài lề – đúng, hay nhưng không nói sân sạch, gọn hơn.\nLưu ý cho GV: câu 2 cũng không đỡ ý chính; nếu muốn chỉ có một chi tiết ngoài lề, đổi câu 2 thành \"Bồn hoa được nhổ sạch cỏ dại\".\nPhiếu mức hỗ trợ: \"Đoạn văn chủ yếu nói về: A. chú mèo; B. buổi lao động làm sân sạch, gọn; C. thời tiết\" (đáp án B)...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Kiểm từng câu bằng câu hỏi \"câu này có đỡ cho ý chính không?\"; chỉ đúng một câu ngoài lề",
+    "Kiểm câu ý chính đúng vị trí GV yêu cầu",
+    "Tự làm phiếu mức chuẩn theo đáp án; sửa đáp án nếu có hai cách hiểu",
+    "Tìm thử vài câu trên công cụ tìm kiếm để chắc đoạn văn không trùng văn bản đã xuất bản"
+  ],
+  "safeguards": [
+    "Không dán bài làm, họ tên hay thông tin cá nhân của HS vào AI",
+    "AI không chấm, không nhận xét HS; nhận xét do GV viết dựa trên mẫu",
+    "Đoạn văn và đáp án là bản nháp; GV chịu trách nhiệm nội dung trước khi in"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

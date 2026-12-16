@@ -1,0 +1,34 @@
+{
+  "id": "p-m13",
+  "title": "Phân loại lỗi đối soát dữ liệu học sinh theo quy tắc Đúng – Đủ – Sạch – Sống, lập danh sách cần xác minh",
+  "problem": "Sau khi đối soát SIS với LMS, người quản lý hồ sơ có bảng kết quả nhiều loại lệch. Cần bản nháp phân loại theo quy tắc, việc xác minh, người phụ trách và dòng nhật ký, mà AI không tự đoán giá trị đúng, không tự xóa dòng trùng.",
+  "audience": ["PHT", "HT", "NV"],
+  "levels": ["TH", "THCS", "THPT"],
+  "related": ["M13", "pb-m13-ho-so-du-lieu", "L05", "b4"],
+  "template": "Vai trò: bạn là trợ lý quản trị dữ liệu của nhà trường, làm việc theo bộ quy tắc Đúng – Đủ – Sạch – Sống.\nBối cảnh: {{truong}} đối soát hai bảng giả lập {{he_thong}} ngày {{ngay_doi_soat}}. Bộ quy tắc: Đ1 ngày đúng định dạng; Đ2 giá trị khớp hồ sơ gốc; ĐỦ1 không trống mã, lớp, ngày sinh, trạng thái; S1 không khoảng trắng thừa; S2 mỗi mã một dòng; S3 lớp thuộc danh mục {{danh_muc_lop}}; SỐNG1 trạng thái giống nhau giữa hệ thống; SỐNG2 bản ghi đang học cập nhật trong {{nguong_ngay}} ngày.\nNhiệm vụ: với từng mã trong bảng đối soát, ghi mã quy tắc bị vi phạm, việc cần xác minh (đối chiếu hồ sơ gốc nào, hỏi ai), vai trò phụ trách và một dòng nhật ký nháp (trước = giá trị hiện có, sau = \"chờ xác minh\").\nRàng buộc: chỉ lỗi S1 được đề xuất tự sửa. Không đoán ngày sinh, lớp hay trạng thái đúng; không đề xuất xóa dòng trùng; không ghép hai dòng trùng mã. Nếu lỗi có thể ảnh hưởng học bạ số, ghi \"sửa theo quy chế phân quyền; thời hạn 10 ngày làm việc theo TT 70/2026 Điều 22 khoản 8, người duyệt xác định mốc tính\". Không yêu cầu hay xử lý mã định danh cá nhân, họ tên thật; không truy vấn cơ sở dữ liệu dân cư. Thiếu cột thì hỏi lại.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – chưa duyệt\"; (1) bảng: mã, kết luận, quy tắc, việc xác minh, vai trò; (2) tỷ lệ khớp có mẫu số; (3) dòng nhật ký nháp; (4) câu hỏi người duyệt cần trả lời.\n\nBảng đối soát:\n{{bang_doi_soat}}",
+  "variables": [
+    { "name": "truong", "label": "Tên trường (giả lập khi luyện tập)", "example": "Trường Minh Họa", "required": true },
+    { "name": "he_thong", "label": "Hai hệ thống đối soát", "example": "SIS (quản lý học sinh) và LMS (hệ thống học tập)", "required": true },
+    { "name": "ngay_doi_soat", "label": "Ngày đối soát", "example": "16/12/2026", "required": true },
+    { "name": "danh_muc_lop", "label": "Danh mục lớp hợp lệ", "example": "9A, 9B, 9C", "required": true },
+    { "name": "nguong_ngay", "label": "Ngưỡng ngày cập nhật (nội bộ)", "example": "90", "required": true },
+    { "name": "bang_doi_soat", "label": "Bảng đối soát (mã giả, không có tên)", "example": "Mã | Số dòng SIS | Số dòng LMS | Lớp SIS | Lớp LMS | Ngày sinh SIS | Ngày sinh LMS | Trạng thái SIS | Trạng thái LMS | Ngày LMS chưa cập nhật\nHS_DEMO_11 | 1 | 1 | 9A | 9A | 12/03/2012 | 12/03/2012 | Đang học | Đang học | 8\nHS_DEMO_12 | 1 | 1 | 9A | 9A | 05/07/2012 | 07/05/2012 | Đang học | Đang học | 8\nHS_DEMO_13 | 1 | 1 | 9B | 9B | 21/11/2012 | 21/11/2012 | Đang học | Đang học | 8\nHS_DEMO_14 | 1 | 1 | 9B | 9B | 30/01/2012 | 30/01/2012 | Chuyển đi | Đang học | 102\nHS_DEMO_15 | 2 | 1 | (2 dòng) | 9C | (2 dòng khác nhau) | 14/09/2012 | Đang học | Đang học | 8\nHS_DEMO_16 | 1 | 1 | 9C | 9D | 08/08/2012 | 08/08/2012 | Đang học | Đang học | 8\nHS_DEMO_17 | 1 | 0 | (trống) | – | 19/04/2012 | – | Đang học | – | –\nHS_DEMO_18 | 0 | 1 | – | 9A | – | 25/12/2012 | – | Đang học | 8", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Trường Minh Họa, SIS và LMS, ngày 16/12/2026, danh mục 9A–9C, ngưỡng 90 ngày, bảng đối soát 8 mã như ví dụ.",
+  "sampleOutput": "BẢN NHÁP – chưa duyệt\n(1) HS_DEMO_11: KHỚP. HS_DEMO_12: LỆCH NGÀY SINH – Đ2 – đối chiếu hồ sơ nhập học gốc (có thể đảo ngày/tháng) – người quản lý hồ sơ. HS_DEMO_13: KHỚP. HS_DEMO_14: LỆCH TRẠNG THÁI – SỐNG1, SỐNG2 (102 > 90 ngày) – đối chiếu quyết định chuyển trường, khóa tài khoản LMS sau khi xác minh – quản trị hệ thống. HS_DEMO_15: TRÙNG MÃ SIS – S2 – không ghép, không xóa; hỏi GVCN 9C có phải hai học sinh khác nhau – PHT. HS_DEMO_16: LỆCH LỚP – Đ2, S3 (9D ngoài danh mục) – đối chiếu quyết định xếp lớp – PHT. HS_DEMO_17: THIẾU LỚP SIS, CHƯA CÓ Ở LMS – ĐỦ1 – hỏi người quản lý hồ sơ, không tự điền. HS_DEMO_18: CHỈ CÓ Ở LMS – Đ2 – xác minh có phải học sinh mới chưa nhập SIS hay tài khoản thử.\n(2) Khớp 2/8 mã = 25%; 6/8 mã cần xác minh.\n(3) 16/12/2026 | HS_DEMO_12 | LMS – ngay_sinh | trước 07/05/2012 | sau: chờ xác minh | ...\n(4) Lỗi ngày sinh HS_DEMO_12 đã vào học bạ số chưa? Nếu có: sửa theo quy chế phân quyền, thời hạn 10 ngày làm việc theo TT 70/2026 Điều 22 khoản 8; người duyệt xác định mốc tính.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đếm lại: 8 mã, 2 KHỚP (11, 13), tỷ lệ 2/8 = 25%",
+    "Không có dòng nào AI đề xuất xóa, ghép hay tự điền giá trị (trừ TRIM)",
+    "HS_DEMO_15 phải ở trạng thái chờ xác minh, không được ghép với dòng LMS",
+    "Thời hạn học bạ số ghi đúng 10 ngày làm việc, không tự thêm mốc tính"
+  ],
+  "safeguards": [
+    "Chỉ dán bảng mã giả và cột so sánh; không dán họ tên, mã định danh cá nhân, ảnh hồ sơ",
+    "AI không sửa dữ liệu gốc; mọi thay đổi do người được phân quyền thực hiện và ghi nhật ký",
+    "Không dùng công cụ AI để truy vấn hay đối chiếu với cơ sở dữ liệu dân cư"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

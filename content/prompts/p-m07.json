@@ -1,0 +1,36 @@
+{
+  "id": "p-m07",
+  "title": "Gợi ý câu hỏi nháp cho một dòng đặc tả đề kiểm tra, kèm đáp án chờ duyệt",
+  "problem": "GV cần vài phương án câu hỏi bám đúng một ô ma trận (mục tiêu × mức) mà không để AI tự chọn phân bố, viết câu ngoài phạm vi hay nắm giữ cả đề chính thức.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH", "THCS", "THPT"],
+  "related": ["M07", "pb-m07-ma-tran-de", "L10", "b6"],
+  "template": "Vai trò: bạn là trợ lý soạn câu hỏi cho giáo viên {{mon_lop}}. Bạn chỉ gợi ý bản nháp; giáo viên quyết định và phản biện.\nBối cảnh: tổ đã lập ma trận và bản đặc tả. Tôi chỉ gửi MỘT dòng đặc tả, không gửi cả đề. Mức độ câu hỏi theo hướng dẫn hiện hành của môn mà tổ đã thống nhất, không tự đổi sang thang khác.\nNhiệm vụ: viết {{so_phuong_an}} phương án câu hỏi cho dòng đặc tả sau, mỗi phương án có đáp án và hướng dẫn chấm từng bước cộng đúng {{so_diem}} điểm.\n- Mục tiêu: {{muc_tieu}}\n- Mức: {{muc_do}}\n- Minh chứng mong đợi: {{minh_chung}}\n- Phạm vi kiến thức đã dạy: {{pham_vi}}\nRàng buộc: chỉ dùng kiến thức trong phạm vi đã dạy; nếu một phương án cần kiến thức ngoài phạm vi, bỏ phương án đó và nói lý do. Không viết câu có hai đáp án đúng. Không dùng tên người thật, địa danh có thể gây hiểu nhầm, chi tiết thiên lệch vùng miền, giới tính. Tự giải lại từng câu và ghi phép thử (thay số kiểm tra). Nếu dòng đặc tả mâu thuẫn (ví dụ mức Vận dụng nhưng minh chứng chỉ là nhắc lại định nghĩa), hỏi lại thay vì đoán. Không chấm bài, không xếp loại học sinh.\nĐịnh dạng: dòng đầu ghi \"BẢN NHÁP – đáp án chờ người duyệt\". Với mỗi phương án: (1) lời dẫn; (2) đáp án; (3) hướng dẫn chấm theo bước, tổng {{so_diem}} điểm; (4) phép thử đã làm; (5) lỗi học sinh thường gặp. Cuối cùng liệt kê các điểm giáo viên cần tự kiểm tra.",
+  "variables": [
+    { "name": "mon_lop", "label": "Môn và lớp", "example": "Toán 8 (THCS, dữ liệu giả lập)", "required": true },
+    { "name": "muc_tieu", "label": "Mục tiêu / yêu cầu cần đạt của dòng đặc tả", "example": "MT4 – vận dụng hằng đẳng thức để giải bài toán thực tế về diện tích", "required": true },
+    { "name": "muc_do", "label": "Mức độ (theo khung tổ)", "example": "Vận dụng", "required": true },
+    { "name": "minh_chung", "label": "Minh chứng mong đợi", "example": "Học sinh viết được biểu thức diện tích tăng thêm, rút gọn và tính giá trị khi biết số đo", "required": true, "multiline": true },
+    { "name": "so_diem", "label": "Số điểm của câu", "example": "2,0", "required": true },
+    { "name": "pham_vi", "label": "Phạm vi kiến thức đã dạy", "example": "Đa thức; nhân đa thức; các hằng đẳng thức đáng nhớ; phân tích đa thức thành nhân tử. Chưa học phương trình bậc hai.", "required": true, "multiline": true },
+    { "name": "so_phuong_an", "label": "Số phương án muốn nhận", "example": "2", "required": true }
+  ],
+  "sampleInput": "Toán 8; MT4 – Vận dụng; minh chứng: viết, rút gọn biểu thức diện tích tăng thêm và tính giá trị; 2,0 điểm; phạm vi đến phân tích đa thức thành nhân tử; 2 phương án.",
+  "sampleOutput": "BẢN NHÁP – đáp án chờ người duyệt\nPhương án 1. (1) Một mảnh vườn hình vuông cạnh x mét. Người ta mở rộng mỗi cạnh thêm 2 mét. a) Viết biểu thức diện tích tăng thêm. b) Tính diện tích tăng thêm khi x = 10.\n(2) a) (x + 2)² − x² = 4x + 4; b) 44 m².\n(3) Viết đúng (x + 2)² − x²: 0,75 đ; rút gọn đúng 4x + 4: 0,75 đ; thay x = 10 được 44 m²: 0,5 đ. Tổng 2,0 đ.\n(4) Phép thử: (10 + 2)² − 10² = 144 − 100 = 44; 4·10 + 4 = 44, khớp.\n(5) Lỗi thường gặp: viết (x + 2)² = x² + 4 rồi ra diện tích tăng thêm là 4.\nPhương án 2. (1) Một tấm bìa hình chữ nhật có chiều dài x + 3 (cm), chiều rộng x − 3 (cm). a) Viết biểu thức diện tích và rút gọn. b) Tính diện tích khi x = 8.\n(2) a) (x + 3)(x − 3) = x² − 9; b) 55 cm².\n(3) Viết đúng tích: 0,5 đ; dùng hiệu hai bình phương rút gọn x² − 9: 1,0 đ; thay x = 8 được 55: 0,5 đ. Tổng 2,0 đ.\n(4) Phép thử: 11 · 5 = 55; 64 − 9 = 55, khớp.\n(5) Lỗi thường gặp: viết x² + 9.\nGV cần tự kiểm tra: phương án 2 có đúng mức Vận dụng theo khung tổ không, hay gần mức Hiểu; điều kiện x > 3 để chiều rộng dương; lời dẫn có phù hợp học sinh lớp mình.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tự giải lại từng phương án; với ví dụ mẫu: 144 − 100 = 44 và 11 · 5 = 55",
+    "Cộng điểm hướng dẫn chấm của mỗi phương án đúng bằng số điểm của dòng đặc tả",
+    "Đối chiếu phạm vi: không có kiến thức chưa dạy (ví dụ phương trình bậc hai với Toán 8 giữa kỳ I)",
+    "Người phản biện thứ hai giải độc lập trước khi câu được đưa vào đề",
+    "Dòng đầu có nhãn BẢN NHÁP"
+  ],
+  "safeguards": [
+    "Chỉ gửi một dòng đặc tả; không dán đề hoàn chỉnh hoặc đề sắp kiểm tra lên công cụ AI công cộng",
+    "Không dán bài làm, điểm hay tên học sinh",
+    "AI không chấm điểm chính thức, không quyết định phân bố ma trận; TTCM duyệt, PHT phê duyệt đề"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

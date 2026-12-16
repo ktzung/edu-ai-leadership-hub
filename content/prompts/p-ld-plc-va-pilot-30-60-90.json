@@ -1,0 +1,35 @@
+{
+  "id": "p-ld-plc-va-pilot-30-60-90",
+  "title": "Nháp kế hoạch pilot 30–60–90 ngày có baseline, chỉ số và quy tắc quyết định",
+  "problem": "HT, TTCM muốn thử một mẫu hoặc quy trình mới ở một tổ trước khi nhân rộng, cần kế hoạch có baseline, mẫu đo và quy tắc quyết định viết trước, nhưng không được hứa kết quả hay xếp hạng tổ, giáo viên.",
+  "audience": ["HT", "PHT", "TTCM"],
+  "levels": ["MN", "TH", "THCS", "THPT"],
+  "related": ["ld-plc-va-pilot-30-60-90", "M04", "L04", "L09", "b7"],
+  "template": "Bạn là trợ lý lập kế hoạch cải tiến cho cán bộ quản lý trường học.\nBối cảnh: cấp học {{cap_hoc}}. Việc cần cải tiến: {{viec_can_cai_tien}}. Mẫu hoặc quy trình định thử: {{mau_thu_nghiem}}. Tổ pilot: {{to_pilot}}. Tổ đối chiếu (có thể để trống): {{to_doi_chieu}}.\nSố liệu baseline đã tổng hợp theo tổ (không có tên GV): {{baseline}}\nChỉ tiêu ví dụ tổ muốn hướng tới: {{chi_tieu_vi_du}}\nNhiệm vụ: lập bản nháp kế hoạch pilot 30–60–90 ngày gồm: (1) giả thuyết dạng \"Nếu… thì… đo bằng…\"; (2) bảng 3–4 chỉ số, mỗi chỉ số có công thức, mẫu số, nguồn đo, tần suất; (3) mẫu phiếu đo một lượt; (4) lịch ngày 1–30 (một tổ áp dụng), 31–60 (coaching, sửa phiên bản), 61–90 (so baseline, quyết định); (5) quy tắc quyết định viết trước cho từng mốc, gồm cả điều kiện dừng; (6) 3 rủi ro làm sai lệch số liệu (sự kiện bất thường, cỡ mẫu nhỏ, đo không đều) và cách ghi nhận; (7) cách báo cáo theo tổ.\nRàng buộc: không hứa kết quả; ghi rõ chỉ tiêu là ví dụ; không xếp hạng hay so sánh công khai tổ, giáo viên; tổ dưới 3 người gộp khi báo cáo; không suy diễn nhân quả khi không có tổ đối chiếu. Nếu baseline trống hoặc chưa đủ 2 tuần, dừng và đề xuất cách đo baseline trước. Không bịa văn bản pháp lý; nếu cần, ghi \"theo quy định hiện hành (cần kiểm tra văn bản)\".\nĐịnh dạng: dòng đầu \"BẢN NHÁP – HT/TTCM sửa và duyệt\"; các mục (1)–(7) có tiêu đề; bảng cho (2), (3), (4).",
+  "variables": [
+    { "name": "cap_hoc", "label": "Cấp học", "example": "THCS", "required": true },
+    { "name": "viec_can_cai_tien", "label": "Việc cần cải tiến (một việc)", "example": "Báo cáo tuần của tổ chuyên môn gửi PHT", "required": true },
+    { "name": "mau_thu_nghiem", "label": "Mẫu/quy trình định thử, phiên bản", "example": "Biểu mẫu báo cáo tuần v1.0 (một biểu mẫu, một bảng dữ liệu có kiểm tra)", "required": true },
+    { "name": "to_pilot", "label": "Tổ pilot (số GV)", "example": "Tổ B, 6 GV", "required": true },
+    { "name": "to_doi_chieu", "label": "Tổ đối chiếu (nếu có)", "example": "Tổ D, 6 GV, làm như cũ", "required": false },
+    { "name": "baseline", "label": "Baseline tổng hợp theo tổ", "example": "2 tuần, 12 lượt: Tổ B trung vị 38 phút/báo cáo, nhập lại trung bình 3,0 lần; Tổ D trung vị 41 phút", "required": true, "multiline": true },
+    { "name": "chi_tieu_vi_du", "label": "Chỉ tiêu ví dụ", "example": "Giảm 20% thời gian báo cáo sau 4 tuần so với baseline", "required": true }
+  ],
+  "sampleInput": "THCS; báo cáo tuần; biểu mẫu v1.0; Tổ B pilot, Tổ D đối chiếu; baseline 38 và 41 phút; chỉ tiêu ví dụ giảm 20% sau 4 tuần.",
+  "sampleOutput": "BẢN NHÁP – HT/TTCM sửa và duyệt\n(1) Giả thuyết: Nếu Tổ B dùng biểu mẫu v1.0 thay cho nhắn tin và cộng tay thì thời gian làm một báo cáo giảm, đo bằng phiếu đo mỗi lượt.\n(2) Chỉ số: thời gian trung vị = trung vị (kết thúc − bắt đầu), mẫu số là số lượt đo; nhập lại = số lần chép lại một số liệu / số báo cáo; nộp đúng hạn = số nộp đúng hạn / số phải nộp; ý kiến GV = số GV chọn \"dễ hơn\" / số GV trả lời.\n(3) Phiếu đo: tuần, mã GV, bắt đầu, kết thúc, số phút, số lần nhập lại, sự kiện bất thường.\n(4) Ngày 1–30 Tổ B áp dụng; 31–60 coaching 1:1, sửa thành v1.1; 61–90 so baseline và Tổ D.\n(5) Quy tắc: ngày 30 có sự cố dữ liệu → dừng, sửa; không giảm và GV thấy khó hơn → quay lại cách cũ. Ngày 90: nhân rộng thêm 1–2 tổ nếu giảm rõ hơn Tổ D và không phát sinh sự cố; nếu không, sửa tiếp hoặc dừng. Chỉ tiêu 20% (khoảng 30,4 phút) là ví dụ, không phải cam kết.\n(6) Rủi ro: tuần có kiểm tra định kỳ; chỉ 12 lượt mỗi kỳ; GV quên ghi giờ bắt đầu. Ghi cột sự kiện bất thường, đo cùng ngày trong tuần.\n(7) Báo cáo: số tổng hợp của Tổ B và Tổ D, không tên GV, không đăng bảng so sánh công khai; ghi \"tương quan, chưa chứng minh tác động\" nếu chênh lệch nhỏ.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Mỗi chỉ số có công thức và mẫu số; số trong bản nháp khớp số baseline đã nhập",
+    "Có quy tắc quyết định cho mốc 30 và 90, có điều kiện dừng",
+    "Không có câu hứa kết quả, không có bảng xếp hạng tổ hay giáo viên",
+    "Không trích văn bản pháp lý không có trong sổ tay của trường"
+  ],
+  "safeguards": [
+    "Chỉ nhập số liệu tổng hợp theo tổ, không có tên hay mã GV ra ngoài tổ",
+    "Chỉ tiêu là ví dụ; HT duyệt kế hoạch và quyết định nhân rộng, AI không quyết định",
+    "Không dùng kết quả pilot để xếp loại, thi đua cá nhân"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

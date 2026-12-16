@@ -9,76 +9,131 @@ const lessons = await getCollection('lessons');
 const labs = await getCollection('labs');
 const tasks = await getCollection('tasks');
 
-// Dữ liệu gợi ý: chỉ trỏ tới nội dung đã có trang. Sắp xếp theo nhu cầu, không khóa học liệu.
 const recItems = [
   ...lessons.map((l) => ({ id: l.data.id, title: l.data.title, url: u(lessonPath(l.data)), kind: l.data.kind, levels: l.data.levels, roles: l.data.roles, prof: l.data.proficiency, minutes: l.data.durationMinutes, words: [...l.data.keywords, l.data.title, l.data.summary].join(' ') })),
   ...sessions.map((s) => ({ id: s.data.id, title: `Buổi ${s.data.order}: ${s.data.title}`, url: u(`/academy/session/${s.data.id}`), kind: 'session', levels: ['MN', 'TH', 'THCS', 'THPT'], roles: ['HT', 'PHT', 'TTCM', 'CV'], prof: 'co-ban', minutes: 210, words: `${s.data.title} ${s.data.focus} ${s.data.product}` })),
-  ...labs.filter((l) => isLabReady(l.data.id)).map((l) => ({ id: l.data.id, title: `Lab ${l.data.id}: ${l.data.title}`, url: u(`/lab/${l.data.id}`), kind: 'lab', levels: ['MN', 'TH', 'THCS', 'THPT'], roles: ['HT', 'PHT', 'TTCM', 'GV'], prof: 'co-ban', minutes: 20, words: `${l.data.title} ${l.data.purpose}` })),
+  ...labs.filter((l) => isLabReady(l.data.id)).map((l) => ({ id: l.data.id, title: `Thực hành ${l.data.id}: ${l.data.title}`, url: u(`/lab/${l.data.id}`), kind: 'lab', levels: ['MN', 'TH', 'THCS', 'THPT'], roles: ['HT', 'PHT', 'TTCM', 'GV'], prof: 'co-ban', minutes: 20, words: `${l.data.title} ${l.data.purpose}` })),
 ];
-const SPACES = [
-  { href: '/academy', title: 'Management Academy', text: '8 buổi theo kịch bản 4 ngày, mỗi buổi có biến thể 4 cấp học, lab và sản phẩm P1–P7.' },
-  { href: '/management', title: 'Thư viện nghiệp vụ', text: '20 việc quản trị thực tế: SOP, biểu mẫu, prompt, dữ liệu giả, chỉ số hiệu quả.' },
-  { href: '/teaching', title: 'Teaching Studio', text: 'Bài dạy theo cấp → lớp → môn, có 4C, mô phỏng, phiếu in và hướng dẫn tập huấn.' },
-  { href: '/leadership', title: 'Leadership Academy', text: 'Hướng dẫn lại giáo viên 15/45/90 phút, phiếu dự giờ theo minh chứng, pilot 30–60–90 ngày.' },
-  { href: '/lab', title: 'AI Lab & Agent Studio', text: 'Lab chạy trên trình duyệt với dữ liệu giả, thư viện prompt có chặn dữ liệu nhận dạng.' },
-  { href: '/resources', title: 'Resource Center', text: 'Tài nguyên tải được, kho văn bản có mức kiểm và cảnh báo hiệu lực, từ điển thuật ngữ.' },
-  { href: '/portfolio', title: 'Evidence & Portfolio', text: 'Checklist P1–P7, lưu minh chứng, rubric minh bạch 40% quá trình + 60% đề án.' },
-];
----
-<BaseLayout title="EDU AI Leadership Hub">
-  <h1>Làm tốt việc quản trị bằng công nghệ số và AI, rồi hướng dẫn được giáo viên</h1>
-  <p class="lead">Kết quả cần đạt là giảm tải thực chất, dạy học tốt hơn và an toàn cho học sinh, không phải số công cụ hay số lần dùng AI. Mỗi bài trả lời năm câu: hiểu gì, làm gì, kiểm chứng thế nào, hướng dẫn GV ra sao, chứng minh hiệu quả bằng gì.</p>
 
-  <section class="card no-print" aria-labelledby="chooser-h" id="chooser">
-    <h2 id="chooser-h">Bạn đang cần gì?</h2>
-    <p class="hint">Chọn để nhận gợi ý. Có thể bỏ qua hoặc đổi bất cứ lúc nào; lựa chọn chỉ lưu trên trình duyệt này và không khóa học liệu nào.</p>
-    <form id="profile-form" data-all={u('/academy')}>
-      <div class="field-row">
-        <div class="field"><label for="p-level">Cấp học</label>
-          <select id="p-level" name="level"><option value="">Chưa chọn</option><option value="MN">Mầm non</option><option value="TH">Tiểu học</option><option value="THCS">THCS</option><option value="THPT">THPT</option></select></div>
-        <div class="field"><label for="p-role">Vai trò</label>
-          <select id="p-role" name="role"><option value="">Chưa chọn</option>{Object.entries(ROLE_LABEL).map(([k, v]) => <option value={k}>{v}</option>)}</select></div>
-        <div class="field"><label for="p-prof">Khả năng hiện tại</label>
-          <select id="p-prof" name="proficiency"><option value="">Chưa chọn</option><option value="co-ban">Cơ bản – cần làm ngay</option><option value="thanh-thao">Thành thạo – cần tra cứu</option><option value="nang-cao">Nâng cao – cần triển khai</option></select></div>
-        <div class="field"><label for="p-min">Quỹ thời gian</label>
-          <select id="p-min" name="minutes"><option value="">Chưa chọn</option><option value="15">15 phút</option><option value="45">45 phút</option><option value="90">90 phút</option><option value="210">Cả buổi</option></select></div>
-      </div>
-      <div class="field"><label for="p-goal">Việc bạn muốn giải quyết <span class="hint">(ví dụ: giảm báo cáo tuần lặp)</span></label>
-        <input id="p-goal" type="text" name="goal" autocomplete="off" /></div>
-      <div class="toolbar">
-        <button class="btn" type="submit">Gợi ý cho tôi</button>
-        <button class="btn secondary" type="button" data-skip>Bỏ qua, xem tất cả</button>
-        <button class="btn secondary" type="button" data-clear-profile>Xóa lựa chọn</button>
-      </div>
-    </form>
-    <div id="recs" aria-live="polite"></div>
+const SPACES = [
+  { href: '/academy', title: 'Chương trình 8 buổi', text: 'Lộ trình 4 ngày học theo kịch bản chuẩn, có nội dung riêng cho 4 cấp học và 7 sản phẩm đầu ra.' },
+  { href: '/management', title: '20 việc quản trị', text: 'Quy trình thao tác chuẩn, biểu mẫu, câu lệnh mẫu, dữ liệu giả lập và chỉ số đo lường hiệu quả.' },
+  { href: '/teaching', title: 'Bài dạy theo cấp & môn', text: 'Kịch bản bài dạy theo cấp học, lớp và môn học; có mô phỏng trực quan và phiếu hướng dẫn.' },
+  { href: '/leadership', title: 'Dẫn dắt & Bồi dưỡng GV', text: 'Kịch bản hướng dẫn lại đồng nghiệp trong 15/45/90 phút, phiếu dự giờ và kế hoạch nhân rộng.' },
+  { href: '/lab', title: 'Phòng thực hành số & AI', text: 'Thực hành trực tiếp trên trình duyệt với dữ liệu giả lập và công cụ kiểm tra ẩn danh dữ liệu.' },
+  { href: '/resources', title: 'Tài nguyên & Văn bản', text: 'Biểu mẫu tải về, kho văn bản pháp quy có mức kiểm chứng và từ điển giải thích thuật ngữ.' },
+  { href: '/portfolio', title: 'Hồ sơ sản phẩm (P1–P7)', text: 'Danh mục kiểm tra 7 sản phẩm, nơi lưu minh chứng và bảng tiêu chí đánh giá (40% quá trình + 60% đề án).' },
+];
+
+const LEVELS = [
+  { id: 'MN', name: 'Mầm non', desc: 'QĐ 1904, TT 51/2020 · Không lạm dụng màn hình' },
+  { id: 'TH', name: 'Tiểu học', desc: 'QĐ 4725, TT 27, TT 70/2026 · Học bạ số' },
+  { id: 'THCS', name: 'THCS', desc: 'QĐ 4725, TT 22, TT 89/2026 · Khảo thí & Công dân số' },
+  { id: 'THPT', name: 'THPT', desc: 'Mức 3 QĐ 4725, TT 15, TT 70/2026 · Quản trị & AI' },
+];
+
+const sessionTimelineData = sessions.map((s) => ({
+  id: s.data.id,
+  order: s.data.order,
+  day: s.data.day,
+  slot: s.data.slot === 'sang' ? 'Buổi sáng' : 'Buổi chiều',
+  timeRange: s.data.timeRange,
+  title: s.data.title,
+  focus: s.data.focus,
+  portfolioId: s.data.portfolioId,
+  product: s.data.product,
+  url: u(`/academy/session/${s.data.id}`),
+  variants: s.data.variants,
+}));
+---
+<BaseLayout title="Cổng Bồi dưỡng CĐS & AI Giáo dục">
+  <h1>Làm chủ quản trị bằng công nghệ số và AI, rồi hướng dẫn lại giáo viên</h1>
+  <p class="lead">Mục tiêu là giảm tải công việc hành chính, nâng cao chất lượng dạy học và bảo đảm an toàn cho học sinh. Mỗi bài học trả lời rõ: hiểu bản chất gì, thao tác thế nào, kiểm chứng ra sao và hướng dẫn lại đồng nghiệp như thế nào.</p>
+
+  <!-- BƯỚC 1: CHỌN CẤP HỌC -->
+  <section class="card no-print" aria-labelledby="level-step-h">
+    <h2 id="level-step-h" style="margin-top:0">Bước 1: Chọn cấp học của bạn</h2>
+    <p class="hint">Chọn cấp học để toàn bộ lộ trình 4 ngày bên dưới hiển thị đúng nhiệm vụ, văn bản pháp lý và sản phẩm của trường bạn.</p>
+    <div class="level-bar" role="group" aria-label="Chọn cấp học">
+      {LEVELS.map((lv) => (
+        <button type="button" class="level-btn" data-level-pick={lv.id} aria-pressed="false">
+          <strong>{lv.name}</strong>
+          <span>{lv.desc}</span>
+        </button>
+      ))}
+    </div>
+    <p id="level-status" class="hint" aria-live="polite">Đang hiển thị lộ trình chung. Hãy chọn một cấp học để xem nội dung riêng.</p>
+  </section>
+
+  <!-- BƯỚC 2: ĐI THEO MẠCH TIMELINE -->
+  <section aria-labelledby="timeline-h">
+    <h2 id="timeline-h">Bước 2: Đi theo mạch thời gian (4 ngày · 8 buổi)</h2>
+    <div class="timeline" id="timeline-list">
+      {sessionTimelineData.map((s) => (
+        <article class="timeline-item" data-session-id={s.id}>
+          <div class="timeline-meta">
+            <span class="timeline-day">Ngày {s.day} · {s.slot} ({s.timeRange})</span>
+            <span class="badge">Buổi {s.order}</span>
+            <span class="badge mo-rong">Sản phẩm {s.portfolioId}</span>
+          </div>
+          <h3 style="margin:0.2rem 0 0.35rem"><a href={s.url}>{s.title}</a></h3>
+          <p style="margin:0; font-size:0.95rem; color:var(--muted)">{s.focus}</p>
+          <div class="timeline-variant" data-variant-box>
+            <strong>Nhiệm vụ theo cấp học:</strong> <span data-variant-text>Chọn cấp học ở Bước 1 để xem nhiệm vụ cụ thể.</span>
+          </div>
+          <p style="margin:0.55rem 0 0; font-size:0.9rem">
+            <a class="btn small" href={s.url}>Vào học Buổi {s.order} →</a>
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <script type="application/json" id="timeline-data" set:html={JSON.stringify(sessionTimelineData).replace(/</g, '\\u003c')} />
+
+  <!-- BỘ LỌC TÌM NHANH -->
+  <section class="card no-print" aria-labelledby="chooser-h" id="chooser" style="margin-top:1.5rem">
+    <details>
+      <summary style="cursor:pointer; font-weight:700; color:var(--navy)" id="chooser-h">Tìm gợi ý theo vai trò, quỹ thời gian hoặc vấn đề cụ thể</summary>
+      <p class="hint" style="margin-top:.5rem">Lựa chọn chỉ lưu trên trình duyệt này và không khóa bất kỳ học liệu nào.</p>
+      <form id="profile-form" data-all={u('/academy')}>
+        <div class="field-row">
+          <div class="field"><label for="p-level">Cấp học</label>
+            <select id="p-level" name="level"><option value="">Chưa chọn</option><option value="MN">Mầm non</option><option value="TH">Tiểu học</option><option value="THCS">THCS</option><option value="THPT">THPT</option></select></div>
+          <div class="field"><label for="p-role">Vai trò</label>
+            <select id="p-role" name="role"><option value="">Chưa chọn</option>{Object.entries(ROLE_LABEL).map(([k, v]) => <option value={k}>{v}</option>)}</select></div>
+          <div class="field"><label for="p-prof">Mức độ hiện tại</label>
+            <select id="p-prof" name="proficiency"><option value="">Chưa chọn</option><option value="co-ban">Cơ bản – cần làm ngay</option><option value="thanh-thao">Thành thạo – cần tra cứu</option><option value="nang-cao">Nâng cao – cần triển khai</option></select></div>
+          <div class="field"><label for="p-min">Quỹ thời gian</label>
+            <select id="p-min" name="minutes"><option value="">Chưa chọn</option><option value="15">15 phút</option><option value="45">45 phút</option><option value="90">90 phút</option><option value="210">Cả buổi</option></select></div>
+        </div>
+        <div class="field"><label for="p-goal">Việc bạn muốn giải quyết <span class="hint">(ví dụ: giảm báo cáo tuần lặp)</span></label>
+          <input id="p-goal" type="text" name="goal" autocomplete="off" /></div>
+        <div class="toolbar">
+          <button class="btn" type="submit">Gợi ý cho tôi</button>
+          <button class="btn secondary" type="button" data-skip>Bỏ qua, xem tất cả</button>
+          <button class="btn secondary" type="button" data-clear-profile>Xóa lựa chọn</button>
+        </div>
+      </form>
+      <div id="recs" aria-live="polite"></div>
+    </details>
   </section>
   <script type="application/json" id="rec-data" set:html={JSON.stringify(recItems).replace(/</g, '\\u003c')} />
   <script type="application/json" id="task-data" set:html={JSON.stringify(tasks.map((t) => ({ id: t.data.id, name: t.data.name, problem: t.data.problem, keywords: t.data.keywords, url: u(`/management#${t.data.id}`) }))).replace(/</g, '\\u003c')} />
 
   <section aria-labelledby="flow-h">
-    <h2 id="flow-h">Cách học trong Hub</h2>
-    <p>Chọn vai trò → tìm công việc → hiểu bản chất → xem làm mẫu → tự thực hành → kiểm tra → lưu minh chứng → hướng dẫn lại → đo hiệu quả.</p>
+    <h2 id="flow-h">Tiếp tục học &amp; Thực hành nhanh</h2>
     <div class="grid">
-      <div class="card"><h3>Người mới: làm ngay</h3><p>Mở một bài, làm theo mục <em>Cầm tay chỉ việc</em> và lab trên trình duyệt. Không cần cài đặt.</p><p><a href={u('/management/M04')}>Bắt đầu với: Báo cáo tuần không nhập lại</a></p></div>
-      <div class="card"><h3>Người đã thành thạo: tra cứu, triển khai</h3><p>Tìm theo việc hoặc mã bài, tải SOP và dữ liệu mẫu, dùng kịch bản hướng dẫn lại cho tổ.</p><p><a href={u('/search')}>Tìm kiếm</a> · <a href={u('/resources')}>Tài nguyên</a> · <a href={u('/legal')}>Văn bản</a></p></div>
-      <div class="card" id="continue"><h3>Tiếp tục học</h3><p class="hint" data-continue>Chưa có bài nào đánh dấu. Tiến độ lưu trên trình duyệt này.</p></div>
+      <div class="card"><h3>Người mới bắt đầu</h3><p>Mở một bài, làm theo mục <em>Hướng dẫn từng bước</em> và thực hành ngay trên trình duyệt, không cần cài đặt.</p><p><a href={u('/management/M04')}>Bắt đầu với: Báo cáo tuần không nhập lại</a></p></div>
+      <div class="card"><h3>Tra cứu &amp; Triển khai</h3><p>Tìm theo công việc hoặc mã bài, tải biểu mẫu chuẩn, sử dụng kịch bản hướng dẫn lại cho tổ chuyên môn.</p><p><a href={u('/search')}>Tìm kiếm</a> · <a href={u('/resources')}>Tài nguyên</a> · <a href={u('/legal')}>Văn bản</a></p></div>
+      <div class="card" id="continue"><h3>Bài học gần nhất</h3><p class="hint" data-continue>Chưa có bài nào được đánh dấu. Tiến độ chỉ lưu trên trình duyệt này.</p></div>
     </div>
   </section>
 
   <section aria-labelledby="spaces-h">
-    <h2 id="spaces-h">Không gian học</h2>
+    <h2 id="spaces-h">Các khu vực học tập</h2>
     <div class="grid">
       {SPACES.map((s) => (<div class="card"><h3><a href={u(s.href)}>{s.title}</a></h3><p>{s.text}</p></div>))}
     </div>
-  </section>
-
-  <section aria-labelledby="days-h">
-    <h2 id="days-h">Khung 4 ngày, 8 buổi</h2>
-    <div class="table-wrap"><table>
-      <thead><tr><th scope="col">Buổi</th><th scope="col">Ngày</th><th scope="col">Trọng tâm</th><th scope="col">Sản phẩm</th></tr></thead>
-      <tbody>{sessions.map((s) => (<tr><td><a href={u(`/academy/session/${s.data.id}`)}>Buổi {s.data.order}</a></td><td>Ngày {s.data.day}, {s.data.slot === 'sang' ? 'sáng' : 'chiều'}</td><td>{s.data.title}</td><td>{s.data.portfolioId}</td></tr>))}</tbody>
-    </table></div>
   </section>
 </BaseLayout>
 
@@ -87,12 +142,50 @@ const SPACES = [
   import { tokens } from '../lib/normalize';
   type Item = { id: string; title: string; url: string; kind: string; levels: string[]; roles: string[]; prof: string; minutes: number; words: string };
   type Task = { id: string; name: string; problem: string; keywords: string[]; url: string };
+  type SessionItem = { id: string; variants?: Record<string, { task: string; product: string }> };
+
   const items = JSON.parse(document.getElementById('rec-data')!.textContent!) as Item[];
   const tasks = JSON.parse(document.getElementById('task-data')!.textContent!) as Task[];
+  const timelineData = JSON.parse(document.getElementById('timeline-data')!.textContent!) as SessionItem[];
   const form = document.querySelector<HTMLFormElement>('#profile-form')!;
   const out = document.querySelector<HTMLElement>('#recs')!;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const fields = ['level', 'role', 'proficiency', 'minutes', 'goal'] as const;
+
+  const LEVEL_NAMES: Record<string, string> = { MN: 'Mầm non', TH: 'Tiểu học', THCS: 'THCS', THPT: 'THPT' };
+
+  function applyLevelToTimeline(lvl: string) {
+    document.querySelectorAll<HTMLButtonElement>('[data-level-pick]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.levelPick === lvl));
+    });
+    const statusEl = document.getElementById('level-status');
+    if (statusEl) {
+      statusEl.textContent = lvl && LEVEL_NAMES[lvl]
+        ? `Đang hiển thị lộ trình dành riêng cho cấp ${LEVEL_NAMES[lvl]}.`
+        : 'Đang hiển thị lộ trình chung. Hãy chọn một cấp học để xem nội dung riêng.';
+    }
+    const levelSelect = form.elements.namedItem('level') as HTMLSelectElement | null;
+    if (levelSelect && lvl !== undefined) levelSelect.value = lvl;
+
+    for (const s of timelineData) {
+      const card = document.querySelector<HTMLElement>(`[data-session-id="${s.id}"]`);
+      const textEl = card?.querySelector<HTMLElement>('[data-variant-text]');
+      if (!textEl) continue;
+      if (lvl && s.variants && s.variants[lvl]) {
+        textEl.textContent = s.variants[lvl].task;
+      } else {
+        textEl.textContent = 'Chọn cấp học ở Bước 1 để xem nhiệm vụ cụ thể.';
+      }
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-level-pick]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lvl = btn.dataset.levelPick || '';
+      update((st) => { st.profile = { ...st.profile, level: lvl as 'MN' | 'TH' | 'THCS' | 'THPT' }; });
+      applyLevelToTimeline(lvl);
+    });
+  });
 
   function score(it: { words: string; levels?: string[]; roles?: string[]; minutes?: number; prof?: string }, p: Record<string, string>) {
     const goal = tokens(p.goal ?? '');
@@ -119,13 +212,16 @@ const SPACES = [
     html += '<p class="hint">Gợi ý chỉ để bắt đầu; mọi bài đều mở được.</p>';
     out.innerHTML = html;
   }
+
   const s = load();
   for (const f of fields) {
     const el = form.elements.namedItem(f) as HTMLInputElement | HTMLSelectElement;
     const v = (s.profile as Record<string, unknown>)[f];
     if (el && v !== undefined) el.value = String(v);
   }
+  applyLevelToTimeline((s.profile.level as string) || '');
   if (Object.keys(s.profile).length && !s.profile.skipped) recommend(s.profile as Record<string, string>);
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const p: Record<string, string> = {};
@@ -134,24 +230,27 @@ const SPACES = [
       if (v) p[f] = v;
     }
     update((st) => { st.profile = { ...(p as object), minutes: p.minutes ? Number(p.minutes) : undefined, skipped: false } as typeof st.profile; });
+    applyLevelToTimeline(p.level || '');
     recommend(p);
   });
   form.querySelector('[data-skip]')!.addEventListener('click', () => {
     update((st) => { st.profile = { ...st.profile, skipped: true }; });
-    out.innerHTML = '<p>Đã bỏ qua khảo sát. Xem <a href="#spaces-h">các không gian học</a> hoặc <a href="#days-h">khung 8 buổi</a> bên dưới.</p>';
+    out.innerHTML = '<p>Đã bỏ qua khảo sát. Xem <a href="#spaces-h">các khu vực học tập</a> hoặc <a href="#timeline-h">lộ trình 8 buổi</a>.</p>';
   });
   form.querySelector('[data-clear-profile]')!.addEventListener('click', () => {
     update((st) => { st.profile = {}; });
     form.reset();
+    applyLevelToTimeline('');
     out.innerHTML = '<p class="hint">Đã xóa lựa chọn.</p>';
   });
-  // Tiếp tục học
+
   const done = Object.entries(s.progress).filter(([, v]) => v.done).sort((a, b) => b[1].at.localeCompare(a[1].at));
   const cont = document.querySelector<HTMLElement>('[data-continue]')!;
-  const byId = new Map(items.map((i) => [i.id, i]));
-  const marked = s.bookmarks.map((b) => byId.get(b)).filter(Boolean) as Item[];
-  if (done.length || marked.length) {
-    cont.innerHTML = `Đã học xong ${done.length} bài.` +
-      (marked.length ? ' Đã lưu: ' + marked.map((m) => `<a href="${m.url}">${esc(m.title)}</a>`).join(', ') + '.' : '');
+  if (done.length) {
+    const lastId = done[0][0];
+    const match = items.find((i) => i.id === lastId);
+    cont.innerHTML = match
+      ? `Đã hoàn thành <strong>${done.length}</strong> mục. Gần nhất: <a href="${match.url}">${esc(match.title)}</a>.`
+      : `Đã hoàn thành <strong>${done.length}</strong> mục.`;
   }
 </script>

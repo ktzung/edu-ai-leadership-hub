@@ -1,0 +1,32 @@
+{
+  "id": "p-k14-nc",
+  "title": "Nháp bảng tiêu chí chọn vật liệu, phép thử công bằng và khung bản vẽ phác cho Công nghệ tiểu học",
+  "problem": "GV Công nghệ tiểu học muốn HS chọn vật liệu bằng thử nghiệm thay vì cảm tính, nhưng cần nhanh một bảng tiêu chí, quy trình thử công bằng và khung bản vẽ phù hợp với sản phẩm của lớp.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k14-nang-cao"],
+  "template": "Vai trò: bạn là trợ lý soạn bài Công nghệ tiểu học theo cách học \"thử – chọn – vẽ – làm\".\nBối cảnh: tôi dạy lớp {{lop}}. Học sinh sẽ làm {{san_pham}}, sản phẩm phải dùng được trong điều kiện: {{dieu_kien_dung}}. Vật liệu tái sử dụng có thể thử: {{danh_sach_vat_lieu}}.\nNhiệm vụ: (a) đề xuất 3–4 tiêu chí, chỉ rõ tiêu chí quan trọng nhất; (b) thiết kế một phép thử công bằng mà học sinh làm được trong 15 phút, ghi rõ điều thay đổi và điều giữ nguyên; (c) tạo bảng chấm điểm 0–1–2; (d) khung bản vẽ phác gồm hình nhìn từ trước và hình nhìn từ trên, các kích thước cần ghi.\nRàng buộc: KHÔNG điền sẵn kết quả thử, để trống cho học sinh quan sát. Chỉ cho học sinh dùng kéo đầu tròn và băng dính; dao rọc giấy, dùi, cắt chai nhựa, keo nóng là việc của GV. Không dùng vật liệu sắc, thủy tinh, hóa chất. Nếu vật liệu trong danh sách không an toàn với lứa tuổi, nói rõ và đề xuất bỏ.\nĐịnh dạng: (1) bảng tiêu chí và lý do; (2) các bước phép thử đánh số; (3) phiếu chấm điểm trống in A4; (4) khung bản vẽ và danh sách kích thước; (5) 3 câu hỏi gợi mở khi nhóm chọn theo cảm tính. Dòng đầu ghi \"BẢN NHÁP – GV tự làm phép thử trước giờ học\".",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "5", "required": true },
+    { "name": "san_pham", "label": "Sản phẩm", "example": "bầu ươm hạt đậu cho góc xanh", "required": true },
+    { "name": "dieu_kien_dung", "label": "Điều kiện dùng", "example": "tưới mỗi ngày một lần, dùng ít nhất 7 ngày, đặt trên khay", "required": true },
+    { "name": "danh_sach_vat_lieu", "label": "Danh sách vật liệu có thể thử", "example": "giấy báo, bìa các-tông, lõi giấy vệ sinh, hộp sữa giấy, chai nhựa", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 5; bầu ươm hạt đậu; tưới mỗi ngày, dùng 7 ngày; giấy báo, bìa các-tông, lõi giấy, hộp sữa giấy, chai nhựa.",
+  "sampleOutput": "BẢN NHÁP – GV tự làm phép thử trước giờ học\n(1) T1 giữ hình khi ướt nhiều ngày (quan trọng nhất, nhân đôi điểm); T2 học sinh cắt được an toàn; T3 dễ có, tái sử dụng; T4 đục được lỗ thoát nước.\n(2) Cắt mỗi vật liệu một mẫu 6 × 6 cm – đặt trên khăn khô – nhỏ đúng 1 thìa nước – chờ 5 phút theo đồng hồ chung – lật xem mặt dưới – bóp nhẹ một góc – ghi điều thấy được. Thay đổi: vật liệu. Giữ nguyên: lượng nước, thời gian, cỡ mẫu.\n(3) Phiếu: cột Vật liệu | Mặt dưới sau 5 phút | Bóp khi ướt | T1 (×2) | T2 | T3 | T4 | Tổng, các ô để trống.\n(4) Hình nhìn từ trước: rộng, cao, vạch cắt. Hình nhìn từ trên: cạnh đáy, vị trí và cỡ lỗ. Ghi chú vật liệu, đơn vị cm.\n(5) \"Vật liệu này có giữ hình sau khi tưới 7 lần không?\"; \"Ai sẽ cắt vật liệu này?\"; \"Kết quả nào trong bảng cho em lý do đó?\"\nLưu ý: chai nhựa chỉ GV cắt và dán băng dính mép.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Kiểm tra phiếu chấm điểm để trống kết quả, không có số AI đoán sẵn",
+    "Đọc phép thử: chỉ một điều thay đổi là vật liệu",
+    "Rà danh sách dụng cụ của học sinh: không có dao rọc giấy, dùi, keo nóng",
+    "GV tự làm phép thử với vật liệu thật trước khi dạy"
+  ],
+  "safeguards": [
+    "Không nhập tên, ảnh học sinh vào công cụ AI",
+    "Kết quả thử phải do học sinh quan sát và ghi, không lấy từ AI",
+    "Dụng cụ sắc và vật liệu có mép sắc chỉ GV xử lý"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

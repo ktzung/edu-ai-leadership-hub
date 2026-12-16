@@ -1,0 +1,31 @@
+{
+  "id": "p-k18-cb",
+  "title": "Nháp câu chuyện, thẻ tình huống và thư gửi cha mẹ cho hoạt động lập kế hoạch góc học tập (lớp 2–3)",
+  "problem": "GV chủ nhiệm tiểu học cần câu chuyện dẫn nhập, thẻ tình huống \"đúng chỗ / chưa đúng chỗ\" và thư ngắn gửi cha mẹ cho hoạt động trải nghiệm về góc học tập, phù hợp mọi hoàn cảnh gia đình, không gợi ý mua sắm và không thu ảnh nhà học sinh.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k18-co-ban"],
+  "template": "Vai trò: bạn là trợ lý soạn hoạt động trải nghiệm cho giáo viên chủ nhiệm tiểu học, chú ý công bằng giữa các hoàn cảnh gia đình.\nBối cảnh: tôi dạy lớp {{lop}}. Điều kiện phổ biến của gia đình học sinh: {{dieu_kien_gia_dinh}}. Bài học dùng năm điểm của góc học tập: (1) ánh sáng đúng phía theo tay viết, (2) ghế vừa, chân chạm sàn, (3) trên bàn chỉ có đồ đang dùng, (4) hộp đồ dùng có nhãn, (5) có thời khóa biểu, xa ti vi. Góc học tập không cần bàn riêng.\nNhiệm vụ: soạn (1) câu chuyện dẫn nhập 6–8 câu về một nhân vật con vật tự đặt tên, hay quên đồ vì học nhiều chỗ; (2) {{so_the}} thẻ tình huống, mỗi thẻ một câu, có đáp án \"đúng chỗ\" hoặc \"chưa đúng chỗ\" và lý do gắn với một trong năm điểm, trong đó ít nhất một thẻ là bạn không có bàn riêng nhưng vẫn đúng chỗ; (3) thư ngắn gửi cha mẹ không quá 80 chữ.\nRàng buộc: không gợi ý mua bàn ghế, đèn hay đồ dùng mới; không so sánh nhà rộng – chật, giàu – nghèo; không dùng tên người thật. Thư phải đề nghị cha mẹ không chụp ảnh nhà gửi nhóm lớp. Học sinh không dùng thiết bị hay AI trong bài. Nếu điều kiện tôi mô tả khiến một điểm khó thực hiện, đề xuất cách thay thế đơn giản.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – GV đọc lại và sửa cho hợp lớp mình\"; 3 phần đánh số; thẻ tình huống trình bày dạng danh sách có đáp án trong ngoặc.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "3", "required": true },
+    { "name": "dieu_kien_gia_dinh", "label": "Điều kiện phổ biến của gia đình học sinh", "example": "nhiều gia đình ở nhà nhỏ, một số em ở cùng ông bà, ít nhà có bàn học riêng", "multiline": true, "required": true },
+    { "name": "so_the", "label": "Số thẻ tình huống", "example": "6", "required": true }
+  ],
+  "sampleInput": "Lớp 3; nhiều gia đình ở nhà nhỏ, một số em ở cùng ông bà, ít nhà có bàn học riêng; 6 thẻ.",
+  "sampleOutput": "BẢN NHÁP – GV đọc lại và sửa cho hợp lớp mình\n(1) Nhím Con có rất nhiều bút. Tối thứ Hai, Nhím Con học ở bậc cửa. Tối thứ Ba, Nhím Con học trên giường. Sáng nào Nhím Con cũng chạy khắp nhà tìm bút… Bà bảo: \"Mình chọn một chỗ thôi con nhé.\"\n(2) Bạn Su học ở đầu bàn ăn có đèn, hộp bút để cạnh (đúng chỗ – điểm 4, không cần bàn riêng). Bạn Bơ viết tay trái, cửa sổ ở bên phải (đúng chỗ – điểm 1). Bạn Chè để truyện tranh lẫn sách Toán khi học Toán (chưa đúng chỗ – điểm 3). …\n(3) Kính gửi cha mẹ, tuần này con học về góc học tập. Con tự chọn ba việc nhỏ và tô phiếu mỗi ngày. Không cần mua đồ mới; một chỗ đủ sáng và một hộp đồ dùng là đủ. Xin cha mẹ không chụp ảnh nhà gửi nhóm lớp.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Kiểm tra từng đáp án thẻ khớp với một trong năm điểm, nhất là hướng ánh sáng theo tay viết",
+    "Gạch bỏ câu gợi ý mua sắm hoặc so sánh hoàn cảnh gia đình",
+    "Kiểm tra có ít nhất một thẻ không có bàn riêng nhưng đúng chỗ",
+    "Đếm chữ trong thư và kiểm tra lời đề nghị không chụp ảnh nhà"
+  ],
+  "safeguards": [
+    "Không nhập tên, hoàn cảnh gia đình cụ thể hay ảnh nhà của học sinh vào công cụ AI",
+    "Không thu ảnh góc học tập, phòng ở của học sinh",
+    "GV quyết định nội dung cuối cùng phù hợp phụ huynh địa phương"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

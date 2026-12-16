@@ -1,0 +1,31 @@
+{
+  "id": "p-k17-nc",
+  "title": "Nháp bài tập bổ trợ và phiếu quan sát cặp đôi cho kỹ thuật bật xa tại chỗ (GV hướng dẫn trực tiếp)",
+  "problem": "GV Giáo dục thể chất lớp 3–4 cần bài tập bổ trợ cho từng lỗi kỹ thuật bật xa tại chỗ mà lớp hay gặp, kèm phiếu quan sát cặp đôi và câu sửa lỗi ngắn, trong khi việc làm mẫu và sửa kỹ thuật vẫn do GV thực hiện trên sân.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k17-nang-cao"],
+  "template": "Vai trò: bạn là trợ lý soạn bài tập bổ trợ cho giáo viên Giáo dục thể chất tiểu học. Bạn không thay giáo viên làm mẫu hay đánh giá học sinh.\nBối cảnh: tôi dạy lớp {{lop}} kỹ thuật bật xa tại chỗ theo bốn nhịp: Hạ (khuỵu gối, tay ra sau), Đánh (tay đánh ra trước–lên cùng lúc hai chân đạp), Bay (co gối, đưa chân ra trước), Êm (hai chân chạm cùng lúc, khuỵu gối, tay ra trước). Dụng cụ tiếp đất: {{dung_cu}}. Lỗi lớp tôi hay gặp: {{loi_thuong_gap}}.\nNhiệm vụ: với mỗi lỗi, đề xuất (1) nguyên nhân có thể có, nói bằng lời dễ hiểu; (2) một bài tập bổ trợ không cần bật xa thật hoặc chỉ bật rất thấp, ghi số lần và cách hô; (3) một câu sửa lỗi ngắn GV nói với học sinh, dùng hình ảnh quen thuộc. Sau đó soạn phiếu quan sát cặp đôi in A5: mỗi cặp chỉ quan sát một điểm kỹ thuật cho 4 lần bật.\nRàng buộc: không có bài bật cao, bật liên tục nhiều lần hay bật trên nền cứng; luôn có khởi động trước và thả lỏng sau. Không đề xuất quay video học sinh, dùng ứng dụng đo sức bật hay AI để đánh giá thể trạng; không xếp hạng hay công bố khoảng cách. Nếu dụng cụ tiếp đất tôi mô tả không an toàn để bật xa, nói rõ và chỉ đề xuất bài tại chỗ.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – GV tự làm thử và đối chiếu SGK trước khi dạy\"; bảng (lỗi, nguyên nhân, bài bổ trợ, câu sửa lỗi); sau bảng là phiếu quan sát dạng văn bản.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "4", "required": true },
+    { "name": "dung_cu", "label": "Dụng cụ tiếp đất", "example": "hố cát dài khoảng 4 m, đã xới tơi", "required": true },
+    { "name": "loi_thuong_gap", "label": "Lỗi kỹ thuật lớp hay gặp", "example": "tiếp đất thẳng gối; ngã ra sau chống tay; tay đánh muộn", "multiline": true, "required": true }
+  ],
+  "sampleInput": "Lớp 4; hố cát dài khoảng 4 m đã xới tơi; lỗi: tiếp đất thẳng gối, ngã ra sau chống tay, tay đánh muộn.",
+  "sampleOutput": "BẢN NHÁP – GV tự làm thử và đối chiếu SGK trước khi dạy\n| Lỗi | Nguyên nhân | Bài bổ trợ | Câu sửa lỗi |\n| Thẳng gối | Chưa quen giảm lực, sợ ngã | \"Mèo tiếp đất\": bật rất thấp tại chỗ 6 lần, chạm đất khuỵu gối giữ 2 giây | \"Chạm cát như mèo, không phát ra tiếng.\" |\n| Ngã ra sau | Tay hạ xuống khi chạm, thân ngả sau | Đứng khuỵu gối, đưa hai tay ra trước giữ 3 giây, 4 lần | \"Với lấy quả bóng phía trước mặt.\" |\n| Tay đánh muộn | Tách rời tay và chân | Hô \"Hạ – Đánh\" tại chỗ, nhón gót khi tay lên, 8 lần | \"Một tiếng Đánh: tay và chân cùng đi.\" |\nPhiếu: Người bật … Người quan sát … Điểm: A hai chân cùng lúc / B gối khuỵu / C tay trước–lên / D không ngã sau. Lần 1 … 4: ✓/✗. Em nói với bạn: …\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đối chiếu mô tả bốn nhịp và bài bổ trợ với SGK Giáo dục thể chất trường đang dùng",
+    "GV tự làm thử từng bài bổ trợ trước khi dạy",
+    "Gạch bỏ bài có bật cao, bật liên tục hoặc bật trên nền cứng",
+    "Kiểm tra phiếu chỉ giao một điểm quan sát mỗi lượt, không có ô ghi khoảng cách để xếp hạng"
+  ],
+  "safeguards": [
+    "Không nhập tên, tình trạng sức khỏe, ảnh hay video học sinh vào công cụ AI",
+    "Không dùng AI hay ứng dụng để đánh giá thể trạng hoặc phân tích tư thế học sinh",
+    "Kỹ thuật do GV làm mẫu và sửa trực tiếp; GV quyết định bài tập cuối cùng"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

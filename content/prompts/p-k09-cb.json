@@ -1,0 +1,31 @@
+{
+  "id": "p-k09-cb",
+  "title": "Soạn câu hỏi quan sát và nhật ký cho bài vòng đời cây (Tự nhiên và Xã hội)",
+  "problem": "GV cần câu hỏi quan sát theo từng giai đoạn cây lớn lên và mẫu nhật ký, nhưng AI hay nêu số ngày như chắc chắn, nói sai điều kiện nảy mầm (cần ánh sáng, cần đất) và đề xuất hạt không an toàn.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k09-co-ban", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Tự nhiên và Xã hội tiểu học, hỗ trợ giáo viên chuẩn bị hoạt động quan sát vật thật.\nBối cảnh: lớp {{lop}}. Lớp quan sát cây {{loai_hat}} gieo trên bông ẩm trong cốc, có bốn cốc gieo lệch ngày và một cốc đối chứng bông khô. Học sinh thường bỏ qua giai đoạn nảy mầm và tin rằng hạt cần ánh sáng mới nảy mầm.\nNhiệm vụ: (a) viết 2 câu hỏi quan sát cho mỗi giai đoạn: hạt, nảy mầm, cây con, cây ra hoa, quả có hạt; (b) viết mẫu nhật ký {{so_ngay_quan_sat}} ngày, mỗi ngày một câu mô tả và gợi ý hình vẽ; (c) liệt kê 5 quan niệm sai thường gặp và câu hỏi giúp học sinh tự sửa bằng quan sát; (d) gợi ý một thí nghiệm đối chứng chỉ thay đổi một điều kiện.\nRàng buộc: kiến thức khoa học phải đúng: hạt nảy mầm cần nước, không khí, nhiệt độ phù hợp; hạt đậu nảy mầm được trong tối, ánh sáng cần cho cây con xanh và lớn khỏe. Mọi số ngày ghi là ước lượng, phụ thuộc nhiệt độ và giống. Chỉ dùng hạt ăn được, không dùng hạt giống xử lý thuốc hay hạt lạ. Không đề xuất ảnh tải trên mạng; không gán mã yêu cầu cần đạt, nếu cần ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Nếu không chắc về loài cây, nói rõ là không chắc.\nĐịnh dạng: (1) bảng giai đoạn – câu hỏi – bộ phận cần chỉ; (2) bảng nhật ký mẫu; (3) bảng quan niệm sai – câu hỏi gợi mở – bằng chứng quan sát; (4) mô tả thí nghiệm đối chứng; (5) lưu ý an toàn. Dòng đầu ghi 'BẢN NHÁP – GV kiểm tra kiến thức trước khi dùng'.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "3", "required": true },
+    { "name": "loai_hat", "label": "Loại hạt (hạt ăn được)", "example": "đậu xanh", "required": true },
+    { "name": "so_ngay_quan_sat", "label": "Số ngày ghi nhật ký", "example": "5", "required": true }
+  ],
+  "sampleInput": "Lớp 3, hạt đậu xanh, nhật ký 5 ngày.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra kiến thức trước khi dùng\n(1) Nảy mầm: 'Bộ phận nào nhú ra khỏi vỏ hạt?' 'Nó mọc lên hay mọc xuống?' – chỉ rễ. Cây con: 'Hai lá ở giữa thân khác lá ở ngọn thế nào?' – chỉ lá mầm, lá thật...\n(2) Ngày 1: hạt nằm trên bông ẩm. Ngày 2 (ước lượng): vỏ nứt, rễ trắng nhú...\n(3) 'Hạt cần ánh sáng mới nảy mầm' – hỏi 'giá đỗ ở chợ được ủ ở đâu?' – bằng chứng: cốc trong hộp tối vẫn nảy mầm, lá vàng nhạt...\n(4) Cốc A bông ẩm, cốc E bông khô, cùng hạt, cùng chỗ đặt; chỉ khác nước.\n(5) Dùng đậu xanh ăn được; không cho vào miệng; rửa tay.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Kiểm tra không có câu nói hạt cần ánh sáng hoặc cần đất để nảy mầm",
+    "Kiểm tra số ngày được ghi là ước lượng",
+    "Kiểm tra thí nghiệm đối chứng chỉ thay đổi một điều kiện",
+    "Kiểm tra loại hạt là hạt ăn được, có lưu ý an toàn"
+  ],
+  "safeguards": [
+    "Không đưa tên, ảnh học sinh hay ảnh có mặt học sinh vào công cụ AI",
+    "AI không viết nhận xét chính thức; GV nhận xét theo TT 27/2020 đã được sửa đổi bởi TT 89/2026",
+    "Không dùng ảnh minh họa không rõ quyền sử dụng; ưu tiên cây thật và ảnh GV tự chụp"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "p-m03",
+  "title": "Dựng cây phiên bản từ nhật ký gửi dự thảo, tìm nhánh rẽ và đặt lại tên tệp theo quy tắc",
+  "problem": "Một văn bản có nhiều bản dự thảo gửi qua tin nhắn và email, không biết bản nào mới nhất, phần góp ý nào bị mất. Văn thư cần bản nháp gom lại thành một luồng trước khi trình ký, không để AI tự sửa nội dung hay xác nhận chữ ký.",
+  "audience": ["NV", "PHT", "HT"],
+  "levels": ["MN", "TH", "THCS", "THPT"],
+  "related": ["M03", "pb-m03-du-thao-mot-ban", "L03", "b3"],
+  "template": "Vai trò (R): Bạn là trợ lý của văn thư {{truong}}, giúp sắp xếp hồ sơ dự thảo. Bạn không sửa nội dung văn bản và không xác nhận chữ ký.\nBối cảnh (C): Văn bản \"{{ten_van_ban}}\", mã hồ sơ {{ma_ho_so}}, loại {{loai_van_ban}}. Trường đã thống nhất quy tắc tên tệp: YYYYMMDD_Loai_TenNgan_vX.Y_TrangThai.duoi; trạng thái chỉ gồm DuThao, TrinhKy, DaKy; gộp góp ý tăng số phụ, trình ký lên số chính. Tên ngắn dùng: {{ten_ngan}}.\nNhiệm vụ (T): (1) Từ nhật ký bên dưới, dựng cây phiên bản: mỗi tệp dựa trên tệp nào. (2) Chỉ ra nhánh rẽ (hai tệp cùng dựa trên một tệp) và liệt kê thay đổi có nguy cơ bị mất. (3) Đề xuất tên mới theo quy tắc cho từng tệp còn dùng; tệp không nên dùng thì ghi lý do. (4) Đánh dấu mọi tệp là ảnh hoặc bản chụp có hình chữ ký: ghi \"ẢNH CHỮ KÝ – không phải chữ ký số, không dùng để phát hành\". (5) Lập danh sách việc cần làm trước khi trình ký.\nRàng buộc (I): Không đoán nội dung thay đổi ngoài cột mô tả. Không trích số điều, khoản của văn bản pháp luật; ghi \"thể thức do văn thư rà theo văn bản về công tác văn thư\". Không kết luận một chữ ký số là hợp lệ; việc kiểm do người có quyền làm trên trình đọc hoặc hệ thống ký số. Thiếu cột \"dựa trên\" thì hỏi lại. Không gửi tệp, không đăng.\nĐịnh dạng (F): Dòng đầu \"BẢN NHÁP – chưa duyệt\". (a) Cây phiên bản dạng danh sách thụt lề; (b) bảng tên cũ → tên mới → ghi chú; (c) bảng nhánh rẽ và thay đổi cần gộp; (d) checklist trước trình ký.\n\nNhật ký gửi dự thảo:\n{{nhat_ky}}",
+  "variables": [
+    { "name": "truong", "label": "Tên trường (giả lập khi luyện tập)", "example": "Trường Minh Họa", "required": true },
+    { "name": "ten_van_ban", "label": "Tên văn bản", "example": "Kế hoạch bồi dưỡng chuyển đổi số học kỳ II", "required": true },
+    { "name": "ma_ho_so", "label": "Mã hồ sơ", "example": "2027-KH-03", "required": true },
+    { "name": "loai_van_ban", "label": "Mã loại văn bản", "example": "KH", "required": true },
+    { "name": "ten_ngan", "label": "Tên ngắn không dấu", "example": "BoiDuongCDS", "required": true },
+    { "name": "nhat_ky", "label": "Nhật ký gửi (mã, thời điểm, tên tệp, người gửi theo mã, kênh, dựa trên, thay đổi)", "example": "V01 | 04/01 08:10 | KH boi duong.docx | GV A | Tin nhắn | – | Bản đầu\nV02 | 04/01 15:30 | KH boi duong (1).docx | GV A | Email | V01 | Sửa mục 2\nV03 | 05/01 09:00 | KH boi duong final.docx | GV A | Tin nhắn | V02 | Thêm lịch\nV04 | 05/01 10:20 | KH boi duong final - PHT sua.docx | PHT | Tin nhắn | V02 | Sửa mục tiêu\nV05 | 06/01 16:45 | KH boi duong final2.docx | GV A | Tin nhắn | V03 | Gộp ý kiến tổ B\nV06 | 07/01 07:50 | KH boi duong moi nhat.docx | GV A | Email | V05 | Sửa chính tả\nV07 | 07/01 14:00 | KH boi duong ky.jpg | GV A | Tin nhắn | V06 | Ảnh trang cuối có chữ ký HT", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Kế hoạch bồi dưỡng chuyển đổi số học kỳ II, mã 2027-KH-03, nhật ký 7 tệp như ví dụ.",
+  "sampleOutput": "BẢN NHÁP – chưa duyệt\n(a) V01 → V02 → {V03 → V05 → V06 → V07; V04 (dừng)}.\n(b) V01 → 20270104_KH_BoiDuongCDS_v0.1_DuThao.docx; V02 → 20270104_KH_BoiDuongCDS_v0.2_DuThao.docx; V03 → 20270105_KH_BoiDuongCDS_v0.3_DuThao.docx; V04 → không đặt tên riêng, gộp vào bản tiếp theo; V05, V06 → chờ gộp V04 rồi đặt v0.4; V07 → ẢNH CHỮ KÝ – không phải chữ ký số, không dùng để phát hành.\n(c) Nhánh rẽ tại V02: V03 (thêm lịch) và V04 (PHT sửa mục tiêu). Từ V05 trở đi không có phần sửa mục tiêu của PHT.\n(d) Gộp phần sửa mục tiêu của V04 vào V06 → lưu v0.4; mời PHT xác nhận; văn thư rà thể thức; chốt v1.0_TrinhKy; ký số qua hệ thống được cấp phép; xóa ảnh V07 khỏi nhóm tin nhắn theo quy chế của trường.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Vẽ lại cây phiên bản bằng tay từ cột dựa trên; nhánh rẽ phải là V03 và V04 cùng từ V02",
+    "Mọi tên mới khớp mẫu YYYYMMDD_Loai_TenNgan_vX.Y_TrangThai; không còn chữ final hay moi nhat",
+    "V07 bị đánh dấu ảnh chữ ký, không được đề xuất làm bản phát hành",
+    "Không có số điều, khoản văn bản pháp luật do AI tự thêm"
+  ],
+  "safeguards": [
+    "Chỉ dán nhật ký tên tệp và mô tả thay đổi; không dán toàn văn văn bản nội bộ có dữ liệu cá nhân",
+    "AI không ký, không kiểm hộ chữ ký số, không gửi văn bản",
+    "Văn thư và người duyệt nội dung xác nhận trước khi trình ký"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

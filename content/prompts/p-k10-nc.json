@@ -1,0 +1,33 @@
+{
+  "id": "p-k10-nc",
+  "title": "Soạn thẻ tình huống \"Thám tử mạch hở\" cho mạch điện mô phỏng lớp 5",
+  "problem": "GV cần thêm tình huống tìm chỗ hở trong mạch pin – đèn gần đời sống HS, có đáp án, mà bản nháp không gợi ý thao tác với điện lưới hay nhầm nghĩa công tắc mở.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k10-nang-cao", "b7"],
+  "template": "Vai trò: bạn là trợ lý soạn học liệu Khoa học tiểu học, đặt an toàn điện lên trước hết.\nBối cảnh: lớp {{lop}} học mạch điện đơn giản bằng {{hinh_thuc_mo_phong}}. Vật liệu HS được dùng: {{vat_lieu_co_san}}. Mạch chỉ dùng pin nhỏ 1,5 V trong mô phỏng; không có điện lưới.\nNhiệm vụ: soạn {{so_the_tinh_huong}} thẻ tình huống \"Thám tử mạch hở\". Mỗi thẻ mô tả một mạch hoặc một đồ dùng chạy pin không sáng, HS phải chỉ ra chỗ hở hoặc vật cách điện. Có ít nhất một thẻ về công tắc mở và một thẻ hai dây cùng chạm một điểm của đèn.\nĐầu vào và ràng buộc: bám yêu cầu cần đạt GV dán sau, không tự đặt mã: {{yeu_cau_can_dat}}. Dùng đúng thuật ngữ: công tắc đóng là mạch kín, công tắc mở là mạch hở. Không gợi ý thử với ổ cắm, dây điện trong nhà, ắc quy, pin sạc tháo từ thiết bị; không bảo HS tháo đồ điện tử. Không nói gỗ hay nước luôn cách điện. Ghi rõ mô phỏng chỉ đúng với pin nhỏ. Nếu vật liệu không đủ để làm một thẻ, nói rõ thay vì đoán.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – GV kiểm tra trước khi in\"; bảng gồm cột: số thẻ | tình huống (≤ 30 từ) | đáp án | câu GV gợi mở nếu HS nhầm; cuối cùng ghi 3 quy tắc an toàn điện ở nhà phù hợp HS lớp {{lop}}.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "5", "required": true },
+    { "name": "hinh_thuc_mo_phong", "label": "Hình thức mô phỏng", "example": "thẻ mạch giấy, có thể đối chiếu phần mềm mô phỏng trên máy chiếu", "required": true },
+    { "name": "vat_lieu_co_san", "label": "Vật liệu có sẵn (thẻ vật liệu)", "example": "kẹp giấy kim loại, thước nhựa, giấy bạc nhôm, tẩy cao su, đũa gỗ khô, chìa khóa", "required": true },
+    { "name": "so_the_tinh_huong", "label": "Số thẻ tình huống", "example": "4", "required": true },
+    { "name": "yeu_cau_can_dat", "label": "Yêu cầu cần đạt (chép nguyên văn từ chương trình)", "example": "[GV dán nguyên văn yêu cầu cần đạt môn Khoa học lớp 5 về năng lượng điện]", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 5; thẻ mạch giấy và phần mềm mô phỏng; 6 thẻ vật liệu như ví dụ; 4 thẻ; yêu cầu cần đạt GV đã dán.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi in\n1 | Đèn trang trí bàn học dùng pin không sáng; công tắc đang gạt về phía chữ MỞ. | Mạch hở ở công tắc | 'Công tắc mở có khe hở không?'\n2 | Bạn Cò nối hai dây từ hai cực pin cùng vào đáy bóng đèn. | Dòng điện không đi qua đèn; còn là nối tắt, pin nóng | 'Đèn có mấy chỗ tiếp xúc?'\n3 | Mạch thiếu một đoạn dây, bạn dùng tẩy cao su nối lại. | Cao su cách điện, mạch vẫn hở | 'Đổi sang vật nào trong hộp thẻ?'\n4 | ...\nQuy tắc: không chạm ổ cắm; không dùng tay ướt chạm đồ điện; thấy dây điện đứt thì tránh xa và báo người lớn.\nGhi chú: mô phỏng chỉ đúng với pin nhỏ, không áp dụng cho điện trong nhà.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Không có câu nào gợi ý thao tác với ổ cắm, dây điện nhà, ắc quy, pin sạc",
+    "Thẻ công tắc mở có đáp án là mạch hở, đèn tắt",
+    "GV tự ghép từng thẻ bằng bộ thẻ giấy để kiểm đáp án",
+    "Mục tiêu khớp yêu cầu cần đạt GV đã dán"
+  ],
+  "safeguards": [
+    "HS không dùng AI; AI chỉ hỗ trợ GV soạn nháp",
+    "Loại mọi thí nghiệm có điện lưới hoặc nguồn điện không phải pin nhỏ của bộ thiết bị",
+    "Không dán thông tin HS thật vào AI"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

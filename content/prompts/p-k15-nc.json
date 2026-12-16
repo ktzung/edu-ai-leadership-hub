@@ -1,0 +1,31 @@
+{
+  "id": "p-k15-nc",
+  "title": "Nháp kịch bản nghe sau tấm màn để phân biệt âm sắc từ nhạc cụ và đồ vật có sẵn trong lớp",
+  "problem": "GV Âm nhạc tiểu học muốn dạy âm sắc bằng nguồn âm thật thay cho bản ghi trên mạng, nhưng cần nhanh một thứ tự nghe có đáp án, phép nghe đối chứng và danh sách đồ vật an toàn phù hợp với những gì lớp đang có.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k15-nang-cao"],
+  "template": "Vai trò: bạn là trợ lý soạn hoạt động nghe cho giáo viên Âm nhạc tiểu học.\nBối cảnh: tôi dạy lớp {{lop}}. Tôi sẽ phát âm thanh trực tiếp sau một tấm màn, không dùng loa hay bản ghi. Nguồn âm tôi có: {{nguon_am}}.\nNhiệm vụ: (a) xếp các nguồn âm vào nhóm chất liệu (gỗ, kim loại, màng căng, hạt lắc hoặc nhóm khác nếu cần); (b) đề xuất thứ tự phát cố định gồm {{so_luot}} lượt, tránh để hai nguồn cùng chất liệu đứng liền nhau; (c) thiết kế hai phép nghe đối chứng: một phép chỉ đổi độ to, một phép so độ vang; (d) gợi ý từ mô tả âm sắc phù hợp lứa tuổi cho từng nguồn.\nRàng buộc: loại bỏ và nêu lý do với mọi đồ vật dễ vỡ, có cạnh sắc, có thể gây hại cho tai khi gõ gần. Không đề xuất dùng bản ghi có bản quyền, không đề xuất ghi âm giọng học sinh. Không khẳng định số đo âm thanh; mô tả định tính. Nếu danh sách nguồn âm có ít hơn 3 nhóm chất liệu, nói rõ và gợi ý đồ vật an toàn để bổ sung.\nĐịnh dạng: (1) bảng nguồn âm – nhóm chất liệu – từ mô tả – lưu ý an toàn; (2) thứ tự phát và đáp án; (3) hai phép đối chứng, mỗi phép ghi điều thay đổi và điều giữ nguyên; (4) 3 cặp nguồn dễ nhầm và cách chấm chấp nhận đúng nhóm chất liệu. Dòng đầu ghi \"BẢN NHÁP – GV tự gõ thử từng nguồn trước giờ học\".",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "4", "required": true },
+    { "name": "nguon_am", "label": "Nguồn âm có sẵn", "example": "thanh phách, song loan, trống nhỏ, kẻng nhỏ treo dây, hộp bánh thiếc, chai nhựa có hạt đậu, cốc thủy tinh", "required": true, "multiline": true },
+    { "name": "so_luot", "label": "Số lượt nghe", "example": "6", "required": true }
+  ],
+  "sampleInput": "Lớp 4; thanh phách, song loan, trống nhỏ, kẻng nhỏ treo dây, hộp bánh thiếc, chai nhựa có hạt đậu, cốc thủy tinh; 6 lượt.",
+  "sampleOutput": "BẢN NHÁP – GV tự gõ thử từng nguồn trước giờ học\n(1) Thanh phách – gỗ – cộc, đanh. Song loan – gỗ – gọn, khô. Trống nhỏ – màng căng – trầm, ấm. Kẻng nhỏ – kim loại – keng, ngân dài; không gõ sát tai. Hộp thiếc – kim loại – rè, vang vừa; kiểm tra mép hộp không sắc. Chai hạt – hạt lắc – lách tách; vặn chặt nắp, quấn băng dính. Cốc thủy tinh: loại bỏ vì dễ vỡ.\n(2) Thứ tự: song loan – kẻng – trống – thanh phách – hộp thiếc – chai hạt. Đáp án nhóm: G – K – M – G – K – H.\n(3) Đối chứng 1: trống gõ nhẹ rồi mạnh; thay đổi: độ to; giữ nguyên: nhạc cụ, cách gõ. Đối chứng 2: thanh phách và kẻng gõ cùng độ mạnh; thay đổi: chất liệu; quan sát: tiếng nào ngân lâu hơn.\n(4) Thanh phách – song loan (cùng gỗ); kẻng – hộp thiếc (cùng kim loại); trống gõ mạnh – \"trống to\" (cùng nguồn). Chấm đúng khi đúng nhóm chất liệu, cho nghe lại để tìm khác biệt.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tự gõ thử từng nguồn theo thứ tự đề xuất, kiểm tra đáp án khớp nguồn",
+    "Kiểm tra AI đã loại đồ dễ vỡ, có cạnh sắc",
+    "Đọc phép đối chứng: chỉ một điều thay đổi trong mỗi phép",
+    "Không có đề xuất dùng bản ghi có bản quyền hay ghi âm học sinh"
+  ],
+  "safeguards": [
+    "Không nhập tên, giọng nói, video của học sinh vào công cụ AI",
+    "Không dùng bản ghi có bản quyền khi trường chưa có giấy phép",
+    "GV chịu trách nhiệm chọn đồ vật an toàn sau khi tự kiểm tra"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

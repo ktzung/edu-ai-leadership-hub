@@ -1,0 +1,33 @@
+{
+  "id": "p-k10-cb",
+  "title": "Soạn phiếu học tập bay hơi – ngưng tụ có đối chứng cho Khoa học lớp 4",
+  "problem": "GV cần phiếu học tập và câu hỏi vận dụng gần đời sống HS về bay hơi, ngưng tụ, nhưng bản nháp AI hay mắc lỗi kiến thức (khói trắng là hơi nước, nước biến mất) và đề xuất thí nghiệm không an toàn.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k10-co-ban", "b7"],
+  "template": "Vai trò: bạn là trợ lý soạn bài cho giáo viên Khoa học tiểu học, cẩn thận về kiến thức và an toàn.\nBối cảnh: lớp {{lop}}, tiết 35 phút về bay hơi và ngưng tụ. Bối cảnh địa phương của HS: {{boi_canh_dia_phuong}}. Đồ dùng có sẵn: {{do_dung_co_san}}.\nNhiệm vụ: (1) soạn phiếu học tập một trang A4 gồm phần dự đoán, bảng quan sát (cột: em thấy gì, nước chuyển từ … sang …, tên hiện tượng) và phần vận dụng; (2) soạn {{so_cau_hoi}} câu hỏi vận dụng gắn bối cảnh địa phương, mỗi câu có đáp án và một lỗi HS thường gặp.\nĐầu vào và ràng buộc: bám đúng yêu cầu cần đạt GV dán sau đây, không tự thêm hay đặt mã yêu cầu: {{yeu_cau_can_dat}}. Kiến thức phải đúng: hơi nước không nhìn thấy; khói trắng là giọt nước nhỏ đã ngưng tụ; nước không biến mất; bay hơi xảy ra cả khi không sôi. Mỗi thí nghiệm phải có đối chứng chỉ khác một điều kiện. HS không cầm nước nóng, không dùng lửa; chỉ GV dùng nước ấm. Không dùng tên, ảnh HS thật. Nếu thiếu thông tin về lớp hoặc đồ dùng, hỏi lại thay vì đoán.\nĐịnh dạng: dòng đầu ghi \"BẢN NHÁP – GV kiểm tra trước khi in\"; sau đó phiếu học tập, bảng câu hỏi (câu hỏi | đáp án | lỗi thường gặp | câu GV gợi mở), cuối cùng là danh sách điểm GV cần tự kiểm tra lại.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "4A (lớp giả lập)", "required": true },
+    { "name": "boi_canh_dia_phuong", "label": "Bối cảnh địa phương gần với HS", "example": "Gia đình phơi lúa ngoài sân; sáng sớm có sương trên ruộng", "required": true },
+    { "name": "do_dung_co_san", "label": "Đồ dùng có sẵn", "example": "cốc thủy tinh trong, đá viên, màu thực phẩm xanh, đĩa nhỏ, khăn giấy trắng", "required": true },
+    { "name": "so_cau_hoi", "label": "Số câu hỏi vận dụng", "example": "3", "required": true },
+    { "name": "yeu_cau_can_dat", "label": "Yêu cầu cần đạt (GV chép nguyên văn từ chương trình)", "example": "[GV dán nguyên văn yêu cầu cần đạt môn Khoa học lớp 4 từ Chương trình GDPT 2018]", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 4A (giả lập); bối cảnh phơi lúa và sương sớm; đồ dùng cốc trong, đá, màu thực phẩm, đĩa, khăn giấy; 3 câu hỏi; yêu cầu cần đạt GV đã dán.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi in\nPHIẾU HỌC TẬP: Nước đi đâu, nước từ đâu đến? Phần 1 dự đoán (2 câu khoanh); Phần 2 bảng quan sát 4 thí nghiệm: khăn ẩm trên bảng, hai đĩa nắng/râm, cốc nước đá pha màu và cốc nước thường, đĩa lạnh trên cốc nước ấm (GV làm)...\nCâu hỏi | Đáp án | Lỗi thường gặp | Câu gợi mở\n1. Vì sao lúa phơi ngày nắng, có gió mau khô? | Nóng và gió làm nước bay hơi nhanh hơn | 'Nước bị nắng đốt mất' | 'Nước đi đâu? Có mất hẳn không?'\n2. Sáng sớm, lá lúa có giọt sương. Vì sao? | Ban đêm lá lạnh, hơi nước gặp lá lạnh ngưng tụ | 'Đêm qua có mưa nhỏ' | 'Đêm qua có mưa không mà lá vẫn ướt?'\n3. ...\nĐiểm GV cần tự kiểm tra: đối chiếu yêu cầu cần đạt; chạy thử cốc đá theo thời tiết; không có câu 'khói trắng là hơi nước'.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Dò 4 lỗi: khói trắng là hơi nước, nước biến mất, bay hơi chỉ khi sôi, HS cầm nước nóng",
+    "Mỗi thí nghiệm có đối chứng chỉ khác một điều kiện",
+    "Mục tiêu khớp nguyên văn yêu cầu cần đạt GV đã dán, không có mã tự đặt",
+    "GV tự làm phiếu và đối chiếu đáp án trước khi in"
+  ],
+  "safeguards": [
+    "HS không dùng AI; chỉ GV dùng để soạn nháp",
+    "Không dán tên, ảnh, kết quả học tập của HS thật vào AI",
+    "Không đưa thí nghiệm có lửa, nước sôi, hóa chất"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

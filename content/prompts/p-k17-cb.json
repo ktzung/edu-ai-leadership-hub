@@ -1,0 +1,32 @@
+{
+  "id": "p-k17-cb",
+  "title": "Nháp biến thể trò chơi vận động an toàn, không loại trừ cho Giáo dục thể chất lớp 1–2",
+  "problem": "GV Giáo dục thể chất tiểu học cần thêm biến thể trò chơi vận động phù hợp sân thật của trường, có khởi động, tín hiệu dừng, một chiều chạy và không loại học sinh, để dạy tiếp sau trò \"Ong về tổ\".",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k17-co-ban"],
+  "template": "Vai trò: bạn là trợ lý soạn trò chơi vận động cho giáo viên Giáo dục thể chất tiểu học, ưu tiên an toàn.\nBối cảnh: tôi dạy lớp {{lop}}, khoảng {{so_hoc_sinh}} học sinh. Sân và dụng cụ: {{san_dung_cu}}. Thời tiết dự kiến: {{thoi_tiet}}. Lớp đã quen trò \"Ong về tổ\": chạy nhẹ một chiều, nhìn thẻ hình để về đúng vòng tổ, còi dài là đứng im, không ai bị loại.\nNhiệm vụ: đề xuất 3 biến thể trò chơi mới tăng dần độ khó về phản xạ hoặc đổi hướng; với mỗi biến thể ghi luật trong tối đa 3 câu ngắn học sinh nhắc lại được, cách làm mẫu, thời lượng mỗi lượt, thời gian nghỉ, và 2 nguy cơ an toàn kèm cách phòng.\nRàng buộc: không có luật loại trừ học sinh; không có va chạm cơ thể, xô đẩy, bế cõng, kéo áo; không chạy ngược chiều nhau; không bật nhảy cao trên nền cứng. Luôn giữ khởi động trước và thả lỏng sau. Không đề xuất dùng ứng dụng, đồng hồ thông minh hay AI để đo nhịp tim, thể lực, chỉ số cơ thể của học sinh. Nếu thời tiết hoặc sân không an toàn để chạy, nói rõ và đề xuất phương án trong nhà.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – GV đi thử trên sân thật trước khi dạy\"; bảng 3 biến thể (tên, luật, làm mẫu, thời lượng, nguy cơ và cách phòng); cuối cùng 3 câu hỏi ngắn hỏi học sinh khi kết thúc tiết.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "2", "required": true },
+    { "name": "so_hoc_sinh", "label": "Số học sinh", "example": "32", "required": true },
+    { "name": "san_dung_cu", "label": "Sân và dụng cụ", "example": "sân xi măng khoảng 15 × 15 m có bồn cây ở một góc; phấn, còi, 8 nấm thể thao, thẻ hình in", "required": true },
+    { "name": "thoi_tiet", "label": "Điều kiện thời tiết", "example": "nắng nhẹ buổi sáng, sân khô", "required": true }
+  ],
+  "sampleInput": "Lớp 2; 32 học sinh; sân xi măng khoảng 15 × 15 m có bồn cây ở một góc, phấn, còi, 8 nấm, thẻ hình; nắng nhẹ, sân khô.",
+  "sampleOutput": "BẢN NHÁP – GV đi thử trên sân thật trước khi dạy\n| Tên | Luật | Làm mẫu | Thời lượng | Nguy cơ – cách phòng |\n| Ong đổi tổ | Về tổ theo thẻ; khi GV giơ hai thẻ, về tổ nào cũng được nhưng phải khác tổ vừa đứng | GV đi bộ cùng 4 em | 3 lượt × 2 phút, nghỉ 1 phút | Chen ở tổ gần: vẽ vòng to; cắt ngang sân: nhắc chiều mũi tên |\n| Ong bay quanh nấm | Đi nhanh vòng quanh nấm gần nhất rồi về tổ | Đi chậm một lượt | 3 lượt × 2 phút | Vấp nấm: đặt nấm cách nhau 3 m; bồn cây: rào bằng nấm, cách 2 m |\n| Ong im lặng | GV chỉ giơ thẻ, không nói | Tập 2 lần đi bộ | 2 lượt × 2 phút | Quay đầu nhìn thẻ khi chạy: GV đứng nơi cả lớp thấy, chạy nhẹ |\nCâu hỏi: Còi dài là gì? Gần tổ thì em làm gì? Sau khi chơi, cơ thể em thấy thế nào?\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Gạch bỏ biến thể nào có loại trừ, va chạm hoặc chạy ngược chiều",
+    "Đi thử biến thể trên sân thật, đo khoảng cách tới vật cản",
+    "Kiểm tra có khởi động trước, nghỉ giữa lượt và thả lỏng sau",
+    "Kiểm tra luật mỗi biến thể đủ ngắn để học sinh lớp nhỏ nhắc lại"
+  ],
+  "safeguards": [
+    "Không nhập tên, tình trạng sức khỏe hay video học sinh vào công cụ AI",
+    "Không dùng AI hay ứng dụng để đánh giá thể trạng học sinh",
+    "GV quyết định cuối cùng và dừng trò chơi ngay khi có nguy cơ"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

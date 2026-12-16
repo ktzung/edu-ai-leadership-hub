@@ -1,0 +1,33 @@
+{
+  "id": "p-ld-thcs-huong-dan-to-chuyen-mon",
+  "title": "Rà soát KHBD và ma trận đề trước sinh hoạt tổ (THCS)",
+  "problem": "TTCM THCS cần một danh sách câu hỏi rà soát nhanh cho KHBD và ma trận đề của tổ: nhận định nào cần kiểm bằng lab hoặc SGK, mục tiêu nào chưa có câu, tổng nào lệch. AI không được chấm, xếp loại GV hay viết lại KHBD thay GV.",
+  "audience": ["TTCM", "PHT", "GV"],
+  "levels": ["THCS"],
+  "related": ["ld-thcs-huong-dan-to-chuyen-mon", "L13", "L14", "L10", "b7"],
+  "template": "Bạn là người phản biện chuyên môn hỗ trợ tổ trưởng chuyên môn THCS chuẩn bị sinh hoạt tổ.\nBối cảnh: môn {{mon_hoc}}, lớp {{lop}}. Yêu cầu cần đạt (GV đã đối chiếu chương trình): {{yeu_cau_can_dat}}.\nNhiệm vụ: đọc tóm tắt KHBD và ma trận đề bên dưới, rồi (1) liệt kê mọi nhận định có số liệu, quy luật hoặc trích dẫn cần GV tự kiểm, ghi gợi ý cách kiểm (mô phỏng, thí nghiệm thật, trang SGK); (2) cộng lại số câu và điểm theo từng hàng, từng cột của ma trận, chỉ ra mục tiêu không có câu và tổng lệch; (3) chỉ ra chỗ KHBD thiếu thông tin riêng của lớp (khó khăn dự kiến, số liệu đã kiểm, câu hỏi GV tự viết); (4) đề xuất 3 câu hỏi để tổ thảo luận ở buổi PLC.\nRàng buộc: không viết lại KHBD, không soạn đề thay GV; không chấm, không xếp loại GV; không khẳng định kiến thức khi chưa chắc, ghi \"GV kiểm lại\"; không bịa trích dẫn; nếu thiếu thông tin để cộng tổng hoặc đánh giá mục tiêu, ghi \"chưa đủ thông tin\" và hỏi lại.\nĐịnh dạng: dòng đầu \"RÀ SOÁT – để tổ thảo luận, không phải nhận xét chính thức\"; bảng nhận định cần kiểm (nhận định, cách kiểm); bảng tổng ma trận (hàng, số câu, điểm, lỗi); danh sách chỗ thiếu dấu ấn lớp; 3 câu hỏi PLC.\n\nTóm tắt KHBD (không tên GV, không tên học sinh):\n{{tom_tat_khbd}}\n\nMa trận đề (mục tiêu × mức độ, số câu, điểm):\n{{ma_tran_de}}",
+  "variables": [
+    { "name": "mon_hoc", "label": "Môn học", "example": "Khoa học tự nhiên", "required": true },
+    { "name": "lop", "label": "Lớp hoặc khối", "example": "Lớp B (giả lập)", "required": true },
+    { "name": "yeu_cau_can_dat", "label": "Yêu cầu cần đạt (chép từ chương trình)", "example": "Mô tả được dao động của con lắc; nêu được chu kỳ phụ thuộc chiều dài dây (GV đối chiếu chương trình môn)", "required": true, "multiline": true },
+    { "name": "tom_tat_khbd", "label": "Tóm tắt KHBD", "example": "Khởi động: chiếu mô phỏng con lắc 10 phút. Hình thành kiến thức: chiều dài dây tăng gấp đôi thì chu kỳ tăng gấp đôi; quả nặng hơn dao động chậm hơn. Luyện tập: 4 câu trắc nghiệm.", "required": true, "multiline": true },
+    { "name": "ma_tran_de", "label": "Ma trận đề", "example": "MT1 Nhận biết dao động, chu kỳ: Biết 3, Hiểu 1, Vận dụng 0.\nMT2 Chu kỳ theo chiều dài: Biết 1, Hiểu 2, Vận dụng 2.\nMT3 Đề xuất cách đo chính xác hơn: 0, 0, 0.\nDự kiến 10 câu, 10 điểm, mỗi câu 1 điểm.", "required": true, "multiline": true }
+  ],
+  "sampleInput": "KHTN, lớp B giả lập; KHBD và ma trận như ví dụ (ma trận đang 9/10 câu, MT3 trống).",
+  "sampleOutput": "RÀ SOÁT – để tổ thảo luận, không phải nhận xét chính thức\nNhận định cần kiểm:\n| Nhận định | Cách kiểm |\n| \"Gấp đôi chiều dài thì gấp đôi chu kỳ\" | Mô phỏng con lắc với L = 0,25 m và L = 1 m; GV kiểm lại quan hệ chu kỳ với căn bậc hai của chiều dài |\n| \"Quả nặng hơn dao động chậm hơn\" | Thí nghiệm thật: giữ L, đổi quả nặng, đo 10 dao động; GV kiểm lại với mô hình con lắc đơn |\nTổng ma trận:\n| Hàng | Số câu | Điểm | Lỗi |\n| MT1 | 4 | 4 | – |\n| MT2 | 5 | 5 | – |\n| MT3 | 0 | 0 | Mục tiêu không có câu |\n| Tổng | 9 | 9 | Lệch dự kiến 10 câu, 10 điểm |\nThiếu dấu ấn lớp: chưa có khó khăn dự kiến; chưa có số liệu GV đã kiểm; câu hỏi luyện tập chưa gắn lớp.\nCâu hỏi PLC: (1) Học sinh làm gì trong 10 phút mô phỏng? (2) Câu nào trong đề đo MT3? (3) Ai duyệt đáp án, khác người soạn không?\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tự cộng lại tổng hàng, tổng cột; không tin con số AI đưa ra",
+    "Kiểm mọi nhận định bằng Lab L13, Lab L14, thí nghiệm thật hoặc trang SGK trước khi sửa KHBD",
+    "Kiểm chéo trích dẫn với SGK; câu không tìm thấy thì bỏ",
+    "Không có câu nào nhận xét, chấm hay xếp loại GV"
+  ],
+  "safeguards": [
+    "Không dán đề chưa thi vào công cụ AI công cộng; chỉ dán ma trận dạng số câu, điểm",
+    "Không có tên GV, tên học sinh, điểm của học sinh trong câu lệnh",
+    "Đáp án và đề do GV soạn, GV khác duyệt; nhà trường chịu trách nhiệm theo TT 22/2021 đã được sửa đổi bởi TT 89/2026"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

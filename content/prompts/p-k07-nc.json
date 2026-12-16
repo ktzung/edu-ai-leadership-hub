@@ -1,0 +1,31 @@
+{
+  "id": "p-k07-nc",
+  "title": "Soạn bài toán chu vi – diện tích trên lưới ô vuông có đáp án đếm được",
+  "problem": "GV cần thêm bài phân hóa cho chủ đề chu vi và diện tích (cùng chu vi khác diện tích, cùng diện tích khác chu vi), nhưng AI dễ tính nhầm chu vi hình không phải chữ nhật và đưa hình có cạnh không nằm trên lưới.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k07-nang-cao", "b6"],
+  "template": "Vai trò: bạn là trợ lý soạn bài tập Toán tiểu học cho giáo viên. Bạn chỉ gợi ý; giáo viên kiểm tra và quyết định.\nBối cảnh: lớp {{lop}}. Học sinh dùng giấy lưới ô vuông kích thước {{kich_thuoc_luoi}}, mỗi ô 1 cm, và que tính để xếp viền. Lỗi hay gặp: đếm ô sát viền thay cho đếm cạnh khi tính chu vi; ghi lẫn cm và cm²; tin rằng cùng chu vi thì cùng diện tích.\nNhiệm vụ: soạn 4 bài tập trên lưới theo hai mức. Mức 1 (cần hỗ trợ): tính chu vi và diện tích của 2 hình chữ nhật cho sẵn. Mức 2 (khá): tìm tất cả hình chữ nhật có chu vi {{chu_vi_co_dinh}} vẽ được trên lưới, so sánh diện tích; thêm 1 bài cắt góc một hình chữ nhật và hỏi chu vi, diện tích.\nRàng buộc: mọi cạnh nằm trên đường lưới; mọi kích thước là số ô nguyên; mỗi hình phải vừa trong lưới {{kich_thuoc_luoi}}. Với mỗi hình, ghi kích thước, chu vi (cm) bằng cách đếm cạnh và diện tích (cm²) bằng cách đếm ô; tự kiểm tra lại hai cách tính cho khớp. Không dùng tên học sinh thật, không gán mã yêu cầu cần đạt; nếu nhắc chương trình, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Nếu {{chu_vi_co_dinh}} là số lẻ hoặc không vẽ được hình nào trên lưới, nói rõ và hỏi lại.\nĐịnh dạng: (1) bảng bài tập: mức, đề bài, hình (mô tả để GV vẽ); (2) bảng đáp án: hình, kích thước, chu vi, diện tích, cách đếm; (3) 3 lỗi học sinh dễ mắc ở từng bài và câu hỏi gợi mở để sửa; (4) danh sách GV cần tự đếm lại. Dòng đầu ghi 'BẢN NHÁP – GV đếm lại trên lưới trước khi in'.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "3", "required": true },
+    { "name": "kich_thuoc_luoi", "label": "Kích thước lưới (số ô ngang × dọc)", "example": "10 × 8 ô", "required": true },
+    { "name": "chu_vi_co_dinh", "label": "Chu vi cố định cho bài khám phá", "example": "16 cm", "required": true }
+  ],
+  "sampleInput": "Lớp 3, lưới 10 × 8 ô, chu vi cố định 16 cm.",
+  "sampleOutput": "BẢN NHÁP – GV đếm lại trên lưới trước khi in\n(1) Mức 1 – Bài 1: hình chữ nhật 5 × 3 ô... Bài 2: hình vuông 4 × 4 ô... Mức 2 – Bài 3: tìm mọi hình chữ nhật chu vi 16 cm trên lưới 10 × 8... Bài 4: cắt góc 2 × 1 ô khỏi hình 4 × 3...\n(2) 5 × 3: chu vi 16 cm, diện tích 15 cm². 4 × 4: 16 cm, 16 cm². Bài 3: 7 × 1 (7 cm²), 6 × 2 (12 cm²), 5 × 3 (15 cm²), 4 × 4 (16 cm²). Bài 4: chữ L, chu vi 14 cm, diện tích 10 cm².\n(3) Bài 2: đếm 12 ô viền – gợi mở 'ô ở góc có mấy cạnh nằm trên viền?'...\n(4) Đếm lại chu vi hình chữ L; kiểm tra hình 7 × 1 vừa lưới.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Vẽ lại từng hình trên lưới in thật và đếm cạnh, đếm ô; không tin số AI đưa ra",
+    "Kiểm tra hình chữ L: chu vi bằng chu vi hình chữ nhật ban đầu nếu chỉ cắt một góc",
+    "Kiểm tra đơn vị: chu vi cm, diện tích cm²",
+    "Kiểm tra mọi hình vừa trong lưới đã khai báo"
+  ],
+  "safeguards": [
+    "Không dán tên, ảnh hay bài làm có tên học sinh vào công cụ AI",
+    "AI không chấm bài hay xếp mức học sinh; GV nhận xét theo TT 27/2020 đã được sửa đổi bởi TT 89/2026",
+    "Không dùng hình tải trên mạng không rõ quyền sử dụng"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

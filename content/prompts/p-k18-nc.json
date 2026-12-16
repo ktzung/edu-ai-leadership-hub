@@ -1,0 +1,31 @@
+{
+  "id": "p-k18-nc",
+  "title": "Nháp phiếu phản tư có bằng chứng và câu hỏi gợi mở cho dự án xanh lớp 4–5",
+  "problem": "GV tiểu học cần phiếu phản tư cá nhân, phiếu phản tư nhóm và câu hỏi gợi mở cho dự án xanh đo trước – đo sau, để học sinh nói được mình đã làm gì, học được gì về bản thân và sẽ làm gì tiếp, thay vì chỉ ghi \"em thấy rất vui\".",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k18-nang-cao"],
+  "template": "Vai trò: bạn là trợ lý soạn công cụ phản tư cho giáo viên hoạt động trải nghiệm tiểu học.\nBối cảnh: lớp {{lop}} vừa làm dự án xanh ba tuần với chủ đề {{chu_de_du_an}}. Tuần 1 lớp đo số liệu ban đầu bằng bảng gạch vạch, tuần 2 thực hiện hành động: {{hanh_dong}}, tuần 3 đo lại. Học sinh đã vẽ biểu đồ cột hai tuần. Phiếu phản tư do học sinh tự viết tay, không dùng AI.\nNhiệm vụ: soạn (1) phiếu phản tư cá nhân 5–6 câu, mỗi câu yêu cầu một loại bằng chứng (việc cụ thể, con số, số ngày) và có một câu về điều học được về bản thân, một câu về hành động tiếp theo; (2) phiếu phản tư nhóm 3 câu; (3) 6 câu hỏi gợi mở GV dùng khi học sinh bí ý; (4) 3 ví dụ câu phản tư ở mức chưa đạt, đạt, tốt kèm lời giải thích ngắn.\nRàng buộc: câu hỏi không dẫn học sinh đổ lỗi cho bạn hay gia đình, không so sánh lớp này với lớp khác. Không đưa vào bất kỳ số liệu môi trường nào (ví dụ thời gian phân hủy, lượng rác quốc gia) nếu không ghi nguồn; tốt nhất chỉ dùng số liệu lớp tự đếm. Ngôn ngữ phù hợp học sinh lớp {{lop}}, câu ngắn. Nếu hành động tôi mô tả nằm ngoài khả năng tự làm của học sinh, nói rõ.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – GV đọc lại trước khi in\"; 4 phần đánh số; phiếu viết dạng văn bản có chỗ trống để in.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "5", "required": true },
+    { "name": "chu_de_du_an", "label": "Chủ đề dự án", "example": "Lớp em bớt rác nhựa", "required": true },
+    { "name": "hanh_dong", "label": "Hành động lớp đã chọn", "example": "mang bình nước cá nhân, dùng túi vải, uống sữa hộp không ống hút", "multiline": true, "required": true }
+  ],
+  "sampleInput": "Lớp 5; chủ đề Lớp em bớt rác nhựa; hành động: mang bình nước cá nhân, dùng túi vải, uống sữa hộp không ống hút.",
+  "sampleOutput": "BẢN NHÁP – GV đọc lại trước khi in\n(1) Phiếu cá nhân: 1. Việc em đã làm trong tuần 2 là … (ghi số ngày em làm được: …/5). 2. Con số em nhớ nhất trên biểu đồ là … vì … 3. Lúc khó nhất là … em đã … 4. Qua dự án, em biết thêm về mình là … 5. Từ tuần sau em sẽ … 6. Em cần người lớn giúp …\n(2) Phiếu nhóm: Nhóm làm tốt … / Nhóm sẽ làm khác … / Lời khuyên cho lớp khác …\n(3) Hôm nào em quên? Em đã làm gì khi quên? Nếu làm lại, em đổi một việc nào? …\n(4) Chưa đạt: \"Dự án rất hay.\" (không có bằng chứng). Đạt: \"Em mang bình nước 3/5 ngày; tuần sau em để bình cạnh cặp.\" Tốt: \"Em mang bình 4/5 ngày. Hôm quên, em mượn cốc của lớp. Em nhận ra em cần chuẩn bị từ tối; tuần sau em sẽ làm vậy.\"\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Xóa mọi số liệu môi trường không có nguồn trong bản nháp",
+    "Kiểm tra không câu hỏi nào dẫn tới đổ lỗi hoặc so sánh giữa các lớp",
+    "Kiểm tra mỗi câu phiếu cá nhân yêu cầu một bằng chứng cụ thể",
+    "Đọc thử với một học sinh, sửa câu nào học sinh không hiểu"
+  ],
+  "safeguards": [
+    "Không nhập phiếu phản tư, tên hay ảnh học sinh vào công cụ AI",
+    "Học sinh tự viết phản tư; không dùng AI viết thay",
+    "Không công bố tên hay hình ảnh học sinh khi chưa có sự đồng ý theo quy định"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

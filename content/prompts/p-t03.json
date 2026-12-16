@@ -1,0 +1,32 @@
+{
+  "id": "p-t03",
+  "title": "Chuyển danh sách việc đã thống nhất thành thẻ Kanban có người phụ trách, hạn và checklist",
+  "problem": "Sau cuộc họp, TTCM hoặc PHT có danh sách việc viết liền một đoạn và cần tách thành thẻ Trello/Planner rõ ràng mà không để AI tự thêm việc hay tự giao người.",
+  "audience": ["HT", "PHT", "TTCM"],
+  "levels": ["MN", "TH", "THCS", "THPT"],
+  "related": ["tool-t03-trello-planner", "L03", "M02", "b3"],
+  "template": "Bạn là thư ký giúp tổ chuyên môn sắp việc trên bảng Kanban.\nBối cảnh: {{don_vi}} dùng bảng Kanban 4 cột: Cần làm, Đang làm, Chờ duyệt, Xong. Ngày hôm nay là {{ngay_hom_nay}}. Danh sách vai trò có thể phụ trách: {{vai_tro}}.\nNhiệm vụ: tách đoạn việc đã thống nhất dưới đây thành các thẻ. Mỗi thẻ gồm: tiêu đề bắt đầu bằng động từ, người phụ trách (chỉ chọn trong danh sách vai trò), hạn (ngày/tháng/năm), cột ban đầu (Cần làm), checklist 2–4 bước nhỏ.\nRàng buộc: chỉ dùng việc có trong đoạn; không thêm việc mới; nếu đoạn không nói ai phụ trách hoặc hạn, ghi \"CẦN HỎI\" thay vì đoán; không ghi tên học sinh, số điện thoại; không đánh giá cá nhân.\nĐịnh dạng: bảng Markdown cột Mã | Tiêu đề | Phụ trách | Hạn | Cột | Checklist; sau bảng liệt kê các ô CẦN HỎI. Ghi \"BẢN NHÁP – chờ người chủ trì họp duyệt\" ở dòng đầu.\n\nĐoạn việc đã thống nhất:\n{{doan_viec}}",
+  "variables": [
+    { "name": "don_vi", "label": "Tổ/bộ phận (giả lập khi luyện tập)", "example": "Tổ A – Trường Minh Họa", "required": true },
+    { "name": "ngay_hom_nay", "label": "Ngày hôm nay", "example": "15/03/2027", "required": true },
+    { "name": "vai_tro", "label": "Danh sách vai trò", "example": "PHT, TT tổ A, GV A, GV B, GV C", "required": true },
+    { "name": "doan_viec", "label": "Đoạn việc đã thống nhất (không có thông tin cá nhân)", "example": "GV A soạn chuyên đề hàm số bậc nhất, dạy minh họa trước 20/3. GV B ra đề giữa kỳ, nộp tổ trưởng duyệt trước 18/3. Chuẩn bị họp phụ huynh khối 6.", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Tổ A – Trường Minh Họa, ngày 15/03/2027, vai trò PHT, TT tổ A, GV A, GV B, GV C; đoạn việc như ví dụ.",
+  "sampleOutput": "BẢN NHÁP – chờ người chủ trì họp duyệt\n| Mã | Tiêu đề | Phụ trách | Hạn | Cột | Checklist |\n|---|---|---|---|---|---|\n| 1 | Soạn và dạy minh họa chuyên đề hàm số bậc nhất | GV A | 20/03/2027 | Cần làm | Soạn kế hoạch bài dạy; Chuẩn bị phiếu học tập; Mời dự giờ |\n| 2 | Ra đề kiểm tra giữa kỳ và nộp duyệt | GV B | 18/03/2027 | Cần làm | Lập ma trận; Viết đề và đáp án; Nộp TT tổ A duyệt |\n| 3 | Chuẩn bị họp phụ huynh khối 6 | CẦN HỎI | CẦN HỎI | Cần làm | Giấy mời; Nội dung họp; Biên bản |\nCẦN HỎI: người phụ trách và hạn của việc 3.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đếm số thẻ bằng số việc trong đoạn; thẻ thừa là AI tự thêm",
+    "Mọi người phụ trách nằm trong danh sách vai trò; ô thiếu phải là CẦN HỎI",
+    "Hạn khớp ngày trong đoạn, đúng năm",
+    "Dòng đầu có nhãn BẢN NHÁP"
+  ],
+  "safeguards": [
+    "Chỉ dán việc đã thống nhất, không dán biên bản có tên học sinh hay thông tin cá nhân",
+    "Người chủ trì họp duyệt trước khi tạo thẻ và giao việc",
+    "Không cho công cụ tự giao việc hay gửi thông báo"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

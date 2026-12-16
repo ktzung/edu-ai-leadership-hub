@@ -1,0 +1,33 @@
+{
+  "id": "p-k05-nc",
+  "title": "Soạn kịch bản âm thanh tương phản cho hoạt động vẽ theo âm thanh (MN)",
+  "problem": "GV mầm non cần kịch bản 3–4 đoạn âm thanh tự biểu diễn trực tiếp, khác nhau rõ về tốc độ và cường độ, kèm bảng ký hiệu nét để trẻ vẽ trên băng giấy; không phát video hay bản thu chưa rõ quyền.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["MN"],
+  "related": ["kit-k05-nang-cao"],
+  "template": "Vai trò: bạn là trợ lý chuẩn bị hoạt động âm nhạc – tạo hình cho giáo viên mầm non, lĩnh vực phát triển thẩm mỹ.\nBối cảnh: lớp {{do_tuoi}}, chủ đề tuần \"{{chu_de}}\". GV sẽ tự biểu diễn trực tiếp bằng giọng, vỗ tay và các nhạc cụ có sẵn: {{nhac_cu_co_san}}. Trẻ nghe, vận động rồi vẽ nét trên băng giấy dài theo thứ tự đoạn. Trẻ không xem màn hình; không phát bản thu.\nNhiệm vụ: (1) đề xuất {{so_doan}} đoạn âm thanh gắn với chủ đề, mỗi đoạn khoảng {{thoi_luong_moi_doan}} giây; mỗi đoạn ghi tên gợi hình, cách GV biểu diễn, đặc điểm (nhanh/chậm, mạnh/nhẹ, ngắt/liền); có ít nhất một đoạn lặp lại; (2) kiểm tra hai đoạn liền nhau khác nhau ít nhất một đặc điểm rõ và ghi ra đặc điểm khác nhau; (3) lập bảng ký hiệu nét gợi ý và một động tác vận động cho từng đặc điểm; (4) viết 3 câu GV hỏi trẻ khi đi vòng.\nRàng buộc: không đề xuất phát nhạc, video hay bản thu có sẵn; không dùng giai điệu bài hát có bản quyền; nếu cần giai điệu, chỉ gợi ý GV tự đặt vài nốt ngân; âm \"mạnh\" không quá to gần tai trẻ; không gợi ý vẽ con vật, đồ vật theo lời; không chấm tranh đúng/sai. Nếu thiếu nhạc cụ, đề xuất phương án chỉ dùng vỗ tay, gõ bàn, dậm chân.\nĐịnh dạng: bảng (Đoạn | Tên | GV biểu diễn | Đặc điểm | Thời lượng); dòng kiểm tra tương phản; bảng (Nghe thấy | Vẽ thử | Vận động); 3 câu hỏi. Dòng đầu ghi \"BẢN NHÁP – GV tự biểu diễn thử trước khi dùng\".",
+  "variables": [
+    { "name": "do_tuoi", "label": "Độ tuổi", "example": "5-6 tuổi", "required": true },
+    { "name": "chu_de", "label": "Chủ đề tuần", "example": "Buổi sáng trên cánh đồng", "required": true },
+    { "name": "nhac_cu_co_san", "label": "Nhạc cụ có sẵn", "example": "phách tre, trống lắc, xô nhựa úp ngược", "required": true },
+    { "name": "so_doan", "label": "Số đoạn", "example": "4", "required": true },
+    { "name": "thoi_luong_moi_doan", "label": "Thời lượng mỗi đoạn (giây)", "example": "15-20", "required": true }
+  ],
+  "sampleInput": "5-6 tuổi; Buổi sáng trên cánh đồng; phách tre, trống lắc, xô nhựa; 4 đoạn; 15-20 giây.",
+  "sampleOutput": "BẢN NHÁP – GV tự biểu diễn thử trước khi dùng\n| Đoạn | Tên | GV biểu diễn | Đặc điểm | Thời lượng |\n| A | Chim sẻ nhảy | Gõ phách nhẹ, nhanh | Nhanh, nhẹ, ngắt | 15 giây |\n| B | Gió đồng | Ngân \"u…\" khẽ, chậm | Chậm, nhẹ, liền | 20 giây |\n| C | Máy cày qua | Gõ xô nhựa đều, mạnh, vừa phải | Vừa, mạnh, ngắt | 15 giây |\n| A | Chim sẻ nhảy | Như A | Nhanh, nhẹ, ngắt | 15 giây |\nKiểm tra tương phản: A–B khác tốc độ và ngắt/liền; B–C khác cường độ; C–A khác cường độ và tốc độ.\nKý hiệu: ngắn nhanh – chấm dày – chạm gối; ngân chậm – nét lượn – lượn tay; mạnh – vệt đậm – dậm chân.\nCâu hỏi: \"Con nghe thấy gì nên vẽ thế này?\", \"Chỗ nào là gió?\", \"Tiếng máy cày to hay nhỏ?\"\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tự biểu diễn từng đoạn cho đồng nghiệp nhắm mắt nghe; hai đoạn liền nhau phải phân biệt được",
+    "Kiểm không có gợi ý phát video, bản thu hay giai điệu bài hát có bản quyền",
+    "Kiểm có ít nhất một đoạn lặp lại",
+    "Kiểm âm mạnh không gây khó chịu cho trẻ ở khoảng cách GV đứng"
+  ],
+  "safeguards": [
+    "Không ghi âm, không quay trẻ, không gửi giọng hay hình trẻ lên AI",
+    "Trẻ không dùng màn hình; AI chỉ hỗ trợ GV soạn kịch bản",
+    "Không dùng AI để nhận xét hay xếp loại tranh của trẻ"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

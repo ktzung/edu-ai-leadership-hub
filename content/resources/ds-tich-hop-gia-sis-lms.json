@@ -1,0 +1,19 @@
+{
+  "id": "ds-tich-hop-gia-sis-lms",
+  "title": "Tích hợp giả SIS – LMS: hai bảng học sinh cần đối soát (CSV)",
+  "description": "15 dòng (8 từ SIS, 7 từ LMS), 8 mã HS_DEMO_11–18, cột nguon, ma_hs, lop, ngay_sinh, trang_thai, ngay_cap_nhat. Lỗi cài sẵn: lệch ngày sinh (12), lệch trạng thái và LMS 102 ngày chưa cập nhật (14), trùng mã SIS (15), lệch lớp và lớp ngoài danh mục (16), thiếu lớp và chưa có ở LMS (17), chỉ có ở LMS (18). Kết quả đúng: khớp 2/8 mã = 25%. Không chứa mã định danh cá nhân; dùng cho bài M13.",
+  "type": "dataset",
+  "localPath": "downloads/datasets/tich-hop-gia-sis-lms.csv",
+  "format": "CSV UTF-8",
+  "license": "CC BY 4.0 – nhóm biên soạn EDU AI Leadership Hub",
+  "provenance": "Dữ liệu hư cấu biên soạn mới cho bài M13 theo mục 09 Master Prompt V2",
+  "author": "Nhóm biên soạn EDU AI Leadership Hub",
+  "levels": ["TH", "THCS", "THPT"],
+  "roles": ["HT", "PHT", "NV", "GV"],
+  "sessionIds": ["b4"],
+  "lessonIds": ["pb-m13-ho-so-du-lieu"],
+  "fictional": true,
+  "accessibility": "Bảng văn bản thuần, đọc được bằng trình đọc màn hình và mọi bảng tính",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16"
+}

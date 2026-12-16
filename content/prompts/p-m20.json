@@ -1,0 +1,33 @@
+{
+  "id": "p-m20",
+  "title": "Soạn dự thảo đề án chuyển đổi số 2026–2030 theo 6 phần, chỉ dùng căn cứ đã kiểm chứng",
+  "problem": "Nhóm soạn đề án của trường có thiết bị nhưng chưa có chiến lược; cần một bản dự thảo 6 phần từ số đo thực trạng mà không để AI bịa văn bản, tự thêm số điều, cam kết 100% hay hứa đạt mức chuyển đổi số chính thức.",
+  "audience": ["HT", "PHT", "TTCM"],
+  "levels": ["MN", "TH", "THCS", "THPT"],
+  "related": ["M20", "pb-m20-de-an-chuyen-doi-so", "L12", "L02", "b8"],
+  "template": "Vai trò: bạn là trợ lý soạn thảo cho nhóm xây dựng đề án chuyển đổi số của nhà trường; bạn không phê duyệt và không thay người có thẩm quyền.\nBối cảnh: {{truong}}, cấp học {{cap_hoc}}, giai đoạn 2026–2030. Thực trạng đã đo (số liệu giả lập khi luyện tập):\n{{thuc_trang}}\nNguồn lực dự kiến cả giai đoạn: {{nguon_luc}}.\nNhiệm vụ: soạn dự thảo đề án theo đúng 6 phần: (1) căn cứ đã kiểm chứng và thực trạng; (2) mục tiêu SMART; (3) nội dung theo bốn trụ cột: thiết bị và hạ tầng, LMS, học liệu số và AI sư phạm, phương pháp và quản trị; (4) lộ trình 3 giai đoạn (năm 1 nền tảng và con người; năm 2–3 thí điểm có đánh giá; năm 4–5 nhân rộng theo điều kiện) có điều kiện chuyển giai đoạn; (5) bảng RACI, mỗi nhiệm vụ đúng một A; (6) dự toán theo trụ cột và giai đoạn, bảng rủi ro (khả năng 1–3 × tác động 1–3) và bảng thước đo trước/sau.\nRàng buộc: chỉ dùng các căn cứ trong danh sách sau và chỉ nêu nội dung được ghi kèm: {{can_cu_da_kiem}}. Không thêm văn bản, số điều, ngày, nghĩa vụ hay thời hạn khác; nếu cần căn cứ chưa có, ghi \"theo quy định hiện hành (cần kiểm tra văn bản)\". Mỗi mục tiêu phải có baseline lấy từ thực trạng, mẫu số và thời điểm; không viết \"100%\", không viết \"đạt mức 3\" hay mức chuyển đổi số chính thức nào. Không để thiết bị chiếm phần lớn ngân sách khi trụ cột học liệu hoặc phương pháp đang yếu, trừ khi giải thích. Tổng dự toán không vượt nguồn lực, ghi dự phòng. Có ít nhất một rủi ro về dữ liệu cá nhân. Thước đo báo theo tổ, khối, không xếp hạng cá nhân. Không bịa số liệu ngoài phần thực trạng; thiếu số thì ghi \"cần đo\". Không đưa tên người.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – chưa duyệt\"; 6 tiêu đề đánh số đúng tên 6 phần; dùng bảng cho căn cứ, mục tiêu, RACI, dự toán, rủi ro, thước đo; cuối bản nháp có mục \"Điểm cần nhóm soạn kiểm tra\" liệt kê mọi số, mọi căn cứ cần đối chiếu.",
+  "variables": [
+    { "name": "truong", "label": "Tên trường (giả lập khi luyện tập)", "example": "Trường Minh Họa", "required": true },
+    { "name": "cap_hoc", "label": "Cấp học", "example": "THPT, 28 lớp, 62 giáo viên, 8 tổ chuyên môn", "required": true },
+    { "name": "thuc_trang", "label": "Thực trạng đã đo (số, mẫu số, nguồn, ngày đo)", "example": "- 26/28 phòng học có màn hình hoặc máy chiếu (kiểm kê 11/2026)\n- Khảo sát mẫu 400 tiết: 148 tiết dùng thiết bị (37,0%), 21 tiết học sinh trực tiếp thao tác (5,3%)\n- 12/62 GV tự đánh giá có minh chứng đạt cấp độ trường quy ước ở miền 6 TT 18/2026 (19,4%)\n- Kho học liệu đã phản biện: 12 học liệu\n- Báo cáo tuần: trung bình 240 phút (2 tuần đo)\n- Chưa có quy chế nội bộ phân quyền học bạ số; rà soát phát hiện 3 thư mục chia sẻ công khai chứa dữ liệu cá nhân\n- 0/96 thiết bị có lịch bảo trì\n- Tự đánh giá: trụ cột 1 và 2 Trung bình, trụ cột 3 và 4 Yếu", "required": true, "multiline": true },
+    { "name": "nguon_luc", "label": "Nguồn lực dự kiến", "example": "500 triệu đồng (giả định) và 600 giờ bồi dưỡng cả giai đoạn; đề xuất phân bổ theo Lab L12 mẫu B: thiết bị 180, LMS 80, học liệu 130, phương pháp 90, dự phòng 20", "required": true },
+    { "name": "can_cu_da_kiem", "label": "Danh sách căn cứ được phép dùng và nội dung được trích", "example": "NQ 57-NQ/TW (chỉ nêu tên, chưa mở toàn văn); QĐ 131/QĐ-TTg (tên đề án, giai đoạn 2022–2025 định hướng 2030, cần kiểm tra); TT 18/2026/TT-BGDĐT (6 miền, 20 năng lực thành phần, 3 cấp độ, miền 6 AI; không quy định tỷ lệ phân nhóm GV); TT 02/2025/TT-BGDĐT (6 miền, 24 năng lực thành phần); TT 15/2026/TT-BGDĐT (Đ17 k5 ứng dụng công nghệ số và AI an toàn, có kiểm soát; Đ21 k4 hồ sơ điện tử là chủ yếu); TT 70/2026/TT-BGDĐT (Đ22 k6 quy chế nội bộ phân quyền; Đ22 k8 sửa sai sót trong 10 ngày làm việc); Luật 91/2025/QH15 (Đ3 nguyên tắc; Đ23 k1 thông báo chậm nhất 72 giờ khi vi phạm có thể gây tổn hại); NĐ 356/2025/NĐ-CP (Đ4 dữ liệu nhạy cảm, phân quyền); Luật 134/2025/QH15 (chỉ nêu tên, hiệu lực 01/03/2026); QĐ 2422/QĐ-BGDĐT (4 mạch năng lực, 12 tiết/lớp/năm học); QĐ 4725/QĐ-BGDĐT (chỉ nêu là bộ chỉ số CĐS phổ thông, GDTX; cần kiểm bản gốc, không trích tiêu chí)", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Trường Minh Họa, THPT 28 lớp, 62 GV; thực trạng, nguồn lực và danh sách căn cứ như ví dụ.",
+  "sampleOutput": "BẢN NHÁP – chưa duyệt\n1. Căn cứ đã kiểm chứng và thực trạng – bảng 11 căn cứ, mỗi căn cứ ghi trạng thái kiểm chứng; QĐ 4725 ghi \"chỉ nêu là bộ chỉ số, cần kiểm bản gốc\". Thực trạng: có thiết bị (26/28 phòng) nhưng học sinh trực tiếp thao tác ở 21/400 tiết (5,3%); trụ cột 3, 4 tự đánh giá Yếu...\n2. Mục tiêu SMART – MT1: GV đạt cấp độ quy ước ở miền 6 từ 12/62 (19,4%, 11/2026) lên 31/62 (50,0%) vào 05/2028. MT2: thời gian báo cáo tuần từ 240 xuống 180 phút (giảm 25%) vào 05/2027...\n3. Nội dung theo bốn trụ cột – ...\n4. Lộ trình – Giai đoạn 1 (đến hết năm học 2026–2027): 170 triệu, 264 giờ; Giai đoạn 2: 170 triệu, 196 giờ; Giai đoạn 3: 140 triệu, 140 giờ; cổng chuyển giai đoạn...\n5. RACI – 8 nhiệm vụ × 6 vai trò, mỗi dòng một A...\n6. Dự toán, rủi ro, thước đo – tổng 480 triệu + dự phòng 20 = 500 triệu; rủi ro R2 lộ dữ liệu học sinh: 2 × 3 = 6 (cao)...\nĐiểm cần nhóm soạn kiểm tra: mọi tỷ lệ ở phần 2; trạng thái NQ 57, QĐ 131, QĐ 4725; cách quy ước cấp độ theo phụ lục TT 18/2026.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đối chiếu mọi văn bản trong bản nháp với danh sách căn cứ; xóa văn bản, số điều, ngày không có trong danh sách",
+    "Tìm các chuỗi \"100%\", \"mức 3\", \"đạt chuẩn\": mỗi chỗ phải có minh chứng hoặc bị xóa",
+    "Tự tính lại 12/62, 31/62, 21/400 và tổng dự toán; tổng không vượt 500 triệu",
+    "Kiểm tra bảng RACI mỗi dòng đúng một A (có thể dán vào Lab L02)"
+  ],
+  "safeguards": [
+    "Chỉ dán số liệu tổng hợp theo trường, tổ, khối; không dán danh sách giáo viên, học sinh hay kết quả cá nhân",
+    "Bản nháp chỉ là điểm khởi đầu; nhóm soạn viết lại theo thực tế, người có thẩm quyền phê duyệt theo quy định",
+    "Không dán dự thảo nội bộ chưa được phép công bố vào dịch vụ AI công cộng; dùng phiên bản đã lược thông tin nhạy cảm"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

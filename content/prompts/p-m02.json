@@ -1,0 +1,35 @@
+{
+  "id": "p-m02",
+  "title": "Rà xung đột lịch tuần (phòng, người, lớp, mật độ kiểm tra) và đề xuất phương án dời",
+  "problem": "PHT lập lịch tuần từ nhiều nguồn, hay để lọt trùng phòng, trùng người coi kiểm tra hoặc một lớp có quá nhiều bài kiểm tra trong ngày. Cần bản nháp phát hiện và gợi ý dời lịch, người duyệt quyết định.",
+  "audience": ["PHT", "HT", "NV"],
+  "levels": ["MN", "TH", "THCS", "THPT"],
+  "related": ["M02", "pb-m02-lich-khong-trung", "L03", "b3"],
+  "template": "Vai trò (R): Bạn là trợ lý lập lịch của phó hiệu trưởng {{truong}}. Bạn chỉ phát hiện và đề xuất; phó hiệu trưởng quyết định và thông báo.\nBối cảnh (C): Lịch tuần {{tuan}}. Khung lịch cố định của trường: {{khung_co_dinh}}. Quy ước nội bộ về mật độ kiểm tra: {{quy_uoc_mat_do}}. Thứ tự ưu tiên khi phải dời: {{thu_tu_uu_tien}}.\nNhiệm vụ (T): (1) Kiểm từng cặp sự kiện cùng ngày. Hai sự kiện trùng giờ khi bắt đầu A < kết thúc B và bắt đầu B < kết thúc A; kết thúc 10:00 và bắt đầu 10:00 là chạm nhau, KHÔNG trùng. (2) Liệt kê xung đột theo 4 loại: trùng phòng, trùng người (dùng bảng người tham gia), trùng lớp, vượt mật độ kiểm tra; ghi số phút trùng. (3) Với mỗi xung đột, đề xuất 1 phương án dời theo thứ tự ưu tiên, chỉ dùng khung giờ còn trống trong dữ liệu. (4) Giả định áp dụng tất cả đề xuất, kiểm lại toàn bộ lịch và báo xung đột mới nếu có.\nRàng buộc (I): Không tự thêm sự kiện, phòng hay người. Không dời lịch kiểm tra đã thông báo cho học sinh nếu còn phương án khác. Không đưa tên học sinh. Nếu thiếu giờ kết thúc hoặc thiếu người tham gia, ghi \"THIẾU DỮ LIỆU\" và không kết luận. Không gửi thông báo, không sửa lịch thật.\nĐịnh dạng (F): Dòng đầu \"BẢN NHÁP – chưa duyệt\". Bảng 1: xung đột (mã, loại, sự kiện, đối tượng, số phút). Bảng 2: đề xuất dời (sự kiện, giờ cũ, giờ mới, lý do theo thứ tự ưu tiên). Bảng 3: kết quả kiểm lại. Cuối cùng: việc người duyệt cần xác nhận.\n\nDanh sách sự kiện:\n{{su_kien}}\n\nNgười tham gia:\n{{nguoi_tham_gia}}",
+  "variables": [
+    { "name": "truong", "label": "Tên trường (giả lập khi luyện tập)", "example": "Trường Minh Họa", "required": true },
+    { "name": "tuan", "label": "Tuần", "example": "12–15/01/2027", "required": true },
+    { "name": "khung_co_dinh", "label": "Khung lịch cố định", "example": "Họp hội đồng thứ Tư tuần 2 hằng tháng 14:00–16:00; sinh hoạt tổ chiều thứ Ba tuần 1 và 3", "required": true },
+    { "name": "quy_uoc_mat_do", "label": "Quy ước mật độ kiểm tra (nội bộ)", "example": "Mỗi lớp tối đa 2 bài kiểm tra định kỳ/ngày", "required": true },
+    { "name": "thu_tu_uu_tien", "label": "Thứ tự ưu tiên khi dời", "example": "1 lịch có học sinh đã thông báo; 2 lịch theo văn bản cấp trên; 3 họp hội đồng; 4 họp tổ; 5 sinh hoạt, tập huấn", "required": true },
+    { "name": "su_kien", "label": "Danh sách sự kiện (mã, ngày, bắt đầu, kết thúc, loại, phòng, lớp)", "example": "E01 | 12/01 | 07:30 | 09:00 | Kiểm tra | P101 | L1\nE02 | 12/01 | 08:30 | 10:00 | Họp tổ A | Phòng họp 1 | –\nE03 | 12/01 | 09:30 | 11:00 | Họp | Phòng họp 1 | –\nE04 | 12/01 | 10:00 | 11:30 | Tập huấn | P201 | –\nE05 | 12/01 | 13:30 | 14:15 | Kiểm tra | P101 | L1\nE06 | 12/01 | 14:30 | 15:15 | Kiểm tra | P101 | L1\nE07 | 13/01 | 14:00 | 16:00 | Họp hội đồng | Hội trường | –\nE08 | 13/01 | 15:00 | 16:00 | Sinh hoạt CLB | P105 | L2", "required": true, "multiline": true },
+    { "name": "nguoi_tham_gia", "label": "Người tham gia theo mã (không có tên thật)", "example": "E01: GV A\nE02: GV A, GV B, GV C\nE03: HT, PHT\nE04: GV B, GV D\nE05: GV C\nE06: GV E\nE07: HT, PHT, GV A, GV B, GV C, GV D, GV E\nE08: GV D", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Tuần 12–15/01/2027, 8 sự kiện và bảng người tham gia như ví dụ, quy ước tối đa 2 bài kiểm tra/lớp/ngày.",
+  "sampleOutput": "BẢN NHÁP – chưa duyệt\nBảng 1: X1 trùng người GV A, E01–E02, 30 phút (08:30–09:00); X2 trùng phòng Phòng họp 1, E02–E03, 30 phút (09:30–10:00); X3 trùng người GV D, E07–E08, 60 phút (15:00–16:00); X4 mật độ: lớp L1 có 3 bài kiểm tra ngày 12/01 (E01, E05, E06). GV B ở E02 và E04 chỉ chạm giờ 10:00, không trùng.\nBảng 2: E02 dời sang 12/01 15:30–17:00 Phòng họp 1 (họp tổ ưu tiên 4, nhường kiểm tra E01); E08 dời sang 13/01 16:00–17:00 (sinh hoạt ưu tiên 5, nhường họp hội đồng); E06 dời sang 13/01 07:30–08:15 P101 (cần PHT xác nhận vì có học sinh).\nBảng 3: kiểm lại sau đề xuất: 0 xung đột phải xử lý, 0 cảnh báo mật độ.\nCần xác nhận: E06 đã thông báo cho học sinh chưa; GV D di chuyển giữa Hội trường và P105.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tự chạy công thức kiểm xung đột trên bảng tính; số xung đột AI báo phải khớp (3 trùng giờ, 1 mật độ với dữ liệu mẫu)",
+    "Kiểm AI không coi cặp chạm giờ (10:00 kết thúc, 10:00 bắt đầu) là trùng",
+    "Giờ mới đề xuất không rơi vào khung cố định và không tạo xung đột mới",
+    "Không có sự kiện, phòng hay người nào không có trong dữ liệu đầu vào"
+  ],
+  "safeguards": [
+    "Chỉ dán mã sự kiện, phòng, mã lớp, mã người; không dán tên học sinh, số điện thoại",
+    "AI không sửa lịch thật, không gửi thông báo",
+    "PHT duyệt từng phương án dời, đặc biệt lịch có học sinh"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

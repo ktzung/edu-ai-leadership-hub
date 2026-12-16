@@ -1,0 +1,34 @@
+{
+  "id": "p-t09",
+  "title": "Soạn nháp phiếu dự đoán–quan sát–giải thích cho một mô phỏng, mỗi lần đổi một biến",
+  "problem": "Giáo viên cần câu dự đoán có phương án nhiễu là quan niệm sai phổ biến và bảng quan sát chỉ đổi một biến; AI chat dễ đưa số liệu sai công thức hoặc gợi ý đổi nhiều biến cùng lúc.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH", "THCS", "THPT"],
+  "related": ["tool-t09-geogebra-phet", "L13", "L14", "b6"],
+  "template": "Vai trò: bạn là trợ lý soạn học liệu cho giáo viên {{mon_hoc}} lớp {{lop}}.\nBối cảnh: tiết học dùng mô phỏng \"{{ten_mo_phong}}\" theo chu trình dự đoán–quan sát–giải thích. Mô hình và giả thiết: {{gia_thiet_mo_hinh}}.\nNhiệm vụ: soạn nháp một phiếu học sinh 15 phút về biến \"{{bien_doi}}\", giữ cố định {{bien_giu_co_dinh}}.\nRàng buộc: (a) 2 câu dự đoán trắc nghiệm, mỗi câu có một phương án là quan niệm sai phổ biến, học sinh viết lý do trước khi chạy mô phỏng; (b) bảng quan sát 3–4 lần, mỗi lần chỉ đổi một biến, có cột ghi biến giữ nguyên; (c) câu giải thích yêu cầu học sinh so với dự đoán của mình; (d) mọi giá trị số phải tính theo công thức đã nêu, ghi công thức và cách làm tròn để giáo viên kiểm; nếu không chắc, ghi \"GV KIỂM TRA\"; (e) không dùng tên học sinh, không yêu cầu học sinh đăng nhập.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – GV kiểm từng số trước khi in\"; phần Phiếu học sinh; phần Đáp án GV có bảng giá trị đúng.",
+  "variables": [
+    { "name": "mon_hoc", "label": "Môn học", "example": "Vật lý", "required": true },
+    { "name": "lop", "label": "Lớp", "example": "10", "required": true },
+    { "name": "ten_mo_phong", "label": "Tên mô phỏng sẽ dùng", "example": "Con lắc trong Lab L13", "required": true },
+    { "name": "gia_thiet_mo_hinh", "label": "Công thức và giả thiết mô hình", "example": "con lắc đơn, góc nhỏ, bỏ qua lực cản, T = 2π√(L/g), g = 9,8 m/s²", "required": true, "multiline": true },
+    { "name": "bien_doi", "label": "Biến học sinh được đổi", "example": "chiều dài dây L", "required": true },
+    { "name": "bien_giu_co_dinh", "label": "Các biến giữ cố định", "example": "khối lượng quả nặng, góc lệch ban đầu, g", "required": true }
+  ],
+  "sampleInput": "Vật lý lớp 10; Con lắc trong Lab L13; con lắc đơn góc nhỏ, T = 2π√(L/g), g = 9,8 m/s²; biến đổi: chiều dài dây; giữ cố định: khối lượng, góc lệch, g.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm từng số trước khi in\nPhiếu học sinh. Câu 1 (viết trước khi chạy): dây đang dài 1 m, tăng lên 4 m thì chu kỳ: A. không đổi; B. gấp 2 lần; C. gấp 4 lần; D. giảm. Lý do: …\nCâu 2: dây 1 m, đổi sang 0,25 m thì chu kỳ: A. bằng một nửa; B. bằng một phần tư; C. không đổi. Lý do: …\nBảng quan sát: Lần 1 L = 1 m; Lần 2 L = 4 m; Lần 3 L = 0,25 m (giữ nguyên khối lượng, góc lệch, g). Giải thích: em đoán …, kết quả …, vì …\nĐáp án GV: T = 2π√(L/g), làm tròn 2 chữ số thập phân: L = 1 m → 2,01 s; 4 m → 4,01 s; 0,25 m → 1,00 s. Câu 1: B; Câu 2: A. Phương án C ở câu 1 là quan niệm sai \"tỉ lệ thuận\".\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tự tính lại mọi giá trị bằng công thức trong phiếu (máy tính cầm tay); so với bảng phiếu D của tài nguyên tpl-t09-phieu-poe",
+    "Mỗi dòng bảng quan sát chỉ đổi một biến so với dòng trước",
+    "Phương án nhiễu là quan niệm sai thật của học sinh, không phải phương án vô lý",
+    "Đối chiếu yêu cầu cần đạt trong chương trình và SGK của lớp"
+  ],
+  "safeguards": [
+    "Không đưa tên, ảnh, kết quả học tập của học sinh vào công cụ AI",
+    "Dùng công cụ AI được nhà trường cho phép; kiểm tra điều khoản trên trang chính thức tại thời điểm dùng",
+    "Phiếu chỉ được in sau khi GV kiểm từng số; AI không chấm hay xếp loại học sinh"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

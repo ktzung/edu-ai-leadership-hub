@@ -1,0 +1,32 @@
+{
+  "id": "p-k16-nc",
+  "title": "Nháp kế hoạch phòng tranh lớp, mẫu nhãn tranh và phiếu phản hồi bố cục cho Mỹ thuật lớp 4–5",
+  "problem": "GV Mỹ thuật cần biến việc trưng bày tranh thành hoạt động học: kế hoạch treo tranh an toàn, nhãn tranh do học sinh viết, câu hỏi đàm thoại về bố cục và phiếu phản hồi đồng đẳng, không biến thành thi đua xếp hạng.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k16-nang-cao"],
+  "template": "Vai trò: bạn là trợ lý soạn hoạt động trưng bày cho giáo viên Mỹ thuật tiểu học.\nBối cảnh: lớp {{lop}} vừa hoàn thành tranh về chủ đề {{chu_de}}. Học sinh đã phác 3 bản bố cục, chọn bản có hình chính rõ và có gần–xa. Lớp có khoảng {{so_tranh}} tranh. Không gian trưng bày: {{khong_gian}}. Học sinh không dùng thiết bị hay AI; tranh là sản phẩm của học sinh.\nNhiệm vụ: soạn (1) kế hoạch dựng phòng tranh theo nhóm 6 học sinh, gồm cách chia dãy, độ cao treo theo tầm mắt học sinh, khoảng cách giữa tranh, vị trí nhãn và lối đi; (2) mẫu nhãn tranh 4 dòng; (3) 8 câu hỏi đàm thoại GV dùng khi đi xem tranh, xoay quanh hình chính, hình phụ, khoảng trống, gần–xa; (4) phiếu phản hồi \"2 điều em thích – 1 câu hỏi\" kèm 3 câu mở đầu gợi ý cho học sinh.\nRàng buộc: không chấm điểm, không xếp giải, không dán sao hay huy hiệu lên tranh; mọi tranh của lớp đều được trưng bày. Không đề xuất chụp hay đăng ảnh có mặt học sinh; nhắc rằng đăng ảnh tranh có tên học sinh cần sự đồng ý theo quy định của trường. Không dùng đinh ghim ở tầm mắt, không chắn lối thoát hiểm. Nếu không gian tôi mô tả không đủ cho số tranh, đề xuất cách khác.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – GV kiểm tra an toàn và điều chỉnh trước khi dùng\"; 4 phần đánh số; phiếu viết dạng văn bản in được.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "5", "required": true },
+    { "name": "chu_de", "label": "Chủ đề phòng tranh", "example": "Một buổi chiều ở nơi em sống", "required": true },
+    { "name": "so_tranh", "label": "Số tranh", "example": "30", "required": true },
+    { "name": "khong_gian", "label": "Không gian trưng bày", "example": "hành lang tầng 1 dài khoảng 12 m, một bên là cửa sổ", "required": true }
+  ],
+  "sampleInput": "Lớp 5; chủ đề Một buổi chiều ở nơi em sống; 30 tranh; hành lang tầng 1 dài khoảng 12 m, một bên là cửa sổ.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra an toàn và điều chỉnh trước khi dùng\n(1) Chia 5 dãy dây, mỗi dãy 6 tranh, căng trên tường đối diện cửa sổ; mép dưới tranh ngang ngực học sinh; tranh cách nhau một bàn tay; nhãn kẹp dưới góc phải; chừa lối đi giữa hành lang, không treo trước cửa phòng.\n(2) Nhãn: Tên tranh … / Tác giả … / Chất liệu … / Em muốn người xem chú ý đến …\n(3) Ví dụ: Nhìn tranh này 3 giây, em thấy gì trước? Hình nào ở gần nhất? Vì sao em biết ngọn đồi ở xa? Khoảng trống bầu trời giúp gì cho tranh? …\n(4) Phiếu: Em thích cách bạn … / Em thích chi tiết … / Câu hỏi: Nếu … thì sao? Câu mở đầu: \"Em nhận ra … ngay vì …\".\nLưu ý: ảnh chụp dãy tranh chỉ đăng khi có đồng ý theo quy định của trường.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Gạch bỏ mọi gợi ý chấm điểm, xếp giải hay chọn tranh đẹp để treo",
+    "Kiểm tra độ cao, khoảng cách, lối đi và lối thoát hiểm tại không gian thật",
+    "Kiểm tra câu hỏi đàm thoại đúng khái niệm hình chính, hình phụ, gần–xa",
+    "Đếm đủ chỗ treo cho toàn bộ số tranh của lớp"
+  ],
+  "safeguards": [
+    "Không nhập ảnh tranh, tên hay ảnh học sinh vào công cụ AI",
+    "Không đăng ảnh có mặt học sinh; đăng ảnh tranh có tên chỉ khi có đồng ý theo quy định",
+    "GV quyết định kế hoạch cuối cùng sau khi kiểm tra an toàn tại chỗ"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

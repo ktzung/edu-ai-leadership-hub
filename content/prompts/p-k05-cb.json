@@ -1,0 +1,33 @@
+{
+  "id": "p-k05-cb",
+  "title": "Lập danh sách vật in an toàn và thẻ ghép dấu in cho hoạt động tạo hình (MN)",
+  "problem": "GV mầm non muốn đổi vật liệu in màu theo chủ đề và nguồn sẵn có ở địa phương nhưng cần kiểm an toàn cho trẻ nhỏ và có thẻ ghép vật – dấu đúng với thực tế.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["MN"],
+  "related": ["kit-k05-co-ban"],
+  "template": "Vai trò: bạn là trợ lý chuẩn bị hoạt động tạo hình cho giáo viên mầm non, lĩnh vực phát triển thẩm mỹ.\nBối cảnh: lớp {{do_tuoi}} có {{so_tre}} trẻ, hoạt động in dấu màu kéo dài {{thoi_luong}} phút với chủ đề sản phẩm \"{{chu_de_san_pham}}\". Trẻ làm bằng tay với vật thật, không dùng màn hình. Vật liệu GV có sẵn: {{vat_lieu_co_san}}.\nNhiệm vụ: (1) chọn từ danh sách vật liệu 4–6 vật in phù hợp; với mỗi vật mô tả mặt chạm giấy và dự đoán hình dấu in ra; (2) đối chiếu từng vật với 6 tiêu chí: to hơn nắm tay trẻ hoặc có tay cầm, không cạnh sắc, đã rửa sạch và quen thuộc, GV tự cắt ngoài giờ, màu có nhãn dành cho trẻ em, có chỗ rửa tay; ghi Đạt hoặc Không đạt kèm lý do; (3) mô tả thẻ ghép A4 gồm hàng vật và hàng dấu xáo trộn, kèm đáp án; (4) gợi ý 3 câu hỏi mở GV dùng khi đi vòng.\nRàng buộc: loại mọi vật nhỏ dễ nuốt (nắp chai nhỏ, hạt, nút áo, sỏi nhỏ); không đề xuất dụng cụ cắt cho trẻ; không khẳng định một loại màu là an toàn nếu không có nhãn; không gợi ý tô theo mẫu vẽ sẵn; không chọn \"sản phẩm đẹp nhất\". Nếu thiếu thông tin về vật liệu, hỏi lại GV.\nĐịnh dạng: bảng (Vật | Mặt chạm giấy | Dấu dự đoán | 6 tiêu chí | Kết luận); mô tả thẻ ghép và đáp án; 3 câu hỏi. Dòng đầu ghi \"BẢN NHÁP – GV in thử từng vật trước khi dùng\".",
+  "variables": [
+    { "name": "do_tuoi", "label": "Độ tuổi", "example": "3-4 tuổi", "required": true },
+    { "name": "so_tre", "label": "Số trẻ", "example": "20", "required": true },
+    { "name": "thoi_luong", "label": "Thời lượng (phút)", "example": "20", "required": true },
+    { "name": "chu_de_san_pham", "label": "Chủ đề sản phẩm", "example": "Chiếc áo hoa của Gấu", "required": true },
+    { "name": "vat_lieu_co_san", "label": "Vật liệu có sẵn", "example": "lõi giấy vệ sinh, lá bàng, bọt biển rửa bát mới, khoai tây, nắp chai nước ngọt, đũa tre", "required": true, "multiline": true }
+  ],
+  "sampleInput": "3-4 tuổi; 20 trẻ; 20 phút; Chiếc áo hoa của Gấu; vật liệu: lõi giấy, lá bàng, bọt biển mới, khoai tây, nắp chai nước ngọt, đũa tre.",
+  "sampleOutput": "BẢN NHÁP – GV in thử từng vật trước khi dùng\n| Vật | Mặt chạm giấy | Dấu dự đoán | 6 tiêu chí | Kết luận |\n| Lõi giấy | Vành tròn mỏng | Vòng tròn rỗng | Đạt 6/6 | Dùng |\n| Lá bàng | Mặt sau có gân | Hình lá có gân | Đạt nếu rửa sạch, phơi ráo | Dùng |\n| Bọt biển kẹp vào kẹp phơi | Mặt xốp | Vuông lấm tấm | Đạt 6/6 | Dùng |\n| Nửa củ khoai khắc sao | Mặt cắt | Ngôi sao | Đạt nếu GV khắc ngoài giờ | Dùng |\n| Nắp chai nước ngọt | Vành nhỏ | Vòng tròn nhỏ | Không đạt: nhỏ, dễ nuốt | Loại |\n| Đũa tre | Đầu đũa | Chấm nhỏ | Không đạt: đầu nhọn, dễ chọc mắt | Loại |\nThẻ ghép: hàng trên A lõi giấy, B lá, C bọt biển, D khoai; hàng dưới 1 sao, 2 vòng tròn, 3 lá, 4 vuông. Đáp án A-2, B-3, C-4, D-1.\nCâu hỏi: \"Con in bằng gì?\", \"Dấu này giống cái gì?\", \"Con muốn in thêm ở đâu?\"\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "In thử từng vật lên giấy nháp, so dấu thật với dấu AI dự đoán",
+    "Kiểm mọi vật nhỏ hoặc nhọn đã bị loại",
+    "Đọc nhãn màu thật; không tin câu \"an toàn\" của AI nếu lọ không có nhãn",
+    "Kiểm đáp án thẻ ghép khớp với dấu in thật"
+  ],
+  "safeguards": [
+    "Không nhập tên, ảnh hay thông tin sức khỏe (dị ứng) của trẻ thật vào AI",
+    "Trẻ không dùng màn hình; AI chỉ hỗ trợ GV chuẩn bị",
+    "Quyết định dùng vật liệu nào là của GV sau khi tự kiểm"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

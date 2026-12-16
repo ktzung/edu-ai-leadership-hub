@@ -1,0 +1,33 @@
+{
+  "id": "p-k11-cb",
+  "title": "Soạn câu hỏi đọc lược đồ vùng tưởng tượng: hướng, chú giải, thanh tỉ lệ (Lịch sử và Địa lý lớp 4)",
+  "problem": "GV cần thêm câu hỏi đọc lược đồ cho nhiều nhóm, nhưng AI hay tính sai hướng, tự thêm địa danh thật hoặc khoảng cách không có trên lược đồ.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k11-co-ban", "L14", "b7"],
+  "template": "Vai trò: bạn là trợ lý soạn bài Lịch sử và Địa lý tiểu học, cẩn thận với phương hướng và số liệu.\nBối cảnh: lớp {{lop}} luyện đọc lược đồ {{ten_vung_tuong_tuong}}. Đây là vùng tưởng tượng do GV vẽ, không phải địa danh thật. Mũi tên chỉ hướng bắc hướng lên trên. Thanh tỉ lệ có ghi trên lược đồ.\nNhiệm vụ: soạn {{so_cau_hoi}} câu hỏi gồm ba loại: xác định hướng giữa hai địa điểm (dùng 8 hướng), đọc chú giải, ước lượng khoảng cách đường thẳng bằng thanh tỉ lệ; thêm 2 lời mô tả để HS đặt kí hiệu mới lên lược đồ trống và 1 câu lược đồ có mũi tên bắc không chỉ lên trên.\nĐầu vào và ràng buộc: chỉ dùng các địa điểm, hướng, khoảng cách trong danh sách sau, không thêm địa điểm hay số liệu khác: {{danh_sach_dia_diem}}. Không dùng tên xã, huyện, tỉnh thật; không vẽ hay mô tả ranh giới thật. Không hỏi về nhà, địa chỉ của HS. Bám yêu cầu cần đạt GV dán, không tự đặt mã: {{yeu_cau_can_dat}}. Nếu danh sách thiếu hướng hoặc khoảng cách để tạo câu hỏi, nói rõ thiếu gì thay vì đoán.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – GV kiểm tra từng hướng trên lược đồ\"; bảng: số | câu hỏi | đáp án | cách kiểm (nhìn mũi tên B, đặt thước) | lỗi HS thường gặp; cuối cùng là đáp án cho phần đặt kí hiệu.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "4C (lớp giả lập)", "required": true },
+    { "name": "ten_vung_tuong_tuong", "label": "Tên vùng tưởng tượng (ghi rõ là tưởng tượng)", "example": "xã Hòa Minh (xã tưởng tượng)", "required": true },
+    { "name": "so_cau_hoi", "label": "Số câu hỏi", "example": "6", "required": true },
+    { "name": "danh_sach_dia_diem", "label": "Danh sách địa điểm, hướng và khoảng cách so với một điểm mốc", "example": "Mốc: Trường TH. UBND xã: bắc, 1 km. Chợ: đông, 1,5 km. Trạm y tế: tây nam. Đồi: góc tây bắc của xã. Sông Trúc: chảy ngang phía nam. Thanh tỉ lệ: 1 km.", "required": true, "multiline": true },
+    { "name": "yeu_cau_can_dat", "label": "Yêu cầu cần đạt (chép nguyên văn từ chương trình)", "example": "[GV dán nguyên văn yêu cầu cần đạt môn Lịch sử và Địa lý lớp 4 về bản đồ, địa phương]", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 4C; xã Hòa Minh (tưởng tượng); 6 câu; danh sách địa điểm như ví dụ; yêu cầu cần đạt GV đã dán.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra từng hướng trên lược đồ\n1 | Chợ ở hướng nào so với trường? | Đông | Mũi tên B chỉ lên, chợ thẳng bên phải trường trên lược đồ | Nói 'bên phải'\n2 | Trạm y tế ở hướng nào so với trường? | Tây nam | Trạm y tế thấp hơn và lệch trái so với trường | Nhầm đông nam\n3 | Từ trường đến chợ bao xa (đường thẳng)? | Khoảng 1,5 km | Đặt thước 1 km, được một lần rưỡi | Đo theo đường gấp khúc\n4 | ...\nĐặt kí hiệu: Nhà văn hóa ở phía tây UBND, cách 1 km → ngang hàng UBND, lệch trái một thanh tỉ lệ.\nCâu lược đồ xoay: mũi tên B chỉ sang trái, vật ở mép trên nằm ở phía đông.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đặt thước nối hai điểm trên lược đồ, so với mũi tên B để kiểm mọi đáp án hướng",
+    "Không có địa danh, ranh giới thật hay khoảng cách ngoài danh sách GV đưa",
+    "Không có câu hỏi về nhà, địa chỉ HS",
+    "Câu lược đồ xoay có đáp án đúng với hướng mũi tên"
+  ],
+  "safeguards": [
+    "Chỉ dùng vùng tưởng tượng ghi rõ; bản đồ thật lấy từ nguồn có năm xuất bản, quyền sử dụng",
+    "Không dán ảnh bản đồ có vị trí nhà HS vào AI",
+    "HS không dùng AI; GV soạn nháp và kiểm tra"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

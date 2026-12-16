@@ -1,0 +1,32 @@
+{
+  "id": "p-k08-nc",
+  "title": "Soạn thẻ đóng vai, bảng cân nhắc và phiếu quan sát cho bài chọn cách ứng xử",
+  "problem": "GV cần thẻ đóng vai cho nhiều loại bất đồng giữa học sinh, nhưng AI dễ đưa tình huống có xô đẩy, nhãn xấu, hoặc đáp án để một bên thua, và quên luật an toàn khi đóng vai.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k08-nang-cao", "b6"],
+  "template": "Vai trò: bạn là trợ lý soạn học liệu Đạo đức tiểu học. Bạn chỉ gợi ý cho giáo viên, không đánh giá học sinh.\nBối cảnh: lớp {{lop}}, học sinh biết đáp án đúng trên giấy nhưng khi bất đồng thật thì giật đồ, chê bạn hoặc bỏ đi. Lớp chia {{so_nhom}} nhóm 3–4 em. Loại bất đồng cần luyện: {{loai_bat_dong}}.\nNhiệm vụ: soạn 3 thẻ đóng vai, mỗi thẻ gồm tình huống 2–3 câu, Vai 1, Vai 2, nhiệm vụ của người quan sát. Với mỗi thẻ, gợi ý 3 cách ứng xử kèm hệ quả cho mình, cho bạn, cho nhóm (ký hiệu ✓ ổn, ~ tạm ổn, ✗ chưa ổn) và một câu nói mẫu theo dạng 'Tớ thấy… khi… Tớ mong…'. Gợi ý thêm một câu đáp tốt cho Vai 2. Soạn phiếu quan sát 4 câu hỏi có cột bằng chứng.\nRàng buộc: nhân vật là con vật có tên hư cấu; không có hành động chạm, đẩy, đánh; không có bắt nạt kéo dài, gia đình, tiền bạc, ngoại hình; không gọi nhân vật bằng nhãn xấu; cách tốt nhất phải để cả hai bên được tôn trọng. Nhắc luật đóng vai: không chạm nhau, tín hiệu đóng băng, ra khỏi vai, không gọi bạn bằng tên nhân vật. Không gán mã yêu cầu cần đạt; nếu cần ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Không đề xuất quay video học sinh. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: (1) luật đóng vai 5 dòng; (2) bảng 3 thẻ; (3) bảng cân nhắc cho từng thẻ; (4) phiếu quan sát; (5) thời lượng gợi ý cho {{thoi_gian_dong_vai}} đóng vai. Dòng đầu ghi 'BẢN NHÁP – GV duyệt từng thẻ trước khi in'.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "4", "required": true },
+    { "name": "so_nhom", "label": "Số nhóm", "example": "8", "required": true },
+    { "name": "loai_bat_dong", "label": "Loại bất đồng cần luyện", "example": "tranh giành lượt chơi ở sân trường", "required": true },
+    { "name": "thoi_gian_dong_vai", "label": "Thời gian dành cho đóng vai", "example": "10 phút", "required": true }
+  ],
+  "sampleInput": "Lớp 4, 8 nhóm, tranh giành lượt chơi ở sân trường, 10 phút đóng vai.",
+  "sampleOutput": "BẢN NHÁP – GV duyệt từng thẻ trước khi in\n(1) Luật: không chạm nhau; cô giơ tay là đóng băng; hết lượt nói 'Tớ là … đây'; không gọi bạn bằng tên nhân vật; chưa muốn đóng thì làm người quan sát.\n(2) Thẻ 1 – Xích đu: Thỏ Xám đã chờ lâu, Gấu Nâu chơi mãi không xuống... Vai 1: Thỏ Xám. Vai 2: Gấu Nâu. Người quan sát ghi câu Thỏ nói.\n(3) Cách A: kéo bạn xuống (✗ ✗ ✗). Cách B: bỏ đi (✗ ~ ~). Cách C: 'Tớ thấy sốt ruột khi chờ lâu. Tớ mong mình đếm đến 20 rồi đổi lượt' (✓ ✓ ✓). Câu đáp Vai 2: 'Ừ, tớ chơi nốt 20 cái nhé.'\n(4) Phiếu quan sát: nói cảm xúc? lắng nghe? đề nghị cùng được? giọng bình tĩnh? – kèm cột bằng chứng.\n(5) 10 phút: mỗi nhóm 2 phút, đổi vai 1 lần, 2 phút chia sẻ.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đọc từng thẻ: không có hành động thể chất, nhãn xấu, bối cảnh gia đình hay ngoại hình",
+    "Kiểm tra cách được chọn có ký hiệu ổn ở cả ba cột và không làm một bên thua",
+    "Kiểm tra có đủ luật đóng vai và tín hiệu đóng băng",
+    "Đổi tình huống nếu trùng chuyện thật vừa xảy ra trong lớp"
+  ],
+  "safeguards": [
+    "Không đưa chuyện thật, tên hay ảnh học sinh vào công cụ AI",
+    "Không quay video hay chụp ảnh học sinh đóng vai; dữ liệu trẻ em theo Luật 91/2025 Điều 24",
+    "AI không nhận xét phẩm chất học sinh; GV nhận xét theo TT 27/2020 đã được sửa đổi bởi TT 89/2026"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

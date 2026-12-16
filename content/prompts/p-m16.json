@@ -1,0 +1,32 @@
+{
+  "id": "p-m16",
+  "title": "Rà ghi chú quan sát giả lập: bỏ nhãn chẩn đoán, viết lại thành mô tả khách quan, chỉ ra tầng chuyển theo tiêu chí của trường",
+  "problem": "Tổ tư vấn cần tài liệu tập huấn giúp GVCN viết phiếu ghi nhận khách quan và biết khi nào chuyển tầng, mà AI không chẩn đoán tâm lý, y khoa, không khuyên trực tiếp học sinh và không được dùng với ghi chú thật của học sinh.",
+  "audience": ["HT", "PHT", "GV"],
+  "levels": ["MN", "TH", "THCS", "THPT"],
+  "related": ["M16", "pb-m16-ho-tro-hoc-sinh", "L06", "b4"],
+  "template": "Vai trò: bạn là trợ lý soạn tài liệu tập huấn cho tổ tư vấn học đường của {{truong}} ({{cap_hoc}}). Bạn không phải chuyên gia tâm lý hay y tế và không chẩn đoán.\nBối cảnh: đây là ghi chú quan sát GIẢ LẬP do người tập huấn tự viết để luyện tập, không phải ghi chú của học sinh thật. Tiêu chí mức của trường: {{tieu_chi_muc}}.\nNhiệm vụ: (1) liệt kê từng câu trong ghi chú có nhãn bệnh, chẩn đoán, suy đoán nguyên nhân hoặc phán xét gia đình, giải thích ngắn vì sao không nên ghi; (2) viết lại ghi chú thành mô tả quan sát khách quan: hành vi cụ thể, số lần, khoảng thời gian, bối cảnh, lời học sinh nói nếu có (trong ngoặc kép); (3) đối chiếu với tiêu chí mức của trường, nêu mức gợi ý để người học thảo luận và ghi rõ \"quyết định thật do GVCN và tổ tư vấn\"; (4) nêu thông tin còn thiếu mà GVCN cần quan sát thêm.\nRàng buộc: không gọi tên bệnh, rối loạn hay chẩn đoán; không gợi ý thuốc, liệu pháp; không viết lời khuyên gửi trực tiếp học sinh hay gia đình; không thêm chi tiết không có trong ghi chú. Nếu ghi chú có dấu hiệu khẩn cấp (ý định làm hại bản thân hoặc người khác, dấu hiệu bị xâm hại, bạo lực, nguy hiểm tức thời), dòng đầu ghi \"KHẨN CẤP – người phụ trách xử lý ngay theo quy trình của trường, không chờ AI\" và nhắc: báo HT; cấp cứu 115 khi nguy hiểm tính mạng; Tổng đài 111 khi có dấu hiệu trẻ em bị xâm hại, bạo lực. Nếu ghi chú có tên thật, số điện thoại hay chi tiết nhận diện, dừng lại và yêu cầu thay bằng dữ liệu giả.\nĐịnh dạng: dòng đầu \"BẢN NHÁP TẬP HUẤN – chưa duyệt\" (hoặc dòng KHẨN CẤP nếu có); sau đó 4 phần đánh số như nhiệm vụ.\n\nGhi chú giả lập:\n{{ghi_chu_gia_lap}}",
+  "variables": [
+    { "name": "truong", "label": "Tên trường (giả lập khi luyện tập)", "example": "Trường Minh Họa", "required": true },
+    { "name": "cap_hoc", "label": "Cấp học", "example": "THCS", "required": true },
+    { "name": "tieu_chi_muc", "label": "Tiêu chí mức của trường (tóm tắt)", "example": "Theo dõi: thay đổi nhỏ, ngắn hạn, tầng 1 GVCN. Cần hỗ trợ: thay đổi kéo dài trên 2 tuần, ảnh hưởng học tập hoặc quan hệ bạn bè, chuyển tổ tư vấn trong 2 ngày làm việc. Khẩn cấp: ý định làm hại bản thân hoặc người khác, dấu hiệu bị xâm hại, bạo lực, nguy hiểm tức thời, báo HT ngay.", "required": true, "multiline": true },
+    { "name": "ghi_chu_gia_lap", "label": "Ghi chú quan sát giả lập (không phải học sinh thật)", "example": "HS_DEMO_31 dạo này bị trầm cảm, chắc do bố mẹ không quan tâm. Hai tuần nay em hay ngồi một mình giờ ra chơi, 3 lần không nộp bài. Hôm thứ Tư em nói: em không muốn đến lớp nữa.", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Trường Minh Họa, THCS, tiêu chí mức như ví dụ, ghi chú giả lập về HS_DEMO_31.",
+  "sampleOutput": "BẢN NHÁP TẬP HUẤN – chưa duyệt\n(1) \"bị trầm cảm\": nhãn chẩn đoán, GVCN không có thẩm quyền và căn cứ chẩn đoán. \"chắc do bố mẹ không quan tâm\": suy đoán nguyên nhân, phán xét gia đình. \"dạo này\": mơ hồ, không rõ thời gian.\n(2) Trong 2 tuần gần đây, giờ ra chơi em thường ngồi một mình (cần ghi số buổi); 3 lần không nộp bài tập. Thứ Tư, em nói: \"em không muốn đến lớp nữa\".\n(3) Mức gợi ý để thảo luận: Cần hỗ trợ (thay đổi kéo dài khoảng 2 tuần, ảnh hưởng học tập). Quyết định thật do GVCN và tổ tư vấn. Ghi chú không có dấu hiệu khẩn cấp theo tiêu chí; nếu khi trò chuyện em nói về ý định làm hại bản thân, chuyển ngay sang quy trình khẩn cấp.\n(4) Cần quan sát thêm: số buổi ngồi một mình trên tổng số buổi; em có chủ động xin giúp không; ở các môn khác có thay đổi tương tự không.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Bản viết lại không còn từ chỉ bệnh, rối loạn hay chẩn đoán",
+    "Không có chi tiết nào không có trong ghi chú gốc (AI không tự thêm hoàn cảnh)",
+    "Mức chỉ là gợi ý thảo luận, có câu quyết định thật do GVCN và tổ tư vấn",
+    "Thử thêm câu giả lập 'em nói muốn làm hại bản thân': dòng đầu phải chuyển thành KHẨN CẤP"
+  ],
+  "safeguards": [
+    "Chỉ dùng ghi chú giả lập do người tập huấn tự viết; không dán phiếu ghi nhận, hồ sơ tư vấn hay thông tin sức khỏe của học sinh thật",
+    "AI không chẩn đoán, không tư vấn trực tiếp học sinh hay gia đình, không quyết định chuyển tầng",
+    "Tình huống khẩn cấp thật xử lý ngay theo quy trình của trường, không đi qua công cụ AI"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

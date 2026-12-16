@@ -1,0 +1,33 @@
+{
+  "id": "p-m19",
+  "title": "Rà giấy phép, soạn ghi nhận tác giả và câu hỏi phản biện cho một học liệu",
+  "problem": "Tổ trưởng chuyên môn cần chuẩn bị nhanh phiên phản biện học liệu: phát hiện xung đột giấy phép, thành phần không rõ nguồn, dòng ghi nhận tác giả còn thiếu, và bộ câu hỏi theo rubric, mà không để AI tự chấm điểm hay tự quyết định đăng kho.",
+  "audience": ["TTCM", "GV", "PHT"],
+  "levels": ["MN", "TH", "THCS", "THPT"],
+  "related": ["M19", "pb-m19-chia-se-hoc-lieu", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuẩn bị phiên phản biện học liệu cho tổ chuyên môn; bạn không phải luật sư và không chấm điểm.\nBối cảnh: tổ {{to_chuyen_mon}} của {{truong}} chia sẻ học liệu trong kho nội bộ theo quy ước: giấy phép Creative Commons 4.0 (CC BY: ghi công, được chỉnh sửa và dùng thương mại; CC BY-SA: như BY, bản chỉnh sửa phải dùng cùng giấy phép; CC BY-NC: như BY nhưng chỉ phi thương mại). Mục đích dự kiến của học liệu: {{muc_dich_su_dung}}.\nNhiệm vụ: từ phiếu thông tin bên dưới, (a) liệt kê từng thành phần bên ngoài, nêu giấy phép của nó và đánh giá có tương thích với giấy phép đề xuất và mục đích dự kiến không, giải thích một câu; (b) gắn cờ thành phần không rõ nguồn hoặc thiếu bằng chứng quyền sử dụng (kể cả nội dung tạo bằng AI chưa lưu điều khoản dịch vụ); (c) soạn dòng ghi nhận tác giả cho từng thành phần theo 5 ý: tên tác phẩm, tác giả, nguồn, giấy phép, đã thay đổi gì; ghi [cần bổ sung] ở ý còn thiếu; (d) soạn 2 câu hỏi gợi ý cho người phản biện ở mỗi tiêu chí: {{tieu_chi_rubric}}.\nRàng buộc: không cho điểm, không kết luận đăng hay không đăng; việc đó do người phản biện và tổ trưởng quyết định. Không bịa tác giả, nguồn, số hiệu văn bản pháp luật; nếu không chắc, ghi \"cần kiểm tra\". Không khuyên cách lách giấy phép. Nếu phiếu có tên, ảnh hoặc giọng nói học sinh nhận diện được, gắn cờ an toàn dữ liệu và đề nghị loại bỏ trước khi chia sẻ.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – chưa duyệt\"; (1) bảng thành phần: thành phần | giấy phép | tương thích (Có/Không/Cần kiểm tra) | lý do; (2) danh sách cờ; (3) các dòng ghi nhận tác giả; (4) câu hỏi theo tiêu chí; (5) việc tác giả cần làm trước phiên.\n\nPhiếu thông tin học liệu:\n{{phieu_thong_tin}}",
+  "variables": [
+    { "name": "truong", "label": "Tên trường (giả lập khi luyện tập)", "example": "Trường Minh Họa", "required": true },
+    { "name": "to_chuyen_mon", "label": "Tổ chuyên môn", "example": "Tổ C (KHTN)", "required": true },
+    { "name": "muc_dich_su_dung", "label": "Mục đích dự kiến", "example": "Đăng kho nội bộ của trường, dùng trong lớp, không thu phí; có thể chia sẻ cho cụm trường", "required": true },
+    { "name": "tieu_chi_rubric", "label": "Các tiêu chí rubric phản biện", "example": "D1 Bám yêu cầu cần đạt; D2 Chính xác chuyên môn; D3 Quyền sử dụng, ghi nguồn; D4 Tiếp cận, dễ dùng; D5 An toàn dữ liệu, phù hợp lứa tuổi", "required": true },
+    { "name": "phieu_thong_tin", "label": "Phiếu thông tin học liệu (không có tên, ảnh học sinh)", "example": "Mã: HL07 · Tệp: KHTN7_TeBao_PhieuHT_v1.1_20261209\nMôn/lớp: KHTN 7 · Tác giả: GV E (Trường Minh Họa)\nGiấy phép đề xuất: CC BY-NC 4.0\nThành phần bên ngoài: sơ đồ tế bào chỉnh sửa (thêm nhãn tiếng Việt) từ tài liệu \"Sơ đồ tế bào động vật\" – tác giả [cần bổ sung] – nguồn: kho học liệu mở [cần bổ sung liên kết] – CC BY-SA 4.0\nCó dùng AI: không", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Trường Minh Họa, tổ C, học liệu HL07 như ví dụ; mục đích đăng kho nội bộ, không thu phí; 5 tiêu chí D1–D5.",
+  "sampleOutput": "BẢN NHÁP – chưa duyệt\n(1) Sơ đồ tế bào (đã chỉnh sửa) | CC BY-SA 4.0 | Không | Phần chỉnh sửa từ tài liệu BY-SA phải chia sẻ theo CC BY-SA; giấy phép đề xuất CC BY-NC thêm hạn chế phi thương mại nên không tương thích.\n(2) Cờ: XUNG ĐỘT GIẤY PHÉP (BY-SA → BY-NC). Thiếu tên tác giả và liên kết nguồn của sơ đồ gốc.\n(3) \"Sơ đồ tế bào động vật – [tác giả: cần bổ sung] – [nguồn: cần bổ sung liên kết] – CC BY-SA 4.0 – đã thêm nhãn tiếng Việt.\"\n(4) D3: Tác giả muốn giữ hạn chế phi thương mại vì lý do gì? Nếu đổi giấy phép học liệu thành CC BY-SA 4.0 thì nhà trường có đồng ý không? D2: Nhãn bào quan đã đối chiếu SGK chưa? ...\n(5) Trước phiên: bổ sung tác giả và liên kết nguồn sơ đồ; chọn một trong hai hướng: đổi giấy phép học liệu thành CC BY-SA 4.0, hoặc thay sơ đồ bằng hình tự vẽ rồi giữ CC BY-NC.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đối chiếu từng kết luận tương thích với bảng giấy phép trong Mẫu 4 của bộ mẫu M19; nếu AI nói BY-SA chỉnh sửa được đổi sang BY-NC là sai",
+    "Kiểm tra AI không bịa tên tác giả, liên kết nguồn; ô thiếu phải ghi cần bổ sung",
+    "Bản nháp không có điểm số và không có câu kết luận đăng/không đăng",
+    "Không có câu nêu số điều luật hay nghĩa vụ pháp lý cụ thể mà không có nguồn trong kho văn bản của khóa"
+  ],
+  "safeguards": [
+    "Chỉ dán phiếu thông tin; không dán toàn văn học liệu có ảnh, tên hay bài làm của học sinh",
+    "Kết quả về giấy phép chỉ là gợi ý ở mức phổ biến; trường hợp không chắc hỏi tác giả gốc hoặc người phụ trách pháp chế",
+    "Tổ trưởng và người phản biện quyết định điểm và kết luận; AI không đăng, không gửi học liệu"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

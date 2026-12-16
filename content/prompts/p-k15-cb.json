@@ -1,0 +1,31 @@
+{
+  "id": "p-k15-cb",
+  "title": "Nháp mẫu tiết tấu 4 ô bằng ký hiệu hình và trò chơi nghe–chép cho Âm nhạc tiểu học",
+  "problem": "GV Âm nhạc tiểu học cần thêm mẫu tiết tấu ngắn theo mức độ cho từng lớp, đúng 4 phách, có ô nghỉ hợp lý và có đáp án để nghe–chép, mà không dùng bản ghi có bản quyền.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["TH"],
+  "related": ["kit-k15-co-ban"],
+  "template": "Vai trò: bạn là trợ lý soạn hoạt động tiết tấu cho giáo viên Âm nhạc tiểu học.\nBối cảnh: tôi dạy lớp {{lop}}. Học sinh đọc tiết tấu bằng thẻ hình, mỗi mẫu đúng 4 ô ứng với 4 phách đều. Ký hiệu được dùng: {{ky_hieu}}. GV gõ phách bằng trống nhỏ hoặc thanh gỗ; học sinh vỗ tay, vỗ đùi.\nNhiệm vụ: tạo {{so_mau}} mẫu tiết tấu xếp từ dễ đến khó, và một trò chơi hỏi–đáp trong đó mẫu \"trả lời\" chỉ đổi đúng một ô so với mẫu \"hỏi\".\nRàng buộc: mỗi mẫu đúng 4 ô; mỗi mẫu có 1 hoặc 2 ô nghỉ; không có hai mẫu trùng nhau. Không dùng lời bài hát, giai điệu hay bản ghi có bản quyền; nếu cần lời đọc, tự viết câu 4 tiếng đơn giản. Không đề xuất cho học sinh dùng thiết bị hay AI. Nếu ký hiệu tôi đưa không phù hợp lứa tuổi, nói rõ.\nĐịnh dạng: (1) bảng mẫu gồm cột số mẫu, 4 ô ký hiệu, lời đọc (ta/tum/nghỉ/ti ti), số tiếng khi lặp 4 lần; (2) kịch bản nghe–chép cho GV, ghi rõ thứ tự mẫu sẽ vỗ; (3) đáp án; (4) 2 lỗi thường gặp ở lớp {{lop}} và câu nói gợi ý của GV. Dòng đầu ghi \"BẢN NHÁP – GV tự vỗ thử từng mẫu trước khi dùng\".",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "3", "required": true },
+    { "name": "ky_hieu", "label": "Ký hiệu được dùng", "example": "● vỗ tay (ta), ▲ vỗ đùi (tum), ○ nghỉ, ●● hai tiếng nhanh (ti ti)", "required": true },
+    { "name": "so_mau", "label": "Số mẫu", "example": "4", "required": true }
+  ],
+  "sampleInput": "Lớp 3; ký hiệu ● vỗ tay, ▲ vỗ đùi, ○ nghỉ, ●● hai tiếng nhanh; 4 mẫu.",
+  "sampleOutput": "BẢN NHÁP – GV tự vỗ thử từng mẫu trước khi dùng\n(1) Mẫu 1: ● ○ ● ○ – ta, nghỉ, ta, nghỉ – lặp 4 lần: 8 tiếng. Mẫu 2: ● ● ▲ ○ – ta, ta, tum, nghỉ – 12 tiếng. Mẫu 3: ▲ ●● ▲ ○ – tum, ti ti, tum, nghỉ – 16 tiếng. Mẫu 4: ●● ○ ●● ▲ – ti ti, nghỉ, ti ti, tum – 20 tiếng.\nHỏi–đáp: hỏi ● ● ▲ ○, đáp ● ● ● ○ (đổi ô 3).\n(2) GV vỗ lần lượt Mẫu 2, Mẫu 4, Mẫu 1, Mẫu 3, mỗi mẫu 2 lần, cách nhau 4 phách trống.\n(3) Đáp án theo thứ tự vỗ: ● ● ▲ ○; ●● ○ ●● ▲; ● ○ ● ○; ▲ ●● ▲ ○.\n(4) Nhầm ●● với hai ô ● riêng: \"Hai tiếng này nằm gọn trong một phách trống.\" Bỏ qua ô nghỉ: \"Trống của cô có dừng không?\"\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đếm mỗi mẫu đúng 4 ô và có 1–2 ô nghỉ",
+    "Tự vỗ từng mẫu trên trống, kiểm tra số tiếng khi lặp 4 lần",
+    "Kiểm tra mẫu trả lời chỉ đổi đúng một ô",
+    "Không có lời bài hát hay bản ghi có bản quyền trong đầu ra"
+  ],
+  "safeguards": [
+    "Không nhập tên, giọng hát, video của học sinh vào công cụ AI",
+    "Không dùng bản ghi có bản quyền khi trường chưa có giấy phép",
+    "GV chọn mẫu cuối cùng sau khi tự vỗ thử"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

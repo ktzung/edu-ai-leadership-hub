@@ -1,0 +1,35 @@
+{
+  "id": "p-m09",
+  "title": "Soạn quy ước liên lạc, mẫu trả lời chuyển kênh và FAQ cho phụ huynh từ thông báo đã ban hành",
+  "problem": "GVCN cần quy ước liên lạc dễ hiểu, câu trả lời chuyển chuyện riêng sang kênh riêng và FAQ cho câu hỏi lặp, mà không để AI bịa giờ, thủ tục hay đưa thông tin học sinh vào tin chung.",
+  "audience": ["GV", "PHT", "HT"],
+  "levels": ["MN", "TH", "THCS", "THPT"],
+  "related": ["M09", "pb-m09-quy-uoc-lien-lac-phu-huynh", "L01", "b1"],
+  "template": "Vai trò: bạn là trợ lý soạn thảo cho giáo viên chủ nhiệm {{cap_lop}}. Bạn chỉ viết bản nháp; Ban Giám hiệu duyệt trước khi gửi.\nBối cảnh: nhà trường muốn phụ huynh liên lạc đúng kênh, đúng giờ. Khung giờ trường đã quyết định: {{khung_gio}}. Thời gian phản hồi: {{thoi_gian_phan_hoi}}. Các kênh chính thức: {{danh_sach_kenh}}.\nNhiệm vụ: (a) soạn quy ước liên lạc một trang gồm 8 mục: kênh và mục đích, giờ liên lạc, thời gian phản hồi, việc khẩn về an toàn (gọi số trực của trường, để trống chỗ ghi số), điều không làm trên nhóm lớp, ảnh và video, quản trị viên nhóm, ngày hiệu lực và người duyệt; (b) viết mẫu trả lời ngắn trên nhóm và tin nhắn riêng cho 3 tình huống: hỏi điểm của con trên nhóm, phàn nàn có nêu tên học sinh khác, đăng ảnh con bị thương; (c) soạn FAQ cho các câu hỏi lặp sau: {{cau_hoi_lap}}.\nRàng buộc: chỉ dùng thông tin trong thông báo gốc bên dưới; nếu một câu FAQ không có thông tin trong thông báo gốc, ghi \"CẦN BỔ SUNG NGUỒN\" thay vì tự điền giờ, ngày, thủ tục. Không đưa tên, điểm, sức khỏe, vi phạm, khoản nộp của học sinh vào bất kỳ tin chung nào. Giọng văn lịch sự, hướng dẫn, không cấm đoán hay đe dọa phụ huynh. Không gửi tin, không đăng nhóm.\nĐịnh dạng: dòng đầu \"BẢN NHÁP – chờ Ban Giám hiệu duyệt\". (1) Quy ước dạng gạch đầu dòng, tối đa 250 từ; (2) bảng 3 tình huống × (trả lời trên nhóm, tin riêng, việc làm tiếp); (3) bảng FAQ: câu hỏi, trả lời, nguồn trong thông báo gốc, người duyệt (để trống); (4) danh sách điểm cần người duyệt kiểm tra.\n\nThông báo gốc làm nguồn:\n{{thong_bao_goc}}",
+  "variables": [
+    { "name": "cap_lop", "label": "Cấp học và lớp", "example": "lớp 4A, trường tiểu học giả lập Trường Minh Họa", "required": true },
+    { "name": "khung_gio", "label": "Khung giờ liên lạc trường quyết định", "example": "07:00–17:30, thứ Hai đến thứ Sáu", "required": true },
+    { "name": "thoi_gian_phan_hoi", "label": "Thời gian phản hồi", "example": "trong 1 ngày làm việc; tin sau giờ được trả lời sáng hôm sau", "required": true },
+    { "name": "danh_sach_kenh", "label": "Các kênh chính thức", "example": "Fanpage của trường; nhóm phụ huynh lớp; nhắn riêng hoặc gọi GVCN; số trực của trường cho việc khẩn", "required": true },
+    { "name": "cau_hoi_lap", "label": "Câu hỏi lặp (tóm tắt, không tên)", "example": "giờ vào học; lịch kiểm tra giữa kỳ; bài tập về nhà xem ở đâu; đồng phục; lịch nghỉ lễ; đăng nhập sổ liên lạc điện tử; giờ họp phụ huynh", "required": true, "multiline": true },
+    { "name": "thong_bao_goc", "label": "Thông báo, kế hoạch đã ban hành (đã bỏ thông tin cá nhân)", "example": "Kế hoạch năm học (trích, giả lập): học sinh có mặt lúc 07:00, vào học 07:15. Đồng phục: thứ Hai và thứ Năm mặc áo trắng; các ngày còn lại mặc áo thể thao của trường. Bài tập về nhà ghi ở mục Bài tập của sổ liên lạc điện tử. Thông báo GVCN (giả lập): họp phụ huynh lớp 4A lúc 08:00 Chủ nhật tuần thứ 10, tại phòng học lớp 4A.", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 4A Trường Minh Họa; khung 07:00–17:30; phản hồi trong 1 ngày làm việc; 4 kênh; 7 câu hỏi lặp; thông báo gốc như ví dụ (không có thông tin lịch kiểm tra, lịch nghỉ lễ, hướng dẫn đăng nhập).",
+  "sampleOutput": "BẢN NHÁP – chờ Ban Giám hiệu duyệt\n(1) Quy ước: • Thông báo chung của lớp đăng trên nhóm phụ huynh lớp; thông báo của trường trên Fanpage. • Việc của riêng một con, xin nhắn riêng hoặc gọi cô. • Cô trả lời trong giờ 07:00–17:30 thứ Hai đến thứ Sáu; tin gửi sau giờ, cô trả lời sáng hôm sau. • Việc khẩn về an toàn của con: gọi số trực của trường ________. • Trên nhóm lớp, xin không hỏi hay đăng điểm, sức khỏe, khoản nộp, ảnh của một con; không nêu tên bạn khác để phàn nàn...\n(2) Hỏi điểm trên nhóm → trên nhóm: \"Cảm ơn anh/chị, cô sẽ nhắn riêng về kết quả của con trong giờ làm việc.\" → tin riêng: kết quả và nhận xét của con, mời trao đổi thêm nếu cần → ẩn tin hỏi nếu có điểm...\n(3) FAQ: Giờ vào học? → Có mặt 07:00, vào học 07:15 (nguồn: kế hoạch năm học). Đồng phục? → Thứ Hai, thứ Năm áo trắng; ngày khác áo thể thao (nguồn: kế hoạch năm học). Họp phụ huynh? → 08:00 Chủ nhật tuần thứ 10, phòng lớp 4A (nguồn: thông báo GVCN). Lịch kiểm tra giữa kỳ? → CẦN BỔ SUNG NGUỒN. Lịch nghỉ lễ? → CẦN BỔ SUNG NGUỒN. Đăng nhập sổ liên lạc điện tử? → CẦN BỔ SUNG NGUỒN...\n(4) Cần kiểm tra: số trực của trường; ngày cụ thể của tuần thứ 10; 3 câu FAQ chưa có nguồn.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Mỗi giờ, ngày, thủ tục trong FAQ có trong thông báo gốc; câu không có nguồn phải ghi CẦN BỔ SUNG NGUỒN",
+    "Không có tên, điểm, sức khỏe, khoản nộp của học sinh trong bất kỳ tin chung nào",
+    "Có cách liên lạc khi khẩn về an toàn, không dựa vào tin nhắn",
+    "Giọng văn hướng dẫn, không có câu cấm đoán hay đe dọa",
+    "Dòng đầu có nhãn BẢN NHÁP"
+  ],
+  "safeguards": [
+    "Chỉ dán chủ đề tóm tắt và thông báo đã ban hành; không dán ảnh chụp nhóm chat, tên, số điện thoại phụ huynh",
+    "Không yêu cầu AI gửi tin hay đăng nhóm; GVCN gửi sau khi Ban Giám hiệu duyệt",
+    "Tình huống an toàn, bắt nạt, sức khỏe chuyển người có trách nhiệm theo quy trình của trường, không xử lý bằng AI"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

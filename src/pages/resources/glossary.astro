@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const terms = (await getCollection('glossary')).sort((a, b) => a.data.term.localeCompare(b.data.term, 'vi'));
+---
+<BaseLayout title="Từ điển thuật ngữ" section="resources" breadcrumb={[{ label: 'Resource Center', href: '/resources' }, { label: 'Từ điển thuật ngữ' }]}>
+  <h1>Từ điển thuật ngữ</h1>
+  <p class="lead">Giải thích bằng lời dễ hiểu, kèm thuật ngữ tiếng Anh và ví dụ trong nhà trường.</p>
+  <dl>
+    {terms.map((t) => (
+      <div class="card" id={t.data.id} style="margin-bottom:.8rem">
+        <dt><strong>{t.data.term}</strong>{t.data.en && <span class="hint"> – {t.data.en}</span>}</dt>
+        <dd style="margin:0">{t.data.definition}{t.data.example && <><br /><span class="hint">Ví dụ: {t.data.example}</span></>}</dd>
+      </div>
+    ))}
+  </dl>
+</BaseLayout>

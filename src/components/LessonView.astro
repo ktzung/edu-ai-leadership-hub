@@ -1,0 +1,187 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Badges from './Badges.astro';
+import LegalRefs from './LegalRefs.astro';
+import { u, ROLE_LABEL, PROF_LABEL } from '../lib/url';
+
+interface Props { entry: CollectionEntry<'lessons'>; next?: { href: string; label: string } }
+const { entry, next } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const parts = headings.filter((h) => h.depth === 2);
+const prompts = (await getCollection('prompts')).filter((p) => d.promptIds.includes(p.data.id));
+const resources = (await getCollection('resources')).filter((r) => d.resourceIds.includes(r.data.id));
+const labs = (await getCollection('labs')).filter((l) => d.labIds.includes(l.data.id));
+const session = d.sessionId ? (await getCollection('sessions')).find((s) => s.data.id === d.sessionId) : undefined;
+const levelNames = ['không có minh chứng', 'đang hình thành', 'đạt', 'vượt yêu cầu'];
+---
+<article class="lesson" data-lesson-id={d.id}>
+  <header>
+    <Badges sourceTag={d.sourceTag} reviewStatus={d.reviewStatus} levels={d.levels} extra={[PROF_LABEL[d.proficiency], `${d.durationMinutes} phút`, ...(d.code ? [d.code] : [])]} />
+    <h1>{d.title}</h1>
+    <p class="lead">{d.summary}</p>
+    <dl class="kv">
+      <dt>Dành cho</dt><dd>{d.roles.map((r) => ROLE_LABEL[r]).join(', ')}</dd>
+      {session && (<><dt>Thuộc buổi</dt><dd><a href={u(`/academy/session/${session.data.id}`)}>Buổi {session.data.order}: {session.data.title}</a></dd></>)}
+      <dt>Cần có trước</dt><dd>{d.prerequisites.length ? d.prerequisites.join('; ') : 'Không'}</dd>
+      <dt>Phiên bản</dt><dd>{d.version} · cập nhật {d.updatedAt.split('-').reverse().join('/')}</dd>
+    </dl>
+    <div class="ok-box">
+      <p><strong>Sau bài này, bạn làm được:</strong></p>
+      <ul>{d.objectives.map((o) => <li>{o}</li>)}</ul>
+    </div>
+    {d.reviewStatus !== 'published' && (
+      <p class="note" role="note">Bài đang ở trạng thái <strong>{d.reviewStatus === 'review' ? 'chờ duyệt' : 'bản nháp'}</strong>: chưa có người duyệt chuyên môn{d.legalRefs.length ? ' và pháp lý' : ''} ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p>
+    )}
+    <div class="toolbar no-print">
+      <button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button>
+      <button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button>
+      <button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button>
+    </div>
+  </header>
+
+  <div class="with-sidebar">
+    <aside class="sidebar" aria-label="Mục lục bài">
+      <strong>10 cấu phần</strong>
+      <ol>{parts.map((h) => <li><a href={`#${h.slug}`}>{h.text.replace(/^\d+\.\s*/, '')}</a></li>)}</ol>
+      {labs.length > 0 && (<><strong>Lab</strong><ul>{labs.map((l) => <li><a href={u(`/lab/${l.data.id}`)}>{l.data.id} {l.data.title}</a></li>)}</ul></>)}
+      {prompts.length > 0 && (<><strong>Prompt</strong><ul>{prompts.map((p) => <li><a href={u(`/prompts#${p.data.id}`)}>{p.data.id}</a></li>)}</ul></>)}
+      {resources.length > 0 && (<><strong>Tài nguyên</strong><ul>{resources.map((r) => <li><a href={u(`/${r.data.localPath}`)} download>{r.data.title}</a></li>)}</ul></>)}
+    </aside>
+
+    <div class="prose">
+      <Content />
+
+      <section class="quiz" aria-labelledby="quiz-h">
+        <h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3>
+        {d.assessment.questions.map((q, qi) => (
+          <fieldset data-answer={q.answer}>
+            <legend>Câu {qi + 1}. {q.q}</legend>
+            {q.options.map((o, oi) => (
+              <label class="opt"><input type="radio" name={`q-${d.id}-${qi}`} value={oi} /> <span>{o}</span></label>
+            ))}
+            <div class="feedback" aria-live="polite" hidden></div>
+            <template>{q.explain}</template>
+          </fieldset>
+        ))}
+      </section>
+
+      <section aria-labelledby="rubric-h">
+        <h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3>
+        <p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p>
+        <div class="table-wrap">
+          <table class="rubric" data-rubric>
+            <thead><tr><th scope="col">Tiêu chí</th>{levelNames.map((n, i) => <th scope="col">{i} – {n}</th>)}</tr></thead>
+            <tbody>
+              {d.assessment.rubric.map((r, ri) => (
+                <tr>
+                  <th scope="row">{r.criterion}</th>
+                  {r.levels.map((desc, li) => (
+                    <td><label class="opt"><input type="radio" name={`r-${d.id}-${ri}`} value={li} data-ri={ri} /> <span>{desc}</span></label></td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p data-rubric-summary aria-live="polite" class="hint"></p>
+      </section>
+
+      <section class="no-print" aria-labelledby="notes-h">
+        <h3 id="notes-h">Ghi chú riêng</h3>
+        <label class="sr-only" for={`notes-${d.id}`}>Ghi chú riêng cho bài này</label>
+        <textarea id={`notes-${d.id}`} data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea>
+        <p class="hint" data-notes-status aria-live="polite"></p>
+      </section>
+
+      <LegalRefs refs={d.legalRefs} />
+
+      {next && <p class="toolbar"><a class="btn" href={next.href}>Bài tiếp theo: {next.label} →</a></p>}
+    </div>
+  </div>
+</article>
+
+<script>
+  import { load, update } from '../lib/storage';
+  const root = document.querySelector<HTMLElement>('[data-lesson-id]');
+  if (root) {
+    const id = root.dataset.lessonId!;
+    const done = root.querySelector<HTMLButtonElement>('[data-done]')!;
+    const mark = root.querySelector<HTMLButtonElement>('[data-bookmark]')!;
+    const notes = root.querySelector<HTMLTextAreaElement>('[data-notes]')!;
+    const notesStatus = root.querySelector<HTMLElement>('[data-notes-status]')!;
+    const render = () => {
+      const s = load();
+      const isDone = !!s.progress[id]?.done;
+      done.setAttribute('aria-pressed', String(isDone));
+      done.textContent = isDone ? '✓ Đã học xong (bấm để bỏ)' : 'Đánh dấu đã học';
+      const isMarked = s.bookmarks.includes(id);
+      mark.setAttribute('aria-pressed', String(isMarked));
+      mark.textContent = isMarked ? '★ Đã lưu để xem lại' : 'Lưu để xem lại';
+    };
+    const s0 = load();
+    notes.value = s0.notes[id] ?? '';
+    render();
+    done.addEventListener('click', () => {
+      update((s) => {
+        const was = !!s.progress[id]?.done;
+        s.progress[id] = { done: !was, at: new Date().toISOString() };
+      });
+      render();
+    });
+    mark.addEventListener('click', () => {
+      update((s) => {
+        s.bookmarks = s.bookmarks.includes(id) ? s.bookmarks.filter((b) => b !== id) : [...s.bookmarks, id];
+      });
+      render();
+    });
+    let t: number | undefined;
+    notes.addEventListener('input', () => {
+      window.clearTimeout(t);
+      t = window.setTimeout(() => {
+        update((s) => { s.notes[id] = notes.value; });
+        notesStatus.textContent = 'Đã lưu ghi chú lúc ' + new Date().toLocaleTimeString('vi-VN');
+      }, 400);
+    });
+
+    // Câu hỏi có phản hồi
+    root.querySelectorAll<HTMLFieldSetElement>('.quiz fieldset').forEach((fs) => {
+      const answer = Number(fs.dataset.answer);
+      const fb = fs.querySelector<HTMLElement>('.feedback')!;
+      const explain = fs.querySelector('template')!.innerHTML;
+      fs.addEventListener('change', (e) => {
+        const v = Number((e.target as HTMLInputElement).value);
+        fb.hidden = false;
+        fb.className = 'feedback ' + (v === answer ? 'ok-box' : 'warn');
+        fb.innerHTML = `<strong>${v === answer ? 'Đúng.' : 'Chưa đúng.'}</strong> ${explain}`;
+      });
+    });
+
+    // Rubric tự đánh giá
+    const table = root.querySelector<HTMLTableElement>('[data-rubric]');
+    const summary = root.querySelector<HTMLElement>('[data-rubric-summary]')!;
+    const rubricKey = `rubric:${id}`;
+    const rows = table ? table.tBodies[0].rows.length : 0;
+    const showSummary = (vals: Record<string, number>) => {
+      const chosen = Object.keys(vals).length;
+      if (chosen < rows) { summary.textContent = `Đã chọn ${chosen}/${rows} tiêu chí. Tiêu chí chưa chọn không được tính là 0.`; return; }
+      const avg = Object.values(vals).reduce((a, b) => a + b, 0) / rows;
+      summary.textContent = `Đã chọn đủ ${rows} tiêu chí, mức trung bình ${avg.toLocaleString('vi-VN', { maximumFractionDigits: 1 })}/3.`;
+    };
+    const saved = (load().labs[rubricKey] as Record<string, number> | undefined) ?? {};
+    for (const [ri, lv] of Object.entries(saved)) {
+      const el = table?.querySelector<HTMLInputElement>(`input[data-ri="${ri}"][value="${lv}"]`);
+      if (el) el.checked = true;
+    }
+    showSummary(saved);
+    table?.addEventListener('change', (e) => {
+      const el = e.target as HTMLInputElement;
+      const s = update((st) => {
+        const cur = ((st.labs[rubricKey] as Record<string, number>) ?? {});
+        cur[el.dataset.ri!] = Number(el.value);
+        st.labs[rubricKey] = cur;
+      });
+      showSummary(s.labs[rubricKey] as Record<string, number>);
+    });
+  }
+</script>

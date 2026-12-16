@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import { statSync } from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { u, LEVEL_LABEL } from '../../lib/url';
+const resources = (await getCollection('resources')).sort((a, b) => a.data.title.localeCompare(b.data.title, 'vi'));
+const size = (p: string) => {
+  const bytes = statSync(path.join(process.cwd(), 'public', p)).size;
+  return bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} KB`;
+};
+const TYPE: Record<string, string> = { dataset: 'Dữ liệu mẫu', template: 'Biểu mẫu', checklist: 'Checklist', rubric: 'Rubric', guide: 'Hướng dẫn', slide: 'Slide', prompt: 'Prompt', sop: 'SOP', 'mini-web': 'Web mini', image: 'Hình', bundle: 'Gói tải' };
+const legalCount = (await getCollection('legal')).length;
+const glossaryCount = (await getCollection('glossary')).length;
+---
+<BaseLayout title="Resource Center" section="resources" breadcrumb={[{ label: 'Resource Center' }]}>
+  <h1>Resource Center</h1>
+  <p class="lead">Mọi tài nguyên tải được, có định dạng, kích thước, quyền sử dụng, nguồn, phiên bản và ngày cập nhật. Dữ liệu mẫu là hư cấu.</p>
+  <div class="grid">
+    <a class="card" href={u('/legal')}><h2 style="font-size:1.1rem">Kho văn bản pháp quy</h2><p>{legalCount} văn bản, có tình trạng hiệu lực và mức kiểm.</p></a>
+    <a class="card" href={u('/resources/glossary')}><h2 style="font-size:1.1rem">Từ điển thuật ngữ</h2><p>{glossaryCount} thuật ngữ song ngữ, có ví dụ.</p></a>
+  </div>
+  <h2>Tệp tải về ({resources.length})</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Tài nguyên</th><th scope="col">Loại, định dạng</th><th scope="col">Dùng cho</th><th scope="col">Quyền, nguồn</th><th scope="col">Tải</th></tr></thead>
+    <tbody>{resources.map((r) => (
+      <tr id={r.data.id}>
+        <td><strong>{r.data.title}</strong><br /><span class="hint">{r.data.description}</span><br /><span class="hint">Tiếp cận: {r.data.accessibility}</span></td>
+        <td>{TYPE[r.data.type]}<br />{r.data.format} · {size(r.data.localPath)}</td>
+        <td>{r.data.levels.map((l) => LEVEL_LABEL[l]).join(', ')}{r.data.sessionIds.length > 0 && <><br />Buổi: {r.data.sessionIds.join(', ')}</>}</td>
+        <td>{r.data.license}<br /><span class="hint">{r.data.provenance}. Tác giả: {r.data.author}. v{r.data.version}, {r.data.updatedAt.split('-').reverse().join('/')}</span>{r.data.fictional && <><br /><span class="badge muted">Dữ liệu hư cấu</span></>}</td>
+        <td><a class="btn small" href={u(`/${r.data.localPath}`)} download>Tải</a> <a class="btn small secondary" href={u(`/${r.data.localPath}`)} target="_blank" rel="noopener">Xem</a></td>
+      </tr>
+    ))}</tbody>
+  </table></div>
+</BaseLayout>

@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { u } from '../../lib/url';
+const lessons = (await getCollection('lessons')).filter((l) => l.data.kind === 'leadership');
+const CRITERIA = [
+  'Yêu cầu cần đạt của bài được nêu rõ và hoạt động bám theo',
+  'Hoạt động của học sinh và bằng chứng học sinh hiểu',
+  'Giá trị của công nghệ so với cách làm không dùng công nghệ',
+  'Phân hóa, khả năng tiếp cận của mọi học sinh',
+  'Nguồn học liệu và quyền riêng tư',
+  'Phản hồi cho học sinh',
+  'Giáo viên thử điều chỉnh khi thấy học sinh chưa hiểu',
+];
+---
+<BaseLayout title="Leadership Academy" section="leadership" breadcrumb={[{ label: 'Leadership Academy' }]}>
+  <h1>Leadership Academy</h1>
+  <p class="lead">Dành cho HT, PHT, TTCM hướng dẫn lại giáo viên. Nguyên tắc: người được hướng dẫn tự làm, người hướng dẫn đặt câu hỏi, không thao tác thay.</p>
+
+  <h2>Ba khuôn tập huấn lại</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Khuôn</th><th scope="col">Phân bổ thời gian (phút)</th><th scope="col">Dùng khi</th></tr></thead>
+    <tbody>
+      <tr><td>Microlearning 15 phút</td><td>3 vấn đề · 4 demo · 5 GV tự thao tác · 3 kiểm tra</td><td>Họp tổ, một kỹ năng nhỏ (ví dụ điền biểu mẫu báo cáo)</td></tr>
+      <tr><td>Phiên 45 phút</td><td>5 mục tiêu · 8 bản chất · 10 demo · 15 thực hành · 7 phản hồi</td><td>Sinh hoạt chuyên môn, một quy trình hoàn chỉnh</td></tr>
+      <tr><td>Workshop 90 phút</td><td>10 · 15 · 20 · 35 · 10 (mục tiêu, bản chất, demo, thực hành, phản hồi)</td><td>Triển khai mới cho cả tổ, có sản phẩm nộp</td></tr>
+    </tbody>
+  </table></div>
+  <p>Mỗi bài có bốn câu hỏi kiểm chứng: Tại sao dùng? Khi nào không dùng? Sai ở đâu? Ai duyệt? Ví dụ kịch bản 15 phút đầy đủ: mục <em>Hướng dẫn lại</em> của bài <a href={u('/management/M04')}>M04 Báo cáo tuần không nhập lại</a>.</p>
+
+  <h2 id="observation">Phiếu dự giờ theo minh chứng</h2>
+  <p>Mỗi tiêu chí chấm 0–3 theo minh chứng quan sát được: 0 chưa thấy, 1 đang hình thành, 2 đạt, 3 tốt. Phiếu dùng để phản hồi và hỗ trợ, <strong>không dùng để tự động xếp hạng giáo viên</strong>.</p>
+  <form class="card" id="obs-form">
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Tiêu chí</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">Minh chứng ghi nhận</th></tr></thead>
+      <tbody>{CRITERIA.map((c, i) => (
+        <tr><th scope="row">{c}</th>
+          {[0, 1, 2, 3].map((v) => <td><label><span class="sr-only">{c}: mức {v}</span><input type="radio" name={`c${i}`} value={v} /></label></td>)}
+          <td><label class="sr-only" for={`ev${i}`}>Minh chứng cho {c}</label><input id={`ev${i}`} type="text" name={`ev${i}`} /></td></tr>
+      ))}</tbody>
+    </table></div>
+    <p id="obs-summary" aria-live="polite" class="hint"></p>
+    <div class="toolbar no-print"><button class="btn secondary" type="reset">Xóa phiếu</button><button class="btn secondary" type="button" onclick="window.print()">In phiếu (A4)</button></div>
+  </form>
+
+  <h2>Cộng đồng chuyên môn và pilot 30–60–90 ngày</h2>
+  <ul>
+    <li><strong>30 ngày:</strong> pilot ở một tổ, đo baseline (ví dụ thời gian làm một báo cáo) trước khi áp dụng.</li>
+    <li><strong>60 ngày:</strong> coaching và sửa quy trình theo phản hồi của giáo viên.</li>
+    <li><strong>90 ngày:</strong> đánh giá tác động so với baseline rồi mới quyết định nhân rộng. Chỉ tiêu ví dụ: giảm 20% thời gian báo cáo sau 4 tuần; không hứa trước kết quả.</li>
+  </ul>
+  <p>PLC: đăng mẫu đã kiểm duyệt, phản biện theo rubric, lưu phiên bản và ngày sửa, ghi nhận tác giả.</p>
+  <p><strong>{lessons.length}</strong> bài hướng dẫn lại theo cấp và môn đã có. Các bộ tập huấn theo môn được xây cùng Teaching Studio.</p>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#obs-form')!;
+  const out = document.querySelector<HTMLElement>('#obs-summary')!;
+  const n = form.querySelectorAll('tbody tr').length;
+  const upd = () => {
+    const vals = [...form.querySelectorAll<HTMLInputElement>('input[type=radio]:checked')].map((x) => Number(x.value));
+    const noEvidence = [...form.querySelectorAll<HTMLInputElement>('tbody tr')].length;
+    out.textContent = vals.length < n
+      ? `Đã chấm ${vals.length}/${noEvidence} tiêu chí. Tiêu chí chưa chấm không tính là 0.`
+      : `Đã chấm đủ ${n} tiêu chí. Ghi minh chứng cho mỗi mức và dùng phiếu để trao đổi với giáo viên, không cộng điểm để xếp hạng.`;
+  };
+  form.addEventListener('change', upd);
+  form.addEventListener('reset', () => setTimeout(upd));
+  upd();
+</script>

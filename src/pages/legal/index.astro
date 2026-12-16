@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { STATUS_LABEL, VERIFICATION_LABEL, reviewLabel, warningFor, fmtDate } from '../../lib/legal';
+const all = (await getCollection('legal')).map((e) => e.data).sort((a, b) => b.issueDate.localeCompare(a.issueDate));
+const counts = Object.entries(VERIFICATION_LABEL).map(([k, v]) => ({ v, n: all.filter((r) => r.verification === k).length }));
+---
+<BaseLayout title="Kho văn bản pháp quy" section="resources" breadcrumb={[{ label: 'Resource Center', href: '/resources' }, { label: 'Kho văn bản' }]}>
+  <h1>Kho văn bản pháp quy</h1>
+  <p class="lead">Danh mục căn cứ dùng trong khóa học, kèm tình trạng hiệu lực, mức kiểm chứng và ngày kiểm. Đây là đường dẫn tra cứu, không phải ý kiến pháp lý.</p>
+  <div class="warn" role="note"><p><strong>Chưa có người duyệt pháp lý.</strong> Mọi bản ghi đều đang chờ người phụ trách xác nhận. Trước khi trích vào văn bản của trường, mở bản chính thức và kiểm tra văn bản sửa đổi, đính chính tại ngày sử dụng.</p></div>
+  <ul>{counts.map((c) => <li>{c.v}: {c.n} văn bản</li>)}</ul>
+
+  <form class="card no-print" id="legal-search" role="search">
+    <div class="field-row">
+      <div class="field"><label for="lq">Tìm theo số hiệu hoặc tên</label><input id="lq" type="search" placeholder="ví dụ: NĐ 13/2023, Luật 91, TT 22" autocomplete="off" /></div>
+      <div class="field"><label for="ls">Tình trạng</label><select id="ls"><option value="">Tất cả</option>{Object.entries(STATUS_LABEL).map(([k, v]) => <option value={k}>{v}</option>)}</select></div>
+      <div class="field" style="flex:0 0 auto"><button class="btn secondary" type="reset">Xóa lọc</button></div>
+    </div>
+    <div id="legal-alert" aria-live="polite"></div>
+  </form>
+  <p id="legal-count" class="hint" aria-live="polite"></p>
+
+  <div class="table-wrap"><table id="legal-table">
+    <thead><tr><th scope="col">Số hiệu</th><th scope="col">Tên, phạm vi</th><th scope="col">Ban hành / hiệu lực</th><th scope="col">Tình trạng</th><th scope="col">Mức kiểm</th></tr></thead>
+    <tbody>
+      {all.map((r) => {
+        const w = warningFor(r, all);
+        return (
+          <tr id={r.id} data-status={r.status} data-text={`${r.number} ${r.title} ${r.scope} ${r.id}`} data-warning={w ?? ''} data-number={r.number}>
+            <td><strong>{r.officialUrl ? <a href={r.officialUrl} rel="noopener" target="_blank">{r.number}</a> : r.number}</strong><br /><span class="hint">{r.issuer}</span></td>
+            <td>{r.title}<br /><span class="hint">{r.scope}</span>
+              {r.articleRefs.length > 0 && <details><summary>Điều khoản dùng trong khóa</summary><ul>{r.articleRefs.map((a) => <li>{a}</li>)}</ul></details>}
+              {r.notes && <p class="hint">{r.notes}</p>}
+              {w && <div class={r.status === 'expired' ? 'warn' : 'note'} role="note">{w}</div>}
+            </td>
+            <td>{fmtDate(r.issueDate)}<br />{r.effectiveDate ? `Hiệu lực ${fmtDate(r.effectiveDate)}` : <span class="hint">Chưa ghi ngày hiệu lực</span>}{r.expiredDate && <><br />Hết hiệu lực {fmtDate(r.expiredDate)}</>}</td>
+            <td><span class={`badge ${r.status === 'expired' ? 'warn' : r.status === 'in_force' || r.status === 'amended' ? 'ok' : 'muted'}`}>{STATUS_LABEL[r.status]}</span></td>
+            <td>{VERIFICATION_LABEL[r.verification]}{r.verifiedAt && <><br /><span class="hint">kiểm {fmtDate(r.verifiedAt)}</span></>}<br /><span class={`badge ${r.reviewer ? 'ok' : 'warn'}`}>{reviewLabel(r)}</span></td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table></div>
+  <p id="legal-empty" class="empty" hidden>Không có văn bản khớp. Kiểm tra lại số hiệu; nếu văn bản chưa có trong kho, ghi "chưa đủ căn cứ" thay vì tự điền.</p>
+  <script type="application/json" id="legal-data" set:html={JSON.stringify(all).replace(/</g, '\\u003c')} />
+</BaseLayout>
+
+<script>
+  import { fold } from '../../lib/normalize';
+  import { findByNumber, warningFor, type LegalLike } from '../../lib/legal';
+  const all = JSON.parse(document.getElementById('legal-data')!.textContent!) as LegalLike[];
+  const form = document.querySelector<HTMLFormElement>('#legal-search')!;
+  const q = form.querySelector<HTMLInputElement>('#lq')!;
+  const st = form.querySelector<HTMLSelectElement>('#ls')!;
+  const alertBox = document.querySelector<HTMLElement>('#legal-alert')!;
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>('#legal-table tbody tr')];
+  const count = document.querySelector<HTMLElement>('#legal-count')!;
+  const empty = document.querySelector<HTMLElement>('#legal-empty')!;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  function apply() {
+    const byNumber = q.value.trim() ? new Set(findByNumber(q.value, all).map((r) => r.id)) : null;
+    const words = fold(q.value).split(' ').filter(Boolean);
+    let n = 0;
+    for (const r of rows) {
+      const textHit = words.every((w) => fold(r.dataset.text ?? '').includes(w));
+      const show = (!byNumber || byNumber.has(r.id) || textHit) && (!st.value || r.dataset.status === st.value);
+      r.hidden = !show;
+      if (show) n++;
+    }
+    count.textContent = `Hiển thị ${n}/${rows.length} văn bản.`;
+    empty.hidden = n > 0;
+    const expired = byNumber ? all.filter((r) => byNumber.has(r.id) && r.status === 'expired') : [];
+    alertBox.innerHTML = expired.map((r) => `<div class="warn" role="alert"><strong>Cảnh báo:</strong> ${esc(warningFor(r, all) ?? '')}</div>`).join('');
+  }
+  q.addEventListener('input', apply);
+  st.addEventListener('change', apply);
+  form.addEventListener('reset', () => setTimeout(apply));
+  const initial = new URLSearchParams(location.search).get('q');
+  if (initial) q.value = initial;
+  apply();
+</script>

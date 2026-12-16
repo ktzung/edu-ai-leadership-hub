@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { u, REVIEW_LABEL, lessonPath } from '../../lib/url';
+const lessons = await getCollection('lessons');
+const prompts = await getCollection('prompts');
+const skills = await getCollection('skills');
+const resources = await getCollection('resources');
+const legal = await getCollection('legal');
+const rows = [
+  ...lessons.map((l) => ({ kind: `Bài (${l.data.kind})`, id: l.data.code ?? l.data.id, title: l.data.title, status: l.data.reviewStatus, version: l.data.version, updated: l.data.updatedAt, href: lessonPath(l.data) })),
+  ...prompts.map((p) => ({ kind: 'Prompt', id: p.data.id, title: p.data.title, status: p.data.reviewStatus, version: p.data.version, updated: p.data.updatedAt, href: `/prompts#${p.data.id}` })),
+  ...skills.map((s) => ({ kind: 'Skill', id: s.data.id, title: s.data.title, status: s.data.reviewStatus, version: s.data.version, updated: s.data.updatedAt, href: `/skills#${s.data.id}` })),
+  ...resources.map((r) => ({ kind: 'Tài nguyên', id: r.data.id, title: r.data.title, status: 'review', version: r.data.version, updated: r.data.updatedAt, href: `/resources#${r.data.id}` })),
+];
+const by = (s: string) => rows.filter((r) => r.status === s).length;
+---
+<BaseLayout title="Trạng thái học liệu" breadcrumb={[{ label: 'Trạng thái học liệu' }]}>
+  <h1>Trạng thái học liệu</h1>
+  <p class="lead">Bảng kiểm kê nội dung theo quy trình bản nháp → chờ duyệt → đã duyệt → lưu trữ. Sinh tự động khi build.</p>
+  <p class="note" role="note">Bản tĩnh này chỉ đọc. Sửa, duyệt, xuất bản và thu hồi thực hiện trên kho mã nguồn (sửa tệp trong <code>content/</code>, đổi <code>reviewStatus</code>, build lại). Quản trị trực tuyến có đăng nhập cần backend riêng và chưa có trong bản này.</p>
+  <ul>{Object.entries(REVIEW_LABEL).map(([k, v]) => <li>{v}: {by(k)}</li>)}<li>Văn bản pháp quy chưa có người duyệt: {legal.filter((l) => !l.data.reviewer).length}/{legal.length}</li></ul>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Loại</th><th scope="col">Mã</th><th scope="col">Tên</th><th scope="col">Trạng thái</th><th scope="col">Phiên bản</th><th scope="col">Cập nhật</th></tr></thead>
+    <tbody>{rows.map((r) => (<tr><td>{r.kind}</td><td>{r.id}</td><td><a href={u(r.href)}>{r.title}</a></td><td>{REVIEW_LABEL[r.status]}</td><td>{r.version}</td><td>{r.updated.split('-').reverse().join('/')}</td></tr>))}</tbody>
+  </table></div>
+</BaseLayout>

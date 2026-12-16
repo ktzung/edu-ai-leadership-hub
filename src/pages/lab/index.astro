@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { u } from '../../lib/url';
+const labs = (await getCollection('labs')).sort((a, b) => a.data.id.localeCompare(b.data.id));
+const ready = labs.filter((l) => l.data.status === 'ready').length;
+const TOOLS = ['Google Workspace / Microsoft 365', 'Excel / Sheets', 'Trello / Planner', 'eOffice / chữ ký số', 'ChatGPT / Gemini', 'NotebookLM', 'Canva / Gamma / PowerPoint', 'Looker Studio / công cụ web', 'GeoGebra / PhET / lab tự xây', 'AI Agent môi trường làm việc', 'LMS / kho học liệu'];
+const tools = (await getCollection('lessons')).filter((l) => l.data.kind === 'tool');
+---
+<BaseLayout title="AI Lab & Agent Studio" section="lab" breadcrumb={[{ label: 'AI Lab & Agent Studio' }]}>
+  <h1>AI Lab &amp; Agent Studio</h1>
+  <p class="lead">Ba lớp: hiểu công nghệ → thao tác công cụ → tạo sản phẩm. Lab chạy trên trình duyệt bằng dữ liệu giả, lưu cục bộ, ghi rõ chế độ ngoại tuyến. Không lab nào giả kết quả gọi mô hình AI.</p>
+  <p><strong>{ready}/{labs.length}</strong> lab đã chạy được. Các lab còn lại liệt kê mục đích và điều kiện kiểm tra để bạn biết phạm vi.</p>
+  <div class="grid">
+    {labs.map((l) => (
+      <section class="card" id={l.data.id}>
+        <p class="meta">{l.data.id} · <span class={`badge ${l.data.status === 'ready' ? 'ok' : 'muted'}`}>{l.data.status === 'ready' ? 'Chạy được' : 'Đang xây dựng'}</span></p>
+        <h2 style="font-size:1.1rem">{l.data.status === 'ready' ? <a href={u(`/lab/${l.data.id}`)}>{l.data.title}</a> : l.data.title}</h2>
+        <p>{l.data.purpose}</p>
+      </section>
+    ))}
+  </div>
+  <h2>Chat, Skill, Agent hay tự động hóa?</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Loại</th><th scope="col">Làm gì</th><th scope="col">Ví dụ với báo cáo tuần</th><th scope="col">Không được làm</th></tr></thead>
+    <tbody>
+      <tr><td>AI Chat</td><td>Trả lời từng lượt</td><td>Viết nháp nhận xét từ bảng tổng hợp</td><td>Tự điền số cho tổ chưa nộp</td></tr>
+      <tr><td>AI Skill</td><td>Bộ chỉ dẫn + nguồn + quy tắc dùng lại</td><td>Chuẩn hóa mọi báo cáo tuần theo một mẫu</td><td>Bịa điều khoản, bỏ qua rào chắn</td></tr>
+      <tr><td>AI Agent</td><td>Dùng công cụ, thao tác tệp trong phạm vi được cấp</td><td>Đọc tệp giả, tạo biểu đồ, xuất tài liệu để người duyệt</td><td>Tự gửi email, sửa học bạ, ký, giao dịch, đăng công khai</td></tr>
+      <tr><td>Tự động hóa</td><td>Chạy theo điều kiện kích hoạt đã định</td><td>Nhắc hạn nộp lúc 15:00 thứ Sáu</td><td>Phát hành báo cáo khi chưa có người duyệt</td></tr>
+    </tbody>
+  </table></div>
+  <h2>Hướng dẫn công cụ</h2>
+  <p>{tools.length}/11 nhóm công cụ đã có hướng dẫn thao tác. Danh mục cần làm:</p>
+  <ol>{TOOLS.map((t) => <li>{t}</li>)}</ol>
+  <p>Trong khi chờ, dùng <a href={u('/prompts')}>thư viện prompt có trình điền biến</a> và lab chạy trên trình duyệt.</p>
+</BaseLayout>

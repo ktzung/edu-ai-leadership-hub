@@ -1,0 +1,11 @@
+---
+import { TAG_CLASS, REVIEW_LABEL, LEVEL_LABEL } from '../lib/url';
+interface Props { sourceTag?: string; reviewStatus?: string; levels?: string[]; extra?: string[] }
+const { sourceTag, reviewStatus, levels = [], extra = [] } = Astro.props;
+---
+<p class="badges">
+  {sourceTag && <span class={`badge ${TAG_CLASS[sourceTag] ?? ''}`} title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">{sourceTag}</span>}
+  {reviewStatus && <span class={`badge ${reviewStatus === 'published' ? 'ok' : 'muted'}`}>{REVIEW_LABEL[reviewStatus] ?? reviewStatus}</span>}
+  {levels.map((l) => <span class="badge muted">{LEVEL_LABEL[l] ?? l}</span>)}
+  {extra.map((e) => <span class="badge muted">{e}</span>)}
+</p>

@@ -1,0 +1,15 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LessonView from '../../components/LessonView.astro';
+
+export async function getStaticPaths() {
+  const kits = (await getCollection('lessons')).filter((l) => l.data.kind === 'kit');
+  return kits.map((entry) => ({ params: { id: entry.data.id }, props: { entry } }));
+}
+interface Props { entry: CollectionEntry<'lessons'> }
+const { entry } = Astro.props;
+---
+<BaseLayout title={entry.data.title} description={entry.data.summary} section="teaching" breadcrumb={[{ label: 'Teaching Studio', href: '/teaching' }, { label: entry.data.title }]}>
+  <LessonView entry={entry} />
+</BaseLayout>

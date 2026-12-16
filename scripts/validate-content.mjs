@@ -1,0 +1,181 @@
+// Kiểm tra chất lượng học liệu trước khi build (mục 03, 07, 12, 15, 18 Master Prompt V2).
+// Schema kiểu dữ liệu do Astro (Zod) kiểm; script này kiểm phần Astro không làm:
+//  - Bài học đủ 10 cấu phần theo đúng thứ tự, mỗi phần có nội dung thực chất.
+//  - Playbook có 4 biến thể cấp học, SOP, phương án không AI, cảnh báo pháp lý, chỉ số hiệu quả, người duyệt.
+//  - Lesson kit không sao chép nhau (độ trùng nội dung).
+//  - Tham chiếu chéo tồn tại: prompt, tài nguyên, lab, văn bản pháp quy, buổi học.
+//  - Không trích văn bản hết hiệu lực làm căn cứ.
+//  - Tài nguyên tải về tồn tại và không rỗng.
+//  - Biến trong prompt khai báo đầy đủ.
+// Chạy: node scripts/validate-content.mjs  (exit 1 nếu có lỗi)
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parse as parseYaml } from 'yaml';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const rel = (p) => path.relative(root, p);
+const errors = [];
+const warnings = [];
+const err = (file, msg) => errors.push(`${file}: ${msg}`);
+
+export const PARTS = [
+  'Vấn đề thực',
+  'Hiểu bản chất',
+  'Quan sát trực quan',
+  'Lựa chọn giải pháp',
+  'Cầm tay chỉ việc',
+  'Thực hành có hướng dẫn',
+  'Kiểm tra sản phẩm',
+  'Vận dụng sáng tạo',
+  'Hướng dẫn lại',
+  'Đánh giá',
+];
+const MIN_CHARS = { 'Vấn đề thực': 250, 'Hiểu bản chất': 250, 'Quan sát trực quan': 150, 'Lựa chọn giải pháp': 200, 'Cầm tay chỉ việc': 500, 'Thực hành có hướng dẫn': 200, 'Kiểm tra sản phẩm': 200, 'Vận dụng sáng tạo': 200, 'Hướng dẫn lại': 200, 'Đánh giá': 120 };
+
+function walk(dir, ext) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((f) => {
+    const p = path.join(dir, f);
+    return statSync(p).isDirectory() ? walk(p, ext) : p.endsWith(ext) ? [p] : [];
+  });
+}
+
+const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
+const legal = readJson(path.join(root, 'content/legal/records.json'));
+const legalById = new Map(legal.map((r) => [r.id, r]));
+const labs = readJson(path.join(root, 'content/labs/labs.json'));
+const labIds = new Set(labs.map((l) => l.id));
+const promptFiles = walk(path.join(root, 'content/prompts'), '.json');
+const prompts = promptFiles.map((p) => ({ file: p, data: readJson(p) }));
+const promptIds = new Set(prompts.map((p) => p.data.id));
+const resourceFiles = walk(path.join(root, 'content/resources'), '.json');
+const resources = resourceFiles.map((p) => ({ file: p, data: readJson(p) }));
+const resourceIds = new Set(resources.map((r) => r.data.id));
+const sessionFiles = walk(path.join(root, 'content/sessions'), '.json');
+const sessions = sessionFiles.map((p) => ({ file: p, data: readJson(p) }));
+const sessionIds = new Set(sessions.map((s) => s.data.id));
+
+function checkLegalRefs(file, refs = []) {
+  for (const ref of refs) {
+    const r = legalById.get(ref.id);
+    if (!r) err(file, `legalRefs trỏ tới văn bản không có trong kho: ${ref.id}`);
+    else if (r.status === 'expired') err(file, `trích văn bản hết hiệu lực làm căn cứ: ${r.number}`);
+  }
+}
+
+// ----- Bài học -----
+export function splitSections(body) {
+  const re = /^## (\d+)\. (.+)$/gm;
+  const heads = [...body.matchAll(re)];
+  return heads.map((m, i) => ({
+    n: Number(m[1]),
+    title: m[2].trim(),
+    text: body.slice(m.index + m[0].length, i + 1 < heads.length ? heads[i + 1].index : body.length),
+  }));
+}
+
+const visibleLen = (s) => s.replace(/<[^>]+>/g, ' ').replace(/[|#*`\-\[\]()>]/g, ' ').replace(/\s+/g, ' ').trim().length;
+
+function shingles(text) {
+  const words = text.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean);
+  const set = new Set();
+  for (let i = 0; i + 5 <= words.length; i++) set.add(words.slice(i, i + 5).join(' '));
+  return set;
+}
+function jaccard(a, b) {
+  let inter = 0;
+  for (const x of a) if (b.has(x)) inter++;
+  return inter / (a.size + b.size - inter || 1);
+}
+
+const lessonFiles = walk(path.join(root, 'content/lessons'), '.md');
+const lessonIds = new Set();
+const kits = [];
+for (const file of lessonFiles) {
+  const f = rel(file);
+  const raw = readFileSync(file, 'utf8');
+  const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!m) {
+    err(f, 'thiếu frontmatter');
+    continue;
+  }
+  const fm = parseYaml(m[1]);
+  const body = m[2];
+  if (lessonIds.has(fm.id)) err(f, `trùng id ${fm.id}`);
+  lessonIds.add(fm.id);
+
+  const secs = splitSections(body);
+  const titles = secs.map((s) => s.title);
+  if (secs.length !== 10 || PARTS.some((p, i) => titles[i] !== p || secs[i].n !== i + 1))
+    err(f, `phải có đúng 10 mục "## 1. ${PARTS[0]}" … "## 10. ${PARTS[9]}" theo thứ tự; đang có: ${titles.join(' | ')}`);
+  for (const s of secs) {
+    const min = MIN_CHARS[s.title];
+    if (min && visibleLen(s.text) < min) err(f, `mục "${s.title}" quá ngắn (${visibleLen(s.text)} < ${min} ký tự)`);
+  }
+  const sec = (t) => secs.find((s) => s.title === t)?.text ?? '';
+  if (!/<figure[\s\S]*?(<svg[\s\S]*?<title|<img[^>]+alt=")[\s\S]*?<figcaption>/i.test(sec('Quan sát trực quan')))
+    err(f, 'mục Quan sát trực quan cần ít nhất một hình có tiêu đề/alt và chú thích (<figure> … <figcaption>)');
+  if (!/\*\*Bước \d|^\d+\. /m.test(sec('Cầm tay chỉ việc'))) err(f, 'mục Cầm tay chỉ việc cần các bước đánh số');
+  if (!/(- \[ \]|\|.*\|)/.test(sec('Kiểm tra sản phẩm'))) err(f, 'mục Kiểm tra sản phẩm cần checklist hoặc bảng ca kiểm thử');
+  if (!/\|.*(phút|Phút).*\|/.test(sec('Hướng dẫn lại'))) err(f, 'mục Hướng dẫn lại cần kịch bản có mốc phút');
+  if (!fm.promptIds?.length && fm.kind !== 'tool') warnings.push(`${f}: chưa gắn prompt`);
+
+  if (fm.kind === 'playbook') {
+    for (const lv of ['Mầm non', 'Tiểu học', 'THCS', 'THPT']) if (!new RegExp(`^### ${lv}`, 'm').test(sec('Vận dụng sáng tạo'))) err(f, `playbook thiếu biến thể "### ${lv}" trong mục Vận dụng sáng tạo`);
+    const need = [['SOP', /SOP/], ['phương án không AI', /không AI|Không AI/], ['cảnh báo pháp lý', /Cảnh báo pháp lý/], ['chỉ số hiệu quả', /Chỉ số hiệu quả/], ['người duyệt', /duyệt/i]];
+    for (const [label, re] of need) if (!re.test(body)) err(f, `playbook thiếu ${label}`);
+  }
+  if (fm.kind === 'kit') kits.push({ f, id: fm.id, sh: shingles(body) });
+
+  for (const id of fm.promptIds ?? []) if (!promptIds.has(id)) err(f, `promptIds không tồn tại: ${id}`);
+  for (const id of fm.resourceIds ?? []) if (!resourceIds.has(id)) err(f, `resourceIds không tồn tại: ${id}`);
+  for (const id of fm.labIds ?? []) if (!labIds.has(id)) err(f, `labIds không tồn tại: ${id}`);
+  if (fm.sessionId && !sessionIds.has(fm.sessionId)) err(f, `sessionId không tồn tại: ${fm.sessionId}`);
+  checkLegalRefs(f, fm.legalRefs);
+  if (/Nghị định 13\/2023|NĐ 13\/2023/.test(body) && !/(hết hiệu lực|thay thế|thay NĐ)/.test(body)) err(f, 'nhắc NĐ 13/2023 mà không nói đã hết hiệu lực');
+}
+
+for (let i = 0; i < kits.length; i++)
+  for (let j = i + 1; j < kits.length; j++) {
+    const s = jaccard(kits[i].sh, kits[j].sh);
+    if (s > 0.35) err(kits[i].f, `nội dung trùng ${(s * 100).toFixed(0)}% với ${kits[j].f} (kit phải khác nhau thực sự)`);
+  }
+
+// ----- Buổi học -----
+for (const { file, data } of sessions) {
+  const f = rel(file);
+  const total = data.agenda.reduce((s, a) => s + a.minutes, 0);
+  if (total !== 210) err(f, `tổng thời lượng ${total} phút, khung gốc là 210 phút (3 giờ 30)`);
+  for (const id of data.labIds) if (!labIds.has(id)) err(f, `labIds không tồn tại: ${id}`);
+  for (const id of data.lessonIds) if (!lessonIds.has(id)) err(f, `lessonIds không tồn tại: ${id}`);
+  checkLegalRefs(f, data.legalRefs);
+}
+
+// ----- Prompt -----
+for (const { file, data } of prompts) {
+  const f = rel(file);
+  const used = new Set([...data.template.matchAll(/\{\{([a-z_]+)\}\}/g)].map((m) => m[1]));
+  const declared = new Set(data.variables.map((v) => v.name));
+  for (const u of used) if (!declared.has(u)) err(f, `biến {{${u}}} chưa khai báo`);
+  for (const d of declared) if (!used.has(d)) err(f, `biến ${d} khai báo nhưng không dùng`);
+  if (!/không phải kết quả gọi mô hình|minh họa/i.test(data.sampleOutput)) err(f, 'sampleOutput phải ghi rõ là đầu ra minh họa, không phải kết quả gọi mô hình');
+}
+
+// ----- Tài nguyên -----
+for (const { file, data } of resources) {
+  const f = rel(file);
+  const p = path.join(root, 'public', data.localPath);
+  if (!existsSync(p)) err(f, `tệp tải về không tồn tại: public/${data.localPath}`);
+  else if (statSync(p).size < 50) err(f, `tệp tải về gần như rỗng: public/${data.localPath}`);
+}
+
+// ----- Lab -----
+for (const l of labs) for (const s of l.sessionIds) if (!sessionIds.has(s)) err('content/labs/labs.json', `${l.id} trỏ buổi không tồn tại ${s}`);
+
+if (warnings.length) console.warn('Cảnh báo:\n  ' + warnings.join('\n  '));
+if (errors.length) {
+  console.error(`validate-content: ${errors.length} lỗi\n  ` + errors.join('\n  '));
+  process.exit(1);
+}
+console.log(`validate-content OK: ${lessonFiles.length} bài, ${sessions.length} buổi, ${prompts.length} prompt, ${resources.length} tài nguyên, ${labs.length} lab, ${legal.length} văn bản`);

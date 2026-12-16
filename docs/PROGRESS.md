@@ -10,3 +10,4 @@
 
 ## Nhật ký
 - 2026-12-16 M0: discovery, kho pháp quy 29 bản ghi, ma trận 250 yêu cầu. Xem `docs/milestones/M0.md`.
+- 2026-12-16 M1: nền tảng Astro, schema, validator, tìm kiếm, lưu cục bộ, PII, rubric, 8 buổi nhập từ kịch bản, M04 + L04 + p-r02. 26 unit + 30 E2E pass. Xem docs/milestones/M1.md.

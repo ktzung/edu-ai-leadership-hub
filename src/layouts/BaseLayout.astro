@@ -1,0 +1,121 @@
+---
+import '../styles/global.css';
+import { u } from '../lib/url';
+
+interface Crumb { label: string; href?: string }
+interface Props {
+  title: string;
+  description?: string;
+  breadcrumb?: Crumb[];
+  section?: string;
+}
+const { title, description = 'Hệ sinh thái bồi dưỡng chuyển đổi số và AI cho cán bộ quản lý, giáo viên các cấp học.', breadcrumb = [], section = '' } = Astro.props;
+
+const NAV = [
+  { key: 'academy', label: 'Management Academy', href: '/academy', hint: '8 buổi, nghiệp vụ quản trị' },
+  { key: 'management', label: 'Nghiệp vụ', href: '/management', hint: '20 việc quản trị thực tế' },
+  { key: 'teaching', label: 'Teaching Studio', href: '/teaching', hint: 'bài dạy theo cấp, môn' },
+  { key: 'leadership', label: 'Leadership Academy', href: '/leadership', hint: 'hướng dẫn, dự giờ, nhân rộng' },
+  { key: 'lab', label: 'AI Lab & Agent Studio', href: '/lab', hint: 'lab, prompt, skill' },
+  { key: 'resources', label: 'Resource Center', href: '/resources', hint: 'tài nguyên, văn bản' },
+  { key: 'portfolio', label: 'Evidence & Portfolio', href: '/portfolio', hint: 'P1–P7, rubric' },
+];
+const pageTitle = title === 'EDU AI Leadership Hub' ? title : `${title} · EDU AI Leadership Hub`;
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <script is:inline>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Bỏ qua, đến nội dung chính</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href={u('/')}>EDU AI Leadership Hub<small>CĐS và AI cho CBQL, GV các cấp · bản tự học</small></a>
+        <form class="search-form" role="search" action={u('/search')} method="get">
+          <label class="sr-only" for="q-top">Tìm kiếm</label>
+          <input id="q-top" type="search" name="q" placeholder="Tìm việc cần làm, có hoặc không dấu" autocomplete="off" />
+          <button class="btn small" type="submit">Tìm</button>
+        </form>
+        <div class="tools no-print" aria-label="Tùy chọn hiển thị">
+          <button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button>
+          <button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button>
+          <button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Không gian chính">
+        <details open>
+          <summary>Menu</summary>
+          <ul>
+            {NAV.map((n) => (
+              <li><a href={u(n.href)} title={n.hint} aria-current={section === n.key ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </details>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      {breadcrumb.length > 0 && (
+        <nav class="breadcrumb" aria-label="Vị trí trang">
+          <ol>
+            <li><a href={u('/')}>Trang chủ</a></li>
+            {breadcrumb.map((c, i) => (
+              <li>{c.href && i < breadcrumb.length - 1 ? <a href={u(c.href)}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="inner">
+        <p>Bản tự học chạy tĩnh. Tiến độ và ghi chú chỉ lưu trong trình duyệt của bạn. Dữ liệu trong ví dụ, lab và tài nguyên là hư cấu (Trường Minh Họa, mã HS_DEMO).</p>
+        <p>Website không đại diện cơ quan quản lý giáo dục và không cấp chứng nhận. Huy hiệu trên trang là tự đánh giá tham chiếu. Trích dẫn pháp lý ghi rõ mức kiểm và trạng thái duyệt.</p>
+        <p><a href={u('/help')}>Trợ giúp, quyền riêng tư và chế độ ngoại tuyến</a> · <a href={u('/legal')}>Kho văn bản</a> · <a href={u('/admin/content')}>Trạng thái học liệu</a></p>
+      </div>
+    </footer>
+    <script>
+      const KEY = 'edu-ai-hub:prefs';
+      const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
+      const write = (p: Record<string, unknown>) => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* bộ nhớ bị chặn */ } };
+      const root = document.documentElement;
+      const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const sync = () => {
+        const dark = root.dataset.theme === 'dark';
+        if (toggle) { toggle.setAttribute('aria-pressed', String(dark)); toggle.textContent = dark ? 'Nền sáng' : 'Nền tối'; }
+      };
+      sync();
+      toggle?.addEventListener('click', () => {
+        const p = read();
+        p.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = p.theme as string;
+        write(p);
+        sync();
+      });
+      document.querySelectorAll<HTMLButtonElement>('[data-fs]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const p = read();
+          const cur = typeof p.fs === 'number' ? p.fs : 1;
+          const next = Math.min(1.4, Math.max(0.875, Math.round((cur + Number(b.dataset.fs) * 0.125) * 1000) / 1000));
+          p.fs = next;
+          root.style.setProperty('--fs', `${next}rem`);
+          write(p);
+        }),
+      );
+      // Menu trên màn hình nhỏ mặc định đóng.
+      const det = document.querySelector<HTMLDetailsElement>('.nav details');
+      if (det && window.matchMedia('(max-width: 760px)').matches) det.open = false;
+    </script>
+  </body>
+</html>

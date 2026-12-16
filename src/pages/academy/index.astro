@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badges from '../../components/Badges.astro';
+import { u } from '../../lib/url';
+const sessions = (await getCollection('sessions')).sort((a, b) => a.data.order - b.data.order);
+const PRODUCTS: Record<string, string> = {
+  P1: 'Tự đánh giá chuyển đổi số + kênh kết nối phụ huynh',
+  P2: 'Ma trận RACI + quy tắc văn hóa số + quick win 30 ngày',
+  P3: 'Kanban + biểu mẫu + báo cáo + SOP + KPI trước/sau',
+  P4: 'Tệp dữ liệu sạch + ma trận quyền + quy chế dự thảo + checklist sự cố',
+  P5: '10 prompt có ví dụ tốt/xấu + sổ tay pháp quy có nguồn',
+  P6: 'Dashboard có mẫu số + AI Skill có stress test',
+  P7: 'Đề án 2026–2030 (gồm phiếu dự giờ và lộ trình Buổi 7)',
+};
+---
+<BaseLayout title="Management Academy – 8 buổi" section="academy" breadcrumb={[{ label: 'Management Academy' }]}>
+  <Badges sourceTag="GỐC" />
+  <h1>Management Academy: 4 ngày, 8 buổi, 32 tiết</h1>
+  <p class="lead">Khung kế thừa kịch bản gốc: 08:00–11:30 và 13:30–17:00, mỗi buổi 210 phút có nghỉ giải lao. Mỗi buổi có hoạt động giảng viên, học viên, bài tập phân hóa 4 cấp học và một sản phẩm portfolio.</p>
+  <div class="note" role="note">
+    <p><span class="badge hieu-chinh">HIỆU CHỈNH</span> Tỷ lệ 35% lý thuyết, 20% thảo luận, 45% thực hành là mục tiêu thiết kế, cần đo trên lớp thật. Thời lượng ghi theo giờ đồng hồ, không tự quy đổi sang chuẩn tiết khác.</p>
+  </div>
+  <div class="grid">
+    {sessions.map((s) => (
+      <section class="card">
+        <p class="meta">Ngày {s.data.day} · {s.data.slot === 'sang' ? 'Sáng' : 'Chiều'} {s.data.timeRange} · {s.data.module}</p>
+        <h2 style="font-size:1.15rem"><a href={u(`/academy/session/${s.data.id}`)}>Buổi {s.data.order}: {s.data.title}</a></h2>
+        <p>{s.data.focus}</p>
+        <p class="meta">Sản phẩm {s.data.portfolioId}: {s.data.product}</p>
+        <p class="meta">Slide: {s.data.slides}</p>
+      </section>
+    ))}
+  </div>
+  <h2>Bảy nhóm sản phẩm và cách đánh giá</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Mã</th><th scope="col">Sản phẩm</th><th scope="col">Buổi</th></tr></thead>
+    <tbody>{Object.entries(PRODUCTS).map(([k, v]) => (<tr><td><a href={u(`/portfolio#${k}`)}>{k}</a></td><td>{v}</td><td>{sessions.filter((s) => s.data.portfolioId === k).map((s) => `Buổi ${s.data.order}`).join(', ')}</td></tr>))}</tbody>
+  </table></div>
+  <p>Điểm khóa học = 40% quá trình (P1–P6) + 60% đề án cuối khóa (P7). Xem cách tính minh bạch tại <a href={u('/portfolio')}>Evidence &amp; Portfolio</a>.</p>
+</BaseLayout>

@@ -1,0 +1,156 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { u, ROLE_LABEL, lessonPath } from '../lib/url';
+
+const sessions = (await getCollection('sessions')).sort((a, b) => a.data.order - b.data.order);
+const lessons = await getCollection('lessons');
+const labs = await getCollection('labs');
+const tasks = await getCollection('tasks');
+
+// Dữ liệu gợi ý: chỉ trỏ tới nội dung đã có trang. Sắp xếp theo nhu cầu, không khóa học liệu.
+const recItems = [
+  ...lessons.map((l) => ({ id: l.data.id, title: l.data.title, url: u(lessonPath(l.data)), kind: l.data.kind, levels: l.data.levels, roles: l.data.roles, prof: l.data.proficiency, minutes: l.data.durationMinutes, words: [...l.data.keywords, l.data.title, l.data.summary].join(' ') })),
+  ...sessions.map((s) => ({ id: s.data.id, title: `Buổi ${s.data.order}: ${s.data.title}`, url: u(`/academy/session/${s.data.id}`), kind: 'session', levels: ['MN', 'TH', 'THCS', 'THPT'], roles: ['HT', 'PHT', 'TTCM', 'CV'], prof: 'co-ban', minutes: 210, words: `${s.data.title} ${s.data.focus} ${s.data.product}` })),
+  ...labs.filter((l) => l.data.status === 'ready').map((l) => ({ id: l.data.id, title: `Lab ${l.data.id}: ${l.data.title}`, url: u(`/lab/${l.data.id}`), kind: 'lab', levels: ['MN', 'TH', 'THCS', 'THPT'], roles: ['HT', 'PHT', 'TTCM', 'GV'], prof: 'co-ban', minutes: 20, words: `${l.data.title} ${l.data.purpose}` })),
+];
+const SPACES = [
+  { href: '/academy', title: 'Management Academy', text: '8 buổi theo kịch bản 4 ngày, mỗi buổi có biến thể 4 cấp học, lab và sản phẩm P1–P7.' },
+  { href: '/management', title: 'Thư viện nghiệp vụ', text: '20 việc quản trị thực tế: SOP, biểu mẫu, prompt, dữ liệu giả, chỉ số hiệu quả.' },
+  { href: '/teaching', title: 'Teaching Studio', text: 'Bài dạy theo cấp → lớp → môn, có 4C, mô phỏng, phiếu in và hướng dẫn tập huấn.' },
+  { href: '/leadership', title: 'Leadership Academy', text: 'Hướng dẫn lại giáo viên 15/45/90 phút, phiếu dự giờ theo minh chứng, pilot 30–60–90 ngày.' },
+  { href: '/lab', title: 'AI Lab & Agent Studio', text: 'Lab chạy trên trình duyệt với dữ liệu giả, thư viện prompt có chặn dữ liệu nhận dạng.' },
+  { href: '/resources', title: 'Resource Center', text: 'Tài nguyên tải được, kho văn bản có mức kiểm và cảnh báo hiệu lực, từ điển thuật ngữ.' },
+  { href: '/portfolio', title: 'Evidence & Portfolio', text: 'Checklist P1–P7, lưu minh chứng, rubric minh bạch 40% quá trình + 60% đề án.' },
+];
+---
+<BaseLayout title="EDU AI Leadership Hub">
+  <h1>Làm tốt việc quản trị bằng công nghệ số và AI, rồi hướng dẫn được giáo viên</h1>
+  <p class="lead">Kết quả cần đạt là giảm tải thực chất, dạy học tốt hơn và an toàn cho học sinh, không phải số công cụ hay số lần dùng AI. Mỗi bài trả lời năm câu: hiểu gì, làm gì, kiểm chứng thế nào, hướng dẫn GV ra sao, chứng minh hiệu quả bằng gì.</p>
+
+  <section class="card no-print" aria-labelledby="chooser-h" id="chooser">
+    <h2 id="chooser-h">Bạn đang cần gì?</h2>
+    <p class="hint">Chọn để nhận gợi ý. Có thể bỏ qua hoặc đổi bất cứ lúc nào; lựa chọn chỉ lưu trên trình duyệt này và không khóa học liệu nào.</p>
+    <form id="profile-form" data-all={u('/academy')}>
+      <div class="field-row">
+        <div class="field"><label for="p-level">Cấp học</label>
+          <select id="p-level" name="level"><option value="">Chưa chọn</option><option value="MN">Mầm non</option><option value="TH">Tiểu học</option><option value="THCS">THCS</option><option value="THPT">THPT</option></select></div>
+        <div class="field"><label for="p-role">Vai trò</label>
+          <select id="p-role" name="role"><option value="">Chưa chọn</option>{Object.entries(ROLE_LABEL).map(([k, v]) => <option value={k}>{v}</option>)}</select></div>
+        <div class="field"><label for="p-prof">Khả năng hiện tại</label>
+          <select id="p-prof" name="proficiency"><option value="">Chưa chọn</option><option value="co-ban">Cơ bản – cần làm ngay</option><option value="thanh-thao">Thành thạo – cần tra cứu</option><option value="nang-cao">Nâng cao – cần triển khai</option></select></div>
+        <div class="field"><label for="p-min">Quỹ thời gian</label>
+          <select id="p-min" name="minutes"><option value="">Chưa chọn</option><option value="15">15 phút</option><option value="45">45 phút</option><option value="90">90 phút</option><option value="210">Cả buổi</option></select></div>
+      </div>
+      <div class="field"><label for="p-goal">Việc bạn muốn giải quyết <span class="hint">(ví dụ: giảm báo cáo tuần lặp)</span></label>
+        <input id="p-goal" type="text" name="goal" autocomplete="off" /></div>
+      <div class="toolbar">
+        <button class="btn" type="submit">Gợi ý cho tôi</button>
+        <button class="btn secondary" type="button" data-skip>Bỏ qua, xem tất cả</button>
+        <button class="btn secondary" type="button" data-clear-profile>Xóa lựa chọn</button>
+      </div>
+    </form>
+    <div id="recs" aria-live="polite"></div>
+  </section>
+  <script type="application/json" id="rec-data" set:html={JSON.stringify(recItems).replace(/</g, '\\u003c')} />
+  <script type="application/json" id="task-data" set:html={JSON.stringify(tasks.map((t) => ({ id: t.data.id, name: t.data.name, problem: t.data.problem, keywords: t.data.keywords, url: u(`/management#${t.data.id}`) }))).replace(/</g, '\\u003c')} />
+
+  <section aria-labelledby="flow-h">
+    <h2 id="flow-h">Cách học trong Hub</h2>
+    <p>Chọn vai trò → tìm công việc → hiểu bản chất → xem làm mẫu → tự thực hành → kiểm tra → lưu minh chứng → hướng dẫn lại → đo hiệu quả.</p>
+    <div class="grid">
+      <div class="card"><h3>Người mới: làm ngay</h3><p>Mở một bài, làm theo mục <em>Cầm tay chỉ việc</em> và lab trên trình duyệt. Không cần cài đặt.</p><p><a href={u('/management/M04')}>Bắt đầu với: Báo cáo tuần không nhập lại</a></p></div>
+      <div class="card"><h3>Người đã thành thạo: tra cứu, triển khai</h3><p>Tìm theo việc hoặc mã bài, tải SOP và dữ liệu mẫu, dùng kịch bản hướng dẫn lại cho tổ.</p><p><a href={u('/search')}>Tìm kiếm</a> · <a href={u('/resources')}>Tài nguyên</a> · <a href={u('/legal')}>Văn bản</a></p></div>
+      <div class="card" id="continue"><h3>Tiếp tục học</h3><p class="hint" data-continue>Chưa có bài nào đánh dấu. Tiến độ lưu trên trình duyệt này.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="spaces-h">
+    <h2 id="spaces-h">Không gian học</h2>
+    <div class="grid">
+      {SPACES.map((s) => (<div class="card"><h3><a href={u(s.href)}>{s.title}</a></h3><p>{s.text}</p></div>))}
+    </div>
+  </section>
+
+  <section aria-labelledby="days-h">
+    <h2 id="days-h">Khung 4 ngày, 8 buổi</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Buổi</th><th scope="col">Ngày</th><th scope="col">Trọng tâm</th><th scope="col">Sản phẩm</th></tr></thead>
+      <tbody>{sessions.map((s) => (<tr><td><a href={u(`/academy/session/${s.data.id}`)}>Buổi {s.data.order}</a></td><td>Ngày {s.data.day}, {s.data.slot === 'sang' ? 'sáng' : 'chiều'}</td><td>{s.data.title}</td><td>{s.data.portfolioId}</td></tr>))}</tbody>
+    </table></div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { load, update } from '../lib/storage';
+  import { tokens } from '../lib/normalize';
+  type Item = { id: string; title: string; url: string; kind: string; levels: string[]; roles: string[]; prof: string; minutes: number; words: string };
+  type Task = { id: string; name: string; problem: string; keywords: string[]; url: string };
+  const items = JSON.parse(document.getElementById('rec-data')!.textContent!) as Item[];
+  const tasks = JSON.parse(document.getElementById('task-data')!.textContent!) as Task[];
+  const form = document.querySelector<HTMLFormElement>('#profile-form')!;
+  const out = document.querySelector<HTMLElement>('#recs')!;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const fields = ['level', 'role', 'proficiency', 'minutes', 'goal'] as const;
+
+  function score(it: { words: string; levels?: string[]; roles?: string[]; minutes?: number; prof?: string }, p: Record<string, string>) {
+    const goal = tokens(p.goal ?? '');
+    const w = tokens(it.words).join(' ');
+    let s = 0;
+    for (const t of goal) if (w.includes(t)) s += 3;
+    if (p.level && it.levels?.includes(p.level)) s += 1;
+    if (p.role && it.roles?.includes(p.role)) s += 1;
+    if (p.minutes && it.minutes && it.minutes <= Number(p.minutes)) s += 1;
+    if (p.proficiency && it.prof === p.proficiency) s += 0.5;
+    return s;
+  }
+  function recommend(p: Record<string, string>) {
+    const ranked = items.map((it) => ({ it, s: score(it, p) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 5);
+    const goalTasks = p.goal ? tasks.map((t) => ({ t, s: score({ words: `${t.name} ${t.problem} ${t.keywords.join(' ')}` }, { goal: p.goal }) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 3) : [];
+    if (!ranked.length && !goalTasks.length) {
+      out.innerHTML = '<p class="empty">Chưa có gợi ý khớp. Thử mô tả việc bằng từ khác (ví dụ "báo cáo", "phân quyền", "kế hoạch năm học"), hoặc <a href="' + form.dataset.all + '">xem toàn bộ khung 8 buổi</a>.</p>';
+      return;
+    }
+    let html = '<h3>Gợi ý cho bạn</h3><ol>';
+    html += ranked.map(({ it }) => `<li><a href="${it.url}">${esc(it.title)}</a></li>`).join('');
+    html += '</ol>';
+    if (goalTasks.length) html += '<p><strong>Nghiệp vụ liên quan:</strong> ' + goalTasks.map(({ t }) => `<a href="${t.url}">${t.id} ${esc(t.name)}</a> (${esc(t.problem)})`).join(' · ') + '</p>';
+    html += '<p class="hint">Gợi ý chỉ để bắt đầu; mọi bài đều mở được.</p>';
+    out.innerHTML = html;
+  }
+  const s = load();
+  for (const f of fields) {
+    const el = form.elements.namedItem(f) as HTMLInputElement | HTMLSelectElement;
+    const v = (s.profile as Record<string, unknown>)[f];
+    if (el && v !== undefined) el.value = String(v);
+  }
+  if (Object.keys(s.profile).length && !s.profile.skipped) recommend(s.profile as Record<string, string>);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const p: Record<string, string> = {};
+    for (const f of fields) {
+      const v = (form.elements.namedItem(f) as HTMLInputElement).value.trim();
+      if (v) p[f] = v;
+    }
+    update((st) => { st.profile = { ...(p as object), minutes: p.minutes ? Number(p.minutes) : undefined, skipped: false } as typeof st.profile; });
+    recommend(p);
+  });
+  form.querySelector('[data-skip]')!.addEventListener('click', () => {
+    update((st) => { st.profile = { ...st.profile, skipped: true }; });
+    out.innerHTML = '<p>Đã bỏ qua khảo sát. Xem <a href="#spaces-h">các không gian học</a> hoặc <a href="#days-h">khung 8 buổi</a> bên dưới.</p>';
+  });
+  form.querySelector('[data-clear-profile]')!.addEventListener('click', () => {
+    update((st) => { st.profile = {}; });
+    form.reset();
+    out.innerHTML = '<p class="hint">Đã xóa lựa chọn.</p>';
+  });
+  // Tiếp tục học
+  const done = Object.entries(s.progress).filter(([, v]) => v.done).sort((a, b) => b[1].at.localeCompare(a[1].at));
+  const cont = document.querySelector<HTMLElement>('[data-continue]')!;
+  const byId = new Map(items.map((i) => [i.id, i]));
+  const marked = s.bookmarks.map((b) => byId.get(b)).filter(Boolean) as Item[];
+  if (done.length || marked.length) {
+    cont.innerHTML = `Đã học xong ${done.length} bài.` +
+      (marked.length ? ' Đã lưu: ' + marked.map((m) => `<a href="${m.url}">${esc(m.title)}</a>`).join(', ') + '.' : '');
+  }
+</script>

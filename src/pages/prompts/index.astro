@@ -1,0 +1,112 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badges from '../../components/Badges.astro';
+import { ROLE_LABEL } from '../../lib/url';
+const prompts = (await getCollection('prompts')).sort((a, b) => a.data.id.localeCompare(b.data.id));
+---
+<BaseLayout title="Thư viện prompt" section="lab" breadcrumb={[{ label: 'AI Lab', href: '/lab' }, { label: 'Thư viện prompt' }]}>
+  <h1>Thư viện prompt</h1>
+  <p class="lead">Mỗi prompt có biến nhập rõ ràng, dữ liệu giả, đầu ra mẫu, cách kiểm chứng và rào chắn. Trình điền biến chạy trên trình duyệt: không gửi dữ liệu đi đâu và không gọi mô hình AI. Bạn tự sao chép sang công cụ được trường cho phép.</p>
+  <p class="note" role="note">Trước khi sao chép, Hub kiểm tra số điện thoại, email, dãy số giống CCCD (chặn) và họ tên người (cảnh báo, chỉ cho qua khi bạn xác nhận là dữ liệu giả lập). Lớp chặn này hỗ trợ bạn, không thay việc tự rà soát.</p>
+  <p><strong>{prompts.length}</strong> prompt đã có. Mục tiêu bàn giao: 10 prompt lõi và ít nhất một prompt cho mỗi nghiệp vụ M01–M20.</p>
+
+  {prompts.map((p) => {
+    const d = p.data;
+    return (
+      <article class="card prompt" id={d.id} data-prompt={d.id} style="margin-bottom:1.5rem">
+        <Badges sourceTag={d.sourceTag} reviewStatus={d.reviewStatus} levels={d.levels} extra={[d.id, `v${d.version}`]} />
+        <h2 style="margin-top:.2rem">{d.title}</h2>
+        <p>{d.problem}</p>
+        <p class="meta">Dành cho: {d.audience.map((r) => ROLE_LABEL[r]).join(', ')} · Liên quan: {d.related.join(', ')}</p>
+        <form data-filler novalidate>
+          <h3>Điền biến</h3>
+          {d.variables.map((v) => (
+            <div class="field">
+              <label for={`${d.id}-${v.name}`}>{v.label}{v.required ? ' (bắt buộc)' : ''}</label>
+              {v.multiline
+                ? <textarea id={`${d.id}-${v.name}`} name={v.name} data-example={v.example} rows="6"></textarea>
+                : <input id={`${d.id}-${v.name}`} name={v.name} type="text" data-example={v.example} />}
+              <span class="hint">Ví dụ: {v.example.split('\n')[0]}{v.example.includes('\n') ? ' …' : ''}</span>
+            </div>
+          ))}
+          <div class="toolbar">
+            <button class="btn secondary" type="button" data-fill-example>Điền ví dụ giả lập</button>
+            <button class="btn secondary" type="reset">Xóa</button>
+          </div>
+          <h3>Câu lệnh hoàn chỉnh</h3>
+          <label class="sr-only" for={`${d.id}-out`}>Câu lệnh hoàn chỉnh</label>
+          <textarea id={`${d.id}-out`} data-out rows="12" readonly></textarea>
+          <div data-gate aria-live="polite"></div>
+          <label class="opt" style="font-weight:400"><input type="checkbox" data-confirm /> Tôi xác nhận tên người (nếu có) trong câu lệnh là dữ liệu giả lập</label>
+          <div class="toolbar">
+            <button class="btn" type="button" data-copy>Sao chép</button>
+            <button class="btn secondary" type="button" data-download>Tải Markdown</button>
+          </div>
+          <p data-status class="hint" aria-live="polite"></p>
+        </form>
+        <details>
+          <summary>Đầu ra mẫu, cách kiểm chứng, rào chắn</summary>
+          <h3>Đầu vào mẫu</h3><p>{d.sampleInput}</p>
+          <h3>Đầu ra mẫu</h3><pre>{d.sampleOutput}</pre>
+          <h3>Kiểm chứng kết quả</h3><ul>{d.verify.map((x) => <li>{x}</li>)}</ul>
+          <h3>Rào chắn</h3><ul>{d.safeguards.map((x) => <li>{x}</li>)}</ul>
+        </details>
+        <script type="application/json" data-meta set:html={JSON.stringify({ id: d.id, title: d.title, version: d.version, template: d.template, verify: d.verify, safeguards: d.safeguards, required: d.variables.filter((v) => v.required).map((v) => v.name) }).replace(/</g, '\\u003c')} />
+      </article>
+    );
+  })}
+</BaseLayout>
+
+<script>
+  import { gate } from '../../lib/pii';
+  document.querySelectorAll<HTMLElement>('[data-prompt]').forEach((card) => {
+    const form = card.querySelector<HTMLFormElement>('[data-filler]')!;
+    const out = form.querySelector<HTMLTextAreaElement>('[data-out]')!;
+    const gateBox = form.querySelector<HTMLElement>('[data-gate]')!;
+    const confirm = form.querySelector<HTMLInputElement>('[data-confirm]')!;
+    const copy = form.querySelector<HTMLButtonElement>('[data-copy]')!;
+    const dl = form.querySelector<HTMLButtonElement>('[data-download]')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const meta = JSON.parse(card.querySelector('[data-meta]')!.textContent!) as { id: string; title: string; version: string; template: string; verify: string[]; safeguards: string[]; required: string[] };
+    const tpl = meta.template;
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    const values = () => Object.fromEntries([...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[name]')].map((el) => [el.name, el.value.trim()]));
+    const fill = () => tpl.replace(/\{\{([a-z_]+)\}\}/g, (_, k) => values()[k] || `[${k}]`);
+    let allowed = false;
+    function refresh() {
+      const text = fill();
+      out.value = text;
+      const missing = meta.required.filter((k) => !values()[k]);
+      const g = gate(text, confirm.checked);
+      allowed = g.allowed && missing.length === 0;
+      const findings = g.findings.length ? `<ul>${g.findings.map((f) => `<li>${esc(f.label)}: “${esc(f.match)}”${f.blocking ? ' – <strong>phải xóa</strong>' : ''}</li>`).join('')}</ul>` : '';
+      if (missing.length) gateBox.innerHTML = `<p class="note">Còn thiếu biến bắt buộc: ${missing.join(', ')}.</p>`;
+      else gateBox.innerHTML = `<div class="${g.allowed ? 'ok-box' : 'warn'}"><p><strong>${g.allowed ? 'Có thể sao chép.' : 'Chưa sao chép được.'}</strong> ${esc(g.reason)}</p>${findings}</div>`;
+      copy.setAttribute('aria-disabled', String(!allowed));
+      dl.setAttribute('aria-disabled', String(!allowed));
+    }
+    form.addEventListener('input', refresh);
+    confirm.addEventListener('change', refresh);
+    form.addEventListener('reset', () => setTimeout(refresh));
+    form.querySelector('[data-fill-example]')!.addEventListener('click', () => {
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[name]').forEach((el) => { el.value = el.dataset.example ?? ''; });
+      refresh();
+    });
+    copy.addEventListener('click', async () => {
+      if (!allowed) { status.textContent = 'Chưa sao chép: xử lý các mục được nêu ở trên trước.'; return; }
+      try { await navigator.clipboard.writeText(out.value); status.textContent = 'Đã sao chép câu lệnh. Dán vào công cụ AI được trường cho phép.'; }
+      catch { out.select(); status.textContent = 'Trình duyệt chặn sao chép tự động. Câu lệnh đã được chọn, bấm Ctrl+C (Cmd+C).'; }
+    });
+    dl.addEventListener('click', () => {
+      if (!allowed) { status.textContent = 'Chưa tải được: xử lý các mục được nêu ở trên trước.'; return; }
+      const md = `# ${meta.title}\n\nMã: ${meta.id} · phiên bản ${meta.version}\n\n## Câu lệnh\n\n\`\`\`text\n${out.value}\n\`\`\`\n\n## Kiểm chứng kết quả\n\n${meta.verify.map((v) => `- ${v}`).join('\n')}\n\n## Rào chắn\n\n${meta.safeguards.map((v) => `- ${v}`).join('\n')}\n`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }));
+      a.download = `${meta.id}.md`;
+      document.body.append(a); a.click(); a.remove();
+      status.textContent = `Đã tải ${meta.id}.md.`;
+    });
+    refresh();
+  });
+</script>

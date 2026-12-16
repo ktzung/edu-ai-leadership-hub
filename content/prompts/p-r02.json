@@ -1,0 +1,32 @@
+{
+  "id": "p-r02",
+  "title": "Tổng hợp báo cáo tuần của các tổ, chỉ ra số thiếu và mẫu số",
+  "problem": "PHT cần một bản nháp nhận xét từ bảng báo cáo tuần mà không để AI suy diễn số của tổ chưa nộp hay tự xếp loại giáo viên.",
+  "audience": ["PHT", "HT", "TTCM"],
+  "levels": ["MN", "TH", "THCS", "THPT"],
+  "related": ["M04", "pb-m04-bao-cao-tuan", "L04"],
+  "template": "Bạn là trợ lý của phó hiệu trưởng phụ trách chuyên môn.\nBối cảnh: báo cáo tuần {{tuan}} của {{truong}}, gồm các tổ: {{danh_sach_to}}. Một số tổ có thể chưa nộp.\nNhiệm vụ: từ bảng dữ liệu bên dưới, tính tỷ lệ nộp (số tổ đã nộp / tổng số tổ) và tỷ lệ hoàn thành (tổng hoàn thành / tổng kế hoạch, chỉ trên các tổ đã nộp). Liệt kê tổ chưa nộp và dòng có số hoàn thành lớn hơn kế hoạch.\nRàng buộc: không suy diễn số của tổ chưa nộp, không coi tổ chưa nộp là 0, không xếp loại giáo viên hay tổ, không gửi thông báo. Nếu dữ liệu mâu thuẫn hoặc thiếu cột, hỏi lại thay vì đoán.\nĐịnh dạng: (1) bảng chỉ số có công thức và mẫu số; (2) nhận xét nháp khoảng 100 từ; (3) 3 việc ưu tiên, mỗi việc ghi vai trò phụ trách; (4) danh sách số liệu cần người duyệt xác thực. Ghi \"BẢN NHÁP – chưa duyệt\" ở dòng đầu.\n\nBảng dữ liệu:\n{{bang_du_lieu}}",
+  "variables": [
+    { "name": "tuan", "label": "Tuần", "example": "T15", "required": true },
+    { "name": "truong", "label": "Tên trường (giả lập khi luyện tập)", "example": "Trường Minh Họa", "required": true },
+    { "name": "danh_sach_to", "label": "Danh sách tổ", "example": "A, B, C, D, E", "required": true },
+    { "name": "bang_du_lieu", "label": "Bảng dữ liệu (không chứa tên người)", "example": "Tổ | Kế hoạch | Hoàn thành | Trạng thái\nA | 12 | 10 | Đã nộp\nB | 8 | 8 | Đã nộp\nC | 10 | 7 | Đã nộp\nD | 6 | 6 | Đã nộp\nE | — | — | Chưa nộp", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Tuần T15, Trường Minh Họa, tổ A–E; bảng dữ liệu như ví dụ (E chưa nộp).",
+  "sampleOutput": "BẢN NHÁP – chưa duyệt\n(1) Tỷ lệ nộp = 4/5 = 80%. Tỷ lệ hoàn thành = 31/36 = 86,1% (trên 4 tổ đã nộp). Không có dòng hoàn thành > kế hoạch.\n(2) Tuần T15, bốn tổ đã nộp đúng hạn; tổ E chưa có báo cáo nên chưa tính vào tỷ lệ hoàn thành. Tổ B và D hoàn thành đủ kế hoạch. Tổ A còn 2 việc và tổ C còn 3 việc chưa hoàn thành, cần trao đổi nguyên nhân trước khi lập kế hoạch tuần sau...\n(3) Nhắc tổ E bổ sung báo cáo (PHT); trao đổi 5 việc chưa hoàn thành với tổ A, C (tổ trưởng A, C); rà kế hoạch tuần sau cho phù hợp (PHT).\n(4) Cần xác thực: số liệu tổ A, C; lý do tổ E chưa nộp.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tự tính lại 31/36 và 4/5 bằng bảng tính; nếu AI ra số khác, không dùng bản nháp",
+    "Kiểm tra AI không tự điền số cho tổ chưa nộp",
+    "Đọc nhận xét: không có câu xếp loại giáo viên hay tổ",
+    "Dòng đầu có nhãn BẢN NHÁP"
+  ],
+  "safeguards": [
+    "Chỉ dán bảng số liệu tổng hợp; không dán tên giáo viên, học sinh, số điện thoại",
+    "Không yêu cầu AI gửi thông báo hay đăng nhóm",
+    "Người duyệt đọc lại trước khi phát hành"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

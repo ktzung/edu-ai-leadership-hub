@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { u } from '../../lib/url';
+const tasks = (await getCollection('tasks')).sort((a, b) => a.data.id.localeCompare(b.data.id));
+const playbooks = (await getCollection('lessons')).filter((l) => l.data.kind === 'playbook');
+const ready = new Map(playbooks.map((p) => [p.data.code, p]));
+---
+<BaseLayout title="Thư viện nghiệp vụ quản trị" section="management" breadcrumb={[{ label: 'Nghiệp vụ' }]}>
+  <h1>Thư viện nghiệp vụ quản trị</h1>
+  <p class="lead">Tổ chức theo công việc, không theo logo công cụ. Mỗi playbook có SOP, biểu mẫu, prompt, dữ liệu giả, kết quả mẫu, người duyệt, cảnh báo pháp lý, chỉ số hiệu quả và phương án không dùng AI.</p>
+  <p><strong>{ready.size}/20</strong> playbook đã có bài đầy đủ. Các nghiệp vụ còn lại hiển thị tình huống và đầu ra cần đạt để bạn biết phạm vi.</p>
+  <form class="card no-print" id="task-filter" role="search">
+    <div class="field-row">
+      <div class="field"><label for="tf-q">Lọc theo việc</label><input id="tf-q" type="search" placeholder="ví dụ: bao cao, phan quyen" /></div>
+      <div class="field"><label for="tf-ready">Trạng thái</label><select id="tf-ready"><option value="">Tất cả</option><option value="ready">Đã có playbook</option><option value="todo">Chưa có playbook</option></select></div>
+      <div class="field" style="flex:0 0 auto"><button class="btn secondary" type="reset">Xóa lọc</button></div>
+    </div>
+  </form>
+  <p id="tf-count" aria-live="polite" class="hint"></p>
+  <div class="table-wrap"><table id="task-table">
+    <thead><tr><th scope="col">Mã</th><th scope="col">Nghiệp vụ</th><th scope="col">Tình huống cần giải quyết</th><th scope="col">Đầu ra và tín hiệu thành công</th><th scope="col">Bài</th></tr></thead>
+    <tbody>
+      {tasks.map((t) => {
+        const p = ready.get(t.data.id);
+        return (
+          <tr id={t.data.id} data-ready={p ? 'ready' : 'todo'} data-text={`${t.data.id} ${t.data.name} ${t.data.problem} ${t.data.output} ${t.data.keywords.join(' ')}`}>
+            <td>{t.data.id}</td><td>{t.data.name}</td><td>{t.data.problem}</td><td>{t.data.output}</td>
+            <td>{p ? <a href={u(`/management/${t.data.id}`)}>{p.data.title}</a> : <span class="badge muted">Đang biên soạn</span>}</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table></div>
+  <p id="tf-empty" class="empty" hidden>Không có nghiệp vụ khớp bộ lọc. Bấm "Xóa lọc" để xem lại tất cả.</p>
+</BaseLayout>
+
+<script>
+  import { fold } from '../../lib/normalize';
+  const form = document.querySelector<HTMLFormElement>('#task-filter')!;
+  const q = form.querySelector<HTMLInputElement>('#tf-q')!;
+  const st = form.querySelector<HTMLSelectElement>('#tf-ready')!;
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>('#task-table tbody tr')];
+  const count = document.querySelector<HTMLElement>('#tf-count')!;
+  const empty = document.querySelector<HTMLElement>('#tf-empty')!;
+  const apply = () => {
+    const words = fold(q.value).split(' ').filter(Boolean);
+    let n = 0;
+    for (const r of rows) {
+      const text = fold(r.dataset.text ?? '');
+      const show = words.every((w) => text.includes(w)) && (!st.value || r.dataset.ready === st.value);
+      r.hidden = !show;
+      if (show) n++;
+    }
+    count.textContent = `Hiển thị ${n}/${rows.length} nghiệp vụ.`;
+    empty.hidden = n > 0;
+  };
+  q.addEventListener('input', apply);
+  st.addEventListener('change', apply);
+  form.addEventListener('reset', () => setTimeout(apply));
+  apply();
+</script>

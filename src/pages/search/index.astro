@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { u } from '../../lib/url';
+const TYPES: Record<string, string> = { '': 'Tất cả', session: 'Buổi học', playbook: 'Playbook nghiệp vụ', task: 'Nghiệp vụ (chưa có playbook)', kit: 'Lesson kit', prompt: 'Prompt', lab: 'Lab', resource: 'Tài nguyên', legal: 'Văn bản', catalog: 'Danh mục môn', glossary: 'Thuật ngữ' };
+---
+<BaseLayout title="Tìm kiếm" breadcrumb={[{ label: 'Tìm kiếm' }]}>
+  <h1>Tìm kiếm</h1>
+  <p class="lead">Gõ việc cần làm, mã bài (M04, b3, L04) hoặc số hiệu văn bản. Tìm được cả khi gõ không dấu.</p>
+  <form id="search-page" class="card no-print" data-index={u('/search-index.json')}>
+    <div class="field-row">
+      <div class="field"><label for="q">Từ khóa</label><input id="q" type="search" name="q" autocomplete="off" /></div>
+      <div class="field"><label for="type">Loại</label><select id="type" name="type">{Object.entries(TYPES).map(([k, v]) => <option value={k}>{v}</option>)}</select></div>
+      <div class="field"><label for="level">Cấp học</label><select id="level" name="level"><option value="">Tất cả</option><option value="MN">Mầm non</option><option value="TH">Tiểu học</option><option value="THCS">THCS</option><option value="THPT">THPT</option></select></div>
+      <div class="field" style="flex:0 0 auto"><button class="btn" type="submit">Tìm</button></div>
+      <div class="field" style="flex:0 0 auto"><button class="btn secondary" type="button" data-reset>Xóa bộ lọc</button></div>
+    </div>
+  </form>
+  <p id="search-status" aria-live="polite"></p>
+  <ol id="search-results" class="results"></ol>
+</BaseLayout>
+
+<script>
+  import { indexDocs, search, type SearchDoc, type IndexedDoc } from '../../lib/search';
+  const TYPE_LABEL: Record<string, string> = { session: 'Buổi học', playbook: 'Playbook', task: 'Nghiệp vụ', kit: 'Lesson kit', prompt: 'Prompt', lab: 'Lab', resource: 'Tài nguyên', legal: 'Văn bản', catalog: 'Danh mục môn', glossary: 'Thuật ngữ' };
+  const form = document.querySelector<HTMLFormElement>('#search-page')!;
+  const q = form.querySelector<HTMLInputElement>('#q')!;
+  const type = form.querySelector<HTMLSelectElement>('#type')!;
+  const level = form.querySelector<HTMLSelectElement>('#level')!;
+  const status = document.querySelector<HTMLElement>('#search-status')!;
+  const list = document.querySelector<HTMLOListElement>('#search-results')!;
+  let index: IndexedDoc[] | null = null;
+  const params = new URLSearchParams(location.search);
+  q.value = params.get('q') ?? '';
+  type.value = params.get('type') ?? '';
+  level.value = params.get('level') ?? '';
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  async function run() {
+    if (!index) {
+      try {
+        const res = await fetch(form.dataset.index!);
+        index = indexDocs((await res.json()) as SearchDoc[]);
+      } catch {
+        status.textContent = 'Không tải được chỉ mục tìm kiếm. Kiểm tra kết nối hoặc mở lại trang.';
+        return;
+      }
+    }
+    const query = q.value.trim();
+    const p = new URLSearchParams();
+    if (query) p.set('q', query);
+    if (type.value) p.set('type', type.value);
+    if (level.value) p.set('level', level.value);
+    history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
+    list.innerHTML = '';
+    if (!query) { status.textContent = 'Nhập từ khóa để tìm. Ví dụ: "bao cao tuan", "NĐ 13/2023", "RACI".'; return; }
+    const results = search(index, query, { type: type.value || undefined, level: level.value || undefined });
+    if (!results.length) {
+      status.innerHTML = `Không có kết quả cho “${esc(query)}”. Thử bỏ bớt từ, bỏ bộ lọc cấp học, hoặc tìm theo việc (ví dụ "báo cáo", "phân quyền").`;
+      return;
+    }
+    status.textContent = `${results.length} kết quả cho “${query}”.`;
+    list.innerHTML = results.map(({ doc }) => `<li class="card" style="margin-bottom:.6rem"><span class="badge muted">${TYPE_LABEL[doc.type] ?? doc.type}</span> <a href="${doc.url}"><strong>${esc(doc.title)}</strong></a><br><span class="meta">${esc(doc.summary)}</span></li>`).join('');
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+  type.addEventListener('change', run);
+  level.addEventListener('change', run);
+  form.querySelector('[data-reset]')!.addEventListener('click', () => { type.value = ''; level.value = ''; q.value = ''; run(); q.focus(); });
+  run();
+</script>

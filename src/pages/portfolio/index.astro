@@ -1,0 +1,136 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { u } from '../../lib/url';
+const sessions = (await getCollection('sessions')).sort((a, b) => a.data.order - b.data.order);
+const P = [
+  { id: 'P1', title: 'Tự đánh giá chuyển đổi số + kênh kết nối phụ huynh', checks: ['Tự đánh giá có minh chứng cho từng tiêu chí (mầm non ghi "bộ nội bộ")', 'Kênh kết nối phân loại công khai / nội bộ / riêng tư', 'Có người chịu trách nhiệm cho mỗi kênh', 'Không có thông tin cá nhân trên kênh công khai'] },
+  { id: 'P2', title: 'Ma trận RACI + quy tắc văn hóa số + quick win 30 ngày', checks: ['Mỗi nhiệm vụ có đúng một A', 'Quy tắc ứng xử trên nhóm công vụ/lớp', 'Một thắng lợi ngắn hạn có thước đo'] },
+  { id: 'P3', title: 'Kanban + biểu mẫu + báo cáo + SOP + KPI trước/sau', checks: ['Biểu mẫu có trường bắt buộc và kiểm tra', 'Báo cáo ghi mẫu số, tổ chưa nộp không tính là 0', 'SOP có người phụ trách và hạn', 'Có số đo thời gian trước/sau'] },
+  { id: 'P4', title: 'Tệp dữ liệu sạch + ma trận quyền + quy chế dự thảo + checklist sự cố', checks: ['Bản gốc giữ nguyên, có nhật ký sửa', 'Ma trận quyền theo đặc quyền tối thiểu', 'Quy chế dẫn Luật 91/2025, NĐ 356/2025', 'Checklist xử lý sự cố'] },
+  { id: 'P5', title: '10 prompt có ví dụ tốt/xấu + sổ tay pháp quy có nguồn', checks: ['10 prompt có biến, ví dụ tốt và xấu', 'Sổ tay ít nhất 5 nguồn công khai hợp lệ', '3 truy vấn có vị trí nguồn và kiểm chứng', '1 kế hoạch chuyên môn + 1 tin truyền thông'] },
+  { id: 'P6', title: 'Dashboard có mẫu số + AI Skill có stress test', checks: ['Dashboard lọc khối/lớp/môn, ghi mẫu số và dữ liệu thiếu', 'Bảng hành động rà soát', 'Skill có trigger, SOP, nguồn, rào chắn, đầu ra', 'Stress test: thiếu dữ liệu, nguồn sai, yêu cầu trái quyền'] },
+  { id: 'P7', title: 'Đề án 2026–2030 (gồm phiếu dự giờ và lộ trình Buổi 7)', checks: ['Căn cứ đã kiểm chứng và thực trạng', 'Mục tiêu SMART', 'Nội dung trụ cột, lộ trình', 'RACI', 'Dự toán và quản trị rủi ro', 'Phiếu dự giờ và lộ trình 3 giai đoạn'] },
+];
+---
+<BaseLayout title="Evidence & Portfolio" section="portfolio" breadcrumb={[{ label: 'Evidence & Portfolio' }]}>
+  <h1>Evidence &amp; Portfolio</h1>
+  <p class="lead">Bảy sản phẩm P1–P7, checklist riêng từng sản phẩm, nơi lưu liên kết minh chứng và phép tính điểm minh bạch. Người có thẩm quyền chấm; Hub chỉ tính toán và lưu trên trình duyệt của bạn.</p>
+  <p class="note" role="note">Không dán đường liên kết tới tài liệu chứa thông tin cá nhân của học sinh. Liên kết nên ở chế độ chỉ xem trong tài khoản công vụ.</p>
+
+  {P.map((p) => {
+    const ss = sessions.filter((s) => s.data.portfolioId === p.id);
+    return (
+      <section class="card" id={p.id} data-product={p.id} style="margin-bottom:1rem">
+        <h2 style="margin-top:0">{p.id}. {p.title}</h2>
+        <p class="meta">Từ {ss.map((s) => <a href={u(`/academy/session/${s.data.id}`)}>Buổi {s.data.order}</a>)}</p>
+        <fieldset style="border:0;padding:0;margin:0">
+          <legend class="sr-only">Checklist {p.id}</legend>
+          {p.checks.map((c, i) => <label class="opt" style="font-weight:400"><input type="checkbox" data-check={i} /> <span>{c}</span></label>)}
+        </fieldset>
+        <div class="field"><label for={`${p.id}-links`}>Liên kết minh chứng (mỗi dòng một liên kết)</label><textarea id={`${p.id}-links`} data-links rows="2"></textarea></div>
+        <div class="field"><label for={`${p.id}-note`}>Ghi chú</label><input id={`${p.id}-note`} type="text" data-note /></div>
+        <p class="hint" data-status aria-live="polite"></p>
+      </section>
+    );
+  })}
+
+  <h2 id="rubric">Tính điểm minh bạch</h2>
+  <p>Quy ước đề xuất khi giảng viên chưa quy định khác: 6 sản phẩm quá trình có trọng số bằng nhau; mỗi tiêu chí chấm mức 0–3 quy đổi theo trọng số. <strong>Tổng = 0,4 × điểm quá trình + 0,6 × điểm P7</strong> (thang 100). Sản phẩm chưa chấm để trống, không nhập 0.</p>
+  <form class="card" id="score-form" novalidate>
+    <div class="field-row">
+      {['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'].map((p) => (
+        <div class="field" style="flex:1 1 7rem"><label for={`s-${p}`}>{p}</label><input id={`s-${p}`} name={p} type="number" min="0" max="100" step="0.1" inputmode="decimal" /></div>
+      ))}
+    </div>
+    <div class="toolbar"><button class="btn" type="submit">Tính điểm</button><button class="btn secondary" type="button" data-sample>Ví dụ: P1–P6 = 80, P7 = 90</button><button class="btn secondary" type="reset">Xóa</button></div>
+    <div data-score aria-live="polite"></div>
+  </form>
+
+  <h2>Dữ liệu của bạn</h2>
+  <p>Tiến độ, ghi chú, đánh dấu, minh chứng và dữ liệu lab lưu trong trình duyệt này. Không dùng trên máy dùng chung nếu có thông tin nhạy cảm.</p>
+  <div class="toolbar">
+    <button class="btn secondary" type="button" data-export>Xuất JSON</button>
+    <button class="btn secondary" type="button" data-import>Nhập JSON</button>
+    <input id="import-file" type="file" accept="application/json,.json" hidden aria-label="Chọn tệp sao lưu JSON" />
+    <button class="btn secondary" type="button" data-clear>Xóa toàn bộ dữ liệu</button>
+  </div>
+  <p data-data-status aria-live="polite" class="hint"></p>
+</BaseLayout>
+
+<script>
+  import { load, update, exportJson, parseStore, save, clearAll } from '../../lib/storage';
+  import { finalScore } from '../../lib/rubric';
+  // Minh chứng từng sản phẩm
+  document.querySelectorAll<HTMLElement>('[data-product]').forEach((card) => {
+    const id = card.dataset.product!;
+    const links = card.querySelector<HTMLTextAreaElement>('[data-links]')!;
+    const note = card.querySelector<HTMLInputElement>('[data-note]')!;
+    const status = card.querySelector<HTMLElement>('[data-status]')!;
+    const checks = [...card.querySelectorAll<HTMLInputElement>('[data-check]')];
+    const ev = load().evidence[id];
+    if (ev) {
+      links.value = ev.links.join('\n');
+      note.value = ev.note;
+      checks.forEach((c) => (c.checked = !!ev.checklist[c.dataset.check!]));
+    }
+    const show = () => {
+      const done = checks.filter((c) => c.checked).length;
+      status.textContent = `Checklist ${done}/${checks.length}.` + (links.value.trim() ? ` ${links.value.trim().split('\n').length} liên kết minh chứng.` : ' Chưa có liên kết minh chứng.');
+    };
+    const saveIt = () => {
+      const bad = links.value.split('\n').map((l) => l.trim()).filter(Boolean).filter((l) => !/^https?:\/\//.test(l));
+      if (bad.length) { status.textContent = `Liên kết phải bắt đầu bằng http:// hoặc https://: ${bad.join(', ')}`; return; }
+      update((s) => {
+        s.evidence[id] = { links: links.value.split('\n').map((l) => l.trim()).filter(Boolean), note: note.value, checklist: Object.fromEntries(checks.map((c) => [c.dataset.check!, c.checked])), at: new Date().toISOString() };
+      });
+      show();
+    };
+    card.addEventListener('change', saveIt);
+    show();
+  });
+  // Tính điểm
+  const form = document.querySelector<HTMLFormElement>('#score-form')!;
+  const out = form.querySelector<HTMLElement>('[data-score]')!;
+  const val = (n: string) => { const v = (form.elements.namedItem(n) as HTMLInputElement).value.trim(); return v === '' ? null : Number(v); };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    try {
+      const r = finalScore({ process: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6'].map(val), p7: val('P7') });
+      out.innerHTML = r.total === null
+        ? `<p class="note">Chưa đủ để tính tổng: còn thiếu ${r.missing.join(', ')}. Sản phẩm chưa chấm không được tính là 0.</p>`
+        : `<p class="ok-box"><strong>Điểm quá trình:</strong> ${r.processScore} · <strong>Tổng:</strong> 0,4 × ${r.processScore} + 0,6 × ${val('P7')} = <strong data-total>${r.total}</strong></p><p class="hint">Đây là phép tính tham chiếu; điểm chính thức do người có thẩm quyền chấm và duyệt.</p>`;
+    } catch (err) {
+      out.innerHTML = `<p class="warn">${(err as Error).message}</p>`;
+    }
+  });
+  form.querySelector('[data-sample]')!.addEventListener('click', () => {
+    ['P1', 'P2', 'P3', 'P4', 'P5', 'P6'].forEach((p) => ((form.elements.namedItem(p) as HTMLInputElement).value = '80'));
+    (form.elements.namedItem('P7') as HTMLInputElement).value = '90';
+    form.requestSubmit();
+  });
+  form.addEventListener('reset', () => (out.innerHTML = ''));
+  // Xuất / nhập / xóa
+  const ds = document.querySelector<HTMLElement>('[data-data-status]')!;
+  document.querySelector('[data-export]')!.addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([exportJson(load())], { type: 'application/json' }));
+    a.download = `edu-ai-hub-sao-luu-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.append(a); a.click(); a.remove();
+    ds.textContent = 'Đã xuất tệp sao lưu.';
+  });
+  document.querySelector('[data-import]')!.addEventListener('click', () => document.querySelector<HTMLInputElement>('#import-file')!.click());
+  document.querySelector<HTMLInputElement>('#import-file')!.addEventListener('change', async (e) => {
+    const f = (e.target as HTMLInputElement).files?.[0];
+    if (!f) return;
+    const r = parseStore(await f.text());
+    if (!r.ok) { ds.textContent = `Không nhập được: ${r.error} Dữ liệu hiện có giữ nguyên.`; return; }
+    save(r.value);
+    ds.textContent = 'Đã nhập dữ liệu. Tải lại trang để thấy thay đổi.';
+  });
+  document.querySelector('[data-clear]')!.addEventListener('click', () => {
+    if (!confirm('Xóa toàn bộ tiến độ, ghi chú, minh chứng và dữ liệu lab trên trình duyệt này? Không hoàn tác được.')) return;
+    clearAll();
+    ds.textContent = 'Đã xóa. Tải lại trang để làm mới.';
+  });
+</script>

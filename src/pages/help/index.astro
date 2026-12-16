@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { u } from '../../lib/url';
+---
+<BaseLayout title="Trợ giúp" breadcrumb={[{ label: 'Trợ giúp' }]}>
+  <h1>Trợ giúp</h1>
+
+  <h2 id="start">Bắt đầu</h2>
+  <ol>
+    <li>Ở <a href={u('/')}>trang chủ</a>, chọn cấp học, vai trò và việc muốn giải quyết (hoặc bỏ qua).</li>
+    <li>Mở bài được gợi ý. Mỗi bài có 10 phần, từ <em>Vấn đề thực</em> đến <em>Đánh giá</em>; mục lục ở cột trái.</li>
+    <li>Làm lab ngay trên trình duyệt, đánh dấu đã học, lưu minh chứng vào <a href={u('/portfolio')}>Portfolio</a>.</li>
+  </ol>
+
+  <h2 id="privacy">Quyền riêng tư và an toàn</h2>
+  <p>Năm nguyên tắc vận hành của Hub:</p>
+  <ol>
+    <li><strong>Dữ liệu tối thiểu, đúng mục đích.</strong> Mọi ví dụ, lab và tài nguyên dùng dữ liệu hư cấu (Trường Minh Họa, mã HS_DEMO).</li>
+    <li><strong>Kiểm chứng và có nguồn.</strong> Trích dẫn pháp lý ghi mức kiểm, ngày kiểm và trạng thái duyệt.</li>
+    <li><strong>Con người duyệt.</strong> AI không chấm, xếp loại chính thức, quyết định tuyển sinh, thi đua, kỷ luật, chẩn đoán, phê duyệt văn bản hay giao dịch.</li>
+    <li><strong>Minh bạch và công bằng.</strong> Mọi tỷ lệ ghi mẫu số; dữ liệu thiếu không bị coi là 0; không xếp hạng cá nhân công khai.</li>
+    <li><strong>Bảo mật và trách nhiệm.</strong> Không lưu khóa API, mật khẩu hay dữ liệu cá nhân trong Hub.</li>
+  </ol>
+  <p>Hub không có máy chủ thu dữ liệu. Tiến độ, ghi chú, minh chứng và dữ liệu lab lưu trong <code>localStorage</code> của trình duyệt. Bạn có thể xuất, nhập hoặc xóa toàn bộ ở <a href={u('/portfolio')}>Portfolio</a>. Trên máy dùng chung, xóa dữ liệu sau khi dùng.</p>
+  <p>Mã như HS01 chưa chắc đã ẩn danh nếu còn liên kết ngược được với hồ sơ. Không tải hồ sơ định danh, ảnh hoặc giọng nói của trẻ, dữ liệu sức khỏe, bảng điểm gắn cá nhân hay tài liệu nội bộ lên công cụ AI công cộng.</p>
+
+  <h2 id="offline">Chế độ ngoại tuyến</h2>
+  <p>Sau khi tải trang, các bài học và lab chạy không cần mạng. Hub không gọi dịch vụ AI nào. Tính năng cần mạng duy nhất là mở liên kết văn bản gốc trên cổng chính thức. Để dùng hoàn toàn không mạng, giảng viên có thể sao chép thư mục build (<code>dist/</code>) vào máy và mở bằng một máy chủ tĩnh cục bộ.</p>
+
+  <h2 id="print">In và thiết bị</h2>
+  <p>Mỗi bài có nút <em>In bài (A4)</em>; bản in ẩn menu và giữ bảng không bị cắt. Giao diện dùng được trên điện thoại từ 360 px, có tăng/giảm cỡ chữ (A−/A+) và nền tối.</p>
+
+  <h2 id="status">Hub này là gì và không là gì</h2>
+  <p>Đây là bản tự học chạy tĩnh, đang xây dựng theo từng mốc; xem <a href={u('/admin/content')}>trạng thái học liệu</a>. Hub không đại diện cơ quan quản lý giáo dục, không cấp chứng nhận được công nhận, và không thay ý kiến pháp lý. Huy hiệu hay điểm trong Hub là tự đánh giá tham chiếu.</p>
+
+  <h2 id="trouble">Sự cố thường gặp</h2>
+  <dl class="kv">
+    <dt>Không lưu được tiến độ</dt><dd>Trình duyệt chặn bộ nhớ cục bộ (chế độ ẩn danh hoặc chính sách của máy). Dùng chế độ thường hoặc xuất JSON sau mỗi buổi.</dd>
+    <dt>Không sao chép được prompt</dt><dd>Hub chặn khi phát hiện số điện thoại, email, dãy số giống CCCD; xóa chúng. Với họ tên, đánh dấu xác nhận nếu là tên giả lập.</dd>
+    <dt>Tìm không thấy</dt><dd>Thử bỏ dấu, bỏ bớt từ, hoặc tìm theo mã bài (M04, b3, L04).</dd>
+  </dl>
+</BaseLayout>

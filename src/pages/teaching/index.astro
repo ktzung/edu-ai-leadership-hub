@@ -1,0 +1,122 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { u, LEVEL_LABEL } from '../../lib/url';
+const catalog = (await getCollection('catalog')).sort((a, b) => a.data.id.localeCompare(b.data.id));
+const kits = (await getCollection('lessons')).filter((l) => l.data.kind === 'kit');
+// Mỗi hàng danh mục cần 2 kit (cơ bản, nâng cao). Kit đã có thì liên kết; chưa có thì hiển thị là "đang biên soạn".
+const items = catalog.flatMap((c) => {
+  const rowKits = kits.filter((k) => k.data.code === c.data.id);
+  const slots = [
+    { tier: 'Cơ bản', title: c.data.exampleBasic, prof: 'co-ban' },
+    { tier: 'Nâng cao', title: c.data.exampleAdvanced, prof: 'nang-cao' },
+  ];
+  return slots.map((s) => {
+    const kit = rowKits.find((k) => k.data.proficiency === s.prof);
+    return {
+      row: c.data.id, level: c.data.level, subject: c.data.subject, grades: kit?.data.grades.length ? kit.data.grades : c.data.grades, tier: s.tier,
+      title: kit?.data.title ?? s.title, topic: kit?.data.topic ?? s.title, problem: kit?.data.pedagogicalProblem ?? '', url: kit ? u(`/teaching/${kit.data.id}`) : '', ready: !!kit,
+    };
+  });
+});
+const subjects = [...new Set(catalog.map((c) => c.data.subject))];
+const grades = [...new Set(catalog.flatMap((c) => c.data.grades))];
+---
+<BaseLayout title="Teaching Studio" section="teaching" breadcrumb={[{ label: 'Teaching Studio' }]}>
+  <h1>Teaching Studio</h1>
+  <p class="lead">Kho bài dạy theo cấp → lớp → môn/hoạt động → chủ đề → vấn đề sư phạm → sản phẩm. Mỗi môn có hai kit thật sự khác nhau (cơ bản, nâng cao), có 4C, phiếu, mô phỏng hoặc đồ dùng, phương án không màn hình và hướng dẫn tập huấn lại.</p>
+  <p class="note" role="note">Mầm non tổ chức theo lĩnh vực phát triển và độ tuổi, không theo môn phổ thông; hoạt động làm bằng tay là chính, công nghệ hỗ trợ giáo viên chuẩn bị. Danh mục lớp/môn theo Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025); giáo viên đối chiếu yêu cầu cần đạt trước khi dùng.</p>
+  <p><strong>{kits.length}/{catalog.length * 2}</strong> kit đã có bài đầy đủ.</p>
+
+  <form class="card no-print" id="studio-filter" role="search">
+    <div class="field-row">
+      <div class="field"><label for="sf-level">Cấp học</label><select id="sf-level"><option value="">Tất cả</option>{Object.entries(LEVEL_LABEL).map(([k, v]) => <option value={k}>{v}</option>)}</select></div>
+      <div class="field"><label for="sf-grade">Lớp / độ tuổi</label><select id="sf-grade"><option value="">Tất cả</option>{grades.map((g) => <option value={g}>{/tuổi/.test(g) ? g : `Lớp ${g}`}</option>)}</select></div>
+      <div class="field"><label for="sf-subject">Môn / hoạt động</label><select id="sf-subject"><option value="">Tất cả</option>{subjects.map((s) => <option value={s}>{s}</option>)}</select></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="sf-q">Chủ đề hoặc vấn đề sư phạm</label><input id="sf-q" type="search" placeholder="ví dụ: phan so, ban do, ke chuyen" autocomplete="off" /></div>
+      <div class="field"><label for="sf-ready">Sản phẩm</label><select id="sf-ready"><option value="">Tất cả</option><option value="ready">Kit đã có bài</option><option value="todo">Đang biên soạn</option></select></div>
+      <div class="field" style="flex:0 0 auto"><button class="btn secondary" type="reset">Xóa bộ lọc</button></div>
+    </div>
+  </form>
+  <p id="sf-count" class="hint" aria-live="polite"></p>
+  <div class="grid" id="studio-items">
+    {items.map((it) => (
+      <section class="card" data-row={it.row} data-level={it.level} data-grades={it.grades.join('|')} data-subject={it.subject} data-ready={it.ready ? 'ready' : 'todo'} data-text={`${it.subject} ${it.title} ${it.topic} ${it.problem}`}>
+        <p class="meta">{it.row} · {LEVEL_LABEL[it.level]} · {it.subject} · {it.tier}</p>
+        <h2 style="font-size:1.05rem;margin:.2rem 0">{it.ready ? <a href={it.url}>{it.title}</a> : it.title}</h2>
+        <p class="meta">{it.grades.map((g) => (/tuổi/.test(g) ? g : `lớp ${g}`)).join(', ')}</p>
+        <span class={`badge ${it.ready ? 'ok' : 'muted'}`}>{it.ready ? 'Kit đầy đủ' : 'Đang biên soạn'}</span>
+      </section>
+    ))}
+  </div>
+  <p id="sf-empty" class="empty" hidden>Không có bài khớp bộ lọc. Thử bỏ bớt điều kiện hoặc bấm "Xóa bộ lọc".</p>
+</BaseLayout>
+
+<script>
+  import { fold } from '../../lib/normalize';
+  import { load } from '../../lib/storage';
+  const form = document.querySelector<HTMLFormElement>('#studio-filter')!;
+  const level = form.querySelector<HTMLSelectElement>('#sf-level')!;
+  const grade = form.querySelector<HTMLSelectElement>('#sf-grade')!;
+  const subject = form.querySelector<HTMLSelectElement>('#sf-subject')!;
+  const q = form.querySelector<HTMLInputElement>('#sf-q')!;
+  const ready = form.querySelector<HTMLSelectElement>('#sf-ready')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('#studio-items [data-row]')];
+  const count = document.querySelector<HTMLElement>('#sf-count')!;
+  const empty = document.querySelector<HTMLElement>('#sf-empty')!;
+  // Bộ lọc phụ thuộc: chọn cấp học thì chỉ hiện lớp và môn của cấp đó.
+  const allGrade = [...grade.options].map((o) => o.cloneNode(true) as HTMLOptionElement);
+  const allSubject = [...subject.options].map((o) => o.cloneNode(true) as HTMLOptionElement);
+  function cascade() {
+    const pool = cards.filter((c) => !level.value || c.dataset.level === level.value);
+    const gs = new Set(pool.flatMap((c) => c.dataset.grades!.split('|')));
+    const ss = new Set(pool.filter((c) => !grade.value || c.dataset.grades!.split('|').includes(grade.value)).map((c) => c.dataset.subject!));
+    const keepG = grade.value, keepS = subject.value;
+    grade.replaceChildren(...allGrade.filter((o) => !o.value || gs.has(o.value)).map((o) => o.cloneNode(true)));
+    grade.value = gs.has(keepG) ? keepG : '';
+    subject.replaceChildren(...allSubject.filter((o) => !o.value || ss.has(o.value)).map((o) => o.cloneNode(true)));
+    subject.value = ss.has(keepS) ? keepS : '';
+  }
+  function apply() {
+    cascade();
+    const words = fold(q.value).split(' ').filter(Boolean);
+    let n = 0;
+    for (const c of cards) {
+      const show = (!level.value || c.dataset.level === level.value)
+        && (!grade.value || c.dataset.grades!.split('|').includes(grade.value))
+        && (!subject.value || c.dataset.subject === subject.value)
+        && (!ready.value || c.dataset.ready === ready.value)
+        && words.every((w) => fold(c.dataset.text ?? '').includes(w));
+      c.hidden = !show;
+      if (show) n++;
+    }
+    count.textContent = `Hiển thị ${n}/${cards.length} bài.`;
+    empty.hidden = n > 0;
+    const p = new URLSearchParams();
+    if (level.value) p.set('level', level.value);
+    if (grade.value) p.set('grade', grade.value);
+    if (subject.value) p.set('subject', subject.value);
+    if (q.value) p.set('q', q.value);
+    if (ready.value) p.set('ready', ready.value);
+    history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
+  }
+  const params = new URLSearchParams(location.search);
+  const row = params.get('row');
+  if (row) {
+    const c = cards.find((x) => x.dataset.row === row);
+    if (c) { level.value = c.dataset.level!; cascade(); subject.value = c.dataset.subject!; }
+  } else {
+    level.value = params.get('level') ?? load().profile.level ?? '';
+    cascade();
+    grade.value = params.get('grade') ?? '';
+    subject.value = params.get('subject') ?? '';
+    q.value = params.get('q') ?? '';
+    ready.value = params.get('ready') ?? '';
+  }
+  [level, grade, subject, ready].forEach((el) => el.addEventListener('change', apply));
+  q.addEventListener('input', apply);
+  form.addEventListener('reset', () => setTimeout(() => { level.value = ''; grade.value = ''; subject.value = ''; apply(); }));
+  apply();
+</script>

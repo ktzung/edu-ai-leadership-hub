@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import { STATUS_LABEL, VERIFICATION_LABEL, reviewLabel, warningFor, fmtDate } from '../lib/legal';
+import { u } from '../lib/url';
+interface Props { refs: { id: string; article?: string }[]; title?: string }
+const { refs, title = 'Căn cứ pháp lý được trích' } = Astro.props;
+const all = (await getCollection('legal')).map((e) => e.data);
+const rows = refs.map((ref) => ({ ref, rec: all.find((r) => r.id === ref.id) })).filter((x) => x.rec);
+---
+{rows.length > 0 && (
+  <section class="card legal-refs" aria-labelledby="legal-refs-h">
+    <h2 id="legal-refs-h" style="margin-top:0">{title}</h2>
+    <ul>
+      {rows.map(({ ref, rec }) => {
+        const w = warningFor(rec!, all);
+        return (
+          <li>
+            <a href={u(`/legal#${rec!.id}`)}><strong>{rec!.number}</strong></a> – {rec!.title}
+            {ref.article && <> · <em>{ref.article}</em></>}
+            <br />
+            <span class="badge">{STATUS_LABEL[rec!.status]}</span>
+            <span class="badge muted">{VERIFICATION_LABEL[rec!.verification]}{rec!.verifiedAt ? ` (${fmtDate(rec!.verifiedAt)})` : ''}</span>
+            <span class={`badge ${rec!.reviewer ? 'ok' : 'warn'}`}>{reviewLabel(rec!)}</span>
+            {w && <div class="warn" role="note">{w}</div>}
+          </li>
+        );
+      })}
+    </ul>
+    <p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p>
+  </section>
+)}

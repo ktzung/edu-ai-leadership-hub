@@ -1,0 +1,163 @@
+---
+// Lab L04 – Biểu mẫu báo cáo tuần không nhập lại. Logic trong src/lib/weeklyReport.ts (có unit test).
+---
+<section class="lab" id="lab-l04" aria-labelledby="l04-h">
+  <h2 id="l04-h">Thực hành</h2>
+  <p class="note" role="note"><strong>Chế độ ngoại tuyến – dữ liệu giả lập.</strong> Lab chạy hoàn toàn trên trình duyệt, không gửi dữ liệu đi đâu, không dùng AI. Dữ liệu lưu trong trình duyệt để bạn quay lại làm tiếp.</p>
+
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="sample">Nạp dữ liệu mẫu</button>
+    <button class="btn secondary" type="button" data-act="reset">Làm lại từ đầu</button>
+  </div>
+
+  <form class="card" data-form novalidate>
+    <h3 style="margin-top:0">Biểu mẫu tổ trưởng điền</h3>
+    <div class="field-row">
+      <div class="field"><label for="l04-week">Tuần <span class="hint">(bắt buộc)</span></label><input id="l04-week" name="week" type="text" value="T15" required /></div>
+      <div class="field"><label for="l04-team">Tổ <span class="hint">(bắt buộc)</span></label>
+        <select id="l04-team" name="team" required><option value="">Chọn tổ</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+      <div class="field"><label for="l04-planned">Số việc kế hoạch</label><input id="l04-planned" name="planned" type="text" inputmode="numeric" required /></div>
+      <div class="field"><label for="l04-completed">Số việc hoàn thành</label><input id="l04-completed" name="completed" type="text" inputmode="numeric" required /></div>
+    </div>
+    <div class="field"><label for="l04-note">Vướng mắc <span class="hint">(không ghi tên học sinh)</span></label><input id="l04-note" name="note" type="text" /></div>
+    <button class="btn" type="submit">Gửi báo cáo</button>
+    <div data-errors role="alert" aria-live="assertive"></div>
+  </form>
+
+  <h3>Bảng dữ liệu (mỗi lần gửi = một dòng)</h3>
+  <div class="table-wrap"><table data-rows>
+    <thead><tr><th scope="col">#</th><th scope="col">Tuần</th><th scope="col">Tổ</th><th scope="col">Kế hoạch</th><th scope="col">Hoàn thành</th><th scope="col">Kiểm tra</th><th scope="col">Sửa</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p data-empty class="empty">Chưa có dòng nào. Bấm "Nạp dữ liệu mẫu" hoặc gửi báo cáo đầu tiên.</p>
+
+  <h3>Tổng hợp tuần</h3>
+  <div class="grid" data-summary aria-live="polite"></div>
+
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="csv">Xuất CSV</button>
+    <button class="btn secondary" type="button" data-act="draft">Bản nháp báo cáo</button>
+  </div>
+  <label for="l04-draft" class="sr-only">Bản nháp báo cáo</label>
+  <textarea id="l04-draft" data-draft hidden rows="8"></textarea>
+  <p data-status class="hint" aria-live="polite"></p>
+</section>
+
+<script>
+  import { SAMPLE, SAMPLE_TEAMS, draftReport, pct, summarize, toCsv, validateSubmission, type Submission } from '../../lib/weeklyReport';
+  import { load, update } from '../../lib/storage';
+  const KEY = 'L04';
+  const root = document.querySelector<HTMLElement>('#lab-l04')!;
+  const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+  const errorsBox = root.querySelector<HTMLElement>('[data-errors]')!;
+  const tbody = root.querySelector<HTMLTableSectionElement>('[data-rows] tbody')!;
+  const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+  const summaryBox = root.querySelector<HTMLElement>('[data-summary]')!;
+  const draft = root.querySelector<HTMLTextAreaElement>('[data-draft]')!;
+  const status = root.querySelector<HTMLElement>('[data-status]')!;
+  let rows: Submission[] = (load().labs[KEY] as Submission[] | undefined) ?? [];
+  const persist = () => update((s) => { s.labs[KEY] = rows; });
+  const week = () => (form.elements.namedItem('week') as HTMLInputElement).value.trim() || 'T15';
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  function render() {
+    const w = week();
+    const counts = new Map<string, number>();
+    rows.forEach((r) => r.week === w && counts.set(r.team, (counts.get(r.team) ?? 0) + 1));
+    tbody.innerHTML = rows.map((r, i) => {
+      const dup = r.week === w && (counts.get(r.team) ?? 0) > 1;
+      return `<tr><td>${i + 1}</td><td>${esc(r.week)}</td><td>${esc(r.team)}</td>
+        <td><input aria-label="Kế hoạch dòng ${i + 1}" data-edit="planned" data-i="${i}" value="${r.planned}" inputmode="numeric" size="4"></td>
+        <td><input aria-label="Hoàn thành dòng ${i + 1}" data-edit="completed" data-i="${i}" value="${r.completed}" inputmode="numeric" size="4"></td>
+        <td>${dup ? '<span class="badge warn">TRÙNG: tổ nộp hơn 1 lần</span>' : '<span class="badge ok">Hợp lệ</span>'}</td>
+        <td><button class="btn small secondary" type="button" data-del="${i}" aria-label="Xóa dòng ${i + 1}">Xóa</button></td></tr>`;
+    }).join('');
+    empty.hidden = rows.length > 0;
+    const s = summarize(rows, SAMPLE_TEAMS, w);
+    summaryBox.innerHTML = `
+      <div class="card"><div class="stat" data-k="submission">${s.submittedTeams.length}/${s.totalTeams} = ${pct(s.submissionRate)}</div><div>Tỷ lệ nộp (mẫu số: ${s.totalTeams} tổ trong danh mục)</div></div>
+      <div class="card"><div class="stat" data-k="completion">${s.completedSum}/${s.plannedSum} = ${pct(s.completionRate)}</div><div>Tỷ lệ hoàn thành (chỉ trên ${s.submittedTeams.length} tổ đã nộp)</div></div>
+      <div class="card"><div class="stat" data-k="missing">${s.missingTeams.length ? esc(s.missingTeams.join(', ')) : 'Không'}</div><div>Tổ chưa nộp (không tính là 0)</div></div>
+      ${s.duplicateTeams.length ? `<div class="card warn"><strong>Cần xác nhận:</strong> tổ ${esc(s.duplicateTeams.join(', '))} nộp nhiều lần; đang lấy lần sau cùng.</div>` : ''}`;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const raw = Object.fromEntries(fd.entries());
+    const errs = validateSubmission(raw, SAMPLE_TEAMS);
+    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    if (errs.length) {
+      errs.forEach((er) => form.querySelector(`[name="${er.field}"]`)?.setAttribute('aria-invalid', 'true'));
+      errorsBox.innerHTML = `<div class="warn"><strong>Chưa gửi được.</strong><ul>${errs.map((x) => `<li>${esc(x.message)}</li>`).join('')}</ul></div>`;
+      return;
+    }
+    errorsBox.innerHTML = '<p class="ok-box">Đã nhận báo cáo, thêm một dòng vào bảng.</p>';
+    rows.push({ week: String(raw.week).trim(), team: String(raw.team), planned: Number(raw.planned), completed: Number(raw.completed), note: String(raw.note ?? '') });
+    persist();
+    (form.elements.namedItem('planned') as HTMLInputElement).value = '';
+    (form.elements.namedItem('completed') as HTMLInputElement).value = '';
+    render();
+  });
+
+  tbody.addEventListener('change', (e) => {
+    const el = e.target as HTMLInputElement;
+    if (!el.dataset.edit) return;
+    const i = Number(el.dataset.i);
+    const cand = { ...rows[i], [el.dataset.edit]: el.value };
+    const errs = validateSubmission(cand, SAMPLE_TEAMS);
+    if (errs.length) {
+      status.textContent = `Không sửa được dòng ${i + 1}: ${errs.map((x) => x.message).join(' ')}`;
+      el.value = String(rows[i][el.dataset.edit as 'planned' | 'completed']);
+      el.focus();
+      return;
+    }
+    rows[i] = { ...rows[i], planned: Number(cand.planned), completed: Number(cand.completed) };
+    persist();
+    status.textContent = `Đã sửa dòng ${i + 1}; tổng hợp đã cập nhật.`;
+    render();
+  });
+  tbody.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-del]');
+    if (!b) return;
+    rows.splice(Number(b.dataset.del), 1);
+    persist();
+    status.textContent = 'Đã xóa một dòng.';
+    render();
+  });
+  root.querySelector('[data-act="sample"]')!.addEventListener('click', () => {
+    rows = SAMPLE.map((x) => ({ ...x }));
+    (form.elements.namedItem('week') as HTMLInputElement).value = 'T15';
+    persist();
+    status.textContent = 'Đã nạp dữ liệu mẫu tuần T15: tổ A–D đã nộp, tổ E chưa nộp.';
+    render();
+  });
+  root.querySelector('[data-act="reset"]')!.addEventListener('click', () => {
+    rows = [];
+    persist();
+    draft.hidden = true;
+    errorsBox.innerHTML = '';
+    status.textContent = 'Đã xóa toàn bộ dữ liệu của lab.';
+    render();
+  });
+  root.querySelector('[data-act="csv"]')!.addEventListener('click', () => {
+    const csv = toCsv(rows, SAMPLE_TEAMS, week());
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `bao-cao-tuan-${week()}.csv`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    status.textContent = `Đã xuất CSV tuần ${week()} (${SAMPLE_TEAMS.length} tổ, tổ chưa nộp để trống số).`;
+  });
+  root.querySelector('[data-act="draft"]')!.addEventListener('click', () => {
+    draft.hidden = false;
+    draft.value = draftReport(summarize(rows, SAMPLE_TEAMS, week()));
+    draft.focus();
+    status.textContent = 'Bản nháp do quy tắc tạo ra, không dùng AI. Người duyệt đọc lại trước khi phát hành.';
+  });
+  form.querySelector('[name="week"]')!.addEventListener('change', render);
+  render();
+</script>

@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badges from '../../components/Badges.astro';
+import { LEVEL_LABEL } from '../../lib/url';
+const skills = (await getCollection('skills')).sort((a, b) => a.data.id.localeCompare(b.data.id));
+const PLANNED = ['tổng hợp báo cáo', 'soạn dự thảo văn bản', 'rà soát căn cứ', 'kế hoạch chuyên môn', 'RACI', 'chuẩn hóa dữ liệu', 'phân tích dashboard', 'truyền thông phụ huynh', 'bài dạy 4C', 'ma trận đề', 'phản hồi học tập', 'hỗ trợ hướng nghiệp'];
+---
+<BaseLayout title="AI Skill" section="lab" breadcrumb={[{ label: 'AI Lab', href: '/lab' }, { label: 'AI Skill' }]}>
+  <h1>AI Skill</h1>
+  <p class="lead">Một Skill đóng gói bốn phần để dùng lại cho việc lặp lại: điều kiện kích hoạt (trigger), quy trình (SOP), kiến thức và mẫu (knowledge), rào chắn và đầu ra (guardrails, output). Skill phải qua kiểm thử: bình thường, thiếu dữ liệu, nguồn sai, yêu cầu trái quyền.</p>
+  <p class="note" role="note">Skill trong Hub là bản đặc tả và bộ kiểm thử để bạn dựng trên công cụ được trường cho phép. Hub không chạy mô hình AI và không hiển thị kết quả giả như đã gọi mô hình.</p>
+  <p><strong>{skills.length}/12</strong> Skill blueprint đã có.</p>
+  {skills.length === 0 && (
+    <div class="empty">
+      <p>Chưa có Skill nào được biên soạn đầy đủ. Danh mục 12 blueprint cần làm:</p>
+      <ol>{PLANNED.map((p) => <li>{p}</li>)}</ol>
+    </div>
+  )}
+  {skills.map((s) => (
+    <article class="card" id={s.data.id} style="margin-bottom:1rem">
+      <Badges sourceTag={s.data.sourceTag} reviewStatus={s.data.reviewStatus} extra={[s.data.id, `v${s.data.version}`]} />
+      <h2>{s.data.title}</h2>
+      <p>{s.data.purpose}</p>
+      <dl class="kv"><dt>Trigger</dt><dd>{s.data.trigger}</dd><dt>Đầu ra</dt><dd>{s.data.output}</dd></dl>
+      <h3>SOP</h3><ol>{s.data.sop.map((x) => <li>{x}</li>)}</ol>
+      <h3>Rào chắn</h3><ul>{s.data.guardrails.map((x) => <li>{x}</li>)}</ul>
+      <h3>Ví dụ</h3>{s.data.examples.map((e) => <p><strong>{LEVEL_LABEL[e.level]}:</strong> {e.input} → {e.output}</p>)}
+      <h3>Kiểm thử</h3>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Ca</th><th scope="col">Đầu vào</th><th scope="col">Kỳ vọng</th></tr></thead>
+        <tbody>{s.data.tests.map((t) => <tr><td>{t.name}</td><td>{t.input}</td><td>{t.expected}</td></tr>)}</tbody></table></div>
+    </article>
+  ))}
+</BaseLayout>

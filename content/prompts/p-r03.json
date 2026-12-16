@@ -1,0 +1,71 @@
+{
+  "id": "p-r03",
+  "title": "Lập biên bản họp nháp, tách quyết định đã thống nhất và đề xuất",
+  "problem": "Ghi chú họp lẫn lộn ý kiến, đề xuất và kết luận. Khi soạn biên bản, AI có thể biến một đề xuất thành quyết định hoặc tự thêm hạn, người phụ trách.",
+  "audience": [
+    "HT",
+    "PHT",
+    "TTCM",
+    "NV"
+  ],
+  "levels": [
+    "MN",
+    "TH",
+    "THCS",
+    "THPT"
+  ],
+  "related": [
+    "M02",
+    "M03",
+    "b3",
+    "L03"
+  ],
+  "template": "Vai trò (R): Bạn là thư ký hỗ trợ soạn biên bản cho {{cuoc_hop}}.\nBối cảnh (C): Cuộc họp ngày {{ngay_hop}}, thành phần theo vai trò: {{thanh_phan}}. Ghi chú bên dưới do người dự họp ghi nhanh, có thể chưa đủ.\nNhiệm vụ (T): (1) Phân loại từng ý trong ghi chú thành: QUYẾT ĐỊNH (có câu chốt như \"thống nhất\", \"kết luận\", \"chủ trì chốt\"), ĐỀ XUẤT (ý kiến chưa chốt), THÔNG TIN (báo cáo, số liệu). (2) Lập biên bản nháp theo trình tự: thời gian, thành phần, nội dung chính, kết luận. (3) Lập bảng việc cần làm chỉ từ các QUYẾT ĐỊNH.\nĐầu vào và ràng buộc (I): Không tự thêm quyết định, hạn hoặc người phụ trách không có trong ghi chú; chỗ thiếu ghi \"[chưa rõ – hỏi chủ trì]\". Không suy đoán ý kiến của người vắng mặt. Ghi người phát biểu theo vai trò (TTCM Toán, PHT), không ghi họ tên. Nếu một ý vừa giống đề xuất vừa giống quyết định, xếp vào ĐỀ XUẤT và đánh dấu cần xác nhận.\nĐịnh dạng (F): Dòng đầu \"BẢN NHÁP – chưa duyệt\". Phần 1: bảng phân loại (ý | loại | căn cứ trong ghi chú). Phần 2: biên bản nháp. Phần 3: bảng việc (việc | đầu mối | hạn | nguồn từ quyết định số). Phần 4: danh sách điểm cần chủ trì xác nhận.\n\nGhi chú cuộc họp:\n{{ghi_chu}}",
+  "variables": [
+    {
+      "name": "cuoc_hop",
+      "label": "Tên cuộc họp",
+      "example": "họp tổ Khoa học tự nhiên tháng 10, Trường THCS Minh Họa",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "ngay_hop",
+      "label": "Ngày họp",
+      "example": "05/10/2026",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "thanh_phan",
+      "label": "Thành phần (theo vai trò, không họ tên)",
+      "example": "TTCM chủ trì, PHT dự, 6 GV (GV A–GV F), vắng GV G có lý do",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "ghi_chu",
+      "label": "Ghi chú họp (không chứa thông tin học sinh)",
+      "example": "- TTCM báo cáo: tháng 9 tổ dạy đủ kế hoạch; 2 tiết thực hành dời do thiếu dụng cụ.\n- GV B đề xuất mua thêm bộ dụng cụ đo điện.\n- Thống nhất: mỗi GV nộp 1 kế hoạch bài dạy có dùng mô phỏng trước 20/10, gửi TTCM.\n- GV D đề xuất tổ chức chuyên đề con lắc vào tháng 11.\n- PHT: sẽ xem lại dự toán thiết bị.\n- Kết luận: dời 2 tiết thực hành sang tuần 7, GV C phụ trách chuẩn bị phòng.",
+      "required": true,
+      "multiline": true
+    }
+  ],
+  "sampleInput": "Họp tổ KHTN tháng 10, Trường THCS Minh Họa, ngày 05/10/2026; ghi chú như ví dụ biến (dữ liệu giả lập).",
+  "sampleOutput": "BẢN NHÁP – chưa duyệt\nPhần 1. Phân loại\n| Ý | Loại | Căn cứ |\n| Tháng 9 dạy đủ kế hoạch; 2 tiết thực hành dời | THÔNG TIN | TTCM báo cáo |\n| Mua thêm bộ dụng cụ đo điện | ĐỀ XUẤT | GV B đề xuất, chưa có câu chốt |\n| Mỗi GV nộp 1 kế hoạch bài dạy có mô phỏng trước 20/10 | QUYẾT ĐỊNH 1 | \"Thống nhất\" |\n| Chuyên đề con lắc tháng 11 | ĐỀ XUẤT | GV D đề xuất |\n| Xem lại dự toán thiết bị | ĐỀ XUẤT (cần xác nhận) | PHT nói \"sẽ xem lại\", chưa có hạn |\n| Dời 2 tiết thực hành sang tuần 7, GV C chuẩn bị phòng | QUYẾT ĐỊNH 2 | \"Kết luận\" |\nPhần 2. Biên bản nháp: Ngày 05/10/2026, tổ KHTN họp; TTCM chủ trì, PHT dự, 6 GV có mặt, GV G vắng có lý do. TTCM báo cáo tháng 9 tổ dạy đủ kế hoạch, 2 tiết thực hành dời do thiếu dụng cụ. Các ý kiến đề xuất: mua thêm bộ dụng cụ đo điện (GV B); chuyên đề con lắc tháng 11 (GV D). Kết luận: (1) mỗi GV nộp 1 kế hoạch bài dạy có dùng mô phỏng trước 20/10; (2) dời 2 tiết thực hành sang tuần 7.\nPhần 3. Bảng việc\n| Việc | Đầu mối | Hạn | Nguồn |\n| Nộp kế hoạch bài dạy có mô phỏng | Từng GV, gửi TTCM | 20/10/2026 | QĐ 1 |\n| Chuẩn bị phòng cho 2 tiết thực hành | GV C | Tuần 7 [ngày cụ thể chưa rõ – hỏi chủ trì] | QĐ 2 |\nPhần 4. Cần chủ trì xác nhận: PHT xem lại dự toán là quyết định hay ý kiến? Chuyên đề con lắc có đưa vào kế hoạch tháng 11 không? Ai thông báo kết luận cho GV G?\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đếm câu \"thống nhất\"/\"kết luận\" trong ghi chú gốc; số QUYẾT ĐỊNH trong bản nháp phải bằng đúng số đó",
+    "Mỗi dòng trong bảng việc phải trỏ về một quyết định có trong ghi chú; dòng nào không có nguồn thì xóa",
+    "Kiểm tra không có hạn hoặc đầu mối do AI tự đặt; chỗ thiếu phải có nhãn \"chưa rõ – hỏi chủ trì\"",
+    "Chủ trì và thư ký đọc, sửa, ký theo quy trình văn thư của trường"
+  ],
+  "safeguards": [
+    "Không dán ghi chú có tên, thông tin học sinh hoặc nội dung kỷ luật cá nhân",
+    "Biên bản chính thức do thư ký và chủ trì xác nhận; AI chỉ tạo bản nháp",
+    "Không yêu cầu AI gửi biên bản hay giao việc qua tin nhắn"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

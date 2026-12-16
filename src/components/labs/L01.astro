@@ -1,0 +1,356 @@
+---
+// Lab L01 – Tự đánh giá chuyển đổi số bằng minh chứng. Logic trong src/lib/labs/selfAssessment.ts (có unit test).
+import { LEVELS, CHANNELS, CRISIS_SCENARIO } from '../../lib/labs/selfAssessment';
+---
+<section class="lab" id="lab-l01" aria-labelledby="l01-h">
+  <h2 id="l01-h">Thực hành</h2>
+  <p class="note" role="note"><strong>Chế độ ngoại tuyến – dữ liệu giả lập.</strong> Lab chạy hoàn toàn trên trình duyệt, không gửi dữ liệu đi đâu, không dùng AI. Minh chứng là của "Trường Minh Họa" hư cấu. Dữ liệu lưu trong trình duyệt để bạn quay lại làm tiếp.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Cách làm</h3>
+    <ol>
+      <li>Phần 1: chọn cấp học, gắn trạng thái <strong>Có / Thiếu / Chưa kiểm tra</strong> cho 10 minh chứng và ghi chú nơi lưu minh chứng.</li>
+      <li>Phần 2: xếp từng loại thông tin vào kênh <strong>Công khai / Nội bộ / Riêng tư</strong> (kéo thả hoặc chọn trong ô), rồi bấm "Chấm phân loại".</li>
+      <li>Phần 3: sắp xếp 5 bước phản hồi khủng hoảng truyền thông (kéo thả hoặc nút ↑ ↓), rồi bấm "Kiểm tra thứ tự".</li>
+      <li>Bấm "Tải P1 (Markdown)" để lưu sản phẩm P1.</li>
+    </ol>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="sample">Nạp dữ liệu mẫu</button>
+    <button class="btn secondary" type="button" data-act="reset">Làm lại từ đầu</button>
+  </div>
+
+  <h3>Phần 1. Minh chứng theo cấp học</h3>
+  <div class="field" style="max-width:20rem">
+    <label for="l01-level">Cấp học</label>
+    <select id="l01-level" data-level>
+      {LEVELS.map((l) => <option value={l.id}>{l.label}</option>)}
+    </select>
+  </div>
+  <p class="note" role="note" data-label></p>
+  <div data-evidence></div>
+
+  <h4>Kết quả tự đánh giá</h4>
+  <div data-summary aria-live="polite"></div>
+
+  <h3>Phần 2. Thông tin nào đưa lên kênh nào?</h3>
+  <p class="hint">Kéo thẻ vào một kênh, hoặc dùng ô chọn trên mỗi thẻ (dùng được bằng bàn phím). Thông tin cá nhân của học sinh, phụ huynh không bao giờ đưa lên kênh công khai.</p>
+  <div class="zones">
+    <div class="zone" role="group" data-zone="" aria-labelledby="l01-z-pool">
+      <h4 id="l01-z-pool">Chưa xếp</h4>
+      <div class="zone-body" data-zone-body=""></div>
+    </div>
+    {CHANNELS.map((c) => (
+      <div class="zone" role="group" data-zone={c.id} aria-labelledby={`l01-z-${c.id}`}>
+        <h4 id={`l01-z-${c.id}`}>{c.label}</h4>
+        <p class="hint">{c.desc}</p>
+        <div class="zone-body" data-zone-body={c.id}></div>
+      </div>
+    ))}
+  </div>
+  <div data-ch-alert role="alert"></div>
+  <div class="toolbar"><button class="btn" type="button" data-act="grade-ch">Chấm phân loại</button></div>
+  <div data-ch-result aria-live="polite"></div>
+
+  <h3>Phần 3. Mô phỏng phản hồi khủng hoảng truyền thông</h3>
+  <div class="card"><strong>Tình huống (giả lập):</strong> {CRISIS_SCENARIO}</div>
+  <p class="hint">Sắp xếp 5 bước theo thứ tự nên làm. Kéo thả từng bước, hoặc dùng nút ↑ ↓.</p>
+  <ol class="crisis" data-crisis></ol>
+  <div class="toolbar"><button class="btn" type="button" data-act="grade-cr">Kiểm tra thứ tự</button></div>
+  <div data-cr-result aria-live="polite"></div>
+
+  <h3>Xuất sản phẩm P1</h3>
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="md">Tải P1 (Markdown)</button>
+  </div>
+  <p data-status class="hint" aria-live="polite"></p>
+</section>
+
+<style>
+  .zones { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+  .zone { border: 2px dashed var(--line); border-radius: 10px; padding: .6rem; background: var(--surface); min-height: 6rem; }
+  .zone h4 { margin: 0 0 .2rem; }
+  .zone p { margin: 0 0 .4rem; }
+  .zone.drag-over { border-color: var(--teal); border-style: solid; }
+  #lab-l01 :global(.chip) { border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 8px; padding: .45rem .55rem; margin: .4rem 0; background: var(--surface); cursor: grab; }
+  #lab-l01 :global(.chip.bad) { border-left-color: var(--warn-border); }
+  #lab-l01 :global(.chip label) { display: block; font-weight: 400; font-size: .85rem; margin-top: .3rem; }
+  #lab-l01 :global(.chip select) { width: 100%; margin-top: .15rem; }
+  #lab-l01 :global(.ev) { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 .8rem; padding: .6rem .9rem; background: var(--surface); }
+  #lab-l01 :global(.ev legend) { font-weight: 700; padding: 0 .3rem; }
+  #lab-l01 :global(.ev .opts) { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: .2rem 0 .5rem; }
+  #lab-l01 :global(.ev input[type='text']) { width: 100%; }
+  .crisis { padding-left: 0; list-style: none; counter-reset: st; }
+  #lab-l01 :global(.crisis li) { counter-increment: st; display: flex; gap: .6rem; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: .45rem .6rem; margin: .4rem 0; background: var(--surface); cursor: grab; max-width: none; }
+  #lab-l01 :global(.crisis li::before) { content: counter(st) '.'; font-weight: 800; color: var(--navy); }
+  #lab-l01 :global(.crisis li span) { flex: 1; min-width: 0; }
+  #lab-l01 :global(.crisis li .btns) { display: flex; gap: .25rem; flex: none; }
+</style>
+
+<script>
+  import {
+    CHANNELS, CHANNEL_LABEL, CRISIS_START, CRISIS_STEPS, EVIDENCE, INFO_ITEMS, STATUS_LABEL,
+    gradeChannels, gradeCrisis, isChannel, isLevel, isPermutation, isStatus, levelLabel, moveItem, moveTo, privacyAlert,
+    summarizeAssessment, toMarkdownP1, type Channel, type Level, type Status,
+  } from '../../lib/labs/selfAssessment';
+  import { load, update } from '../../lib/storage';
+
+  const KEY = 'L01';
+  interface LevelData { statuses: Record<string, Status>; notes: Record<string, string> }
+  interface State { level: Level; byLevel: Partial<Record<Level, LevelData>>; channels: Record<string, Channel>; crisis: string[] }
+
+  const fresh = (level: Level = 'THCS'): State => ({ level, byLevel: {}, channels: {}, crisis: [...CRISIS_START] });
+  function restore(raw: unknown): State {
+    const s = raw as Partial<State> | undefined;
+    if (!s || !isLevel(s.level)) return fresh();
+    const out = fresh(s.level);
+    if (s.byLevel && typeof s.byLevel === 'object') {
+      for (const lv of ['MN', 'TH', 'THCS', 'THPT'] as Level[]) {
+        const d = s.byLevel[lv];
+        if (!d) continue;
+        const statuses: Record<string, Status> = {};
+        const notes: Record<string, string> = {};
+        for (const [k, v] of Object.entries(d.statuses ?? {})) if (isStatus(v)) statuses[k] = v;
+        for (const [k, v] of Object.entries(d.notes ?? {})) if (typeof v === 'string') notes[k] = v;
+        out.byLevel[lv] = { statuses, notes };
+      }
+    }
+    if (s.channels && typeof s.channels === 'object') for (const [k, v] of Object.entries(s.channels)) if (isChannel(v)) out.channels[k] = v;
+    if (Array.isArray(s.crisis) && isPermutation(s.crisis)) out.crisis = [...s.crisis];
+    return out;
+  }
+
+  const root = document.querySelector<HTMLElement>('#lab-l01')!;
+  const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const levelSel = $<HTMLSelectElement>('[data-level]');
+  const labelBox = $('[data-label]');
+  const evBox = $('[data-evidence]');
+  const summaryBox = $('[data-summary]');
+  const chAlert = $('[data-ch-alert]');
+  const chResult = $('[data-ch-result]');
+  const crList = $<HTMLOListElement>('[data-crisis]');
+  const crResult = $('[data-cr-result]');
+  const status = $('[data-status]');
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  const saved = load();
+  let st: State = saved.labs[KEY] ? restore(saved.labs[KEY]) : fresh(isLevel(saved.profile.level) ? saved.profile.level : 'THCS');
+  const persist = () => update((s) => { s.labs[KEY] = st; });
+  const cur = (): LevelData => (st.byLevel[st.level] ??= { statuses: {}, notes: {} });
+
+  /* ---------- Phần 1 ---------- */
+  function renderEvidence() {
+    levelSel.value = st.level;
+    labelBox.textContent = levelLabel(st.level);
+    const d = cur();
+    evBox.innerHTML = EVIDENCE[st.level].map((e, i) => {
+      const v = d.statuses[e.id] ?? 'chua';
+      const opts = (['co', 'thieu', 'chua'] as Status[]).map((s) =>
+        `<label class="opt"><input type="radio" name="l01-st-${e.id}" value="${s}" data-st="${e.id}" ${v === s ? 'checked' : ''}> ${STATUS_LABEL[s]}</label>`).join('');
+      return `<fieldset class="ev"><legend>${i + 1}. ${esc(e.text)}</legend>
+        <div class="opts">${opts}</div>
+        <label for="l01-note-${e.id}" class="hint">Ghi chú minh chứng (nơi lưu, số văn bản giả lập; không ghi tên học sinh)</label>
+        <input type="text" id="l01-note-${e.id}" data-note="${e.id}" value="${esc(d.notes[e.id] ?? '')}" maxlength="300"></fieldset>`;
+    }).join('');
+    renderSummary();
+  }
+
+  function renderSummary() {
+    const s = summarizeAssessment(st.level, cur().statuses);
+    summaryBox.innerHTML = `
+      <div class="grid">
+        <div class="card"><div class="stat">✓ ${s.co}</div><div>Có minh chứng</div></div>
+        <div class="card"><div class="stat">✗ ${s.thieu}</div><div>Thiếu</div></div>
+        <div class="card"><div class="stat">? ${s.chua}</div><div>Chưa kiểm tra</div></div>
+      </div>
+      <div class="card" style="margin-top:1rem"><strong>3 minh chứng cần ưu tiên</strong> <span class="hint">(thiếu trước, rồi chưa kiểm tra)</span>
+        ${s.priorities.length
+          ? `<ol>${s.priorities.map((p) => `<li>${esc(p.text)} <span class="badge ${p.status === 'thieu' ? 'warn' : 'muted'}">${STATUS_LABEL[p.status]}</span></li>`).join('')}</ol>`
+          : '<p class="ok-box">Cả 10 minh chứng đều đã có. Hãy đối chiếu lại với văn bản gốc trước khi báo cáo.</p>'}
+      </div>
+      <p class="hint">${esc(s.note)}</p>`;
+  }
+
+  evBox.addEventListener('change', (e) => {
+    const el = e.target as HTMLInputElement;
+    if (el.dataset.st && isStatus(el.value)) {
+      cur().statuses[el.dataset.st] = el.value;
+      persist();
+      renderSummary();
+    }
+  });
+  evBox.addEventListener('input', (e) => {
+    const el = e.target as HTMLInputElement;
+    if (el.dataset.note) {
+      cur().notes[el.dataset.note] = el.value;
+      persist();
+    }
+  });
+  levelSel.addEventListener('change', () => {
+    if (!isLevel(levelSel.value)) return;
+    st.level = levelSel.value;
+    persist();
+    renderEvidence();
+    status.textContent = `Đã chuyển sang danh mục minh chứng ${levelSel.selectedOptions[0].text}.`;
+  });
+
+  /* ---------- Phần 2 ---------- */
+  function renderChannels(focusId?: string) {
+    root.querySelectorAll<HTMLElement>('[data-zone-body]').forEach((z) => (z.innerHTML = ''));
+    for (const it of INFO_ITEMS) {
+      const ch = st.channels[it.id];
+      const bad = privacyAlert(it.id, ch) !== null;
+      const opts = [`<option value="">Chưa xếp</option>`, ...CHANNELS.map((c) => `<option value="${c.id}" ${ch === c.id ? 'selected' : ''}>${c.label}</option>`)].join('');
+      const html = `<div class="chip${bad ? ' bad' : ''}" draggable="true" data-item="${it.id}">
+        ${bad ? '<strong>⚠ </strong>' : ''}${esc(it.text)}
+        <label for="l01-ch-${it.id}">Chọn kênh</label>
+        <select id="l01-ch-${it.id}" data-ch="${it.id}">${opts}</select></div>`;
+      root.querySelector<HTMLElement>(`[data-zone-body="${ch ?? ''}"]`)!.insertAdjacentHTML('beforeend', html);
+    }
+    if (focusId) root.querySelector<HTMLSelectElement>(`#l01-ch-${focusId}`)?.focus();
+  }
+
+  function assign(id: string, ch: Channel | undefined) {
+    if (ch) st.channels[id] = ch;
+    else delete st.channels[id];
+    persist();
+    const alert = privacyAlert(id, ch);
+    chAlert.innerHTML = alert ? `<div class="warn"><strong>${esc(alert)}</strong></div>` : '';
+    chResult.innerHTML = '';
+  }
+
+  root.addEventListener('change', (e) => {
+    const el = e.target as HTMLSelectElement;
+    if (!el.dataset.ch) return;
+    const id = el.dataset.ch;
+    assign(id, isChannel(el.value) ? el.value : undefined);
+    renderChannels(id);
+  });
+  root.addEventListener('dragstart', (e) => {
+    const chip = (e.target as HTMLElement).closest<HTMLElement>('[data-item]');
+    if (chip && e.dataTransfer) { e.dataTransfer.setData('text/plain', `item:${chip.dataset.item}`); e.dataTransfer.effectAllowed = 'move'; }
+  });
+  root.querySelectorAll<HTMLElement>('[data-zone]').forEach((zone) => {
+    zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('drag-over'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+    zone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      zone.classList.remove('drag-over');
+      const data = e.dataTransfer?.getData('text/plain') ?? '';
+      if (!data.startsWith('item:')) return;
+      const id = data.slice(5);
+      if (!INFO_ITEMS.some((x) => x.id === id)) return;
+      const z = zone.dataset.zone;
+      assign(id, isChannel(z) ? z : undefined);
+      renderChannels();
+      status.textContent = `Đã xếp vào kênh ${isChannel(z) ? CHANNEL_LABEL[z] : 'Chưa xếp'}.`;
+    });
+  });
+  $('[data-act="grade-ch"]').addEventListener('click', () => {
+    const g = gradeChannels(st.channels);
+    const icon = { dung: '✓ Đúng', sai: '✗ Sai', 'lo-du-lieu': '⚠ Lỗi', 'chua-chon': '? Chưa chọn' } as const;
+    const cls = { dung: 'ok', sai: 'warn', 'lo-du-lieu': 'warn', 'chua-chon': 'muted' } as const;
+    chResult.innerHTML = `
+      <div class="${g.privacyErrors.length ? 'warn' : g.correctCount === g.total ? 'ok-box' : 'note'}">
+        <strong>Đúng ${g.correctCount}/${g.total}.</strong>
+        ${g.privacyErrors.length ? ` Có ${g.privacyErrors.length} thông tin cá nhân bị đưa lên kênh công khai – phải sửa ngay.` : ''}
+        ${g.unanswered ? ` Còn ${g.unanswered} thẻ chưa xếp.` : ''}
+      </div>
+      <ul>${g.results.map((r) => `<li><span class="badge ${cls[r.verdict]}">${icon[r.verdict]}</span> <strong>${esc(r.text)}</strong>: ${esc(r.message)}</li>`).join('')}</ul>`;
+  });
+
+  /* ---------- Phần 3 ---------- */
+  function renderCrisis(focus?: { id: string; dir: 'up' | 'down' }) {
+    const n = st.crisis.length;
+    crList.innerHTML = st.crisis.map((id, i) => {
+      const step = CRISIS_STEPS.find((s) => s.id === id)!;
+      return `<li draggable="true" data-step="${id}" data-i="${i}"><span>${esc(step.text)}</span><span class="btns">
+        <button class="btn small secondary" type="button" data-mv="-1" data-i="${i}" aria-label="Đưa bước ${i + 1} lên trên" ${i === 0 ? 'disabled' : ''}>↑</button>
+        <button class="btn small secondary" type="button" data-mv="1" data-i="${i}" aria-label="Đưa bước ${i + 1} xuống dưới" ${i === n - 1 ? 'disabled' : ''}>↓</button></span></li>`;
+    }).join('');
+    if (focus) {
+      const li = crList.querySelector<HTMLElement>(`[data-step="${focus.id}"]`);
+      const b = li?.querySelector<HTMLButtonElement>(`[data-mv="${focus.dir === 'up' ? -1 : 1}"]`);
+      (b && !b.disabled ? b : li?.querySelector<HTMLButtonElement>('button:not([disabled])'))?.focus();
+    }
+  }
+  crList.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-mv]');
+    if (!b) return;
+    const i = Number(b.dataset.i);
+    const dir = Number(b.dataset.mv) as -1 | 1;
+    const id = st.crisis[i];
+    st.crisis = moveItem(st.crisis, i, dir);
+    persist();
+    crResult.innerHTML = '';
+    renderCrisis({ id, dir: dir < 0 ? 'up' : 'down' });
+    status.textContent = `Đã chuyển bước sang vị trí ${st.crisis.indexOf(id) + 1}.`;
+  });
+  crList.addEventListener('dragstart', (e) => {
+    const li = (e.target as HTMLElement).closest<HTMLElement>('[data-step]');
+    if (li && e.dataTransfer) { e.dataTransfer.setData('text/plain', `step:${li.dataset.i}`); e.dataTransfer.effectAllowed = 'move'; }
+  });
+  crList.addEventListener('dragover', (e) => e.preventDefault());
+  crList.addEventListener('drop', (e) => {
+    e.preventDefault();
+    const data = e.dataTransfer?.getData('text/plain') ?? '';
+    const li = (e.target as HTMLElement).closest<HTMLElement>('[data-step]');
+    if (!data.startsWith('step:') || !li) return;
+    st.crisis = moveTo(st.crisis, Number(data.slice(5)), Number(li.dataset.i));
+    persist();
+    crResult.innerHTML = '';
+    renderCrisis();
+  });
+  $('[data-act="grade-cr"]').addEventListener('click', () => {
+    const g = gradeCrisis(st.crisis);
+    crResult.innerHTML = `<div class="${g.allCorrect ? 'ok-box' : 'note'}"><strong>${esc(g.message)}</strong></div>
+      <ul>${g.items.map((x) => `<li><span class="badge ${x.ok ? 'ok' : 'warn'}">${x.ok ? '✓ Đúng' : '✗ Chưa đúng'}</span> ${esc(x.message)}</li>`).join('')}</ul>`;
+  });
+
+  /* ---------- Chung ---------- */
+  const SAMPLE_STATUS: Status[] = ['co', 'co', 'thieu', 'chua', 'co', 'co', 'thieu', 'chua', 'co', 'chua'];
+  const SAMPLE_NOTE: Record<number, string> = {
+    0: 'Kế hoạch số 01/KH-THMH (giả lập), đã ký, lưu ổ chung',
+    1: 'Thư mục "Ho so to" trên ổ chung, cập nhật tháng 11',
+    2: 'Chưa có bản được duyệt; cần hỏi bộ phận phụ trách',
+    6: 'Chưa thấy văn bản; đề xuất xây dựng trong học kỳ II',
+  };
+  $('[data-act="sample"]').addEventListener('click', () => {
+    const statuses: Record<string, Status> = {};
+    const notes: Record<string, string> = {};
+    EVIDENCE[st.level].forEach((e, i) => { statuses[e.id] = SAMPLE_STATUS[i]; if (SAMPLE_NOTE[i]) notes[e.id] = SAMPLE_NOTE[i]; });
+    st.byLevel[st.level] = { statuses, notes };
+    persist();
+    renderEvidence();
+    status.textContent = 'Đã nạp minh chứng mẫu cho cấp học đang chọn: 5 có, 2 thiếu, 3 chưa kiểm tra. Phần 2 và 3 bạn tự làm.';
+  });
+  $('[data-act="reset"]').addEventListener('click', () => {
+    st = fresh(st.level);
+    persist();
+    chAlert.innerHTML = '';
+    chResult.innerHTML = '';
+    crResult.innerHTML = '';
+    renderEvidence();
+    renderChannels();
+    renderCrisis();
+    status.textContent = 'Đã xóa toàn bộ dữ liệu của lab.';
+  });
+  $('[data-act="md"]').addEventListener('click', () => {
+    const d = cur();
+    const md = toMarkdownP1({ level: st.level, statuses: d.statuses, notes: d.notes, channels: st.channels, crisisOrder: st.crisis, date: new Date().toLocaleDateString('vi-VN') });
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `P1-tu-danh-gia-${st.level}.md`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    status.textContent = 'Đã tải P1 dạng Markdown. Bản tự đánh giá nội bộ, không phải kết quả chấm chính thức.';
+  });
+
+  renderEvidence();
+  renderChannels();
+  renderCrisis();
+</script>

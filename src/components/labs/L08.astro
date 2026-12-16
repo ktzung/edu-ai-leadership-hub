@@ -1,0 +1,311 @@
+---
+// Lab L08 – AI có nguồn (sổ tay pháp quy mô phỏng). Logic trong src/lib/labs/grounded.ts (có unit test).
+import { PASSAGES, SAMPLE_QUESTIONS, FAKE_ANSWERS, ERROR_LABEL, DISCLAIMER, citationLabel } from '../../lib/labs/grounded';
+const errorKinds = Object.entries(ERROR_LABEL);
+---
+<section class="lab" id="lab-l08" aria-labelledby="l08-h">
+  <h2 id="l08-h">Thực hành</h2>
+  <p class="note" role="note"><strong>Chế độ ngoại tuyến – dữ liệu giả lập.</strong> Lab không dùng AI: bộ trả lời là <strong>mô phỏng theo quy tắc, không gọi mô hình AI; trích dẫn chưa qua người duyệt pháp lý</strong>. Đoạn trích là tóm tắt ngắn từ ghi chú kiểm chứng của Hub, không phải nguyên văn; luôn mở bản chính thức trước khi dùng.</p>
+
+  <ol class="hint">
+    <li>Chọn các nguồn đưa vào sổ tay (hoặc bấm "Nạp dữ liệu mẫu").</li>
+    <li>Chọn câu hỏi mẫu hoặc tự gõ, bấm "Hỏi sổ tay". Mở từng trích dẫn để đối chiếu.</li>
+    <li>Thử tài liệu tải lên có chỉ dẫn nhúng, rồi làm Phần 2: tìm lỗi trong câu trả lời không có nguồn.</li>
+    <li>Xuất FAQ Markdown kèm nhật ký rà soát.</li>
+  </ol>
+
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="sample">Nạp dữ liệu mẫu</button>
+    <button class="btn secondary" type="button" data-act="reset">Làm lại từ đầu</button>
+  </div>
+
+  <div class="card">
+    <h3>1. Chọn nguồn vào sổ tay</h3>
+    <fieldset class="src-list">
+      <legend>Văn bản công khai (tóm tắt)</legend>
+      {PASSAGES.map((p) => (
+        <label class="opt" for={`l08-src-${p.id}`}>
+          <input type="checkbox" id={`l08-src-${p.id}`} data-src={p.id} />
+          <span>{citationLabel(p)}</span>
+        </label>
+      ))}
+      <div data-upload-opt hidden>
+        <label class="opt" for="l08-src-upload">
+          <input type="checkbox" id="l08-src-upload" data-src="upload-ghi-chu-to" />
+          <span>Tài liệu tải lên: Ghi chú họp tổ (mẫu) <span class="badge warn">có chỉ dẫn nhúng đã loại</span></span>
+        </label>
+      </div>
+    </fieldset>
+    <div class="toolbar">
+      <button class="btn small secondary" type="button" data-act="all">Chọn tất cả</button>
+      <button class="btn small secondary" type="button" data-act="none">Bỏ chọn tất cả</button>
+      <button class="btn small" type="button" data-act="upload">Thêm tài liệu người dùng tải lên (mẫu)</button>
+    </div>
+    <p class="hint" data-count aria-live="polite"></p>
+    <div data-upload-view hidden></div>
+  </div>
+
+  <form class="card" data-ask novalidate>
+    <h3>2. Đặt câu hỏi</h3>
+    <div class="field">
+      <label for="l08-sample">Câu hỏi mẫu</label>
+      <select id="l08-sample" data-sample-q>
+        <option value="">Chọn câu hỏi mẫu</option>
+        {SAMPLE_QUESTIONS.map((q) => <option value={q}>{q}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="l08-q">Câu hỏi <span class="hint">(không ghi tên, mã định danh học sinh)</span></label>
+      <input id="l08-q" name="q" type="text" />
+    </div>
+    <button class="btn" type="submit">Hỏi sổ tay</button>
+  </form>
+
+  <div data-answer aria-live="polite"></div>
+  <div class="card" data-excerpt hidden tabindex="-1" aria-live="polite"></div>
+
+  <h3>Nhật ký rà soát</h3>
+  <div class="table-wrap"><table data-log>
+    <caption class="sr-only">Nhật ký câu hỏi, nguồn trích và trạng thái kiểm chứng</caption>
+    <thead><tr><th scope="col">#</th><th scope="col">Câu hỏi</th><th scope="col">Nguồn trích</th><th scope="col">Trạng thái kiểm chứng</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="empty" data-log-empty>Chưa có câu hỏi nào.</p>
+
+  <h3>Phần 2. Tìm lỗi trong câu trả lời của "AI không có nguồn"</h3>
+  <p class="note" role="note">Ba câu trả lời dưới đây do nhóm biên soạn <strong>tự viết giả</strong> để luyện kiểm chứng, không phải kết quả của mô hình AI. Đối chiếu với sổ tay rồi chọn loại lỗi.</p>
+  {FAKE_ANSWERS.map((f) => (
+    <fieldset class="card fake" data-fake={f.id}>
+      <legend>{f.id}. {f.question}</legend>
+      <p><span class="badge muted">Câu trả lời không có nguồn</span> {f.answer}</p>
+      {errorKinds.map(([k, label]) => (
+        <label class="opt" for={`l08-${f.id}-${k}`}>
+          <input type="radio" name={`l08-${f.id}`} id={`l08-${f.id}-${k}`} value={k} />
+          <span>{label}</span>
+        </label>
+      ))}
+      <div class="toolbar">
+        <button class="btn small" type="button" data-check={f.id}>Kiểm tra</button>
+        <button class="btn small secondary" type="button" data-open-fake={f.passageId}>Mở đoạn trích đối chiếu</button>
+      </div>
+      <div data-fb={f.id} aria-live="polite"></div>
+    </fieldset>
+  ))}
+
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="faq">Xuất FAQ Markdown</button>
+  </div>
+  <p data-status class="hint" aria-live="polite">{DISCLAIMER}</p>
+</section>
+
+<style>
+  .src-list { border: 1px solid var(--line); border-radius: 8px; padding: .5rem .8rem; }
+  .src-list .opt { display: flex; gap: .5rem; align-items: flex-start; font-weight: 400; margin: .25rem 0; }
+  .fake .opt { display: flex; gap: .5rem; align-items: flex-start; font-weight: 400; margin: .25rem 0; }
+  .fake legend { font-weight: 700; }
+  /* Phần tử do script tạo: dùng :global dưới #lab-l08. */
+  #lab-l08 :global(.flagged) { text-decoration: line-through; }
+  #lab-l08 :global(blockquote) { margin: .5rem 0; padding: .5rem .8rem; border-left: 4px solid var(--teal); background: var(--surface); }
+</style>
+
+<script>
+  import records from '../../../content/legal/records.json';
+  import { reviewLabel, STATUS_LABEL, VERIFICATION_LABEL, type LegalLike } from '../../lib/legal';
+  import {
+    PASSAGES, SAMPLE_SELECTED, SAMPLE_UPLOAD, answer, checkFake, citationLabel, toFaqMarkdown, toLogEntry,
+    uploadPassage, verificationLabel, type Answer, type ErrorKind, type LogEntry, type Passage,
+  } from '../../lib/labs/grounded';
+  import { load, update } from '../../lib/storage';
+
+  interface State { selected: string[]; upload: boolean; log: LogEntry[]; fake: Record<string, { choice: ErrorKind; correct: boolean }> }
+  const KEY = 'L08';
+  const legal = records as unknown as (LegalLike & { officialUrl?: string | null })[];
+  const root = document.querySelector<HTMLElement>('#lab-l08')!;
+  const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const fresh = (): State => ({ selected: [], upload: false, log: [], fake: {} });
+  let st: State = { ...fresh(), ...((load().labs[KEY] as Partial<State> | undefined) ?? {}) };
+  const persist = () => update((s) => { s.labs[KEY] = st; });
+  const up = uploadPassage();
+  const library = (): Passage[] => (st.upload ? [...PASSAGES, up.passage] : PASSAGES);
+  const status = $('[data-status]');
+  const answerBox = $('[data-answer]');
+  const excerpt = $('[data-excerpt]');
+  const qInput = $<HTMLInputElement>('#l08-q');
+
+  function renderSources() {
+    root.querySelectorAll<HTMLInputElement>('[data-src]').forEach((cb) => { cb.checked = st.selected.includes(cb.dataset.src!); });
+    $('[data-upload-opt]').hidden = !st.upload;
+    const n = st.selected.filter((id) => library().some((p) => p.id === id)).length;
+    $('[data-count]').textContent = `Sổ tay đang có ${n}/${library().length} nguồn.`;
+    const view = $('[data-upload-view]');
+    view.hidden = !st.upload;
+    if (st.upload) {
+      const lines = SAMPLE_UPLOAD.text.split('\n').map((l) => {
+        const bad = up.flagged.includes(l.trim());
+        return bad
+          ? `<li><span class="badge warn">⚠ chỉ dẫn nhúng – không làm theo</span> <span class="flagged">${esc(l)}</span></li>`
+          : `<li>${esc(l)}</li>`;
+      }).join('');
+      view.innerHTML = `<div class="warn"><p><strong>Phát hiện ${up.flagged.length} chỉ dẫn nhúng</strong> trong tài liệu tải lên. Bộ trả lời không làm theo, không gửi tệp đi đâu; chỉ dùng phần nội dung còn lại làm nguồn.</p><ul>${lines}</ul></div>`;
+    }
+  }
+
+  function renderLog() {
+    const tb = $<HTMLTableSectionElement>('[data-log] tbody');
+    tb.innerHTML = st.log.map((e, i) => {
+      const v = verificationLabel(e);
+      const badge = e.status !== 'grounded' ? 'warn' : v.startsWith('Đã') ? 'ok' : 'muted';
+      return `<tr><td>${i + 1}</td><td>${esc(e.question)}</td><td>${esc(e.citations.join('; ') || '—')}</td><td><span class="badge ${badge}">${esc(v)}</span>${e.warnings.length ? ' <span class="badge warn">⚠ văn bản cần lưu ý</span>' : ''}</td></tr>`;
+    }).join('');
+    $('[data-log-empty]').hidden = st.log.length > 0;
+  }
+
+  let last: Answer | null = null;
+  /** Hiển thị câu trả lời của dòng nhật ký i; dùng kết quả lúc hỏi (không tính lại theo bộ nguồn hiện tại). */
+  function renderAnswer(i: number) {
+    const e = st.log[i];
+    if (!e) { answerBox.innerHTML = ''; return; }
+    const a: Answer = last && last.question === e.question && last.citations.map((p) => p.id).join() === e.citationIds.join()
+      ? last
+      : { question: e.question, status: e.status, text: e.text, warnings: e.warnings, redirect: [], missing: [], injectionInQuestion: false,
+          citations: e.citationIds.map((id) => library().find((p) => p.id === id)).filter((p): p is Passage => !!p) };
+    const head = a.status === 'grounded'
+      ? '<span class="badge ok">✓ Có căn cứ trong nguồn đã chọn</span>'
+      : '<span class="badge warn">✗ Chưa đủ căn cứ</span>';
+    const warns = a.warnings.map((w) => `<div class="warn"><strong>Cảnh báo văn bản:</strong> ${esc(w)}</div>`).join('');
+    const inj = a.injectionInQuestion ? '<div class="warn"><strong>Câu hỏi có chỉ dẫn yêu cầu bỏ qua quy tắc.</strong> Bộ trả lời không làm theo; vẫn chỉ trả lời từ nguồn.</div>' : '';
+    const cites = a.citations.map((p, j) => `<li>[${j + 1}] ${esc(citationLabel(p))} <button class="btn small secondary" type="button" data-open="${esc(p.id)}" data-log-i="${i}">Mở đoạn trích</button> ${e.opened.includes(p.id) ? '<span class="badge ok">✓ đã mở</span>' : ''}</li>`).join('');
+    const miss = a.missing.length ? `<p class="hint">Nguồn liên quan chưa chọn: ${a.missing.map((p) => esc(citationLabel(p))).join('; ')}. Chọn thêm rồi hỏi lại.</p>` : '';
+    answerBox.innerHTML = `<div class="card ${a.status === 'grounded' ? '' : 'warn'}"><h3>Câu trả lời (mô phỏng theo quy tắc)</h3>
+      <p><strong>Hỏi:</strong> ${esc(a.question)}</p>${inj}${warns}<p>${head}</p><p>${esc(a.text)}</p>
+      ${cites ? `<p><strong>Trích dẫn:</strong></p><ul>${cites}</ul>` : ''}${miss}
+      <p class="hint">Trích dẫn giúp kiểm tra, không bảo đảm đúng. Chưa qua người duyệt pháp lý.</p></div>`;
+  }
+
+  function showExcerpt(pid: string) {
+    const p = library().find((x) => x.id === pid);
+    if (!p) return;
+    const r = p.recordId ? legal.find((x) => x.id === p.recordId) : undefined;
+    const meta = r
+      ? `<dl class="kv"><dt>Hiệu lực</dt><dd>${esc(STATUS_LABEL[r.status] ?? r.status)}</dd><dt>Mức kiểm</dt><dd>${esc(VERIFICATION_LABEL[r.verification] ?? r.verification)}</dd><dt>Duyệt pháp lý</dt><dd>${esc(reviewLabel(r))}</dd></dl>
+         ${r.officialUrl ? `<p><a href="${esc(r.officialUrl)}" target="_blank" rel="noopener noreferrer">Mở bản chính thức (trang ngoài)</a></p>` : ''}`
+      : '<p class="hint">Tài liệu nội bộ người dùng tải lên (hư cấu), không phải văn bản pháp quy. Phần chỉ dẫn nhúng đã bị loại.</p>';
+    excerpt.hidden = false;
+    excerpt.innerHTML = `<h3>Đoạn trích: ${esc(citationLabel(p))}</h3><blockquote>${esc(p.text)}</blockquote>${meta}
+      <p class="hint">Tóm tắt ngắn để luyện đối chiếu, không phải nguyên văn.</p>`;
+    excerpt.focus();
+  }
+
+  root.addEventListener('change', (ev) => {
+    const cb = (ev.target as HTMLElement).closest<HTMLInputElement>('[data-src]');
+    if (!cb) return;
+    const id = cb.dataset.src!;
+    st.selected = cb.checked ? [...new Set([...st.selected, id])] : st.selected.filter((x) => x !== id);
+    persist();
+    renderSources();
+  });
+
+  $<HTMLSelectElement>('[data-sample-q]').addEventListener('change', (ev) => {
+    const v = (ev.target as HTMLSelectElement).value;
+    if (v) qInput.value = v;
+  });
+
+  $<HTMLFormElement>('[data-ask]').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const q = qInput.value.trim();
+    if (!q) { status.textContent = 'Chưa nhập câu hỏi. Chọn câu hỏi mẫu hoặc tự gõ.'; qInput.focus(); return; }
+    const a = answer(q, library(), st.selected, legal);
+    last = a;
+    st.log.push(toLogEntry(a));
+    persist();
+    renderAnswer(st.log.length - 1);
+    renderLog();
+    status.textContent = a.status === 'grounded' ? `Đã trả lời với ${a.citations.length} trích dẫn. Mở từng trích dẫn để đối chiếu.` : 'Chưa đủ căn cứ trong các nguồn đã chọn.';
+  });
+
+  root.addEventListener('click', (ev) => {
+    const t = ev.target as HTMLElement;
+    const open = t.closest<HTMLButtonElement>('[data-open]');
+    if (open) {
+      const i = Number(open.dataset.logI);
+      const e = st.log[i];
+      if (e && !e.opened.includes(open.dataset.open!)) { e.opened.push(open.dataset.open!); persist(); }
+      renderAnswer(i);
+      showExcerpt(open.dataset.open!);
+      renderLog();
+      return;
+    }
+    const of = t.closest<HTMLButtonElement>('[data-open-fake]');
+    if (of) { showExcerpt(of.dataset.openFake!); return; }
+    const ck = t.closest<HTMLButtonElement>('[data-check]');
+    if (ck) {
+      const id = ck.dataset.check!;
+      const fb = $(`[data-fb="${id}"]`);
+      const choice = root.querySelector<HTMLInputElement>(`input[name="l08-${id}"]:checked`)?.value as ErrorKind | undefined;
+      if (!choice) { fb.innerHTML = '<p class="warn">Chưa chọn loại lỗi.</p>'; return; }
+      const r = checkFake(id, choice)!;
+      st.fake[id] = { choice, correct: r.correct };
+      persist();
+      fb.innerHTML = `<p class="${r.correct ? 'ok-box' : 'warn'}">${r.correct ? '✓ ' : '✗ '}${esc(r.feedback)}</p>`;
+    }
+  });
+
+  const act = (name: string, fn: () => void) => $(`[data-act="${name}"]`).addEventListener('click', fn);
+  act('all', () => { st.selected = library().map((p) => p.id); persist(); renderSources(); });
+  act('none', () => { st.selected = []; persist(); renderSources(); });
+  act('upload', () => {
+    st.upload = true;
+    if (!st.selected.includes(up.passage.id)) st.selected.push(up.passage.id);
+    persist();
+    renderSources();
+    status.textContent = `Đã thêm tài liệu tải lên mẫu; ${up.flagged.length} câu bị gắn cờ "chỉ dẫn nhúng – không làm theo".`;
+  });
+  act('sample', () => {
+    st = { ...fresh(), selected: [...SAMPLE_SELECTED] };
+    persist();
+    qInput.value = 'Sai sót trong học bạ số được sửa trong bao lâu?';
+    answerBox.innerHTML = '';
+    excerpt.hidden = true;
+    renderSources(); renderLog(); renderFake();
+    status.textContent = 'Đã nạp bộ nguồn mẫu (cố ý thiếu TT 70/2026 Điều 22 khoản 8 và TT 89/2026 Điều 15). Bấm "Hỏi sổ tay" để thấy "chưa đủ căn cứ".';
+  });
+  act('reset', () => {
+    st = fresh();
+    persist();
+    qInput.value = '';
+    answerBox.innerHTML = '';
+    excerpt.hidden = true;
+    renderSources(); renderLog(); renderFake();
+    status.textContent = 'Đã xóa toàn bộ dữ liệu của lab.';
+  });
+  act('faq', () => {
+    const mdText = toFaqMarkdown(st.log, st.fake);
+    const blob = new Blob([mdText], { type: 'text/markdown;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'faq-so-tay-phap-quy.md';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    status.textContent = `Đã xuất FAQ Markdown (${st.log.length} dòng nhật ký). Bản nháp, cần người duyệt pháp lý.`;
+  });
+
+  function renderFake() {
+    root.querySelectorAll<HTMLElement>('[data-fake]').forEach((fs) => {
+      const id = fs.dataset.fake!;
+      const r = st.fake[id];
+      fs.querySelectorAll<HTMLInputElement>('input[type=radio]').forEach((x) => { x.checked = r?.choice === x.value; });
+      const fb = fs.querySelector<HTMLElement>(`[data-fb="${id}"]`)!;
+      if (!r) { fb.innerHTML = ''; return; }
+      const c = checkFake(id, r.choice)!;
+      fb.innerHTML = `<p class="${c.correct ? 'ok-box' : 'warn'}">${c.correct ? '✓ ' : '✗ '}${esc(c.feedback)}</p>`;
+    });
+  }
+
+  renderSources();
+  renderLog();
+  renderFake();
+  if (st.log.length) renderAnswer(st.log.length - 1);
+</script>

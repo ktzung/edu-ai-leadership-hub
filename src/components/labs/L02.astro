@@ -1,0 +1,259 @@
+---
+// Lab L02 – Ma trận RACI + quick win 30 ngày. Logic trong src/lib/labs/raci.ts (có unit test).
+import { LEVELS } from '../../lib/labs/raci';
+---
+<section class="lab" id="lab-l02" aria-labelledby="l02-h">
+  <h2 id="l02-h">Thực hành</h2>
+  <p class="note" role="note"><strong>Chế độ ngoại tuyến – dữ liệu giả lập.</strong> Lab chạy hoàn toàn trên trình duyệt, không gửi dữ liệu đi đâu, không dùng AI. Nhiệm vụ mẫu là của "Trường Minh Họa" hư cấu. Dữ liệu lưu trong trình duyệt để bạn quay lại làm tiếp.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Cách làm</h3>
+    <ol>
+      <li>Chọn cấp học, bấm "Nạp dữ liệu mẫu" (mẫu cố ý có 2 lỗi để bạn sửa) hoặc "Làm lại từ đầu" để có bảng trống.</li>
+      <li>Trong mỗi ô, chọn R, A, C, I hoặc để trống. Có thể sửa tên nhiệm vụ và tên vai trò.</li>
+      <li>Đọc phần "Kiểm tra" và sửa đến khi mỗi nhiệm vụ có đúng một A.</li>
+      <li>Thêm 1–3 việc "Quick win 30 ngày", rồi xuất CSV.</li>
+    </ol>
+    <dl class="kv">
+      <dt>R</dt><dd>Thực hiện – người trực tiếp làm (có thể nhiều người)</dd>
+      <dt>A</dt><dd>Chịu trách nhiệm cuối – người quyết định và trả lời về kết quả (đúng một người)</dd>
+      <dt>C</dt><dd>Tham vấn – được hỏi ý kiến trước khi làm</dd>
+      <dt>I</dt><dd>Được thông báo – được báo kết quả</dd>
+    </dl>
+  </div>
+
+  <div class="field-row">
+    <div class="field" style="max-width:18rem">
+      <label for="l02-level">Cấp học của bộ nhiệm vụ mẫu</label>
+      <select id="l02-level" data-level>{LEVELS.map((l) => <option value={l.id}>{l.label}</option>)}</select>
+    </div>
+  </div>
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="sample">Nạp dữ liệu mẫu</button>
+    <button class="btn secondary" type="button" data-act="reset">Làm lại từ đầu</button>
+  </div>
+
+  <h3>Ma trận 5 nhiệm vụ × 5 vai trò</h3>
+  <div class="table-wrap"><table data-matrix>
+    <caption class="sr-only">Ma trận RACI: hàng là nhiệm vụ, cột là vai trò</caption>
+    <thead></thead><tbody></tbody>
+  </table></div>
+  <p data-rename-msg class="hint" role="status"></p>
+
+  <h3>Kiểm tra</h3>
+  <div data-issues aria-live="polite"></div>
+
+  <h3>Quick win 30 ngày</h3>
+  <p class="hint">Việc nhỏ làm được trong 30 ngày để tạo thắng lợi ngắn hạn. Thước đo nên có con số kiểm được; không dùng số văn bản hay số lượt đăng nhập để đo chất lượng giáo viên.</p>
+  <form class="card" data-qw novalidate>
+    <div class="field-row">
+      <div class="field"><label for="l02-qw-task">Việc</label><input id="l02-qw-task" name="task" type="text" maxlength="150" /></div>
+      <div class="field"><label for="l02-qw-measure">Thước đo</label><input id="l02-qw-measure" name="measure" type="text" maxlength="150" placeholder="Ví dụ: 5/5 tổ nộp báo cáo đúng hạn" /></div>
+      <div class="field"><label for="l02-qw-owner">Người phụ trách</label><select id="l02-qw-owner" name="owner"></select></div>
+      <div class="field"><label for="l02-qw-due">Hạn <span class="hint">(trong 30 ngày)</span></label><input id="l02-qw-due" name="due" type="date" /></div>
+    </div>
+    <button class="btn" type="submit">Thêm quick win</button>
+    <div data-qw-errors role="alert"></div>
+  </form>
+  <div class="table-wrap"><table data-qw-list>
+    <thead><tr><th scope="col">#</th><th scope="col">Việc</th><th scope="col">Thước đo</th><th scope="col">Người phụ trách</th><th scope="col">Hạn</th><th scope="col">Xóa</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p data-qw-empty class="empty">Chưa có quick win nào.</p>
+
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="csv">Xuất CSV ma trận</button>
+    <button class="btn secondary" type="button" data-act="csv-qw">Xuất CSV quick win</button>
+  </div>
+  <p data-status class="hint" aria-live="polite"></p>
+</section>
+
+<style>
+  /* Giữ nhãn sr-only trong ô bảng để không tạo cuộn ngang toàn trang ở 360 px. */
+  #lab-l02 :global(th), #lab-l02 :global(td) { position: relative; }
+  #lab-l02 :global(td select) { min-width: 3.6rem; }
+  #lab-l02 :global(thead input), #lab-l02 :global(tbody th input) { width: 100%; min-width: 7rem; font-weight: 600; }
+  #lab-l02 :global(tbody th) { min-width: 11rem; }
+  input[type='date'] { background: var(--surface); border: 1px solid #8796a8; border-radius: 6px; padding: .4rem .55rem; min-height: 2.4rem; }
+</style>
+
+<script>
+  import {
+    CODES, SIZE, addQuickWin, checkTask, isCode, isLevel, measureHint, quickWinCsv, removeQuickWin, rename, restore,
+    emptyMatrix, sampleMatrix, setCell, toCsv, todayIso, validateMatrix, type Matrix,
+  } from '../../lib/labs/raci';
+  import { load, update } from '../../lib/storage';
+
+  const KEY = 'L02';
+  const root = document.querySelector<HTMLElement>('#lab-l02')!;
+  const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const levelSel = $<HTMLSelectElement>('[data-level]');
+  const thead = $<HTMLTableSectionElement>('[data-matrix] thead');
+  const tbody = $<HTMLTableSectionElement>('[data-matrix] tbody');
+  const issuesBox = $('[data-issues]');
+  const renameMsg = $('[data-rename-msg]');
+  const qwForm = $<HTMLFormElement>('[data-qw]');
+  const qwErrors = $('[data-qw-errors]');
+  const qwBody = $<HTMLTableSectionElement>('[data-qw-list] tbody');
+  const qwEmpty = $('[data-qw-empty]');
+  const status = $('[data-status]');
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  const saved = load();
+  const profileLevel = isLevel(saved.profile.level) ? saved.profile.level : 'THCS';
+  let m: Matrix = saved.labs[KEY] ? restore(saved.labs[KEY], profileLevel) : emptyMatrix(profileLevel);
+  const persist = () => update((s) => { s.labs[KEY] = m; });
+
+  function renderMatrix() {
+    levelSel.value = m.level;
+    thead.innerHTML = `<tr><th scope="col">Nhiệm vụ</th>${m.roles.map((r, j) =>
+      `<th scope="col"><label class="sr-only" for="l02-role-${j}">Tên vai trò ${j + 1}</label><input type="text" id="l02-role-${j}" data-role="${j}" value="${esc(r)}" maxlength="120"></th>`).join('')}<th scope="col">Kiểm tra</th></tr>`;
+    tbody.innerHTML = m.tasks.map((t, i) => `<tr>
+      <th scope="row"><label class="sr-only" for="l02-task-${i}">Tên nhiệm vụ ${i + 1}</label><input type="text" id="l02-task-${i}" data-task="${i}" value="${esc(t)}" maxlength="120"></th>
+      ${m.roles.map((_, j) => `<td><label class="sr-only" for="l02-c-${i}-${j}" data-lbl="${i}-${j}"></label>
+        <select id="l02-c-${i}-${j}" data-cell="${i}-${j}">${CODES.map((c) => `<option value="${c}" ${m.cells[i][j] === c ? 'selected' : ''}>${c || '—'}</option>`).join('')}</select></td>`).join('')}
+      <td data-row-status="${i}"></td></tr>`).join('');
+    refreshLabels();
+    renderChecks();
+  }
+
+  /** Cập nhật nhãn ẩn của từng ô khi đổi tên nhiệm vụ/vai trò, và danh sách người phụ trách quick win. */
+  function refreshLabels() {
+    for (let i = 0; i < SIZE; i++)
+      for (let j = 0; j < SIZE; j++) {
+        const l = tbody.querySelector<HTMLElement>(`[data-lbl="${i}-${j}"]`);
+        if (l) l.textContent = `Vai trò của ${m.roles[j]} trong nhiệm vụ "${m.tasks[i]}"`;
+      }
+    const owner = qwForm.elements.namedItem('owner') as HTMLSelectElement;
+    const keep = owner.value;
+    owner.innerHTML = `<option value="">Chọn người phụ trách</option>${m.roles.map((r) => `<option ${r === keep ? 'selected' : ''}>${esc(r)}</option>`).join('')}`;
+  }
+
+  function renderChecks() {
+    for (let i = 0; i < SIZE; i++) {
+      const iss = checkTask(m, i);
+      const cell = tbody.querySelector<HTMLElement>(`[data-row-status="${i}"]`)!;
+      cell.innerHTML = iss.length
+        ? iss.map((x) => x.severity === 'error'
+            ? `<span class="badge warn">✗ ${x.kind === 'missing-A' ? 'Thiếu A' : 'Nhiều A'}</span>`
+            : '<span class="badge muted">⚠ Chưa có R</span>').join('')
+        : '<span class="badge ok">✓ Hợp lệ</span>';
+    }
+    const v = validateMatrix(m);
+    if (!v.issues.length) {
+      issuesBox.innerHTML = '<p class="ok-box"><strong>✓ Hợp lệ.</strong> Mỗi nhiệm vụ có đúng một người chịu trách nhiệm cuối (A) và có người thực hiện (R).</p>';
+      return;
+    }
+    issuesBox.innerHTML = `
+      ${v.errors.length ? `<div class="warn"><strong>${v.errors.length} lỗi cần sửa:</strong><ul>${v.errors.map((e) => `<li>✗ ${esc(e.message)}</li>`).join('')}</ul></div>` : '<p class="ok-box">✓ Không còn lỗi về A.</p>'}
+      ${v.warnings.length ? `<div class="note"><strong>${v.warnings.length} cảnh báo:</strong><ul>${v.warnings.map((e) => `<li>⚠ ${esc(e.message)}</li>`).join('')}</ul></div>` : ''}`;
+  }
+
+  tbody.addEventListener('change', (e) => {
+    const el = e.target as HTMLSelectElement;
+    if (!el.dataset.cell || !isCode(el.value)) return;
+    const [i, j] = el.dataset.cell.split('-').map(Number);
+    m = setCell(m, i, j, el.value);
+    persist();
+    renderChecks();
+  });
+  root.addEventListener('change', (e) => {
+    const el = e.target as HTMLInputElement;
+    const kind = el.dataset.task !== undefined ? 'task' : el.dataset.role !== undefined ? 'role' : null;
+    if (!kind) return;
+    const i = Number(kind === 'task' ? el.dataset.task : el.dataset.role);
+    const res = rename(m, kind, i, el.value);
+    if (!res.ok) {
+      renameMsg.textContent = `Không đổi được tên: ${res.error}`;
+      el.value = kind === 'task' ? m.tasks[i] : m.roles[i];
+      el.focus();
+      return;
+    }
+    m = res.value;
+    el.value = kind === 'task' ? m.tasks[i] : m.roles[i];
+    persist();
+    renameMsg.textContent = `Đã đổi tên ${kind === 'task' ? 'nhiệm vụ' : 'vai trò'} ${i + 1}.`;
+    refreshLabels();
+    renderChecks();
+    renderQuickWins();
+  });
+
+  /* ---------- Quick win ---------- */
+  function renderQuickWins() {
+    qwBody.innerHTML = m.quickWins.map((q, i) => `<tr><td>${i + 1}</td><td>${esc(q.task)}</td><td>${esc(q.measure)}</td><td>${esc(q.owner)}</td>
+      <td>${esc(q.due.split('-').reverse().join('/'))}</td>
+      <td><button class="btn small secondary" type="button" data-del="${i}" aria-label="Xóa quick win ${i + 1}">Xóa</button></td></tr>`).join('');
+    qwEmpty.hidden = m.quickWins.length > 0;
+  }
+  qwForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(qwForm);
+    const q = { task: String(fd.get('task') ?? ''), measure: String(fd.get('measure') ?? ''), owner: String(fd.get('owner') ?? ''), due: String(fd.get('due') ?? '') };
+    const res = addQuickWin(m, q, todayIso());
+    qwForm.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    if (!res.ok) {
+      res.errors.forEach((er) => qwForm.querySelector(`[name="${er.field}"]`)?.setAttribute('aria-invalid', 'true'));
+      qwErrors.innerHTML = `<div class="warn"><strong>Chưa thêm được.</strong><ul>${res.errors.map((x) => `<li>${esc(x.message)}</li>`).join('')}</ul></div>`;
+      return;
+    }
+    m = res.value;
+    persist();
+    const hint = measureHint(q.measure);
+    qwErrors.innerHTML = `<p class="ok-box">Đã thêm quick win.${hint ? ` ${esc(hint)}` : ''}</p>`;
+    ['task', 'measure', 'due'].forEach((n) => ((qwForm.elements.namedItem(n) as HTMLInputElement).value = ''));
+    renderQuickWins();
+  });
+  qwBody.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-del]');
+    if (!b) return;
+    m = removeQuickWin(m, Number(b.dataset.del));
+    persist();
+    status.textContent = 'Đã xóa một quick win.';
+    renderQuickWins();
+  });
+
+  /* ---------- Chung ---------- */
+  const levelName = () => levelSel.selectedOptions[0]?.text ?? '';
+  levelSel.addEventListener('change', () => {
+    status.textContent = `Đã chọn ${levelName()}. Bấm "Nạp dữ liệu mẫu" hoặc "Làm lại từ đầu" để dùng bộ nhiệm vụ của cấp này (bảng hiện tại sẽ được thay).`;
+  });
+  $('[data-act="sample"]').addEventListener('click', () => {
+    if (!isLevel(levelSel.value)) return;
+    m = { ...sampleMatrix(levelSel.value), quickWins: m.quickWins };
+    persist();
+    renderMatrix();
+    status.textContent = `Đã nạp bộ nhiệm vụ mẫu ${levelName()}. Nhiệm vụ 4 và 5 có lỗi cố ý – hãy sửa.`;
+  });
+  $('[data-act="reset"]').addEventListener('click', () => {
+    if (!isLevel(levelSel.value)) return;
+    m = emptyMatrix(levelSel.value);
+    persist();
+    qwErrors.innerHTML = '';
+    renameMsg.textContent = '';
+    renderMatrix();
+    renderQuickWins();
+    status.textContent = 'Đã xóa toàn bộ dữ liệu của lab (bảng trống, tên nhiệm vụ theo cấp học đã chọn).';
+  });
+  function download(text: string, name: string) {
+    const blob = new Blob(['\uFEFF' + text], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  $('[data-act="csv"]').addEventListener('click', () => {
+    download(toCsv(m), `raci-${m.level}.csv`);
+    const v = validateMatrix(m);
+    status.textContent = v.ok ? 'Đã xuất CSV ma trận RACI.' : `Đã xuất CSV; lưu ý còn ${v.errors.length} lỗi (ghi ở cột kiểm tra).`;
+  });
+  $('[data-act="csv-qw"]').addEventListener('click', () => {
+    download(quickWinCsv(m), `quick-win-30-ngay-${m.level}.csv`);
+    status.textContent = `Đã xuất CSV ${m.quickWins.length} quick win.`;
+  });
+
+  renderMatrix();
+  renderQuickWins();
+</script>

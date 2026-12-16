@@ -1,0 +1,336 @@
+---
+// Lab L06 – Quyền riêng tư và nhận diện lừa đảo. Logic trong src/lib/labs/privacy.ts (có unit test).
+import { GOLDEN_RULES, LEGAL_NOTE, MESSAGES, ROLE_LABELS, SCOPE_LABELS, SHARE_CASES, SIGNS, TRAP_URL, ZONES } from '../../lib/labs/privacy';
+const scopes = Object.entries(SCOPE_LABELS);
+const roles = Object.entries(ROLE_LABELS);
+---
+<section class="lab" id="lab-l06" aria-labelledby="l06-h">
+  <h2 id="l06-h">Thực hành</h2>
+  <p class="note" role="note"><strong>Chế độ ngoại tuyến – dữ liệu giả lập.</strong> Lab không dùng AI, không gửi dữ liệu đi đâu. Mọi tin nhắn, tên miền, tình huống là hư cấu. Lab <strong>không thu mật khẩu</strong>: không nhập mật khẩu thật vào bất cứ ô nào.</p>
+
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="sample">Nạp dữ liệu mẫu</button>
+    <button class="btn secondary" type="button" data-act="reset">Làm lại từ đầu</button>
+    <button class="btn secondary" type="button" data-act="md">Tải kết quả Markdown</button>
+  </div>
+  <p class="hint">"Nạp dữ liệu mẫu" điền sẵn một bài làm có cả câu đúng và câu sai để xem phản hồi.</p>
+
+  <!-- (a) Phân loại -->
+  <h3 id="l06-a">1. Phân loại 10 loại dữ liệu trường học</h3>
+  <p>Kéo thẻ vào vùng phù hợp, hoặc dùng nút trên mỗi thẻ (bấm Tab tới nút, Enter để chọn). Sau đó bấm <strong>Kiểm tra phân loại</strong>.</p>
+  <div class="l06-board">
+    <div class="l06-zone card" data-zone="" aria-labelledby="l06-pool-h"><h4 id="l06-pool-h">Chưa xếp</h4><ul data-list=""></ul></div>
+    {ZONES.map((z) => (
+      <div class="l06-zone card" data-zone={z.id} aria-labelledby={`l06-z-${z.id}`}>
+        <h4 id={`l06-z-${z.id}`}>{z.label}</h4>
+        <p class="hint">{z.hint}</p>
+        <ul data-list={z.id}></ul>
+      </div>
+    ))}
+  </div>
+  <div class="toolbar"><button class="btn" type="button" data-act="check-a">Kiểm tra phân loại</button></div>
+  <div data-out-a aria-live="polite"></div>
+  <p class="note" role="note">{LEGAL_NOTE}</p>
+
+  <!-- (b) Quyền chia sẻ -->
+  <h3>2. Chọn quyền chia sẻ Google Drive</h3>
+  <p>Với mỗi tệp, chọn phạm vi và quyền theo <strong>đặc quyền tối thiểu</strong>: đủ để người cần dùng làm được việc, không rộng hơn.</p>
+  <div class="grid">
+    {SHARE_CASES.map((c) => (
+      <fieldset class="card l06-fs" data-case={c.id}>
+        <legend>{c.title}</legend>
+        <p class="hint">{c.detail}</p>
+        <div class="field"><label for={`l06-sc-${c.id}`}>Phạm vi chia sẻ</label>
+          <select id={`l06-sc-${c.id}`} data-scope={c.id}><option value="">Chọn phạm vi</option>{scopes.map(([v, l]) => <option value={v}>{l}</option>)}</select></div>
+        <div class="field"><label for={`l06-ro-${c.id}`}>Quyền</label>
+          <select id={`l06-ro-${c.id}`} data-role={c.id}><option value="">Chọn quyền</option>{roles.map(([v, l]) => <option value={v}>{l}</option>)}</select></div>
+        <div data-out-b={c.id} aria-live="polite"></div>
+      </fieldset>
+    ))}
+  </div>
+  <div class="toolbar"><button class="btn" type="button" data-act="check-b">Chấm quyền chia sẻ</button></div>
+
+  <!-- (c) Lừa đảo -->
+  <h3>3. Nhận diện email/tin nhắn lừa đảo</h3>
+  <p>Với mỗi tin: chọn <strong>Lừa đảo</strong> hay <strong>Hợp lệ</strong>, đánh dấu các dấu hiệu bạn thấy (tin hợp lệ thì không đánh dấu), rồi bấm <strong>Chấm các tin</strong>.</p>
+  {MESSAGES.map((m) => (
+    <article class="card l06-msg" data-msg={m.id} aria-labelledby={`l06-m-${m.id}`}>
+      <h4 id={`l06-m-${m.id}`} style="margin-top:0">Tin {m.id.slice(1)} – {m.channel}</h4>
+      <dl class="kv"><dt>Từ</dt><dd>{m.from}</dd>{m.subject && <><dt>Tiêu đề</dt><dd>{m.subject}</dd></>}</dl>
+      <blockquote class="l06-body">{m.body}</blockquote>
+      {m.id === 'M1' && (
+        <>
+          <div class="toolbar"><button class="btn small secondary" type="button" data-act="open-trap" aria-controls="l06-trap" aria-expanded="false">Mở liên kết trong thư (mô phỏng an toàn)</button></div>
+          <div id="l06-trap" class="card l06-trap" hidden data-trap>
+            <p class="warn"><strong>Mô phỏng trang đăng nhập giả.</strong> Đây là trang lừa đảo mà liên kết trong Tin 1 dẫn tới. Không nhập mật khẩu thật.</p>
+            <div class="l06-urlbar" role="note" aria-label="Thanh địa chỉ mô phỏng"><span aria-hidden="true">⚠</span> <code>{TRAP_URL}</code> <span class="badge warn">Không phải tên miền chính thức</span></div>
+            <h5>Cổng xác thực CSDL ngành (giả)</h5>
+            <div class="field"><label for="l06-trap-user">Tên đăng nhập</label><input id="l06-trap-user" type="text" autocomplete="off" data-trap-user /></div>
+            <div class="field"><label for="l06-trap-pass">Mật khẩu</label><input id="l06-trap-pass" type="password" autocomplete="off" data-trap-pass /></div>
+            <button class="btn" type="button" data-act="trap-login">Đăng nhập</button>
+            <div data-trap-out role="alert" aria-live="assertive"></div>
+          </div>
+        </>
+      )}
+      <fieldset class="l06-fs2">
+        <legend>Nhận định</legend>
+        <label class="opt"><input type="radio" name={`l06-v-${m.id}`} value="lua-dao" data-verdict={m.id} /> Lừa đảo</label>
+        <label class="opt"><input type="radio" name={`l06-v-${m.id}`} value="hop-le" data-verdict={m.id} /> Hợp lệ</label>
+      </fieldset>
+      <fieldset class="l06-fs2">
+        <legend>Dấu hiệu bạn thấy</legend>
+        {SIGNS.map((s) => <label class="opt"><input type="checkbox" value={s.id} data-sign={m.id} /> {s.label}</label>)}
+      </fieldset>
+      <div data-out-c={m.id} aria-live="polite"></div>
+    </article>
+  ))}
+
+  <div class="toolbar"><button class="btn" type="button" data-act="check-c">Chấm các tin</button></div>
+  <div data-sum-c aria-live="polite"></div>
+
+  <!-- (d) Nguyên tắc vàng -->
+  <h3>4. Bốn nguyên tắc vàng – trường bạn đã có chưa?</h3>
+  <fieldset class="card">
+    <legend>Đánh dấu nguyên tắc đã thực hiện và kiểm chứng được</legend>
+    {GOLDEN_RULES.map((g) => (
+      <label class="opt"><input type="checkbox" data-golden={g.id} /> <span><strong>{g.label}.</strong> <span class="hint">{g.check}</span></span></label>
+    ))}
+  </fieldset>
+  <div data-out-d aria-live="polite"></div>
+
+  <p data-status class="hint" aria-live="polite"></p>
+</section>
+
+<style>
+  .l06-board { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  .l06-zone { min-height: 8rem; }
+  .l06-zone h4 { margin: 0 0 .3rem; }
+  .l06-zone.over { outline: 3px dashed var(--teal); }
+  .l06-zone ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .5rem; }
+  .l06-item { border: 1px solid var(--line); border-radius: 8px; padding: .5rem; background: var(--surface); cursor: grab; }
+  .l06-item .toolbar { margin: .3rem 0 0; gap: .3rem; }
+  .l06-item .btn[aria-pressed='true'] { background: var(--teal); color: #fff; }
+  .l06-body { margin: .5rem 0; padding: .5rem .8rem; border-left: 4px solid var(--line); background: var(--surface); }
+  .l06-fs2 { border: 1px solid var(--line); border-radius: 8px; margin: .5rem 0; padding: .4rem .8rem; }
+  .l06-fs2 legend, .l06-fs legend { font-weight: 700; }
+  .l06-msg { margin: 1rem 0; }
+  .l06-trap { border: 2px solid var(--warn-border); }
+  .l06-urlbar { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 6px; overflow-wrap: anywhere; }
+</style>
+
+<script>
+  import {
+    DATA_ITEMS, GOLDEN_RULES, MESSAGES, SHARE_CASES, TRAP_WARNING, ZONES, buildMarkdown, emptyState, gradeClassification,
+    gradeMessage, gradeShare, type PrivacyState, type Role, type Scope, type Sign, type Verdict, type Zone,
+  } from '../../lib/labs/privacy';
+  import { load, update } from '../../lib/storage';
+
+  const KEY = 'L06';
+  const root = document.querySelector<HTMLElement>('#lab-l06')!;
+  const $ = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const $$ = <T extends HTMLElement = HTMLElement>(sel: string) => [...root.querySelectorAll<T>(sel)];
+  const status = $('[data-status]');
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const ZONE_IDS = ZONES.map((z) => z.id) as string[];
+
+  function restore(): PrivacyState {
+    const v = load().labs[KEY] as Partial<PrivacyState> | undefined;
+    const s = emptyState();
+    if (!v || typeof v !== 'object') return s;
+    if (v.classify && typeof v.classify === 'object') for (const [k, z] of Object.entries(v.classify)) if (ZONE_IDS.includes(String(z))) s.classify[k] = z as Zone;
+    if (v.share && typeof v.share === 'object') s.share = v.share;
+    if (v.phish && typeof v.phish === 'object') for (const [k, p] of Object.entries(v.phish)) s.phish[k] = { verdict: p?.verdict, signs: Array.isArray(p?.signs) ? p!.signs : [] };
+    if (v.checklist && typeof v.checklist === 'object') s.checklist = v.checklist;
+    s.trapHits = typeof v.trapHits === 'number' ? v.trapHits : 0;
+    return s;
+  }
+  let state = restore();
+  let checkedA = false;
+  const persist = () => update((s) => { s.labs[KEY] = state; });
+
+  // ----- (a) Phân loại: kéo thả + nút -----
+  function renderBoard(focus?: { item: string; to: string }) {
+    const res = gradeClassification(state.classify);
+    for (const ul of $$('[data-list]')) {
+      const zone = ul.dataset.list!;
+      const items = DATA_ITEMS.filter((d) => (state.classify[d.id] ?? '') === zone);
+      ul.innerHTML = items.length ? items.map((d) => {
+        const r = res.results.find((x) => x.item.id === d.id)!;
+        const mark = checkedA && r.chosen ? (r.correct ? ' <span class="badge ok">✓ Đúng</span>' : ' <span class="badge warn">✗ Chưa đúng</span>') : '';
+        const btns = ZONES.map((z) => `<button class="btn small secondary" type="button" data-to="${z.id}" aria-pressed="${state.classify[d.id] === z.id}">${esc(z.label)}</button>`).join('');
+        return `<li class="l06-item" draggable="true" data-item="${d.id}"><span id="l06-i-${d.id}">${esc(d.label)}</span>${mark}
+          <div class="toolbar" role="group" aria-label="Xếp “${esc(d.label)}” vào">${btns}${zone ? '<button class="btn small secondary" type="button" data-to="">Bỏ xếp</button>' : ''}</div></li>`;
+      }).join('') : '<li class="hint">(Trống)</li>';
+    }
+    if (focus) root.querySelector<HTMLElement>(`[data-item="${focus.item}"] [data-to="${focus.to}"]`)?.focus();
+    if (checkedA) renderA();
+  }
+  function assign(item: string, to: string, viaKeyboard = false) {
+    if (to && !ZONE_IDS.includes(to)) return;
+    if (to) state.classify[item] = to as Zone;
+    else delete state.classify[item];
+    persist();
+    renderBoard(viaKeyboard ? { item, to } : undefined);
+    const d = DATA_ITEMS.find((x) => x.id === item)!;
+    status.textContent = to ? `Đã xếp “${d.label}” vào ${ZONES.find((z) => z.id === to)!.label}.` : `Đã bỏ xếp “${d.label}”.`;
+  }
+  function renderA() {
+    const g = gradeClassification(state.classify);
+    $('[data-out-a]').innerHTML = `<div class="${g.correct === g.total ? 'ok-box' : 'note'}"><p><strong>Đúng ${g.correct}/${g.total}</strong> (đã xếp ${g.answered}/${g.total}).</p>
+      <ul>${g.results.map((r) => `<li>${r.correct ? '✓' : '✗'} <strong>${esc(r.item.label)}</strong>: ${esc(r.feedback)} <span class="hint">Căn cứ: ${esc(r.item.basis)}.</span></li>`).join('')}</ul></div>`;
+  }
+  root.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-to]');
+    if (!b) return;
+    const li = b.closest<HTMLElement>('[data-item]')!;
+    assign(li.dataset.item!, b.dataset.to!, true);
+  });
+  root.addEventListener('dragstart', (e) => {
+    const li = (e.target as HTMLElement).closest<HTMLElement>('[data-item]');
+    if (li && e.dataTransfer) { e.dataTransfer.setData('text/plain', li.dataset.item!); e.dataTransfer.effectAllowed = 'move'; }
+  });
+  for (const z of $$('[data-zone]')) {
+    z.addEventListener('dragover', (e) => { e.preventDefault(); z.classList.add('over'); });
+    z.addEventListener('dragleave', () => z.classList.remove('over'));
+    z.addEventListener('drop', (e) => {
+      e.preventDefault();
+      z.classList.remove('over');
+      const id = e.dataTransfer?.getData('text/plain') ?? '';
+      if (DATA_ITEMS.some((d) => d.id === id)) assign(id, z.dataset.zone ?? '');
+    });
+  }
+  $('[data-act="check-a"]').addEventListener('click', () => { checkedA = true; renderBoard(); status.textContent = 'Đã kiểm tra phân loại; xem giải thích bên dưới.'; });
+
+  // ----- (b) Quyền chia sẻ -----
+  function syncShareInputs() {
+    for (const c of SHARE_CASES) {
+      $<HTMLSelectElement>(`[data-scope="${c.id}"]`).value = state.share[c.id]?.scope ?? '';
+      $<HTMLSelectElement>(`[data-role="${c.id}"]`).value = state.share[c.id]?.role ?? '';
+    }
+  }
+  root.addEventListener('change', (e) => {
+    const el = e.target as HTMLInputElement | HTMLSelectElement;
+    if (el.dataset.scope) { state.share[el.dataset.scope] = { ...state.share[el.dataset.scope], scope: (el.value || undefined) as Scope | undefined }; persist(); }
+    else if (el.dataset.role) { state.share[el.dataset.role] = { ...state.share[el.dataset.role], role: (el.value || undefined) as Role | undefined }; persist(); }
+    else if (el.dataset.verdict) { const id = el.dataset.verdict; state.phish[id] = { signs: state.phish[id]?.signs ?? [], verdict: el.value as Verdict }; persist(); }
+    else if (el.dataset.sign) {
+      const id = el.dataset.sign;
+      const signs = $$<HTMLInputElement>(`[data-sign="${id}"]`).filter((x) => x.checked).map((x) => x.value as Sign);
+      state.phish[id] = { verdict: state.phish[id]?.verdict, signs };
+      persist();
+    } else if (el.dataset.golden) { state.checklist[el.dataset.golden] = (el as HTMLInputElement).checked; persist(); renderD(); }
+  });
+  function renderB() {
+    let ok = 0;
+    for (const c of SHARE_CASES) {
+      const r = gradeShare(c.id, state.share[c.id]?.scope, state.share[c.id]?.role);
+      if (r.verdict === 'dung') ok++;
+      const cls = r.verdict === 'dung' ? 'ok-box' : r.verdict === 'chua-chon' ? 'note' : 'warn';
+      const sym = { dung: '✓ Đúng', 'qua-rong': '✗ Quá rộng', 'qua-chat': '△ Quá chặt', 'chua-chon': '… Chưa chọn' }[r.verdict];
+      $(`[data-out-b="${c.id}"]`).innerHTML = `<div class="${cls}"><strong>${sym}.</strong> ${esc(r.message)}</div>`;
+    }
+    status.textContent = `Quyền chia sẻ: ${ok}/${SHARE_CASES.length} đúng đặc quyền tối thiểu.`;
+  }
+  $('[data-act="check-b"]').addEventListener('click', renderB);
+
+  // ----- (c) Tin nhắn -----
+  function syncPhishInputs() {
+    for (const m of MESSAGES) {
+      const p = state.phish[m.id];
+      $$<HTMLInputElement>(`[data-verdict="${m.id}"]`).forEach((r) => (r.checked = p?.verdict === r.value));
+      $$<HTMLInputElement>(`[data-sign="${m.id}"]`).forEach((c) => (c.checked = !!p?.signs.includes(c.value as Sign)));
+    }
+  }
+  function renderC() {
+    let ok = 0;
+    for (const m of MESSAGES) {
+      const r = gradeMessage(m.id, state.phish[m.id]?.verdict, state.phish[m.id]?.signs ?? []);
+      if (r.passed) ok++;
+      $(`[data-out-c="${m.id}"]`).innerHTML = `<div class="${r.passed ? 'ok-box' : 'warn'}"><strong>${r.passed ? '✓ Đạt' : '✗ Chưa đạt'}.</strong> ${esc(r.feedback)}</div>`;
+    }
+    $('[data-sum-c]').innerHTML = `<p class="${ok === MESSAGES.length ? 'ok-box' : 'note'}"><strong>${ok}/${MESSAGES.length} tin đạt.</strong> Đạt = nhận định đúng, không chọn dấu hiệu không có, và với tin lừa đảo chỉ ra ít nhất 2 dấu hiệu.</p>`;
+    status.textContent = `Nhận diện lừa đảo: ${ok}/${MESSAGES.length} tin đạt.`;
+  }
+  $('[data-act="check-c"]').addEventListener('click', renderC);
+
+  // Trang đăng nhập giả: không đọc .value, không lưu; chặn ký tự và cảnh báo.
+  const trap = $('[data-trap]');
+  const trapPass = $<HTMLInputElement>('[data-trap-pass]');
+  const trapUser = $<HTMLInputElement>('[data-trap-user]');
+  const trapOut = $('[data-trap-out]');
+  const warnTrap = () => {
+    trapPass.value = '';
+    state.trapHits += 1;
+    persist();
+    trapOut.innerHTML = `<div class="warn"><strong>⚠ ${esc(TRAP_WARNING)}</strong></div>`;
+  };
+  trapPass.addEventListener('beforeinput', (e) => { e.preventDefault(); warnTrap(); });
+  // Dự phòng nếu trình duyệt không hủy được beforeinput (một số bàn phím ảo): chỉ ghi đè rỗng, không đọc.
+  trapPass.addEventListener('input', () => { trapPass.value = ''; if (!trapOut.innerHTML) warnTrap(); });
+  trapPass.addEventListener('paste', (e) => e.preventDefault());
+  $('[data-act="trap-login"]').addEventListener('click', () => { trapUser.value = ''; warnTrap(); });
+  $('[data-act="open-trap"]').addEventListener('click', (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    trap.hidden = !trap.hidden;
+    b.setAttribute('aria-expanded', String(!trap.hidden));
+    if (!trap.hidden) {
+      const lead = trap.querySelector<HTMLElement>('p')!;
+      lead.tabIndex = -1;
+      lead.focus();
+    }
+  });
+
+  // ----- (d) Nguyên tắc vàng -----
+  function renderD() {
+    const n = GOLDEN_RULES.filter((g) => state.checklist[g.id]).length;
+    const miss = GOLDEN_RULES.filter((g) => !state.checklist[g.id]);
+    $('[data-out-d]').innerHTML = `<p class="${n === GOLDEN_RULES.length ? 'ok-box' : 'note'}"><strong>${n}/${GOLDEN_RULES.length} nguyên tắc đã có.</strong> ${miss.length ? `Ưu tiên tiếp: ${esc(miss.map((g) => g.label).join('; '))}.` : 'Duy trì kiểm tra định kỳ, nhất là thử phục hồi bản sao lưu.'}</p>`;
+  }
+  function syncGolden() { $$<HTMLInputElement>('[data-golden]').forEach((c) => (c.checked = !!state.checklist[c.dataset.golden!])); }
+
+  // ----- Chung -----
+  function renderAll() {
+    renderBoard();
+    syncShareInputs();
+    syncPhishInputs();
+    syncGolden();
+    renderD();
+  }
+  $('[data-act="sample"]').addEventListener('click', () => {
+    state = emptyState();
+    Object.assign(state.classify, { D01: 'cong-khai', D02: 'cong-khai', D03: 'noi-bo', D04: 'cong-khai', D06: 'nhay-cam', D07: 'noi-bo', D08: 'nhay-cam' });
+    state.share = { S1: { scope: 'anyone', role: 'viewer' }, S2: { scope: 'anyone', role: 'editor' }, S3: { scope: 'specific', role: 'viewer' }, S4: { scope: 'specific', role: 'viewer' } };
+    state.phish = { M1: { verdict: 'lua-dao', signs: ['sender', 'link'] }, M3: { verdict: 'lua-dao', signs: ['money'] }, M5: { verdict: 'lua-dao', signs: ['urgent'] } };
+    state.checklist = { mfa: true, backup: false };
+    checkedA = true;
+    persist();
+    renderAll();
+    renderB();
+    renderC();
+    status.textContent = 'Đã nạp bài làm mẫu (có câu sai cố ý). Đọc phản hồi, sửa và chấm lại.';
+  });
+  $('[data-act="reset"]').addEventListener('click', () => {
+    state = emptyState();
+    checkedA = false;
+    persist();
+    $('[data-out-a]').innerHTML = '';
+    $$('[data-out-b],[data-out-c]').forEach((x) => (x.innerHTML = ''));
+    $('[data-sum-c]').innerHTML = '';
+    trapOut.innerHTML = '';
+    trap.hidden = true;
+    renderAll();
+    status.textContent = 'Đã xóa toàn bộ bài làm của lab.';
+  });
+  $('[data-act="md"]').addEventListener('click', () => {
+    const md = buildMarkdown(state, new Date().toLocaleString('vi-VN'));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }));
+    a.download = 'ket-qua-L06-quyen-rieng-tu.md';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    status.textContent = 'Đã tải kết quả Markdown (không chứa gì bạn gõ vào trang đăng nhập giả).';
+  });
+  renderAll();
+</script>

@@ -1,0 +1,70 @@
+{
+  "id": "p-r07",
+  "title": "Lập bảng chỉ số có công thức, mẫu số, kỳ dữ liệu, ngoại lệ và hành động rà soát",
+  "problem": "Dashboard thường chỉ có con số, thiếu mẫu số và kỳ dữ liệu, gộp số khác kỳ. Người đọc dễ kết luận nhân quả từ một tương quan.",
+  "audience": [
+    "HT",
+    "PHT",
+    "TTCM"
+  ],
+  "levels": [
+    "MN",
+    "TH",
+    "THCS",
+    "THPT"
+  ],
+  "related": [
+    "M08",
+    "M04",
+    "b6",
+    "L09"
+  ],
+  "template": "Vai trò (R): Bạn là trợ lý phân tích dữ liệu của {{truong}}, hỗ trợ ban giám hiệu đọc số liệu đúng.\nBối cảnh (C): Mục đích sử dụng: {{muc_dich}}. Kỳ dữ liệu: {{ky_du_lieu}}. Dữ liệu là số tổng hợp theo khối/lớp, không có tên học sinh.\nNhiệm vụ (T): (1) Xác định chỉ số phù hợp với mục đích. (2) Với mỗi chỉ số, ghi công thức, tử số, mẫu số và kết quả làm tròn 1 chữ số thập phân. (3) Phát hiện ngoại lệ: dòng khác kỳ, thiếu dữ liệu, giá trị bất thường. (4) Nêu hạn chế của dữ liệu. (5) Đề xuất hành động rà soát (ai kiểm tra gì), không đề xuất biện pháp xử lý học sinh.\nĐầu vào và ràng buộc (I): Không suy diễn nguyên nhân; chỉ mô tả \"cao hơn/thấp hơn\" và câu hỏi cần tìm hiểu. Không gộp các dòng khác kỳ vào cùng một tỷ lệ mà không cảnh báo. Dòng thiếu dữ liệu giữ là thiếu, không coi là 0. Nếu cột không rõ nghĩa, hỏi lại.\nĐịnh dạng (F): Dòng đầu \"BẢN NHÁP – chưa duyệt\". Bảng chỉ số (chỉ số | công thức | tử số | mẫu số | kết quả | kỳ); bảng ngoại lệ; mục hạn chế; mục hành động rà soát; mục \"không kết luận được\".\n\nBảng dữ liệu:\n{{bang_du_lieu}}",
+  "variables": [
+    {
+      "name": "truong",
+      "label": "Tên trường (giả lập khi luyện tập)",
+      "example": "Trường THCS Minh Họa",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "muc_dich",
+      "label": "Mục đích sử dụng",
+      "example": "theo dõi chuyên cần tháng 10 theo khối để chọn khối cần rà soát",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "ky_du_lieu",
+      "label": "Kỳ dữ liệu",
+      "example": "tháng 10/2026",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "bang_du_lieu",
+      "label": "Bảng dữ liệu tổng hợp (không tên)",
+      "example": "Khối | Sĩ số | Số buổi học | Lượt vắng\n6 | 180 | 20 | 126\n7 | 175 | 20 | 210\n8 | 168 | 20 | 101\n9 | 160 | 18 | 96\nGhi chú: khối 9 mới nhập 18/20 buổi.",
+      "required": true,
+      "multiline": true
+    }
+  ],
+  "sampleInput": "Trường THCS Minh Họa, chuyên cần tháng 10/2026 theo khối 6–9; khối 9 thiếu 2 buổi (dữ liệu giả lập).",
+  "sampleOutput": "BẢN NHÁP – chưa duyệt\nCông thức: Tỷ lệ chuyên cần = 1 − lượt vắng / (sĩ số × số buổi học).\n| Khối | Tử số (lượt vắng) | Mẫu số (lượt học) | Tỷ lệ vắng | Chuyên cần | Kỳ |\n| 6 | 126 | 180 × 20 = 3600 | 3,5% | 96,5% | 20 buổi |\n| 7 | 210 | 175 × 20 = 3500 | 6,0% | 94,0% | 20 buổi |\n| 8 | 101 | 168 × 20 = 3360 | 3,0% | 97,0% | 20 buổi |\n| 9 | 96 | 160 × 18 = 2880 | 3,3% | 96,7% | 18 buổi – chưa đủ kỳ |\nGộp ba khối 6–8 (cùng kỳ 20 buổi): 437 / 10460 = 4,2% vắng → chuyên cần 95,8%. Nếu gộp cả khối 9: 533 / 13340 = 4,0% vắng → 96,0%, nhưng không nên công bố vì khác kỳ.\nNgoại lệ: khối 9 thiếu 2/20 buổi; khối 7 có tỷ lệ vắng cao nhất (6,0%), gấp đôi khối 8 (3,0%).\nHạn chế: chưa tách vắng có phép/không phép; số liệu theo khối có thể che chênh lệch giữa các lớp.\nHành động rà soát: văn phòng nhập đủ 2 buổi còn thiếu của khối 9 (hạn trước khi báo cáo); GV chủ nhiệm khối 7 kiểm tra lại số liệu điểm danh theo lớp; PHT xem lại khi có dữ liệu đủ kỳ.\nKhông kết luận được: lý do khối 7 vắng nhiều hơn (thời tiết, dịch bệnh, lịch hoạt động…) cần tìm hiểu thêm, dữ liệu này không cho biết nguyên nhân.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tính lại từng tỷ lệ bằng bảng tính (ví dụ 210/3500 = 6,0%); sai một số là không dùng bản nháp",
+    "Kiểm tra dòng khác kỳ (khối 9) được đánh dấu và không bị gộp mà không cảnh báo",
+    "Đọc mục nhận xét: không có câu nêu nguyên nhân hay đổ lỗi cho lớp, GV",
+    "Mỗi chỉ số có đủ công thức, tử số, mẫu số và kỳ dữ liệu"
+  ],
+  "safeguards": [
+    "Chỉ dán số tổng hợp theo khối/lớp; không dán danh sách học sinh vắng",
+    "Kết quả dùng để rà soát dữ liệu và hỗ trợ, không dùng để xếp loại lớp hay giáo viên",
+    "Người có trách nhiệm kiểm tra số liệu gốc trước khi báo cáo lên cấp trên"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

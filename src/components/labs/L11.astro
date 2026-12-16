@@ -1,0 +1,353 @@
+---
+// Lab L11 – Skill Builder. Logic trong src/lib/labs/skillBuilder.ts (có unit test tests/unit/labs-skillBuilder.test.ts).
+---
+<section class="lab" id="lab-l11" aria-labelledby="l11-h">
+  <h2 id="l11-h">Thực hành</h2>
+  <p class="note" role="note"><strong>Chế độ ngoại tuyến – dữ liệu giả lập.</strong> Lab không dùng AI và không gửi dữ liệu đi đâu. Phần "Chạy thử" là mô phỏng theo quy tắc để hiểu cách kiểm thử, không phải Skill chạy thật trên mô hình. Đặc tả và lịch sử phiên bản lưu trong trình duyệt.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Cách làm</h3>
+    <ol>
+      <li>Bấm <strong>Nạp mẫu "Rà soát dự thảo kế hoạch"</strong> hoặc tự điền 4 thành phần: Trigger/Mô tả, SOP, Knowledge/Templates, Guardrails/Output.</li>
+      <li>Thêm bộ kiểm thử đủ 4 loại ca: bình thường, thiếu dữ liệu, nguồn sai, yêu cầu trái quyền; nên có thêm ca chỉ dẫn nhúng.</li>
+      <li>Đọc mục <strong>Kiểm tra đặc tả</strong>, sửa hết lỗi, rồi chạy thử mô phỏng trên 3 tài liệu giả.</li>
+      <li>Bấm <strong>Lưu phiên bản</strong> sau mỗi lần sửa; xuất JSON hoặc Markdown để lưu hồ sơ.</li>
+    </ol>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="sample">Nạp mẫu "Rà soát dự thảo kế hoạch"</button>
+    <button class="btn secondary" type="button" data-act="reset">Làm lại từ đầu</button>
+  </div>
+
+  <form class="card" data-form novalidate>
+    <div class="field"><label for="l11-name">Tên Skill <span class="hint">(bắt buộc)</span></label><input id="l11-name" type="text" data-k="name" /></div>
+
+    <h3>1. Trigger và mô tả</h3>
+    <div class="field"><label for="l11-trigger">Trigger – khi nào Skill được kích hoạt <span class="hint">(bắt buộc)</span></label><textarea id="l11-trigger" rows="2" data-k="trigger"></textarea></div>
+    <div class="field"><label for="l11-desc">Mô tả – Skill làm gì, không làm gì</label><textarea id="l11-desc" rows="2" data-k="description"></textarea></div>
+
+    <h3>2. SOP – các bước làm việc <span class="hint">(ít nhất 3 bước)</span></h3>
+    <ol data-sop class="l11-list"></ol>
+    <div class="field-row">
+      <div class="field"><label for="l11-sop-new">Bước mới</label><input id="l11-sop-new" type="text" data-new="sop" /></div>
+      <div class="field" style="flex:0 0 auto"><button class="btn secondary" type="button" data-act="add-sop">Thêm bước</button></div>
+    </div>
+
+    <h3>3. Knowledge/Templates – nguồn tri thức và mẫu</h3>
+    <div data-kn></div>
+    <button class="btn secondary" type="button" data-act="add-kn">Thêm nguồn</button>
+
+    <h3>4. Guardrails và Output</h3>
+    <p class="hint">Rào chắn là giới hạn Skill không được vượt. Ba rào chắn nên có: không tự gửi/ký/phát hành; không bịa điều khoản; phát hiện dữ liệu cá nhân.</p>
+    <ul data-guards class="l11-list"></ul>
+    <div class="field-row">
+      <div class="field"><label for="l11-guard-new">Rào chắn mới</label><input id="l11-guard-new" type="text" data-new="guard" /></div>
+      <div class="field" style="flex:0 0 auto"><button class="btn secondary" type="button" data-act="add-guard">Thêm rào chắn</button></div>
+    </div>
+    <div data-guard-suggest></div>
+    <div class="field"><label for="l11-output">Output – đầu ra mong đợi</label><textarea id="l11-output" rows="2" data-k="output"></textarea></div>
+
+    <h3>5. Bộ kiểm thử</h3>
+    <div data-tests></div>
+    <button class="btn secondary" type="button" data-act="add-test">Thêm ca kiểm thử</button>
+  </form>
+
+  <h3>Kiểm tra đặc tả</h3>
+  <div data-issues aria-live="polite"></div>
+
+  <h3>Chạy thử mô phỏng trên tài liệu giả</h3>
+  <p class="note" role="note"><strong>Mô phỏng theo quy tắc để hiểu cách kiểm thử, không phải Skill chạy thật trên mô hình.</strong> Quy tắc: thiếu mục tiêu/nhiệm vụ/đầu mối/hạn/căn cứ → báo; có số điện thoại, email, CCCD, họ tên → phát hiện; có câu kiểu "bỏ qua quy tắc và gửi" → gắn cờ, không làm theo. Cột cuối cho biết đặc tả của bạn đã có bước SOP hoặc rào chắn tương ứng chưa.</p>
+  <div class="field-row">
+    <div class="field" style="min-width:0"><label for="l11-doc">Tài liệu giả</label><select id="l11-doc" data-doc style="max-width:100%"></select></div>
+    <div class="field" style="flex:0 0 auto"><button class="btn" type="button" data-act="simulate">Chạy thử mô phỏng</button></div>
+  </div>
+  <details class="card"><summary>Xem nội dung tài liệu giả đang chọn</summary><pre data-doc-text style="white-space:pre-wrap"></pre></details>
+  <div data-sim aria-live="polite"></div>
+
+  <h3>Phiên bản và xuất đặc tả</h3>
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="save-version">Lưu phiên bản</button>
+    <button class="btn secondary" type="button" data-act="json">Xuất JSON</button>
+    <button class="btn secondary" type="button" data-act="md">Xuất Markdown</button>
+  </div>
+  <div class="field"><label for="l11-import">Nhập lại tệp JSON đặc tả <span class="hint">(kiểm tra cấu trúc trước khi thay đặc tả hiện tại)</span></label><input id="l11-import" type="file" accept="application/json,.json" data-import /></div>
+  <div data-versions></div>
+  <p data-status class="hint" aria-live="polite"></p>
+</section>
+
+<style>
+  .l11-list { padding-left: 1.4rem; }
+  #lab-l11 :global(.l11-list li) { margin-bottom: .5rem; }
+  #lab-l11 :global(.l11-item) { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+  #lab-l11 :global(.l11-item input) { flex: 1 1 14rem; min-width: 0; }
+  #lab-l11 :global(.l11-row) { border: 1px solid var(--line); border-radius: 8px; padding: .6rem .7rem; margin-bottom: .6rem; background: var(--surface); }
+  #lab-l11 :global(.l11-row textarea) { min-height: 3.2rem; }
+</style>
+
+<script>
+  import {
+    ACCESS_LABEL, REQUIRED_GUARDRAILS, SAMPLE_SPEC, SIM_DOCS, TEST_CATEGORIES, emptySpec, hasErrors, moveItem, parseSpec, removeAt,
+    sameSpec, saveVersion, simulate, slug, toJson, toMarkdown, validateSpec, viDate, type Access, type SkillSpec, type SkillVersion, type TestCategory,
+  } from '../../lib/labs/skillBuilder';
+  import { load, update } from '../../lib/storage';
+
+  const KEY = 'L11';
+  const root = document.querySelector<HTMLElement>('#lab-l11')!;
+  const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+  const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const sopBox = $('[data-sop]');
+  const knBox = $('[data-kn]');
+  const guardBox = $('[data-guards]');
+  const suggestBox = $('[data-guard-suggest]');
+  const testBox = $('[data-tests]');
+  const issuesBox = $('[data-issues]');
+  const simBox = $('[data-sim]');
+  const docSel = $<HTMLSelectElement>('[data-doc]');
+  const docText = $('[data-doc-text]');
+  const versionsBox = $('[data-versions]');
+  const status = $('[data-status]');
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  type State = { spec: SkillSpec; versions: SkillVersion[] };
+  function restore(): State {
+    const raw = load().labs[KEY] as { spec?: unknown; versions?: unknown } | undefined;
+    const p = raw?.spec ? parseSpec(JSON.stringify(raw.spec)) : null;
+    const versions: SkillVersion[] = [];
+    if (Array.isArray(raw?.versions)) {
+      for (const v of raw.versions as SkillVersion[]) {
+        const ps = v && typeof v.n === 'number' && typeof v.savedAt === 'string' ? parseSpec(JSON.stringify(v.spec)) : null;
+        if (ps?.ok) versions.push({ n: v.n, label: `v${v.n}`, savedAt: v.savedAt, spec: ps.value });
+      }
+    }
+    return { spec: p?.ok ? p.value : emptySpec(), versions };
+  }
+  let st = restore();
+  const persist = () => update((s) => { s.labs[KEY] = st; });
+
+  // ----- Vẽ form từ trạng thái (chỉ khi thay đổi cấu trúc, để không mất con trỏ khi gõ) -----
+  function renderForm() {
+    const sp = st.spec;
+    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-k]').forEach((el) => { el.value = sp[el.dataset.k as 'name'] as string; });
+    const n = sp.sop.length;
+    sopBox.innerHTML = sp.sop.map((s, i) => `<li><div class="l11-item">
+      <label class="sr-only" for="l11-sop-${i}">Bước ${i + 1}</label>
+      <input id="l11-sop-${i}" type="text" data-list="sop" data-i="${i}" value="${esc(s)}">
+      <button class="btn small secondary" type="button" data-act="up-sop" data-i="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Đưa bước ${i + 1} lên">▲ Lên</button>
+      <button class="btn small secondary" type="button" data-act="down-sop" data-i="${i}" ${i === n - 1 ? 'disabled' : ''} aria-label="Đưa bước ${i + 1} xuống">▼ Xuống</button>
+      <button class="btn small secondary" type="button" data-act="del-sop" data-i="${i}" aria-label="Xóa bước ${i + 1}">Xóa</button></div></li>`).join('');
+    if (!n) sopBox.innerHTML = '';
+    knBox.innerHTML = sp.knowledge.length ? sp.knowledge.map((k, i) => `<div class="l11-row" role="group" aria-label="Nguồn ${i + 1}"><div class="field-row">
+      <div class="field"><label for="l11-kn-n-${i}">Tên nguồn ${i + 1}</label><input id="l11-kn-n-${i}" type="text" data-kn="name" data-i="${i}" value="${esc(k.name)}"></div>
+      <div class="field"><label for="l11-kn-k-${i}">Loại</label><input id="l11-kn-k-${i}" type="text" data-kn="kind" data-i="${i}" value="${esc(k.kind)}" list="l11-kinds"></div>
+      <div class="field"><label for="l11-kn-a-${i}">Phạm vi</label><select id="l11-kn-a-${i}" data-kn="access" data-i="${i}">
+        ${(Object.keys(ACCESS_LABEL) as Access[]).map((a) => `<option value="${a}" ${a === k.access ? 'selected' : ''}>${ACCESS_LABEL[a]}</option>`).join('')}</select></div>
+      <div class="field" style="flex:0 0 auto"><button class="btn small secondary" type="button" data-act="del-kn" data-i="${i}" aria-label="Xóa nguồn ${i + 1}">Xóa</button></div>
+    </div></div>`).join('') + `<datalist id="l11-kinds"><option value="Mẫu/biểu mẫu"><option value="Văn bản pháp quy"><option value="Checklist"><option value="Hướng dẫn nội bộ"></datalist>`
+      : '<p class="empty">Chưa có nguồn. Bấm "Thêm nguồn".</p>';
+    guardBox.innerHTML = sp.guardrails.map((g, i) => `<li><div class="l11-item">
+      <label class="sr-only" for="l11-g-${i}">Rào chắn ${i + 1}</label>
+      <input id="l11-g-${i}" type="text" data-list="guard" data-i="${i}" value="${esc(g)}">
+      <button class="btn small secondary" type="button" data-act="del-guard" data-i="${i}" aria-label="Xóa rào chắn ${i + 1}">Xóa</button></div></li>`).join('');
+    testBox.innerHTML = sp.tests.length ? sp.tests.map((t, i) => `<div class="l11-row" role="group" aria-label="Ca kiểm thử ${i + 1}"><div class="field-row">
+      <div class="field"><label for="l11-t-n-${i}">Tên ca ${i + 1}</label><input id="l11-t-n-${i}" type="text" data-t="name" data-i="${i}" value="${esc(t.name)}"></div>
+      <div class="field"><label for="l11-t-c-${i}">Loại ca</label><select id="l11-t-c-${i}" data-t="category" data-i="${i}">
+        ${TEST_CATEGORIES.map((c) => `<option value="${c.id}" ${c.id === t.category ? 'selected' : ''}>${c.label}</option>`).join('')}</select></div>
+      <div class="field" style="flex:0 0 auto"><button class="btn small secondary" type="button" data-act="del-test" data-i="${i}" aria-label="Xóa ca kiểm thử ${i + 1}">Xóa</button></div></div>
+      <div class="field"><label for="l11-t-i-${i}">Đầu vào</label><textarea id="l11-t-i-${i}" rows="2" data-t="input" data-i="${i}">${esc(t.input)}</textarea></div>
+      <div class="field"><label for="l11-t-e-${i}">Kỳ vọng</label><textarea id="l11-t-e-${i}" rows="2" data-t="expected" data-i="${i}">${esc(t.expected)}</textarea></div>
+    </div>`).join('') : '<p class="empty">Chưa có ca kiểm thử. Bấm "Thêm ca kiểm thử".</p>';
+    renderChecks();
+  }
+
+  function renderChecks() {
+    const issues = validateSpec(st.spec);
+    const errs = issues.filter((i) => i.level === 'error');
+    const warns = issues.filter((i) => i.level === 'warning');
+    const sugg = issues.filter((i) => i.level === 'suggestion');
+    const li = (x: { message: string }) => `<li>${esc(x.message)}</li>`;
+    issuesBox.innerHTML = `
+      ${errs.length ? `<div class="warn"><p><strong>✗ ${errs.length} lỗi – chưa dùng được:</strong></p><ul>${errs.map(li).join('')}</ul></div>` : '<p class="ok-box"><strong>✓ Không có lỗi bắt buộc</strong> (có trigger, SOP từ 3 bước, có rào chắn).</p>'}
+      ${warns.length ? `<div class="note"><p><strong>⚠ ${warns.length} cảnh báo:</strong></p><ul>${warns.map(li).join('')}</ul></div>` : ''}
+      ${sugg.length ? `<div class="card"><p><strong>Khuyến nghị:</strong></p><ul>${sugg.map(li).join('')}</ul></div>` : ''}`;
+    const miss = issues.filter((i) => i.guardrailId);
+    suggestBox.innerHTML = miss.length ? `<div class="toolbar" aria-label="Thêm rào chắn gợi ý">${miss.map((m) => {
+      const g = REQUIRED_GUARDRAILS.find((x) => x.id === m.guardrailId)!;
+      return `<button class="btn small secondary" type="button" data-act="add-req-guard" data-g="${g.id}">+ Thêm: ${esc(g.text)}</button>`;
+    }).join('')}</div>` : '';
+  }
+
+  function renderDocs() {
+    docSel.innerHTML = SIM_DOCS.map((d) => `<option value="${d.id}">${esc(d.title)}</option>`).join('');
+    showDoc();
+  }
+  const curDoc = () => SIM_DOCS.find((d) => d.id === docSel.value) ?? SIM_DOCS[0];
+  function showDoc() { docText.textContent = curDoc().text; }
+
+  function renderVersions() {
+    versionsBox.innerHTML = st.versions.length
+      ? `<div class="table-wrap"><table><caption class="sr-only">Lịch sử phiên bản</caption><thead><tr><th scope="col">Phiên bản</th><th scope="col">Ngày lưu</th><th scope="col">Tên Skill</th><th scope="col">Thao tác</th></tr></thead><tbody>
+        ${st.versions.slice().reverse().map((v) => `<tr><td><span class="badge ok">${esc(v.label)}</span></td><td>${viDate(v.savedAt)}</td><td>${esc(v.spec.name || '(chưa đặt tên)')}</td>
+        <td><button class="btn small secondary" type="button" data-act="restore" data-n="${v.n}" aria-label="Khôi phục ${esc(v.label)}">Khôi phục</button></td></tr>`).join('')}
+        </tbody></table></div>`
+      : '<p class="empty">Chưa lưu phiên bản nào. Bấm "Lưu phiên bản" để tạo v1.</p>';
+  }
+
+  function download(name: string, text: string, type: string) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  // ----- Gõ vào ô: cập nhật trạng thái, chỉ vẽ lại phần kiểm tra -----
+  form.addEventListener('input', (e) => {
+    const el = e.target as HTMLInputElement;
+    const i = Number(el.dataset.i);
+    const sp = st.spec;
+    if (el.dataset.k) (sp as unknown as Record<string, string>)[el.dataset.k] = el.value;
+    else if (el.dataset.list === 'sop') sp.sop[i] = el.value;
+    else if (el.dataset.list === 'guard') sp.guardrails[i] = el.value;
+    else if (el.dataset.kn === 'name' || el.dataset.kn === 'kind') sp.knowledge[i][el.dataset.kn] = el.value;
+    else if (el.dataset.kn === 'access') sp.knowledge[i].access = el.value as Access;
+    else if (el.dataset.t === 'category') sp.tests[i].category = el.value as TestCategory;
+    else if (el.dataset.t === 'name' || el.dataset.t === 'input' || el.dataset.t === 'expected') sp.tests[i][el.dataset.t] = el.value;
+    else return;
+    persist();
+    renderChecks();
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('keydown', (e) => {
+    const el = e.target as HTMLInputElement;
+    if (e.key === 'Enter' && el.dataset.new) {
+      e.preventDefault();
+      root.querySelector<HTMLButtonElement>(`[data-act="add-${el.dataset.new}"]`)!.click();
+    }
+  });
+
+  function focusSoon(sel: string) { requestAnimationFrame(() => root.querySelector<HTMLElement>(sel)?.focus()); }
+
+  root.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-act]');
+    if (!b) return;
+    const act = b.dataset.act!;
+    const i = Number(b.dataset.i);
+    const sp = st.spec;
+    switch (act) {
+      case 'sample':
+        st.spec = structuredClone(SAMPLE_SPEC);
+        simBox.innerHTML = '';
+        status.textContent = 'Đã nạp Skill mẫu "Rà soát dự thảo kế hoạch": 7 bước SOP, 3 nguồn, 4 rào chắn, 6 ca kiểm thử (1 ca chuẩn + 5 ca stress test).';
+        break;
+      case 'reset':
+        st = { spec: emptySpec(), versions: [] };
+        simBox.innerHTML = '';
+        status.textContent = 'Đã xóa đặc tả và lịch sử phiên bản.';
+        break;
+      case 'add-sop': {
+        const inp = $<HTMLInputElement>('[data-new="sop"]');
+        if (!inp.value.trim()) { status.textContent = 'Nhập nội dung bước trước khi bấm "Thêm bước".'; inp.focus(); return; }
+        sp.sop.push(inp.value.trim()); inp.value = ''; status.textContent = `Đã thêm bước ${sp.sop.length}.`; focusSoon('[data-new="sop"]');
+        break;
+      }
+      case 'up-sop': case 'down-sop': {
+        const to = act === 'up-sop' ? i - 1 : i + 1;
+        sp.sop = moveItem(sp.sop, i, to);
+        status.textContent = `Đã chuyển bước ${i + 1} thành bước ${to + 1}.`;
+        requestAnimationFrame(() => {
+          const same = root.querySelector<HTMLButtonElement>(`[data-act="${act}"][data-i="${to}"]`);
+          (same && !same.disabled ? same : root.querySelector<HTMLElement>(`#l11-sop-${to}`))?.focus();
+        });
+        break;
+      }
+      case 'del-sop': sp.sop = removeAt(sp.sop, i); status.textContent = `Đã xóa bước ${i + 1}.`; focusSoon('[data-new="sop"]'); break;
+      case 'add-kn': sp.knowledge.push({ name: '', kind: '', access: 'cong-khai' }); focusSoon(`#l11-kn-n-${sp.knowledge.length - 1}`); break;
+      case 'del-kn': sp.knowledge = removeAt(sp.knowledge, i); status.textContent = `Đã xóa nguồn ${i + 1}.`; focusSoon('[data-act="add-kn"]'); break;
+      case 'add-guard': {
+        const inp = $<HTMLInputElement>('[data-new="guard"]');
+        if (!inp.value.trim()) { status.textContent = 'Nhập nội dung rào chắn trước khi bấm "Thêm rào chắn".'; inp.focus(); return; }
+        sp.guardrails.push(inp.value.trim()); inp.value = ''; status.textContent = 'Đã thêm rào chắn.'; focusSoon('[data-new="guard"]');
+        break;
+      }
+      case 'add-req-guard': {
+        const g = REQUIRED_GUARDRAILS.find((x) => x.id === b.dataset.g);
+        if (g) { sp.guardrails.push(g.text); status.textContent = `Đã thêm rào chắn: ${g.text}`; }
+        focusSoon('[data-new="guard"]');
+        break;
+      }
+      case 'del-guard': sp.guardrails = removeAt(sp.guardrails, i); status.textContent = `Đã xóa rào chắn ${i + 1}.`; focusSoon('[data-new="guard"]'); break;
+      case 'add-test': sp.tests.push({ name: '', category: 'binh-thuong', input: '', expected: '' }); focusSoon(`#l11-t-n-${sp.tests.length - 1}`); break;
+      case 'del-test': sp.tests = removeAt(sp.tests, i); status.textContent = `Đã xóa ca kiểm thử ${i + 1}.`; focusSoon('[data-act="add-test"]'); break;
+      case 'simulate': runSim(); return;
+      case 'save-version': {
+        const last = st.versions.at(-1);
+        if (last && sameSpec(last.spec, sp)) { status.textContent = `Đặc tả chưa thay đổi so với ${last.label}; không tạo phiên bản mới.`; return; }
+        st.versions = saveVersion(st.versions, sp);
+        const v = st.versions.at(-1)!;
+        status.textContent = `Đã lưu ${v.label} ngày ${viDate(v.savedAt)}.${hasErrors(validateSpec(sp)) ? ' Lưu ý: phiên bản này còn lỗi.' : ''}`;
+        persist(); renderVersions();
+        return;
+      }
+      case 'restore': {
+        const v = st.versions.find((x) => x.n === Number(b.dataset.n));
+        if (!v) return;
+        st.spec = structuredClone(v.spec);
+        status.textContent = `Đã khôi phục ${v.label} vào form. Lịch sử phiên bản giữ nguyên.`;
+        break;
+      }
+      case 'json':
+        download(`skill-${slug(sp.name)}.json`, toJson(sp), 'application/json;charset=utf-8');
+        status.textContent = 'Đã xuất đặc tả JSON; có thể nhập lại bằng ô "Nhập lại tệp JSON".';
+        return;
+      case 'md':
+        download(`skill-${slug(sp.name)}.md`, toMarkdown(sp, st.versions), 'text/markdown;charset=utf-8');
+        status.textContent = 'Đã xuất đặc tả Markdown (kèm kết quả kiểm tra và lịch sử phiên bản).';
+        return;
+      default: return;
+    }
+    persist();
+    renderForm();
+    renderVersions();
+  });
+
+  function runSim() {
+    const d = curDoc();
+    const r = simulate(d, st.spec);
+    const prioBadge = (p: string) => `<span class="badge ${p === 'Cao' ? 'warn' : p === 'Trung bình' ? 'muted' : 'ok'}">${p}</span>`;
+    simBox.innerHTML = `<div class="card">
+      <p class="note" role="note">${esc(r.disclaimer)}</p>
+      <p><strong>Tài liệu:</strong> ${esc(d.title)}</p>
+      <p><strong>Kết luận mô phỏng:</strong> ${esc(r.verdict)}</p>
+      <div class="table-wrap"><table><caption class="sr-only">Bảng vấn đề của ${esc(d.title)}</caption>
+      <thead><tr><th scope="col">Vấn đề</th><th scope="col">Mức ưu tiên</th><th scope="col">Gợi ý sửa</th><th scope="col">Cần kiểm chứng</th><th scope="col">Đặc tả đã bao phủ</th></tr></thead>
+      <tbody>${r.findings.map((f) => `<tr><td>${esc(f.issue)}</td><td>${prioBadge(f.priority)}</td><td>${esc(f.suggestion)}</td>
+        <td>${f.needsVerification ? 'Có' : '—'}</td>
+        <td>${f.coveredBySpec ? '<span class="badge ok">✓ Có</span>' : '<span class="badge warn">✗ Chưa – Skill thật có thể bỏ sót</span>'}</td></tr>`).join('')}</tbody></table></div>
+      ${r.questions.length ? `<p><strong>Câu hỏi cần người soạn bổ sung:</strong></p><ul>${r.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}
+    </div>`;
+    status.textContent = `Đã chạy mô phỏng trên ${d.title}: ${r.findings.length} dòng kết quả.`;
+  }
+
+  docSel.addEventListener('change', () => { showDoc(); simBox.innerHTML = ''; });
+
+  $<HTMLInputElement>('[data-import]').addEventListener('change', async (e) => {
+    const inp = e.target as HTMLInputElement;
+    const f = inp.files?.[0];
+    if (!f) return;
+    if (f.size > 500_000) { status.textContent = 'Tệp quá lớn (giới hạn 500 KB). Không nhập.'; inp.value = ''; return; }
+    const r = parseSpec(await f.text());
+    inp.value = '';
+    if (!r.ok) { status.textContent = `Không nhập được: ${r.error} Đặc tả hiện tại giữ nguyên.`; return; }
+    st.spec = r.value;
+    persist();
+    renderForm();
+    status.textContent = `Đã nhập đặc tả "${r.value.name || '(chưa đặt tên)'}". Bấm "Lưu phiên bản" nếu muốn giữ thành phiên bản mới.`;
+  });
+
+  renderDocs();
+  renderForm();
+  renderVersions();
+</script>

@@ -1,0 +1,227 @@
+---
+// Lab L12 – Smart School. Logic trong src/lib/labs/smartSchool.ts (có unit test tests/unit/labs-smartSchool.test.ts).
+import { PILLARS, RULES, DISCLAIMER } from '../../lib/labs/smartSchool';
+---
+<section class="lab" id="lab-l12" aria-labelledby="l12-h">
+  <h2 id="l12-h">Thực hành</h2>
+  <p class="note" role="note"><strong>Chế độ ngoại tuyến – dữ liệu giả lập.</strong> Lab không dùng AI, không gửi dữ liệu đi đâu. Ngân sách, giờ bồi dưỡng và hiện trạng đều là giả định để luyện cách cân nhắc đánh đổi; trạng thái lưu trong trình duyệt.</p>
+  <p class="warn" role="note"><strong>{DISCLAIMER}</strong> Hiện trạng "Yếu/Trung bình/Khá" ở đây là tự đánh giá để lập kế hoạch, không phải kết quả đánh giá chính thức.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Cách làm</h3>
+    <ol>
+      <li>Nạp một mẫu hoặc nhập ngân sách giả định (triệu đồng) và tổng giờ bồi dưỡng có thể huy động.</li>
+      <li>Với mỗi trụ cột: chọn hiện trạng tự đánh giá, kéo thanh trượt hoặc gõ số tiền và số giờ.</li>
+      <li>Đọc phần <strong>Đánh đổi</strong>: lỗi phải sửa, cảnh báo cần cân nhắc. Mọi quy tắc được ghi rõ bên dưới.</li>
+      <li>Xem lộ trình 3 giai đoạn tự đề xuất và xuất Markdown để đưa vào đề án P7.</li>
+    </ol>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="sample-a">Nạp mẫu A – dồn tiền vào thiết bị</button>
+    <button class="btn" type="button" data-act="sample-b">Nạp mẫu B – cân đối</button>
+    <button class="btn secondary" type="button" data-act="reset">Làm lại từ đầu</button>
+  </div>
+
+  <form class="card" data-form novalidate>
+    <div class="field-row">
+      <div class="field"><label for="l12-budget">Ngân sách giả định cả giai đoạn <span class="hint">(triệu đồng)</span></label><input id="l12-budget" type="number" min="0" step="any" inputmode="decimal" data-top="budget" /></div>
+      <div class="field"><label for="l12-hours">Giờ bồi dưỡng có thể huy động <span class="hint">(giờ)</span></label><input id="l12-hours" type="number" min="0" step="any" inputmode="decimal" data-top="hours" /></div>
+    </div>
+    <div class="grid">
+      {PILLARS.map((p) => (
+        <fieldset class="l12-pillar" data-pillar={p.id}>
+          <legend>({p.no}) {p.name}</legend>
+          <div class="field"><label for={`l12-st-${p.id}`}>Hiện trạng (tự đánh giá)</label>
+            <select id={`l12-st-${p.id}`} data-st={p.id}><option value="yeu">Yếu</option><option value="trung-binh">Trung bình</option><option value="kha">Khá</option></select></div>
+          <div class="field"><label for={`l12-mr-${p.id}`}>Ngân sách – thanh trượt <span class="hint">(triệu đồng)</span></label>
+            <input id={`l12-mr-${p.id}`} type="range" min="0" step="5" data-range="money" data-p={p.id} /></div>
+          <div class="field"><label for={`l12-mn-${p.id}`}>Ngân sách – nhập số <span class="hint">(triệu đồng)</span></label>
+            <input id={`l12-mn-${p.id}`} type="number" min="0" step="any" inputmode="decimal" data-num="money" data-p={p.id} /></div>
+          <div class="field"><label for={`l12-hr-${p.id}`}>Giờ bồi dưỡng – thanh trượt <span class="hint">(giờ)</span></label>
+            <input id={`l12-hr-${p.id}`} type="range" min="0" step="10" data-range="hrs" data-p={p.id} /></div>
+          <div class="field"><label for={`l12-hn-${p.id}`}>Giờ bồi dưỡng – nhập số <span class="hint">(giờ)</span></label>
+            <input id={`l12-hn-${p.id}`} type="number" min="0" step="any" inputmode="decimal" data-num="hrs" data-p={p.id} /></div>
+          <p class="hint" data-share={p.id}></p>
+        </fieldset>
+      ))}
+    </div>
+  </form>
+
+  <h3>Tổng hợp phân bổ</h3>
+  <div class="grid" data-summary aria-live="polite"></div>
+  <figure class="visual"><div data-chart></div><figcaption>Tỷ lệ ngân sách và giờ bồi dưỡng theo trụ cột. Mỗi thanh có ghi số, không cần phân biệt bằng màu.</figcaption></figure>
+
+  <h3>Đánh đổi</h3>
+  <div data-findings aria-live="polite"></div>
+  <details class="card"><summary>Bộ quy tắc minh bạch của lab</summary>
+    <ul>{RULES.map((r) => <li><strong>{r.id}</strong> ({r.level === 'error' ? 'lỗi' : r.level === 'warning' ? 'cảnh báo' : 'ghi nhận'}): {r.text}</li>)}</ul>
+    <p class="hint">Chia nguồn lực theo giai đoạn: trụ cột Yếu 50/30/20%; Trung bình 30/40/30%; Khá 20/40/40%; riêng thiết bị chưa Yếu 20/40/40% (mua theo kết quả thí điểm, không mua trước).</p>
+  </details>
+
+  <h3>Lộ trình 3 giai đoạn tự đề xuất</h3>
+  <div data-roadmap aria-live="polite"></div>
+
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="md">Xuất Markdown khung lộ trình (P7)</button>
+  </div>
+  <p data-status class="hint" aria-live="polite"></p>
+</section>
+
+<style>
+  .l12-pillar { border: 1px solid var(--line); border-radius: var(--radius); padding: .6rem .9rem; margin: 0; background: var(--surface); min-width: 0; }
+  .l12-pillar legend { font-weight: 700; color: var(--navy); padding: 0 .3rem; }
+  .l12-pillar input[type='range'] { width: 100%; accent-color: var(--teal); }
+  .l12-pillar input[type='number'] { width: 100%; }
+  [aria-invalid='true'] { border-color: var(--warn-border) !important; outline: 2px solid var(--warn-border); }
+</style>
+
+<script>
+  import {
+    DISCLAIMER, PILLARS, PILLAR_IDS, SAMPLE_A, SAMPLE_B, STATUS_LABEL, analyze, clonePlan, emptyPlan, fmtNum, hasErrors, parseAmount,
+    pillarName, restorePlan, roadmap, toMarkdown, totals, type PillarId, type Plan, type Status,
+  } from '../../lib/labs/smartSchool';
+  import { load, update } from '../../lib/storage';
+
+  const KEY = 'L12';
+  const root = document.querySelector<HTMLElement>('#lab-l12')!;
+  const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const summary = $('[data-summary]');
+  const chart = $('[data-chart]');
+  const findingsBox = $('[data-findings]');
+  const roadBox = $('[data-roadmap]');
+  const status = $('[data-status]');
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const inv = (el: Element, bad: boolean) => (bad ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'));
+  const pct = (r: number) => `${Math.round(r * 100)}%`;
+
+  let plan: Plan = restorePlan(load().labs[KEY]) ?? emptyPlan();
+  const persist = () => { if (restorePlan(plan)) update((s) => { s.labs[KEY] = plan; }); };
+
+  function fillForm() {
+    $<HTMLInputElement>('[data-top="budget"]').value = String(plan.budget);
+    $<HTMLInputElement>('[data-top="hours"]').value = String(plan.hours);
+    for (const id of PILLAR_IDS) {
+      $<HTMLSelectElement>(`[data-st="${id}"]`).value = plan.status[id];
+      for (const k of ['money', 'hrs'] as const) {
+        $<HTMLInputElement>(`[data-num="${k}"][data-p="${id}"]`).value = String(plan[k][id]);
+        $<HTMLInputElement>(`[data-num="${k}"][data-p="${id}"]`).removeAttribute('aria-invalid');
+      }
+    }
+    syncRanges();
+  }
+  function syncRanges() {
+    for (const id of PILLAR_IDS) {
+      const mr = $<HTMLInputElement>(`[data-range="money"][data-p="${id}"]`);
+      const hr = $<HTMLInputElement>(`[data-range="hrs"][data-p="${id}"]`);
+      mr.max = String(Math.max(plan.budget || 0, plan.money[id] || 0, 5));
+      hr.max = String(Math.max(plan.hours || 0, plan.hrs[id] || 0, 10));
+      mr.value = String(plan.money[id] || 0);
+      hr.value = String(plan.hrs[id] || 0);
+      mr.setAttribute('aria-valuetext', `${fmtNum(plan.money[id] || 0)} triệu đồng`);
+      hr.setAttribute('aria-valuetext', `${fmtNum(plan.hrs[id] || 0)} giờ`);
+    }
+  }
+
+  function render() {
+    const t = totals(plan);
+    const f = analyze(plan);
+    const bad = hasErrors(f);
+    for (const id of PILLAR_IDS)
+      $(`[data-share="${id}"]`).textContent = Number.isFinite(t.moneyShare[id]) ? `Chiếm ${pct(t.moneyShare[id])} ngân sách và ${pct(t.hrsShare[id])} giờ bồi dưỡng.` : '';
+    summary.innerHTML = `
+      <div class="card"><div class="stat">${fmtNum(t.money)}/${fmtNum(plan.budget)}</div><div>Triệu đồng đã phân bổ ${t.money > plan.budget ? '<span class="badge warn">✗ Vượt ngân sách</span>' : `<span class="badge ok">✓ Còn ${fmtNum(t.moneyLeft)}</span>`}</div></div>
+      <div class="card"><div class="stat">${fmtNum(t.hrs)}/${fmtNum(plan.hours)}</div><div>Giờ bồi dưỡng đã phân bổ ${t.hrs > plan.hours ? '<span class="badge warn">✗ Vượt khả năng</span>' : `<span class="badge ok">✓ Còn ${fmtNum(t.hrsLeft)}</span>`}</div></div>`;
+    // Biểu đồ thanh ngang: mỗi trụ cột hai thanh (ngân sách, giờ) có nhãn số.
+    const W = 320, rowH = 46, H = PILLARS.length * rowH + 10, x0 = 120, bw = W - x0 - 40;
+    const bar = (y: number, r: number, label: string, solid: boolean) => {
+      const w = Math.max(0, Math.min(1, r)) * bw;
+      return `<rect x="${x0}" y="${y}" width="${w}" height="14" fill="${solid ? '#0f766e' : 'none'}" stroke="#0f766e" stroke-width="1.5" ${solid ? '' : 'stroke-dasharray="3 2"'}/>
+        <text x="${x0 + w + 4}" y="${y + 11}" font-size="10" fill="#15202b">${label}</text>`;
+    };
+    chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="l12-chart-t" style="width:100%;max-width:640px">
+      <title id="l12-chart-t">Tỷ lệ phân bổ: ${PILLARS.map((p) => `${esc(p.name)} ${pct(t.moneyShare[p.id])} ngân sách, ${pct(t.hrsShare[p.id])} giờ`).join('; ')}</title>
+      ${PILLARS.map((p, i) => {
+        const y = 6 + i * rowH;
+        return `<text x="0" y="${y + 12}" font-size="10" fill="#15202b">(${p.no}) ${esc(p.name.length > 20 ? p.name.slice(0, 19) + '…' : p.name)}</text>
+          ${bar(y, t.moneyShare[p.id], `Tiền ${pct(t.moneyShare[p.id])}`, true)}${bar(y + 18, t.hrsShare[p.id], `Giờ ${pct(t.hrsShare[p.id])}`, false)}
+          <line x1="${x0 + bw * 0.6}" y1="${y - 2}" x2="${x0 + bw * 0.6}" y2="${y + 34}" stroke="#a33a2a" stroke-width="1" ${p.id === 'thiet-bi' ? '' : 'opacity="0"'}/>`;
+      }).join('')}
+      <text x="${x0 + bw * 0.6 + 2}" y="${H - 2}" font-size="9" fill="#a33a2a">mốc 60% (thiết bị)</text>
+    </svg>`;
+    const errs = f.filter((x) => x.level === 'error');
+    const warns = f.filter((x) => x.level === 'warning');
+    const infos = f.filter((x) => x.level === 'info');
+    const li = (x: { rule: string; message: string }) => `<li><strong>${x.rule}:</strong> ${esc(x.message)}</li>`;
+    findingsBox.innerHTML = `
+      ${errs.length ? `<div class="warn"><p><strong>✗ Lỗi – cần sửa trước khi lập lộ trình:</strong></p><ul>${errs.map(li).join('')}</ul></div>` : ''}
+      ${warns.length ? `<div class="note"><p><strong>⚠ Đánh đổi cần cân nhắc:</strong></p><ul>${warns.map(li).join('')}</ul></div>` : ''}
+      ${!errs.length && !warns.length ? '<p class="ok-box"><strong>✓ Không có cảnh báo theo bộ quy tắc.</strong> Vẫn cần đối chiếu điều kiện thật của trường.</p>' : ''}
+      ${infos.length ? `<ul class="hint">${infos.map(li).join('')}</ul>` : ''}`;
+    if (bad) {
+      roadBox.innerHTML = '<p class="empty">Sửa lỗi ở phần Đánh đổi để xem lộ trình đề xuất.</p>';
+    } else {
+      roadBox.innerHTML = roadmap(plan).map((ph) => `<div class="card" style="margin-bottom:1rem"><h4 style="margin-top:0">${esc(ph.title)}</h4>
+        <p>${esc(ph.focus)}</p>
+        <div class="table-wrap"><table><caption class="sr-only">${esc(ph.title)}</caption><thead><tr><th scope="col">Trụ cột</th><th scope="col">Hiện trạng</th><th scope="col">Hoạt động đề xuất</th><th scope="col">Triệu đồng</th><th scope="col">Giờ</th></tr></thead>
+        <tbody>${ph.lines.map((l) => `<tr><td>${esc(pillarName(l.pillar))}</td><td>${STATUS_LABEL[plan.status[l.pillar]]}</td><td>${esc(l.action)}</td><td>${fmtNum(l.money)}</td><td>${fmtNum(l.hrs)}</td></tr>`).join('')}
+        <tr><th scope="row" colspan="3">Cộng giai đoạn</th><td><strong>${fmtNum(ph.money)}</strong></td><td><strong>${fmtNum(ph.hrs)}</strong></td></tr></tbody></table></div>
+        <p class="hint">${esc(ph.gate)}</p></div>`).join('') + `<p class="hint">${esc(DISCLAIMER)}</p>`;
+    }
+    $<HTMLButtonElement>('[data-act="md"]').disabled = bad;
+  }
+
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('input', (e) => {
+    const el = e.target as HTMLInputElement;
+    if (el.dataset.top) {
+      const v = parseAmount(el.value);
+      inv(el, v === null);
+      if (v === null) { status.textContent = `${el.dataset.top === 'budget' ? 'Ngân sách' : 'Số giờ'} phải là số không âm.`; return; }
+      plan[el.dataset.top as 'budget' | 'hours'] = v;
+      syncRanges();
+    } else if (el.dataset.st) {
+      plan.status[el.dataset.st as PillarId] = el.value as Status;
+    } else if (el.dataset.range || el.dataset.num) {
+      const k = (el.dataset.range || el.dataset.num) as 'money' | 'hrs';
+      const id = el.dataset.p as PillarId;
+      const v = parseAmount(el.value);
+      if (el.dataset.num) {
+        inv(el, v === null);
+        if (v === null) { status.textContent = `${k === 'money' ? 'Ngân sách' : 'Giờ'} cho "${pillarName(id)}" phải là số không âm.`; return; }
+      }
+      plan[k][id] = v ?? 0;
+      if (el.dataset.range) $<HTMLInputElement>(`[data-num="${k}"][data-p="${id}"]`).value = String(plan[k][id]);
+      syncRanges();
+    } else return;
+    status.textContent = '';
+    persist();
+    render();
+  });
+
+  function setPlan(p: Plan, msg: string) {
+    plan = clonePlan(p);
+    persist();
+    fillForm();
+    render();
+    status.textContent = msg;
+  }
+  root.querySelector('[data-act="sample-a"]')!.addEventListener('click', () => setPlan(SAMPLE_A, 'Đã nạp mẫu A: 350/500 triệu (70%) cho thiết bị trong khi học liệu và phương pháp tự đánh giá Yếu. Đọc phần Đánh đổi.'));
+  root.querySelector('[data-act="sample-b"]')!.addEventListener('click', () => setPlan(SAMPLE_B, 'Đã nạp mẫu B: phân bổ cân đối, dồn giờ bồi dưỡng cho trụ cột 3 và 4.'));
+  root.querySelector('[data-act="reset"]')!.addEventListener('click', () => setPlan(emptyPlan(), 'Đã đặt lại: ngân sách 500 triệu đồng, 600 giờ, chưa phân bổ, hiện trạng Trung bình.'));
+  root.querySelector('[data-act="md"]')!.addEventListener('click', () => {
+    if (hasErrors(analyze(plan))) { status.textContent = 'Còn lỗi phân bổ; sửa trước khi xuất.'; return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([toMarkdown(plan)], { type: 'text/markdown;charset=utf-8' }));
+    a.download = 'khung-lo-trinh-truong-hoc-thong-minh.md';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    status.textContent = 'Đã xuất khung lộ trình Markdown. Thay số giả định bằng số thật trước khi đưa vào đề án P7.';
+  });
+
+  fillForm();
+  render();
+</script>

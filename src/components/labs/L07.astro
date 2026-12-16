@@ -1,0 +1,204 @@
+---
+// Lab L07 – Trình xây câu lệnh R-C-T-I-F. Logic trong src/lib/labs/rctif.ts (có unit test). Không gọi API.
+import { NO_API_NOTE, PARTS, RULE_NOTE, SAMPLES, TOPIC_LABELS, compose, score, type Topic } from '../../lib/labs/rctif';
+const topics = Object.keys(TOPIC_LABELS) as Topic[];
+const kindLabel = { tot: 'Mẫu tốt', xau: 'Mẫu xấu' } as const;
+---
+<section class="lab" id="lab-l07" aria-labelledby="l07-h">
+  <h2 id="l07-h">Thực hành</h2>
+  <p class="note" role="note"><strong>Chế độ ngoại tuyến – dữ liệu giả lập.</strong> Lab không dùng AI: chỉ giúp bạn soạn câu lệnh. {NO_API_NOTE} Phần chấm chất lượng là <strong>kiểm theo quy tắc từ khóa, không phải AI đánh giá</strong>.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Cách làm</h3>
+    <ol>
+      <li>Chọn một mẫu và bấm <strong>Nạp dữ liệu mẫu</strong>, hoặc tự điền 5 ô R-C-T-I-F.</li>
+      <li>Đọc phần kiểm tra: thành phần còn thiếu, các quy tắc chưa đạt và gợi ý sửa.</li>
+      <li>Xem câu lệnh hoàn chỉnh. Khi bấm sao chép hoặc tải, lab rà dữ liệu nhận dạng: số điện thoại, email, dãy số giống CCCD bị chặn; họ tên cần bạn xác nhận là giả lập.</li>
+      <li>So sánh 3 cặp mẫu tốt/xấu ở cuối trang.</li>
+    </ol>
+  </div>
+
+  <div class="toolbar">
+    <div class="field" style="margin:0">
+      <label for="l07-sample">Chọn mẫu</label>
+      <select id="l07-sample" data-sample>
+        {SAMPLES.map((s) => <option value={s.id}>{kindLabel[s.kind]} – {TOPIC_LABELS[s.topic]}</option>)}
+      </select>
+    </div>
+    <button class="btn" type="button" data-act="sample" style="align-self:flex-end">Nạp dữ liệu mẫu</button>
+    <button class="btn secondary" type="button" data-act="reset" style="align-self:flex-end">Làm lại từ đầu</button>
+  </div>
+
+  <div class="card" data-form>
+    <h3 style="margin-top:0">Điền câu lệnh</h3>
+    {PARTS.map((p) => (
+      <div class="field">
+        <label for={`l07-${p.id}`}>{p.letter} – {p.label}</label>
+        <span class="hint" id={`l07-${p.id}-hint`}>{p.hint}</span>
+        <textarea id={`l07-${p.id}`} data-part={p.id} rows="3" placeholder={p.placeholder} aria-describedby={`l07-${p.id}-hint`} maxlength="3000"></textarea>
+      </div>
+    ))}
+  </div>
+
+  <h3>Kiểm tra</h3>
+  <div class="grid" data-check aria-live="polite"></div>
+
+  <h3>Câu lệnh hoàn chỉnh</h3>
+  <label for="l07-out" class="sr-only">Câu lệnh hoàn chỉnh</label>
+  <textarea id="l07-out" data-out rows="10" readonly></textarea>
+  <div data-gate aria-live="polite"></div>
+  <label class="opt" data-confirm-wrap hidden><input type="checkbox" data-confirm /> Tôi xác nhận các tên, chi tiết bị cảnh báo trong câu lệnh là dữ liệu giả lập.</label>
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="copy">Sao chép câu lệnh</button>
+    <button class="btn secondary" type="button" data-act="md">Tải .md</button>
+  </div>
+  <p class="hint">{NO_API_NOTE}</p>
+  <p data-status class="hint" aria-live="polite"></p>
+
+  <h3>So sánh mẫu tốt và mẫu xấu</h3>
+  <p class="hint">Điểm bên dưới: {RULE_NOTE}</p>
+  {topics.map((t) => (
+    <section class="l07-pair" aria-labelledby={`l07-t-${t}`}>
+      <h4 id={`l07-t-${t}`}>{TOPIC_LABELS[t]}</h4>
+      <div class="grid">
+        {SAMPLES.filter((s) => s.topic === t).map((s) => {
+          const sc = score(s.prompt);
+          return (
+            <article class="card">
+              <p style="margin-top:0"><span class={`badge ${s.kind === 'tot' ? 'ok' : 'warn'}`}>{s.kind === 'tot' ? '✓' : '✗'} {kindLabel[s.kind]}</span> <span class="badge muted">Quy tắc {sc.passed}/{sc.total}</span></p>
+              <pre class="l07-pre"><code>{compose(s.prompt)}</code></pre>
+              <p><strong>{s.kind === 'tot' ? 'Vì sao tốt:' : 'Lỗi:'}</strong></p>
+              <ul>{s.notes.map((n) => <li>{n}</li>)}</ul>
+              <button class="btn small secondary" type="button" data-load={s.id}>Nạp vào trình điền</button>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+</section>
+
+<style>
+  .l07-pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85rem; max-height: 22rem; overflow-y: auto; }
+  .l07-pair h4 { margin-bottom: .5rem; }
+</style>
+
+<script>
+  import { gate } from '../../lib/pii';
+  import { PARTS, RULE_NOTE, SAMPLES, compose, emptyPrompt, score, toMarkdown, type Part, type Rctif } from '../../lib/labs/rctif';
+  import { load, update } from '../../lib/storage';
+
+  const KEY = 'L07';
+  const root = document.querySelector<HTMLElement>('#lab-l07')!;
+  const $ = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const fields = Object.fromEntries(PARTS.map((p) => [p.id, $<HTMLTextAreaElement>(`[data-part="${p.id}"]`)])) as Record<Part, HTMLTextAreaElement>;
+  const out = $<HTMLTextAreaElement>('[data-out]');
+  const gateBox = $('[data-gate]');
+  const confirmWrap = $('[data-confirm-wrap]');
+  const confirmBox = $<HTMLInputElement>('[data-confirm]');
+  const status = $('[data-status]');
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  let prompt: Rctif = emptyPrompt();
+  const saved = load().labs[KEY] as { prompt?: Partial<Rctif> } | undefined;
+  if (saved?.prompt && typeof saved.prompt === 'object') for (const p of PARTS) if (typeof saved.prompt[p.id] === 'string') prompt[p.id] = saved.prompt[p.id]!;
+  const persist = () => update((s) => { s.labs[KEY] = { prompt }; });
+
+  function fill() { for (const p of PARTS) fields[p.id].value = prompt[p.id]; }
+
+  function render() {
+    const s = score(prompt);
+    const missing = s.missing.length
+      ? `<ul>${s.missing.map((m) => `<li>✗ <strong>${esc(m.label)}</strong> – ${m.problem === 'trong' ? 'còn trống' : 'quá ngắn'}. <span class="hint">${esc(m.hint)}</span></li>`).join('')}</ul>`
+      : '<p>✓ Đủ 5 thành phần.</p>';
+    const checks = `<ul>${s.checks.map((c) => `<li>${c.passed ? '✓' : '✗'} ${esc(c.label)}${c.passed ? '' : ` <span class="hint">– ${esc(c.hint)}</span>`}</li>`).join('')}</ul>`;
+    $('[data-check]').innerHTML = `
+      <div class="card ${s.complete ? '' : 'warn'}"><h4 style="margin-top:0">Thành phần</h4>${missing}</div>
+      <div class="card"><h4 style="margin-top:0">Chất lượng: <span data-k="score">${s.passed}/${s.total}</span></h4>${checks}<p class="hint">${esc(RULE_NOTE)} Điểm cao không bảo đảm câu lệnh tốt; hãy đọc lại.</p></div>`;
+    out.value = compose(prompt);
+    renderGate();
+  }
+
+  function renderGate() {
+    const text = compose(prompt);
+    if (!text) { gateBox.innerHTML = ''; confirmWrap.hidden = true; return; }
+    const d = gate(text, confirmBox.checked);
+    const blocking = d.findings.some((f) => f.blocking);
+    const soft = d.findings.some((f) => !f.blocking);
+    confirmWrap.hidden = blocking || !soft;
+    if (!d.findings.length) { gateBox.innerHTML = '<p class="ok-box">✓ Không phát hiện dữ liệu nhận dạng. Vẫn tự rà lại trước khi dán.</p>'; return; }
+    gateBox.innerHTML = `<div class="${d.allowed ? 'ok-box' : 'warn'}"><p><strong>${d.allowed ? '✓ Cho phép sao chép.' : '⚠ Chưa cho sao chép.'}</strong> ${esc(d.reason)}</p>
+      <ul>${d.findings.map((f) => `<li>${f.blocking ? '⛔ Chặn' : '⚠ Cảnh báo'}: ${esc(f.label)} – <code>${esc(f.match)}</code></li>`).join('')}</ul></div>`;
+  }
+
+  function guard(): string | null {
+    const text = compose(prompt);
+    if (!text) { status.textContent = 'Chưa có nội dung để sao chép. Điền ít nhất một ô.'; return null; }
+    const d = gate(text, confirmBox.checked);
+    renderGate();
+    if (!d.allowed) { status.textContent = `Chưa sao chép/tải: ${d.reason}`; return null; }
+    return text;
+  }
+
+  root.addEventListener('input', (e) => {
+    const el = e.target as HTMLTextAreaElement;
+    const part = el.dataset.part as Part | undefined;
+    if (!part) return;
+    prompt[part] = el.value;
+    confirmBox.checked = false; // nội dung đổi thì phải xác nhận lại
+    persist();
+    render();
+  });
+  confirmBox.addEventListener('change', renderGate);
+
+  function loadSample(id: string) {
+    const s = SAMPLES.find((x) => x.id === id);
+    if (!s) return;
+    prompt = { ...s.prompt };
+    confirmBox.checked = false;
+    fill();
+    persist();
+    render();
+    status.textContent = `Đã nạp ${s.kind === 'tot' ? 'mẫu tốt' : 'mẫu xấu'}. Đọc phần kiểm tra rồi sửa thử.`;
+    fields.role.focus();
+  }
+  $('[data-act="sample"]').addEventListener('click', () => loadSample($<HTMLSelectElement>('[data-sample]').value));
+  root.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-load]');
+    if (b) loadSample(b.dataset.load!);
+  });
+  $('[data-act="reset"]').addEventListener('click', () => {
+    prompt = emptyPrompt();
+    confirmBox.checked = false;
+    fill();
+    persist();
+    render();
+    status.textContent = 'Đã xóa 5 ô.';
+  });
+  $('[data-act="copy"]').addEventListener('click', async () => {
+    const text = guard();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      out.focus();
+      out.select();
+      document.execCommand('copy');
+    }
+    status.textContent = 'Đã sao chép. Dán vào công cụ AI được trường cho phép; kiểm chứng kết quả trước khi dùng.';
+  });
+  $('[data-act="md"]').addEventListener('click', () => {
+    if (!guard()) return;
+    const md = toMarkdown(prompt, new Date().toLocaleString('vi-VN'));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }));
+    a.download = 'cau-lenh-rctif.md';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    status.textContent = 'Đã tải tệp .md gồm câu lệnh và kết quả kiểm theo quy tắc.';
+  });
+  fill();
+  render();
+</script>

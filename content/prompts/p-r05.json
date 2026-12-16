@@ -1,0 +1,77 @@
+{
+  "id": "p-r05",
+  "title": "Lập kế hoạch bồi dưỡng giáo viên theo nhu cầu tự đánh giá, không phân hạng cá nhân",
+  "problem": "Bồi dưỡng thường dàn trải, không sát nhu cầu; khi dùng kết quả tự đánh giá, dễ biến thành bảng xếp hạng giáo viên.",
+  "audience": [
+    "HT",
+    "PHT",
+    "TTCM"
+  ],
+  "levels": [
+    "MN",
+    "TH",
+    "THCS",
+    "THPT"
+  ],
+  "related": [
+    "M05",
+    "M19",
+    "b7",
+    "L01"
+  ],
+  "template": "Vai trò (R): Bạn là chuyên viên hỗ trợ phát triển chuyên môn của {{truong}} ({{cap_hoc}}).\nBối cảnh (C): Nhà trường có kết quả tự đánh giá năng lực số của giáo viên, đã tổng hợp theo nhóm nhu cầu (không có tên người):\n{{ket_qua_tu_danh_gia}}\nThời gian có thể dành cho bồi dưỡng: {{thoi_gian}}. Hình thức khả thi: {{hinh_thuc}}.\nNhiệm vụ (T): (1) Chọn 2–3 nội dung ưu tiên từ nhóm nhu cầu có nhiều giáo viên nhất. (2) Với mỗi nội dung, thiết kế một phiên 45 phút theo khung: mục tiêu 5 phút, bản chất 8 phút, demo 10 phút, thực hành 15 phút, phản hồi 7 phút. (3) Nêu sản phẩm minh chứng giáo viên nộp sau phiên và tiêu chí đạt. (4) Đề xuất hỗ trợ 1:1 hoặc theo cặp cho giáo viên cần thêm thời gian.\nĐầu vào và ràng buộc (I): Không xếp hạng, phân loại hay nêu tên giáo viên; chỉ nói về nhóm nhu cầu. Không dùng kết quả tự đánh giá để kết luận thi đua. Không hứa kết quả, chỉ đặt chỉ số theo dõi có baseline. Nếu dữ liệu tự đánh giá thiếu số người tham gia, hỏi lại.\nĐịnh dạng (F): Dòng đầu \"BẢN NHÁP – chưa duyệt\". Bảng kế hoạch (nội dung | nhóm nhu cầu | thời điểm | người hướng dẫn theo vai trò | sản phẩm minh chứng | tiêu chí đạt); kịch bản 45 phút cho phiên đầu; cách theo dõi sau 4 tuần.",
+  "variables": [
+    {
+      "name": "truong",
+      "label": "Tên trường (giả lập khi luyện tập)",
+      "example": "Trường THPT Minh Họa",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "cap_hoc",
+      "label": "Cấp học",
+      "example": "THPT",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "ket_qua_tu_danh_gia",
+      "label": "Kết quả tự đánh giá theo nhóm (không tên)",
+      "example": "Tổng số GV tham gia: 40/42.\n- Cần hỗ trợ dùng bảng tính tổng hợp điểm: 18 GV.\n- Cần hỗ trợ viết prompt và kiểm chứng đầu ra AI: 25 GV.\n- Cần hỗ trợ bảo vệ dữ liệu học sinh khi dùng công cụ trực tuyến: 21 GV.\n- Đã tự tin, sẵn sàng làm GV cốt cán: 7 GV.",
+      "required": true,
+      "multiline": true
+    },
+    {
+      "name": "thoi_gian",
+      "label": "Thời gian dành cho bồi dưỡng",
+      "example": "3 buổi sinh hoạt chuyên môn, mỗi buổi 45 phút, trong học kỳ I",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "hinh_thuc",
+      "label": "Hình thức khả thi",
+      "example": "trực tiếp tại phòng máy, theo nhóm 10–12 người",
+      "required": true,
+      "multiline": false
+    }
+  ],
+  "sampleInput": "Trường THPT Minh Họa, 40/42 GV tự đánh giá; 3 buổi 45 phút học kỳ I, phòng máy (dữ liệu giả lập).",
+  "sampleOutput": "BẢN NHÁP – chưa duyệt\n| Nội dung | Nhóm nhu cầu | Thời điểm | Người hướng dẫn | Minh chứng | Tiêu chí đạt |\n| Viết prompt R-C-T-I-F và kiểm chứng đầu ra | 25 GV | Tuần 6 | GV cốt cán + TTCM | 1 prompt và bảng đối chiếu đầu ra với SGK | Có ít nhất 3 điểm kiểm chứng, ghi chỗ sửa |\n| Bảo vệ dữ liệu học sinh khi dùng công cụ trực tuyến | 21 GV | Tuần 9 | PHT | Phiếu tự rà soát 1 công cụ đang dùng | Nhận ra dữ liệu không được dán vào công cụ |\n| Bảng tính tổng hợp điểm | 18 GV | Tuần 12 | GV cốt cán | Bảng tính mẫu dữ liệu giả có kiểm tra lỗi | Công thức đúng, ô thiếu không bị tính là 0 |\nKịch bản phiên 1 (45 phút): 5' mục tiêu – mỗi GV viết được 1 prompt có kiểm chứng; 8' bản chất – vì sao AI có thể trả lời sai một cách trôi chảy; 10' demo – GV cốt cán viết prompt, đối chiếu đầu ra với SGK; 15' thực hành theo cặp với dữ liệu giả; 7' phản hồi – mỗi cặp nêu 1 lỗi đã phát hiện.\nHỗ trợ thêm: GV cần thêm thời gian đăng ký học theo cặp với GV cốt cán 15 phút/tuần, tự nguyện.\nTheo dõi sau 4 tuần: số GV nộp minh chứng / số GV đăng ký (baseline: 0, chưa có phiên nào); không dùng để xếp loại.\nCần xác nhận: 2 GV chưa tham gia tự đánh giá có cần mời khảo sát bổ sung không?\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Cộng lại số GV theo từng nhóm nhu cầu trong kế hoạch, đối chiếu với dữ liệu tự đánh giá",
+    "Kiểm tra kịch bản đủ 5 phần và tổng đúng 45 phút",
+    "Đọc toàn bộ bản nháp: không có tên GV, không có câu xếp hạng, so sánh cá nhân",
+    "Mỗi nội dung có sản phẩm minh chứng và tiêu chí đạt đo được"
+  ],
+  "safeguards": [
+    "Chỉ dán số liệu tổng hợp theo nhóm; không dán phiếu tự đánh giá có tên",
+    "Kết quả tự đánh giá dùng để thiết kế bồi dưỡng, không dùng để thi đua, xếp loại",
+    "Ban giám hiệu và TTCM duyệt kế hoạch; GV được quyền góp ý trước khi áp dụng"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

@@ -1,0 +1,677 @@
+---
+// Lab L14 – Teaching Gallery: 6 hoạt động minh họa cho GV (timeline, bản đồ, tế bào, chuỗi thức ăn, hội thoại, thẻ MN).
+// Logic thuần trong src/lib/labs/gallery.ts (có unit test tests/unit/labs-gallery.test.ts). Hình SVG tự vẽ, nguyên bản.
+import {
+  CHAIN_QUESTIONS, COMPARE_FEATURES, COMPARE_OPTIONS, DECOMPOSER, DIALOG_CONTEXT, DIALOG_STEPS, MAP_META, MAP_PLACES, MAP_QUESTIONS,
+  ORGANELLES, STATEMENTS, STATEMENT_KINDS, STORY_CARDS, storyKey,
+} from '../../lib/labs/gallery';
+
+const TOC = [
+  ['timeline', '1. Timeline lịch sử có nguồn'],
+  ['ban-do', '2. Đọc bản đồ Tỉnh Minh Họa'],
+  ['te-bao', '3. Tế bào động vật và thực vật'],
+  ['chuoi-thuc-an', '4. Chuỗi thức ăn'],
+  ['hoi-thoai', '5. Hội thoại hỏi đường (tiếng Anh)'],
+  ['the-mn', '6. Thẻ tranh mầm non: bạn thỏ nhặt lá'],
+];
+
+// Các mảnh hình vẽ dùng lại (chuỗi hằng số, không có dữ liệu người dùng).
+const YELLOW = '#e6b800';
+const GREEN = '#3c8d2f';
+const leaf = (x: number, y: number, c: string, s = 1, r = 0) =>
+  `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0,-6 C4,-3 4,3 0,6 C-4,3 -4,-3 0,-6Z" fill="${c}" stroke="#4a3b00" stroke-width=".8"/>`;
+const rabbit = (x: number, y: number, s = 1, left = true, lean = 0) =>
+  `<g transform="translate(${x} ${y}) scale(${left ? -s : s} ${s}) rotate(${lean})" stroke="#333" stroke-width="1.5" fill="#f4f4f4">` +
+  `<ellipse cx="-5" cy="-46" rx="3.5" ry="11"/><ellipse cx="5" cy="-47" rx="3.5" ry="11"/>` +
+  `<circle cx="-15" cy="5" r="4"/><ellipse cx="0" cy="0" rx="16" ry="20"/><circle cx="0" cy="-27" r="11"/>` +
+  `<circle cx="5" cy="-29" r="1.6" fill="#333"/><ellipse cx="-7" cy="19" rx="6" ry="3"/><ellipse cx="8" cy="19" rx="6" ry="3"/></g>`;
+const basket = (x: number, y: number) =>
+  `<g transform="translate(${x} ${y})"><path d="M-10,0 Q0,-14 10,0" fill="none" stroke="#6b4423" stroke-width="2"/><path d="M-14,0 L14,0 L10,14 L-10,14Z" fill="#c8915a" stroke="#6b4423"/></g>`;
+const tree = `<rect x="20" y="62" width="14" height="68" fill="#8b5a2b"/><circle cx="27" cy="48" r="28" fill="#6aa84f" stroke="#2f5d1e"/>`;
+const ground = `<rect x="0" y="130" width="200" height="20" fill="#eef6e6"/><line x1="0" y1="130" x2="200" y2="130" stroke="#7a9a5a"/>`;
+const pile = (x: number, c: string, label: string) =>
+  [leaf(x - 10, 126, c, 1.4, 30), leaf(x, 124, c, 1.4, -20), leaf(x + 10, 126, c, 1.4, 60), leaf(x - 4, 118, c, 1.4, 10), leaf(x + 6, 117, c, 1.4, -45)].join('') +
+  `<text x="${x}" y="146" font-size="12" text-anchor="middle" fill="#10233f" font-family="system-ui">${label}</text>`;
+const FRAMES: Record<string, string> = {
+  k1: tree + ground + [leaf(58, 72, YELLOW, 1.3, 20), leaf(74, 96, GREEN, 1.3, -30), leaf(62, 114, YELLOW, 1.3, 50), leaf(42, 133, YELLOW, 1.3, 80), leaf(56, 134, GREEN, 1.3, 10), leaf(72, 133, YELLOW, 1.3, -60)].join('') +
+    `<path d="M80,30 q10,-6 20,0 t20,0 M86,44 q10,-6 20,0 t20,0" fill="none" stroke="#6a8fa8" stroke-width="2"/>` + rabbit(160, 108) + basket(138, 104),
+  k2: tree + ground + leaf(46, 133, YELLOW, 1.3, 70) + leaf(62, 134, GREEN, 1.3, 10) + rabbit(100, 110, 1, true, 25) +
+    `<ellipse cx="76" cy="127" rx="5" ry="3" fill="#f4f4f4" stroke="#333"/>` + basket(150, 116) + leaf(145, 113, YELLOW, 1.2, 30) + leaf(155, 112, GREEN, 1.2, -30),
+  k3: ground + pile(50, YELLOW, 'lá vàng') + pile(150, GREEN, 'lá xanh') + rabbit(100, 98, 0.85, false) + basket(185, 116),
+  k4: ground + pile(26, YELLOW, 'lá vàng') + pile(84, GREEN, 'lá xanh') + rabbit(118, 100, 0.9) +
+    `<line x1="103" y1="96" x2="86" y2="110" stroke="#333" stroke-width="3" stroke-linecap="round"/>` +
+    `<ellipse cx="140" cy="36" rx="16" ry="11" fill="#fff" stroke="#333"/><text x="140" y="40" font-size="12" text-anchor="middle" fill="#10233f" font-family="system-ui">…</text>` +
+    rabbit(166, 116, 0.55, true) + rabbit(190, 118, 0.5, true),
+};
+const FRAME_ALT: Record<string, string> = {
+  k1: 'Cây có lá rơi, gió thổi; bạn thỏ xách giỏ đi vào vườn.',
+  k2: 'Bạn thỏ cúi xuống nhặt lá dưới gốc cây, giỏ có vài chiếc lá.',
+  k3: 'Bạn thỏ đứng giữa hai đống lá: bên trái lá vàng, bên phải lá xanh.',
+  k4: 'Bạn thỏ chỉ tay vào hai đống lá, hai bạn nhỏ đứng nghe.',
+};
+const cardsByCode = [...STORY_CARDS].sort((a, b) => a.code.localeCompare(b.code));
+const P = MAP_PLACES;
+---
+<section class="lab" id="lab-l14" aria-labelledby="l14-h">
+  <h2 id="l14-h">Thực hành</h2>
+  <p class="note" role="note"><strong>Chế độ ngoại tuyến – dữ liệu giả lập.</strong> Lab chạy trên trình duyệt, không gửi dữ liệu đi đâu, <strong>không dùng AI</strong>. Hình vẽ là minh họa nguyên bản. Sự kiện lịch sử là sự kiện phổ biến; GV kiểm tra nguồn trong SGK. Bài làm được lưu trong trình duyệt.</p>
+
+  <nav class="card" aria-label="Mục lục 6 hoạt động">
+    <h3 style="margin-top:0">Mục lục</h3>
+    <ol class="l14-toc">{TOC.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+    <p class="hint">Mỗi hoạt động có hướng dẫn, nút <strong>Kiểm tra</strong> để nhận phản hồi và nút <strong>Làm lại</strong> riêng. Thao tác kéo thả luôn có nút ↑ ↓ thay thế.</p>
+  </nav>
+
+  <div class="toolbar">
+    <button class="btn secondary" type="button" data-act="reset-all">Làm lại từ đầu (cả 6 hoạt động)</button>
+    <button class="btn" type="button" data-act="export">Xuất kết quả (Markdown)</button>
+  </div>
+  <p data-status class="hint" aria-live="polite"></p>
+
+  <!-- 1. TIMELINE -->
+  <section id="timeline" class="card l14-act" aria-labelledby="l14-tl-h">
+    <h3 id="l14-tl-h">1. Timeline lịch sử có nguồn</h3>
+    <p><strong>Hướng dẫn:</strong> xếp 6 thẻ sự kiện theo thứ tự thời gian, sớm nhất ở trên. Mở <em>Thẻ nguồn</em> để xem mốc thời gian và nguồn cần đối chiếu. Kéo thả thẻ hoặc dùng nút ↑ ↓, rồi bấm <strong>Kiểm tra thứ tự</strong>.</p>
+    <p class="warn" role="note"><strong>GV kiểm tra nguồn trong SGK</strong> Lịch sử đang dùng trước khi cho HS làm. Lab không thay thế tư liệu gốc.</p>
+    <ol class="l14-sort" data-sort="timeline" aria-label="Thẻ sự kiện, xếp từ sớm đến muộn"></ol>
+    <div class="toolbar">
+      <button class="btn" type="button" data-check="timeline">Kiểm tra thứ tự</button>
+    </div>
+    <div data-fb="timeline" aria-live="polite"></div>
+
+    <h4>Phân loại câu: sự kiện, chú giải hay giả thuyết?</h4>
+    <p class="hint"><strong>Sự kiện</strong>: việc đã xảy ra, kiểm chứng được. <strong>Chú giải</strong>: giải thích nghĩa, thuật ngữ. <strong>Giả thuyết</strong>: phỏng đoán, cần thêm bằng chứng.</p>
+    <div class="quiz">
+      {STATEMENTS.map((s, i) => (
+        <fieldset>
+          <legend>Câu {i + 1}. {s.text}</legend>
+          {STATEMENT_KINDS.map((k) => <label class="opt"><input type="radio" name={`l14-st-${s.id}`} value={k.id} data-group="statements" data-q={s.id} /> {k.label}</label>)}
+          <p class="feedback" data-fbq={`statements:${s.id}`}></p>
+        </fieldset>
+      ))}
+    </div>
+    <div class="toolbar">
+      <button class="btn" type="button" data-check="statements">Kiểm tra phân loại</button>
+      <button class="btn secondary" type="button" data-reset="timeline">Làm lại hoạt động 1</button>
+    </div>
+    <div data-fb="statements" aria-live="polite"></div>
+  </section>
+
+  <!-- 2. BẢN ĐỒ -->
+  <section id="ban-do" class="card l14-act" aria-labelledby="l14-map-h">
+    <h3 id="l14-map-h">2. Đọc bản đồ Tỉnh Minh Họa</h3>
+    <p><strong>Hướng dẫn:</strong> quan sát mũi tên chỉ hướng bắc, chú giải màu và ký hiệu, rồi trả lời 4 câu hỏi về hướng, độ cao và dòng sông. Bấm <strong>Kiểm tra câu trả lời</strong> để xem giải thích.</p>
+    <p class="warn" role="note"><strong>Vùng tưởng tượng.</strong> "Tỉnh Minh Họa", các xã, núi, sông đều là địa danh tưởng tượng do nhóm biên soạn vẽ, không phải bản đồ thật.</p>
+    <figure class="visual">
+      <svg viewBox="0 0 400 310" role="img" aria-labelledby="l14-map-t l14-map-d" xmlns="http://www.w3.org/2000/svg">
+        <title id="l14-map-t">Bản đồ tưởng tượng Tỉnh Minh Họa</title>
+        <desc id="l14-map-d">Phía trên là hướng bắc. Vùng núi trên 1000 mét ở góc tây bắc có ký hiệu tam giác, Đỉnh Núi Mây cao 1250 mét. Vùng đồi 200 đến 1000 mét có chấm, bao quanh vùng núi, có xã Đồi Chè. Phần còn lại là đồng bằng dưới 200 mét, có thị trấn Minh Tâm ở giữa và xã Hồ Sen ở phía nam thị trấn. Sông Ngân bắt nguồn từ vùng núi, chảy về phía đông nam rồi đổ ra biển ở phía đông.</desc>
+        <defs>
+          <pattern id="l14-dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#7a5a2e" /><circle cx="8" cy="8" r="1.4" fill="#7a5a2e" /></pattern>
+        </defs>
+        <rect width="400" height="310" fill="#ffffff" />
+        <rect x="335" y="0" width="65" height="300" fill="#cfe6f5" />
+        <text x="367" y="160" font-size="13" text-anchor="middle" fill="#10233f" font-family="system-ui">≈ Biển</text>
+        <polygon points="25,30 180,15 335,30 335,270 200,285 60,275 15,160" fill="#dcefd2" stroke="#10233f" stroke-width="2" stroke-dasharray="6 3" />
+        <polygon points="25,30 180,15 200,90 160,180 60,200 15,160" fill="#ead7ae" />
+        <polygon points="25,30 180,15 200,90 160,180 60,200 15,160" fill="url(#l14-dots)" />
+        <polygon points="30,35 120,25 120,90 50,110" fill="#b5835a" stroke="#5c3b1e" />
+        <g font-size="14" fill="#3b2410" font-family="system-ui"><text x="36" y="84">▲</text><text x="84" y="90">▲</text><text x="100" y="72">▲</text><text x="58" y="100">▲</text></g>
+        <path d="M85,70 C130,100 150,140 190,175 S270,215 335,232" fill="none" stroke="#1d6fb8" stroke-width="3.5" />
+        <text x="262" y="200" font-size="12" fill="#0b4a80" font-family="system-ui" font-style="italic">Sông Ngân</text>
+        <circle cx={P.nuiMay.x} cy={P.nuiMay.y} r="3.5" fill="#fff" stroke="#3b2410" stroke-width="1.5" />
+        <text x={P.nuiMay.x - 30} y={P.nuiMay.y - 12} font-size="12" fill="#10233f" font-family="system-ui" stroke="#fff" stroke-width="3" paint-order="stroke">Đỉnh Núi Mây 1250 m</text>
+        <rect x={P.minhTam.x - 5} y={P.minhTam.y - 5} width="10" height="10" fill="#10233f" />
+        <text x={P.minhTam.x + 9} y={P.minhTam.y + 4} font-size="12" fill="#10233f" font-family="system-ui">TT. Minh Tâm</text>
+        <circle cx={P.hoSen.x} cy={P.hoSen.y} r="5" fill="#a33a2a" />
+        <text x={P.hoSen.x + 9} y={P.hoSen.y + 4} font-size="12" fill="#10233f" font-family="system-ui">Xã Hồ Sen</text>
+        <circle cx={P.doiChe.x} cy={P.doiChe.y} r="5" fill="#a33a2a" />
+        <text x={P.doiChe.x + 8} y={P.doiChe.y + 4} font-size="12" fill="#10233f" font-family="system-ui">Xã Đồi Chè</text>
+        <g transform="translate(367 40)"><polygon points="0,-24 9,4 0,-3 -9,4" fill="#10233f" /><text x="0" y="20" font-size="13" text-anchor="middle" fill="#10233f" font-family="system-ui" font-weight="700">B</text></g>
+        <g transform="translate(30 296)" font-family="system-ui"><rect x="0" y="-4" width="40" height="5" fill="#10233f" /><rect x="40" y="-4" width="40" height="5" fill="#fff" stroke="#10233f" /><text x="0" y="12" font-size="11" fill="#10233f">0</text><text x="36" y="12" font-size="11" fill="#10233f">5</text><text x="72" y="12" font-size="11" fill="#10233f">10 km</text></g>
+      </svg>
+      <figcaption>Bản đồ Tỉnh Minh Họa (vùng tưởng tượng; minh họa nguyên bản).</figcaption>
+    </figure>
+    <div class="grid">
+      <div>
+        <h4 style="margin-top:0">Chú giải (màu kèm ký hiệu)</h4>
+        <ul class="l14-legend">
+          <li><svg viewBox="0 0 24 16" width="28" height="18" aria-hidden="true"><rect width="24" height="16" fill="#b5835a" stroke="#5c3b1e" /><text x="12" y="13" font-size="11" text-anchor="middle" fill="#3b2410">▲</text></svg> Núi, trên 1000 m (nâu đậm, ký hiệu ▲)</li>
+          <li><svg viewBox="0 0 24 16" width="28" height="18" aria-hidden="true"><rect width="24" height="16" fill="#ead7ae" /><rect width="24" height="16" fill="url(#l14-dots)" /></svg> Đồi, 200–1000 m (nâu nhạt, chấm ∴)</li>
+          <li><svg viewBox="0 0 24 16" width="28" height="18" aria-hidden="true"><rect width="24" height="16" fill="#dcefd2" stroke="#999" /></svg> Đồng bằng, dưới 200 m (xanh nhạt, nền trơn)</li>
+          <li><svg viewBox="0 0 24 16" width="28" height="18" aria-hidden="true"><path d="M0,12 C8,2 16,14 24,4" fill="none" stroke="#1d6fb8" stroke-width="3" /></svg> Sông (đường xanh lam, chữ nghiêng)</li>
+          <li><svg viewBox="0 0 24 16" width="28" height="18" aria-hidden="true"><rect x="7" y="3" width="10" height="10" fill="#10233f" /></svg> Thị trấn (ô vuông ■)</li>
+          <li><svg viewBox="0 0 24 16" width="28" height="18" aria-hidden="true"><circle cx="12" cy="8" r="5" fill="#a33a2a" /></svg> Xã (chấm tròn ●)</li>
+          <li><svg viewBox="0 0 24 16" width="28" height="18" aria-hidden="true"><rect width="24" height="16" fill="#cfe6f5" /><text x="12" y="12" font-size="11" text-anchor="middle" fill="#10233f">≈</text></svg> Biển (ký hiệu ≈)</li>
+          <li><svg viewBox="0 0 24 16" width="28" height="18" aria-hidden="true"><line x1="0" y1="8" x2="24" y2="8" stroke="#10233f" stroke-width="2" stroke-dasharray="6 3" /></svg> Ranh giới tỉnh (nét đứt, tưởng tượng)</li>
+        </ul>
+      </div>
+      <dl class="kv">
+        <dt>Tên</dt><dd>{MAP_META.name}</dd>
+        <dt>Năm</dt><dd>{MAP_META.year}</dd>
+        <dt>Đơn vị</dt><dd>{MAP_META.unit}</dd>
+        <dt>Giấy phép</dt><dd>{MAP_META.license}</dd>
+      </dl>
+    </div>
+    <div class="quiz">
+      {MAP_QUESTIONS.map((q, i) => (
+        <fieldset>
+          <legend>Câu {i + 1}. {q.prompt}</legend>
+          {q.options.map((o) => <label class="opt"><input type="radio" name={`l14-map-${q.id}`} value={o.id} data-group="map" data-q={q.id} /> {o.text}</label>)}
+          <p class="feedback" data-fbq={`map:${q.id}`}></p>
+        </fieldset>
+      ))}
+    </div>
+    <div class="toolbar">
+      <button class="btn" type="button" data-check="map">Kiểm tra câu trả lời</button>
+      <button class="btn secondary" type="button" data-reset="ban-do">Làm lại hoạt động 2</button>
+    </div>
+    <div data-fb="map" aria-live="polite"></div>
+  </section>
+
+  <!-- 3. TẾ BÀO -->
+  <section id="te-bao" class="card l14-act" aria-labelledby="l14-cell-h">
+    <h3 id="l14-cell-h">3. Tế bào động vật và thực vật</h3>
+    <p><strong>Hướng dẫn:</strong> bấm tên một bào quan (hoặc bấm vào hình) để làm nổi bật vị trí và đọc chức năng trên cả hai loại tế bào. Sau đó làm bài so sánh bên dưới.</p>
+    <figure class="visual">
+      <svg class="l14-cell" viewBox="0 0 400 200" role="img" aria-labelledby="l14-cell-t l14-cell-d" xmlns="http://www.w3.org/2000/svg">
+        <title id="l14-cell-t">Sơ đồ tế bào động vật và tế bào thực vật</title>
+        <desc id="l14-cell-d">Bên trái là tế bào động vật hình gần tròn, có màng tế bào, tế bào chất và nhân. Bên phải là tế bào thực vật hình gần chữ nhật, có thành tế bào dày bên ngoài màng tế bào, tế bào chất, nhân nằm lệch, không bào trung tâm lớn và các lục lạp màu xanh.</desc>
+        <rect width="400" height="200" fill="#ffffff" />
+        <ellipse data-org="chat" cx="100" cy="95" rx="80" ry="65" fill="#fde9d2" />
+        <ellipse data-org="mang" cx="100" cy="95" rx="80" ry="65" fill="none" stroke="#a35a1f" stroke-width="3" />
+        <circle data-org="nhan" cx="92" cy="92" r="20" fill="#b48ad6" stroke="#5b2d82" stroke-width="2" />
+        <circle cx="92" cy="92" r="6" fill="#5b2d82" />
+        <text x="100" y="185" font-size="13" text-anchor="middle" fill="#10233f" font-family="system-ui">Tế bào động vật</text>
+        <rect data-org="thanh" x="225" y="25" width="155" height="145" rx="6" fill="#d8e8b0" stroke="#4d6b1a" stroke-width="5" />
+        <rect data-org="chat" x="234" y="34" width="137" height="127" rx="4" fill="#eef7dc" />
+        <rect data-org="mang" x="234" y="34" width="137" height="127" rx="4" fill="none" stroke="#a35a1f" stroke-width="2" />
+        <rect data-org="khongBao" x="270" y="46" width="92" height="88" rx="22" fill="#cfe6f5" stroke="#1d6fb8" stroke-width="2" />
+        <circle data-org="nhan" cx="252" cy="148" r="10" fill="#b48ad6" stroke="#5b2d82" stroke-width="2" />
+        <g data-org="lucLap" fill="#3c8d2f" stroke="#1e4d16" stroke-width="1">
+          <ellipse cx="250" cy="62" rx="9" ry="4.5" /><ellipse cx="250" cy="100" rx="9" ry="4.5" /><ellipse cx="295" cy="150" rx="9" ry="4.5" /><ellipse cx="340" cy="150" rx="9" ry="4.5" />
+        </g>
+        <text x="302" y="190" font-size="13" text-anchor="middle" fill="#10233f" font-family="system-ui">Tế bào thực vật</text>
+      </svg>
+      <figcaption>Sơ đồ đơn giản hóa, không theo tỉ lệ (minh họa nguyên bản). Bào quan đang chọn được viền nét đứt màu cam; tên và chức năng hiện trong khung bên dưới nút chọn.</figcaption>
+    </figure>
+    <div class="toolbar" role="group" aria-label="Chọn bào quan">
+      {ORGANELLES.map((o) => <button class="btn small secondary" type="button" data-org-btn={o.id} aria-pressed="false">{o.name}</button>)}
+    </div>
+    <div class="card" data-cell-info aria-live="polite"><p class="hint" style="margin:0">Chưa chọn bào quan.</p></div>
+
+    <h4>So sánh: đặc điểm này có ở loại tế bào nào?</h4>
+    <div class="quiz">
+      {COMPARE_FEATURES.map((f) => (
+        <fieldset>
+          <legend>{f.label}</legend>
+          {COMPARE_OPTIONS.map((o) => <label class="opt"><input type="radio" name={`l14-cmp-${f.id}`} value={o.id} data-group="cellCompare" data-q={f.id} /> {o.label}</label>)}
+          <p class="feedback" data-fbq={`cellCompare:${f.id}`}></p>
+        </fieldset>
+      ))}
+    </div>
+    <div class="toolbar">
+      <button class="btn" type="button" data-check="cellCompare">Kiểm tra so sánh</button>
+      <button class="btn secondary" type="button" data-reset="te-bao">Làm lại hoạt động 3</button>
+    </div>
+    <div data-fb="cellCompare" aria-live="polite"></div>
+  </section>
+
+  <!-- 4. CHUỖI THỨC ĂN -->
+  <section id="chuoi-thuc-an" class="card l14-act" aria-labelledby="l14-chain-h">
+    <h3 id="l14-chain-h">4. Chuỗi thức ăn</h3>
+    <p><strong>Hướng dẫn:</strong> xếp 5 sinh vật thành một chuỗi thức ăn: sinh vật ở trên là thức ăn của sinh vật ngay dưới nó. Kéo thả hoặc dùng nút ↑ ↓, bấm <strong>Kiểm tra chuỗi</strong>, rồi trả lời 2 câu hỏi.</p>
+    <ol class="l14-sort" data-sort="chain" aria-label="Sinh vật trong chuỗi, xếp từ sinh vật sản xuất"></ol>
+    <div class="toolbar"><button class="btn" type="button" data-check="chain">Kiểm tra chuỗi</button></div>
+    <div data-fb="chain" aria-live="polite"></div>
+    <figure class="visual">
+      <svg viewBox="0 0 400 120" role="img" aria-labelledby="l14-dec-t l14-dec-d" xmlns="http://www.w3.org/2000/svg">
+        <title id="l14-dec-t">Vai trò của vi khuẩn phân giải</title>
+        <desc id="l14-dec-d">Vòng tuần hoàn: xác và chất thải của sinh vật được vi khuẩn phân giải thành chất khoáng trong đất; cây cỏ hút chất khoáng để lớn lên.</desc>
+        <defs><marker id="l14-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10Z" fill="#10233f" /></marker></defs>
+        <rect width="400" height="120" fill="#ffffff" />
+        <g font-family="system-ui" font-size="12" fill="#10233f" text-anchor="middle">
+          <rect x="5" y="40" width="88" height="40" rx="8" fill="#f3e6d6" stroke="#7a5a2e" /><text x="49" y="58">Xác, chất thải</text><text x="49" y="73">của sinh vật</text>
+          <rect x="110" y="40" width="88" height="40" rx="8" fill="#e8e0f3" stroke="#5b2d82" /><text x="154" y="58">Vi khuẩn</text><text x="154" y="73">phân giải</text>
+          <rect x="215" y="40" width="80" height="40" rx="8" fill="#eaeaea" stroke="#555" /><text x="255" y="58">Chất khoáng</text><text x="255" y="73">trong đất</text>
+          <rect x="312" y="40" width="82" height="40" rx="8" fill="#dcefd2" stroke="#2f5d1e" /><text x="353" y="58">Cỏ hút</text><text x="353" y="73">để lớn lên</text>
+        </g>
+        <g stroke="#10233f" stroke-width="1.8" fill="none" marker-end="url(#l14-arr)"><line x1="93" y1="60" x2="108" y2="60" /><line x1="198" y1="60" x2="213" y2="60" /><line x1="295" y1="60" x2="310" y2="60" /><path d="M353,40 C353,8 49,8 49,38" /></g>
+      </svg>
+      <figcaption>{DECOMPOSER.name}: {DECOMPOSER.role} (minh họa nguyên bản).</figcaption>
+    </figure>
+    <div class="quiz">
+      {CHAIN_QUESTIONS.map((q, i) => (
+        <fieldset>
+          <legend>Câu {i + 1}. {q.prompt}</legend>
+          {q.options.map((o) => <label class="opt"><input type="radio" name={`l14-cq-${q.id}`} value={o.id} data-group="chainQ" data-q={q.id} /> {o.text}</label>)}
+          <p class="feedback" data-fbq={`chainQ:${q.id}`}></p>
+        </fieldset>
+      ))}
+    </div>
+    <div class="toolbar">
+      <button class="btn" type="button" data-check="chainQ">Kiểm tra câu trả lời</button>
+      <button class="btn secondary" type="button" data-reset="chuoi-thuc-an">Làm lại hoạt động 4</button>
+    </div>
+    <div data-fb="chainQ" aria-live="polite"></div>
+  </section>
+
+  <!-- 5. HỘI THOẠI -->
+  <section id="hoi-thoai" class="card l14-act" aria-labelledby="l14-dlg-h">
+    <h3 id="l14-dlg-h">5. Hội thoại hỏi đường (tiếng Anh cơ bản)</h3>
+    <p><strong>Hướng dẫn:</strong> {DIALOG_CONTEXT} Ở mỗi lượt, chọn câu đáp lịch sự và phù hợp nhất trong 3 lựa chọn, rồi bấm <strong>Kiểm tra hội thoại</strong>.</p>
+    <p class="note" role="note"><strong>Không ghi âm.</strong> Lab không thu giọng nói. Phương án không màn hình: GV in bản hội thoại mẫu, HS chia cặp đóng vai du khách – người địa phương trên giấy, sau đó đổi vai; GV đi quanh lớp nghe và sửa phát âm.</p>
+    <figure class="visual">
+      <svg viewBox="0 0 400 160" role="img" aria-labelledby="l14-dlg-t l14-dlg-d" xmlns="http://www.w3.org/2000/svg">
+        <title id="l14-dlg-t">Ngữ cảnh hỏi đường</title>
+        <desc id="l14-dlg-d">Du khách và người địa phương đứng bên đường. Mũi tên chỉ đường: đi thẳng theo con đường, đến ngân hàng (BANK) ở góc ngã ba thì rẽ trái, bảo tàng (MUSEUM) ở phía trên.</desc>
+        <defs><marker id="l14-arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10Z" fill="#a33a2a" /></marker></defs>
+        <rect width="400" height="160" fill="#ffffff" />
+        <rect x="0" y="92" width="400" height="34" fill="#d9dde2" />
+        <rect x="250" y="0" width="34" height="92" fill="#d9dde2" />
+        <line x1="0" y1="109" x2="250" y2="109" stroke="#fff" stroke-width="2" stroke-dasharray="10 8" />
+        <g font-family="system-ui" font-size="12" text-anchor="middle">
+          <rect x="292" y="50" width="70" height="38" fill="#f3e6d6" stroke="#7a5a2e" /><text x="327" y="74" fill="#10233f" font-weight="700">BANK</text>
+          <rect x="160" y="8" width="84" height="38" fill="#e8e0f3" stroke="#5b2d82" /><text x="202" y="32" fill="#10233f" font-weight="700">MUSEUM</text>
+          <circle cx="40" cy="66" r="9" fill="#ffd9b3" stroke="#333" /><rect x="32" y="76" width="16" height="16" rx="4" fill="#0f766e" /><text x="40" y="50" fill="#10233f">You</text>
+          <circle cx="75" cy="66" r="9" fill="#ffd9b3" stroke="#333" /><rect x="67" y="76" width="16" height="16" rx="4" fill="#c9a227" /><text x="80" y="50" fill="#10233f">Tourist</text>
+          <text x="160" y="140" fill="#a33a2a">go straight ahead</text><text x="330" y="22" fill="#a33a2a">turn left at the bank</text>
+        </g>
+        <path d="M95,116 L266,116 L266,40 L248,30" fill="none" stroke="#a33a2a" stroke-width="2.5" marker-end="url(#l14-arr2)" />
+      </svg>
+      <figcaption>Ngữ cảnh: đi thẳng, rẽ trái ở ngân hàng để tới bảo tàng (minh họa nguyên bản, địa điểm tưởng tượng).</figcaption>
+    </figure>
+    <div class="quiz">
+      {DIALOG_STEPS.map((s, i) => (
+        <fieldset>
+          <legend>Lượt {i + 1}. <span lang="en">{s.speaker}: “{s.line}”</span></legend>
+          <p class="hint" style="margin:.2rem 0">{s.prompt}</p>
+          {s.options.map((o) => <label class="opt"><input type="radio" name={`l14-dlg-${s.id}`} value={o.id} data-group="dialog" data-q={s.id} /> <span lang="en">{o.text}</span></label>)}
+          <p class="feedback" data-fbq={`dialog:${s.id}`}></p>
+        </fieldset>
+      ))}
+    </div>
+    <div class="toolbar">
+      <button class="btn" type="button" data-check="dialog">Kiểm tra hội thoại</button>
+      <button class="btn secondary" type="button" data-act="script">Hiện bản hội thoại mẫu</button>
+      <button class="btn secondary" type="button" data-reset="hoi-thoai">Làm lại hoạt động 5</button>
+    </div>
+    <div data-fb="dialog" aria-live="polite"></div>
+    <label for="l14-script" class="sr-only">Bản hội thoại mẫu</label>
+    <textarea id="l14-script" data-script hidden rows="7" readonly lang="en"></textarea>
+  </section>
+
+  <!-- 6. THẺ MẦM NON -->
+  <section id="the-mn" class="card l14-act" aria-labelledby="l14-mn-h">
+    <h3 id="l14-mn-h">6. Thẻ tranh mầm non: bạn thỏ nhặt lá</h3>
+    <p class="warn" role="note"><strong>Giao diện dành cho GV chuẩn bị và in thẻ.</strong> Trẻ không dùng màn hình; GV in thẻ và tổ chức bằng vật thật (lá thật, giỏ, khay) dưới sự giám sát. Quan sát ngôn ngữ, cảm xúc, sự tham gia của trẻ; không xếp hạng trẻ.</p>
+    <p><strong>Hướng dẫn:</strong> (1) Xem bộ 4 thẻ tranh, bấm <strong>In thẻ</strong> để in và cắt rời. (2) Tự thử xếp thứ tự câu chuyện bên dưới để kiểm tra thẻ rõ ràng. (3) Thử phân loại lá theo màu hoặc kích thước như trẻ sẽ làm với lá thật.</p>
+    <div class="toolbar">
+      <button class="btn" type="button" data-act="print-cards">In thẻ</button>
+    </div>
+    <div class="l14-print" data-print-cards>
+      <p class="l14-print-only"><strong>Bộ thẻ "Bạn thỏ nhặt lá"</strong> – minh họa nguyên bản. Cắt rời 4 thẻ, xáo trộn, cho trẻ xếp và kể lại. Đáp án cho GV: {storyKey()}.</p>
+      <div class="l14-cards">
+        {cardsByCode.map((c) => (
+          <figure class="visual l14-card">
+            <svg viewBox="0 0 200 150" role="img" aria-label={`Tranh ${c.code}: ${FRAME_ALT[c.id]}`} data-card-svg={c.id} xmlns="http://www.w3.org/2000/svg">
+              <rect width="200" height="150" fill="#ffffff" />
+              <g set:html={FRAMES[c.id]} />
+              <text x="8" y="18" font-size="14" font-weight="700" fill="#10233f" font-family="system-ui">{c.code}</text>
+            </svg>
+            <figcaption>Tranh {c.code}. {c.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+
+    <h4>Thử xếp thứ tự câu chuyện</h4>
+    <ol class="l14-sort" data-sort="story" aria-label="Thẻ tranh, xếp theo thứ tự câu chuyện"></ol>
+    <div class="toolbar"><button class="btn" type="button" data-check="story">Kiểm tra thứ tự tranh</button></div>
+    <div data-fb="story" aria-live="polite"></div>
+
+    <h4>Thử phân loại lá</h4>
+    <fieldset class="l14-crit">
+      <legend>Tiêu chí phân loại</legend>
+      <label class="opt"><input type="radio" name="l14-crit" value="mau" data-crit /> Theo màu (vàng / xanh)</label>
+      <label class="opt"><input type="radio" name="l14-crit" value="kich-thuoc" data-crit /> Theo kích thước (to / nhỏ)</label>
+    </fieldset>
+    <div class="l14-leaves quiz" data-leaves></div>
+    <div class="toolbar">
+      <button class="btn" type="button" data-check="leaves">Kiểm tra phân loại lá</button>
+      <button class="btn secondary" type="button" data-reset="the-mn">Làm lại hoạt động 6</button>
+    </div>
+    <div data-fb="leaves" aria-live="polite"></div>
+
+    <details class="card">
+      <summary><strong>Phiếu hướng dẫn GV (khoảng 20 phút)</strong></summary>
+      <ul>
+        <li><strong>Chuẩn bị:</strong> in và cắt 4 thẻ tranh; giỏ nhỏ; 10–12 chiếc lá thật sạch, khô (có lá vàng, lá xanh, to, nhỏ); 2 khay ghi ký hiệu ● vàng và ● xanh (hoặc lá to, lá nhỏ).</li>
+        <li><strong>5 phút khởi động:</strong> GV kể chuyện ngắn "Bạn thỏ nhặt lá", cho trẻ sờ, ngắm lá thật.</li>
+        <li><strong>10 phút chơi:</strong> trẻ xếp 4 thẻ theo thứ tự câu chuyện, rồi nhặt lá bỏ vào giỏ và chia lá vào hai khay theo màu (sau đó thử theo kích thước).</li>
+        <li><strong>5 phút kể lại:</strong> trẻ cầm thẻ kể lại; GV gợi ý "Bạn thỏ làm gì trước? Sau đó?".</li>
+        <li><strong>Gợi ý điều chỉnh:</strong> trẻ nhỏ dùng 3 thẻ và một tiêu chí; trẻ lớn tự nêu tiêu chí khác (lá có răng cưa, lá nhẵn). Không dùng lá có gai, nhựa độc; rửa tay sau hoạt động.</li>
+      </ul>
+    </details>
+  </section>
+</section>
+
+<script>
+  import {
+    CHAIN, CHAIN_QUESTIONS, LEAF_GROUPS, LEAVES, MAP_QUESTIONS, STORY_CARDS, TIMELINE_EVENTS, ORGANELLES,
+    checkChain, checkChoices, checkCompare, checkDialog, checkLeaves, checkStatements, checkStory, checkTimeline, describeOrganelle,
+    dialogScript, initialState, leafLabel, moveItem, moveTo, reportMarkdown, restoreState, type GalleryState, type LeafCriterion, type OrderResult,
+  } from '../../lib/labs/gallery';
+  import { load, update } from '../../lib/storage';
+
+  const KEY = 'L14';
+  const root = document.querySelector<HTMLElement>('#lab-l14')!;
+  const status = root.querySelector<HTMLElement>('[data-status]')!;
+  let st: GalleryState = restoreState(load().labs[KEY]);
+  const persist = () => update((s) => { s.labs[KEY] = st; });
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+
+  type SortKey = 'timeline' | 'chain' | 'story';
+  type Group = 'statements' | 'map' | 'cellCompare' | 'chainQ' | 'dialog' | 'leaves';
+  const lastCheck: Partial<Record<SortKey, OrderResult>> = {};
+
+  // ---------- Danh sách sắp xếp (kéo thả + nút ↑ ↓) ----------
+  const NAMES: Record<SortKey, (id: string) => string> = {
+    timeline: (id) => TIMELINE_EVENTS.find((e) => e.id === id)!.title,
+    chain: (id) => CHAIN.find((o) => o.id === id)!.name,
+    story: (id) => { const c = STORY_CARDS.find((x) => x.id === id)!; return `Tranh ${c.code}: ${c.caption}`; },
+  };
+  function itemBody(key: SortKey, id: string): HTMLElement {
+    const box = document.createElement('div');
+    box.className = 'l14-body';
+    if (key === 'story') {
+      const svg = root.querySelector(`[data-card-svg="${id}"]`)?.cloneNode(true) as SVGElement | undefined;
+      if (svg) { svg.removeAttribute('role'); svg.removeAttribute('aria-label'); svg.setAttribute('aria-hidden', 'true'); svg.classList.add('l14-thumb'); box.append(svg); }
+    }
+    const p = document.createElement('span');
+    p.textContent = NAMES[key](id);
+    box.append(p);
+    if (key === 'timeline') {
+      const e = TIMELINE_EVENTS.find((x) => x.id === id)!;
+      const d = document.createElement('details');
+      const s = document.createElement('summary');
+      s.textContent = 'Thẻ nguồn';
+      const body = document.createElement('p');
+      body.textContent = `Mốc thời gian: ${e.when}. ${e.source}`;
+      d.append(s, body);
+      box.append(d);
+    }
+    return box;
+  }
+  function renderSort(key: SortKey, focus?: { id: string; dir: string }) {
+    const ol = $(`[data-sort="${key}"]`);
+    const list = st[key];
+    const res = lastCheck[key];
+    ol.replaceChildren(...list.map((id, i) => {
+      const li = document.createElement('li');
+      li.draggable = true;
+      li.dataset.id = id;
+      li.dataset.i = String(i);
+      const grip = document.createElement('span');
+      grip.className = 'l14-grip';
+      grip.setAttribute('aria-hidden', 'true');
+      grip.textContent = '⠿';
+      li.append(grip, itemBody(key, id));
+      if (res) {
+        const b = document.createElement('span');
+        b.className = res.positions[i] ? 'badge ok' : 'badge warn';
+        b.textContent = res.positions[i] ? '✓ đúng vị trí' : '✗ chưa đúng vị trí';
+        li.append(b);
+      }
+      const btns = document.createElement('span');
+      btns.className = 'l14-moves';
+      for (const [dir, sym, word] of [['-1', '↑', 'lên'], ['1', '↓', 'xuống']] as const) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn small secondary';
+        b.dataset.move = dir;
+        b.textContent = sym;
+        b.setAttribute('aria-label', `Đưa "${NAMES[key](id)}" ${word} (đang ở vị trí ${i + 1}/${list.length})`);
+        if ((dir === '-1' && i === 0) || (dir === '1' && i === list.length - 1)) b.disabled = true;
+        btns.append(b);
+      }
+      li.append(btns);
+      return li;
+    }));
+    if (focus) {
+      const btn = ol.querySelector<HTMLButtonElement>(`li[data-id="${focus.id}"] [data-move="${focus.dir}"]`);
+      (btn && !btn.disabled ? btn : ol.querySelector<HTMLButtonElement>(`li[data-id="${focus.id}"] button:not([disabled])`))?.focus();
+    }
+  }
+  function changed(key: SortKey, msg: string, focus?: { id: string; dir: string }) {
+    delete lastCheck[key];
+    $(`[data-fb="${key}"]`).innerHTML = '';
+    persist();
+    renderSort(key, focus);
+    status.textContent = msg;
+  }
+  let drag: { key: SortKey; from: number } | null = null;
+  root.querySelectorAll<HTMLOListElement>('[data-sort]').forEach((ol) => {
+    const key = ol.dataset.sort as SortKey;
+    ol.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-move]');
+      if (!b) return;
+      const li = b.closest('li')!;
+      const i = Number(li.dataset.i);
+      st[key] = moveItem(st[key], i, Number(b.dataset.move) as -1 | 1);
+      const pos = st[key].indexOf(li.dataset.id!) + 1;
+      changed(key, `Đã chuyển "${NAMES[key](li.dataset.id!)}" tới vị trí ${pos}.`, { id: li.dataset.id!, dir: b.dataset.move! });
+    });
+    ol.addEventListener('dragstart', (e) => {
+      const li = (e.target as HTMLElement).closest('li');
+      if (!li) return;
+      drag = { key, from: Number(li.dataset.i) };
+      e.dataTransfer?.setData('text/plain', li.dataset.id ?? '');
+      if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+      li.classList.add('l14-dragging');
+    });
+    ol.addEventListener('dragover', (e) => { if (drag?.key === key) e.preventDefault(); });
+    ol.addEventListener('drop', (e) => {
+      e.preventDefault();
+      const li = (e.target as HTMLElement).closest('li');
+      if (!drag || drag.key !== key || !li) return;
+      const to = Number(li.dataset.i);
+      const id = st[key][drag.from];
+      st[key] = moveTo(st[key], drag.from, to);
+      drag = null;
+      changed(key, `Đã kéo "${NAMES[key](id)}" tới vị trí ${to + 1}.`);
+    });
+    ol.addEventListener('dragend', () => { drag = null; ol.querySelectorAll('.l14-dragging').forEach((x) => x.classList.remove('l14-dragging')); });
+  });
+
+  function orderFeedback(key: SortKey, r: OrderResult, okMsg: string) {
+    lastCheck[key] = r;
+    renderSort(key);
+    const box = $(`[data-fb="${key}"]`);
+    if (r.error) { box.innerHTML = `<p class="warn">${esc(r.error)}</p>`; return; }
+    if (r.correct) { box.innerHTML = `<p class="ok-box"><strong>Đúng ${r.correctCount}/${r.total}.</strong> ${esc(okMsg)}</p>`; return; }
+    const wrong = r.positions.map((ok, i) => (ok ? '' : `<li>Vị trí ${i + 1}: ${esc(NAMES[key](st[key][i]))}</li>`)).join('');
+    box.innerHTML = `<div class="warn"><p><strong>${r.correctCount}/${r.total} thẻ đúng vị trí.</strong> Các thẻ cần xem lại (đánh dấu ✗):</p><ul>${wrong}</ul><p>${esc(key === 'timeline' ? 'Mở "Thẻ nguồn" để xem mốc thời gian.' : key === 'chain' ? 'Gợi ý: bắt đầu từ sinh vật tự tạo được chất hữu cơ, rồi hỏi "con nào ăn con này?".' : 'Gợi ý: lá phải rơi trước khi được nhặt, nhặt xong mới phân loại, phân loại xong mới kể.')}</p></div>`;
+  }
+
+  // ---------- Câu hỏi chọn phương án ----------
+  type Checked = { results: { id: string; status: 'dung' | 'sai' | 'chua-chon'; feedback: string }[]; correctCount: number; total: number };
+  const CHECKERS: Record<Group, () => Checked> = {
+    statements: () => checkStatements(st.statements),
+    map: () => checkChoices(MAP_QUESTIONS, st.map),
+    cellCompare: () => checkCompare(st.cellCompare),
+    chainQ: () => checkChoices(CHAIN_QUESTIONS, st.chainQ),
+    dialog: () => checkDialog(st.dialog),
+    leaves: () => checkLeaves(st.leafCriterion, st.leaves),
+  };
+  const BADGE = { dung: '<span class="badge ok">✓ Đúng</span>', sai: '<span class="badge warn">✗ Chưa đúng</span>', 'chua-chon': '<span class="badge muted">– Chưa chọn</span>' };
+  function showChecked(g: Group) {
+    const r = CHECKERS[g]();
+    r.results.forEach((x) => {
+      const el = root.querySelector<HTMLElement>(`[data-fbq="${g}:${x.id}"]`);
+      if (el) el.innerHTML = `${BADGE[x.status]} ${esc(x.feedback)}`;
+    });
+    const missing = r.results.filter((x) => x.status === 'chua-chon').length;
+    const box = $(`[data-fb="${g}"]`);
+    if (r.correctCount === r.total) box.innerHTML = `<p class="ok-box"><strong>Đúng ${r.total}/${r.total}.</strong> Đọc lại giải thích dưới từng câu để dùng khi dạy.</p>`;
+    else box.innerHTML = `<p class="warn"><strong>Đúng ${r.correctCount}/${r.total}.</strong> ${missing ? `Còn ${missing} mục chưa chọn. ` : ''}Xem giải thích dưới từng mục (✗), sửa rồi bấm kiểm tra lại.</p>`;
+  }
+  function clearFeedback(g: Group) {
+    root.querySelectorAll<HTMLElement>(`[data-fbq^="${g}:"]`).forEach((el) => (el.innerHTML = ''));
+    $(`[data-fb="${g}"]`).innerHTML = '';
+  }
+  function syncRadios() {
+    root.querySelectorAll<HTMLInputElement>('input[data-group]').forEach((i) => {
+      i.checked = st[i.dataset.group as Group][i.dataset.q!] === i.value;
+    });
+    root.querySelectorAll<HTMLInputElement>('input[data-crit]').forEach((i) => (i.checked = i.value === st.leafCriterion));
+  }
+  root.addEventListener('change', (e) => {
+    const el = e.target as HTMLInputElement;
+    if (el.dataset.group && el.dataset.q) {
+      st[el.dataset.group as Group][el.dataset.q] = el.value;
+      persist();
+    } else if (el.hasAttribute('data-crit')) {
+      st.leafCriterion = el.value as LeafCriterion;
+      st.leaves = {};
+      persist();
+      renderLeaves();
+      clearFeedback('leaves');
+      status.textContent = `Đã đổi tiêu chí: ${el.value === 'mau' ? 'theo màu' : 'theo kích thước'}. Xếp lại các lá.`;
+    }
+  });
+
+  // ---------- Lá (MN) ----------
+  function renderLeaves() {
+    const groups = LEAF_GROUPS[st.leafCriterion];
+    $('[data-leaves]').innerHTML = LEAVES.map((l, i) => {
+      const color = l.color === 'vang' ? '#e6b800' : '#3c8d2f';
+      const s = l.size === 'to' ? 3.4 : 2;
+      return `<fieldset class="l14-leaf"><legend>Lá ${i + 1}</legend>
+        <svg viewBox="0 0 60 50" width="72" height="60" role="img" aria-label="Lá ${i + 1}: ${esc(leafLabel(l))}">
+          <path transform="translate(30 25) rotate(35) scale(${s})" d="M0,-6 C4,-3 4,3 0,6 C-4,3 -4,-3 0,-6Z" fill="${color}" stroke="#4a3b00" stroke-width="${0.8 / s * 2}"/>
+        </svg>
+        <span class="hint">${esc(leafLabel(l))}</span>
+        ${groups.map((g) => `<label class="opt"><input type="radio" name="l14-leaf-${l.id}" value="${g.id}" data-group="leaves" data-q="${l.id}"> ${esc(g.label)}</label>`).join('')}
+        <p class="feedback" data-fbq="leaves:${l.id}"></p></fieldset>`;
+    }).join('');
+    syncRadios();
+  }
+
+  // ---------- Tế bào ----------
+  function selectOrganelle(id: string | null) {
+    root.querySelectorAll<SVGElement>('.l14-cell [data-org]').forEach((el) => el.classList.toggle('sel', el.dataset.org === id));
+    root.querySelectorAll<HTMLButtonElement>('[data-org-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.orgBtn === id)));
+    const box = $('[data-cell-info]');
+    if (!id) { box.innerHTML = '<p class="hint" style="margin:0">Chưa chọn bào quan.</p>'; return; }
+    const o = ORGANELLES.find((x) => x.id === id)!;
+    box.innerHTML = `<p style="margin-top:0"><strong>${esc(o.name)}</strong> (viền nét đứt màu cam trên hình)</p>
+      <p><span class="badge ${o.inAnimal ? 'ok' : 'muted'}">${o.inAnimal ? '✓ Có' : '✗ Không có'}</span> ${esc(describeOrganelle(id, 'dong-vat'))}</p>
+      <p style="margin-bottom:0"><span class="badge ${o.inPlant ? 'ok' : 'muted'}">${o.inPlant ? '✓ Có' : '✗ Không có'}</span> ${esc(describeOrganelle(id, 'thuc-vat'))}</p>`;
+  }
+  root.querySelectorAll<HTMLButtonElement>('[data-org-btn]').forEach((b) => b.addEventListener('click', () => selectOrganelle(b.dataset.orgBtn!)));
+  $('.l14-cell').addEventListener('click', (e) => {
+    const el = (e.target as Element).closest<SVGElement>('[data-org]');
+    if (el) selectOrganelle(el.dataset.org!);
+  });
+
+  // ---------- Nút kiểm tra / làm lại ----------
+  root.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const chk = t.closest<HTMLButtonElement>('[data-check]')?.dataset.check;
+    if (chk === 'timeline') orderFeedback('timeline', checkTimeline(st.timeline), 'Các sự kiện đã theo đúng trình tự thời gian. Nhắc HS: luôn đối chiếu mốc trong SGK.');
+    else if (chk === 'chain') orderFeedback('chain', checkChain(st.chain), `${CHAIN.map((o) => `${o.name} – ${o.role}`).join(' ')}`);
+    else if (chk === 'story') orderFeedback('story', checkStory(st.story), 'Câu chuyện đúng trình tự: lá rơi → nhặt lá → phân loại → kể lại. Thẻ in đủ rõ để trẻ xếp.');
+    else if (chk) showChecked(chk as Group);
+
+    const rs = t.closest<HTMLButtonElement>('[data-reset]')?.dataset.reset;
+    if (rs) {
+      const init = initialState();
+      if (rs === 'timeline') { st.timeline = init.timeline; st.statements = {}; delete lastCheck.timeline; clearFeedback('statements'); $('[data-fb="timeline"]').innerHTML = ''; renderSort('timeline'); }
+      if (rs === 'ban-do') { st.map = {}; clearFeedback('map'); }
+      if (rs === 'te-bao') { st.cellCompare = {}; clearFeedback('cellCompare'); selectOrganelle(null); }
+      if (rs === 'chuoi-thuc-an') { st.chain = init.chain; st.chainQ = {}; delete lastCheck.chain; clearFeedback('chainQ'); $('[data-fb="chain"]').innerHTML = ''; renderSort('chain'); }
+      if (rs === 'hoi-thoai') { st.dialog = {}; clearFeedback('dialog'); $<HTMLTextAreaElement>('[data-script]').hidden = true; }
+      if (rs === 'the-mn') { st.story = init.story; st.leaves = {}; st.leafCriterion = 'mau'; delete lastCheck.story; $('[data-fb="story"]').innerHTML = ''; clearFeedback('leaves'); renderSort('story'); renderLeaves(); }
+      persist();
+      syncRadios();
+      status.textContent = 'Đã làm lại hoạt động này từ đầu.';
+    }
+  });
+
+  $('[data-act="script"]').addEventListener('click', () => {
+    const ta = $<HTMLTextAreaElement>('[data-script]');
+    ta.hidden = false;
+    ta.value = dialogScript();
+    ta.focus();
+    status.textContent = 'Bản hội thoại mẫu do nhóm biên soạn tự viết; có thể in để HS đóng vai trên giấy.';
+  });
+  $('[data-act="print-cards"]').addEventListener('click', () => {
+    document.body.classList.add('l14-printing');
+    const done = () => { document.body.classList.remove('l14-printing'); window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    window.print();
+    setTimeout(done, 1000);
+  });
+  $('[data-act="export"]').addEventListener('click', () => {
+    const blob = new Blob([reportMarkdown(st)], { type: 'text/markdown;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ket-qua-L14-teaching-gallery.md';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    status.textContent = 'Đã xuất tệp Markdown tổng hợp kết quả 6 hoạt động.';
+  });
+  $('[data-act="reset-all"]').addEventListener('click', () => {
+    st = initialState();
+    persist();
+    (['timeline', 'chain', 'story'] as SortKey[]).forEach((k) => { delete lastCheck[k]; $(`[data-fb="${k}"]`).innerHTML = ''; renderSort(k); });
+    (Object.keys(CHECKERS) as Group[]).forEach(clearFeedback);
+    renderLeaves();
+    selectOrganelle(null);
+    $<HTMLTextAreaElement>('[data-script]').hidden = true;
+    status.textContent = 'Đã xóa toàn bộ bài làm của lab L14.';
+  });
+
+  (['timeline', 'chain', 'story'] as SortKey[]).forEach((k) => renderSort(k));
+  renderLeaves();
+  syncRadios();
+</script>
+
+<style>
+  .l14-act { margin: 1.4rem 0; scroll-margin-top: 6rem; }
+  .l14-act > h3 { margin-top: 0; }
+  .l14-toc { margin: .3rem 0; }
+  .l14-sort { list-style: none; padding: 0; margin: .6rem 0; counter-reset: l14; }
+  .l14-sort :global(li) { counter-increment: l14; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: .5rem .6rem; margin-bottom: .45rem; cursor: grab; }
+  .l14-sort :global(li)::before { content: counter(l14) '.'; font-weight: 800; color: var(--navy); min-width: 1.5rem; }
+  .l14-sort :global(li.l14-dragging) { opacity: .5; border-style: dashed; }
+  .l14-sort :global(.l14-grip) { color: var(--muted); }
+  .l14-sort :global(.l14-body) { flex: 1 1 12rem; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+  .l14-sort :global(.l14-body details) { flex-basis: 100%; font-size: .92rem; }
+  .l14-sort :global(.l14-body details p) { margin: .3rem 0 0; }
+  .l14-sort :global(.l14-thumb) { width: 96px; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+  .l14-sort :global(.l14-moves) { display: flex; gap: .3rem; margin-left: auto; }
+  .l14-legend { list-style: none; padding: 0; margin: 0; }
+  .l14-legend li { display: flex; align-items: center; gap: .5rem; margin: .25rem 0; }
+  .l14-cell :global(.sel), .l14-cell .sel { stroke: var(--focus) !important; stroke-width: 4 !important; stroke-dasharray: 6 3; }
+  .l14-cell [data-org] { cursor: pointer; }
+  .l14-cards { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+  .l14-card { margin: 0; }
+  .l14-print-only { display: none; }
+  .l14-leaves { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); }
+  .l14-leaves :global(fieldset) { margin: 0; }
+  .l14-crit { border: 1px solid var(--line); border-radius: var(--radius); padding: .6rem 1rem; margin: 0 0 .8rem; }
+  .l14-crit .opt { display: flex; gap: .5rem; font-weight: 400; }
+  @media print {
+    :global(body.l14-printing *) { visibility: hidden; }
+    :global(body.l14-printing) .l14-print, :global(body.l14-printing) .l14-print * { visibility: visible; }
+    :global(body.l14-printing) .l14-print { position: absolute; left: 0; top: 0; width: 100%; }
+    :global(body.l14-printing) .l14-print-only { display: block; }
+    :global(body.l14-printing) .l14-cards { grid-template-columns: 1fr 1fr; }
+    :global(body.l14-printing) .l14-card { border: 2px dashed #555; break-inside: avoid; }
+  }
+</style>

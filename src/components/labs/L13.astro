@@ -1,0 +1,701 @@
+---
+// Lab L13 – Teaching Lab: 4 mô phỏng (phân số, đồ thị, con lắc, thuật toán).
+// Logic trong src/lib/labs/teachingLab.ts (có unit test tests/unit/labs-teachingLab.test.ts).
+// Các bài học dẫn tới #phan-so, #do-thi, #con-lac, #thuat-toan – giữ nguyên các id này.
+import { EXERCISE_LEVELS, PENDULUM_ASSUMPTION, PENDULUM_QUESTION, SEARCH_QUESTION, SLOPE_QUESTION } from '../../lib/labs/teachingLab';
+const quiz = (name: string, q: { q: string; options: { id: string; text: string }[] }) => ({ name, ...q });
+const quizzes = {
+  dt: quiz('dt-q', SLOPE_QUESTION),
+  cl: quiz('cl-q', PENDULUM_QUESTION),
+  tt: quiz('tt-q', SEARCH_QUESTION),
+};
+---
+<section class="lab" id="lab-l13" aria-labelledby="l13-h">
+  <h2 id="l13-h">Thực hành</h2>
+  <p class="note" role="note"><strong>Chế độ ngoại tuyến – dữ liệu giả lập.</strong> Bốn mô phỏng chạy trên trình duyệt, không dùng AI, không thu dữ liệu học sinh. Giá trị tính theo mô hình toán/vật lý đã nêu; giáo viên đối chiếu yêu cầu cần đạt của lớp trước khi dùng.</p>
+
+  <nav class="card" aria-labelledby="l13-toc">
+    <h3 id="l13-toc" style="margin-top:0">Mục lục mô phỏng</h3>
+    <ol>
+      <li><a href="#phan-so">Phân số – chia bánh và so sánh</a></li>
+      <li><a href="#do-thi">Đồ thị hàm số bậc nhất y = ax + b</a></li>
+      <li><a href="#con-lac">Con lắc đơn – chu kỳ theo chiều dài dây</a></li>
+      <li><a href="#thuat-toan">Thuật toán tìm kiếm tuần tự và nhị phân</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===================== 1. PHÂN SỐ ===================== -->
+  <section id="phan-so" class="l13-sim" aria-labelledby="ps-h">
+    <h3 id="ps-h">1. Phân số – chia bánh và so sánh</h3>
+    <div class="card">
+      <p><strong>Hướng dẫn:</strong> chọn mẫu số (số phần bằng nhau, 2–12) cho mỗi hình, rồi tô bằng cách bấm vào từng phần, hoặc dùng phím Tab đến phần đó và nhấn Enter/Space (mũi tên trái/phải để chuyển phần). Có thể gõ tử số để tô nhanh. Quan sát hai hình cùng kích thước để so sánh.</p>
+    </div>
+    <div class="toolbar">
+      <button class="btn secondary" type="button" data-ps="sample-eq">Mẫu: 1/2 và 2/4</button>
+      <button class="btn secondary" type="button" data-ps="sample-lt">Mẫu: 2/4 và 3/4</button>
+      <button class="btn secondary" type="button" data-ps="print">In phiếu bài tập</button>
+      <button class="btn secondary" type="button" data-ps="reset">Làm lại phần phân số</button>
+    </div>
+    <fieldset class="l13-fs">
+      <legend>Hình dạng</legend>
+      <label class="opt"><input type="radio" name="ps-shape" value="bar" checked /> Thanh chia đều</label>
+      <label class="opt"><input type="radio" name="ps-shape" value="circle" /> Hình tròn chia đều</label>
+    </fieldset>
+    <div class="grid">
+      {[1, 2].map((k) => (
+        <div class="card" data-ps-card={k}>
+          <h4 style="margin-top:0">Hình {k}</h4>
+          <div class="field-row">
+            <div class="field"><label for={`ps-d${k}`}>Mẫu số (2–12)</label><input id={`ps-d${k}`} type="number" min="2" max="12" step="1" inputmode="numeric" data-ps-den={k} /></div>
+            <div class="field"><label for={`ps-n${k}`}>Tử số (số phần tô)</label><input id={`ps-n${k}`} type="number" min="0" max="12" step="1" inputmode="numeric" data-ps-num={k} /></div>
+          </div>
+          <p class="error-text" data-ps-err={k} role="alert"></p>
+          <figure class="visual" style="margin:.5rem 0"><div data-ps-svg={k}></div><figcaption data-ps-cap={k}></figcaption></figure>
+        </div>
+      ))}
+    </div>
+    <div data-ps-cmp aria-live="polite"></div>
+
+    <h4>Bài tập 3 mức</h4>
+    <div class="field"><label for="ps-level">Chọn mức</label>
+      <select id="ps-level" data-ps-level>{([1, 2, 3] as const).map((l) => <option value={l}>{EXERCISE_LEVELS[l]}</option>)}</select></div>
+    <div data-ps-ex></div>
+    <div id="ps-sheet" class="l13-sheet" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===================== 2. ĐỒ THỊ ===================== -->
+  <section id="do-thi" class="l13-sim" aria-labelledby="dt-h">
+    <h3 id="dt-h">2. Đồ thị hàm số bậc nhất y = ax + b</h3>
+    <div class="card">
+      <p><strong>Hướng dẫn:</strong> kéo thanh trượt hoặc gõ số cho a và b (từ −5 đến 5, bước 0,5). Quan sát điểm cắt trục tung (0; b), điểm cắt trục hoành (−b/a; 0) khi a ≠ 0 và bảng giá trị. Dự đoán trước khi đổi hệ số.</p>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="dt-ar">Hệ số a – thanh trượt</label><input id="dt-ar" type="range" min="-5" max="5" step="0.5" data-dt-range="a" /></div>
+      <div class="field"><label for="dt-an">Hệ số a – nhập số</label><input id="dt-an" type="text" inputmode="decimal" data-dt-num="a" /></div>
+      <div class="field"><label for="dt-br">Hệ số b – thanh trượt</label><input id="dt-br" type="range" min="-5" max="5" step="0.5" data-dt-range="b" /></div>
+      <div class="field"><label for="dt-bn">Hệ số b – nhập số</label><input id="dt-bn" type="text" inputmode="decimal" data-dt-num="b" /></div>
+    </div>
+    <p class="error-text" data-dt-err role="alert"></p>
+    <div class="toolbar"><button class="btn secondary" type="button" data-dt="reset">Làm lại phần đồ thị</button></div>
+    <div class="l13-two">
+      <figure class="visual"><div data-dt-svg></div><figcaption>Khung vẽ x, y từ −10 đến 10, mỗi ô lưới 1 đơn vị. ● điểm cắt trục tung, ■ điểm cắt trục hoành.</figcaption></figure>
+      <div data-dt-info aria-live="polite"></div>
+    </div>
+    <div class="table-wrap" data-dt-table></div>
+    <fieldset class="l13-fs quiz" data-quiz="dt">
+      <legend>Câu hỏi kiểm tra: {quizzes.dt.q}</legend>
+      {quizzes.dt.options.map((o) => <label class="opt"><input type="radio" name={quizzes.dt.name} value={o.id} /> {o.text}</label>)}
+      <button class="btn small" type="button" data-check="dt">Kiểm tra</button>
+      <p class="feedback" data-fb="dt" aria-live="polite"></p>
+    </fieldset>
+  </section>
+
+  <!-- ===================== 3. CON LẮC ===================== -->
+  <section id="con-lac" class="l13-sim" aria-labelledby="cl-h">
+    <h3 id="cl-h">3. Con lắc đơn – chu kỳ theo chiều dài dây</h3>
+    <div class="card">
+      <p><strong>Hướng dẫn:</strong> thay chiều dài dây L (0,1–3 m), giữ g cố định, đọc chu kỳ T = 2π√(L/g) và quan sát hoạt ảnh. Thử L = 0,25 m rồi L = 1 m: chiều dài gấp 4 thì chu kỳ thay đổi thế nào?</p>
+      <p class="note" role="note">{PENDULUM_ASSUMPTION} Mô hình không mô tả đúng mọi điều kiện thật (góc lớn, sức cản không khí).</p>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="cl-lr">Chiều dài L – thanh trượt (m)</label><input id="cl-lr" type="range" min="0.1" max="3" step="0.05" data-cl-range /></div>
+      <div class="field"><label for="cl-ln">Chiều dài L – nhập số (m)</label><input id="cl-ln" type="text" inputmode="decimal" data-cl-num /></div>
+      <div class="field"><label for="cl-g">Gia tốc trọng trường g (m/s²)</label><input id="cl-g" type="text" inputmode="decimal" data-cl-g /></div>
+    </div>
+    <p class="error-text" data-cl-err role="alert"></p>
+    <div class="grid" data-cl-out aria-live="polite"></div>
+    <div class="toolbar">
+      <button class="btn" type="button" data-cl="toggle" aria-pressed="false">Chạy hoạt ảnh</button>
+      <button class="btn secondary" type="button" data-cl="reset">Làm lại phần con lắc</button>
+    </div>
+    <p class="hint" data-cl-motion></p>
+    <div class="l13-two">
+      <figure class="visual"><div data-cl-anim></div><figcaption>Hoạt ảnh dao động góc nhỏ (biên độ 10°), một chu kỳ hoạt ảnh bằng T tính được.</figcaption></figure>
+      <figure class="visual"><div data-cl-graph></div><figcaption>Đồ thị T theo L với g hiện tại; ● là giá trị đang chọn.</figcaption></figure>
+    </div>
+    <div class="table-wrap" data-cl-table></div>
+    <fieldset class="l13-fs quiz" data-quiz="cl">
+      <legend>Câu hỏi kiểm tra: {quizzes.cl.q}</legend>
+      {quizzes.cl.options.map((o) => <label class="opt"><input type="radio" name={quizzes.cl.name} value={o.id} /> {o.text}</label>)}
+      <button class="btn small" type="button" data-check="cl">Kiểm tra</button>
+      <p class="feedback" data-fb="cl" aria-live="polite"></p>
+    </fieldset>
+  </section>
+
+  <!-- ===================== 4. THUẬT TOÁN ===================== -->
+  <section id="thuat-toan" class="l13-sim" aria-labelledby="tt-h">
+    <h3 id="tt-h">4. Thuật toán tìm kiếm tuần tự và nhị phân</h3>
+    <div class="card">
+      <p><strong>Hướng dẫn:</strong> chọn số phần tử của dãy đã sắp xếp tăng dần và giá trị cần tìm, bấm <strong>Bắt đầu</strong>, rồi bấm <strong>Bước tiếp</strong> để xem từng bước của hai thuật toán chạy song song. Mỗi lần xét một ô là một bước so sánh. Dự đoán thuật toán nào cần ít bước hơn.</p>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="tt-n">Số phần tử (8–16)</label>
+        <select id="tt-n" data-tt-n>{Array.from({ length: 9 }, (_, i) => i + 8).map((n) => <option value={n}>{n}</option>)}</select></div>
+      <div class="field"><label for="tt-t">Giá trị cần tìm</label><input id="tt-t" type="text" inputmode="numeric" data-tt-target /></div>
+    </div>
+    <p class="error-text" data-tt-err role="alert"></p>
+    <div class="toolbar">
+      <button class="btn" type="button" data-tt="start">Bắt đầu</button>
+      <button class="btn" type="button" data-tt="step">Bước tiếp</button>
+      <button class="btn secondary" type="button" data-tt="all">Chạy đến hết</button>
+      <button class="btn secondary" type="button" data-tt="reset">Làm lại phần thuật toán</button>
+    </div>
+    <div class="card"><h4 style="margin-top:0">Tìm tuần tự</h4><ol class="l13-cells" data-tt-cells="lin" aria-label="Dãy số – tìm tuần tự"></ol><p data-tt-msg="lin" aria-live="polite"></p></div>
+    <div class="card" style="margin-top:1rem"><h4 style="margin-top:0">Tìm nhị phân</h4><ol class="l13-cells" data-tt-cells="bin" aria-label="Dãy số – tìm nhị phân"></ol><p data-tt-msg="bin" aria-live="polite"></p></div>
+    <p class="hint">Ký hiệu: ▼ ô đang xét; ✓ tìm thấy; ✗ ô đã loại (nhị phân) hoặc đã xét không khớp (tuần tự).</p>
+    <div data-tt-sum aria-live="polite"></div>
+    <fieldset class="l13-fs quiz" data-quiz="tt">
+      <legend>Câu hỏi kiểm tra: {quizzes.tt.q}</legend>
+      {quizzes.tt.options.map((o) => <label class="opt"><input type="radio" name={quizzes.tt.name} value={o.id} /> {o.text}</label>)}
+      <button class="btn small" type="button" data-check="tt">Kiểm tra</button>
+      <p class="feedback" data-fb="tt" aria-live="polite"></p>
+    </fieldset>
+  </section>
+  <p data-status class="hint" aria-live="polite"></p>
+</section>
+
+<style>
+  .l13-sim { scroll-margin-top: 6rem; border-top: 2px solid var(--line); margin-top: 2rem; padding-top: .5rem; }
+  #lab-l13 :global(.l13-fs) { border: 1px solid var(--line); border-radius: var(--radius); padding: .6rem .9rem; margin: .8rem 0; background: var(--surface); }
+  #lab-l13 :global(.l13-fs legend) { font-weight: 700; padding: 0 .3rem; }
+  .l13-two { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); align-items: start; }
+  #lab-l13 :global(input[type='range']) { width: 100%; accent-color: var(--teal); }
+  #lab-l13 :global(.l13-cells) { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem; padding: 0; margin: .5rem 0; }
+  #lab-l13 :global(.l13-cells li) { min-width: 2.6rem; border: 2px solid var(--line); border-radius: 6px; text-align: center; padding: .15rem .2rem; background: var(--surface); font-variant-numeric: tabular-nums; }
+  #lab-l13 :global(.l13-cells .i) { display: block; font-size: .7rem; color: var(--muted); }
+  #lab-l13 :global(.l13-cells .v) { display: block; font-weight: 700; }
+  #lab-l13 :global(.l13-cells .m) { display: block; font-size: .8rem; min-height: 1.1em; }
+  #lab-l13 :global(.l13-cells .cur) { border-color: var(--navy); border-width: 3px; }
+  #lab-l13 :global(.l13-cells .found) { border-color: var(--teal); border-width: 3px; background: var(--teal-bg); }
+  #lab-l13 :global(.l13-cells .out .v) { text-decoration: line-through; opacity: .55; }
+  #lab-l13 :global(.l13-sheet) { display: none; }
+  :global(svg [data-part]) { cursor: pointer; }
+  :global(svg [data-part]:focus) { outline: none; }
+  :global(svg [data-part]:focus-visible) { stroke: #b45309; stroke-width: 4; }
+  @media print {
+    :global(html[data-l13-print] body *) { visibility: hidden !important; }
+    :global(html[data-l13-print] #ps-sheet), :global(html[data-l13-print] #ps-sheet *) { visibility: visible !important; }
+    :global(html[data-l13-print] #ps-sheet) { display: block !important; position: absolute; left: 0; top: 0; width: 100%; }
+    :global(#ps-sheet .ps-key) { break-before: page; }
+    :global(#ps-sheet .ps-item) { break-inside: avoid; margin-bottom: 8mm; }
+  }
+</style>
+
+<script>
+  import {
+    EXERCISES, G_DEFAULT, L_MAX, PENDULUM_QUESTION, SEARCH_QUESTION, SLOPE_QUESTION, analyzeLine, angleAt, binarySearch, checkExercise,
+    clipLine, coefError, compareFractions, countShaded, describeBinaryStep, describeLine, describeLinearStep, equation, explainComparison, fStr,
+    fractionError, lengthError, linearSearch, parseNum, period, periodCurve, periodText, resizeMask, sampleArray, sectorPath, shadeFirst, valueTable, vn,
+    xInterceptExact, type Cmp, type Exercise, type ShadeMask,
+  } from '../../lib/labs/teachingLab';
+  import { load, update } from '../../lib/storage';
+
+  const KEY = 'L13';
+  const root = document.querySelector<HTMLElement>('#lab-l13')!;
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const status = $('[data-status]');
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const inv = (el: Element, bad: boolean) => (bad ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'));
+  const TEAL = '#0f766e', NAVY = '#10233f', INK = '#15202b', LINE = '#d5dde6', RED = '#a33a2a';
+
+  type Shape = 'bar' | 'circle';
+  interface State {
+    ps: { shape: Shape; d: [number, number]; m: [ShadeMask, ShadeMask] };
+    dt: { a: number; b: number };
+    cl: { L: number; g: number };
+    tt: { n: number; target: number };
+  }
+  const DEF = (): State => ({
+    ps: { shape: 'bar', d: [2, 4], m: [shadeFirst(2, 1), shadeFirst(4, 2)] },
+    dt: { a: 2, b: 1 },
+    cl: { L: 1, g: G_DEFAULT },
+    tt: { n: 12, target: 30 },
+  });
+  function restore(): State {
+    const d = DEF();
+    const raw = load().labs[KEY] as Partial<State> | undefined;
+    try {
+      if (raw?.ps && (raw.ps.shape === 'bar' || raw.ps.shape === 'circle') && raw.ps.d.every((x, i) => fractionError({ num: 0, den: x }) === null && Array.isArray(raw.ps!.m[i]) && raw.ps!.m[i].length === x))
+        d.ps = { shape: raw.ps.shape, d: [raw.ps.d[0], raw.ps.d[1]], m: [raw.ps.m[0].map(Boolean), raw.ps.m[1].map(Boolean)] };
+      if (raw?.dt && coefError(raw.dt.a, 'a') === null && coefError(raw.dt.b, 'b') === null) d.dt = { a: raw.dt.a, b: raw.dt.b };
+      if (raw?.cl && lengthError(raw.cl.L) === null && raw.cl.g >= 1 && raw.cl.g <= 25) d.cl = { L: raw.cl.L, g: raw.cl.g };
+      if (raw?.tt && Number.isInteger(raw.tt.n) && raw.tt.n >= 8 && raw.tt.n <= 16 && Number.isInteger(raw.tt.target)) d.tt = { n: raw.tt.n, target: raw.tt.target };
+    } catch { /* dữ liệu cũ hỏng: dùng mặc định */ }
+    return d;
+  }
+  let st = restore();
+  const persist = () => update((s) => { s.labs[KEY] = st; });
+
+  // ===================== 1. PHÂN SỐ =====================
+  const shapeRadios = root.querySelectorAll<HTMLInputElement>('input[name="ps-shape"]');
+  const fr = (k: 0 | 1) => ({ num: countShaded(st.ps.m[k]), den: st.ps.d[k] });
+
+  function shapeSvg(id: string, den: number, mask: ShadeMask, shape: Shape, label: string, interactive: boolean): string {
+    const hatch = `<defs><pattern id="${id}-h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${TEAL}"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ffffff" stroke-width="2.5"/></pattern></defs>`;
+    const attrs = (i: number) => interactive
+      ? `tabindex="0" role="checkbox" aria-checked="${mask[i]}" aria-label="${label}, phần ${i + 1} trên ${den}, ${mask[i] ? 'đã tô' : 'chưa tô'}" data-part="${i}" data-k="${id.slice(-1)}"`
+      : 'aria-hidden="true"';
+    const fill = (i: number) => (mask[i] ? `url(#${id}-h)` : '#ffffff');
+    if (shape === 'bar') {
+      const w = 280 / den;
+      return `<svg viewBox="0 0 300 64" ${interactive ? 'role="group"' : 'role="img"'} aria-label="${label}: thanh chia ${den} phần bằng nhau, tô ${countShaded(mask)} phần">${hatch}
+        ${mask.map((_, i) => `<rect x="${10 + i * w}" y="10" width="${w}" height="44" fill="${fill(i)}" stroke="${NAVY}" stroke-width="2" ${attrs(i)}/>`).join('')}</svg>`;
+    }
+    return `<svg viewBox="0 0 140 140" ${interactive ? 'role="group"' : 'role="img"'} aria-label="${label}: hình tròn chia ${den} phần bằng nhau, tô ${countShaded(mask)} phần" style="max-width:220px">${hatch}
+      ${mask.map((_, i) => `<path d="${sectorPath(i, den, 70, 70, 60)}" fill="${fill(i)}" stroke="${NAVY}" stroke-width="2" ${attrs(i)}/>`).join('')}</svg>`;
+  }
+
+  function renderPs(focus?: { k: number; i: number }) {
+    shapeRadios.forEach((r) => { r.checked = r.value === st.ps.shape; });
+    ([0, 1] as const).forEach((k) => {
+      const f = fr(k);
+      $<HTMLInputElement>(`[data-ps-den="${k + 1}"]`).value = String(f.den);
+      $<HTMLInputElement>(`[data-ps-num="${k + 1}"]`).value = String(f.num);
+      $<HTMLInputElement>(`[data-ps-num="${k + 1}"]`).max = String(f.den);
+      $(`[data-ps-svg="${k + 1}"]`).innerHTML = shapeSvg(`ps-s${k + 1}`, f.den, st.ps.m[k], st.ps.shape, `Hình ${k + 1}`, true);
+      $(`[data-ps-cap="${k + 1}"]`).textContent = `Hình ${k + 1}: tô ${f.num} trong ${f.den} phần bằng nhau = ${fStr(f)}.`;
+    });
+    const a = fr(0), b = fr(1);
+    const c = compareFractions(a, b);
+    $('[data-ps-cmp]').innerHTML = `<div class="${c === '=' ? 'ok-box' : 'note'}"><p style="font-size:1.4rem;margin:0"><strong>${fStr(a)} ${c} ${fStr(b)}</strong></p><p>${esc(explainComparison(a, b))}</p></div>`;
+    if (focus) root.querySelector<SVGElement>(`[data-ps-svg="${focus.k + 1}"] [data-part="${focus.i}"]`)?.focus();
+  }
+
+  function psDenInput(k: 0 | 1, el: HTMLInputElement) {
+    const err = $(`[data-ps-err="${k + 1}"]`);
+    const den = el.value.trim() === '' ? NaN : Number(el.value);
+    const msg = fractionError({ num: 0, den });
+    inv(el, !!msg);
+    err.textContent = msg ? `${msg} Hình ${k + 1} giữ mẫu số ${st.ps.d[k]}.` : '';
+    if (msg) return;
+    st.ps.d[k] = den;
+    st.ps.m[k] = resizeMask(st.ps.m[k], den);
+    persist();
+    renderPs();
+  }
+  function psNumInput(k: 0 | 1, el: HTMLInputElement) {
+    const err = $(`[data-ps-err="${k + 1}"]`);
+    const num = el.value.trim() === '' ? NaN : Number(el.value);
+    const msg = fractionError({ num, den: st.ps.d[k] });
+    inv(el, !!msg);
+    err.textContent = msg ?? '';
+    if (msg) return;
+    st.ps.m[k] = shadeFirst(st.ps.d[k], num);
+    persist();
+    renderPs();
+  }
+  ([0, 1] as const).forEach((k) => {
+    $<HTMLInputElement>(`[data-ps-den="${k + 1}"]`).addEventListener('change', (e) => psDenInput(k, e.target as HTMLInputElement));
+    $<HTMLInputElement>(`[data-ps-num="${k + 1}"]`).addEventListener('change', (e) => psNumInput(k, e.target as HTMLInputElement));
+  });
+  shapeRadios.forEach((r) => r.addEventListener('change', () => { st.ps.shape = r.value as Shape; persist(); renderPs(); }));
+
+  function togglePart(t: Element) {
+    const k = (Number((t as HTMLElement).dataset.k) - 1) as 0 | 1;
+    const i = Number((t as HTMLElement).dataset.part);
+    st.ps.m[k][i] = !st.ps.m[k][i];
+    $(`[data-ps-err="${k + 1}"]`).textContent = '';
+    persist();
+    renderPs({ k, i });
+  }
+  const psSection = $('#phan-so');
+  psSection.addEventListener('click', (e) => {
+    const t = (e.target as Element).closest('[data-part]');
+    if (t) togglePart(t);
+  });
+  psSection.addEventListener('keydown', (e) => {
+    const t = (e.target as Element).closest('[data-part]') as HTMLElement | null;
+    if (!t) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePart(t); }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const k = Number(t.dataset.k) - 1;
+      const n = st.ps.d[k];
+      const i = (Number(t.dataset.part) + (e.key === 'ArrowRight' ? 1 : n - 1)) % n;
+      root.querySelector<SVGElement>(`[data-ps-svg="${k + 1}"] [data-part="${i}"]`)?.focus();
+    }
+  });
+
+  // Bài tập
+  const exBox = $('[data-ps-ex]');
+  const levelSel = $<HTMLSelectElement>('[data-ps-level]');
+  function renderExercises() {
+    const lv = Number(levelSel.value);
+    exBox.innerHTML = EXERCISES.filter((x) => x.level === lv).map((x) => {
+      let ctl = '';
+      if (x.kind === 'shade') ctl = `<p class="hint">Đặt mẫu số và tô ở <strong>Hình 1</strong> phía trên, rồi bấm Kiểm tra.</p>`;
+      if (x.kind === 'compare') ctl = `<div role="radiogroup" aria-label="Chọn dấu so sánh">${(['<', '=', '>'] as Cmp[]).map((c) => `<label class="opt" style="display:inline-flex;margin-right:1rem"><input type="radio" name="ex-${x.id}" value="${c}"> ${fStr(x.a)} ${c} ${fStr(x.b!)}</label>`).join('')}</div>`;
+      if (x.kind === 'equivalent') ctl = `<div class="field" style="max-width:12rem"><label for="ex-${x.id}">Tử số cần điền</label><input id="ex-${x.id}" type="number" min="0" max="12" step="1" inputmode="numeric" data-ex-in="${x.id}"></div>`;
+      return `<fieldset class="l13-fs"><legend>${esc(x.prompt)}</legend>${ctl}
+        <button class="btn small" type="button" data-ex="${x.id}">Kiểm tra</button>
+        <button class="btn small secondary" type="button" data-ex-show="${x.id}">Vẽ lên hai hình</button>
+        <p class="feedback" data-ex-fb="${x.id}" aria-live="polite"></p></fieldset>`;
+    }).join('');
+  }
+  levelSel.addEventListener('change', renderExercises);
+  exBox.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    const id = b.dataset.ex ?? b.dataset.exShow;
+    const x = EXERCISES.find((q) => q.id === id) as Exercise | undefined;
+    if (!x) return;
+    const fb = $(`[data-ex-fb="${x.id}"]`);
+    if (b.dataset.exShow) {
+      // Minh họa bằng hình: hình 1 = a; hình 2 = b (hoặc mẫu số đích, để học sinh tự tô với bài "điền tử số").
+      if (x.kind === 'shade') { st.ps.d[0] = x.a.den; st.ps.m[0] = shadeFirst(x.a.den, 0); fb.textContent = `Hình 1 đã chia ${x.a.den} phần; hãy tô rồi bấm Kiểm tra.`; }
+      else {
+        st.ps.d = [x.a.den, x.b!.den];
+        st.ps.m = [shadeFirst(x.a.den, x.a.num), shadeFirst(x.b!.den, x.kind === 'compare' ? x.b!.num : 0)];
+        fb.textContent = x.kind === 'compare' ? 'Đã vẽ hai phân số lên hai hình để so sánh.' : `Hình 2 đã chia ${x.b!.den} phần; tô đến khi phần tô bằng Hình 1.`;
+      }
+      persist();
+      renderPs();
+      return;
+    }
+    let r;
+    if (x.kind === 'shade') r = checkExercise(x, fr(0));
+    else if (x.kind === 'compare') {
+      const c = exBox.querySelector<HTMLInputElement>(`input[name="ex-${x.id}"]:checked`);
+      if (!c) { fb.textContent = 'Chọn một dấu so sánh trước khi kiểm tra.'; return; }
+      r = checkExercise(x, c.value as Cmp);
+    } else {
+      const v = exBox.querySelector<HTMLInputElement>(`[data-ex-in="${x.id}"]`)!.value;
+      if (!/^\s*\d+\s*$/.test(v)) { fb.textContent = 'Nhập tử số là số tự nhiên.'; return; }
+      r = checkExercise(x, Number(v));
+    }
+    fb.innerHTML = `<span class="badge ${r.correct ? 'ok' : 'warn'}">${r.correct ? '✓ Đúng' : '✗ Chưa đúng'}</span> ${esc(r.feedback)}`;
+  });
+
+  function printSheet() {
+    const sheet = $('#ps-sheet');
+    const blank = (id: string, den: number) => shapeSvg(id, den, shadeFirst(den, 0), 'bar', `Thanh ${den} phần`, false);
+    const a = fr(0), b = fr(1);
+    const items = EXERCISES.map((x, i) => {
+      let body = '';
+      if (x.kind === 'shade') body = blank(`pr${i}a`, x.a.den);
+      else if (x.kind === 'compare') body = `<p style="font-size:14pt">${fStr(x.a)} &nbsp;☐&nbsp; ${fStr(x.b!)}</p>${blank(`pr${i}a`, x.a.den)}${blank(`pr${i}b`, x.b!.den)}`;
+      else body = `<p style="font-size:14pt">${fStr(x.a)} = ____ / ${x.b!.den}</p>${blank(`pr${i}a`, x.a.den)}${blank(`pr${i}b`, x.b!.den)}`;
+      return `<div class="ps-item"><p><strong>Câu ${i + 1} (mức ${x.level}).</strong> ${esc(x.prompt)} Tô hình và viết câu trả lời.</p><div style="max-width:120mm">${body}</div></div>`;
+    }).join('');
+    const key = EXERCISES.map((x, i) => {
+      const ans = x.kind === 'shade' ? `tô ${x.a.num}/${x.a.den}` : x.kind === 'compare' ? `${fStr(x.a)} ${compareFractions(x.a, x.b!)} ${fStr(x.b!)}` : `${fStr(x.a)} = ${fStr(x.b!)}`;
+      return `<li>Câu ${i + 1}: ${ans}</li>`;
+    }).join('');
+    sheet.innerHTML = `<h2>Phiếu bài tập: Phân số bằng hình chia đều</h2>
+      <p>Họ và tên: ................................................ Lớp: ..........</p>
+      <div class="ps-item"><p><strong>Quan sát:</strong> hai hình cùng kích thước.</p><div style="max-width:120mm">
+        ${shapeSvg('pr-a', a.den, st.ps.m[0], 'bar', 'Hình 1', false)}${shapeSvg('pr-b', b.den, st.ps.m[1], 'bar', 'Hình 2', false)}</div>
+        <p>Hình 1 biểu diễn phân số ......; Hình 2 biểu diễn phân số ...... . So sánh: ...... &nbsp;☐&nbsp; ...... vì ......................................</p></div>
+      ${items}
+      <div class="ps-key"><h3>Đáp án (dành cho giáo viên)</h3><ol style="list-style:none;padding:0">${key}</ol>
+      <p>Phần quan sát: ${fStr(a)} ${compareFractions(a, b)} ${fStr(b)}.</p>
+      <p>Lưu ý: kiểm tra học sinh giải thích bằng hình, không chỉ nhớ quy tắc. Phiếu tạo từ Lab L13 (ngoại tuyến).</p></div>`;
+    document.documentElement.setAttribute('data-l13-print', '');
+    const done = () => { document.documentElement.removeAttribute('data-l13-print'); window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    window.print();
+    setTimeout(done, 1000);
+    status.textContent = 'Đã mở hộp thoại in phiếu bài tập phân số (kèm đáp án ở trang cuối).';
+  }
+
+  root.querySelector('[data-ps="sample-eq"]')!.addEventListener('click', () => { st.ps.d = [2, 4]; st.ps.m = [shadeFirst(2, 1), shadeFirst(4, 2)]; persist(); renderPs(); status.textContent = 'Mẫu 1/2 và 2/4: hai hình có phần tô bằng nhau.'; });
+  root.querySelector('[data-ps="sample-lt"]')!.addEventListener('click', () => { st.ps.d = [4, 4]; st.ps.m = [shadeFirst(4, 2), shadeFirst(4, 3)]; persist(); renderPs(); status.textContent = 'Mẫu 2/4 và 3/4: cùng mẫu số, so sánh tử số.'; });
+  root.querySelector('[data-ps="print"]')!.addEventListener('click', printSheet);
+  root.querySelector('[data-ps="reset"]')!.addEventListener('click', () => {
+    st.ps = DEF().ps;
+    root.querySelectorAll('[data-ps-err]').forEach((x) => { x.textContent = ''; });
+    root.querySelectorAll('#phan-so [aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid'));
+    levelSel.value = '1';
+    renderExercises();
+    persist();
+    renderPs();
+    status.textContent = 'Đã đặt lại phần phân số về 1/2 và 2/4.';
+  });
+
+  // ===================== 2. ĐỒ THỊ =====================
+  function graphSvg(a: number, b: number): string {
+    const S = 14, C = 150, R = 10;
+    const px = (x: number) => C + x * S, py = (y: number) => C - y * S;
+    let g = '';
+    for (let k = -R; k <= R; k++) {
+      g += `<line x1="${px(k)}" y1="${py(R)}" x2="${px(k)}" y2="${py(-R)}" stroke="${LINE}" stroke-width="${k % 5 === 0 ? 1 : 0.5}"/>`;
+      g += `<line x1="${px(-R)}" y1="${py(k)}" x2="${px(R)}" y2="${py(k)}" stroke="${LINE}" stroke-width="${k % 5 === 0 ? 1 : 0.5}"/>`;
+      if (k !== 0 && k % 2 === 0) {
+        g += `<text x="${px(k)}" y="${C + 11}" font-size="8" text-anchor="middle" fill="${INK}">${vn(k)}</text>`;
+        g += `<text x="${C - 4}" y="${py(k) + 3}" font-size="8" text-anchor="end" fill="${INK}">${vn(k)}</text>`;
+      }
+    }
+    const axes = `<line x1="${px(-R)}" y1="${C}" x2="${px(R) + 6}" y2="${C}" stroke="${NAVY}" stroke-width="1.6"/><polygon points="${px(R) + 8},${C} ${px(R) + 2},${C - 3} ${px(R) + 2},${C + 3}" fill="${NAVY}"/>
+      <line x1="${C}" y1="${py(-R)}" x2="${C}" y2="${py(R) - 6}" stroke="${NAVY}" stroke-width="1.6"/><polygon points="${C},${py(R) - 8} ${C - 3},${py(R) - 2} ${C + 3},${py(R) - 2}" fill="${NAVY}"/>
+      <text x="${px(R) + 2}" y="${C - 6}" font-size="10" fill="${INK}">x</text><text x="${C + 5}" y="${py(R) - 2}" font-size="10" fill="${INK}">y</text><text x="${C - 4}" y="${C + 11}" font-size="8" text-anchor="end" fill="${INK}">O</text>`;
+    const seg = clipLine(a, b, R);
+    const line = seg ? `<line x1="${px(seg[0][0])}" y1="${py(seg[0][1])}" x2="${px(seg[1][0])}" y2="${py(seg[1][1])}" stroke="${TEAL}" stroke-width="3"/>` : '';
+    const L = analyzeLine(a, b);
+    const clampX = (x: number) => Math.min(Math.max(x, 4), 230);
+    const yi = `<circle cx="${C}" cy="${py(b)}" r="4.5" fill="${RED}"/><text x="${clampX(C + 8)}" y="${py(b) + (b >= 0 ? -6 : 14)}" font-size="10" font-weight="700" fill="${RED}">(0; ${vn(b, 1)})</text>`;
+    let xi = '';
+    if (L.xIntercept && Math.abs(L.xIntercept[0]) <= R) {
+      const x0 = L.xIntercept[0];
+      xi = `<rect x="${px(x0) - 4}" y="${C - 4}" width="8" height="8" fill="${NAVY}"/><text x="${clampX(px(x0) + 6)}" y="${C + (b >= 0 ? 20 : -10)}" font-size="10" font-weight="700" fill="${NAVY}">(${xInterceptExact(a, b)}; 0)</text>`;
+    }
+    const desc = `Đồ thị ${equation(a, b)}. Cắt trục tung tại (0; ${vn(b, 1)})${L.xIntercept ? `, cắt trục hoành tại (${xInterceptExact(a, b)}; 0)` : ', không cắt trục hoành'}.`;
+    return `<svg viewBox="0 0 300 300" role="img" aria-labelledby="dt-svg-t"><title id="dt-svg-t">${esc(desc)}</title>${g}${axes}${line}${yi}${xi}
+      <text x="8" y="16" font-size="11" font-weight="700" fill="${TEAL}">${esc(equation(a, b))}</text></svg>`;
+  }
+
+  function renderDt() {
+    const { a, b } = st.dt;
+    for (const k of ['a', 'b'] as const) {
+      $<HTMLInputElement>(`[data-dt-range="${k}"]`).value = String(st.dt[k]);
+      $<HTMLInputElement>(`[data-dt-range="${k}"]`).setAttribute('aria-valuetext', vn(st.dt[k], 1));
+      const n = $<HTMLInputElement>(`[data-dt-num="${k}"]`);
+      if (document.activeElement !== n) n.value = vn(st.dt[k], 1);
+    }
+    $('[data-dt-svg]').innerHTML = graphSvg(a, b);
+    const L = analyzeLine(a, b);
+    let xText: string;
+    if (L.xIntercept) {
+      const ex = xInterceptExact(a, b)!;
+      const approx = vn(L.xIntercept[0], 2);
+      xText = `Cắt trục hoành tại (−b/a; 0) = (${ex}; 0)${ex.includes('/') ? ` ≈ (${approx}; 0)` : ''}${Math.abs(L.xIntercept[0]) > 10 ? ' – nằm ngoài khung vẽ' : ''}.`;
+    } else xText = L.kind === 'trung-truc-hoanh' ? 'Đồ thị trùng trục hoành.' : 'Không cắt trục hoành (a = 0).';
+    $('[data-dt-info]').innerHTML = `<div class="card">
+      <p style="font-size:1.25rem;margin-top:0"><strong>${esc(equation(a, b))}</strong></p>
+      <dl class="kv"><dt>Trục tung</dt><dd>Cắt tại (0; ${vn(b, 1)}) vì x = 0 thì y = b.</dd><dt>Trục hoành</dt><dd>${esc(xText)}</dd></dl>
+      <p>${esc(describeLine(L))}</p></div>`;
+    const rows = valueTable(a, b);
+    $('[data-dt-table]').innerHTML = `<table><caption>Bảng giá trị của ${esc(equation(a, b))}</caption><tbody>
+      <tr><th scope="row">x</th>${rows.map((r) => `<td>${vn(r.x)}</td>`).join('')}</tr>
+      <tr><th scope="row">y = ${esc(equation(a, b).slice(4))}</th>${rows.map((r) => `<td>${vn(r.y, 2)}</td>`).join('')}</tr></tbody></table>`;
+  }
+  function dtSet(k: 'a' | 'b', v: number, fromText: boolean) {
+    const err = $('[data-dt-err]');
+    const msg = coefError(v, k);
+    const n = $<HTMLInputElement>(`[data-dt-num="${k}"]`);
+    inv(n, !!msg);
+    if (msg) { err.textContent = `${msg} Đồ thị giữ ${k} = ${vn(st.dt[k], 1)}.`; return; }
+    err.textContent = '';
+    st.dt[k] = v;
+    persist();
+    renderDt();
+    if (fromText) n.value = vn(v, 1);
+  }
+  root.querySelectorAll<HTMLInputElement>('[data-dt-range]').forEach((r) => r.addEventListener('input', () => dtSet(r.dataset.dtRange as 'a' | 'b', Number(r.value), false)));
+  root.querySelectorAll<HTMLInputElement>('[data-dt-num]').forEach((n) => n.addEventListener('change', () => dtSet(n.dataset.dtNum as 'a' | 'b', parseNum(n.value), true)));
+  root.querySelector('[data-dt="reset"]')!.addEventListener('click', () => {
+    st.dt = DEF().dt; $('[data-dt-err]').textContent = '';
+    root.querySelectorAll('#do-thi [aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid'));
+    clearQuiz('dt'); persist(); renderDt(); status.textContent = 'Đã đặt lại đồ thị về y = 2x + 1.';
+  });
+
+  // ===================== 3. CON LẮC =====================
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const toggleBtn = $<HTMLButtonElement>('[data-cl="toggle"]');
+  const THETA0 = (10 * Math.PI) / 180;
+  let running = false, raf = 0, t0 = 0, tPaused = 0;
+  const rodPx = (L: number) => 20 + (L / L_MAX) * 190;
+
+  function animSvg(L: number) {
+    const r = rodPx(L);
+    const ax = 150 + r * Math.sin(THETA0), ay = 15 + r * Math.cos(THETA0);
+    const bx = 150 - r * Math.sin(THETA0);
+    return `<svg viewBox="0 0 300 245" role="img" aria-labelledby="cl-anim-t"><title id="cl-anim-t">Con lắc dây dài ${vn(L, 2)} m, dao động góc nhỏ biên độ 10° quanh vị trí cân bằng</title>
+      <rect x="100" y="6" width="100" height="9" fill="${NAVY}"/>
+      <line x1="150" y1="15" x2="150" y2="240" stroke="${LINE}" stroke-dasharray="4 3"/>
+      <path d="M ${bx} ${ay} A ${r} ${r} 0 0 0 ${ax} ${ay}" fill="none" stroke="${LINE}" stroke-width="1.5"/>
+      <g data-rod transform="rotate(0 150 15)"><line x1="150" y1="15" x2="150" y2="${15 + r}" stroke="${INK}" stroke-width="2"/><circle cx="150" cy="${15 + r}" r="10" fill="${TEAL}" stroke="${NAVY}" stroke-width="2"/></g>
+      <text x="158" y="${15 + r / 2}" font-size="10" fill="${INK}">L = ${vn(L, 2)} m</text></svg>`;
+  }
+  function setAngle(theta: number) {
+    root.querySelector('[data-rod]')?.setAttribute('transform', `rotate(${(-theta * 180) / Math.PI} 150 15)`);
+  }
+  function frame(ts: number) {
+    if (!running) return;
+    if (!t0) t0 = ts - tPaused * 1000;
+    const t = (ts - t0) / 1000;
+    tPaused = t;
+    setAngle(angleAt(t, THETA0, period(st.cl.L, st.cl.g)));
+    raf = requestAnimationFrame(frame);
+  }
+  function setRunning(on: boolean) {
+    running = on;
+    toggleBtn.setAttribute('aria-pressed', String(on));
+    toggleBtn.textContent = on ? 'Dừng hoạt ảnh' : 'Chạy hoạt ảnh';
+    cancelAnimationFrame(raf);
+    t0 = 0;
+    if (on) raf = requestAnimationFrame(frame);
+    else setAngle(angleAt(tPaused, THETA0, period(st.cl.L, st.cl.g)));
+  }
+  function motionNote() {
+    $('[data-cl-motion]').textContent = reduced.matches
+      ? 'Thiết bị đang bật "giảm chuyển động" nên hoạt ảnh tự dừng. Bấm "Chạy hoạt ảnh" nếu muốn xem.'
+      : 'Bấm "Dừng hoạt ảnh" bất cứ lúc nào.';
+  }
+
+  function graphT(L: number, g: number) {
+    const pts = periodCurve(g);
+    const maxT = Math.max(1, Math.ceil(pts.at(-1)!.T));
+    const X = (l: number) => 40 + (l / L_MAX) * 245, Y = (t: number) => 170 - (t / maxT) * 155;
+    const stepT = maxT <= 4 ? 0.5 : maxT <= 8 ? 1 : 2;
+    let axes = `<line x1="40" y1="170" x2="290" y2="170" stroke="${NAVY}" stroke-width="1.5"/><line x1="40" y1="170" x2="40" y2="10" stroke="${NAVY}" stroke-width="1.5"/>`;
+    for (let l = 0; l <= L_MAX + 1e-9; l += 0.5) axes += `<line x1="${X(l)}" y1="170" x2="${X(l)}" y2="174" stroke="${NAVY}"/><text x="${X(l)}" y="184" font-size="9" text-anchor="middle" fill="${INK}">${vn(l, 1)}</text>`;
+    for (let t = 0; t <= maxT + 1e-9; t += stepT) axes += `<line x1="36" y1="${Y(t)}" x2="290" y2="${Y(t)}" stroke="${LINE}" stroke-width="0.6"/><text x="33" y="${Y(t) + 3}" font-size="9" text-anchor="end" fill="${INK}">${vn(t, 1)}</text>`;
+    const T = period(L, g);
+    return `<svg viewBox="0 0 300 200" role="img" aria-labelledby="cl-g-t"><title id="cl-g-t">Đồ thị chu kỳ T theo chiều dài L từ 0,1 đến 3 m với g = ${vn(g, 2)} m/s²; tại L = ${vn(L, 2)} m thì T ≈ ${periodText(L, g)} s</title>${axes}
+      <polyline points="${pts.map((p) => `${X(p.L).toFixed(1)},${Y(p.T).toFixed(1)}`).join(' ')}" fill="none" stroke="${TEAL}" stroke-width="2.5"/>
+      <circle cx="${X(L)}" cy="${Y(T)}" r="5" fill="${RED}"/><text x="${Math.min(X(L) + 7, 230)}" y="${Y(T) - 7}" font-size="10" font-weight="700" fill="${RED}">${periodText(L, g)} s</text>
+      <text x="290" y="197" font-size="9" text-anchor="end" fill="${INK}">L (m)</text><text x="4" y="9" font-size="9" fill="${INK}">T (s)</text></svg>`;
+  }
+
+  function renderCl() {
+    const { L, g } = st.cl;
+    $<HTMLInputElement>('[data-cl-range]').value = String(L);
+    $<HTMLInputElement>('[data-cl-range]').setAttribute('aria-valuetext', `${vn(L, 2)} mét`);
+    const n = $<HTMLInputElement>('[data-cl-num]');
+    if (document.activeElement !== n) n.value = vn(L, 2);
+    const gi = $<HTMLInputElement>('[data-cl-g]');
+    if (document.activeElement !== gi) gi.value = vn(g, 2);
+    $('[data-cl-out]').innerHTML = `<div class="card"><div class="stat">T ≈ ${periodText(L, g)} s</div><div>T = 2π√(L/g) = 2π√(${vn(L, 2)} / ${vn(g, 2)})</div></div>
+      <div class="card"><div class="stat">${vn(1 / period(L, g), 2, 2)} Hz</div><div>Tần số f = 1/T (số dao động mỗi giây)</div></div>`;
+    $('[data-cl-anim]').innerHTML = animSvg(L);
+    $('[data-cl-graph]').innerHTML = graphT(L, g);
+    const sample = [0.25, 0.5, 1, 2, 3];
+    $('[data-cl-table]').innerHTML = `<table><caption>Số liệu mẫu với g = ${vn(g, 2)} m/s²</caption><tbody>
+      <tr><th scope="row">L (m)</th>${sample.map((l) => `<td>${vn(l, 2)}</td>`).join('')}</tr>
+      <tr><th scope="row">T (s)</th>${sample.map((l) => `<td>${periodText(l, g)}</td>`).join('')}</tr></tbody></table>`;
+    if (!running) setAngle(angleAt(tPaused, THETA0, period(L, g)));
+  }
+  function clSet(L: number, g: number) {
+    const err = $('[data-cl-err]');
+    const msg = lengthError(L) ?? (!Number.isFinite(g) || g < 1 || g > 25 ? 'Gia tốc g phải từ 1 đến 25 m/s² trong mô phỏng này.' : null);
+    if (msg) { err.textContent = `${msg} Giữ giá trị cũ.`; return false; }
+    err.textContent = '';
+    st.cl = { L, g };
+    persist();
+    renderCl();
+    return true;
+  }
+  $<HTMLInputElement>('[data-cl-range]').addEventListener('input', (e) => clSet(Number((e.target as HTMLInputElement).value), st.cl.g));
+  $<HTMLInputElement>('[data-cl-num]').addEventListener('change', (e) => {
+    const el = e.target as HTMLInputElement;
+    inv(el, !clSet(parseNum(el.value), st.cl.g));
+    if (!el.hasAttribute('aria-invalid')) el.value = vn(st.cl.L, 2);
+  });
+  $<HTMLInputElement>('[data-cl-g]').addEventListener('change', (e) => {
+    const el = e.target as HTMLInputElement;
+    inv(el, !clSet(st.cl.L, parseNum(el.value)));
+    if (!el.hasAttribute('aria-invalid')) el.value = vn(st.cl.g, 2);
+  });
+  toggleBtn.addEventListener('click', () => setRunning(!running));
+  reduced.addEventListener?.('change', () => { motionNote(); if (reduced.matches) setRunning(false); });
+  root.querySelector('[data-cl="reset"]')!.addEventListener('click', () => {
+    st.cl = DEF().cl; tPaused = 0; $('[data-cl-err]').textContent = '';
+    root.querySelectorAll('#con-lac [aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid'));
+    clearQuiz('cl'); persist(); renderCl(); setRunning(false);
+    status.textContent = 'Đã đặt lại con lắc: L = 1 m, g = 9,81 m/s², T ≈ 2,01 s.';
+  });
+
+  // ===================== 4. THUẬT TOÁN =====================
+  const ttN = $<HTMLSelectElement>('[data-tt-n]');
+  const ttT = $<HTMLInputElement>('[data-tt-target]');
+  let arr: number[] = [];
+  let lin: ReturnType<typeof linearSearch> | null = null;
+  let bin: ReturnType<typeof binarySearch> | null = null;
+  let li = -1, bi = -1; // chỉ số bước đang hiển thị
+  const target = () => st.tt.target;
+
+  function cellsHtml(kind: 'lin' | 'bin') {
+    return arr.map((v, i) => {
+      let cls = '', mark = '', lab = 'chưa xét';
+      if (kind === 'lin' && lin && li >= 0) {
+        const s = lin.steps[li];
+        if (i === s.index) { cls = s.match ? 'found' : 'cur'; mark = s.match ? '✓' : '▼'; lab = s.match ? 'tìm thấy' : 'đang xét, không khớp'; }
+        else if (i < s.index) { cls = 'out'; mark = '✗'; lab = 'đã xét, không khớp'; }
+      }
+      if (kind === 'bin' && bin && bi >= 0) {
+        const s = bin.steps[bi];
+        const done = bi === bin.steps.length - 1 && bin.foundIndex < 0;
+        if (i === s.mid && s.rel === '=') { cls = 'found'; mark = '✓'; lab = 'tìm thấy'; }
+        else if (i === s.mid) { cls = 'cur'; mark = '▼'; lab = 'ô giữa đang xét'; }
+        else if (i < s.lo || i > s.hi || done) { cls = 'out'; mark = '✗'; lab = 'đã loại'; }
+        else lab = 'trong khoảng còn lại';
+      }
+      return `<li class="${cls}" aria-label="Ô ${i}, giá trị ${v}, ${lab}"><span class="i">ô ${i}</span><span class="v">${v}</span><span class="m" aria-hidden="true">${mark}</span></li>`;
+    }).join('');
+  }
+  function renderTt() {
+    ttN.value = String(st.tt.n);
+    arr = sampleArray(st.tt.n);
+    $('[data-tt-cells="lin"]').innerHTML = cellsHtml('lin');
+    $('[data-tt-cells="bin"]').innerHTML = cellsHtml('bin');
+    const x = target();
+    const linMsg = !lin ? 'Bấm "Bắt đầu".' : li < 0 ? `Sẵn sàng tìm ${x}, bắt đầu từ ô 0.` :
+      describeLinearStep(lin.steps[li], x) + (li === lin.steps.length - 1 && lin.foundIndex < 0 ? ` Đã xét hết ${arr.length} ô: không tìm thấy ${x} trong dãy sau ${lin.comparisons} bước so sánh.` : '');
+    const binMsg = !bin ? 'Bấm "Bắt đầu".' : bi < 0 ? `Sẵn sàng tìm ${x}, khoảng ban đầu ô 0–${arr.length - 1}.` :
+      describeBinaryStep(bin.steps[bi], x) + (bi === bin.steps.length - 1 && bin.foundIndex < 0 ? ` Khoảng còn lại rỗng: không tìm thấy ${x} trong dãy sau ${bin.comparisons} bước so sánh.` : '');
+    $('[data-tt-msg="lin"]').textContent = `${linMsg} Số bước so sánh: ${lin && li >= 0 ? li + 1 : 0}.`;
+    $('[data-tt-msg="bin"]').textContent = `${binMsg} Số bước so sánh: ${bin && bi >= 0 ? bi + 1 : 0}.`;
+    const linDone = !!lin && li === lin.steps.length - 1;
+    const binDone = !!bin && bi === bin.steps.length - 1;
+    $<HTMLButtonElement>('[data-tt="step"]').disabled = !lin || (linDone && binDone);
+    $<HTMLButtonElement>('[data-tt="all"]').disabled = !lin || (linDone && binDone);
+    $('[data-tt-sum]').innerHTML = linDone && binDone
+      ? `<div class="ok-box"><p><strong>Kết quả:</strong> ${lin!.foundIndex >= 0 ? `tìm thấy ${x} ở ô ${lin!.foundIndex}` : `không có ${x} trong dãy`}. Tuần tự: <strong>${lin!.comparisons}</strong> bước so sánh; nhị phân: <strong>${bin!.comparisons}</strong> bước so sánh (tối đa với ${arr.length} phần tử: ${Math.floor(Math.log2(arr.length)) + 1}).</p></div>`
+      : '';
+  }
+  function ttStart(): boolean {
+    const v = ttT.value.trim().replace('−', '-');
+    if (!/^-?\d{1,4}$/.test(v)) { $('[data-tt-err]').textContent = 'Giá trị cần tìm phải là số nguyên (tối đa 4 chữ số).'; ttT.setAttribute('aria-invalid', 'true'); return false; }
+    ttT.removeAttribute('aria-invalid');
+    $('[data-tt-err]').textContent = '';
+    st.tt = { n: Number(ttN.value), target: Number(v) };
+    persist();
+    arr = sampleArray(st.tt.n);
+    lin = linearSearch(arr, st.tt.target);
+    bin = binarySearch(arr, st.tt.target);
+    li = -1; bi = -1;
+    renderTt();
+    return true;
+  }
+  function ttStep() {
+    if (!lin || !bin) return;
+    if (li < lin.steps.length - 1) li++;
+    if (bi < bin.steps.length - 1) bi++;
+    renderTt();
+  }
+  root.querySelector('[data-tt="start"]')!.addEventListener('click', () => { if (ttStart()) status.textContent = `Dãy ${st.tt.n} phần tử, tìm ${st.tt.target}. Bấm "Bước tiếp".`; });
+  root.querySelector('[data-tt="step"]')!.addEventListener('click', ttStep);
+  root.querySelector('[data-tt="all"]')!.addEventListener('click', () => { if (!lin || !bin) return; li = lin.steps.length - 1; bi = bin.steps.length - 1; renderTt(); });
+  ttN.addEventListener('change', () => { st.tt.n = Number(ttN.value); lin = bin = null; persist(); renderTt(); });
+  ttT.addEventListener('change', () => { lin = bin = null; renderTt(); });
+  root.querySelector('[data-tt="reset"]')!.addEventListener('click', () => {
+    st.tt = DEF().tt; lin = bin = null; li = bi = -1; ttT.value = String(st.tt.target); ttT.removeAttribute('aria-invalid');
+    $('[data-tt-err]').textContent = ''; clearQuiz('tt'); persist(); renderTt();
+    status.textContent = 'Đã đặt lại phần thuật toán: dãy 12 phần tử, tìm 30.';
+  });
+
+  // ===================== Câu hỏi kiểm tra =====================
+  const QUIZ = { dt: SLOPE_QUESTION, cl: PENDULUM_QUESTION, tt: SEARCH_QUESTION } as const;
+  function clearQuiz(k: keyof typeof QUIZ) {
+    root.querySelectorAll<HTMLInputElement>(`[data-quiz="${k}"] input`).forEach((i) => { i.checked = false; });
+    $(`[data-fb="${k}"]`).textContent = '';
+  }
+  root.querySelectorAll<HTMLButtonElement>('[data-check]').forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.check as keyof typeof QUIZ;
+    const sel = root.querySelector<HTMLInputElement>(`[data-quiz="${k}"] input:checked`);
+    const fb = $(`[data-fb="${k}"]`);
+    if (!sel) { fb.textContent = 'Chọn một phương án trước khi kiểm tra.'; return; }
+    const o = QUIZ[k].options.find((x) => x.id === sel.value)!;
+    fb.innerHTML = `<span class="badge ${o.correct ? 'ok' : 'warn'}">${o.correct ? '✓ Đúng' : '✗ Chưa đúng'}</span> ${esc(o.feedback)}`;
+  }));
+
+  // ===================== Khởi tạo =====================
+  renderPs();
+  renderExercises();
+  renderDt();
+  renderCl();
+  motionNote();
+  setRunning(!reduced.matches);
+  ttT.value = String(st.tt.target);
+  renderTt();
+</script>

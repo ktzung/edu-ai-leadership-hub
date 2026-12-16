@@ -1,0 +1,70 @@
+{
+  "id": "p-r06",
+  "title": "Rà soát quy trình hiện tại, tìm bước trùng và thiết kế luồng mới có đo thời gian",
+  "problem": "Nhiều quy trình hành chính có bước in, ký, chụp, nhập lại trùng nhau. Khi cải tiến, dễ đề xuất bỏ hồ sơ mà chưa kiểm tra quy định lưu trữ.",
+  "audience": [
+    "HT",
+    "PHT",
+    "NV"
+  ],
+  "levels": [
+    "MN",
+    "TH",
+    "THCS",
+    "THPT"
+  ],
+  "related": [
+    "M02",
+    "M03",
+    "b3",
+    "L03"
+  ],
+  "template": "Vai trò (R): Bạn là người hỗ trợ cải tiến quy trình theo cách tinh gọn (Lean) cho {{truong}}.\nBối cảnh (C): Quy trình cần rà soát: {{quy_trinh}}. Các vai trò tham gia: {{vai_tro}}. Các bước hiện tại và thời gian đo (hoặc ước tính) của từng bước:\n{{mo_ta_buoc}}\nNhiệm vụ (T): (1) Lập bảng bước hiện tại: bước | người làm | thời gian | loại (tạo giá trị / chờ / nhập lại / chuyển giao / kiểm tra). (2) Chỉ ra bước trùng hoặc nhập lại và lý do. (3) Thiết kế luồng mới, nêu bước giữ, bước gộp, bước đề xuất bỏ. (4) Ước tính thời gian luồng mới và cách đo thật trong 2 tuần chạy thử.\nĐầu vào và ràng buộc (I): Chỉ dùng các bước và số liệu đã cho; thời gian ước tính phải ghi \"ước tính, cần đo lại\". Bước nào liên quan hồ sơ, chữ ký, lưu trữ thì chỉ đề xuất bỏ hoặc thay sau khi rà soát quy định (ghi \"cần kiểm tra văn bản về hồ sơ, lưu trữ\"), không khẳng định được phép bỏ. Không đề xuất mua phần mềm cụ thể. Không gán lỗi cho cá nhân.\nĐịnh dạng (F): Dòng đầu \"BẢN NHÁP – chưa duyệt\". Bảng hiện trạng; danh sách bước trùng; bảng luồng mới (bước | người làm | công cụ sẵn có | thời gian ước tính); bảng so sánh tổng thời gian trước/sau; kế hoạch đo thử 2 tuần; danh sách điểm cần rà soát quy định.",
+  "variables": [
+    {
+      "name": "truong",
+      "label": "Tên trường (giả lập khi luyện tập)",
+      "example": "Trường THCS Minh Họa",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "quy_trinh",
+      "label": "Quy trình cần rà soát",
+      "example": "duyệt kế hoạch dạy học hằng tháng của tổ chuyên môn",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "vai_tro",
+      "label": "Vai trò tham gia",
+      "example": "GV, TTCM, PHT, văn thư",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "mo_ta_buoc",
+      "label": "Các bước hiện tại và thời gian",
+      "example": "1. GV soạn kế hoạch trên máy, gửi file qua tin nhắn cho TTCM (10 phút).\n2. TTCM tải từng file, gộp thành một file tổ (60 phút).\n3. TTCM in, ký tay (15 phút).\n4. TTCM chụp ảnh bản ký, gửi PHT (10 phút).\n5. PHT nhập lại các mục chính vào bảng theo dõi của trường (45 phút).\n6. PHT góp ý qua tin nhắn; GV sửa, lặp lại bước 1–4 (trung bình 1 lần, khoảng 95 phút).\n7. Văn thư lưu bản giấy (10 phút).",
+      "required": true,
+      "multiline": true
+    }
+  ],
+  "sampleInput": "Quy trình duyệt kế hoạch dạy học tháng của tổ, Trường THCS Minh Họa; 7 bước như ví dụ biến (dữ liệu giả lập).",
+  "sampleOutput": "BẢN NHÁP – chưa duyệt\nHiện trạng: tổng 10 + 60 + 15 + 10 + 45 + 95 + 10 = 245 phút mỗi tháng mỗi tổ (số đo do trường cung cấp).\nBước trùng/nhập lại: bước 2 (gộp tay từng file) và bước 5 (PHT nhập lại nội dung đã có trong file) là nhập lại; bước 4 (chụp ảnh bản ký) là chuyển giao trùng với bước 1; bước 6 lặp cả chuỗi 1–4 chỉ để sửa nội dung.\nLuồng mới đề xuất:\n| Bước | Người làm | Công cụ sẵn có | Thời gian (ước tính, cần đo lại) |\n| GV điền kế hoạch vào một mẫu chung trong thư mục tổ | GV | Bộ ứng dụng văn phòng trường đang dùng | 10 phút |\n| TTCM xem, góp ý trực tiếp trên tệp | TTCM | Chức năng nhận xét | 30 phút |\n| PHT xem bảng tổng hợp tự sinh từ mẫu, góp ý một lần | PHT | Bảng tính liên kết | 15 phút |\n| TTCM chốt bản cuối; in, ký và lưu bản giấy nếu quy định yêu cầu | TTCM, văn thư | Máy in | 25 phút |\nSo sánh: trước 245 phút → sau khoảng 80 phút (ước tính, cần đo lại).\nĐo thử 2 tuần: tổ KHTN chạy luồng mới; TTCM ghi giờ bắt đầu, kết thúc từng bước; so sánh với số đo cũ; ghi lỗi phát sinh.\nCần rà soát quy định trước khi thay đổi: bước 3 và 7 (ký tay, lưu bản giấy) giữ nguyên cho đến khi kiểm tra văn bản về hồ sơ, lưu trữ; chưa đề xuất bỏ.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Cộng lại thời gian các bước hiện tại và luồng mới bằng bảng tính",
+    "Đánh dấu mọi số là \"đo thật\" hoặc \"ước tính\"; số ước tính phải được đo lại khi chạy thử",
+    "Kiểm tra bước liên quan chữ ký, lưu trữ không bị đề xuất bỏ khi chưa rà soát quy định",
+    "Người thực hiện từng bước đọc luồng mới và xác nhận làm được bằng công cụ sẵn có"
+  ],
+  "safeguards": [
+    "Mô tả bước theo vai trò; không dán nội dung kế hoạch có thông tin học sinh",
+    "Không bỏ hồ sơ, chữ ký hay bản lưu khi chưa có ý kiến của người phụ trách pháp chế, văn thư",
+    "Chạy thử ở một tổ trước khi áp dụng toàn trường; ban giám hiệu quyết định"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

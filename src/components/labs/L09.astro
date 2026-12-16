@@ -1,0 +1,231 @@
+---
+// Lab L09 – Dashboard chất lượng. Logic trong src/lib/labs/dashboard.ts (có unit test).
+import { u } from '../../lib/url';
+import { CAUSALITY_NOTE, MIN_GROUP, REVIEW_NOTE, REVIEW_THRESHOLD } from '../../lib/labs/dashboard';
+---
+<section class="lab" id="lab-l09" aria-labelledby="l09-h">
+  <h2 id="l09-h">Thực hành</h2>
+  <p class="note" role="note"><strong>Chế độ ngoại tuyến – dữ liệu giả lập.</strong> Lab không dùng AI. Điểm cuối kỳ là dữ liệu hư cấu (mã HS_DEMO, sinh cố định), chạy hoàn toàn trên trình duyệt. <a href={u('/downloads/datasets/diem-demo.csv')} download>Tải CSV dữ liệu</a>.</p>
+
+  <ol class="hint">
+    <li>Chọn cấp, khối, lớp, môn. Mỗi chỉ số ghi rõ mẫu số; điểm trống là chưa có điểm, không tính là 0.</li>
+    <li>Đọc biểu đồ phân phối, bảng so sánh lớp và danh sách cần rà soát (chỉ để GV rà soát).</li>
+    <li>Ghi hành động rà soát (việc, người phụ trách, hạn) rồi xuất CSV.</li>
+  </ol>
+
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="sample">Nạp dữ liệu mẫu</button>
+    <button class="btn secondary" type="button" data-act="reset">Làm lại từ đầu</button>
+  </div>
+
+  <form class="card" data-filter>
+    <h3>Bộ lọc</h3>
+    <div class="field-row">
+      <div class="field"><label for="l09-cap">Cấp học</label><select id="l09-cap" name="cap"></select></div>
+      <div class="field"><label for="l09-khoi">Khối</label><select id="l09-khoi" name="khoi"></select></div>
+      <div class="field"><label for="l09-lop">Lớp</label><select id="l09-lop" name="lop"></select></div>
+      <div class="field"><label for="l09-mon">Môn</label><select id="l09-mon" name="mon"></select></div>
+    </div>
+    <button class="btn secondary" type="button" data-act="clear">Đặt lại bộ lọc</button>
+  </form>
+
+  <div aria-live="polite" data-live>
+    <p data-scope class="hint"></p>
+    <div class="grid" data-metrics></div>
+  </div>
+  <p class="note" role="note">{CAUSALITY_NOTE}</p>
+
+  <figure class="visual" data-chart-fig>
+    <div data-chart></div>
+    <figcaption data-chart-cap></figcaption>
+  </figure>
+
+  <h3>So sánh lớp</h3>
+  <div class="table-wrap"><table data-classes>
+    <caption class="sr-only">So sánh các lớp trong phạm vi lọc</caption>
+    <thead><tr><th scope="col">Lớp</th><th scope="col">Số HS</th><th scope="col">Lượt có điểm / tổng lượt</th><th scope="col">Điểm TB</th><th scope="col">Tỷ lệ dưới 5</th><th scope="col">Lượt thiếu điểm</th></tr></thead>
+    <tbody></tbody>
+    <tfoot></tfoot>
+  </table></div>
+  <p class="hint">Lớp dưới {MIN_GROUP} học sinh được ẩn số liệu ("mẫu quá nhỏ"). Khi công bố, gộp nhóm nhỏ để tránh suy ngược bằng phép trừ.</p>
+
+  <div class="card">
+    <h3>Nhóm cần rà soát (ví dụ sàng lọc nội bộ)</h3>
+    <p class="warn"><strong>Quy tắc ví dụ:</strong> điểm dưới 5 ở ít nhất {REVIEW_THRESHOLD} môn (điểm trống không tính). {REVIEW_NOTE}</p>
+    <div data-review aria-live="polite"></div>
+  </div>
+
+  <form class="card" data-action-form novalidate>
+    <h3>Bảng hành động rà soát</h3>
+    <div class="field-row">
+      <div class="field"><label for="l09-viec">Việc cần làm <span class="hint">(không ghi tên, mã học sinh)</span></label><input id="l09-viec" name="viec" type="text" /></div>
+      <div class="field"><label for="l09-nguoi">Người phụ trách <span class="hint">(vai trò)</span></label><input id="l09-nguoi" name="nguoi" type="text" /></div>
+      <div class="field"><label for="l09-han">Hạn <span class="hint">(dd/mm/yyyy)</span></label><input id="l09-han" name="han" type="text" inputmode="numeric" placeholder="15/01/2027" /></div>
+    </div>
+    <button class="btn" type="submit">Thêm hành động</button>
+    <div data-action-errors role="alert"></div>
+  </form>
+  <div class="table-wrap"><table data-actions>
+    <caption class="sr-only">Hành động rà soát</caption>
+    <thead><tr><th scope="col">#</th><th scope="col">Việc</th><th scope="col">Người phụ trách</th><th scope="col">Hạn</th><th scope="col">Xóa</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="empty" data-actions-empty>Chưa có hành động nào.</p>
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="csv">Xuất CSV hành động</button>
+  </div>
+  <p data-status class="hint" aria-live="polite"></p>
+</section>
+
+<script>
+  import {
+    SAMPLE_ACTIONS, actionsToCsv, applyFilter, byClass, fmtNum, fmtPct, generateDataset, histogram, histogramSvg,
+    metrics, normalizeFilter, options, resetFilter, reviewList, validateAction, type ActionItem, type Filter, type Metrics,
+  } from '../../lib/labs/dashboard';
+  import { load, update } from '../../lib/storage';
+
+  interface State { filter: Filter; actions: ActionItem[] }
+  const KEY = 'L09';
+  const DATA = generateDataset();
+  const root = document.querySelector<HTMLElement>('#lab-l09')!;
+  const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const saved = load().labs[KEY] as Partial<State> | undefined;
+  let st: State = { filter: normalizeFilter(DATA, { ...resetFilter(), ...(saved?.filter ?? {}) }), actions: saved?.actions ?? [] };
+  const persist = () => update((s) => { s.labs[KEY] = st; });
+  const form = $<HTMLFormElement>('[data-filter]');
+  const sel = (n: keyof Filter) => form.elements.namedItem(n) as HTMLSelectElement;
+  const status = $('[data-status]');
+
+  function fillSelect(el: HTMLSelectElement, values: string[], current: string, all: string, fmt = (v: string) => v) {
+    el.innerHTML = `<option value="">${all}</option>` + values.map((v) => `<option value="${esc(v)}"${v === current ? ' selected' : ''}>${esc(fmt(v))}</option>`).join('');
+  }
+
+  function scopeLabel(f: Filter) {
+    const parts = [f.cap || 'Tất cả cấp', f.khoi ? `khối ${f.khoi}` : 'mọi khối', f.lop ? `lớp ${f.lop}` : 'mọi lớp', f.mon || 'mọi môn'];
+    return parts.join(' · ');
+  }
+
+  function statCard(k: string, value: string, label: string) {
+    return `<div class="card"><div class="stat" data-k="${k}">${value}</div><div>${label}</div></div>`;
+  }
+
+  function metricCards(m: Metrics, f: Filter) {
+    const unit = f.mon ? `học sinh có điểm môn ${esc(f.mon)}` : 'lượt điểm (học sinh × môn)';
+    if (m.suppressed) {
+      return `<div class="card warn"><div class="stat" data-k="suppressed">Mẫu quá nhỏ</div><div>Nhóm có ${m.students} học sinh (&lt; 5): ẩn điểm trung bình, tỷ lệ và biểu đồ để tránh nhận diện cá nhân.</div></div>`;
+    }
+    return [
+      statCard('students', `${m.studentsWithScore}/${m.students}`, 'Học sinh có ít nhất một điểm / tổng học sinh trong nhóm lọc'),
+      statCard('scored', `${m.scored}/${m.entries}`, `Có điểm / tổng ${unit}`),
+      statCard('mean', fmtNum(m.mean), `Điểm trung bình (tính trên ${m.scored} lượt có điểm)`),
+      statCard('below5', `${m.below5}/${m.scored} = ${fmtPct(m.below5Rate)}`, 'Tỷ lệ dưới 5 (mẫu số: lượt có điểm)'),
+      statCard('missing', String(m.missing), 'Lượt chưa có điểm (không tính là 0)'),
+    ].join('');
+  }
+
+  function render() {
+    const f = st.filter;
+    const o = options(DATA, f);
+    fillSelect(sel('cap'), o.caps, f.cap, 'Tất cả cấp');
+    fillSelect(sel('khoi'), o.khois, f.khoi, 'Tất cả khối', (v) => `Khối ${v}`);
+    fillSelect(sel('lop'), o.lops, f.lop, 'Tất cả lớp');
+    fillSelect(sel('mon'), o.mons, f.mon, 'Tất cả môn');
+
+    const rows = applyFilter(DATA, f);
+    const m = metrics(rows);
+    $('[data-scope]').textContent = `Phạm vi: ${scopeLabel(f)}.`;
+    $('[data-metrics]').innerHTML = metricCards(m, f);
+
+    const fig = $('[data-chart-fig]');
+    if (m.suppressed || !m.scored) {
+      $('[data-chart]').innerHTML = `<p class="empty">${m.suppressed ? 'Mẫu quá nhỏ – không hiển thị biểu đồ.' : 'Không có lượt điểm nào trong phạm vi lọc.'}</p>`;
+      $('[data-chart-cap]').textContent = '';
+    } else {
+      $('[data-chart]').innerHTML = histogramSvg(histogram(rows), scopeLabel(f));
+      $('[data-chart-cap]').textContent = `Phân phối ${m.scored} lượt có điểm (${scopeLabel(f)}). ${m.missing} lượt chưa có điểm không đưa vào biểu đồ.`;
+    }
+    fig.setAttribute('aria-label', 'Biểu đồ phân phối điểm');
+
+    const cls = byClass(rows);
+    $<HTMLTableSectionElement>('[data-classes] tbody').innerHTML = cls.map((c) => {
+      if (c.m.suppressed) return `<tr><th scope="row">${esc(c.lop)}</th><td>${c.m.students}</td><td colspan="4"><span class="badge muted">Mẫu quá nhỏ – ẩn số liệu</span></td></tr>`;
+      return `<tr><th scope="row">${esc(c.lop)}</th><td>${c.m.students}</td><td>${c.m.scored}/${c.m.entries}</td><td>${fmtNum(c.m.mean)}</td><td>${c.m.below5}/${c.m.scored} = ${fmtPct(c.m.below5Rate)}</td><td>${c.m.missing}</td></tr>`;
+    }).join('');
+    $<HTMLTableSectionElement>('[data-classes] tfoot').innerHTML = cls.length > 1 && !m.suppressed
+      ? `<tr><th scope="row">Cộng (${cls.length} lớp)</th><td>${m.students}</td><td>${m.scored}/${m.entries}</td><td>${fmtNum(m.mean)}</td><td>${m.below5}/${m.scored} = ${fmtPct(m.below5Rate)}</td><td>${m.missing}</td></tr>`
+      : '';
+
+    const rv = reviewList(DATA, f);
+    $('[data-review]').innerHTML = (f.mon ? '<p class="hint">Danh sách luôn xét đủ các môn trong phạm vi cấp/khối/lớp (bỏ qua bộ lọc môn).</p>' : '')
+      + (rv.length
+        ? `<p><strong>${rv.length}</strong> mã học sinh giả lập cần GV xem lại (phạm vi: ${esc(scopeLabel({ ...f, mon: '' }))}).</p>
+           <div class="table-wrap"><table><thead><tr><th scope="col">Mã (giả lập)</th><th scope="col">Lớp</th><th scope="col">Môn dưới 5</th></tr></thead>
+           <tbody>${rv.map((x) => `<tr><td>${esc(x.ma_hs)}</td><td>${esc(x.lop)}</td><td>${esc(x.mons.join(', '))}</td></tr>`).join('')}</tbody></table></div>`
+        : '<p class="empty">Không có mã nào khớp quy tắc ví dụ trong phạm vi lọc.</p>');
+
+    $<HTMLTableSectionElement>('[data-actions] tbody').innerHTML = st.actions.map((a, i) =>
+      `<tr><td>${i + 1}</td><td>${esc(a.viec)}</td><td>${esc(a.nguoi)}</td><td>${esc(a.han)}</td><td><button class="btn small secondary" type="button" data-del="${i}" aria-label="Xóa hành động ${i + 1}">Xóa</button></td></tr>`).join('');
+    $('[data-actions-empty]').hidden = st.actions.length > 0;
+  }
+
+  form.addEventListener('change', () => {
+    const next: Filter = { cap: sel('cap').value, khoi: sel('khoi').value, lop: sel('lop').value, mon: sel('mon').value };
+    st.filter = normalizeFilter(DATA, next);
+    persist();
+    render();
+    status.textContent = `Đã lọc: ${scopeLabel(st.filter)}.`;
+  });
+
+  const actionForm = $<HTMLFormElement>('[data-action-form]');
+  const errBox = $('[data-action-errors]');
+  actionForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(actionForm);
+    const a: ActionItem = { viec: String(fd.get('viec') ?? '').trim(), nguoi: String(fd.get('nguoi') ?? '').trim(), han: String(fd.get('han') ?? '').trim() };
+    const errs = validateAction(a);
+    if (errs.length) { errBox.innerHTML = `<div class="warn"><strong>Chưa thêm được.</strong><ul>${errs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`; return; }
+    errBox.innerHTML = '<p class="ok-box">Đã thêm hành động.</p>';
+    st.actions.push(a);
+    persist();
+    actionForm.reset();
+    render();
+  });
+  $('[data-actions]').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-del]');
+    if (!b) return;
+    st.actions.splice(Number(b.dataset.del), 1);
+    persist();
+    render();
+    status.textContent = 'Đã xóa một hành động.';
+  });
+
+  const act = (name: string, fn: () => void) => $(`[data-act="${name}"]`).addEventListener('click', fn);
+  act('clear', () => { st.filter = resetFilter(); persist(); render(); status.textContent = 'Đã đặt lại bộ lọc: toàn bộ dữ liệu.'; });
+  act('sample', () => {
+    st = { filter: { ...resetFilter(), cap: 'THCS', khoi: '9' }, actions: SAMPLE_ACTIONS.map((a) => ({ ...a })) };
+    persist();
+    render();
+    status.textContent = 'Đã nạp mẫu: lọc THCS khối 9 và 2 hành động rà soát ví dụ.';
+  });
+  act('reset', () => {
+    st = { filter: resetFilter(), actions: [] };
+    persist();
+    errBox.innerHTML = '';
+    render();
+    status.textContent = 'Đã xóa toàn bộ dữ liệu của lab và đặt lại bộ lọc.';
+  });
+  act('csv', () => {
+    if (!st.actions.length) { status.textContent = 'Chưa có hành động nào để xuất. Thêm ít nhất một hành động.'; return; }
+    const blob = new Blob(['\uFEFF' + actionsToCsv(st.actions)], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'hanh-dong-ra-soat.csv';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    status.textContent = `Đã xuất CSV ${st.actions.length} hành động.`;
+  });
+  render();
+</script>

@@ -1,0 +1,83 @@
+{
+  "id": "p-r01",
+  "title": "Lập kế hoạch năm học theo mục tiêu SMART, nhiệm vụ, RACI, mốc và nguồn lực",
+  "problem": "Kế hoạch năm học thường dài nhưng thiếu trọng tâm: mục tiêu khó đo, không rõ ai chịu trách nhiệm, không có mốc kiểm tra. AI dễ tự thêm căn cứ pháp lý không có thật.",
+  "audience": [
+    "HT",
+    "PHT"
+  ],
+  "levels": [
+    "MN",
+    "TH",
+    "THCS",
+    "THPT"
+  ],
+  "related": [
+    "M01",
+    "M20",
+    "b2",
+    "L02"
+  ],
+  "template": "Vai trò (R): Bạn là trợ lý quản trị của hiệu trưởng {{truong}} ({{cap_hoc}}), hỗ trợ soạn bản nháp kế hoạch năm học {{nam_hoc}}.\nBối cảnh (C): Thực trạng do nhà trường cung cấp (dữ liệu tổng hợp, không có tên người):\n{{thuc_trang}}\nNguồn lực hiện có: {{nguon_luc}}. Ưu tiên ban giám hiệu đã thống nhất: {{uu_tien}}.\nNhiệm vụ (T): (1) Rút ra tối đa 3 vấn đề trọng tâm từ thực trạng. (2) Với mỗi vấn đề, viết 1 mục tiêu SMART (cụ thể, đo được, khả thi, liên quan, có hạn), ghi rõ chỉ số, giá trị đầu kỳ (baseline) và giá trị mục tiêu. (3) Chia mỗi mục tiêu thành nhiệm vụ, gán RACI theo vai trò (HT, PHT, TTCM, GV, NV), mỗi nhiệm vụ đúng một A. (4) Đặt mốc kiểm tra theo học kỳ. (5) Ghép nguồn lực cần dùng cho từng nhiệm vụ.\nĐầu vào và ràng buộc (I): Chỉ dùng số liệu trong thực trạng; thiếu baseline thì ghi \"cần đo đầu kỳ\", không tự đặt số. Không bịa số hiệu, điều khoản văn bản; chỗ cần căn cứ ghi \"theo quy định hiện hành (cần kiểm tra văn bản)\". Không ghi tên cá nhân, không xếp loại giáo viên. Nếu thiếu thông tin để lập mục tiêu khả thi, dừng lại và liệt kê câu hỏi cần ban giám hiệu trả lời trước.\nĐịnh dạng (F): Dòng đầu \"BẢN NHÁP – chưa duyệt\". Sau đó: bảng mục tiêu SMART (vấn đề | mục tiêu | chỉ số | baseline | đích | hạn); bảng nhiệm vụ (nhiệm vụ | R | A | C | I | mốc | nguồn lực); danh sách rủi ro và cách giảm; danh sách câu hỏi còn mở và chỗ cần kiểm tra căn cứ.",
+  "variables": [
+    {
+      "name": "truong",
+      "label": "Tên trường (giả lập khi luyện tập)",
+      "example": "Trường THCS Minh Họa",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "cap_hoc",
+      "label": "Cấp học",
+      "example": "THCS",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "nam_hoc",
+      "label": "Năm học",
+      "example": "2026–2027",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "thuc_trang",
+      "label": "Thực trạng tổng hợp (số liệu, không tên người)",
+      "example": "- Báo cáo tuần của 5 tổ: PHT mất khoảng 3 giờ/tuần để nhập lại.\n- Khảo sát tự đánh giá: 14/28 GV tự tin dùng bảng tính; 6/28 đã dùng AI soạn bài có kiểm chứng.\n- Thiết bị: 12 tivi lớp học, mới dùng thường xuyên ở 5 phòng.\n- Phụ huynh phản ánh thông báo gửi nhiều kênh, có tin trùng.",
+      "required": true,
+      "multiline": true
+    },
+    {
+      "name": "nguon_luc",
+      "label": "Nguồn lực hiện có",
+      "example": "2 buổi sinh hoạt chuyên môn/tháng; 1 phòng máy 30 máy; kinh phí bồi dưỡng theo dự toán (chưa chốt)",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "uu_tien",
+      "label": "Ưu tiên ban giám hiệu đã thống nhất",
+      "example": "giảm nhập lại báo cáo; GV dùng thiết bị lớp học hiệu quả",
+      "required": true,
+      "multiline": false
+    }
+  ],
+  "sampleInput": "Trường THCS Minh Họa, năm học 2026–2027; thực trạng, nguồn lực và ưu tiên như ví dụ biến (dữ liệu giả lập).",
+  "sampleOutput": "BẢN NHÁP – chưa duyệt\n1. Mục tiêu SMART\n| Vấn đề | Mục tiêu | Chỉ số | Baseline | Đích | Hạn |\n| Nhập lại báo cáo tuần | Dùng một biểu mẫu chung cho 5 tổ, PHT không nhập lại | Giờ PHT tổng hợp/tuần | 3 giờ | ≤ 1 giờ | Hết tháng 12/2026 |\n| Kỹ năng bảng tính của GV | GV dùng bảng tính để tổng hợp điểm, chuyên cần của lớp mình | Số GV tự đánh giá tự tin | 14/28 | 22/28 | Cuối học kỳ I |\n| Tivi lớp học ít dùng | Dùng tivi trong hoạt động quan sát ở các môn | Số phòng dùng thường xuyên | 5/12 | 10/12 | Cuối năm học |\n2. Nhiệm vụ và RACI (mỗi nhiệm vụ một A)\n| Nhiệm vụ | R | A | C | I | Mốc | Nguồn lực |\n| Thiết kế biểu mẫu báo cáo tuần, chạy thử 2 tuần | PHT | HT | TTCM | GV | 30/10/2026 | Tài khoản công vụ sẵn có |\n| 2 buổi SHCM thực hành bảng tính | TTCM | PHT | GV cốt cán | GV | Tháng 11 và 12/2026 | Phòng máy 30 máy |\n| Lịch dự giờ có dùng tivi, góp ý theo phiếu | TTCM | PHT | GV | HT | Mỗi tháng 1 lượt/tổ | 12 tivi hiện có |\n3. Rủi ro: tổ nộp muộn khi đổi biểu mẫu (giảm bằng hướng dẫn 15 phút và hạn nộp cố định); kinh phí bồi dưỡng chưa chốt (giữ phương án không tốn kinh phí).\n4. Câu hỏi còn mở: Baseline 3 giờ/tuần đo trong bao nhiêu tuần? Kinh phí bồi dưỡng được bao nhiêu? Ai quản trị tài khoản biểu mẫu?\n5. Cần kiểm tra căn cứ: nội dung kế hoạch năm học và quy trình phê duyệt thực hiện theo quy định hiện hành (cần kiểm tra văn bản).\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đối chiếu từng baseline với thực trạng đã nhập; số nào không có trong đầu vào phải ghi \"cần đo đầu kỳ\"",
+    "Kiểm tra mỗi nhiệm vụ có đúng một A và mỗi mục tiêu có chỉ số, đích, hạn",
+    "Tìm trong bản nháp mọi số hiệu văn bản, điều khoản; nếu có, đối chiếu với văn bản gốc hoặc xóa",
+    "Ban giám hiệu đọc lại tính khả thi với nguồn lực thật trước khi đưa ra hội đồng"
+  ],
+  "safeguards": [
+    "Chỉ dán số liệu tổng hợp; không dán tên, đánh giá cá nhân giáo viên hay học sinh",
+    "Không để AI tự đặt căn cứ pháp lý; căn cứ do người soạn kiểm tra và bổ sung",
+    "Bản nháp phải qua hội đồng/ban giám hiệu thảo luận; AI không thay quyết định phê duyệt"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

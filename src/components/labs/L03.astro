@@ -1,0 +1,358 @@
+---
+// Lab L03 – Lean và Kanban. Logic trong src/lib/labs/kanban.ts (có unit test).
+import { COLS, WASTES, WASTE_CASES } from '../../lib/labs/kanban';
+---
+<section class="lab" id="lab-l03" aria-labelledby="l03-h">
+  <h2 id="l03-h">Thực hành</h2>
+  <p class="note" role="note"><strong>Chế độ ngoại tuyến – dữ liệu giả lập.</strong> Lab chạy hoàn toàn trên trình duyệt, không gửi dữ liệu đi đâu, không dùng AI. Bảng việc mẫu là Kanban học kỳ II của "Trường Minh Họa" hư cấu. Dữ liệu lưu trong trình duyệt để bạn quay lại làm tiếp.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Cách làm</h3>
+    <ol>
+      <li>Bấm "Nạp dữ liệu mẫu" hoặc thêm thẻ việc (tiêu đề, người phụ trách, hạn).</li>
+      <li>Chuyển thẻ giữa các cột bằng kéo thả, hoặc bằng nút ← → (dùng được bằng phím Tab và Enter).</li>
+      <li>Đặt "ngày hôm nay" (có thể giả lập) rồi lọc việc quá hạn hoặc lọc theo người phụ trách.</li>
+      <li>Xuất bảng việc ra JSON hoặc CSV; làm bài nhận diện 7 lãng phí ở phần 2.</li>
+    </ol>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="sample">Nạp dữ liệu mẫu</button>
+    <button class="btn secondary" type="button" data-act="reset">Làm lại từ đầu</button>
+  </div>
+
+  <h3>Phần 1. Bảng Kanban</h3>
+  <form class="card" data-form novalidate>
+    <h4 style="margin-top:0" data-form-title>Thêm thẻ việc</h4>
+    <div class="field-row">
+      <div class="field"><label for="l03-title">Tiêu đề việc <span class="hint">(bắt buộc)</span></label><input id="l03-title" name="title" type="text" maxlength="150" /></div>
+      <div class="field"><label for="l03-owner">Người phụ trách <span class="hint">(bắt buộc, ghi vai trò)</span></label><input id="l03-owner" name="owner" type="text" maxlength="60" list="l03-owners" /><datalist id="l03-owners" data-owner-list></datalist></div>
+      <div class="field"><label for="l03-due">Hạn</label><input id="l03-due" name="due" type="date" /></div>
+    </div>
+    <div class="toolbar" style="margin-bottom:0">
+      <button class="btn" type="submit" data-submit>Thêm thẻ</button>
+      <button class="btn secondary" type="button" data-act="cancel" hidden>Hủy sửa</button>
+    </div>
+    <div data-errors role="alert"></div>
+  </form>
+
+  <div class="card">
+    <h4 style="margin-top:0">Bộ lọc</h4>
+    <div class="field-row">
+      <div class="field"><label for="l03-today">Ngày hôm nay <span class="hint">(có thể đổi để giả lập)</span></label><input id="l03-today" type="date" data-today /></div>
+      <div class="field"><label for="l03-fowner">Người phụ trách</label><select id="l03-fowner" data-fowner></select></div>
+      <div class="field"><label class="opt" for="l03-overdue"><input id="l03-overdue" type="checkbox" data-overdue /> Chỉ hiện việc quá hạn</label></div>
+    </div>
+    <button class="btn small secondary" type="button" data-act="real-today">Dùng ngày thật của máy</button>
+  </div>
+
+  <div data-stats aria-live="polite"></div>
+
+  <div class="board">
+    {COLS.map((c) => (
+      <section class="col" data-col={c.id} aria-labelledby={`l03-col-${c.id}`}>
+        <h4 id={`l03-col-${c.id}`} tabindex="-1">{c.label} <span class="hint" data-count={c.id}></span></h4>
+        <ul class="cards" data-list={c.id}></ul>
+      </section>
+    ))}
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="json">Xuất JSON bảng việc</button>
+    <button class="btn secondary" type="button" data-act="csv">Xuất CSV bảng việc</button>
+  </div>
+  <p data-status class="hint" aria-live="polite"></p>
+
+  <h3>Phần 2. Nhận diện 7 lãng phí hành chính</h3>
+  <p class="hint">Đọc từng tình huống giả lập và chọn loại lãng phí phù hợp nhất: {WASTES.map((w) => w.label).join(', ')}.</p>
+  <ol class="waste">
+    {WASTE_CASES.map((c, i) => (
+      <li class="card">
+        <p style="margin-top:0">{c.text}</p>
+        <div class="field" style="margin-bottom:.3rem">
+          <label for={`l03-w-${c.id}`}>Loại lãng phí ở tình huống {i + 1}</label>
+          <select id={`l03-w-${c.id}`} data-waste={c.id}>
+            <option value="">Chọn loại lãng phí</option>
+            {WASTES.map((w) => <option value={w.id}>{w.label}</option>)}
+          </select>
+        </div>
+        <div data-wfb={c.id}></div>
+      </li>
+    ))}
+  </ol>
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="grade">Chấm bài</button>
+    <button class="btn secondary" type="button" data-act="reset-quiz">Làm lại bài lãng phí</button>
+  </div>
+  <div data-wresult aria-live="polite"></div>
+</section>
+
+<style>
+  .board { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin-top: 1rem; }
+  .col { border: 2px dashed var(--line); border-radius: 10px; padding: .6rem; background: var(--surface); min-height: 8rem; }
+  .col.drag-over { border-color: var(--teal); border-style: solid; }
+  .col h4 { margin: 0 0 .4rem; }
+  .cards { list-style: none; padding: 0; margin: 0; }
+  #lab-l03 :global(.kcard) { border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 8px; padding: .5rem .6rem; margin: .5rem 0; background: var(--surface); cursor: grab; max-width: none; }
+  #lab-l03 :global(.kcard.late) { border-left-color: var(--warn-border); }
+  #lab-l03 :global(.kcard .meta) { font-size: .88rem; color: var(--muted); }
+  #lab-l03 :global(.kcard .acts) { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .35rem; }
+  .waste { padding-left: 1.2rem; }
+  .waste li { margin-bottom: .8rem; max-width: none; }
+  input[type='date'] { background: var(--surface); border: 1px solid #8796a8; border-radius: 6px; padding: .4rem .55rem; min-height: 2.4rem; }
+</style>
+
+<script>
+  import {
+    COLS, COL_LABEL, SAMPLE_CARDS, SAMPLE_TODAY, addCard, deleteCard, editCard, filterCards, gradeWaste, isIsoDate, isOverdue,
+    isWaste, moveCard, owners, restoreCards, setColumn, stats, toCsv, toJson, todayIso, viDate, type Card, type Col,
+  } from '../../lib/labs/kanban';
+  import { load, update } from '../../lib/storage';
+
+  const KEY = 'L03';
+  interface State { cards: Card[]; today: string; overdueOnly: boolean; owner: string; waste: Record<string, string> }
+  function restore(raw: unknown): State {
+    const s = (raw ?? {}) as Partial<State>;
+    const waste: Record<string, string> = {};
+    if (s.waste && typeof s.waste === 'object') for (const [k, v] of Object.entries(s.waste)) if (isWaste(v)) waste[k] = v;
+    return {
+      cards: restoreCards(s.cards),
+      today: typeof s.today === 'string' && isIsoDate(s.today) ? s.today : todayIso(),
+      overdueOnly: s.overdueOnly === true,
+      owner: typeof s.owner === 'string' ? s.owner : '',
+      waste,
+    };
+  }
+
+  const root = document.querySelector<HTMLElement>('#lab-l03')!;
+  const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const form = $<HTMLFormElement>('[data-form]');
+  const formTitle = $('[data-form-title]');
+  const submitBtn = $<HTMLButtonElement>('[data-submit]');
+  const cancelBtn = $<HTMLButtonElement>('[data-act="cancel"]');
+  const errorsBox = $('[data-errors]');
+  const ownerList = $('[data-owner-list]');
+  const todayInp = $<HTMLInputElement>('[data-today]');
+  const fOwner = $<HTMLSelectElement>('[data-fowner]');
+  const fOverdue = $<HTMLInputElement>('[data-overdue]');
+  const statsBox = $('[data-stats]');
+  const status = $('[data-status]');
+  const wResult = $('[data-wresult]');
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  let st: State = restore(load().labs[KEY]);
+  let editingId: string | null = null;
+  const persist = () => update((s) => { s.labs[KEY] = st; });
+  const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+
+  function renderFilters() {
+    todayInp.value = st.today;
+    fOverdue.checked = st.overdueOnly;
+    const os = owners(st.cards);
+    if (st.owner && !os.includes(st.owner)) st.owner = '';
+    fOwner.innerHTML = `<option value="">Tất cả</option>${os.map((o) => `<option ${o === st.owner ? 'selected' : ''}>${esc(o)}</option>`).join('')}`;
+    ownerList.innerHTML = os.map((o) => `<option value="${esc(o)}"></option>`).join('');
+  }
+
+  function renderBoard(focus?: { id: string; sel: string }) {
+    const shown = filterCards(st.cards, { today: st.today, overdueOnly: st.overdueOnly, owner: st.owner });
+    for (const [ci, c] of COLS.entries()) {
+      const list = root.querySelector<HTMLElement>(`[data-list="${c.id}"]`)!;
+      const inCol = shown.filter((x) => x.col === c.id);
+      const total = st.cards.filter((x) => x.col === c.id).length;
+      root.querySelector<HTMLElement>(`[data-count="${c.id}"]`)!.textContent = inCol.length === total ? `(${total})` : `(${inCol.length}/${total} theo bộ lọc)`;
+      list.innerHTML = inCol.length
+        ? inCol.map((k) => {
+            const late = isOverdue(k, st.today);
+            const t = esc(k.title);
+            return `<li class="kcard${late ? ' late' : ''}" draggable="true" data-card="${k.id}">
+              <strong>${t}</strong>
+              <div class="meta">Phụ trách: ${esc(k.owner)}<br>Hạn: ${k.due ? viDate(k.due) : 'chưa đặt'}</div>
+              ${late ? '<span class="badge warn">⚠ Quá hạn</span>' : k.col === 'done' ? '<span class="badge ok">✓ Xong</span>' : ''}
+              <div class="acts">
+                <button class="btn small secondary" type="button" data-mv="-1" aria-label="Chuyển “${t}” sang cột ${ci > 0 ? COL_LABEL[COLS[ci - 1].id] : 'trước'}" ${ci === 0 ? 'disabled' : ''}>←</button>
+                <button class="btn small secondary" type="button" data-mv="1" aria-label="Chuyển “${t}” sang cột ${ci < COLS.length - 1 ? COL_LABEL[COLS[ci + 1].id] : 'sau'}" ${ci === COLS.length - 1 ? 'disabled' : ''}>→</button>
+                <button class="btn small secondary" type="button" data-edit aria-label="Sửa “${t}”">Sửa</button>
+                <button class="btn small secondary" type="button" data-del aria-label="Xóa “${t}”">Xóa</button>
+              </div></li>`;
+          }).join('')
+        : `<li class="hint">${total ? 'Không có thẻ phù hợp bộ lọc.' : 'Chưa có thẻ.'}</li>`;
+    }
+    const s = stats(st.cards, st.today);
+    statsBox.innerHTML = `<p><strong>${s.total} thẻ</strong>: ${s.todo} cần làm · ${s.doing} đang làm · ${s.done} xong · <strong>${s.overdue} quá hạn</strong> tính đến ${viDate(st.today)}.${shown.length !== s.total ? ` Đang hiện ${shown.length} thẻ theo bộ lọc.` : ''}</p>`;
+    if (focus) {
+      const li = root.querySelector<HTMLElement>(`[data-card="${focus.id}"]`);
+      const b = li?.querySelector<HTMLButtonElement>(focus.sel);
+      (b && !b.disabled ? b : li?.querySelector<HTMLButtonElement>('[data-mv]:not([disabled])'))?.focus();
+    }
+  }
+  const renderAll = () => { renderFilters(); renderBoard(); };
+
+  function resetForm() {
+    editingId = null;
+    form.reset();
+    formTitle.textContent = 'Thêm thẻ việc';
+    submitBtn.textContent = 'Thêm thẻ';
+    cancelBtn.hidden = true;
+    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = { title: field('title').value, owner: field('owner').value, due: field('due').value };
+    const res = editingId ? editCard(st.cards, editingId, input) : addCard(st.cards, input);
+    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    if (!res.ok) {
+      res.errors.forEach((er) => form.querySelector(`[name="${er.field}"]`)?.setAttribute('aria-invalid', 'true'));
+      errorsBox.innerHTML = `<div class="warn"><strong>Chưa lưu được.</strong><ul>${res.errors.map((x) => `<li>${esc(x.message)}</li>`).join('')}</ul></div>`;
+      return;
+    }
+    const wasEdit = !!editingId;
+    st.cards = res.cards;
+    persist();
+    errorsBox.innerHTML = `<p class="ok-box">${wasEdit ? 'Đã lưu thay đổi.' : `Đã thêm thẻ vào cột ${COL_LABEL[res.card.col]}.`}</p>`;
+    resetForm();
+    renderAll();
+  });
+  cancelBtn.addEventListener('click', () => { resetForm(); errorsBox.innerHTML = ''; status.textContent = 'Đã hủy sửa.'; });
+
+  root.querySelector('.board')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    const li = b?.closest<HTMLElement>('[data-card]');
+    if (!b || !li) return;
+    const id = li.dataset.card!;
+    const card = st.cards.find((c) => c.id === id);
+    if (!card) return;
+    if (b.dataset.mv) {
+      const dir = Number(b.dataset.mv) as -1 | 1;
+      const r = moveCard(st.cards, id, dir);
+      if (!r.moved) return;
+      st.cards = r.cards;
+      persist();
+      renderBoard({ id, sel: `[data-mv="${dir}"]` });
+      status.textContent = `Đã chuyển “${card.title}” sang cột ${COL_LABEL[r.col!]}.`;
+    } else if (b.hasAttribute('data-edit')) {
+      editingId = id;
+      field('title').value = card.title;
+      field('owner').value = card.owner;
+      field('due').value = card.due;
+      formTitle.textContent = 'Sửa thẻ việc';
+      submitBtn.textContent = 'Lưu thay đổi';
+      cancelBtn.hidden = false;
+      errorsBox.innerHTML = '';
+      field('title').focus();
+      status.textContent = `Đang sửa “${card.title}”.`;
+    } else if (b.hasAttribute('data-del')) {
+      st.cards = deleteCard(st.cards, id);
+      if (editingId === id) resetForm();
+      persist();
+      renderAll();
+      root.querySelector<HTMLElement>(`#l03-col-${card.col}`)?.focus();
+      status.textContent = `Đã xóa “${card.title}”.`;
+    }
+  });
+
+  /* Kéo thả giữa các cột */
+  root.querySelector('.board')!.addEventListener('dragstart', (e) => {
+    const li = (e.target as HTMLElement).closest<HTMLElement>('[data-card]');
+    if (li && (e as DragEvent).dataTransfer) { (e as DragEvent).dataTransfer!.setData('text/plain', li.dataset.card!); (e as DragEvent).dataTransfer!.effectAllowed = 'move'; }
+  });
+  root.querySelectorAll<HTMLElement>('[data-col]').forEach((col) => {
+    col.addEventListener('dragover', (e) => { e.preventDefault(); col.classList.add('drag-over'); });
+    col.addEventListener('dragleave', () => col.classList.remove('drag-over'));
+    col.addEventListener('drop', (e) => {
+      e.preventDefault();
+      col.classList.remove('drag-over');
+      const id = e.dataTransfer?.getData('text/plain') ?? '';
+      const card = st.cards.find((c) => c.id === id);
+      const to = col.dataset.col as Col;
+      if (!card || card.col === to) return;
+      st.cards = setColumn(st.cards, id, to);
+      persist();
+      renderBoard();
+      status.textContent = `Đã chuyển “${card.title}” sang cột ${COL_LABEL[to]}.`;
+    });
+  });
+
+  /* Bộ lọc */
+  todayInp.addEventListener('change', () => {
+    if (!isIsoDate(todayInp.value)) { status.textContent = 'Ngày hôm nay không hợp lệ, giữ ngày cũ.'; todayInp.value = st.today; return; }
+    st.today = todayInp.value;
+    persist();
+    renderBoard();
+    status.textContent = `Đã đặt ngày hôm nay (giả lập) là ${viDate(st.today)}.`;
+  });
+  $('[data-act="real-today"]').addEventListener('click', () => {
+    st.today = todayIso();
+    persist();
+    renderAll();
+    status.textContent = `Đã dùng ngày thật của máy: ${viDate(st.today)}.`;
+  });
+  fOverdue.addEventListener('change', () => { st.overdueOnly = fOverdue.checked; persist(); renderBoard(); });
+  fOwner.addEventListener('change', () => { st.owner = fOwner.value; persist(); renderBoard(); });
+
+  /* Chung */
+  $('[data-act="sample"]').addEventListener('click', () => {
+    st.cards = SAMPLE_CARDS.map((c) => ({ ...c }));
+    st.today = SAMPLE_TODAY;
+    st.overdueOnly = false;
+    st.owner = '';
+    resetForm();
+    persist();
+    renderAll();
+    status.textContent = `Đã nạp 8 thẻ Kanban học kỳ II và đặt ngày hôm nay giả lập là ${viDate(SAMPLE_TODAY)} (3 việc quá hạn).`;
+  });
+  $('[data-act="reset"]').addEventListener('click', () => {
+    st = { cards: [], today: todayIso(), overdueOnly: false, owner: '', waste: {} };
+    resetForm();
+    errorsBox.innerHTML = '';
+    persist();
+    renderAll();
+    renderQuiz(false);
+    status.textContent = 'Đã xóa toàn bộ dữ liệu của lab.';
+  });
+  function download(text: string, name: string, type: string) {
+    const blob = new Blob([type.startsWith('text/csv') ? '\uFEFF' + text : text], { type });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  $('[data-act="json"]').addEventListener('click', () => {
+    download(toJson(st.cards, st.today), 'kanban-truong-minh-hoa.json', 'application/json;charset=utf-8');
+    status.textContent = `Đã xuất JSON ${st.cards.length} thẻ (toàn bộ bảng, không theo bộ lọc).`;
+  });
+  $('[data-act="csv"]').addEventListener('click', () => {
+    download(toCsv(st.cards, st.today), 'kanban-truong-minh-hoa.csv', 'text/csv;charset=utf-8');
+    status.textContent = `Đã xuất CSV ${st.cards.length} thẻ (toàn bộ bảng, không theo bộ lọc).`;
+  });
+
+  /* Phần 2: lãng phí */
+  function renderQuiz(showFeedback: boolean) {
+    root.querySelectorAll<HTMLSelectElement>('[data-waste]').forEach((s) => (s.value = st.waste[s.dataset.waste!] ?? ''));
+    const g = gradeWaste(st.waste);
+    for (const it of g.items) {
+      const box = root.querySelector<HTMLElement>(`[data-wfb="${it.id}"]`)!;
+      box.innerHTML = showFeedback ? `<p class="${it.ok ? 'ok-box' : 'warn'}">${it.ok ? '✓' : '✗'} ${esc(it.message)}</p>` : '';
+    }
+    wResult.innerHTML = showFeedback
+      ? `<p class="${g.correct === g.total ? 'ok-box' : 'note'}"><strong>Đúng ${g.correct}/${g.total} tình huống.</strong>${g.answered < g.total ? ` Còn ${g.total - g.answered} tình huống chưa chọn.` : ''}</p>`
+      : '';
+  }
+  root.querySelector('.waste')!.addEventListener('change', (e) => {
+    const s = e.target as HTMLSelectElement;
+    if (!s.dataset.waste) return;
+    if (isWaste(s.value)) st.waste[s.dataset.waste] = s.value;
+    else delete st.waste[s.dataset.waste];
+    persist();
+    root.querySelector<HTMLElement>(`[data-wfb="${s.dataset.waste}"]`)!.innerHTML = '';
+  });
+  $('[data-act="grade"]').addEventListener('click', () => renderQuiz(true));
+  $('[data-act="reset-quiz"]').addEventListener('click', () => { st.waste = {}; persist(); renderQuiz(false); status.textContent = 'Đã xóa câu trả lời bài lãng phí.'; });
+
+  renderAll();
+  renderQuiz(false);
+</script>

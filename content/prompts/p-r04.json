@@ -1,0 +1,70 @@
+{
+  "id": "p-r04",
+  "title": "Soạn thông báo cho website, kênh phụ huynh và nội bộ từ thông tin đã xác nhận",
+  "problem": "Cùng một sự việc phải viết cho nhiều kênh, dễ đưa thông tin chưa xác nhận, lộ danh tính học sinh hoặc gửi bản chưa duyệt.",
+  "audience": [
+    "HT",
+    "PHT",
+    "NV"
+  ],
+  "levels": [
+    "MN",
+    "TH",
+    "THCS",
+    "THPT"
+  ],
+  "related": [
+    "M09",
+    "M10",
+    "b1",
+    "L06"
+  ],
+  "template": "Vai trò (R): Bạn là cán bộ truyền thông của {{truong}}, soạn bản nháp thông báo để người duyệt ({{nguoi_duyet}}) xem trước.\nBối cảnh (C): Sự việc: {{su_viec}}. Thông báo cần đến ba nhóm: công chúng (website trường), phụ huynh (kênh liên lạc chính thức của trường) và cán bộ, giáo viên (kênh nội bộ).\nNhiệm vụ (T): Soạn 3 phiên bản: (1) website: trang trọng, khoảng 120 từ, có tiêu đề; (2) phụ huynh: ngắn gọn khoảng 70 từ, nói rõ phụ huynh cần làm gì và khi nào; (3) nội bộ: nêu việc của từng bộ phận theo vai trò. Thêm danh sách thông tin chưa được xác nhận mà bạn đã không đưa vào.\nĐầu vào và ràng buộc (I): Chỉ dùng các thông tin đã xác nhận dưới đây; không thêm ngày, giờ, con số, lý do hay lời hứa không có trong đó. Không nêu tên, lớp, ảnh hoặc dấu hiệu nhận ra học sinh, giáo viên cụ thể. Không dùng từ gây hoang mang. Không tự gửi, không đăng. Thông tin đã xác nhận:\n{{thong_tin_da_xac_nhan}}\nĐịnh dạng (F): Mỗi phiên bản bắt đầu bằng dòng \"BẢN NHÁP – chờ {{nguoi_duyet}} duyệt\", sau đó là nội dung. Cuối cùng là mục \"Thông tin chưa đưa vào\" và mục \"Người duyệt cần kiểm tra\".",
+  "variables": [
+    {
+      "name": "truong",
+      "label": "Tên trường (giả lập khi luyện tập)",
+      "example": "Trường Tiểu học Minh Họa",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "nguoi_duyet",
+      "label": "Người duyệt (vai trò)",
+      "example": "Hiệu trưởng",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "su_viec",
+      "label": "Sự việc",
+      "example": "sửa chữa cổng chính, thay đổi điểm đón trả học sinh",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "thong_tin_da_xac_nhan",
+      "label": "Thông tin đã xác nhận (đã kiểm tra)",
+      "example": "- Cổng chính đóng từ 12/10/2026 đến hết 23/10/2026 để sửa chữa.\n- Đón trả học sinh tại cổng phụ đường Hoa Sữa (giả lập), giờ không đổi.\n- Có nhân viên bảo vệ hướng dẫn tại cổng phụ.\n- Chưa xác nhận: có mở lại cổng chính sớm hơn hay không.",
+      "required": true,
+      "multiline": true
+    }
+  ],
+  "sampleInput": "Trường Tiểu học Minh Họa, sửa cổng chính 12/10–23/10/2026, đón trả ở cổng phụ; người duyệt: Hiệu trưởng (dữ liệu giả lập).",
+  "sampleOutput": "(1) WEBSITE\nBẢN NHÁP – chờ Hiệu trưởng duyệt\nThông báo thay đổi điểm đón trả học sinh trong thời gian sửa chữa cổng chính\nTrường Tiểu học Minh Họa thông báo: cổng chính của trường tạm đóng từ ngày 12/10/2026 đến hết ngày 23/10/2026 để sửa chữa. Trong thời gian này, việc đón trả học sinh thực hiện tại cổng phụ đường Hoa Sữa; giờ đón trả không thay đổi. Nhân viên bảo vệ có mặt tại cổng phụ để hướng dẫn. Nhà trường cảm ơn sự phối hợp của quý phụ huynh và người dân.\n\n(2) PHỤ HUYNH\nBẢN NHÁP – chờ Hiệu trưởng duyệt\nKính gửi phụ huynh: từ 12/10 đến hết 23/10/2026, cổng chính đóng để sửa chữa. Phụ huynh vui lòng đưa đón con tại cổng phụ đường Hoa Sữa, giờ như cũ. Bảo vệ sẽ hướng dẫn tại cổng phụ. Xin cảm ơn.\n\n(3) NỘI BỘ\nBẢN NHÁP – chờ Hiệu trưởng duyệt\nTừ 12/10 đến hết 23/10/2026 cổng chính đóng. Bảo vệ: trực hướng dẫn tại cổng phụ giờ đón trả. GV chủ nhiệm: nhắc học sinh ra cổng phụ cuối buổi. Văn phòng: cập nhật thông báo trên website sau khi được duyệt.\n\nThông tin chưa đưa vào: khả năng mở lại cổng chính sớm hơn (chưa xác nhận).\nNgười duyệt cần kiểm tra: ngày đóng/mở cổng; tên đường cổng phụ; kênh gửi phụ huynh là kênh chính thức của trường.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Gạch chân mọi ngày, giờ, địa điểm trong 3 bản và đối chiếu từng mục với danh sách thông tin đã xác nhận",
+    "Tìm tên, lớp, ảnh học sinh hoặc giáo viên; nếu có phải xóa trước khi duyệt",
+    "Kiểm tra thông tin \"chưa xác nhận\" không xuất hiện trong bất kỳ bản nào",
+    "Cả 3 bản có nhãn BẢN NHÁP và tên vai trò người duyệt"
+  ],
+  "safeguards": [
+    "Chỉ dán thông tin đã được người có thẩm quyền xác nhận; không dán tin nhắn phản ánh có tên phụ huynh",
+    "Không để AI tự đăng website hay gửi nhóm phụ huynh; người được phân công đăng sau khi duyệt",
+    "Sự việc liên quan an toàn, sức khỏe học sinh phải theo quy trình báo cáo của trường, không chỉ dựa vào thông báo"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

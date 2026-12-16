@@ -1,0 +1,84 @@
+{
+  "id": "p-r09",
+  "title": "Tạo khung bài dạy 4C theo cấp, lớp, môn và yêu cầu cần đạt",
+  "problem": "Giáo án do AI tạo thường chung chung, sao chép giữa các môn, bịa nguồn hoặc số liệu, thiếu phiếu học tập và đáp án để GV dùng ngay.",
+  "audience": [
+    "GV",
+    "TTCM"
+  ],
+  "levels": [
+    "MN",
+    "TH",
+    "THCS",
+    "THPT"
+  ],
+  "related": [
+    "M06",
+    "M07",
+    "b6",
+    "L13",
+    "L14"
+  ],
+  "template": "Vai trò (R): Bạn là trợ lý thiết kế bài dạy cho giáo viên {{mon}} lớp {{lop}} ({{cap_hoc}}).\nBối cảnh (C): Chủ đề: {{chu_de}}. Yêu cầu cần đạt GV đã chép từ chương trình: {{yeu_cau_can_dat}}. Điều kiện lớp học: {{dieu_kien_lop}}.\nNhiệm vụ (T): Thiết kế khung bài dạy theo 4C: Context (tình huống gần gũi), Challenge (câu hỏi thách thức), Concept (kiến thức cốt lõi qua quan sát, thao tác), Conclusion (HS tự giải thích, vận dụng). Kèm: phiếu học tập in được; ít nhất một hình minh họa mô tả bằng lời gắn với hoạt động quan sát; 3 câu kiểm tra có đáp án và lỗi thường gặp; cách thích ứng cho HS cần hỗ trợ và HS khá; phương án không dùng màn hình.\nĐầu vào và ràng buộc (I): Bám đúng yêu cầu cần đạt đã cho, không thêm yêu cầu khác. Không bịa nguồn, số trang, số liệu, trích đoạn; chỗ cần nguồn ghi \"[GV điền nguồn từ SGK đang dùng]\". Kiến thức khoa học phải đúng; nếu không chắc, ghi \"cần GV kiểm tra\". Với mầm non, tổ chức theo lĩnh vực phát triển, trẻ không dùng màn hình. Thiếu thông tin về lớp, thời lượng thì hỏi lại trước khi viết.\nĐịnh dạng (F): Dòng đầu \"BẢN NHÁP – GV duyệt trước khi dùng\". Bảng 4C (pha | hoạt động GV | hoạt động HS | phút | sản phẩm); phiếu học tập; mô tả hình; câu kiểm tra và đáp án; thích ứng; phương án không màn hình; danh sách chỗ GV cần kiểm tra.",
+  "variables": [
+    {
+      "name": "cap_hoc",
+      "label": "Cấp học",
+      "example": "THCS",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "lop",
+      "label": "Lớp",
+      "example": "6",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "mon",
+      "label": "Môn học / lĩnh vực",
+      "example": "Khoa học tự nhiên",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "chu_de",
+      "label": "Chủ đề",
+      "example": "Tế bào động vật và tế bào thực vật",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "yeu_cau_can_dat",
+      "label": "Yêu cầu cần đạt (GV chép từ chương trình)",
+      "example": "Nhận biết và phân biệt được tế bào động vật, tế bào thực vật qua các thành phần chính (GV đối chiếu Chương trình GDPT 2018)",
+      "required": true,
+      "multiline": false
+    },
+    {
+      "name": "dieu_kien_lop",
+      "label": "Điều kiện lớp học",
+      "example": "38 HS, 45 phút, có tivi, không có kính hiển vi đủ cho các nhóm",
+      "required": true,
+      "multiline": false
+    }
+  ],
+  "sampleInput": "THCS lớp 6, KHTN, chủ đề tế bào động vật và thực vật; 38 HS, 45 phút, có tivi, thiếu kính hiển vi.",
+  "sampleOutput": "BẢN NHÁP – GV duyệt trước khi dùng\n| Pha | Hoạt động GV | Hoạt động HS | Phút | Sản phẩm |\n| Context | Cho xem lá cây và hỏi: \"Lá cây và da tay đều do gì cấu tạo nên?\" | Nêu dự đoán | 5 | Dự đoán ghi bảng |\n| Challenge | Nêu câu hỏi: \"Vì sao cây đứng thẳng được mà không cần xương?\" | Thảo luận cặp | 5 | Câu trả lời ban đầu |\n| Concept | Chiếu sơ đồ hai tế bào (Lab L14, phần Tế bào); HS chọn từng bào quan, đọc chức năng | Điền bảng so sánh theo nhóm 4 | 20 | Phiếu học tập |\n| Conclusion | Hỏi lại câu Challenge; chốt vai trò thành tế bào, lục lạp, không bào | Viết 2 câu giải thích | 15 | Câu giải thích + bài kiểm tra |\nPhiếu học tập: bảng 6 dòng (màng tế bào, nhân, tế bào chất, thành tế bào, lục lạp, không bào trung tâm lớn) × 2 cột (động vật / thực vật), đánh ✓ hoặc ✗, cột chức năng viết 1 câu.\nHình minh họa: hai tế bào cạnh nhau; tế bào động vật hình gần tròn, tế bào thực vật hình gần chữ nhật có thành dày, không bào lớn ở giữa, lục lạp xanh. HS quan sát và chỉ ra 3 điểm khác.\nCâu kiểm tra: (1) Thành phần nào chỉ có ở tế bào thực vật? Đáp án: thành tế bào, lục lạp, không bào trung tâm lớn. Lỗi thường gặp: cho rằng tế bào động vật không có màng. (2) Lục lạp có chức năng gì? Đáp án: nơi quang hợp. (3) Vì sao tế bào thực vật giữ được hình dạng ổn định? Đáp án: nhờ thành tế bào.\nThích ứng: HS cần hỗ trợ dùng thẻ tên bào quan để ghép; HS khá giải thích vì sao tế bào ở rễ cây thường không có lục lạp (GV kiểm tra trước khi dùng).\nKhông màn hình: in sơ đồ khổ A3 cho mỗi nhóm; dùng thẻ giấy bào quan để dán.\nGV cần kiểm tra: đối chiếu yêu cầu cần đạt với chương trình; [GV điền nguồn từ SGK đang dùng]; câu hỏi nâng cao về tế bào rễ.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đối chiếu yêu cầu cần đạt trong khung với văn bản chương trình môn học",
+    "Kiểm tra từng câu kiến thức và đáp án với SGK đang dùng; sửa chỗ sai trước khi in phiếu",
+    "Tìm mọi nguồn, số trang, số liệu trong bản nháp; nguồn nào không có thật thì xóa",
+    "Tổng số phút các pha khớp thời lượng tiết học; có phương án không màn hình"
+  ],
+  "safeguards": [
+    "Không dán thông tin học sinh cụ thể khi mô tả điều kiện lớp",
+    "Không dùng hình ảnh, trích đoạn có bản quyền khi chưa được phép; ưu tiên hình tự vẽ",
+    "GV và TTCM duyệt nội dung chuyên môn; AI không thay GV quyết định nội dung dạy"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

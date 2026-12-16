@@ -1,0 +1,357 @@
+---
+// Lab L10 – Exam Studio. Logic trong src/lib/labs/exam.ts (có unit test).
+import { LEVEL_NOTE, TEMPLATES } from '../../lib/labs/exam';
+---
+<section class="lab" id="lab-l10" aria-labelledby="l10-h">
+  <h2 id="l10-h">Thực hành</h2>
+  <p class="note" role="note"><strong>Chế độ ngoại tuyến – dữ liệu giả lập.</strong> Lab không dùng AI. Mẫu Toán 9 và Ngữ văn 11 do nhóm biên soạn tự soạn, không trích văn bản tác phẩm. Mọi đáp án phải được người soạn kiểm tra và bấm duyệt trước khi xuất đề.</p>
+
+  <ol class="hint">
+    <li>Nạp mẫu hoặc nhập thông tin đề, mục tiêu/yêu cầu cần đạt và các mức độ.</li>
+    <li>Nhập số câu và tổng điểm của từng ô; đọc phần kiểm tra và sửa lỗi.</li>
+    <li>Tạo đặc tả và câu hỏi khung, soạn đáp án, kiểm tra rồi bấm "Duyệt đáp án" từng câu.</li>
+    <li>Xuất đề Markdown hoặc LaTeX khi mọi đáp án đã duyệt.</li>
+  </ol>
+
+  <div class="toolbar">
+    <label for="l10-tpl" class="sr-only">Chọn mẫu</label>
+    <select id="l10-tpl" data-tpl>
+      {TEMPLATES.map((t) => <option value={t.id}>{t.name}</option>)}
+    </select>
+    <button class="btn" type="button" data-act="sample">Nạp dữ liệu mẫu</button>
+    <button class="btn secondary" type="button" data-act="reset">Làm lại từ đầu</button>
+  </div>
+
+  <form class="card" data-info novalidate>
+    <h3>Thông tin đề</h3>
+    <div class="field-row">
+      <div class="field"><label for="l10-title">Tên đề</label><input id="l10-title" name="title" type="text" /></div>
+      <div class="field"><label for="l10-subject">Môn</label><input id="l10-subject" name="subject" type="text" /></div>
+      <div class="field"><label for="l10-cap">Cấp học</label><select id="l10-cap" name="cap"><option value="">Chọn cấp</option><option>TH</option><option>THCS</option><option>THPT</option></select></div>
+      <div class="field"><label for="l10-grade">Lớp</label><input id="l10-grade" name="grade" type="text" size="4" /></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="l10-tq">Số câu của đề</label><input id="l10-tq" name="targetQuestions" type="text" inputmode="numeric" /></div>
+      <div class="field"><label for="l10-tp">Tổng điểm của đề</label><input id="l10-tp" name="targetPoints" type="text" inputmode="decimal" /></div>
+    </div>
+  </form>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Mục tiêu / yêu cầu cần đạt</h3>
+      <div data-objectives></div>
+      <button class="btn small secondary" type="button" data-act="add-obj">+ Thêm mục tiêu</button>
+    </div>
+    <div class="card">
+      <h3>Mức độ</h3>
+      <p class="hint">{LEVEL_NOTE}</p>
+      <div data-levels></div>
+      <button class="btn small secondary" type="button" data-act="add-level">+ Thêm mức</button>
+    </div>
+  </div>
+
+  <h3>Ma trận đề</h3>
+  <p class="hint">Mỗi ô: số câu và <strong>tổng điểm của ô</strong> (dùng dấu phẩy hoặc chấm cho số thập phân).</p>
+  <div class="table-wrap"><table data-matrix>
+    <caption class="sr-only">Ma trận số câu và điểm theo mục tiêu và mức độ</caption>
+    <thead></thead><tbody></tbody><tfoot></tfoot>
+  </table></div>
+  <div data-issues aria-live="polite"></div>
+
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="generate">Tạo đặc tả và câu hỏi khung</button>
+  </div>
+
+  <div data-spec hidden>
+    <h3>Bản đặc tả</h3>
+    <div class="table-wrap"><table data-spec-table>
+      <caption class="sr-only">Bản đặc tả đề</caption>
+      <thead></thead><tbody></tbody>
+    </table></div>
+    <h3>Câu hỏi khung và đáp án</h3>
+    <p class="hint" data-progress aria-live="polite"></p>
+    <div data-questions></div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="md" aria-disabled="true">Xuất đề Markdown</button>
+    <button class="btn secondary" type="button" data-act="tex" aria-disabled="true">Xuất LaTeX (tùy chọn)</button>
+  </div>
+  <div data-export-why aria-live="polite"></div>
+  <p data-status class="hint" aria-live="polite"></p>
+</section>
+
+<style>
+  /* Phần tử do script tạo không mang thuộc tính phạm vi của Astro: dùng :global dưới #lab-l10. */
+  #lab-l10 :global(.cell) { display: flex; flex-direction: column; gap: .2rem; min-width: 5.5rem; }
+  #lab-l10 :global(.cell label) { font-weight: 400; font-size: .82rem; }
+  #lab-l10 :global(.cell input) { width: 4.5rem; min-height: 2rem; padding: .2rem .35rem; }
+  #lab-l10 :global(.row-in) { display: flex; gap: .4rem; align-items: center; margin-bottom: .5rem; }
+  #lab-l10 :global(.row-in input) { flex: 1; min-width: 0; }
+  #lab-l10 :global(.q) { border: 1px solid var(--line); border-radius: 8px; padding: .7rem .9rem; margin: .7rem 0; background: var(--surface); }
+  #lab-l10 :global(.q h4) { margin: 0 0 .4rem; }
+  #lab-l10 :global(.q textarea) { min-height: 3.5rem; }
+</style>
+
+<script>
+  import {
+    STATUS_LABEL, TEMPLATES, approve, canExport, editQuestion, emptyMatrix, ensureShape, fmt, loadTemplate, newObjectiveId,
+    parseNum, specRows, syncQuestions, toLatex, toMarkdown, totals, unapprove, validate, type Matrix, type Question,
+  } from '../../lib/labs/exam';
+  import { load, update } from '../../lib/storage';
+
+  interface State { matrix: Matrix; questions: Question[]; generated: boolean }
+  const KEY = 'L10';
+  const root = document.querySelector<HTMLElement>('#lab-l10')!;
+  const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const fresh = (): State => ({ matrix: emptyMatrix(), questions: [], generated: false });
+  // JSON biến NaN thành null: khôi phục để kiểm tra vẫn báo "không phải là số".
+  const revive = (s: State): State => ({ ...s, matrix: ensureShape({ ...s.matrix, cells: s.matrix.cells.map((r) => r.map((c) => ({ count: c.count ?? NaN, points: c.points ?? NaN }))), targetQuestions: s.matrix.targetQuestions ?? NaN, targetPoints: s.matrix.targetPoints ?? NaN }) });
+  const saved = load().labs[KEY] as State | undefined;
+  let st: State = saved?.matrix ? revive(saved) : fresh();
+  const persist = () => update((s) => { s.labs[KEY] = st; });
+  const info = $<HTMLFormElement>('[data-info]');
+  const status = $('[data-status]');
+  const numStr = (x: number) => (Number.isFinite(x) ? String(x).replace('.', ',') : '');
+
+  function download(name: string, text: string, type: string) {
+    const blob = new Blob([text], { type });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  /** Dựng lại các ô nhập (chỉ khi đổi cấu trúc hoặc nạp mẫu), tránh mất tiêu điểm khi đang gõ. */
+  function renderStructure() {
+    const m = st.matrix;
+    (info.elements.namedItem('title') as HTMLInputElement).value = m.title;
+    (info.elements.namedItem('subject') as HTMLInputElement).value = m.subject;
+    (info.elements.namedItem('cap') as HTMLSelectElement).value = m.cap;
+    (info.elements.namedItem('grade') as HTMLInputElement).value = m.grade;
+    (info.elements.namedItem('targetQuestions') as HTMLInputElement).value = numStr(m.targetQuestions);
+    (info.elements.namedItem('targetPoints') as HTMLInputElement).value = numStr(m.targetPoints);
+
+    $('[data-objectives]').innerHTML = m.objectives.map((o, i) => `<div class="row-in">
+      <label class="sr-only" for="l10-obj-${i}">Mục tiêu ${i + 1}</label>
+      <span aria-hidden="true">${i + 1}.</span><input id="l10-obj-${i}" type="text" data-obj="${i}" value="${esc(o.text)}" placeholder="Yêu cầu cần đạt ${i + 1}">
+      <button class="btn small secondary" type="button" data-del-obj="${i}" aria-label="Xóa mục tiêu ${i + 1}">Xóa</button></div>`).join('');
+    $('[data-levels]').innerHTML = m.levels.map((l, j) => `<div class="row-in">
+      <label class="sr-only" for="l10-lv-${j}">Tên mức ${j + 1}</label>
+      <span aria-hidden="true">${j + 1}.</span><input id="l10-lv-${j}" type="text" data-level="${j}" value="${esc(l)}">
+      <button class="btn small secondary" type="button" data-del-level="${j}" aria-label="Xóa mức ${j + 1}">Xóa</button></div>`).join('');
+
+    $<HTMLTableSectionElement>('[data-matrix] thead').innerHTML = `<tr><th scope="col">Mục tiêu</th>${m.levels.map((l, j) => `<th scope="col" data-lv-head="${j}">${esc(l || `Mức ${j + 1}`)}</th>`).join('')}<th scope="col">Cộng</th></tr>`;
+    $<HTMLTableSectionElement>('[data-matrix] tbody').innerHTML = m.objectives.map((o, i) => `<tr><th scope="row" data-obj-head="${i}">${esc(o.text || `Mục tiêu ${i + 1}`)}</th>${m.levels.map((l, j) => {
+      const c = m.cells[i][j];
+      const name = `${o.text || `mục tiêu ${i + 1}`} – ${l || `mức ${j + 1}`}`;
+      return `<td><div class="cell">
+        <label for="l10-c-${i}-${j}">Số câu<span class="sr-only"> ${esc(name)}</span></label><input id="l10-c-${i}-${j}" type="text" inputmode="numeric" data-cell="${i},${j},count" value="${numStr(c.count)}">
+        <label for="l10-p-${i}-${j}">Điểm<span class="sr-only"> ${esc(name)}</span></label><input id="l10-p-${i}-${j}" type="text" inputmode="decimal" data-cell="${i},${j},points" value="${numStr(c.points)}">
+      </div></td>`;
+    }).join('')}<td data-row-total="${i}"></td></tr>`).join('');
+    renderChecks();
+  }
+
+  function renderChecks() {
+    const m = st.matrix;
+    const t = totals(m);
+    t.rows.forEach((r, i) => { const td = root.querySelector(`[data-row-total="${i}"]`); if (td) td.textContent = `${r.count} câu – ${fmt(r.points)} đ`; });
+    $<HTMLTableSectionElement>('[data-matrix] tfoot').innerHTML = `<tr><th scope="row">Cộng</th>${t.cols.map((c) => `<td>${c.count} câu – ${fmt(c.points)} đ</td>`).join('')}<td><strong>${t.count} câu – ${fmt(t.points)} đ</strong></td></tr>`;
+    m.levels.forEach((l, j) => { const th = root.querySelector(`[data-lv-head="${j}"]`); if (th) th.textContent = l || `Mức ${j + 1}`; });
+    m.objectives.forEach((o, i) => { const th = root.querySelector(`[data-obj-head="${i}"]`); if (th) th.textContent = o.text || `Mục tiêu ${i + 1}`; });
+
+    const issues = validate(m);
+    const errs = issues.filter((x) => x.severity === 'error');
+    const warns = issues.filter((x) => x.severity === 'warning');
+    $('[data-issues]').innerHTML = !issues.length
+      ? `<p class="ok-box">✓ Ma trận hợp lệ: ${t.count}/${m.targetQuestions} câu, ${fmt(t.points)}/${fmt(m.targetPoints)} điểm.</p>`
+      : `${errs.length ? `<div class="warn"><strong>✗ ${errs.length} lỗi cần sửa</strong><ul>${errs.map((x) => `<li>${esc(x.message)}</li>`).join('')}</ul></div>` : ''}
+         ${warns.length ? `<div class="note"><strong>⚠ ${warns.length} cảnh báo</strong><ul>${warns.map((x) => `<li>${esc(x.message)}</li>`).join('')}</ul></div>` : ''}`;
+
+    if (st.generated) {
+      st.questions = syncQuestions(m, st.questions);
+      renderSpec();
+    }
+    renderExport();
+  }
+
+  function renderSpec() {
+    const m = st.matrix;
+    $('[data-spec]').hidden = !st.generated;
+    if (!st.generated) return;
+    $<HTMLTableSectionElement>('[data-spec-table] thead').innerHTML = `<tr><th scope="col">Mục tiêu / yêu cầu cần đạt</th>${m.levels.map((l) => `<th scope="col">${esc(l)}</th>`).join('')}<th scope="col">Tổng câu</th><th scope="col">Tổng điểm</th><th scope="col">Tỷ lệ điểm</th></tr>`;
+    $<HTMLTableSectionElement>('[data-spec-table] tbody').innerHTML = specRows(m).map((r) => `<tr><th scope="row">${esc(r.objective || '—')}</th>${r.cells.map((c) => `<td>${c.count ? `${c.count} câu – ${fmt(c.points)} đ` : '—'}</td>`).join('')}<td>${r.count}</td><td>${fmt(r.points)}</td><td>${fmt(r.share * 100)}%</td></tr>`).join('');
+    renderQuestions();
+  }
+
+  function qHtml(q: Question, i: number) {
+    const ok = q.status === 'approved';
+    return `<div class="q" data-q="${i}">
+      <h4>Câu ${q.no} · ${esc(q.level)} · ${fmt(q.points)} điểm <span class="badge ${ok ? 'ok' : 'warn'}" data-q-badge>${ok ? '✓ ' : '⏳ '}${STATUS_LABEL[q.status]}</span></h4>
+      <p class="hint">Mục tiêu: ${esc(q.objective)}</p>
+      <div class="field"><label for="l10-stem-${i}">Nội dung câu hỏi</label><textarea id="l10-stem-${i}" data-q-field="stem" data-i="${i}" rows="2">${esc(q.stem)}</textarea></div>
+      <div class="field"><label for="l10-ans-${i}">Đáp án / hướng dẫn chấm</label><textarea id="l10-ans-${i}" data-q-field="answer" data-i="${i}" rows="2">${esc(q.answer)}</textarea></div>
+      <button class="btn small ${ok ? 'secondary' : ''}" type="button" data-approve="${i}">${ok ? 'Bỏ duyệt' : 'Duyệt đáp án'}</button>
+      <span class="hint" data-q-msg aria-live="polite"></span>
+    </div>`;
+  }
+
+  function renderQuestions() {
+    $('[data-questions]').innerHTML = st.questions.length ? st.questions.map(qHtml).join('') : '<p class="empty">Ma trận chưa có câu nào.</p>';
+    renderProgress();
+  }
+
+  function renderProgress() {
+    const n = st.questions.filter((q) => q.status === 'approved').length;
+    $('[data-progress]').textContent = `Đã duyệt ${n}/${st.questions.length} đáp án.`;
+  }
+
+  function renderExport() {
+    const c = canExport(st.matrix, st.questions);
+    root.querySelectorAll<HTMLButtonElement>('[data-act="md"], [data-act="tex"]').forEach((b) => b.setAttribute('aria-disabled', String(!c.ok)));
+    $('[data-export-why]').innerHTML = c.ok
+      ? '<p class="ok-box">✓ Mọi đáp án đã được duyệt; có thể xuất đề.</p>'
+      : `<p class="hint"><strong>Chưa xuất được:</strong> ${c.reasons.map(esc).join(' ')}</p>`;
+  }
+
+  info.addEventListener('input', (e) => {
+    const el = e.target as HTMLInputElement;
+    const m = st.matrix;
+    if (el.name === 'targetQuestions' || el.name === 'targetPoints') (m as any)[el.name] = parseNum(el.value);
+    else if (el.name in m) (m as any)[el.name] = el.value;
+    persist();
+    renderChecks();
+  });
+  info.addEventListener('change', (e) => {
+    const el = e.target as HTMLSelectElement;
+    if (el.name === 'cap') { st.matrix.cap = el.value; persist(); }
+  });
+
+  root.addEventListener('input', (e) => {
+    const el = e.target as HTMLInputElement | HTMLTextAreaElement;
+    if (el.dataset.obj) { st.matrix.objectives[Number(el.dataset.obj)].text = el.value; persist(); renderChecks(); return; }
+    if (el.dataset.level) { st.matrix.levels[Number(el.dataset.level)] = el.value; persist(); renderChecks(); return; }
+    if (el.dataset.cell) {
+      const [i, j, k] = el.dataset.cell.split(',');
+      st.matrix.cells[Number(i)][Number(j)][k as 'count' | 'points'] = parseNum(el.value);
+      el.setAttribute('aria-invalid', String(Number.isNaN(parseNum(el.value)) || parseNum(el.value) < 0));
+      persist();
+      renderChecks();
+      return;
+    }
+    if (el.dataset.qField) {
+      const i = Number(el.dataset.i);
+      const was = st.questions[i].status;
+      st.questions[i] = editQuestion(st.questions[i], { [el.dataset.qField]: el.value });
+      persist();
+      if (was === 'approved') {
+        const box = root.querySelector<HTMLElement>(`[data-q="${i}"]`)!;
+        box.querySelector('[data-q-badge]')!.className = 'badge warn';
+        box.querySelector('[data-q-badge]')!.textContent = `⏳ ${STATUS_LABEL.pending}`;
+        const b = box.querySelector<HTMLButtonElement>('[data-approve]')!;
+        b.textContent = 'Duyệt đáp án';
+        b.classList.remove('secondary');
+        box.querySelector('[data-q-msg]')!.textContent = 'Đã sửa nội dung: cần duyệt lại.';
+      }
+      renderProgress();
+      renderExport();
+    }
+  });
+
+  root.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const delObj = t.closest<HTMLElement>('[data-del-obj]');
+    if (delObj) {
+      const i = Number(delObj.dataset.delObj);
+      st.matrix.objectives.splice(i, 1);
+      st.matrix.cells.splice(i, 1);
+      persist(); renderStructure();
+      status.textContent = `Đã xóa mục tiêu ${i + 1}.`;
+      return;
+    }
+    const delLv = t.closest<HTMLElement>('[data-del-level]');
+    if (delLv) {
+      const j = Number(delLv.dataset.delLevel);
+      st.matrix.levels.splice(j, 1);
+      st.matrix.cells.forEach((row) => row.splice(j, 1));
+      persist(); renderStructure();
+      status.textContent = `Đã xóa mức ${j + 1}.`;
+      return;
+    }
+    const ap = t.closest<HTMLElement>('[data-approve]');
+    if (ap) {
+      const i = Number(ap.dataset.approve);
+      const q = st.questions[i];
+      const msg = root.querySelector<HTMLElement>(`[data-q="${i}"] [data-q-msg]`)!;
+      if (q.status === 'approved') {
+        st.questions[i] = unapprove(q);
+      } else {
+        const r = approve(q);
+        if (!r.ok) { msg.textContent = r.error; return; }
+        st.questions[i] = r.q;
+      }
+      persist();
+      const box = root.querySelector<HTMLElement>(`[data-q="${i}"]`)!;
+      box.outerHTML = qHtml(st.questions[i], i);
+      root.querySelector<HTMLElement>(`[data-q="${i}"] [data-approve]`)?.focus();
+      renderProgress();
+      renderExport();
+    }
+  });
+
+  const act = (name: string, fn: () => void) => $(`[data-act="${name}"]`).addEventListener('click', fn);
+  act('add-obj', () => {
+    st.matrix.objectives.push({ id: newObjectiveId(), text: '' });
+    st.matrix = ensureShape(st.matrix);
+    persist(); renderStructure();
+    root.querySelector<HTMLInputElement>(`#l10-obj-${st.matrix.objectives.length - 1}`)?.focus();
+  });
+  act('add-level', () => {
+    st.matrix.levels.push('');
+    st.matrix = ensureShape(st.matrix);
+    persist(); renderStructure();
+    root.querySelector<HTMLInputElement>(`#l10-lv-${st.matrix.levels.length - 1}`)?.focus();
+  });
+  act('generate', () => {
+    st.generated = true;
+    st.questions = syncQuestions(st.matrix, st.questions);
+    persist();
+    renderSpec();
+    renderExport();
+    status.textContent = `Đã tạo bản đặc tả và ${st.questions.length} câu hỏi khung. Đáp án ở trạng thái "Chờ người duyệt".`;
+  });
+  act('sample', () => {
+    const id = $<HTMLSelectElement>('[data-tpl]').value;
+    const t = loadTemplate(id);
+    if (!t) return;
+    st = { matrix: t.matrix, questions: t.questions, generated: true };
+    persist();
+    renderStructure();
+    status.textContent = `Đã nạp mẫu ${TEMPLATES.find((x) => x.id === id)!.name}. Đọc từng đáp án, kiểm tra rồi bấm "Duyệt đáp án".`;
+  });
+  act('reset', () => {
+    st = fresh();
+    persist();
+    renderStructure();
+    $('[data-spec]').hidden = true;
+    status.textContent = 'Đã xóa toàn bộ dữ liệu của lab.';
+  });
+  const exportAs = (kind: 'md' | 'tex') => {
+    const c = canExport(st.matrix, st.questions);
+    if (!c.ok) { status.textContent = `Chưa xuất được: ${c.reasons.join(' ')}`; return; }
+    const slug = (st.matrix.subject || 'de').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    if (kind === 'md') download(`de-${slug}-${st.matrix.grade || 'x'}.md`, toMarkdown(st.matrix, st.questions), 'text/markdown;charset=utf-8');
+    else download(`de-${slug}-${st.matrix.grade || 'x'}.tex`, toLatex(st.matrix, st.questions), 'application/x-tex;charset=utf-8');
+    status.textContent = kind === 'md' ? 'Đã xuất đề Markdown (bản đặc tả, đề, đáp án đã duyệt).' : 'Đã xuất LaTeX; biên dịch bằng XeLaTeX hoặc LuaLaTeX.';
+  };
+  act('md', () => exportAs('md'));
+  act('tex', () => exportAs('tex'));
+
+  renderStructure();
+  renderSpec();
+</script>

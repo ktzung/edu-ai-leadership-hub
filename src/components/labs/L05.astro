@@ -1,0 +1,294 @@
+---
+// Lab L05 – Làm sạch dữ liệu. Logic trong src/lib/labs/dataCleaner.ts (có unit test).
+import { u } from '../../lib/url';
+const sampleHref = u('downloads/datasets/hs-demo-loi.csv');
+---
+<section class="lab" id="lab-l05" aria-labelledby="l05-h">
+  <h2 id="l05-h">Thực hành</h2>
+  <p class="note" role="note"><strong>Chế độ ngoại tuyến – dữ liệu giả lập.</strong> Lab không dùng AI, không gửi dữ liệu đi đâu; tệp CSV chỉ được đọc trong trình duyệt. Chỉ dùng dữ liệu hư cấu, không dán dữ liệu học sinh thật.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Cách làm</h3>
+    <ol>
+      <li>Bấm <strong>Nạp dữ liệu mẫu</strong> (CSV HS_DEMO có lỗi cài sẵn), hoặc dán/chọn tệp CSV UTF-8 có cột <code>id, lop, ngay_cap_nhat, trang_thai, chuyen_can</code>.</li>
+      <li>Đọc danh sách lỗi. Lab chỉ đề xuất tự sửa <strong>khoảng trắng thừa (TRIM)</strong>; trùng mã, thiếu ô, ngày sai, chuyên cần ngoài 0–100 được đưa vào danh sách cần xác minh.</li>
+      <li>Nhập người xử lý, xem trước thay đổi, áp dụng. Có thể hoàn tác từng bước; bản gốc luôn giữ nguyên.</li>
+      <li>Xuất CSV đã sạch, CSV ngoại lệ và log thay đổi.</li>
+    </ol>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="sample">Nạp dữ liệu mẫu</button>
+    <button class="btn secondary" type="button" data-act="reset">Làm lại từ đầu</button>
+    <a class="btn secondary" href={sampleHref} download>Tải CSV mẫu</a>
+  </div>
+
+  <div class="card">
+    <div class="field">
+      <label for="l05-csv">Dán nội dung CSV <span class="hint">(dòng đầu là tiêu đề)</span></label>
+      <textarea id="l05-csv" rows="6" spellcheck="false" data-csv></textarea>
+    </div>
+    <div class="field-row">
+      <div class="field l05-filefield"><label for="l05-file">Hoặc chọn tệp CSV <span class="hint">(UTF-8, tối đa 1 MB)</span></label><input id="l05-file" class="l05-file" type="file" accept=".csv,text/csv" data-file /></div>
+      <div class="field"><button class="btn" type="button" data-act="parse">Đọc dữ liệu</button></div>
+    </div>
+    <div class="field">
+      <label for="l05-handler">Người xử lý <span class="hint">(bắt buộc khi áp dụng; ghi chức danh hoặc mã, ví dụ PHT_DEMO)</span></label>
+      <input id="l05-handler" type="text" maxlength="60" autocomplete="off" data-handler />
+    </div>
+    <div data-msg role="alert" aria-live="assertive"></div>
+  </div>
+
+  <p data-empty class="empty">Chưa có dữ liệu. Bấm "Nạp dữ liệu mẫu" hoặc dán CSV rồi bấm "Đọc dữ liệu".</p>
+
+  <div data-work hidden>
+    <h3>Tổng quan</h3>
+    <div class="grid" data-stats aria-live="polite"></div>
+
+    <h3>Lỗi phát hiện trên bản làm việc</h3>
+    <p class="hint">Ký hiệu ␣ là khoảng trắng thừa. "Tự sửa" chỉ áp dụng cho TRIM; mọi lỗi khác cần người xác minh.</p>
+    <div class="table-wrap"><table data-issues>
+      <thead><tr><th scope="col">Dòng</th><th scope="col">Mã</th><th scope="col">Cột</th><th scope="col">Loại lỗi</th><th scope="col">Giá trị</th><th scope="col">Xử lý</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+
+    <h3>Xem trước thay đổi (chưa ghi)</h3>
+    <fieldset class="card" data-preview>
+      <legend>Thay đổi đề xuất – bỏ chọn ô bạn không muốn sửa</legend>
+      <div data-fx></div>
+    </fieldset>
+    <div class="toolbar">
+      <button class="btn" type="button" data-act="apply">Áp dụng thay đổi đã chọn</button>
+      <button class="btn secondary" type="button" data-act="undo">Hoàn tác bước gần nhất</button>
+    </div>
+
+    <h3>So sánh bản gốc và bản làm việc</h3>
+    <div class="grid l05-pair">
+      <div class="card"><h4 style="margin-top:0">Bản gốc <span class="badge muted">chỉ đọc, không đổi</span></h4><div class="table-wrap"><table data-orig aria-label="Bản gốc"></table></div></div>
+      <div class="card"><h4 style="margin-top:0">Bản làm việc <span class="badge ok">sau các bước đã áp dụng</span></h4><div class="table-wrap"><table data-cur aria-label="Bản làm việc"></table></div></div>
+    </div>
+
+    <h3>Danh sách cần xác minh</h3>
+    <div data-ex></div>
+
+    <h3>Log thay đổi</h3>
+    <div class="table-wrap"><table data-log>
+      <thead><tr><th scope="col">Lúc</th><th scope="col">Người xử lý</th><th scope="col">Hành động</th><th scope="col">Bước</th><th scope="col">Dòng</th><th scope="col">Mã</th><th scope="col">Cột</th><th scope="col">Trước</th><th scope="col">Sau</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p data-log-empty class="hint">Chưa có thay đổi nào.</p>
+
+    <div class="toolbar">
+      <button class="btn" type="button" data-act="clean">Xuất CSV đã sạch</button>
+      <button class="btn secondary" type="button" data-act="exceptions">Xuất CSV ngoại lệ</button>
+      <button class="btn secondary" type="button" data-act="log">Xuất log thay đổi</button>
+    </div>
+  </div>
+  <p data-status class="hint" aria-live="polite"></p>
+</section>
+
+<style>
+  .l05-filefield { min-width: 0; }
+  .l05-file { max-width: 100%; width: 100%; }
+  .l05-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  .l05-pair table { font-size: .88rem; }
+  .l05-fx { display: flex; gap: .5rem; align-items: flex-start; font-weight: 400; margin: .3rem 0; }
+  [data-fx] code, [data-issues] code, [data-log] code { white-space: pre-wrap; }
+</style>
+
+<script>
+  import {
+    COLUMN_LABELS, ISSUE_LABELS, MAX_BYTES, SAMPLE_CSV, applyStep, cleanCsv, detectIssues, exceptions, exceptionsCsv, logCsv,
+    newSession, parseCsv, proposeFixes, showSpaces, undoStep, working, type AuditEntry, type Session, type Step, type Table,
+  } from '../../lib/labs/dataCleaner';
+  import { load, update } from '../../lib/storage';
+
+  interface Saved { source: string; steps: Step[]; audit: AuditEntry[]; handler: string }
+  const KEY = 'L05';
+  const root = document.querySelector<HTMLElement>('#lab-l05')!;
+  const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const csvBox = $<HTMLTextAreaElement>('[data-csv]');
+  const fileIn = $<HTMLInputElement>('[data-file]');
+  const handlerIn = $<HTMLInputElement>('[data-handler]');
+  const msg = $('[data-msg]');
+  const status = $('[data-status]');
+  const work = $('[data-work]');
+  const emptyBox = $('[data-empty]');
+
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const show = (v: string) => (v === '' ? '<span class="hint">(trống)</span>' : `<code>${esc(showSpaces(v))}</code>`);
+  const colName = (c: string) => esc(COLUMN_LABELS[c] ?? c);
+  const fmt = (iso: string) => new Date(iso).toLocaleString('vi-VN');
+
+  let source = '';
+  let session: Session | null = null;
+  const saved = load().labs[KEY] as Partial<Saved> | undefined;
+  handlerIn.value = typeof saved?.handler === 'string' ? saved.handler : '';
+  if (saved && typeof saved.source === 'string' && saved.source) {
+    const r = parseCsv(saved.source);
+    if (r.ok) {
+      source = saved.source;
+      session = { original: r.table, steps: Array.isArray(saved.steps) ? saved.steps : [], audit: Array.isArray(saved.audit) ? saved.audit : [] };
+      csvBox.value = source;
+    }
+  }
+
+  const persist = () =>
+    update((s) => {
+      s.labs[KEY] = { source: session ? source : '', steps: session?.steps ?? [], audit: session?.audit ?? [], handler: handlerIn.value } satisfies Saved;
+    });
+
+  function download(name: string, text: string) {
+    const blob = new Blob(['\uFEFF' + text], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  function tableHtml(t: Table, base?: Table) {
+    const issues = base ? detectIssues(t).filter((i) => !i.auto) : [];
+    const mark = new Map<string, string[]>();
+    issues.forEach((i) => mark.set(`${i.row}:${i.column}`, [...(mark.get(`${i.row}:${i.column}`) ?? []), ISSUE_LABELS[i.type]]));
+    const head = `<thead><tr><th scope="col">Dòng</th>${t.header.map((h) => `<th scope="col">${colName(h)}</th>`).join('')}</tr></thead>`;
+    const body = t.rows.map((r, i) => `<tr><th scope="row">${i + 2}</th>${r.map((v, c) => {
+      const changed = base && base.rows[i][c] !== v ? ' <span class="badge ok">✎ đã TRIM</span>' : '';
+      const m = mark.get(`${i}:${t.header[c]}`);
+      const warn = m ? ` <span class="badge warn">⚠ ${esc([...new Set(m)].join(', '))}</span>` : '';
+      return `<td>${show(v)}${changed}${warn}</td>`;
+    }).join('')}</tr>`).join('');
+    return head + `<tbody>${body}</tbody>`;
+  }
+
+  function render() {
+    work.hidden = !session;
+    emptyBox.hidden = !!session;
+    if (!session) return;
+    const cur = working(session);
+    const issues = detectIssues(cur);
+    const fixes = proposeFixes(cur);
+    const ex = exceptions(cur);
+    $('[data-stats]').innerHTML = `
+      <div class="card"><div class="stat">${cur.rows.length}</div><div>Dòng dữ liệu (giữ nguyên số dòng)</div></div>
+      <div class="card"><div class="stat">${fixes.length}</div><div>Ô còn khoảng trắng thừa (tự sửa được)</div></div>
+      <div class="card"><div class="stat">${ex.length}</div><div>Lỗi cần xác minh (không tự sửa)</div></div>
+      <div class="card"><div class="stat">${session.steps.length}</div><div>Bước đã áp dụng</div></div>`;
+    $('[data-issues] tbody').innerHTML = issues.length
+      ? issues.map((i) => `<tr><td>${i.line}</td><td>${esc(i.id) || '<span class="hint">(trống)</span>'}</td><td>${colName(i.column)}</td>
+          <td>${i.auto ? '<span class="badge ok">✎ Tự sửa</span>' : '<span class="badge warn">⚠ Cần xác minh</span>'} ${esc(ISSUE_LABELS[i.type])}</td>
+          <td>${show(i.value)}</td><td>${esc(i.message)} ${esc(i.action)}</td></tr>`).join('')
+      : '<tr><td colspan="6">Không còn lỗi nào.</td></tr>';
+    $('[data-fx]').innerHTML = fixes.length
+      ? fixes.map((f, k) => `<label class="l05-fx"><input type="checkbox" data-k="${k}" checked>
+          <span>Dòng ${f.row + 2}, ${colName(f.column)}: ${show(f.before)} → ${show(f.after)}</span></label>`).join('')
+      : '<p class="hint">Không còn thay đổi tự động nào. Các lỗi còn lại cần người xác minh.</p>';
+    $<HTMLButtonElement>('[data-act="apply"]').disabled = !fixes.length;
+    $<HTMLButtonElement>('[data-act="undo"]').disabled = !session.steps.length;
+    $('[data-orig]').innerHTML = tableHtml(session.original);
+    $('[data-cur]').innerHTML = tableHtml(cur, session.original);
+    $('[data-ex]').innerHTML = ex.length
+      ? `<div class="table-wrap"><table><thead><tr><th scope="col">Dòng</th><th scope="col">Mã</th><th scope="col">Vấn đề</th><th scope="col">Việc cần làm</th><th scope="col">Trạng thái</th></tr></thead><tbody>
+          ${ex.map((e) => `<tr><td>${e.line}</td><td>${esc(e.id) || '<span class="hint">(trống)</span>'}</td><td>${esc(e.message)}</td><td>${esc(e.action)}</td><td><span class="badge warn">⏳ Chờ xác minh</span></td></tr>`).join('')}
+        </tbody></table></div>`
+      : '<p class="ok-box">Không có mục nào cần xác minh.</p>';
+    $('[data-log] tbody').innerHTML = session.audit.map((a) => `<tr><td>${esc(fmt(a.at))}</td><td>${esc(a.by)}</td><td>${esc(a.action)}</td><td>${a.step}</td><td>${a.line}</td><td>${esc(a.id)}</td><td>${colName(a.column)}</td><td>${show(a.before)}</td><td>${show(a.after)}</td></tr>`).join('');
+    $('[data-log-empty]').hidden = session.audit.length > 0;
+  }
+
+  function loadSource(text: string, label: string) {
+    if (session?.steps.length && !confirm('Nạp dữ liệu mới sẽ bỏ các bước và log hiện tại. Tiếp tục?')) return;
+    const r = parseCsv(text);
+    if (!r.ok) {
+      msg.innerHTML = `<div class="warn"><strong>Chưa đọc được CSV.</strong> ${esc(r.error)}</div>`;
+      return;
+    }
+    source = text;
+    session = newSession(r.table);
+    csvBox.value = text;
+    msg.innerHTML = r.warnings.length ? `<div class="note"><strong>Đã đọc, có lưu ý:</strong><ul>${r.warnings.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div>` : '';
+    persist();
+    render();
+    const n = detectIssues(r.table).length;
+    status.textContent = `${label}: ${r.table.rows.length} dòng, phát hiện ${n} lỗi. Bản gốc được giữ nguyên ở bảng bên trái.`;
+  }
+
+  $('[data-act="sample"]').addEventListener('click', () => loadSource(SAMPLE_CSV, 'Đã nạp dữ liệu mẫu HS_DEMO'));
+  $('[data-act="parse"]').addEventListener('click', () => loadSource(csvBox.value, 'Đã đọc CSV'));
+  fileIn.addEventListener('change', () => {
+    const f = fileIn.files?.[0];
+    if (!f) return;
+    if (f.size > MAX_BYTES) {
+      msg.innerHTML = '<div class="warn"><strong>Tệp quá lớn.</strong> Lab giới hạn 1 MB.</div>';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => loadSource(String(reader.result ?? ''), `Đã đọc tệp ${f.name}`);
+    reader.onerror = () => (msg.innerHTML = '<div class="warn"><strong>Không đọc được tệp.</strong> Kiểm tra tệp là CSV UTF-8.</div>');
+    reader.readAsText(f, 'utf-8');
+  });
+  handlerIn.addEventListener('change', persist);
+
+  $('[data-act="apply"]').addEventListener('click', () => {
+    if (!session) return;
+    const fixes = proposeFixes(working(session));
+    const chosen = [...root.querySelectorAll<HTMLInputElement>('[data-fx] input[data-k]:checked')].map((el) => fixes[Number(el.dataset.k)]).filter(Boolean);
+    const r = applyStep(session, chosen, handlerIn.value, new Date().toISOString());
+    if (!r.ok) {
+      msg.innerHTML = `<div class="warn"><strong>Chưa áp dụng.</strong> ${esc(r.error)}</div>`;
+      if (!handlerIn.value.trim()) {
+        handlerIn.setAttribute('aria-invalid', 'true');
+        handlerIn.focus();
+      }
+      return;
+    }
+    handlerIn.removeAttribute('aria-invalid');
+    msg.innerHTML = '';
+    session = r.session;
+    persist();
+    render();
+    status.textContent = `Đã áp dụng bước ${session.steps.at(-1)!.no} (${chosen.length} ô). Bản gốc không đổi; có thể hoàn tác.`;
+  });
+  $('[data-act="undo"]').addEventListener('click', () => {
+    if (!session) return;
+    const r = undoStep(session, handlerIn.value, new Date().toISOString());
+    if (!r.ok) {
+      status.textContent = r.error;
+      return;
+    }
+    const no = session.steps.at(-1)!.no;
+    session = r.session;
+    persist();
+    render();
+    status.textContent = `Đã hoàn tác bước ${no}; log vẫn ghi lại cả lần áp dụng và lần hoàn tác.`;
+  });
+  $('[data-act="reset"]').addEventListener('click', () => {
+    session = null;
+    source = '';
+    csvBox.value = '';
+    fileIn.value = '';
+    msg.innerHTML = '';
+    persist();
+    render();
+    status.textContent = 'Đã xóa dữ liệu của lab. Người xử lý vẫn được giữ.';
+  });
+  $('[data-act="clean"]').addEventListener('click', () => {
+    if (!session) return;
+    download('hs-demo-da-sach.csv', cleanCsv(working(session)));
+    status.textContent = 'Đã xuất CSV đã sạch: giữ mọi dòng (kể cả trùng), ô trống vẫn trống, cột can_xac_minh đánh dấu dòng cần kiểm tra.';
+  });
+  $('[data-act="exceptions"]').addEventListener('click', () => {
+    if (!session) return;
+    const cur = working(session);
+    download('hs-demo-ngoai-le.csv', exceptionsCsv(cur, handlerIn.value));
+    status.textContent = `Đã xuất ${exceptions(cur).length} mục cần xác minh.`;
+  });
+  $('[data-act="log"]').addEventListener('click', () => {
+    if (!session) return;
+    download('hs-demo-log-thay-doi.csv', logCsv(session.audit));
+    status.textContent = `Đã xuất log ${session.audit.length} dòng (ai, lúc nào, dòng, trước/sau).`;
+  });
+  render();
+</script>

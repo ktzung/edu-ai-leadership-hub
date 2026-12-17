@@ -29,6 +29,20 @@ function classifySlide(sl: TrainerSlide, idx: number) {
 
 const prepared = slides.map((sl, i) => ({ sl, idx: i, kind: classifySlide(sl, i) }));
 const pad = (n: number) => String(n).padStart(2, '0');
+
+function splitItem(text: string): { lead?: string; body: string } {
+  const m = text.match(/^([^:]{2,52}):\s*(.+)$/);
+  if (m) return { lead: m[1].trim(), body: m[2].trim() };
+  return { body: text.trim() };
+}
+
+function splitPoints(raw: string): { lead?: string; body: string }[] {
+  return raw
+    .split(/\s*\|\s*|\s+·\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map(splitItem);
+}
 ---
 <!doctype html>
 <html lang="vi">
@@ -126,14 +140,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 1.1rem 1.4rem;
+        padding: 1.2rem 1.8rem;
       }
       .slide-frame {
-        width: min(94vw, 1260px);
-        min-height: min(72vh, 690px);
+        width: min(96vw, 1440px);
+        min-height: min(76vh, 740px);
         background: #ffffff;
         color: #0f172a;
-        border-radius: 16px;
+        border-radius: 18px;
         box-shadow: 0 28px 70px rgba(0, 0, 0, .52), 0 0 0 1px rgba(255, 255, 255, .08);
         display: flex;
         flex-direction: column;
@@ -152,7 +166,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       }
       .slide-body {
         flex: 1;
-        padding: 1.85rem 2.5rem 1.25rem;
+        padding: 2rem 3rem 1.5rem;
         display: flex;
         flex-direction: column;
         overflow-y: auto;
@@ -185,29 +199,52 @@ const pad = (n: number) => String(n).padStart(2, '0');
         line-height: 1.45;
       }
 
-      /* Cover layout */
+      /* Cover layout - 2-column balanced widescreen hero */
       .slide-frame.is-cover {
         background: linear-gradient(135deg, #0b1f3a 0%, #0f3b5c 52%, #0f766e 100%);
         color: #ffffff;
       }
-      .slide-frame.is-cover .slide-body { justify-content: center; padding: 2.8rem 3.4rem; }
+      .slide-frame.is-cover .slide-body { justify-content: center; padding: 3rem 3.8rem; }
+      .cover-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        gap: 2.5rem;
+        align-items: center;
+      }
       .slide-frame.is-cover .slide-kicker { color: #fbbf24; font-size: .88rem; letter-spacing: .12em; }
-      .slide-frame.is-cover .slide-h1 { color: #ffffff; font-size: clamp(1.8rem, 3.2vw, 2.8rem); max-width: 24ch; }
+      .slide-frame.is-cover .slide-h1 { color: #ffffff; font-size: clamp(1.85rem, 3vw, 2.75rem); margin-bottom: 1rem; }
       .slide-frame.is-cover .slide-takeaway {
         background: rgba(255, 255, 255, .1);
         border-left-color: #fbbf24;
         color: #e2e8f0;
-        max-width: 64ch;
+        margin-bottom: 0;
       }
-      .cover-list { display: grid; gap: .6rem; margin-top: .8rem; max-width: 68ch; }
+      .cover-list { display: grid; gap: .85rem; }
       .cover-item {
-        padding: .62rem 1rem;
-        border-radius: 10px;
+        display: flex;
+        align-items: flex-start;
+        gap: .75rem;
+        padding: .95rem 1.15rem;
+        border-radius: 12px;
         background: rgba(255, 255, 255, .12);
-        border: 1px solid rgba(255, 255, 255, .2);
+        border: 1px solid rgba(255, 255, 255, .22);
         color: #f8fafc;
         font-size: .98rem;
-        line-height: 1.45;
+        line-height: 1.55;
+      }
+      .cover-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: #fbbf24;
+        color: #0b1f3a;
+        font-size: .82rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: .1rem;
       }
       .slide-frame.is-cover .slide-foot {
         background: rgba(0, 0, 0, .22);
@@ -219,17 +256,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
       .ped-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: .95rem;
-        margin-bottom: .9rem;
+        gap: 1.2rem;
+        margin-bottom: 0;
       }
       .ped-card {
-        border-radius: 12px;
-        padding: 1rem 1.1rem;
+        border-radius: 14px;
+        padding: 1.15rem 1.3rem;
         display: flex;
         flex-direction: column;
-        gap: .45rem;
+        gap: .65rem;
         border: 1px solid #e2e8f0;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, .04);
+        box-shadow: 0 6px 18px rgba(15, 23, 42, .05);
       }
       .ped-card.c-concept { border-top: 4px solid #0d9488; background: #f0fdfa; }
       .ped-card.c-example { border-top: 4px solid #d97706; background: #fffbeb; }
@@ -237,76 +274,110 @@ const pad = (n: number) => String(n).padStart(2, '0');
       .ped-tag {
         display: inline-flex;
         align-items: center;
-        gap: .42rem;
-        font-size: .78rem;
+        gap: .48rem;
+        font-size: .82rem;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: .04em;
+        padding-bottom: .5rem;
+        border-bottom: 1px dashed rgba(15, 41, 74, .16);
       }
       .c-concept .ped-tag { color: #0f766e; }
       .c-example .ped-tag { color: #b45309; }
       .c-theory .ped-tag { color: #0f294a; }
       .ped-num {
-        width: 22px;
-        height: 22px;
+        width: 24px;
+        height: 24px;
         border-radius: 50%;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         color: #fff;
-        font-size: .74rem;
+        font-size: .76rem;
         font-weight: 800;
         flex-shrink: 0;
       }
       .c-concept .ped-num { background: #0d9488; }
       .c-example .ped-num { background: #d97706; }
       .c-theory .ped-num { background: #0f294a; }
-      .ped-text {
-        margin: 0;
-        font-size: clamp(.88rem, 1.05vw, .98rem);
-        line-height: 1.55;
-        color: #1e293b;
-      }
       .ped-bullets {
+        list-style: none;
         margin: 0;
-        padding-left: 1.15rem;
+        padding: 0;
         display: grid;
-        gap: .38rem;
-        font-size: clamp(.86rem, 1.02vw, .96rem);
-        line-height: 1.52;
+        gap: .62rem;
+        font-size: clamp(.88rem, 1.04vw, .98rem);
+        line-height: 1.56;
         color: #1e293b;
       }
-      .ped-bullets li::marker { color: #0f766e; font-weight: 700; }
-      .c-example .ped-bullets li::marker { color: #d97706; }
-      .c-theory .ped-bullets li::marker { color: #0f294a; }
+      .ped-bullets li {
+        position: relative;
+        padding-left: 1rem;
+      }
+      .ped-bullets li::before {
+        content: '▸';
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: #0d9488;
+        font-weight: 800;
+      }
+      .c-example .ped-bullets li::before { color: #d97706; }
+      .c-theory .ped-bullets li::before { color: #0f294a; }
+      .pt-lead {
+        display: block;
+        font-weight: 700;
+        color: #0f294a;
+        margin-bottom: .1rem;
+      }
 
-      /* Bullet list */
-      .sl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
+      /* Bullet cards grid for Practice / Summary slides */
+      .sl-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1rem;
+      }
       .sl-list li {
         display: flex;
-        align-items: flex-start;
-        gap: .7rem;
-        padding: .68rem .95rem;
+        flex-direction: column;
+        gap: .5rem;
+        padding: 1.1rem 1.25rem;
         background: #f8fafc;
-        border: 1px dashed #cbd5e1;
-        border-radius: 10px;
-        font-size: clamp(.94rem, 1.2vw, 1.05rem);
-        line-height: 1.5;
+        border: 1px solid #e2e8f0;
+        border-top: 3px solid #0d9488;
+        border-radius: 12px;
+        font-size: clamp(.94rem, 1.12vw, 1.04rem);
+        line-height: 1.58;
         color: #1e293b;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, .04);
+      }
+      .sl-item-head {
+        display: flex;
+        align-items: center;
+        gap: .6rem;
       }
       .sl-dot {
-        width: 24px;
-        height: 24px;
-        border-radius: 50%;
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
         background: #0f294a;
         color: #fbbf24;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        margin-top: .08rem;
-        font-size: .78rem;
+        font-size: .8rem;
         font-weight: 800;
+      }
+      .sl-item-title { font-weight: 700; color: #0f294a; font-size: 1rem; }
+      .sl-sublist {
+        margin: 0;
+        padding-left: 1.15rem;
+        display: grid;
+        gap: .35rem;
       }
 
       /* Table */
@@ -377,6 +448,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         .deck-main { padding: .85rem 1rem; }
         .slide-body { padding: 1.4rem 1.6rem 1.1rem; }
         .slide-foot { padding: .5rem 1.6rem; }
+        .cover-split { grid-template-columns: 1fr; gap: 1.4rem; }
         .ped-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .ped-grid .c-theory { grid-column: 1 / -1; }
       }
@@ -439,38 +511,77 @@ const pad = (n: number) => String(n).padStart(2, '0');
             >
               <div class="slide-accent-bar"></div>
               <div class="slide-body">
-                <div class="slide-kicker">{sl.kicker}</div>
-                <h1 class="slide-h1">{sl.title}</h1>
-                {sl.takeaway && sl.takeaway !== sl.title && (
-                  <div class="slide-takeaway">{sl.takeaway}</div>
-                )}
-
-                {kind === 'cover' && sl.bullets.length > 0 && (
-                  <div class="cover-list">
-                    {sl.bullets.map((b) => <div class="cover-item">{b}</div>)}
+                {kind === 'cover' ? (
+                  <div class="cover-split">
+                    <div>
+                      <div class="slide-kicker">{sl.kicker}</div>
+                      <h1 class="slide-h1">{sl.title}</h1>
+                      {sl.takeaway && sl.takeaway !== sl.title && (
+                        <div class="slide-takeaway">{sl.takeaway}</div>
+                      )}
+                    </div>
+                    {sl.bullets.length > 0 && (
+                      <div class="cover-list">
+                        {sl.bullets.map((b, bi) => {
+                          const sp = splitItem(b);
+                          return (
+                            <div class="cover-item">
+                              <span class="cover-num">{pad(bi + 1)}</span>
+                              <div>
+                                {sp.lead && <strong style="display:block; color:#fde68a; margin-bottom:.15rem">{sp.lead}</strong>}
+                                <span>{sp.body}</span>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
+                ) : (
+                  <>
+                    <div class="slide-kicker">{sl.kicker}</div>
+                    <h1 class="slide-h1">{sl.title}</h1>
+                    {sl.takeaway && sl.takeaway !== sl.title && (
+                      <div class="slide-takeaway">{sl.takeaway}</div>
+                    )}
+                  </>
                 )}
 
                 {kind === 'pedagogy' && sl.pedagogy && (
-                  <div style="display:flex; flex-direction:column; flex:1; justify-content:space-between; gap:.65rem">
+                  <div style="display:flex; flex-direction:column; flex:1; justify-content:space-between; gap:.9rem">
                     {sl.visual && <SlideVisual id={sl.visual} />}
-                    <div class="ped-grid" style="margin-bottom:0">
+                    <div class="ped-grid">
                       <div class="ped-card c-concept">
                         <div class="ped-tag"><span class="ped-num">1</span> Khái niệm / Thuật ngữ</div>
                         <ul class="ped-bullets">
-                          {sl.pedagogy.concept.split(' | ').map((pt) => <li>{pt}</li>)}
+                          {splitPoints(sl.pedagogy.concept).map((pt) => (
+                            <li>
+                              {pt.lead && <span class="pt-lead">{pt.lead}:</span>}
+                              <span>{pt.body}</span>
+                            </li>
+                          ))}
                         </ul>
                       </div>
                       <div class="ped-card c-example">
                         <div class="ped-tag"><span class="ped-num">2</span> Ví dụ thực tế tại trường</div>
                         <ul class="ped-bullets">
-                          {sl.pedagogy.example.split(' | ').map((pt) => <li>{pt}</li>)}
+                          {splitPoints(sl.pedagogy.example).map((pt) => (
+                            <li>
+                              {pt.lead && <span class="pt-lead">{pt.lead}:</span>}
+                              <span>{pt.body}</span>
+                            </li>
+                          ))}
                         </ul>
                       </div>
                       <div class="ped-card c-theory">
                         <div class="ped-tag"><span class="ped-num">3</span> Ý nghĩa &amp; Cách áp dụng</div>
                         <ul class="ped-bullets">
-                          {sl.pedagogy.theory.split(' | ').map((pt) => <li>{pt}</li>)}
+                          {splitPoints(sl.pedagogy.theory).map((pt) => (
+                            <li>
+                              {pt.lead && <span class="pt-lead">{pt.lead}:</span>}
+                              <span>{pt.body}</span>
+                            </li>
+                          ))}
                         </ul>
                       </div>
                     </div>
@@ -480,8 +591,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 {kind === 'table' && sl.table && (
                   <div>
                     {sl.bullets.length > 0 && (
-                      <ul class="sl-list" style="margin-bottom:.75rem">
-                        {sl.bullets.map((b, bi) => <li><span class="sl-dot">{bi + 1}</span><span>{b}</span></li>)}
+                      <ul class="sl-list" style="margin-bottom:.9rem">
+                        {sl.bullets.map((b, bi) => {
+                          const sp = splitItem(b);
+                          return (
+                            <li>
+                              <div class="sl-item-head">
+                                <span class="sl-dot">{pad(bi + 1)}</span>
+                                {sp.lead && <span class="sl-item-title">{sp.lead}</span>}
+                              </div>
+                              <div>{sp.body}</div>
+                            </li>
+                          );
+                        })}
                       </ul>
                     )}
                     <div class="sl-table-wrap">
@@ -495,7 +617,25 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
                 {kind === 'bullets' && sl.bullets.length > 0 && (
                   <ul class="sl-list">
-                    {sl.bullets.map((b, bi) => <li><span class="sl-dot">{bi + 1}</span><span>{b}</span></li>)}
+                    {sl.bullets.map((b, bi) => {
+                      const sp = splitItem(b);
+                      const subs = sp.body.split(/\s+·\s+/).map((s) => s.trim()).filter(Boolean);
+                      return (
+                        <li>
+                          <div class="sl-item-head">
+                            <span class="sl-dot">{pad(bi + 1)}</span>
+                            <span class="sl-item-title">{sp.lead ?? `Nội dung ${bi + 1}`}</span>
+                          </div>
+                          {subs.length > 1 ? (
+                            <ul class="sl-sublist">
+                              {subs.map((sub) => <li>{sub}</li>)}
+                            </ul>
+                          ) : (
+                            <div>{sp.body}</div>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 )}
               </div>

@@ -1,0 +1,711 @@
+---
+// Lab L16 – EduAttendance (D1.03): Điểm danh giáo viên đa cơ sở, lịch ca, nghỉ phép, bảng công (SP6).
+// Logic thuần TypeScript trong src/lib/labs/attendance.ts (có unit test Vitest).
+---
+<section class="lab" id="lab-l16" aria-labelledby="l16-h">
+  <h2 id="l16-h">Thực hành – EduAttendance (D1.03)</h2>
+  <p class="note" role="note">
+    <strong>Chế độ ngoại tuyến – dữ liệu giả lập (DEMO).</strong>
+    Toàn bộ 4 cơ sở (<code>CS1</code>–<code>CS4</code>) và 16 nhân sự (<code>NV_DEMO_01</code>–<code>NV_DEMO_16</code>) là dữ liệu mẫu, lưu cục bộ trên trình duyệt (<code>edu-ai-hub:lab-L16</code>), không gửi ra ngoài.
+    <strong>Chính sách bắt buộc:</strong> Bảng công chỉ phục vụ đối soát, <u>không tự động khấu trừ lương</u>.
+  </p>
+
+  <!-- Thanh điều khiển Vai trò, Cơ sở (TC07), Khóa kỳ (TC06) và Reset DEMO -->
+  <div class="card">
+    <h3>1. Phân quyền vai trò, phạm vi cơ sở &amp; trạng thái kỳ công</h3>
+    <div class="field-row">
+      <div class="field">
+        <label for="l16-role">Vai trò đang đăng nhập</label>
+        <select id="l16-role" data-role>
+          <option value="HIEU_TRUONG">Hiệu trưởng (toàn trường, duyệt &amp; điều chỉnh sau khóa)</option>
+          <option value="QUAN_LY_CO_SO">Quản lý cơ sở (chỉ 1 cơ sở được giao – TC07)</option>
+          <option value="NHAN_SU">Nhân sự (tổng hợp, khóa kỳ, điều chỉnh có log)</option>
+          <option value="GIAO_VIEN">Giáo viên (chỉ xem &amp; tự điểm danh QR)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="l16-campus" data-campus-label>Phạm vi cơ sở</label>
+        <select id="l16-campus" data-campus>
+          <option value="ALL">Tất cả 4 cơ sở (CS1–CS4)</option>
+          <option value="CS1">CS1 – Điểm trường Trung tâm</option>
+          <option value="CS2">CS2 – Điểm trường Phía Bắc</option>
+          <option value="CS3">CS3 – Điểm trường Phía Nam</option>
+          <option value="CS4">CS4 – Điểm trường Mở rộng</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="l16-status-filter">Lọc trạng thái</label>
+        <select id="l16-status-filter" data-status-filter>
+          <option value="ALL">Tất cả trạng thái</option>
+          <option value="CO_MAT">Có mặt đúng giờ</option>
+          <option value="DI_MUON">Đi muộn</option>
+          <option value="VE_SOM">Về sớm</option>
+          <option value="THIEU_LUOT">Thiếu lượt (chưa tính giờ)</option>
+          <option value="VANG_DA_XAC_MINH">Vắng đã xác minh</option>
+          <option value="CHUA_DIEM_DANH">Chưa điểm danh</option>
+        </select>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="btn" type="button" data-act="toggle-lock">Khóa bảng công kỳ này</button>
+      <button class="btn secondary" type="button" data-act="test-cross-campus">Thử quyền chéo CS (TC07)</button>
+      <button class="btn secondary" type="button" data-act="reset-demo">Khôi phục dữ liệu DEMO</button>
+    </div>
+    <p class="hint" data-rbac-banner aria-live="polite"></p>
+    <div data-global-alert role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Tổng hợp KPI có mẫu số rõ ràng -->
+  <h3>2. Chỉ số KPI điểm danh (tính trực tiếp từ bảng dữ liệu)</h3>
+  <div class="grid" data-kpi aria-live="polite"></div>
+  <p class="hint" data-salary-notice></p>
+
+  <!-- Bảng điểm danh hôm nay -->
+  <h3>3. Bảng điểm danh hôm nay (15/10/2026 – DEMO)</h3>
+  <p class="hint">
+    Quy tắc: <code>Phút muộn = max(0, giờ vào − giờ bắt đầu − 5p dung sai)</code>; ca qua ngày 22:00–06:00 cộng 24 giờ (TC03);
+    thiếu lượt hiển thị <strong>Chưa tính giờ</strong> (không phải 0); nghỉ nửa ngày tính <strong>0,5 công</strong> (TC04).
+  </p>
+  <div class="table-wrap">
+    <table data-attendance-table>
+      <thead>
+        <tr>
+          <th scope="col">Mã &amp; Họ tên</th>
+          <th scope="col">Cơ sở / Ca</th>
+          <th scope="col">Vào / Ra</th>
+          <th scope="col">Muộn / Sớm</th>
+          <th scope="col">Giờ / Công</th>
+          <th scope="col">Trạng thái</th>
+          <th scope="col">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="empty" data-empty hidden>Không có bản ghi nào trong phạm vi cơ sở hoặc bộ lọc hiện tại. Tỷ lệ KPI hiển thị "Không áp dụng".</p>
+
+  <!-- Điều chỉnh có thẩm quyền & Nhật ký kiểm toán (TC06) -->
+  <div class="card" style="margin-top:1.2rem">
+    <h3>4. Điều chỉnh bảng công có nhật ký kiểm toán (TC06)</h3>
+    <p class="hint">
+      Khi kỳ công <strong>đã khóa</strong>, mọi nút sửa trực tiếp trên bảng sẽ bị chặn; chỉ <strong>Hiệu trưởng</strong> hoặc <strong>Nhân sự</strong>
+      mới được thực hiện điều chỉnh tại biểu mẫu này kèm lý do bắt buộc và sinh bản ghi nhật ký bất biến.
+    </p>
+    <form data-adjust-form novalidate>
+      <div class="field-row">
+        <div class="field">
+          <label for="l16-adj-record">Chọn bản ghi nhân sự</label>
+          <select id="l16-adj-record" name="recordId" required></select>
+        </div>
+        <div class="field">
+          <label for="l16-adj-shift">Ca làm việc</label>
+          <select id="l16-adj-shift" name="shiftCode">
+            <option value="CA_SANG">Ca sáng (07:00–11:30)</option>
+            <option value="CA_CHIEU">Ca chiều (13:00–17:30)</option>
+            <option value="CA_DOI">Ca đôi (07:00–17:30)</option>
+            <option value="CA_QUA_NGAY">Ca qua ngày (22:00–06:00)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="l16-adj-in">Giờ vào <span class="hint">(HH:mm hoặc trống)</span></label>
+          <input id="l16-adj-in" name="checkIn" type="text" placeholder="07:00" />
+        </div>
+        <div class="field">
+          <label for="l16-adj-out">Giờ ra <span class="hint">(HH:mm hoặc trống)</span></label>
+          <input id="l16-adj-out" name="checkOut" type="text" placeholder="11:30" />
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="l16-adj-leave">Nghỉ phép</label>
+          <select id="l16-adj-leave" name="leaveType">
+            <option value="NONE">Không nghỉ phép</option>
+            <option value="HALF_DAY">Nghỉ nửa ngày (0,5 công – TC04)</option>
+            <option value="FULL_DAY">Nghỉ cả ngày (Vắng đã xác minh)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="l16-adj-reason">Lý do điều chỉnh <span class="hint">(bắt buộc ≥ 5 ký tự)</span></label>
+          <input id="l16-adj-reason" name="reason" type="text" placeholder="VD: Xác minh quên chấm ra theo sổ trực cơ sở" />
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" type="submit">Lưu điều chỉnh có log</button>
+        <button class="btn secondary" type="button" data-act="test-direct-edit">Thử sửa trực tiếp khi khóa kỳ (TC06)</button>
+      </div>
+      <div data-adjust-feedback role="alert" aria-live="assertive"></div>
+    </form>
+
+    <h4>Nhật ký điều chỉnh bất biến (Audit Log)</h4>
+    <div class="table-wrap">
+      <table data-audit-table>
+        <thead>
+          <tr>
+            <th scope="col">Thời gian</th>
+            <th scope="col">Người thực hiện</th>
+            <th scope="col">Mã NS / CS</th>
+            <th scope="col">Trước → Sau</th>
+            <th scope="col">Kỳ khóa</th>
+            <th scope="col">Lý do</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="hint" data-audit-empty>Chưa có bản ghi điều chỉnh nào.</p>
+  </div>
+
+  <!-- Kiểm thử QR động (TC02) & Nhập danh sách kiểm tra trùng mã (TC01) -->
+  <div class="grid" style="margin-top:1.2rem">
+    <div class="card">
+      <h3>5. Kiểm thử mã QR động (TC02)</h3>
+      <p class="hint">Tạo mã QR động hiệu lực 60 giây theo cơ sở và kiểm chứng kịch bản hợp lệ so với QR đã hết hạn.</p>
+      <div class="toolbar">
+        <button class="btn small" type="button" data-act="qr-gen">Tạo mã QR động mới</button>
+        <button class="btn small secondary" type="button" data-act="qr-verify-ok">Quét ngay (hợp lệ)</button>
+        <button class="btn small secondary" type="button" data-act="qr-verify-expired">Quét sau 90 giây (hết hạn)</button>
+      </div>
+      <p class="hint" data-qr-info></p>
+      <div data-qr-result role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="card">
+      <h3>6. Kiểm tra nhập danh sách – trùng mã (TC01)</h3>
+      <p class="hint">Định dạng mỗi dòng: <code>MaNS,HoTen,CoSo,MaCa</code>. Hệ thống preview lỗi theo dòng/cột trước khi cho phép nhập.</p>
+      <div class="field">
+        <label for="l16-import-text">Dữ liệu nhập thử (CSV)</label>
+        <textarea id="l16-import-text" data-import-text rows="4">NV_DEMO_01,Nguyễn Trùng Mã (DEMO),CS1,CA_SANG
+NV_DEMO_17,Phan Văn Mới (DEMO),CS2,CA_SANG
+NV_DEMO_17,Trùng Trong Tệp (DEMO),CS2,CA_CHIEU</textarea>
+      </div>
+      <div class="toolbar">
+        <button class="btn small" type="button" data-act="import-check">Kiểm tra &amp; Preview lỗi</button>
+        <button class="btn small secondary" type="button" data-act="import-sample-ok">Nạp mẫu hợp lệ (NV_DEMO_17)</button>
+      </div>
+      <div data-import-result role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Xuất báo cáo SP6 -->
+  <div class="card" style="margin-top:1.2rem">
+    <h3>7. Xuất bảng công &amp; báo cáo đối soát (SP6)</h3>
+    <p class="hint">Xuất đúng phạm vi cơ sở và bộ lọc hiện tại, hỗ trợ tiếng Việt UTF-8, ghi rõ mẫu số và không tự khấu trừ lương.</p>
+    <div class="toolbar">
+      <button class="btn" type="button" data-act="export-csv">Xuất CSV bảng công</button>
+      <button class="btn secondary" type="button" data-act="export-md">Xem &amp; tải Markdown (SP6)</button>
+    </div>
+    <label for="l16-export-preview" class="sr-only">Xem trước báo cáo Markdown SP6</label>
+    <textarea id="l16-export-preview" data-export-preview hidden rows="10" readonly></textarea>
+    <p class="hint" data-export-status aria-live="polite"></p>
+  </div>
+</section>
+
+<script>
+  import {
+    DEMO_CAMPUSES,
+    LEAVE_LABELS,
+    ROLE_LABELS,
+    SALARY_POLICY_NOTICE,
+    SHIFTS,
+    STATUS_LABELS,
+    adjustAttendance,
+    computeAttendanceKpi,
+    createDemoAttendanceState,
+    createDynamicQrToken,
+    exportAttendanceMarkdown,
+    exportTimesheetCsv,
+    filterByCampusPermission,
+    formatRate,
+    validateStaffImport,
+    verifyDynamicQr,
+    type AttendanceActor,
+    type AttendanceLabState,
+    type AttendanceRole,
+    type AttendanceStatus,
+    type CampusId,
+    type DynamicQrToken,
+    type LeaveType,
+    type ShiftCode,
+    type StaffImportRow,
+  } from '../../lib/labs/attendance';
+
+  const STORAGE_KEY = 'edu-ai-hub:lab-L16';
+  const root = document.querySelector<HTMLElement>('#lab-l16')!;
+
+  const roleSelect = root.querySelector<HTMLSelectElement>('[data-role]')!;
+  const campusSelect = root.querySelector<HTMLSelectElement>('[data-campus]')!;
+  const campusLabel = root.querySelector<HTMLElement>('[data-campus-label]')!;
+  const statusFilter = root.querySelector<HTMLSelectElement>('[data-status-filter]')!;
+  const rbacBanner = root.querySelector<HTMLElement>('[data-rbac-banner]')!;
+  const globalAlert = root.querySelector<HTMLElement>('[data-global-alert]')!;
+  const lockBtn = root.querySelector<HTMLButtonElement>('[data-act="toggle-lock"]')!;
+
+  const kpiBox = root.querySelector<HTMLElement>('[data-kpi]')!;
+  const salaryNotice = root.querySelector<HTMLElement>('[data-salary-notice]')!;
+  const tbody = root.querySelector<HTMLTableSectionElement>('[data-attendance-table] tbody')!;
+  const emptyBox = root.querySelector<HTMLElement>('[data-empty]')!;
+
+  const adjustForm = root.querySelector<HTMLFormElement>('[data-adjust-form]')!;
+  const adjRecordSelect = root.querySelector<HTMLSelectElement>('#l16-adj-record')!;
+  const adjShiftSelect = root.querySelector<HTMLSelectElement>('#l16-adj-shift')!;
+  const adjInInput = root.querySelector<HTMLInputElement>('#l16-adj-in')!;
+  const adjOutInput = root.querySelector<HTMLInputElement>('#l16-adj-out')!;
+  const adjLeaveSelect = root.querySelector<HTMLSelectElement>('#l16-adj-leave')!;
+  const adjReasonInput = root.querySelector<HTMLInputElement>('#l16-adj-reason')!;
+  const adjustFeedback = root.querySelector<HTMLElement>('[data-adjust-feedback]')!;
+
+  const auditTbody = root.querySelector<HTMLTableSectionElement>('[data-audit-table] tbody')!;
+  const auditEmpty = root.querySelector<HTMLElement>('[data-audit-empty]')!;
+
+  const qrInfo = root.querySelector<HTMLElement>('[data-qr-info]')!;
+  const qrResult = root.querySelector<HTMLElement>('[data-qr-result]')!;
+
+  const importTextarea = root.querySelector<HTMLTextAreaElement>('[data-import-text]')!;
+  const importResult = root.querySelector<HTMLElement>('[data-import-result]')!;
+
+  const exportPreview = root.querySelector<HTMLTextAreaElement>('[data-export-preview]')!;
+  const exportStatus = root.querySelector<HTMLElement>('[data-export-status]')!;
+
+  const esc = (s: string) =>
+    s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  function loadState(): AttendanceLabState {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return createDemoAttendanceState();
+      const parsed = JSON.parse(raw) as AttendanceLabState;
+      if (parsed && Array.isArray(parsed.records) && Array.isArray(parsed.auditLogs)) {
+        return parsed;
+      }
+    } catch {
+      // Fallback to demo state if localStorage is unavailable or corrupted
+    }
+    return createDemoAttendanceState();
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore storage quota errors in restricted browsing modes
+    }
+  }
+
+  let state: AttendanceLabState = loadState();
+  let activeQr: DynamicQrToken = createDynamicQrToken('CS1', Date.now(), 60);
+
+  function currentRole(): AttendanceRole {
+    return roleSelect.value as AttendanceRole;
+  }
+
+  function currentCampusSelection(): CampusId | 'ALL' {
+    return campusSelect.value as CampusId | 'ALL';
+  }
+
+  function currentActor(): AttendanceActor {
+    const role = currentRole();
+    const campus = currentCampusSelection();
+    return {
+      name: `${ROLE_LABELS[role]} (DEMO)`,
+      role,
+      campusId: campus === 'ALL' ? 'CS1' : campus,
+      staffCode: role === 'GIAO_VIEN' ? 'NV_DEMO_01' : undefined,
+    };
+  }
+
+  function syncCampusOptionsForRole() {
+    const role = currentRole();
+    const allOption = campusSelect.querySelector<HTMLOptionElement>('option[value="ALL"]');
+    if (role === 'QUAN_LY_CO_SO' || role === 'GIAO_VIEN') {
+      if (allOption) allOption.disabled = true;
+      if (campusSelect.value === 'ALL') campusSelect.value = 'CS1';
+      campusLabel.textContent =
+        role === 'QUAN_LY_CO_SO'
+          ? 'Cơ sở được phân công (TC07 – khóa phạm vi)'
+          : 'Cơ sở công tác của giáo viên';
+    } else {
+      if (allOption) allOption.disabled = false;
+      campusLabel.textContent = 'Bộ lọc cơ sở';
+    }
+  }
+
+  function getPermittedRecords() {
+    const role = currentRole();
+    const campus = currentCampusSelection();
+    const base = filterByCampusPermission(
+      state.records,
+      role,
+      campus,
+      role === 'GIAO_VIEN' ? 'NV_DEMO_01' : undefined,
+    );
+    const st = statusFilter.value as AttendanceStatus | 'ALL';
+    return st === 'ALL' ? base : base.filter((r) => r.status === st);
+  }
+
+  function statusBadge(status: AttendanceStatus): string {
+    const cls =
+      status === 'CO_MAT'
+        ? 'ok'
+        : status === 'DI_MUON' || status === 'VE_SOM' || status === 'THIEU_LUOT'
+          ? 'warn'
+          : 'muted';
+    return `<span class="badge ${cls}">${esc(STATUS_LABELS[status])}</span>`;
+  }
+
+  function populateAdjustForm(recordId?: string) {
+    const permitted = filterByCampusPermission(
+      state.records,
+      currentRole(),
+      currentCampusSelection(),
+      currentRole() === 'GIAO_VIEN' ? 'NV_DEMO_01' : undefined,
+    );
+    const prev = recordId ?? adjRecordSelect.value;
+    adjRecordSelect.innerHTML = permitted
+      .map(
+        (r) =>
+          `<option value="${esc(r.id)}">${esc(r.staffCode)} – ${esc(r.fullName)} (${esc(r.campusId)})</option>`,
+      )
+      .join('');
+    if (permitted.length === 0) {
+      adjInInput.value = '';
+      adjOutInput.value = '';
+      return;
+    }
+    const selected = permitted.find((r) => r.id === prev) ?? permitted[0];
+    adjRecordSelect.value = selected.id;
+    adjShiftSelect.value = selected.shiftCode;
+    adjInInput.value = selected.checkIn ?? '';
+    adjOutInput.value = selected.checkOut ?? '';
+    adjLeaveSelect.value = selected.leaveType;
+  }
+
+  function renderQrInfo() {
+    const exp = new Date(activeQr.expiresAtMs).toLocaleTimeString('vi-VN');
+    qrInfo.textContent = `Mã đang hiển thị: ${activeQr.tokenId} | Cơ sở: ${activeQr.campusId} | Hết hạn lúc: ${exp} | Chữ ký: ${activeQr.signature}`;
+  }
+
+  function render() {
+    syncCampusOptionsForRole();
+    const role = currentRole();
+    const campus = currentCampusSelection();
+    const rows = getPermittedRecords();
+    const kpi = computeAttendanceKpi(rows);
+
+    // RBAC & Lock banner
+    const lockText = state.isPeriodLocked
+      ? 'ĐÃ KHÓA KỲ CÔNG (chặn sửa trực tiếp – TC06)'
+      : 'Đang mở kỳ công';
+    rbacBanner.innerHTML = `Vai trò: <strong>${esc(ROLE_LABELS[role])}</strong> · Phạm vi: <strong>${campus === 'ALL' ? 'Toàn trường (4 cơ sở)' : esc(campus)}</strong> · Trạng thái kỳ: <strong>${lockText}</strong>`;
+
+    lockBtn.textContent = state.isPeriodLocked ? 'Mở khóa bảng công' : 'Khóa bảng công kỳ này';
+    lockBtn.disabled = role !== 'HIEU_TRUONG' && role !== 'NHAN_SU';
+
+    // KPI cards
+    kpiBox.innerHTML = `
+      <div class="card"><div class="stat">${kpi.presentTotal}/${kpi.totalScheduled}</div><div><strong>Tỷ lệ có mặt:</strong> ${esc(formatRate(kpi.attendanceRate))} <span class="hint">(mẫu số: ${kpi.totalScheduled} ca theo lịch)</span></div></div>
+      <div class="card"><div class="stat">${kpi.coMat}/${kpi.presentTotal}</div><div><strong>Tỷ lệ đúng giờ:</strong> ${esc(formatRate(kpi.onTimeRate))} <span class="hint">(mẫu số: ${kpi.presentTotal} ca có mặt)</span></div></div>
+      <div class="card"><div class="stat">${kpi.diMuon} / ${kpi.veSom}</div><div>Đi muộn / Về sớm <span class="hint">(tách biệt với có mặt đúng giờ)</span></div></div>
+      <div class="card"><div class="stat">${kpi.thieuLuot}</div><div>Thiếu lượt <span class="hint">(chưa tính giờ – không gán 0)</span></div></div>
+      <div class="card"><div class="stat">${kpi.vangDaXacMinh} / ${kpi.chuaDiemDanh}</div><div>Vắng đã xác minh / Chưa điểm danh <span class="hint">(không gộp)</span></div></div>
+      <div class="card"><div class="stat">${kpi.totalWorkUnits} công</div><div>Tổng công (${kpi.totalHoursWorked} giờ trên ${kpi.countedHoursShifts} ca đủ lượt; ${kpi.halfDayLeaveCount} ca nghỉ nửa ngày)</div></div>
+    `;
+    salaryNotice.textContent = SALARY_POLICY_NOTICE;
+
+    // Attendance table
+    emptyBox.hidden = rows.length > 0;
+    tbody.innerHTML = rows
+      .map((r) => {
+        const shift = SHIFTS[r.shiftCode];
+        const hoursDisplay = r.hoursWorked === null ? '<em>Chưa tính giờ</em>' : `${r.hoursWorked} giờ`;
+        const extraBadges = [
+          shift.isOvernight ? '<span class="badge mo-rong">Qua ngày</span>' : '',
+          r.shiftCode === 'CA_DOI' ? '<span class="badge goc">Ca đôi</span>' : '',
+          r.leaveType === 'HALF_DAY' ? '<span class="badge hieu-chinh">Nghỉ nửa ngày (0,5)</span>' : '',
+          r.transferNote ? `<span class="badge muted">${esc(r.transferNote)}</span>` : '',
+        ]
+          .filter(Boolean)
+          .join(' ');
+        const quickBtnLabel = !r.checkIn ? 'Chấm vào' : !r.checkOut ? 'Chấm ra' : 'Sửa nhanh';
+        return `<tr>
+          <td><strong>${esc(r.staffCode)}</strong><br/>${esc(r.fullName)}<div class="hint">${esc(r.position)}</div></td>
+          <td><strong>${esc(r.campusId)}</strong><br/>${esc(shift.name)}<div>${extraBadges}</div></td>
+          <td>Vào: <strong>${esc(r.checkIn ?? '—')}</strong><br/>Ra: <strong>${esc(r.checkOut ?? '—')}</strong></td>
+          <td>Muộn: ${r.lateMinutes}p<br/>Sớm: ${r.earlyLeaveMinutes}p</td>
+          <td>${hoursDisplay}<br/><strong>${r.workUnits} công</strong></td>
+          <td>${statusBadge(r.status)}<div class="hint">${esc(r.note || LEAVE_LABELS[r.leaveType])}</div></td>
+          <td>
+            <div class="toolbar" style="margin:0">
+              <button class="btn small secondary" type="button" data-quick="${esc(r.id)}">${quickBtnLabel}</button>
+              <button class="btn small" type="button" data-pick="${esc(r.id)}">Điều chỉnh</button>
+            </div>
+          </td>
+        </tr>`;
+      })
+      .join('');
+
+    populateAdjustForm();
+
+    // Audit log table
+    auditEmpty.hidden = state.auditLogs.length > 0;
+    auditTbody.innerHTML = state.auditLogs
+      .map(
+        (log) => `<tr>
+          <td>${esc(new Date(log.timestamp).toLocaleString('vi-VN'))}</td>
+          <td>${esc(log.actorName)}<div class="hint">${esc(ROLE_LABELS[log.actorRole])}</div></td>
+          <td><strong>${esc(log.staffCode)}</strong> (${esc(log.campusId)})</td>
+          <td>${esc(log.before.checkIn ?? '—')}–${esc(log.before.checkOut ?? '—')} (${esc(STATUS_LABELS[log.before.status])}) → <strong>${esc(log.after.checkIn ?? '—')}–${esc(log.after.checkOut ?? '—')} (${esc(STATUS_LABELS[log.after.status])})</strong></td>
+          <td>${log.isPeriodLocked ? '<span class="badge warn">Sau khóa kỳ</span>' : '<span class="badge muted">Kỳ đang mở</span>'}</td>
+          <td>${esc(log.reason)}</td>
+        </tr>`,
+      )
+      .join('');
+
+    renderQrInfo();
+  }
+
+  // Event listeners
+  roleSelect.addEventListener('change', () => {
+    globalAlert.innerHTML = '';
+    adjustFeedback.innerHTML = '';
+    render();
+  });
+  campusSelect.addEventListener('change', () => {
+    globalAlert.innerHTML = '';
+    render();
+  });
+  statusFilter.addEventListener('change', render);
+
+  lockBtn.addEventListener('click', () => {
+    const role = currentRole();
+    if (role !== 'HIEU_TRUONG' && role !== 'NHAN_SU') {
+      globalAlert.innerHTML = '<div class="warn">Chỉ Hiệu trưởng hoặc Nhân sự mới có quyền khóa/mở khóa kỳ công.</div>';
+      return;
+    }
+    state.isPeriodLocked = !state.isPeriodLocked;
+    saveState();
+    globalAlert.innerHTML = state.isPeriodLocked
+      ? '<div class="note"><strong>Đã khóa bảng công (TC06):</strong> Mọi thao tác sửa trực tiếp bị chặn; chỉ cho phép điều chỉnh có thẩm quyền kèm lý do và nhật ký bất biến.</div>'
+      : '<div class="ok-box">Đã mở khóa bảng công kỳ hiện tại.</div>';
+    render();
+  });
+
+  root.querySelector('[data-act="test-cross-campus"]')!.addEventListener('click', () => {
+    const assigned: CampusId = currentCampusSelection() === 'ALL' ? 'CS1' : (currentCampusSelection() as CampusId);
+    const otherCampus: CampusId = assigned === 'CS1' ? 'CS2' : 'CS1';
+    const foreignRecord = state.records.find((r) => r.campusId === otherCampus);
+    if (!foreignRecord) return;
+    const res = adjustAttendance(
+      foreignRecord,
+      { checkOut: '17:30' },
+      { name: `Quản lý ${assigned} (DEMO)`, role: 'QUAN_LY_CO_SO', campusId: assigned },
+      'Thử sửa bản ghi cơ sở khác (TC07)',
+      state.isPeriodLocked,
+    );
+    globalAlert.innerHTML = !res.ok
+      ? `<div class="warn"><strong>Kiểm thử TC07 (Đạt):</strong> ${esc(res.message)} (Mã lỗi: <code>${esc(res.code)}</code>).</div>`
+      : `<div class="warn">Cảnh báo: thao tác chéo cơ sở không bị chặn!</div>`;
+  });
+
+  root.querySelector('[data-act="reset-demo"]')!.addEventListener('click', () => {
+    state = createDemoAttendanceState();
+    saveState();
+    globalAlert.innerHTML = '<div class="ok-box">Đã khôi phục bộ dữ liệu DEMO ban đầu (4 cơ sở, 16 nhân sự giả định).</div>';
+    adjustFeedback.innerHTML = '';
+    exportPreview.hidden = true;
+    render();
+  });
+
+  tbody.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const pickBtn = target.closest<HTMLButtonElement>('[data-pick]');
+    if (pickBtn) {
+      populateAdjustForm(pickBtn.dataset.pick);
+      adjReasonInput.focus();
+      return;
+    }
+    const quickBtn = target.closest<HTMLButtonElement>('[data-quick]');
+    if (!quickBtn) return;
+    const rec = state.records.find((r) => r.id === quickBtn.dataset.quick);
+    if (!rec) return;
+    const shift = SHIFTS[rec.shiftCode];
+    const patch = !rec.checkIn
+      ? { checkIn: shift.startTime, isDirectEdit: true }
+      : !rec.checkOut
+        ? { checkOut: shift.endTime, isDirectEdit: true }
+        : { checkOut: shift.endTime, isDirectEdit: true };
+    const res = adjustAttendance(
+      rec,
+      patch,
+      currentActor(),
+      'Cập nhật nhanh lượt chấm công trên bảng',
+      state.isPeriodLocked,
+    );
+    if (!res.ok) {
+      globalAlert.innerHTML = `<div class="warn"><strong>Bị chặn (${esc(res.code)}):</strong> ${esc(res.message)}</div>`;
+      return;
+    }
+    state.records = state.records.map((r) => (r.id === rec.id ? res.record : r));
+    state.auditLogs = [res.auditEntry, ...state.auditLogs];
+    saveState();
+    globalAlert.innerHTML = `<div class="ok-box">${esc(res.message)}</div>`;
+    render();
+  });
+
+  adjRecordSelect.addEventListener('change', () => {
+    const rec = state.records.find((r) => r.id === adjRecordSelect.value);
+    if (!rec) return;
+    adjShiftSelect.value = rec.shiftCode;
+    adjInInput.value = rec.checkIn ?? '';
+    adjOutInput.value = rec.checkOut ?? '';
+    adjLeaveSelect.value = rec.leaveType;
+  });
+
+  adjustForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const rec = state.records.find((r) => r.id === adjRecordSelect.value);
+    if (!rec) {
+      adjustFeedback.innerHTML = '<div class="warn">Không có bản ghi nào được chọn.</div>';
+      return;
+    }
+    const leaveType = adjLeaveSelect.value as LeaveType;
+    const res = adjustAttendance(
+      rec,
+      {
+        shiftCode: adjShiftSelect.value as ShiftCode,
+        checkIn: adjInInput.value.trim() || null,
+        checkOut: adjOutInput.value.trim() || null,
+        leaveType,
+        verifiedAbsence: leaveType === 'FULL_DAY',
+        isDirectEdit: false,
+      },
+      currentActor(),
+      adjReasonInput.value,
+      state.isPeriodLocked,
+    );
+    if (!res.ok) {
+      adjustFeedback.innerHTML = `<div class="warn"><strong>Không thể lưu (${esc(res.code)}):</strong> ${esc(res.message)}</div>`;
+      return;
+    }
+    state.records = state.records.map((r) => (r.id === rec.id ? res.record : r));
+    state.auditLogs = [res.auditEntry, ...state.auditLogs];
+    saveState();
+    adjReasonInput.value = '';
+    adjustFeedback.innerHTML = `<div class="ok-box">${esc(res.message)}</div>`;
+    render();
+  });
+
+  root.querySelector('[data-act="test-direct-edit"]')!.addEventListener('click', () => {
+    const rec = state.records.find((r) => r.id === adjRecordSelect.value) ?? state.records[0];
+    if (!rec) return;
+    const res = adjustAttendance(
+      rec,
+      { checkOut: '17:30', isDirectEdit: true },
+      currentActor(),
+      'Thử sửa trực tiếp khi kỳ công đang khóa',
+      true,
+    );
+    adjustFeedback.innerHTML = !res.ok
+      ? `<div class="warn"><strong>Kiểm thử TC06 (Đạt):</strong> ${esc(res.message)} (Mã lỗi: <code>${esc(res.code)}</code>).</div>`
+      : `<div class="warn">Cảnh báo: sửa trực tiếp khi khóa kỳ không bị chặn!</div>`;
+  });
+
+  // QR động (TC02)
+  root.querySelector('[data-act="qr-gen"]')!.addEventListener('click', () => {
+    const campus: CampusId = currentCampusSelection() === 'ALL' ? 'CS1' : (currentCampusSelection() as CampusId);
+    activeQr = createDynamicQrToken(campus, Date.now(), 60);
+    renderQrInfo();
+    qrResult.innerHTML = `<div class="note">Đã tạo mã QR động mới cho ${esc(campus)} (hiệu lực 60 giây).</div>`;
+  });
+
+  root.querySelector('[data-act="qr-verify-ok"]')!.addEventListener('click', () => {
+    const res = verifyDynamicQr(activeQr, activeQr.issuedAtMs + 10_000, activeQr.campusId);
+    qrResult.innerHTML = res.valid
+      ? `<div class="ok-box"><strong>Hợp lệ:</strong> ${esc(res.message)}</div>`
+      : `<div class="warn"><strong>Từ chối (${esc(res.code)}):</strong> ${esc(res.message)}</div>`;
+  });
+
+  root.querySelector('[data-act="qr-verify-expired"]')!.addEventListener('click', () => {
+    const res = verifyDynamicQr(activeQr, activeQr.issuedAtMs + 90_000, activeQr.campusId);
+    qrResult.innerHTML = !res.valid
+      ? `<div class="warn"><strong>Kiểm thử TC02 (Đạt – đã từ chối):</strong> ${esc(res.message)} (Mã: <code>${esc(res.code)}</code>).</div>`
+      : `<div class="warn">Cảnh báo: mã QR hết hạn vẫn được chấp nhận!</div>`;
+  });
+
+  // Kiểm tra nhập danh sách – trùng mã (TC01)
+  function parseImportLines(text: string): StaffImportRow[] {
+    return text
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line, i) => {
+        const [staffCode = '', fullName = '', campusId = '', shiftCode = ''] = line
+          .split(',')
+          .map((x) => x.trim());
+        return { rowNumber: i + 1, staffCode, fullName, campusId, shiftCode: shiftCode || undefined };
+      });
+  }
+
+  root.querySelector('[data-act="import-check"]')!.addEventListener('click', () => {
+    const parsedRows = parseImportLines(importTextarea.value);
+    const existingCodes = state.records.map((r) => r.staffCode);
+    const check = validateStaffImport(parsedRows, existingCodes);
+    if (!check.valid) {
+      importResult.innerHTML = `<div class="warn">
+        <strong>Phát hiện ${check.errors.length} lỗi (TC01 – trùng mã: ${esc(check.duplicateCodes.join(', ') || 'Không')}):</strong>
+        <ul>${check.errors.map((er) => `<li><code>${esc(er.column)}</code> – ${esc(er.message)}</li>`).join('')}</ul>
+      </div>`;
+    } else {
+      importResult.innerHTML = `<div class="ok-box"><strong>Hợp lệ:</strong> ${check.validRows.length} dòng sẵn sàng nhập, không trùng mã nhân sự.</div>`;
+    }
+  });
+
+  root.querySelector('[data-act="import-sample-ok"]')!.addEventListener('click', () => {
+    importTextarea.value = 'NV_DEMO_17,Phan Văn Mới (DEMO),CS2,CA_SANG\nNV_DEMO_18,Lê Thị Hợp Lệ (DEMO),CS3,CA_CHIEU';
+    importResult.innerHTML = '<div class="note">Đã nạp 2 dòng mẫu hợp lệ. Bấm "Kiểm tra &amp; Preview lỗi" để xác nhận.</div>';
+  });
+
+  // Xuất CSV & Markdown (SP6)
+  function exportMeta() {
+    const campus = currentCampusSelection();
+    const campusName =
+      campus === 'ALL'
+        ? 'Tất cả 4 cơ sở (CS1–CS4)'
+        : DEMO_CAMPUSES.find((c) => c.id === campus)?.name ?? campus;
+    return {
+      schoolName: state.schoolName,
+      campusLabel: campusName,
+      periodLabel: `${state.date} – ${state.periodLabel}`,
+      preparedBy: `${ROLE_LABELS[currentRole()]} (DEMO)`,
+    };
+  }
+
+  function downloadText(filename: string, content: string, mime: string) {
+    const blob = new Blob([content], { type: mime });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  root.querySelector('[data-act="export-csv"]')!.addEventListener('click', () => {
+    const rows = getPermittedRecords();
+    const csv = exportTimesheetCsv(rows, exportMeta());
+    downloadText(`eduattendance-bang-cong-${state.date}.csv`, '\uFEFF' + csv, 'text/csv;charset=utf-8');
+    exportStatus.textContent = `Đã xuất tệp CSV (${rows.length} dòng). Ca thiếu lượt ghi rõ "Chưa tính giờ".`;
+  });
+
+  root.querySelector('[data-act="export-md"]')!.addEventListener('click', () => {
+    const rows = getPermittedRecords();
+    const kpi = computeAttendanceKpi(rows);
+    const md = exportAttendanceMarkdown(rows, kpi, exportMeta());
+    exportPreview.hidden = false;
+    exportPreview.value = md;
+    downloadText(`eduattendance-bao-cao-sp6-${state.date}.md`, md, 'text/markdown;charset=utf-8');
+    exportStatus.textContent = `Đã tạo & tải báo cáo Markdown SP6 (${rows.length} dòng, có mẫu số KPI và ghi chú không tự khấu trừ lương).`;
+  });
+
+  render();
+</script>

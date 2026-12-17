@@ -4,13 +4,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { u } from '../../lib/url';
 const sessions = (await getCollection('sessions')).sort((a, b) => a.data.order - b.data.order);
 const P = [
-  { id: 'P1', title: 'Tự đánh giá chuyển đổi số + kênh kết nối phụ huynh', checks: ['Tự đánh giá có minh chứng cho từng tiêu chí (mầm non ghi "bộ nội bộ")', 'Kênh kết nối phân loại công khai / nội bộ / riêng tư', 'Có người chịu trách nhiệm cho mỗi kênh', 'Không có thông tin cá nhân trên kênh công khai'] },
-  { id: 'P2', title: 'Ma trận RACI + quy tắc văn hóa số + quick win 30 ngày', checks: ['Mỗi nhiệm vụ có đúng một A', 'Quy tắc ứng xử trên nhóm công vụ/lớp', 'Một thắng lợi ngắn hạn có thước đo'] },
-  { id: 'P3', title: 'Kanban + biểu mẫu + báo cáo + SOP + KPI trước/sau', checks: ['Biểu mẫu có trường bắt buộc và kiểm tra', 'Báo cáo ghi mẫu số, tổ chưa nộp không tính là 0', 'SOP có người phụ trách và hạn', 'Có số đo thời gian trước/sau'] },
-  { id: 'P4', title: 'Tệp dữ liệu sạch + ma trận quyền + quy chế dự thảo + checklist sự cố', checks: ['Bản gốc giữ nguyên, có nhật ký sửa', 'Ma trận quyền theo đặc quyền tối thiểu', 'Quy chế dẫn Luật 91/2025, NĐ 356/2025', 'Checklist xử lý sự cố'] },
-  { id: 'P5', title: '10 prompt có ví dụ tốt/xấu + sổ tay pháp quy có nguồn', checks: ['10 prompt có biến, ví dụ tốt và xấu', 'Sổ tay ít nhất 5 nguồn công khai hợp lệ', '3 truy vấn có vị trí nguồn và kiểm chứng', '1 kế hoạch chuyên môn + 1 tin truyền thông'] },
-  { id: 'P6', title: 'Dashboard có mẫu số + AI Skill có stress test', checks: ['Dashboard lọc khối/lớp/môn, ghi mẫu số và dữ liệu thiếu', 'Bảng hành động rà soát', 'Skill có trigger, SOP, nguồn, rào chắn, đầu ra', 'Stress test: thiếu dữ liệu, nguồn sai, yêu cầu trái quyền'] },
-  { id: 'P7', title: 'Đề án 2026–2030 (gồm phiếu dự giờ và lộ trình Buổi 7)', checks: ['Căn cứ đã kiểm chứng và thực trạng', 'Mục tiêu SMART', 'Nội dung trụ cột, lộ trình', 'RACI', 'Dự toán và quản trị rủi ro', 'Phiếu dự giờ và lộ trình 3 giai đoạn'] },
+  { id: 'P1', title: 'Tự đánh giá chuyển đổi số + kênh kết nối phụ huynh', tools: [{ label: 'L01 DTI Assessment', href: '/lab/L01' }, { label: 'L15 Digital Competency', href: '/lab/L15' }], checks: ['Tự đánh giá có minh chứng cho từng tiêu chí (mầm non ghi "bộ nội bộ")', 'Kênh kết nối phân loại công khai / nội bộ / riêng tư', 'Có người chịu trách nhiệm cho mỗi kênh', 'Không có thông tin cá nhân trên kênh công khai'] },
+  { id: 'P2', title: 'Ma trận RACI + quy tắc văn hóa số + quick win 30 ngày', tools: [{ label: 'L02 RACI Studio', href: '/lab/L02' }, { label: 'L15 Digital Competency', href: '/lab/L15' }], checks: ['Mỗi nhiệm vụ có đúng một A', 'Quy tắc ứng xử trên nhóm công vụ/lớp', 'Một thắng lợi ngắn hạn có thước đo'] },
+  { id: 'P3', title: 'Kanban + biểu mẫu + báo cáo + SOP + KPI trước/sau', tools: [{ label: 'L03 EduTask Kanban', href: '/lab/L03' }, { label: 'L04 SmartForm', href: '/lab/L04' }, { label: 'L17 SOP Studio', href: '/lab/L17' }], checks: ['Biểu mẫu có trường bắt buộc và kiểm tra', 'Báo cáo ghi mẫu số, tổ chưa nộp không tính là 0', 'SOP có người phụ trách và hạn', 'Có số đo thời gian trước/sau'] },
+  { id: 'P4', title: 'Tệp dữ liệu sạch + ma trận quyền + quy chế dự thảo + checklist sự cố', tools: [{ label: 'L05 EduData Cleaner', href: '/lab/L05' }, { label: 'L06 Data Guardian', href: '/lab/L06' }], checks: ['Bản gốc giữ nguyên, có nhật ký sửa', 'Ma trận quyền theo đặc quyền tối thiểu', 'Quy chế dẫn Luật 91/2025, NĐ 356/2025', 'Checklist xử lý sự cố'] },
+  { id: 'P5', title: '10 prompt có ví dụ tốt/xấu + sổ tay pháp quy có nguồn', tools: [{ label: 'L07 Prompt Studio', href: '/lab/L07' }, { label: 'L08 EduLegal AI', href: '/lab/L08' }], checks: ['10 prompt có biến, ví dụ tốt và xấu', 'Sổ tay ít nhất 5 nguồn công khai hợp lệ', '3 truy vấn có vị trí nguồn và kiểm chứng', '1 kế hoạch chuyên môn + 1 tin truyền thông'] },
+  { id: 'P6', title: 'Dashboard có mẫu số + AI Skill có stress test', tools: [{ label: 'L09 Dashboard 360', href: '/lab/L09' }, { label: 'L11 AI Skill Factory', href: '/lab/L11' }, { label: 'L16 EduAttendance', href: '/lab/L16' }], checks: ['Dashboard lọc khối/lớp/môn, ghi mẫu số và dữ liệu thiếu', 'Bảng hành động rà soát', 'Skill có trigger, SOP, nguồn, rào chắn, đầu ra', 'Stress test: thiếu dữ liệu, nguồn sai, yêu cầu trái quyền'] },
+  { id: 'P7', title: 'Đề án 2026–2030 (gồm phiếu dự giờ và lộ trình Buổi 7)', tools: [{ label: 'L12 Smart School', href: '/lab/L12' }, { label: 'L18 EduObservation', href: '/lab/L18' }, { label: 'L19 EduStrategy', href: '/lab/L19' }], checks: ['Căn cứ đã kiểm chứng và thực trạng', 'Mục tiêu SMART', 'Nội dung trụ cột, lộ trình', 'RACI', 'Dự toán và quản trị rủi ro', 'Phiếu dự giờ và lộ trình 3 giai đoạn'] },
 ];
 ---
 <BaseLayout title="Hồ sơ sản phẩm (P1–P7)" section="portfolio" breadcrumb={[{ label: 'Hồ sơ sản phẩm (P1–P7)' }]}>
@@ -23,7 +23,7 @@ const P = [
     return (
       <section class="card" id={p.id} data-product={p.id} style="margin-bottom:1rem">
         <h2 style="margin-top:0">{p.id}. {p.title}</h2>
-        <p class="meta">Từ {ss.map((s) => <a href={u(`/academy/session/${s.data.id}`)}>Buổi {s.data.order}</a>)}</p>
+        <p class="meta">Từ {ss.map((s) => <a href={u(`/academy/session/${s.data.id}`)}>Buổi {s.data.order}</a>)} · Công cụ hỗ trợ: {p.tools.map((t, idx) => <>{idx > 0 && ' · '}<a href={u(t.href)}>{t.label}</a></>)} · <a href={u('/apps')}>Xem trong App Center (49)</a></p>
         <fieldset style="border:0;padding:0;margin:0">
           <legend class="sr-only">Checklist {p.id}</legend>
           {p.checks.map((c, i) => <label class="opt" style="font-weight:400"><input type="checkbox" data-check={i} /> <span>{c}</span></label>)}

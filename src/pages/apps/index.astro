@@ -1,0 +1,605 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { u } from '../../lib/url';
+import rawCatalog from '../../../content/apps/catalog49.json';
+import {
+  summarizeCatalogProgress,
+  SYSTEM_STATUS_LABEL,
+  type AppCatalogItem,
+} from '../../lib/appsCatalog';
+
+const catalog = rawCatalog as AppCatalogItem[];
+const initialSummary = summarizeCatalogProgress(catalog, {}, '');
+const DAYS = [1, 2, 3, 4];
+const SECTIONS = [3, 4, 5, 6, 7, 8, 9];
+const SPS = ['SP1', 'SP2', 'SP3', 'SP4', 'SP5', 'SP6', 'SP7'];
+---
+<BaseLayout
+  title="App Center – Danh mục 49 sản phẩm & Tiến độ"
+  description="Danh mục 49 sản phẩm chuyển đổi số & AI cho trường mầm non (15 ưu tiên, 19 sẵn sàng chạy ngay) kèm sổ theo dõi tiến độ lưu cục bộ."
+  section="apps"
+  breadcrumb={[{ label: 'App Center (49 sản phẩm)' }]}
+>
+  <h1>App Center – Danh mục 49 sản phẩm &amp; Tiến độ</h1>
+  <p class="lead">
+    Tra cứu đầy đủ 49 sản phẩm (D1.01–D4.12) theo Ngày tập huấn, Mục nội dung, nhóm sản phẩm đầu ra (SP1–SP7) và theo dõi tiến độ triển khai tại nhà trường.
+    Dữ liệu tiến độ được lưu cục bộ trên trình duyệt và có thể xuất ra CSV khớp sổ Excel.
+  </p>
+
+  <section class="kpi-strip" aria-label="Tổng quan danh mục và tiến độ">
+    <div class="card kpi-card">
+      <div class="kpi-label">Tổng sản phẩm</div>
+      <div class="stat" id="kpi-total">{initialSummary.total}</div>
+      <div class="hint">D1.01 – D4.12</div>
+    </div>
+    <div class="card kpi-card">
+      <div class="kpi-label">Nhóm ưu tiên</div>
+      <div class="stat" id="kpi-priority">{initialSummary.priority15}</div>
+      <div class="hint">Ưu tiên 15 sản phẩm lõi</div>
+    </div>
+    <div class="card kpi-card">
+      <div class="kpi-label">Sẵn sàng chạy ngay</div>
+      <div class="stat" id="kpi-ready">{initialSummary.ready}</div>
+      <div class="hint">{initialSummary.planned} sản phẩm kế hoạch</div>
+    </div>
+    <div class="card kpi-card">
+      <div class="kpi-label">Tiến độ trung bình</div>
+      <div class="stat" id="kpi-avg">{initialSummary.avgPercent}%</div>
+      <div class="hint"><span id="kpi-done">{initialSummary.doneCount}</span>/{initialSummary.total} hoàn thành</div>
+    </div>
+    <div class="card kpi-card">
+      <div class="kpi-label">Quá hạn</div>
+      <div class="stat" id="kpi-overdue">{initialSummary.overdueCount}</div>
+      <div class="hint"><span id="kpi-review">{initialSummary.reviewCount}</span> đang chờ duyệt</div>
+    </div>
+  </section>
+
+  <section class="card downloads-bar no-print" aria-label="Tải tài liệu gốc">
+    <div>
+      <strong>Tài liệu đồng bộ cho nhà trường:</strong>
+      <span class="hint">Tải sổ theo dõi Excel 49 sản phẩm và Cẩm nang triển khai.</span>
+    </div>
+    <div class="toolbar" style="margin:0">
+      <a class="btn small secondary" href={u('/downloads/preschool/Quan_ly_danh_muc_49_va_tien_do.xlsx')} download>
+        Tải sổ tiến độ (.xlsx)
+      </a>
+      <a class="btn small secondary" href={u('/downloads/preschool/Cam_nang_EDU_AI_Leadership_Hub_Preschool.docx')} download>
+        Tải Cẩm nang (.docx)
+      </a>
+    </div>
+  </section>
+
+  <form class="card filter-card no-print" id="app-filter" role="search" aria-label="Bộ lọc danh mục 49 sản phẩm">
+    <div class="filter-grid">
+      <div class="field filter-search">
+        <label for="app-q">Tìm kiếm (có/không dấu)</label>
+        <input id="app-q" type="search" placeholder="Ví dụ: DTI, điểm danh, RACI, SOP, D2.03…" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="app-day">Ngày</label>
+        <select id="app-day">
+          <option value="">Tất cả ngày (1–4)</option>
+          {DAYS.map((d) => <option value={String(d)}>Ngày {d}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="app-section">Mục</label>
+        <select id="app-section">
+          <option value="">Tất cả mục (3–9)</option>
+          {SECTIONS.map((s) => <option value={String(s)}>Mục {s}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="app-sp">Sản phẩm đầu ra</label>
+        <select id="app-sp">
+          <option value="">Tất cả (SP1–SP7)</option>
+          {SPS.map((sp) => <option value={sp}>{sp}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="app-priority">Nhóm ưu tiên</label>
+        <select id="app-priority">
+          <option value="">Tất cả nhóm</option>
+          <option value="priority-15">Ưu tiên 15</option>
+          <option value="extended">Mở rộng</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="app-status">Trạng thái hệ thống</label>
+        <select id="app-status">
+          <option value="">Tất cả trạng thái</option>
+          <option value="ready">Sẵn sàng</option>
+          <option value="planned">Kế hoạch (Planned)</option>
+        </select>
+      </div>
+    </div>
+    <div class="filter-footer">
+      <p class="hint" id="app-count" aria-live="polite" style="margin:0">
+        Hiển thị {catalog.length}/{catalog.length} sản phẩm.
+      </p>
+      <div class="toolbar" style="margin:0">
+        <button type="button" class="btn small secondary" id="app-reset">Đặt lại bộ lọc</button>
+        <button type="button" class="btn small" id="app-export-csv">Xuất CSV tiến độ</button>
+      </div>
+    </div>
+  </form>
+
+  <p class="note" role="note">
+    <strong>Quy tắc kiểm soát hoàn thành:</strong> Một sản phẩm chỉ được chuyển sang trạng thái <strong>Hoàn thành</strong> khi tiến độ đạt đúng <strong>100%</strong> và đã nhập <strong>minh chứng</strong> (liên kết thư mục/hồ sơ hoặc mô tả kết quả đã kiểm chứng). Các mục gắn nhãn <em>Kế hoạch (Planned)</em> chưa có công cụ chạy trực tiếp trên cổng.
+  </p>
+
+  <div class="empty" id="app-empty" hidden>
+    Không có sản phẩm nào khớp với bộ lọc hiện tại. Hãy thử xóa từ khóa hoặc bấm "Đặt lại bộ lọc".
+  </div>
+
+  <div class="app-grid" id="app-grid">
+    {catalog.map((item) => (
+      <article class="card app-card" data-code={item.code}>
+        <div class="app-card-top">
+          <span class="app-code">{item.code}</span>
+          <span class="meta">Ngày {item.day} · Mục {item.section}</span>
+        </div>
+
+        <h2 class="app-title">
+          {item.status === 'ready' && item.href ? (
+            <a href={u(item.href)}>{item.name}</a>
+          ) : (
+            item.name
+          )}
+        </h2>
+
+        <p class="app-desc">{item.description}</p>
+
+        <div class="app-badges" aria-label="Phân loại sản phẩm">
+          {item.sp.map((sp) => <span class="badge goc">{sp}</span>)}
+          <span class={`badge ${item.priority === 'priority-15' ? 'hieu-chinh' : 'mo-rong'}`}>
+            {item.priorityLabel}
+          </span>
+          <span class={`badge ${item.status === 'ready' ? 'ok' : 'muted'}`}>
+            {SYSTEM_STATUS_LABEL[item.status]}
+          </span>
+        </div>
+
+        <div class="app-action-row">
+          {item.status === 'ready' && item.href ? (
+            <a class="btn small" href={u(item.href)}>
+              Mở công cụ {item.labId ? `(${item.labId})` : ''} →
+            </a>
+          ) : (
+            <span class="planned-label">Kế hoạch (Planned) – Chưa mở công cụ</span>
+          )}
+          <span class="app-progress-pill hint" data-progress-summary={item.code}>
+            Chưa bắt đầu · 0%
+          </span>
+        </div>
+
+        <details class="app-progress-box">
+          <summary>Theo dõi tiến độ trường (lưu cục bộ)</summary>
+          <form class="app-progress-form" data-progress-form={item.code} novalidate>
+            <div class="app-form-grid">
+              <div class="field">
+                <label for={`assignee-${item.code}`}>Người phụ trách</label>
+                <input id={`assignee-${item.code}`} name="assignee" type="text" placeholder="Ví dụ: PHT phụ trách CM" />
+              </div>
+              <div class="field">
+                <label for={`due-${item.code}`}>Hạn hoàn thành</label>
+                <input id={`due-${item.code}`} name="dueDate" type="date" />
+              </div>
+              <div class="field">
+                <label for={`pct-${item.code}`}>Tiến độ (%)</label>
+                <input id={`pct-${item.code}`} name="percent" type="number" min="0" max="100" step="5" value="0" />
+              </div>
+              <div class="field">
+                <label for={`status-${item.code}`}>Trạng thái triển khai</label>
+                <select id={`status-${item.code}`} name="status">
+                  <option value="not_started">Chưa bắt đầu</option>
+                  <option value="in_progress">Đang triển khai</option>
+                  <option value="review">Chờ duyệt</option>
+                  <option value="done">Hoàn thành</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for={`evidence-${item.code}`}>Minh chứng (liên kết hoặc mô tả kết quả)</label>
+              <textarea
+                id={`evidence-${item.code}`}
+                name="evidence"
+                rows="2"
+                placeholder="Bắt buộc khi chọn Hoàn thành (ví dụ: Link Drive hồ sơ đã ký duyệt hoặc biên bản nghiệm thu)"
+              ></textarea>
+            </div>
+            <div class="app-form-actions">
+              <button type="submit" class="btn small">Lưu tiến độ</button>
+              <span class="app-form-msg" data-progress-msg={item.code} aria-live="polite"></span>
+            </div>
+          </form>
+        </details>
+      </article>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: .75rem;
+    margin: 1rem 0;
+  }
+  .kpi-card {
+    padding: .85rem .95rem;
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+  }
+  .kpi-label {
+    font-size: .84rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .downloads-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1rem;
+  }
+  .filter-card {
+    margin-bottom: 1rem;
+  }
+  .filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+    gap: .7rem;
+  }
+  .filter-search {
+    grid-column: span 2;
+  }
+  @media (max-width: 640px) {
+    .filter-search {
+      grid-column: span 1;
+    }
+  }
+  .filter-grid .field {
+    margin-bottom: 0;
+  }
+  .filter-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .65rem;
+    margin-top: .85rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--line);
+  }
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .app-card {
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    min-width: 0;
+  }
+  .app-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .35rem;
+  }
+  .app-code {
+    font-weight: 800;
+    font-size: .86rem;
+    color: var(--navy);
+    background: var(--teal-bg);
+    padding: .12rem .5rem;
+    border-radius: 6px;
+  }
+  .app-title {
+    font-size: 1.08rem;
+    margin: 0;
+  }
+  .app-desc {
+    margin: 0;
+    font-size: .93rem;
+    color: var(--text);
+  }
+  .app-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem;
+  }
+  .app-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    padding-top: .35rem;
+    margin-top: auto;
+    border-top: 1px solid var(--line);
+  }
+  .planned-label {
+    font-size: .84rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .app-progress-pill {
+    font-size: .82rem;
+  }
+  .app-progress-pill.is-overdue {
+    color: var(--warn-border);
+    font-weight: 700;
+  }
+  .app-progress-pill.is-soon {
+    color: #9a3412;
+    font-weight: 700;
+  }
+  .app-progress-pill.is-done {
+    color: var(--teal);
+    font-weight: 700;
+  }
+  .app-progress-box {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: .45rem .65rem;
+    background: var(--bg);
+  }
+  .app-progress-box > summary {
+    cursor: pointer;
+    font-size: .86rem;
+    font-weight: 600;
+    color: var(--navy-2);
+    min-height: 2rem;
+    display: flex;
+    align-items: center;
+  }
+  .app-progress-form {
+    margin-top: .65rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+  .app-progress-form .field {
+    margin-bottom: 0;
+  }
+  .app-progress-form input[type='date'] {
+    background: var(--surface);
+    border: 1px solid #8796a8;
+    border-radius: 6px;
+    padding: .4rem .55rem;
+    min-height: 2.4rem;
+    width: 100%;
+  }
+  .app-progress-form textarea {
+    min-height: 4rem;
+  }
+  .app-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .55rem;
+  }
+  @media (max-width: 480px) {
+    .app-form-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .app-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+  }
+  .app-form-msg {
+    font-size: .84rem;
+  }
+</style>
+
+<script>
+  import rawCatalog from '../../../content/apps/catalog49.json';
+  import {
+    DEADLINE_STATE_LABEL,
+    exportProgressCsv,
+    filterApps,
+    getDeadlineState,
+    PROGRESS_STATUS_LABEL,
+    PROGRESS_STORAGE_KEY,
+    summarizeCatalogProgress,
+    validateProgressUpdate,
+    type AppCatalogItem,
+    type AppFilter,
+    type AppProgressEntry,
+    type AppProgressStatus,
+  } from '../../lib/appsCatalog';
+
+  const catalog = rawCatalog as AppCatalogItem[];
+  const todayIso = new Date().toISOString().slice(0, 10);
+
+  const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+  const qEl = $<HTMLInputElement>('#app-q');
+  const dayEl = $<HTMLSelectElement>('#app-day');
+  const sectionEl = $<HTMLSelectElement>('#app-section');
+  const spEl = $<HTMLSelectElement>('#app-sp');
+  const priorityEl = $<HTMLSelectElement>('#app-priority');
+  const statusEl = $<HTMLSelectElement>('#app-status');
+  const resetBtn = $<HTMLButtonElement>('#app-reset');
+  const exportBtn = $<HTMLButtonElement>('#app-export-csv');
+  const countEl = $<HTMLElement>('#app-count');
+  const emptyEl = $<HTMLElement>('#app-empty');
+
+  const kpiAvg = $<HTMLElement>('#kpi-avg');
+  const kpiDone = $<HTMLElement>('#kpi-done');
+  const kpiOverdue = $<HTMLElement>('#kpi-overdue');
+  const kpiReview = $<HTMLElement>('#kpi-review');
+
+  const cardByCode = new Map<string, HTMLElement>();
+  document.querySelectorAll<HTMLElement>('.app-card[data-code]').forEach((el) => {
+    const code = el.dataset.code;
+    if (code) cardByCode.set(code, el);
+  });
+
+  function loadProgress(): Record<string, AppProgressEntry> {
+    try {
+      const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? (parsed as Record<string, AppProgressEntry>) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveProgress(map: Record<string, AppProgressEntry>) {
+    try {
+      localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(map));
+    } catch {
+      // Bộ nhớ trình duyệt bị chặn
+    }
+  }
+
+  let progressMap = loadProgress();
+
+  function renderCardProgress(code: string) {
+    const entry = progressMap[code];
+    const summaryEl = document.querySelector<HTMLElement>(`[data-progress-summary="${code}"]`);
+    const form = document.querySelector<HTMLFormElement>(`[data-progress-form="${code}"]`);
+
+    if (form && entry) {
+      const assigneeInput = form.elements.namedItem('assignee') as HTMLInputElement | null;
+      const dueInput = form.elements.namedItem('dueDate') as HTMLInputElement | null;
+      const pctInput = form.elements.namedItem('percent') as HTMLInputElement | null;
+      const stSelect = form.elements.namedItem('status') as HTMLSelectElement | null;
+      const evInput = form.elements.namedItem('evidence') as HTMLTextAreaElement | null;
+      if (assigneeInput) assigneeInput.value = entry.assignee ?? '';
+      if (dueInput) dueInput.value = entry.dueDate ?? '';
+      if (pctInput) pctInput.value = String(entry.percent ?? 0);
+      if (stSelect) stSelect.value = entry.status ?? 'not_started';
+      if (evInput) evInput.value = entry.evidence ?? '';
+    }
+
+    if (!summaryEl) return;
+    const st: AppProgressStatus = entry?.status ?? 'not_started';
+    const pct = entry?.percent ?? 0;
+    const deadline = getDeadlineState(entry, todayIso);
+    const parts = [`${PROGRESS_STATUS_LABEL[st]} · ${pct}%`];
+    if (deadline === 'overdue' || deadline === 'due_soon') {
+      parts.push(DEADLINE_STATE_LABEL[deadline]);
+    }
+    summaryEl.textContent = parts.join(' · ');
+    summaryEl.classList.toggle('is-overdue', deadline === 'overdue');
+    summaryEl.classList.toggle('is-soon', deadline === 'due_soon');
+    summaryEl.classList.toggle('is-done', st === 'done');
+  }
+
+  function renderKpis() {
+    const summary = summarizeCatalogProgress(catalog, progressMap, todayIso);
+    kpiAvg.textContent = `${summary.avgPercent}%`;
+    kpiDone.textContent = String(summary.doneCount);
+    kpiOverdue.textContent = String(summary.overdueCount);
+    kpiReview.textContent = String(summary.reviewCount);
+  }
+
+  function getCurrentFilter(): AppFilter {
+    return {
+      query: qEl.value,
+      day: dayEl.value ? Number(dayEl.value) : '',
+      section: sectionEl.value ? Number(sectionEl.value) : '',
+      sp: spEl.value,
+      priority: (priorityEl.value as AppFilter['priority']) || '',
+      status: (statusEl.value as AppFilter['status']) || '',
+    };
+  }
+
+  function applyFilter() {
+    const visible = filterApps(catalog, getCurrentFilter());
+    const visibleCodes = new Set(visible.map((item) => item.code));
+    for (const [code, el] of cardByCode.entries()) {
+      el.hidden = !visibleCodes.has(code);
+    }
+    countEl.textContent = `Hiển thị ${visible.length}/${catalog.length} sản phẩm.`;
+    emptyEl.hidden = visible.length > 0;
+  }
+
+  // Khởi tạo giao diện từ localStorage
+  for (const item of catalog) {
+    renderCardProgress(item.code);
+  }
+  renderKpis();
+
+  // Gắn sự kiện lưu tiến độ từng sản phẩm
+  document.querySelectorAll<HTMLFormElement>('[data-progress-form]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = form.dataset.progressForm;
+      if (!code) return;
+      const msgEl = document.querySelector<HTMLElement>(`[data-progress-msg="${code}"]`);
+      const fd = new FormData(form);
+      const candidate: AppProgressEntry = {
+        code,
+        assignee: String(fd.get('assignee') ?? ''),
+        dueDate: String(fd.get('dueDate') ?? ''),
+        percent: Number(fd.get('percent') ?? 0),
+        status: String(fd.get('status') ?? 'not_started') as AppProgressStatus,
+        evidence: String(fd.get('evidence') ?? ''),
+        updatedAt: new Date().toISOString(),
+      };
+
+      const result = validateProgressUpdate(candidate);
+      if (!result.ok) {
+        if (msgEl) {
+          msgEl.textContent = result.error;
+          msgEl.className = 'app-form-msg error-text';
+          msgEl.setAttribute('role', 'alert');
+        }
+        return;
+      }
+
+      progressMap[code] = result.normalized;
+      saveProgress(progressMap);
+      renderCardProgress(code);
+      renderKpis();
+      if (msgEl) {
+        msgEl.textContent = 'Đã lưu tiến độ cục bộ.';
+        msgEl.className = 'app-form-msg hint';
+        msgEl.removeAttribute('role');
+      }
+    });
+  });
+
+  // Sự kiện bộ lọc
+  [dayEl, sectionEl, spEl, priorityEl, statusEl].forEach((el) =>
+    el.addEventListener('change', applyFilter),
+  );
+  qEl.addEventListener('input', applyFilter);
+
+  resetBtn.addEventListener('click', () => {
+    qEl.value = '';
+    dayEl.value = '';
+    sectionEl.value = '';
+    spEl.value = '';
+    priorityEl.value = '';
+    statusEl.value = '';
+    applyFilter();
+  });
+
+  exportBtn.addEventListener('click', () => {
+    const csv = exportProgressCsv(catalog, progressMap, todayIso);
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `tien-do-49-san-pham-${todayIso}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  applyFilter();
+</script>

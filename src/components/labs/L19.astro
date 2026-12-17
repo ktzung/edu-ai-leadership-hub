@@ -1,0 +1,739 @@
+---
+// Lab L19 – EduStrategy (D4.06 | Mục 9 | Liên kết SP7).
+// Logic thuần TypeScript trong src/lib/labs/strategy.ts (unit test: tests/unit/labs-strategy.test.ts).
+import { ILLUSTRATIVE_LABEL, STRATEGY_SECTIONS } from '../../lib/labs/strategy';
+---
+<section class="lab" id="lab-l19" aria-labelledby="l19-h">
+  <h2 id="l19-h">Thực hành: Đề án CĐS &amp; AI (EduStrategy – D4.06)</h2>
+  <p class="note" role="note">
+    <strong>Chế độ ngoại tuyến – dữ liệu minh họa.</strong> Toàn bộ kịch bản <em>"Giảm nhập lặp báo cáo suất ăn bán trú"</em> là dữ liệu hư cấu để luyện lập đề án SP7 6 phần. Không gửi dữ liệu ra ngoài; trạng thái lưu tại trình duyệt (<code>edu-ai-hub:lab-L19</code>).
+  </p>
+  <p class="warn" role="note">
+    <strong>{ILLUSTRATIVE_LABEL}.</strong> Không nhập thông tin định danh trẻ thật hoặc tài liệu mật vào bản thử nghiệm; mọi số liệu cần người có thẩm quyền thẩm định trước khi ban hành.
+  </p>
+
+  <div class="card l19-top">
+    <div class="l19-meta-grid">
+      <div class="field">
+        <label for="l19-school">Tên trường / cơ sở (giả định)</label>
+        <input id="l19-school" type="text" data-meta="schoolName" />
+      </div>
+      <div class="field">
+        <label for="l19-period">Giai đoạn kế hoạch</label>
+        <select id="l19-period" data-meta="period">
+          <option value="2026–2030">2026–2030 (5 năm – theo khóa)</option>
+          <option value="2026–2031">2026–2031 (6 năm – cấu hình riêng)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="l19-focus">Bài toán trọng tâm thí điểm</label>
+        <input id="l19-focus" type="text" data-meta="focusTopic" />
+      </div>
+    </div>
+    <div class="toolbar l19-top-bar">
+      <span class="badge" data-ver-badge>Phiên bản: v1.0</span>
+      <span class="badge warn" data-label-badge>{ILLUSTRATIVE_LABEL}</span>
+      <button class="btn small secondary" type="button" data-act="reset">Khôi phục DEMO mặc định</button>
+    </div>
+  </div>
+
+  <div class="card l19-gate" data-gate aria-live="polite"></div>
+
+  <nav class="l19-tabs" role="tablist" aria-label="6 phần đề án EduStrategy">
+    {STRATEGY_SECTIONS.map((s, idx) => (
+      <button
+        type="button"
+        role="tab"
+        class={`btn small ${idx === 0 ? '' : 'secondary'}`}
+        id={`l19-tab-${s.id}`}
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        aria-controls={`l19-panel-${s.id}`}
+        data-tab={s.id}
+      >
+        {s.title}
+      </button>
+    ))}
+  </nav>
+
+  <div class="l19-panels">
+    <!-- Phần 1: Căn cứ & hiện trạng -->
+    <div class="card l19-panel" id="l19-panel-s1" role="tabpanel" aria-labelledby="l19-tab-s1" data-panel="s1">
+      <h3 style="margin-top:0">1. Căn cứ &amp; hiện trạng</h3>
+      <div class="field">
+        <label for="l19-basis">Căn cứ tham chiếu <span class="hint">(ghi rõ văn bản cần xác minh hiệu lực bản gốc)</span></label>
+        <textarea id="l19-basis" rows="3" data-meta="basis"></textarea>
+      </div>
+      <div class="field">
+        <label for="l19-state">Hiện trạng vận hành &amp; điểm nghẽn</label>
+        <textarea id="l19-state" rows="4" data-meta="currentState"></textarea>
+      </div>
+    </div>
+
+    <!-- Phần 2: SWOT 4 ô -->
+    <div class="card l19-panel" id="l19-panel-s2" role="tabpanel" aria-labelledby="l19-tab-s2" data-panel="s2" hidden>
+      <h3 style="margin-top:0">2. Phân tích SWOT <span class="hint">(mỗi dòng 1 ý)</span></h3>
+      <div class="grid l19-swot-grid">
+        <div class="field">
+          <label for="l19-swot-s">Điểm mạnh (Strengths)</label>
+          <textarea id="l19-swot-s" rows="4" data-swot="strengths"></textarea>
+        </div>
+        <div class="field">
+          <label for="l19-swot-w">Điểm yếu (Weaknesses)</label>
+          <textarea id="l19-swot-w" rows="4" data-swot="weaknesses"></textarea>
+        </div>
+        <div class="field">
+          <label for="l19-swot-o">Cơ hội (Opportunities)</label>
+          <textarea id="l19-swot-o" rows="4" data-swot="opportunities"></textarea>
+        </div>
+        <div class="field">
+          <label for="l19-swot-t">Thách thức (Threats)</label>
+          <textarea id="l19-swot-t" rows="4" data-swot="threats"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phần 3: Mục tiêu SMART (TC01) -->
+    <div class="card l19-panel" id="l19-panel-s3" role="tabpanel" aria-labelledby="l19-tab-s3" data-panel="s3" hidden>
+      <div class="l19-sec-head">
+        <h3 style="margin:0">3. Mục tiêu SMART <span class="hint">(TC01: bắt buộc đủ đường cơ sở, mẫu số, chỉ tiêu, hạn)</span></h3>
+        <button class="btn small" type="button" data-act="add-obj">+ Thêm mục tiêu</button>
+      </div>
+      <div data-smart-alerts aria-live="polite"></div>
+      <div data-smart-list></div>
+    </div>
+
+    <!-- Phần 4: Lộ trình phân kỳ & RACI (TC02) -->
+    <div class="card l19-panel" id="l19-panel-s4" role="tabpanel" aria-labelledby="l19-tab-s4" data-panel="s4" hidden>
+      <div class="l19-sec-head">
+        <h3 style="margin:0">4. Lộ trình phân kỳ &amp; RACI <span class="hint">(TC02: mỗi nhiệm vụ đúng 1 vai A)</span></h3>
+        <button class="btn small" type="button" data-act="add-task">+ Thêm nhiệm vụ</button>
+      </div>
+      <div data-raci-alerts aria-live="polite"></div>
+      <div data-raci-list></div>
+    </div>
+
+    <!-- Phần 5: Dự toán Đầu tư & Duy trì (TC03) -->
+    <div class="card l19-panel" id="l19-panel-s5" role="tabpanel" aria-labelledby="l19-tab-s5" data-panel="s5" hidden>
+      <div class="l19-sec-head">
+        <h3 style="margin:0">5. Dự toán Đầu tư &amp; Duy trì <span class="hint">(TC03: tách riêng Capex / Opex, triệu đồng)</span></h3>
+        <div class="toolbar" style="margin:0">
+          <button class="btn small" type="button" data-act="add-capex">+ Hạng mục Đầu tư</button>
+          <button class="btn small secondary" type="button" data-act="add-opex">+ Hạng mục Duy trì/năm</button>
+        </div>
+      </div>
+      <div class="grid l19-budget-cards" data-budget-summary aria-live="polite"></div>
+      <div data-budget-alerts aria-live="polite"></div>
+      <div data-budget-list></div>
+    </div>
+
+    <!-- Phần 6: Rủi ro, Bảo vệ dữ liệu & Lịch sử phiên bản (TC04 + TC06) -->
+    <div class="card l19-panel" id="l19-panel-s6" role="tabpanel" aria-labelledby="l19-tab-s6" data-panel="s6" hidden>
+      <div class="l19-sec-head">
+        <h3 style="margin:0">6. Quản trị rủi ro &amp; Bảo vệ dữ liệu <span class="hint">(TC04: bắt buộc chủ sở hữu &amp; biện pháp)</span></h3>
+        <button class="btn small" type="button" data-act="add-risk">+ Thêm rủi ro</button>
+      </div>
+      <div data-risk-alerts aria-live="polite"></div>
+      <div data-risk-list></div>
+
+      <hr class="l19-sep" />
+      <h4 style="margin-top:0">Lịch sử phiên bản &amp; chỉnh sửa (TC06)</h4>
+      <div class="table-wrap" data-history-table></div>
+    </div>
+  </div>
+
+  <!-- Thanh lưu phiên bản & Xuất SP7 -->
+  <div class="card l19-footer-actions">
+    <h3 style="margin-top:0">Lưu phiên bản (TC06) &amp; Xuất đề án SP7 (TC05)</h3>
+    <div class="l19-meta-grid">
+      <div class="field">
+        <label for="l19-actor">Người thực hiện</label>
+        <input id="l19-actor" type="text" value="Hiệu trưởng (DEMO)" data-ver="actor" />
+      </div>
+      <div class="field">
+        <label for="l19-note">Ghi chú thay đổi phiên bản</label>
+        <input id="l19-note" type="text" placeholder="Ví dụ: Cập nhật dự toán duy trì và bổ sung chủ sở hữu rủi ro" data-ver="note" />
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="btn" type="button" data-act="save-version">Lưu phiên bản mới</button>
+      <button class="btn" type="button" data-act="export-md">Xuất Markdown đủ 6 phần (SP7)</button>
+      <button class="btn secondary" type="button" data-act="print">In bản đề án</button>
+    </div>
+    <p class="hint" data-status aria-live="polite"></p>
+  </div>
+</section>
+
+<style>
+  #lab-l19 { min-width: 0; }
+  .l19-top, .l19-gate, .l19-panel, .l19-footer-actions { margin-bottom: 1rem; min-width: 0; }
+  .l19-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; }
+  .l19-top-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .75rem; margin-bottom: 0; }
+  .l19-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .75rem; }
+  .l19-tabs button { max-width: 100%; text-align: left; }
+  .l19-sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+  .l19-swot-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .l19-item { border: 1px solid var(--line); border-radius: var(--radius); padding: .75rem; margin-bottom: .75rem; background: var(--surface); min-width: 0; }
+  .l19-item-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .5rem; }
+  .l19-item-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .6rem; }
+  .l19-budget-cards { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: .75rem; }
+  .l19-raci-table select { min-width: 56px; padding: .25rem; }
+  .l19-sep { border: 0; border-top: 1px solid var(--line); margin: 1.25rem 0; }
+  #lab-l19 input, #lab-l19 select, #lab-l19 textarea { width: 100%; max-width: 100%; box-sizing: border-box; }
+  #lab-l19 [aria-invalid='true'] { border-color: var(--warn-border) !important; outline: 2px solid var(--warn-border); }
+  .l19-gate-list { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 0; }
+  @media print {
+    .l19-tabs, .l19-footer-actions, .l19-top-bar button, .l19-sec-head button, [data-rm] { display: none !important; }
+    .l19-panel[hidden] { display: block !important; }
+  }
+</style>
+
+<script>
+  import {
+    ILLUSTRATIVE_LABEL,
+    RACI_ACTORS,
+    RISK_LEVEL_LABEL,
+    createDemoStrategyPlan,
+    exportStrategyMarkdown,
+    formatVndMillion,
+    getPeriodYears,
+    restoreStrategyPlan,
+    savePlanVersion,
+    summarizeBudget,
+    validateStrategyPlan,
+    type BudgetItem,
+    type RaciRole,
+    type RiskLevel,
+    type StrategyPeriod,
+    type StrategyPlan,
+    type SwotData,
+  } from '../../lib/labs/strategy';
+
+  const STORAGE_KEY = 'edu-ai-hub:lab-L19';
+  const root = document.querySelector<HTMLElement>('#lab-l19')!;
+  const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const esc = (s: string) =>
+    s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  function loadPlan(): StrategyPlan {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const restored = restoreStrategyPlan(JSON.parse(raw));
+        if (restored) return restored;
+      }
+    } catch {
+      // Bỏ qua lỗi đọc storage và dùng seed DEMO mặc định.
+    }
+    return createDemoStrategyPlan('2026–2030');
+  }
+
+  let plan: StrategyPlan = loadPlan();
+  let activeTab = 's1';
+
+  function persist() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(plan));
+    } catch {
+      // Không chặn thao tác nếu trình duyệt khóa storage.
+    }
+  }
+
+  function setStatus(msg: string) {
+    $('[data-status]').textContent = msg;
+  }
+
+  function switchTab(id: string) {
+    activeTab = id;
+    root.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((btn) => {
+      const on = btn.dataset.tab === id;
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.classList.toggle('secondary', !on);
+    });
+    root.querySelectorAll<HTMLElement>('[data-panel]').forEach((panel) => {
+      panel.hidden = panel.dataset.panel !== id;
+    });
+  }
+
+  function syncStaticInputs() {
+    $<HTMLInputElement>('[data-meta="schoolName"]').value = plan.schoolName;
+    $<HTMLSelectElement>('[data-meta="period"]').value = plan.period;
+    $<HTMLInputElement>('[data-meta="focusTopic"]').value = plan.focusTopic;
+    $<HTMLTextAreaElement>('[data-meta="basis"]').value = plan.basis;
+    $<HTMLTextAreaElement>('[data-meta="currentState"]').value = plan.currentState;
+    $<HTMLTextAreaElement>('[data-swot="strengths"]').value = plan.swot.strengths.join('\n');
+    $<HTMLTextAreaElement>('[data-swot="weaknesses"]').value = plan.swot.weaknesses.join('\n');
+    $<HTMLTextAreaElement>('[data-swot="opportunities"]').value = plan.swot.opportunities.join('\n');
+    $<HTMLTextAreaElement>('[data-swot="threats"]').value = plan.swot.threats.join('\n');
+  }
+
+  function renderValidationGate() {
+    const v = validateStrategyPlan(plan);
+    $('[data-ver-badge]').textContent = `Phiên bản: ${plan.version}`;
+    $('[data-label-badge]').textContent = plan.label || ILLUSTRATIVE_LABEL;
+
+    const pill = (ok: boolean, label: string, errCount: number) =>
+      `<span class="badge ${ok ? 'ok' : 'warn'}">${ok ? '✓' : '✗'} ${label}${ok ? '' : ` (${errCount} lỗi)`}</span>`;
+
+    $('[data-gate]').innerHTML = `
+      <div class="l19-item-head" style="margin-bottom:.25rem">
+        <strong>Cổng kiểm tra quy tắc đề án (TC01–TC04)</strong>
+        <span class="badge ${v.canApprove ? 'ok' : 'warn'}">${v.canApprove ? '✓ Đủ điều kiện trình duyệt SP7' : '✗ Đang chặn duyệt — cần sửa lỗi'}</span>
+      </div>
+      <div class="l19-gate-list">
+        ${pill(v.smartErrors.length === 0, 'TC01 SMART', v.smartErrors.length)}
+        ${pill(v.raciErrors.length === 0, 'TC02 RACI (1 A)', v.raciErrors.length)}
+        ${pill(v.budgetErrors.length === 0, 'TC03 Dự toán', v.budgetErrors.length)}
+        ${pill(v.riskErrors.length === 0, 'TC04 Rủi ro', v.riskErrors.length)}
+      </div>
+      ${
+        v.errors.length
+          ? `<ul class="hint" style="margin:.6rem 0 0;padding-left:1.2rem">${v.errors.map((e) => `<li><strong>${esc(e.code)}:</strong> ${esc(e.message)}</li>`).join('')}</ul>`
+          : `<p class="hint" style="margin:.5rem 0 0">Tất cả 4 cổng quy tắc đều đạt. Bạn có thể lưu phiên bản mới hoặc xuất Markdown đủ 6 phần cho SP7.</p>`
+      }
+    `;
+  }
+
+  function renderSmart() {
+    const v = validateStrategyPlan(plan);
+    $('[data-smart-alerts]').innerHTML = v.smartErrors.length
+      ? `<div class="warn"><p><strong>✗ Lỗi TC01 (Mục tiêu SMART):</strong></p><ul>${v.smartErrors.map((e) => `<li>${esc(e.message)}</li>`).join('')}</ul></div>`
+      : `<p class="ok-box"><strong>✓ TC01 đạt:</strong> Mọi mục tiêu đều có đủ đường cơ sở, mẫu số, chỉ tiêu và hạn.</p>`;
+
+    $('[data-smart-list]').innerHTML = plan.objectives
+      .map(
+        (obj, idx) => `
+      <div class="l19-item" data-obj-id="${esc(obj.id)}">
+        <div class="l19-item-head">
+          <strong>Mục tiêu #${idx + 1}</strong>
+          <button class="btn small secondary" type="button" data-rm="obj" data-id="${esc(obj.id)}">Xóa</button>
+        </div>
+        <div class="field">
+          <label>Tên mục tiêu</label>
+          <input type="text" data-obj-f="title" data-id="${esc(obj.id)}" value="${esc(obj.title)}" aria-invalid="${!obj.title.trim()}" />
+        </div>
+        <div class="l19-item-grid">
+          <div class="field">
+            <label>Đường cơ sở (Baseline) *</label>
+            <input type="text" data-obj-f="baseline" data-id="${esc(obj.id)}" value="${esc(obj.baseline)}" aria-invalid="${!obj.baseline.trim()}" />
+          </div>
+          <div class="field">
+            <label>Mẫu số (Phạm vi đo) *</label>
+            <input type="text" data-obj-f="denominator" data-id="${esc(obj.id)}" value="${esc(obj.denominator)}" aria-invalid="${!obj.denominator.trim()}" />
+          </div>
+          <div class="field">
+            <label>Chỉ tiêu mục tiêu (Target) *</label>
+            <input type="text" data-obj-f="target" data-id="${esc(obj.id)}" value="${esc(obj.target)}" aria-invalid="${!obj.target.trim()}" />
+          </div>
+          <div class="field">
+            <label>Hạn hoàn thành (Deadline) *</label>
+            <input type="text" data-obj-f="deadline" data-id="${esc(obj.id)}" value="${esc(obj.deadline)}" aria-invalid="${!obj.deadline.trim()}" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Nguồn minh chứng</label>
+          <input type="text" data-obj-f="evidenceSource" data-id="${esc(obj.id)}" value="${esc(obj.evidenceSource)}" />
+        </div>
+      </div>`,
+      )
+      .join('');
+  }
+
+  function renderRaci() {
+    const v = validateStrategyPlan(plan);
+    $('[data-raci-alerts]').innerHTML = v.raciErrors.length
+      ? `<div class="warn"><p><strong>✗ Lỗi TC02 (Phân vai RACI):</strong></p><ul>${v.raciErrors.map((e) => `<li>${esc(e.message)}</li>`).join('')}</ul></div>`
+      : `<p class="ok-box"><strong>✓ TC02 đạt:</strong> Mọi nhiệm vụ đều có đúng 1 người giữ vai A (chịu trách nhiệm cuối cùng).</p>`;
+
+    const roleOpts = (cur: RaciRole) =>
+      (['', 'R', 'A', 'C', 'I'] as RaciRole[])
+        .map((r) => `<option value="${r}" ${cur === r ? 'selected' : ''}>${r || '–'}</option>`)
+        .join('');
+
+    $('[data-raci-list]').innerHTML = plan.tasks
+      .map((t, idx) => {
+        const aCount = Object.values(t.raci).filter((r) => r === 'A').length;
+        const ok = aCount === 1;
+        return `
+        <div class="l19-item" data-task-id="${esc(t.id)}">
+          <div class="l19-item-head">
+            <span><strong>Nhiệm vụ #${idx + 1}</strong> <span class="badge ${ok ? 'ok' : 'warn'}">${ok ? '✓ 1 A' : `✗ ${aCount} A`}</span></span>
+            <button class="btn small secondary" type="button" data-rm="task" data-id="${esc(t.id)}">Xóa</button>
+          </div>
+          <div class="l19-item-grid">
+            <div class="field"><label>Giai đoạn</label><input type="text" data-task-f="phase" data-id="${esc(t.id)}" value="${esc(t.phase)}" /></div>
+            <div class="field"><label>Tên nhiệm vụ</label><input type="text" data-task-f="name" data-id="${esc(t.id)}" value="${esc(t.name)}" /></div>
+            <div class="field"><label>Sản phẩm đầu ra</label><input type="text" data-task-f="deliverable" data-id="${esc(t.id)}" value="${esc(t.deliverable)}" /></div>
+            <div class="field"><label>Cổng nghiệm thu</label><input type="text" data-task-f="gate" data-id="${esc(t.id)}" value="${esc(t.gate)}" /></div>
+          </div>
+          <div class="table-wrap l19-raci-table">
+            <table>
+              <thead>
+                <tr>${RACI_ACTORS.map((a) => `<th scope="col">${esc(a)}</th>`).join('')}</tr>
+              </thead>
+              <tbody>
+                <tr>
+                  ${RACI_ACTORS.map(
+                    (a) =>
+                      `<td><select aria-label="Vai RACI của ${esc(a)} cho nhiệm vụ ${idx + 1}" data-raci-actor="${esc(a)}" data-id="${esc(t.id)}">${roleOpts(t.raci[a] || '')}</select></td>`,
+                  ).join('')}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+      })
+      .join('');
+  }
+
+  function renderBudget() {
+    const years = getPeriodYears(plan.period);
+    const b = summarizeBudget(plan.budgetItems, years);
+
+    $('[data-budget-summary]').innerHTML = `
+      <div class="card"><div class="stat">${formatVndMillion(b.capexTotal)}</div><div>Triệu đồng — Đầu tư ban đầu (Capex)</div></div>
+      <div class="card"><div class="stat">${formatVndMillion(b.opexAnnualTotal)}</div><div>Triệu đồng/năm — Duy trì hằng năm (Opex)</div></div>
+      <div class="card"><div class="stat">${formatVndMillion(b.opexLifecycleTotal)}</div><div>Triệu đồng — Duy trì ${years} năm (${esc(plan.period)})</div></div>
+      <div class="card"><div class="stat">${formatVndMillion(b.totalLifecycle)}</div><div>Triệu đồng — Tổng chi phí vòng đời</div></div>
+    `;
+
+    $('[data-budget-alerts]').innerHTML = b.errors.length
+      ? `<div class="warn"><p><strong>✗ Lỗi TC03 (Dự toán):</strong></p><ul>${b.errors.map((e) => `<li>${esc(e.message)}</li>`).join('')}</ul></div>`
+      : `<p class="ok-box"><strong>✓ TC03 đạt:</strong> Đã tách riêng chi phí đầu tư ban đầu và duy trì hằng năm; không có số âm.</p>`;
+
+    $('[data-budget-list]').innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Hạng mục dự toán</th>
+              <th scope="col">Loại chi phí</th>
+              <th scope="col">Số tiền (triệu đ)</th>
+              <th scope="col">Ghi chú</th>
+              <th scope="col">Xóa</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${plan.budgetItems
+              .map(
+                (item) => `
+              <tr>
+                <td><input type="text" data-bud-f="name" data-id="${esc(item.id)}" value="${esc(item.name)}" /></td>
+                <td>
+                  <select data-bud-f="type" data-id="${esc(item.id)}">
+                    <option value="capex" ${item.type === 'capex' ? 'selected' : ''}>Đầu tư ban đầu (Capex)</option>
+                    <option value="opex" ${item.type === 'opex' ? 'selected' : ''}>Duy trì hằng năm (Opex)</option>
+                  </select>
+                </td>
+                <td><input type="number" step="0.5" data-bud-f="amount" data-id="${esc(item.id)}" value="${item.amount}" aria-invalid="${item.amount < 0 || !Number.isFinite(item.amount)}" /></td>
+                <td><input type="text" data-bud-f="note" data-id="${esc(item.id)}" value="${esc(item.note)}" /></td>
+                <td><button class="btn small secondary" type="button" data-rm="bud" data-id="${esc(item.id)}">Xóa</button></td>
+              </tr>`,
+              )
+              .join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderRisksAndHistory() {
+    const v = validateStrategyPlan(plan);
+    $('[data-risk-alerts]').innerHTML = v.riskErrors.length
+      ? `<div class="warn"><p><strong>✗ Lỗi TC04 (Rủi ro chặn duyệt):</strong></p><ul>${v.riskErrors.map((e) => `<li>${esc(e.message)}</li>`).join('')}</ul></div>`
+      : `<p class="ok-box"><strong>✓ TC04 đạt:</strong> Mọi rủi ro đều có chủ sở hữu và phương án ứng phó rõ ràng.</p>`;
+
+    $('[data-risk-list]').innerHTML = plan.risks
+      .map(
+        (r, idx) => `
+      <div class="l19-item" data-risk-id="${esc(r.id)}">
+        <div class="l19-item-head">
+          <strong>Rủi ro #${idx + 1} (${RISK_LEVEL_LABEL[r.level]})</strong>
+          <button class="btn small secondary" type="button" data-rm="risk" data-id="${esc(r.id)}">Xóa</button>
+        </div>
+        <div class="field">
+          <label>Mô tả rủi ro</label>
+          <input type="text" data-risk-f="title" data-id="${esc(r.id)}" value="${esc(r.title)}" />
+        </div>
+        <div class="l19-item-grid">
+          <div class="field">
+            <label>Mức độ</label>
+            <select data-risk-f="level" data-id="${esc(r.id)}">
+              <option value="thap" ${r.level === 'thap' ? 'selected' : ''}>Thấp</option>
+              <option value="trung-binh" ${r.level === 'trung-binh' ? 'selected' : ''}>Trung bình</option>
+              <option value="cao" ${r.level === 'cao' ? 'selected' : ''}>Cao</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Chủ sở hữu rủi ro (Owner) *</label>
+            <input type="text" data-risk-f="owner" data-id="${esc(r.id)}" value="${esc(r.owner)}" aria-invalid="${!r.owner.trim()}" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Biện pháp ứng phó &amp; bảo vệ dữ liệu *</label>
+          <textarea rows="2" data-risk-f="mitigation" data-id="${esc(r.id)}" aria-invalid="${!r.mitigation.trim()}">${esc(r.mitigation)}</textarea>
+        </div>
+      </div>`,
+      )
+      .join('');
+
+    $('[data-history-table]').innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Phiên bản</th>
+            <th scope="col">Thời gian</th>
+            <th scope="col">Người thực hiện</th>
+            <th scope="col">Nội dung thay đổi</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${plan.history
+            .map(
+              (h) => `
+            <tr>
+              <td><strong>${esc(h.version)}</strong></td>
+              <td>${esc(h.timestamp)}</td>
+              <td>${esc(h.actor)}</td>
+              <td>${esc(h.note)}</td>
+            </tr>`,
+            )
+            .join('')}
+        </tbody>
+      </table>
+    `;
+  }
+
+  function renderAll() {
+    renderValidationGate();
+    renderSmart();
+    renderRaci();
+    renderBudget();
+    renderRisksAndHistory();
+  }
+
+  // Event delegation cho tabs & nút hành động
+  root.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const tabBtn = target.closest<HTMLButtonElement>('[data-tab]');
+    if (tabBtn?.dataset.tab) {
+      switchTab(tabBtn.dataset.tab);
+      return;
+    }
+
+    const rmBtn = target.closest<HTMLButtonElement>('[data-rm]');
+    if (rmBtn) {
+      const id = rmBtn.dataset.id!;
+      const kind = rmBtn.dataset.rm!;
+      if (kind === 'obj') plan.objectives = plan.objectives.filter((o) => o.id !== id);
+      if (kind === 'task') plan.tasks = plan.tasks.filter((t) => t.id !== id);
+      if (kind === 'bud') plan.budgetItems = plan.budgetItems.filter((b) => b.id !== id);
+      if (kind === 'risk') plan.risks = plan.risks.filter((r) => r.id !== id);
+      persist();
+      renderAll();
+      return;
+    }
+
+    const actBtn = target.closest<HTMLButtonElement>('[data-act]');
+    if (!actBtn) return;
+    const act = actBtn.dataset.act;
+
+    if (act === 'reset') {
+      plan = createDemoStrategyPlan(plan.period);
+      persist();
+      syncStaticInputs();
+      renderAll();
+      setStatus('Đã khôi phục kịch bản DEMO mặc định (giảm nhập lặp báo cáo suất ăn bán trú).');
+    } else if (act === 'add-obj') {
+      plan.objectives.push({
+        id: `obj-${Date.now()}`,
+        title: 'Mục tiêu mới (chưa hoàn thiện)',
+        baseline: '',
+        denominator: '',
+        target: '',
+        deadline: '',
+        evidenceSource: '',
+      });
+      persist();
+      renderAll();
+      setStatus('Đã thêm mục tiêu mới — hãy điền đủ baseline, mẫu số, chỉ tiêu và hạn (TC01).');
+    } else if (act === 'add-task') {
+      const raci: Record<string, RaciRole> = {};
+      RACI_ACTORS.forEach((a) => {
+        raci[a] = a === 'Hiệu trưởng' ? 'A' : '';
+      });
+      plan.tasks.push({
+        id: `task-${Date.now()}`,
+        phase: 'Giai đoạn bổ sung',
+        name: 'Nhiệm vụ triển khai mới',
+        deliverable: 'Biên bản / sản phẩm bàn giao',
+        gate: 'Cổng nghiệm thu cấp trường',
+        raci,
+      });
+      persist();
+      renderAll();
+    } else if (act === 'add-capex' || act === 'add-opex') {
+      const item: BudgetItem = {
+        id: `bud-${Date.now()}`,
+        name: act === 'add-capex' ? 'Hạng mục đầu tư ban đầu mới' : 'Hạng mục duy trì hằng năm mới',
+        type: act === 'add-capex' ? 'capex' : 'opex',
+        amount: 0,
+        note: 'Số liệu minh họa, chưa duyệt',
+      };
+      plan.budgetItems.push(item);
+      persist();
+      renderAll();
+    } else if (act === 'add-risk') {
+      plan.risks.push({
+        id: `risk-${Date.now()}`,
+        title: 'Rủi ro mới phát sinh',
+        category: 'van-hanh',
+        level: 'trung-binh',
+        owner: '',
+        mitigation: '',
+      });
+      persist();
+      renderAll();
+      setStatus('Đã thêm rủi ro mới — cần gán chủ sở hữu (owner) để không bị chặn duyệt (TC04).');
+    } else if (act === 'save-version') {
+      const actor = $<HTMLInputElement>('[data-ver="actor"]').value;
+      const note = $<HTMLInputElement>('[data-ver="note"]').value;
+      plan = savePlanVersion(plan, note || 'Lưu cập nhật đề án từ Lab L19.', actor);
+      $<HTMLInputElement>('[data-ver="note"]').value = '';
+      persist();
+      renderAll();
+      setStatus(`Đã lưu phiên bản ${plan.version} vào lịch sử chỉnh sửa (TC06).`);
+    } else if (act === 'export-md') {
+      const md = exportStrategyMarkdown(plan);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }));
+      a.download = `de-an-cds-ai-${plan.period.replace('–', '-')}-${plan.version}.md`;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      setStatus(`Đã xuất trọn bộ 6 phần đề án Markdown (${plan.version}) phục vụ SP7 (TC05).`);
+    } else if (act === 'print') {
+      window.print();
+    }
+  });
+
+  // Lắng nghe thay đổi dữ liệu trên các ô nhập
+  root.addEventListener('input', (e) => {
+    const el = e.target as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+
+    if (el.dataset.meta) {
+      const k = el.dataset.meta as 'schoolName' | 'period' | 'focusTopic' | 'basis' | 'currentState';
+      if (k === 'period') {
+        plan.period = el.value as StrategyPeriod;
+      } else {
+        plan[k] = el.value;
+      }
+      persist();
+      renderValidationGate();
+      if (k === 'period') renderBudget();
+      return;
+    }
+
+    if (el.dataset.swot) {
+      const k = el.dataset.swot as keyof SwotData;
+      plan.swot[k] = el.value
+        .split('\n')
+        .map((line) => line.trim())
+        .filter(Boolean);
+      persist();
+      return;
+    }
+
+    if (el.dataset.objF && el.dataset.id) {
+      const obj = plan.objectives.find((o) => o.id === el.dataset.id);
+      if (obj) {
+        const f = el.dataset.objF as 'title' | 'baseline' | 'denominator' | 'target' | 'deadline' | 'evidenceSource';
+        obj[f] = el.value;
+        el.setAttribute('aria-invalid', String(!el.value.trim() && f !== 'evidenceSource'));
+        persist();
+        renderValidationGate();
+        const v = validateStrategyPlan(plan);
+        $('[data-smart-alerts]').innerHTML = v.smartErrors.length
+          ? `<div class="warn"><p><strong>✗ Lỗi TC01 (Mục tiêu SMART):</strong></p><ul>${v.smartErrors.map((err) => `<li>${esc(err.message)}</li>`).join('')}</ul></div>`
+          : `<p class="ok-box"><strong>✓ TC01 đạt:</strong> Mọi mục tiêu đều có đủ đường cơ sở, mẫu số, chỉ tiêu và hạn.</p>`;
+      }
+      return;
+    }
+
+    if (el.dataset.taskF && el.dataset.id) {
+      const task = plan.tasks.find((t) => t.id === el.dataset.id);
+      if (task) {
+        const f = el.dataset.taskF as 'phase' | 'name' | 'deliverable' | 'gate';
+        task[f] = el.value;
+        persist();
+      }
+      return;
+    }
+
+    if (el.dataset.raciActor && el.dataset.id) {
+      const task = plan.tasks.find((t) => t.id === el.dataset.id);
+      if (task) {
+        task.raci[el.dataset.raciActor] = el.value as RaciRole;
+        persist();
+        renderValidationGate();
+        renderRaci();
+      }
+      return;
+    }
+
+    if (el.dataset.budF && el.dataset.id) {
+      const item = plan.budgetItems.find((b) => b.id === el.dataset.id);
+      if (item) {
+        const f = el.dataset.budF as 'name' | 'type' | 'amount' | 'note';
+        if (f === 'amount') {
+          const parsed = Number(el.value);
+          item.amount = Number.isNaN(parsed) ? -1 : parsed;
+          el.setAttribute('aria-invalid', String(item.amount < 0 || !Number.isFinite(item.amount)));
+        } else if (f === 'type') {
+          item.type = el.value as 'capex' | 'opex';
+        } else {
+          item[f] = el.value;
+        }
+        persist();
+        renderValidationGate();
+        const years = getPeriodYears(plan.period);
+        const b = summarizeBudget(plan.budgetItems, years);
+        $('[data-budget-summary]').innerHTML = `
+          <div class="card"><div class="stat">${formatVndMillion(b.capexTotal)}</div><div>Triệu đồng — Đầu tư ban đầu (Capex)</div></div>
+          <div class="card"><div class="stat">${formatVndMillion(b.opexAnnualTotal)}</div><div>Triệu đồng/năm — Duy trì hằng năm (Opex)</div></div>
+          <div class="card"><div class="stat">${formatVndMillion(b.opexLifecycleTotal)}</div><div>Triệu đồng — Duy trì ${years} năm (${esc(plan.period)})</div></div>
+          <div class="card"><div class="stat">${formatVndMillion(b.totalLifecycle)}</div><div>Triệu đồng — Tổng chi phí vòng đời</div></div>
+        `;
+        $('[data-budget-alerts]').innerHTML = b.errors.length
+          ? `<div class="warn"><p><strong>✗ Lỗi TC03 (Dự toán):</strong></p><ul>${b.errors.map((err) => `<li>${esc(err.message)}</li>`).join('')}</ul></div>`
+          : `<p class="ok-box"><strong>✓ TC03 đạt:</strong> Đã tách riêng chi phí đầu tư ban đầu và duy trì hằng năm; không có số âm.</p>`;
+      }
+      return;
+    }
+
+    if (el.dataset.riskF && el.dataset.id) {
+      const risk = plan.risks.find((r) => r.id === el.dataset.id);
+      if (risk) {
+        const f = el.dataset.riskF as 'title' | 'level' | 'owner' | 'mitigation';
+        if (f === 'level') {
+          risk.level = el.value as RiskLevel;
+        } else {
+          risk[f] = el.value;
+          if (f === 'owner' || f === 'mitigation') {
+            el.setAttribute('aria-invalid', String(!el.value.trim()));
+          }
+        }
+        persist();
+        renderValidationGate();
+        const v = validateStrategyPlan(plan);
+        $('[data-risk-alerts]').innerHTML = v.riskErrors.length
+          ? `<div class="warn"><p><strong>✗ Lỗi TC04 (Rủi ro chặn duyệt):</strong></p><ul>${v.riskErrors.map((err) => `<li>${esc(err.message)}</li>`).join('')}</ul></div>`
+          : `<p class="ok-box"><strong>✓ TC04 đạt:</strong> Mọi rủi ro đều có chủ sở hữu và phương án ứng phó rõ ràng.</p>`;
+      }
+    }
+  });
+
+  syncStaticInputs();
+  renderAll();
+  switchTab(activeTab);
+</script>

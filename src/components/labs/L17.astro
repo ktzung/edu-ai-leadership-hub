@@ -1,0 +1,816 @@
+---
+// Lab L17 – SOP Studio (D2.02, SP3). Logic trong src/lib/labs/sopStudio.ts (có unit test).
+---
+<section class="lab" id="lab-l17" aria-labelledby="l17-h">
+  <h2 id="l17-h">Thực hành: SOP Studio (D2.02 — SP3)</h2>
+  <p class="note" role="note">
+    <strong>Chế độ ngoại tuyến – dữ liệu giả lập (DEMO Mầm non).</strong> Lab chạy hoàn toàn trên trình duyệt, không gửi dữ liệu ra ngoài.
+    Tất cả tên cơ sở, quy trình và số liệu đều là giả định để thực hành chuẩn hóa SOP (TC01–TC05) và xuất sản phẩm thu hoạch <strong>SP3</strong>.
+  </p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Hướng dẫn thao tác nhanh</h3>
+    <ol>
+      <li>Chọn 1 trong 3 SOP mẫu Mầm non (hoặc bấm <strong>Tạo SOP mới</strong>) và xem thẻ so sánh <strong>Trước / Sau</strong>.</li>
+      <li>Thử xóa ô <em>Đầu ra chuẩn</em> (kiểm chứng <strong>TC01</strong>) hoặc đổi <em>Bước kế tiếp</em> trỏ ngược lại bước trước (kiểm chứng <strong>TC03 — vòng lặp</strong>).</li>
+      <li>Chạy <strong>Checklist theo lượt</strong>: thử bỏ tick một bước <em>Bắt buộc</em> để kiểm chứng <strong>TC02</strong>.</li>
+      <li>Kiểm tra <strong>Theo dõi ngoại lệ</strong> (<strong>TC04</strong>: ngoại lệ quá hạn tự động leo thang tới người có thẩm quyền).</li>
+      <li>Bấm <strong>Ban hành phiên bản mới</strong> (<code>v1.0 → v1.1</code>) rồi kiểm tra bảng <em>Lịch sử lượt chạy</em> vẫn giữ nguyên phiên bản cũ (<strong>TC05</strong>), sau đó xuất <strong>Markdown SP3</strong>.</li>
+    </ol>
+  </div>
+
+  <!-- 1. Thư viện SOP -->
+  <h3>1. Thư viện SOP &amp; Báo cáo Trước / Sau</h3>
+  <div class="toolbar">
+    <button class="btn" type="button" data-act="new-sop">+ Tạo SOP mới</button>
+    <button class="btn secondary" type="button" data-act="reset-demo">Nạp lại dữ liệu mẫu DEMO</button>
+    <button class="btn secondary" type="button" data-act="export-md">Tải Markdown (SP3)</button>
+  </div>
+  <div class="sop-tabs" data-sop-list role="tablist" aria-label="Danh sách SOP mẫu"></div>
+  <p data-status class="hint" aria-live="polite"></p>
+
+  <div class="grid" data-metrics style="margin-top:.8rem"></div>
+
+  <!-- 2. Thông tin SOP & Trình thiết kế bước -->
+  <h3>2. Thông tin quy trình &amp; Trình thiết kế bước (TC01, TC03)</h3>
+  <div class="card">
+    <div class="field-row">
+      <div class="field">
+        <label for="l17-title">Tên SOP <span class="hint">(bắt buộc)</span></label>
+        <input id="l17-title" type="text" data-meta="title" maxlength="120" />
+      </div>
+      <div class="field">
+        <label for="l17-owner">Chủ quy trình</label>
+        <input id="l17-owner" type="text" data-meta="ownerRole" maxlength="80" />
+      </div>
+      <div class="field">
+        <label for="l17-approver">Người phê duyệt thẩm quyền</label>
+        <input id="l17-approver" type="text" data-meta="approverRole" maxlength="80" />
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="l17-trigger">Điều kiện kích hoạt (Trigger) <span class="hint">(bắt buộc)</span></label>
+        <input id="l17-trigger" type="text" data-meta="trigger" maxlength="200" />
+      </div>
+      <div class="field">
+        <label for="l17-input">Đầu vào (Input)</label>
+        <input id="l17-input" type="text" data-meta="input" maxlength="200" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="l17-output">Đầu ra chuẩn (Expected Output) <span class="hint">(bắt buộc — xóa trống để thử TC01)</span></label>
+      <input id="l17-output" type="text" data-meta="expectedOutput" maxlength="220" />
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="l17-bmin">Thời gian Trước (phút)</label>
+        <input id="l17-bmin" type="number" min="0" max="999" data-metric="beforeMinutes" />
+      </div>
+      <div class="field">
+        <label for="l17-amin">Thời gian Sau (phút)</label>
+        <input id="l17-amin" type="number" min="0" max="999" data-metric="afterMinutes" />
+      </div>
+      <div class="field">
+        <label for="l17-berr">Tỷ lệ lỗi Trước (%)</label>
+        <input id="l17-berr" type="number" min="0" max="100" step="0.5" data-metric="beforeError" />
+      </div>
+      <div class="field">
+        <label for="l17-aerr">Tỷ lệ lỗi Sau (%)</label>
+        <input id="l17-aerr" type="number" min="0" max="100" step="0.5" data-metric="afterError" />
+      </div>
+    </div>
+  </div>
+
+  <div data-validation aria-live="polite"></div>
+
+  <div class="card" style="margin-top:.8rem">
+    <h4 style="margin-top:0">Danh sách bước &amp; Luồng chuyển tiếp</h4>
+    <p class="hint">Đánh dấu <strong>Bắt buộc</strong> (không được bỏ qua khi chạy), <strong>Bước thừa</strong> (loại bỏ lãng phí), hoặc chỉnh <strong>Bước kế tiếp</strong> (trỏ ngược để kiểm chứng TC03 phát hiện vòng lặp).</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Nội dung bước &amp; RACI</th>
+            <th>Phân loại</th>
+            <th>Bước kế tiếp</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody data-steps-body></tbody>
+      </table>
+    </div>
+
+    <form data-add-step style="margin-top:1rem; padding-top:.8rem; border-top:1px solid var(--line)" novalidate>
+      <h4 style="margin-top:0">Thêm bước mới</h4>
+      <div class="field-row">
+        <div class="field">
+          <label for="l17-st-title">Tên bước <span class="hint">(bắt buộc)</span></label>
+          <input id="l17-st-title" name="title" type="text" maxlength="160" placeholder="VD: Đối chiếu hồ sơ và ký xác nhận" />
+        </div>
+        <div class="field">
+          <label for="l17-st-r">R (Người thực hiện)</label>
+          <input id="l17-st-r" name="raciR" type="text" maxlength="60" value="Giáo viên / Nhân viên" />
+        </div>
+        <div class="field">
+          <label for="l17-st-a">A (Người chịu trách nhiệm)</label>
+          <input id="l17-st-a" name="raciA" type="text" maxlength="60" value="Phó Hiệu trưởng" />
+        </div>
+      </div>
+      <div class="toolbar" style="margin-bottom:0; align-items:center">
+        <label class="opt-inline" for="l17-st-req">
+          <input id="l17-st-req" name="required" type="checkbox" checked /> Bước bắt buộc
+        </label>
+        <button class="btn small" type="submit">Thêm bước</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 3. Chạy Checklist theo lượt (TC02) -->
+  <h3>3. Chạy Checklist theo lượt (TC02 — Không bỏ bước bắt buộc)</h3>
+  <div class="card">
+    <div class="field-row">
+      <div class="field">
+        <label for="l17-actor">Người thực hiện lượt chạy (vai trò)</label>
+        <input id="l17-actor" type="text" data-actor value="Tổ trưởng Chuyên môn" maxlength="80" />
+      </div>
+      <div class="field" style="flex:0 0 auto">
+        <span class="hint" data-run-ver></span>
+      </div>
+    </div>
+    <ul class="checklist" data-checklist></ul>
+    <div class="toolbar">
+      <button class="btn" type="button" data-act="run-checklist">Hoàn thành lượt chạy</button>
+      <button class="btn small secondary" type="button" data-act="check-all">Chọn tất cả bước hiệu lực</button>
+      <button class="btn small secondary" type="button" data-act="uncheck-all">Bỏ chọn tất cả</button>
+    </div>
+    <div data-run-feedback aria-live="polite"></div>
+  </div>
+
+  <!-- 4. Theo dõi ngoại lệ quá hạn (TC04) -->
+  <h3>4. Theo dõi ngoại lệ &amp; Leo thang quá hạn (TC04)</h3>
+  <div class="card">
+    <div class="field-row">
+      <div class="field">
+        <label for="l17-today">Ngày kiểm tra hôm nay <span class="hint">(có thể đổi để giả lập quá hạn)</span></label>
+        <input id="l17-today" type="date" data-today />
+      </div>
+    </div>
+    <div data-overdue-banner aria-live="polite"></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Mã</th>
+            <th>Mô tả ngoại lệ</th>
+            <th>Hạn xử lý</th>
+            <th>Người duyệt thẩm quyền</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody data-exc-body></tbody>
+      </table>
+    </div>
+
+    <form data-add-exc style="margin-top:1rem; padding-top:.8rem; border-top:1px solid var(--line)" novalidate>
+      <h4 style="margin-top:0">Ghi nhận ngoại lệ mới</h4>
+      <div class="field-row">
+        <div class="field">
+          <label for="l17-ex-desc">Mô tả tình huống ngoại lệ <span class="hint">(bắt buộc)</span></label>
+          <input id="l17-ex-desc" name="description" type="text" maxlength="180" placeholder="VD: Thiếu giáo viên thay thế do nghỉ ốm đột xuất" />
+        </div>
+        <div class="field">
+          <label for="l17-ex-due">Hạn xử lý</label>
+          <input id="l17-ex-due" name="dueDate" type="date" />
+        </div>
+        <div class="field">
+          <label for="l17-ex-role">Chuyển người có thẩm quyền</label>
+          <input id="l17-ex-role" name="approverRole" type="text" maxlength="60" value="Hiệu trưởng" />
+        </div>
+      </div>
+      <button class="btn small" type="submit">Thêm ngoại lệ</button>
+    </form>
+  </div>
+
+  <!-- 5. Ban hành phiên bản mới & Lịch sử truy vết (TC05) -->
+  <h3>5. Ban hành phiên bản mới &amp; Lịch sử truy vết (TC05)</h3>
+  <div class="card">
+    <form data-publish-form novalidate>
+      <div class="field-row">
+        <div class="field">
+          <label for="l17-change-note">Ghi chú thay đổi cho phiên bản mới</label>
+          <input id="l17-change-note" name="changeNote" type="text" maxlength="180" placeholder="VD: Bổ sung bước kiểm tra định mức 2 GV/lớp trước khi duyệt" />
+        </div>
+        <div class="field">
+          <label for="l17-pub-approver">Người phê duyệt phiên bản</label>
+          <input id="l17-pub-approver" name="approver" type="text" maxlength="80" value="Hiệu trưởng" />
+        </div>
+      </div>
+      <div class="toolbar" style="margin-bottom:0">
+        <button class="btn" type="submit">Ban hành phiên bản mới</button>
+        <button class="btn secondary" type="button" data-act="export-md-bottom">Tải hồ sơ Markdown (SP3)</button>
+      </div>
+      <div data-publish-feedback aria-live="polite"></div>
+    </form>
+
+    <h4>Lịch sử phiên bản SOP</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Phiên bản</th>
+            <th>Ngày ban hành</th>
+            <th>Người duyệt</th>
+            <th>Ghi chú thay đổi</th>
+            <th>Số bước hiệu lực</th>
+          </tr>
+        </thead>
+        <tbody data-ver-body></tbody>
+      </table>
+    </div>
+
+    <h4>Lịch sử lượt chạy Checklist (truy vết bất biến theo phiên bản gốc)</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Mã lượt</th>
+            <th>Phiên bản SOP</th>
+            <th>Người thực hiện</th>
+            <th>Thời điểm</th>
+            <th>Số bước đã tick</th>
+          </tr>
+        </thead>
+        <tbody data-exec-body></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sop-tabs { display: flex; flex-wrap: wrap; gap: .45rem; margin: .5rem 0; }
+  .sop-tabs .btn[aria-selected='true'] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  :root[data-theme='dark'] .sop-tabs .btn[aria-selected='true'] { background: var(--teal); border-color: var(--teal); color: #062a26; }
+  .checklist { list-style: none; padding: 0; margin: .6rem 0; display: flex; flex-direction: column; gap: .45rem; }
+  #lab-l17 :global(.chk-item) { border: 1px solid var(--line); border-radius: 8px; padding: .55rem .7rem; background: var(--surface); display: flex; align-items: flex-start; gap: .6rem; max-width: none; }
+  #lab-l17 :global(.chk-item input[type='checkbox']) { margin-top: .25rem; width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
+  #lab-l17 :global(.step-redundant) { opacity: .7; text-decoration: line-through; }
+  .opt-inline { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; cursor: pointer; }
+  #lab-l17 input[type='date'] { background: var(--surface); border: 1px solid #8796a8; border-radius: 6px; padding: .4rem .55rem; min-height: 2.4rem; }
+  #lab-l17 :global(.step-acts) { display: flex; flex-wrap: wrap; gap: .3rem; }
+  #lab-l17 :global(.metric-sub) { font-size: .88rem; color: var(--muted); margin: .25rem 0 0; }
+</style>
+
+<script>
+  import {
+    checkOverdueExceptions,
+    completeChecklistRun,
+    computeBeforeAfterDelta,
+    createBlankSop,
+    createDemoSeed,
+    exportSopMarkdown,
+    isIsoDate,
+    publishNewVersion,
+    restoreState,
+    validateSop,
+    viDate,
+    type SopDefinition,
+    type SopStudioState,
+  } from '../../lib/labs/sopStudio';
+
+  const STORAGE_KEY = 'edu-ai-hub:lab-L17';
+
+  function loadLocal(): SopStudioState {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return createDemoSeed();
+      return restoreState(JSON.parse(raw));
+    } catch {
+      return createDemoSeed();
+    }
+  }
+
+  function saveLocal(st: SopStudioState): void {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+    } catch {
+      // Bỏ qua khi trình duyệt chặn storage
+    }
+  }
+
+  const root = document.querySelector<HTMLElement>('#lab-l17')!;
+  const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const esc = (s: string) =>
+    s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  const sopListEl = $('[data-sop-list]');
+  const statusEl = $('[data-status]');
+  const metricsEl = $('[data-metrics]');
+  const validationEl = $('[data-validation]');
+  const stepsBodyEl = $('[data-steps-body]');
+  const addStepForm = $<HTMLFormElement>('[data-add-step]');
+  const actorInp = $<HTMLInputElement>('[data-actor]');
+  const runVerEl = $('[data-run-ver]');
+  const checklistEl = $('[data-checklist]');
+  const runFeedbackEl = $('[data-run-feedback]');
+  const todayInp = $<HTMLInputElement>('[data-today]');
+  const overdueBannerEl = $('[data-overdue-banner]');
+  const excBodyEl = $('[data-exc-body]');
+  const addExcForm = $<HTMLFormElement>('[data-add-exc]');
+  const publishForm = $<HTMLFormElement>('[data-publish-form]');
+  const publishFeedbackEl = $('[data-publish-feedback]');
+  const verBodyEl = $('[data-ver-body]');
+  const execBodyEl = $('[data-exec-body]');
+
+  let state: SopStudioState = loadLocal();
+  let checkedMap: Record<string, string[]> = {};
+
+  function currentSop(): SopDefinition {
+    return state.sops.find((s) => s.id === state.selectedSopId) ?? state.sops[0];
+  }
+
+  function replaceCurrentSop(next: SopDefinition) {
+    state.sops = state.sops.map((s) => (s.id === next.id ? next : s));
+    saveLocal(state);
+  }
+
+  function currentChecked(sop: SopDefinition): Set<string> {
+    if (!checkedMap[sop.id]) {
+      checkedMap[sop.id] = sop.steps.filter((s) => !s.redundant && s.required).map((s) => s.id);
+    }
+    return new Set(checkedMap[sop.id]);
+  }
+
+  function syncAfterSteps(sop: SopDefinition) {
+    sop.afterMetrics.steps = sop.steps.filter((s) => !s.redundant).length;
+  }
+
+  function renderTabs() {
+    const active = currentSop();
+    sopListEl.innerHTML = state.sops
+      .map(
+        (s) =>
+          `<button class="btn small secondary" type="button" role="tab" aria-selected="${s.id === active.id ? 'true' : 'false'}" data-pick-sop="${esc(s.id)}">${esc(s.code)}: ${esc(s.title)} (${esc(s.version)})</button>`,
+      )
+      .join('');
+  }
+
+  function renderMetrics(sop: SopDefinition) {
+    const d = computeBeforeAfterDelta(sop);
+    const fmt = (v: number | null) => (v === null ? '—' : `Giảm ${v}%`);
+    metricsEl.innerHTML = `
+      <div class="card">
+        <div class="meta">Số bước thực hiện</div>
+        <div class="stat">${d.beforeSteps} → ${d.afterSteps}</div>
+        <p class="metric-sub">Tiết kiệm ${d.stepsSaved} bước · <strong>${fmt(d.stepsReductionPct)}</strong></p>
+      </div>
+      <div class="card">
+        <div class="meta">Thời gian xử lý</div>
+        <div class="stat">${d.beforeMinutes} → ${d.afterMinutes} phút</div>
+        <p class="metric-sub">Tiết kiệm ${d.minutesSaved} phút · <strong>${fmt(d.minutesReductionPct)}</strong></p>
+      </div>
+      <div class="card">
+        <div class="meta">Tỷ lệ sai sót</div>
+        <div class="stat">${d.beforeErrorRatePct}% → ${d.afterErrorRatePct}%</div>
+        <p class="metric-sub">Giảm ${d.errorRateSavedPct} điểm % · <strong>${fmt(d.errorRateReductionPct)}</strong></p>
+      </div>
+    `;
+  }
+
+  function renderMetaInputs(sop: SopDefinition) {
+    root.querySelector<HTMLInputElement>('[data-meta="title"]')!.value = sop.title;
+    root.querySelector<HTMLInputElement>('[data-meta="ownerRole"]')!.value = sop.ownerRole;
+    root.querySelector<HTMLInputElement>('[data-meta="approverRole"]')!.value = sop.approverRole;
+    root.querySelector<HTMLInputElement>('[data-meta="trigger"]')!.value = sop.trigger;
+    root.querySelector<HTMLInputElement>('[data-meta="input"]')!.value = sop.input;
+    root.querySelector<HTMLInputElement>('[data-meta="expectedOutput"]')!.value = sop.expectedOutput;
+    root.querySelector<HTMLInputElement>('[data-metric="beforeMinutes"]')!.value = String(sop.beforeMetrics.minutes);
+    root.querySelector<HTMLInputElement>('[data-metric="afterMinutes"]')!.value = String(sop.afterMetrics.minutes);
+    root.querySelector<HTMLInputElement>('[data-metric="beforeError"]')!.value = String(sop.beforeMetrics.errorRatePct);
+    root.querySelector<HTMLInputElement>('[data-metric="afterError"]')!.value = String(sop.afterMetrics.errorRatePct);
+  }
+
+  function renderValidation(sop: SopDefinition) {
+    const v = validateSop(sop);
+    if (v.valid) {
+      const warnHtml = v.warnings.length
+        ? `<p class="hint" style="margin:.35rem 0 0">${v.warnings.map((w) => esc(w)).join(' ')}</p>`
+        : '';
+      validationEl.innerHTML = `<div class="ok-box"><strong>✓ SOP hợp lệ (${esc(sop.code)} ${esc(sop.version)}):</strong> Đủ điều kiện kích hoạt, đầu ra chuẩn, số bước hiệu lực và không có vòng lặp.${warnHtml}</div>`;
+    } else {
+      validationEl.innerHTML = `<div class="warn" role="alert"><strong>⚠ Phát hiện ${v.errors.length} lỗi kiểm duyệt SOP:</strong><ul>${v.errors
+        .map((e) => `<li><code>${esc(e.code)}</code> — ${esc(e.message)}</li>`)
+        .join('')}</ul></div>`;
+    }
+  }
+
+  function renderSteps(sop: SopDefinition) {
+    stepsBodyEl.innerHTML = sop.steps
+      .map((s) => {
+        const opts = [
+          `<option value="" ${!s.nextStepId ? 'selected' : ''}>Kết thúc quy trình</option>`,
+          ...sop.steps.map(
+            (target) =>
+              `<option value="${esc(target.id)}" ${s.nextStepId === target.id ? 'selected' : ''}>Bước ${target.order} (${esc(target.id)})</option>`,
+          ),
+        ].join('');
+        const badges = s.redundant
+          ? '<span class="badge muted">Bước thừa (bỏ qua)</span>'
+          : s.required
+            ? '<span class="badge warn">★ Bắt buộc</span>'
+            : '<span class="badge ok">Tùy chọn</span>';
+        return `<tr>
+          <td><strong>${s.order}</strong><br><span class="hint">${esc(s.id)}</span></td>
+          <td>
+            <div class="${s.redundant ? 'step-redundant' : ''}"><strong>${esc(s.title)}</strong></div>
+            <div class="hint">R: ${esc(s.raciR)} · A: ${esc(s.raciA)}</div>
+          </td>
+          <td>${badges}</td>
+          <td>
+            <select aria-label="Bước kế tiếp của bước ${s.order}" data-step-next="${esc(s.id)}">${opts}</select>
+          </td>
+          <td>
+            <div class="step-acts">
+              <button class="btn small secondary" type="button" data-toggle-req="${esc(s.id)}">${s.required ? 'Đổi tùy chọn' : 'Đặt bắt buộc'}</button>
+              <button class="btn small secondary" type="button" data-toggle-red="${esc(s.id)}">${s.redundant ? 'Khôi phục' : 'Đánh dấu thừa'}</button>
+              <button class="btn small secondary" type="button" data-del-step="${esc(s.id)}">Xóa</button>
+            </div>
+          </td>
+        </tr>`;
+      })
+      .join('');
+  }
+
+  function renderChecklist(sop: SopDefinition) {
+    runVerEl.innerHTML = `Phiên bản đang chạy: <span class="badge goc">${esc(sop.version)}</span>`;
+    const activeSteps = sop.steps.filter((s) => !s.redundant);
+    const checked = currentChecked(sop);
+    if (!activeSteps.length) {
+      checklistEl.innerHTML = '<li class="hint">Chưa có bước hiệu lực để chạy checklist.</li>';
+      return;
+    }
+    checklistEl.innerHTML = activeSteps
+      .map((s) => {
+        const isChecked = checked.has(s.id);
+        return `<li class="chk-item">
+          <input type="checkbox" id="l17-chk-${esc(s.id)}" data-chk-step="${esc(s.id)}" ${isChecked ? 'checked' : ''} />
+          <label for="l17-chk-${esc(s.id)}" style="font-weight:400; cursor:pointer">
+            <strong>Bước ${s.order}: ${esc(s.title)}</strong>
+            ${s.required ? '<span class="badge warn">★ Bắt buộc</span>' : '<span class="badge ok">Tùy chọn</span>'}
+            <div class="hint">R: ${esc(s.raciR)} · A: ${esc(s.raciA)}</div>
+          </label>
+        </li>`;
+      })
+      .join('');
+  }
+
+  function renderExceptions(sop: SopDefinition) {
+    todayInp.value = state.todayIso;
+    const dueInput = addExcForm.elements.namedItem('dueDate') as HTMLInputElement;
+    if (!dueInput.value) dueInput.value = state.todayIso;
+
+    const res = checkOverdueExceptions(sop.exceptions, state.todayIso);
+    if (res.overdueCount > 0) {
+      overdueBannerEl.innerHTML = `<div class="warn" role="alert"><strong>⚠ TC04 — Có ${res.overdueCount} ngoại lệ quá hạn tính đến ${viDate(state.todayIso)}:</strong><ul>${res.alerts
+        .map(
+          (a) =>
+            `<li><code>${esc(a.exceptionId)}</code> (quá hạn ${a.daysOverdue} ngày, hạn ${viDate(a.dueDate)}) → <strong>Chuyển cấp duyệt: ${esc(a.escalateTo)}</strong></li>`,
+        )
+        .join('')}</ul></div>`;
+    } else {
+      overdueBannerEl.innerHTML = `<p class="ok-box">✓ Không có ngoại lệ quá hạn tính đến ${viDate(state.todayIso)}.</p>`;
+    }
+
+    if (!res.updatedExceptions.length) {
+      excBodyEl.innerHTML = '<tr><td colspan="6" class="hint">Chưa có ngoại lệ nào được ghi nhận cho SOP này.</td></tr>';
+      return;
+    }
+
+    excBodyEl.innerHTML = res.updatedExceptions
+      .map((ex) => {
+        const alert = res.alerts.find((a) => a.exceptionId === ex.id);
+        const badge =
+          ex.status === 'resolved'
+            ? '<span class="badge ok">✓ Đã xử lý</span>'
+            : alert
+              ? `<span class="badge warn">⚠ Quá hạn ${alert.daysOverdue} ngày → Chuyển ${esc(alert.escalateTo)}</span>`
+              : '<span class="badge goc">Đang mở</span>';
+        return `<tr>
+          <td><code>${esc(ex.id)}</code></td>
+          <td>${esc(ex.description)}${ex.resolutionNote ? `<div class="hint">${esc(ex.resolutionNote)}</div>` : ''}</td>
+          <td>${viDate(ex.dueDate)}</td>
+          <td>${esc(ex.approverRole)}</td>
+          <td>${badge}</td>
+          <td>
+            ${
+              ex.status !== 'resolved'
+                ? `<button class="btn small secondary" type="button" data-resolve-exc="${esc(ex.id)}">Đánh dấu đã xử lý</button>`
+                : '<span class="hint">Hoàn tất</span>'
+            }
+          </td>
+        </tr>`;
+      })
+      .join('');
+  }
+
+  function renderHistory(sop: SopDefinition) {
+    verBodyEl.innerHTML = [...sop.versionHistory]
+      .reverse()
+      .map(
+        (v) => `<tr>
+          <td><span class="badge goc">${esc(v.version)}</span></td>
+          <td>${viDate(v.publishedAt)}</td>
+          <td>${esc(v.approver)}</td>
+          <td>${esc(v.changeNote)}</td>
+          <td>${v.stepsSnapshot.filter((s) => !s.redundant).length} bước</td>
+        </tr>`,
+      )
+      .join('');
+
+    execBodyEl.innerHTML = sop.executions.length
+      ? [...sop.executions]
+          .reverse()
+          .map(
+            (ex) => `<tr>
+              <td><code>${esc(ex.id)}</code></td>
+              <td><span class="badge mo-rong">${esc(ex.sopVersion)}</span></td>
+              <td>${esc(ex.actor)}</td>
+              <td>${esc(ex.completedAt)}</td>
+              <td>${ex.checkedStepIds.length}/${ex.stepsSnapshot.length} bước</td>
+            </tr>`,
+          )
+          .join('')
+      : '<tr><td colspan="5" class="hint">Chưa có lượt chạy checklist nào.</td></tr>';
+  }
+
+  function renderAll() {
+    const sop = currentSop();
+    renderTabs();
+    renderMetrics(sop);
+    renderMetaInputs(sop);
+    renderValidation(sop);
+    renderSteps(sop);
+    renderChecklist(sop);
+    renderExceptions(sop);
+    renderHistory(sop);
+  }
+
+  /* ---------- Sự kiện ---------- */
+  sopListEl.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-pick-sop]');
+    if (!btn) return;
+    state.selectedSopId = btn.dataset.pickSop!;
+    saveLocal(state);
+    runFeedbackEl.innerHTML = '';
+    publishFeedbackEl.innerHTML = '';
+    renderAll();
+  });
+
+  $('[data-act="new-sop"]').addEventListener('click', () => {
+    const fresh = createBlankSop(state.sops.length, state.todayIso);
+    state.sops = [...state.sops, fresh];
+    state.selectedSopId = fresh.id;
+    saveLocal(state);
+    statusEl.textContent = `Đã tạo quy trình mới ${fresh.code} (${fresh.version}).`;
+    renderAll();
+  });
+
+  $('[data-act="reset-demo"]').addEventListener('click', () => {
+    state = createDemoSeed();
+    checkedMap = {};
+    saveLocal(state);
+    runFeedbackEl.innerHTML = '';
+    publishFeedbackEl.innerHTML = '';
+    statusEl.textContent = 'Đã nạp lại 3 SOP mẫu Mầm non (DEMO).';
+    renderAll();
+  });
+
+  function downloadMarkdown() {
+    const sop = currentSop();
+    const md = exportSopMarkdown(sop, state.todayIso);
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `SP3-${sop.code}-${sop.version}.md`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    statusEl.textContent = `Đã xuất tệp Markdown SP3 cho ${sop.code} (${sop.version}).`;
+  }
+
+  $('[data-act="export-md"]').addEventListener('click', downloadMarkdown);
+  $('[data-act="export-md-bottom"]').addEventListener('click', downloadMarkdown);
+
+  // Chỉnh thông tin SOP (live validation TC01)
+  root.querySelectorAll<HTMLInputElement>('[data-meta]').forEach((inp) => {
+    inp.addEventListener('input', () => {
+      const sop = currentSop();
+      const key = inp.dataset.meta as 'title' | 'ownerRole' | 'approverRole' | 'trigger' | 'input' | 'expectedOutput';
+      sop[key] = inp.value;
+      replaceCurrentSop(sop);
+      renderTabs();
+      renderValidation(sop);
+    });
+  });
+
+  // Chỉnh chỉ số Trước / Sau
+  root.querySelectorAll<HTMLInputElement>('[data-metric]').forEach((inp) => {
+    inp.addEventListener('input', () => {
+      const sop = currentSop();
+      const val = Math.max(0, Number(inp.value) || 0);
+      const key = inp.dataset.metric;
+      if (key === 'beforeMinutes') sop.beforeMetrics.minutes = val;
+      if (key === 'afterMinutes') sop.afterMetrics.minutes = val;
+      if (key === 'beforeError') sop.beforeMetrics.errorRatePct = val;
+      if (key === 'afterError') sop.afterMetrics.errorRatePct = val;
+      replaceCurrentSop(sop);
+      renderMetrics(sop);
+    });
+  });
+
+  // Tương tác bảng bước (toggle required/redundant, nextStepId -> TC03, delete)
+  stepsBodyEl.addEventListener('change', (e) => {
+    const sel = (e.target as HTMLElement).closest<HTMLSelectElement>('[data-step-next]');
+    if (!sel) return;
+    const sop = currentSop();
+    const st = sop.steps.find((x) => x.id === sel.dataset.stepNext);
+    if (!st) return;
+    st.nextStepId = sel.value || null;
+    replaceCurrentSop(sop);
+    renderValidation(sop);
+  });
+
+  stepsBodyEl.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!btn) return;
+    const sop = currentSop();
+
+    if (btn.dataset.toggleReq) {
+      const st = sop.steps.find((x) => x.id === btn.dataset.toggleReq);
+      if (st) st.required = !st.required;
+    } else if (btn.dataset.toggleRed) {
+      const st = sop.steps.find((x) => x.id === btn.dataset.toggleRed);
+      if (st) st.redundant = !st.redundant;
+      syncAfterSteps(sop);
+    } else if (btn.dataset.delStep) {
+      const id = btn.dataset.delStep;
+      sop.steps = sop.steps
+        .filter((x) => x.id !== id)
+        .map((x, idx) => ({ ...x, order: idx + 1, nextStepId: x.nextStepId === id ? null : x.nextStepId }));
+      syncAfterSteps(sop);
+    }
+
+    replaceCurrentSop(sop);
+    renderMetrics(sop);
+    renderValidation(sop);
+    renderSteps(sop);
+    renderChecklist(sop);
+  });
+
+  // Thêm bước mới
+  addStepForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const titleInp = addStepForm.elements.namedItem('title') as HTMLInputElement;
+    const rInp = addStepForm.elements.namedItem('raciR') as HTMLInputElement;
+    const aInp = addStepForm.elements.namedItem('raciA') as HTMLInputElement;
+    const reqInp = addStepForm.elements.namedItem('required') as HTMLInputElement;
+    const title = titleInp.value.trim();
+    if (!title) {
+      statusEl.textContent = 'Chưa nhập tên bước mới.';
+      titleInp.focus();
+      return;
+    }
+    const sop = currentSop();
+    const nextNum = sop.steps.length + 1;
+    const newId = `s${Date.now().toString(36).slice(-3)}${nextNum}`;
+    const prevLast = sop.steps[sop.steps.length - 1];
+    if (prevLast && prevLast.nextStepId === null) prevLast.nextStepId = newId;
+    sop.steps.push({
+      id: newId,
+      order: nextNum,
+      title,
+      required: reqInp.checked,
+      redundant: false,
+      raciR: rInp.value.trim() || 'Nhân viên thực hiện',
+      raciA: aInp.value.trim() || sop.approverRole,
+      nextStepId: null,
+    });
+    syncAfterSteps(sop);
+    replaceCurrentSop(sop);
+    titleInp.value = '';
+    statusEl.textContent = `Đã thêm bước "${title}" vào ${sop.code}.`;
+    renderMetrics(sop);
+    renderValidation(sop);
+    renderSteps(sop);
+    renderChecklist(sop);
+  });
+
+  // Checklist runner (TC02)
+  checklistEl.addEventListener('change', (e) => {
+    const chk = (e.target as HTMLElement).closest<HTMLInputElement>('[data-chk-step]');
+    if (!chk) return;
+    const sop = currentSop();
+    const set = currentChecked(sop);
+    if (chk.checked) set.add(chk.dataset.chkStep!);
+    else set.delete(chk.dataset.chkStep!);
+    checkedMap[sop.id] = [...set];
+    runFeedbackEl.innerHTML = '';
+  });
+
+  $('[data-act="check-all"]').addEventListener('click', () => {
+    const sop = currentSop();
+    checkedMap[sop.id] = sop.steps.filter((s) => !s.redundant).map((s) => s.id);
+    runFeedbackEl.innerHTML = '';
+    renderChecklist(sop);
+  });
+
+  $('[data-act="uncheck-all"]').addEventListener('click', () => {
+    const sop = currentSop();
+    checkedMap[sop.id] = [];
+    runFeedbackEl.innerHTML = '';
+    renderChecklist(sop);
+  });
+
+  $('[data-act="run-checklist"]').addEventListener('click', () => {
+    const sop = currentSop();
+    const checked = [...currentChecked(sop)];
+    const res = completeChecklistRun(sop, checked, actorInp.value, `${state.todayIso} 09:00`);
+    if (!res.ok) {
+      runFeedbackEl.innerHTML = `<div class="warn" role="alert"><strong>✗ Chưa thể hoàn thành lượt chạy:</strong> ${esc(res.message)}</div>`;
+      return;
+    }
+    replaceCurrentSop(res.updatedSop);
+    runFeedbackEl.innerHTML = `<div class="ok-box"><strong>✓ Đã ghi nhận lượt chạy ${esc(res.execution.id)}</strong> gắn với phiên bản <code>${esc(res.execution.sopVersion)}</code> (${res.execution.checkedStepIds.length}/${res.execution.stepsSnapshot.length} bước).</div>`;
+    renderHistory(res.updatedSop);
+  });
+
+  // Ngoại lệ quá hạn (TC04)
+  todayInp.addEventListener('change', () => {
+    if (!isIsoDate(todayInp.value)) return;
+    state.todayIso = todayInp.value;
+    saveLocal(state);
+    renderExceptions(currentSop());
+  });
+
+  excBodyEl.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-resolve-exc]');
+    if (!btn) return;
+    const sop = currentSop();
+    const ex = sop.exceptions.find((x) => x.id === btn.dataset.resolveExc);
+    if (!ex) return;
+    ex.status = 'resolved';
+    ex.resolutionNote = `Đã xử lý xác nhận ngày ${viDate(state.todayIso)}.`;
+    replaceCurrentSop(sop);
+    renderExceptions(sop);
+  });
+
+  addExcForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const descInp = addExcForm.elements.namedItem('description') as HTMLInputElement;
+    const dueInp = addExcForm.elements.namedItem('dueDate') as HTMLInputElement;
+    const roleInp = addExcForm.elements.namedItem('approverRole') as HTMLInputElement;
+    const desc = descInp.value.trim();
+    if (!desc) {
+      descInp.focus();
+      return;
+    }
+    const sop = currentSop();
+    sop.exceptions.push({
+      id: `EX-${String(sop.exceptions.length + 1).padStart(2, '0')}-${Date.now().toString(36).slice(-2)}`,
+      sopId: sop.id,
+      stepId: sop.steps[0]?.id ?? 's1',
+      description: desc,
+      reportedBy: actorInp.value.trim() || 'Nhân viên thực hiện',
+      approverRole: roleInp.value.trim() || sop.approverRole,
+      dueDate: isIsoDate(dueInp.value) ? dueInp.value : state.todayIso,
+      status: 'open',
+    });
+    replaceCurrentSop(sop);
+    descInp.value = '';
+    renderExceptions(sop);
+  });
+
+  // Ban hành phiên bản mới (TC05)
+  publishForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const noteInp = publishForm.elements.namedItem('changeNote') as HTMLInputElement;
+    const appInp = publishForm.elements.namedItem('approver') as HTMLInputElement;
+    const sop = currentSop();
+    const res = publishNewVersion(sop, sop.steps, noteInp.value, appInp.value, state.todayIso);
+    if (!res.ok) {
+      publishFeedbackEl.innerHTML = `<div class="warn" role="alert"><strong>✗ Không thể ban hành phiên bản mới vì SOP còn lỗi:</strong><ul>${res.errors
+        .map((er) => `<li><code>${esc(er.code)}</code> — ${esc(er.message)}</li>`)
+        .join('')}</ul></div>`;
+      return;
+    }
+    replaceCurrentSop(res.sop);
+    noteInp.value = '';
+    publishFeedbackEl.innerHTML = `<div class="ok-box"><strong>✓ TC05 — Đã ban hành phiên bản ${esc(res.newVersion)}</strong> (từ ${esc(res.previousVersion)}). Toàn bộ ${res.sop.executions.length} lượt chạy trước đây vẫn giữ nguyên phiên bản gốc để truy vết.</div>`;
+    renderAll();
+  });
+
+  renderAll();
+</script>

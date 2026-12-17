@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import type { SearchDoc } from '../lib/search';
 import { u, lessonPath } from '../lib/url';
 import { isLabReady } from '../lib/labsReady';
+import catalog49 from '../../content/apps/catalog49.json';
 
 /** Chỉ mục tìm kiếm tĩnh, sinh khi build. Không chứa dữ liệu người dùng. */
 export const GET: APIRoute = async () => {
@@ -39,6 +40,18 @@ export const GET: APIRoute = async () => {
   }
   for (const g of await getCollection('glossary')) {
     docs.push({ id: g.data.id, type: 'glossary', title: `${g.data.term}${g.data.en ? ` (${g.data.en})` : ''}`, url: u(`/resources/glossary#${g.data.id}`), summary: g.data.definition, tags: [], levels: [], text: g.data.example ?? '' });
+  }
+  for (const app of catalog49) {
+    docs.push({
+      id: app.code,
+      type: 'resource',
+      title: `${app.code} – ${app.name}`,
+      url: u(app.href ?? `/apps#${app.code}`),
+      summary: `${app.description} (Ngày ${app.day}, Mục ${app.section}, ${app.sp.join(', ')})`,
+      tags: [app.priorityLabel, app.status === 'ready' ? 'Sẵn sàng' : 'Kế hoạch', ...app.sp],
+      levels: ['MN', 'TH', 'THCS', 'THPT'],
+      text: `${app.code} ${app.name} ${app.description}`,
+    });
   }
   return new Response(JSON.stringify(docs), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 };

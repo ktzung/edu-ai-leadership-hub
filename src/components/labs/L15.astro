@@ -1,0 +1,880 @@
+---
+// Lab L15 – Trung tâm Năng lực số (Digital Competency Center, D1.02).
+// Logic thuần TypeScript ở src/lib/labs/competency.ts (có unit test TC01–TC05).
+import {
+  CAMPUSES,
+  DEMO_SCHOOL_NAME,
+  DEMO_TERM,
+  RULE_NO_ZERO_AND_NO_OFFICIAL_RANK,
+  VIEWER_ROLES,
+} from '../../lib/labs/competency';
+---
+<section class="lab" id="lab-l15" aria-labelledby="l15-h">
+  <h2 id="l15-h">Thực hành: Trung tâm Năng lực số (D1.02)</h2>
+  <p class="note" role="note">
+    <strong>Chế độ ngoại tuyến – dữ liệu DEMO giả lập.</strong>
+    Lab chạy hoàn toàn trên trình duyệt, lưu trạng thái tại <code>localStorage</code> (<code>edu-ai-hub:lab-L15</code>), không gửi dữ liệu ra ngoài.
+    Tất cả 12 GV (<code>GV_DEMO_01</code>–<code>GV_DEMO_12</code>) và 3 CBQL (<code>CBQL_DEMO_01</code>–<code>CBQL_DEMO_03</code>) tại
+    <strong>{DEMO_SCHOOL_NAME}</strong> ({DEMO_TERM}) đều là dữ liệu giả định.
+  </p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Quy tắc nghiệp vụ cốt lõi (TT 18/2026/TT-BGDĐT)</h3>
+    <ul>
+      <li><strong>TC01 – Đúng bộ theo vai trò:</strong> GV mầm non dùng khung <strong>6 miền (20 năng lực, Bảng 1)</strong>; CBQL dùng khung bổ sung <strong>5 miền (24 năng lực, Bảng 3)</strong>.</li>
+      <li><strong>TC02 – Duyệt minh chứng độc lập:</strong> Từ chối bắt buộc nhập lý do và chuyển trạng thái <code>Cần bổ sung</code>; người thực hiện không tự duyệt minh chứng của chính mình.</li>
+      <li><strong>TC03 – Tái đánh giá giữ lịch sử:</strong> Mỗi lần tái đánh giá tăng phiên bản (<code>v1 → v2…</code>) và bảo toàn toàn bộ lịch sử phiên bản trước.</li>
+      <li><strong>TC04 – Phân quyền RBAC:</strong> Khi chọn vai trò <code>GV</code>, hệ thống chỉ hiển thị hồ sơ của chính GV đó, không hiển thị hồ sơ người khác.</li>
+      <li><strong>TC05 – Thiếu dữ liệu không tính 0:</strong> {RULE_NO_ZERO_AND_NO_OFFICIAL_RANK}</li>
+    </ul>
+  </div>
+
+  <!-- Thanh chuyển vai trò, cơ sở và thao tác chung -->
+  <div class="card l15-controls" aria-label="Bộ lọc vai trò và cơ sở">
+    <div class="field-row">
+      <div class="field">
+        <label for="l15-viewer-role">Vai trò đang xem (RBAC)</label>
+        <select id="l15-viewer-role" data-viewer-role>
+          {VIEWER_ROLES.map((r) => <option value={r.id}>{r.label}</option>)}
+        </select>
+      </div>
+      <div class="field" data-gv-picker-wrap>
+        <label for="l15-viewer-id">Tài khoản GV đang đăng nhập (DEMO)</label>
+        <select id="l15-viewer-id" data-viewer-id></select>
+      </div>
+      <div class="field" data-campus-wrap>
+        <label for="l15-campus">Lọc theo cơ sở</label>
+        <select id="l15-campus" data-campus>
+          <option value="ALL">Tất cả cơ sở (CS1 &amp; CS2)</option>
+          {CAMPUSES.map((c) => <option value={c.id}>{c.label}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="l15-profile-select">Chọn hồ sơ đang thao tác</label>
+        <select id="l15-profile-select" data-profile-select></select>
+      </div>
+    </div>
+    <p class="hint" data-rbac-hint style="margin:.2rem 0 .6rem"></p>
+    <div class="toolbar" style="margin-bottom:0">
+      <button class="btn secondary small" type="button" data-act="reset">Khôi phục dữ liệu DEMO</button>
+      <button class="btn small" type="button" data-act="export-md">Tải báo cáo (Markdown)</button>
+      <button class="btn secondary small" type="button" data-act="export-csv">Tải bảng dữ liệu (CSV)</button>
+    </div>
+  </div>
+
+  <div data-alert role="alert" aria-live="assertive"></div>
+  <p data-status class="hint" aria-live="polite"></p>
+
+  <!-- 1. Thông tin hồ sơ & Khung năng lực -->
+  <h3>1. Hồ sơ năng lực &amp; Tự đánh giá – Nộp minh chứng</h3>
+  <div data-profile-header></div>
+
+  <div class="field-row" style="margin-top:.8rem">
+    <div class="field" style="max-width:24rem">
+      <label for="l15-domain-filter">Lọc theo miền năng lực</label>
+      <select id="l15-domain-filter" data-domain-filter></select>
+    </div>
+    <div class="field" style="max-width:16rem">
+      <label for="l15-status-filter">Lọc theo trạng thái minh chứng</label>
+      <select id="l15-status-filter" data-status-filter>
+        <option value="ALL">Tất cả trạng thái</option>
+        <option value="verified">✓ Đã xác nhận</option>
+        <option value="pending">⏳ Chờ duyệt</option>
+        <option value="need_revision">✗ Cần bổ sung</option>
+        <option value="unverified">? Chưa xác nhận (thiếu MC)</option>
+      </select>
+    </div>
+  </div>
+
+  <div data-assessment-list></div>
+
+  <!-- 2. Tái đánh giá & Lịch sử phiên bản -->
+  <h3>2. Tái đánh giá &amp; Lịch sử phiên bản (TC03)</h3>
+  <div class="card">
+    <p class="hint" style="margin-top:0">
+      Khi thực hiện tái đánh giá sau đợt bồi dưỡng, hệ thống lưu bản chụp (snapshot) của phiên bản hiện tại vào lịch sử và tăng phiên bản hồ sơ lên <code>+1</code>.
+    </p>
+    <div class="field-row">
+      <div class="field">
+        <label for="l15-reassess-note">Ghi chú đợt tái đánh giá</label>
+        <input type="text" id="l15-reassess-note" data-reassess-note placeholder="Ví dụ: Tái đánh giá cuối học kỳ I sau tập huấn AI" maxlength="200" />
+      </div>
+      <div class="field" style="flex:0 0 auto">
+        <button class="btn" type="button" data-act="reassess">Tái đánh giá (Tạo phiên bản mới)</button>
+      </div>
+    </div>
+    <div data-history-list style="margin-top:.8rem"></div>
+  </div>
+
+  <!-- 3. Kế hoạch bồi dưỡng cá nhân & Người hỗ trợ -->
+  <h3>3. Kế hoạch bồi dưỡng cá nhân &amp; Phân công người hỗ trợ</h3>
+  <div class="card">
+    <form data-plan-form>
+      <div class="field-row">
+        <div class="field">
+          <label for="l15-plan-comp">Tiêu chí cần bồi dưỡng</label>
+          <select id="l15-plan-comp" data-plan-comp></select>
+        </div>
+        <div class="field" style="max-width:12rem">
+          <label for="l15-plan-level">Mức mục tiêu</label>
+          <select id="l15-plan-level" data-plan-level>
+            <option value="co-ban">Cơ bản</option>
+            <option value="thanh-thao" selected>Thành thạo</option>
+            <option value="nang-cao">Nâng cao</option>
+          </select>
+        </div>
+        <div class="field" style="max-width:12rem">
+          <label for="l15-plan-due">Hạn hoàn thành</label>
+          <input type="date" id="l15-plan-due" data-plan-due value="2027-01-30" />
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="l15-plan-goal">Mục tiêu &amp; hoạt động bồi dưỡng</label>
+          <input type="text" id="l15-plan-goal" data-plan-goal placeholder="Ví dụ: Thiết kế học liệu số an toàn, không chứa ảnh trẻ" maxlength="240" />
+        </div>
+        <div class="field" style="max-width:16rem">
+          <label for="l15-plan-mentor">Người hỗ trợ (Mentor)</label>
+          <input type="text" id="l15-plan-mentor" data-plan-mentor placeholder="Ví dụ: Tổ trưởng chuyên môn CS1" maxlength="100" />
+        </div>
+      </div>
+      <div class="toolbar" style="margin-bottom:0">
+        <button class="btn small" type="submit" data-act="add-plan">Lưu kế hoạch bồi dưỡng</button>
+      </div>
+    </form>
+    <div data-plan-list style="margin-top:1rem"></div>
+  </div>
+
+  <!-- 4. Dashboard thống kê khoảng trống -->
+  <h3>4. Dashboard thống kê khoảng trống năng lực (TC05)</h3>
+  <div class="note" role="note">
+    <strong>Nguyên tắc đọc số liệu:</strong> {RULE_NO_ZERO_AND_NO_OFFICIAL_RANK}
+  </div>
+  <div data-dashboard aria-live="polite"></div>
+</section>
+
+<style>
+  #lab-l15 .l15-controls { margin-top: 1rem; }
+  #lab-l15 :global(.l15-item) {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: .8rem .9rem;
+    margin-bottom: .75rem;
+    background: var(--surface);
+  }
+  #lab-l15 :global(.l15-item-head) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem .6rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: .45rem;
+  }
+  #lab-l15 :global(.l15-item-title) {
+    font-weight: 700;
+    color: var(--navy);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #lab-l15 :global(.l15-review-box) {
+    margin-top: .6rem;
+    padding-top: .6rem;
+    border-top: 1px dashed var(--line);
+  }
+  #lab-l15 :global(.l15-meta) {
+    font-size: .86rem;
+    color: var(--muted);
+    margin: .25rem 0;
+    overflow-wrap: anywhere;
+  }
+  #lab-l15 :global(.l15-history-item) {
+    border-left: 4px solid var(--teal);
+    padding: .45rem .75rem;
+    margin: .5rem 0;
+    background: var(--bg);
+    border-radius: 0 6px 6px 0;
+  }
+  #lab-l15 input[type='date'] {
+    background: var(--surface);
+    border: 1px solid #8796a8;
+    border-radius: 6px;
+    padding: .4rem .55rem;
+    min-height: 2.4rem;
+    width: 100%;
+  }
+  @media (max-width: 480px) {
+    #lab-l15 .field-row { flex-direction: column; align-items: stretch; }
+    #lab-l15 .field-row .field { max-width: 100% !important; flex: 1 1 auto; }
+    #lab-l15 :global(.toolbar) { flex-direction: column; align-items: stretch; }
+    #lab-l15 :global(.toolbar .btn) { width: 100%; }
+  }
+</style>
+
+<script>
+  import {
+    CAMPUSES,
+    LEVELS,
+    LEVEL_LABEL,
+    STATUS_META,
+    VIEWER_ROLES,
+    computeGapStats,
+    createDemoSeed,
+    createLearningPlan,
+    exportCompetencyCsv,
+    exportCompetencyMarkdown,
+    filterProfilesByViewer,
+    getFrameworkForRole,
+    getRolePermissions,
+    isCampusId,
+    isCompetencyLevel,
+    isViewerRole,
+    reassessProfile,
+    reviewProfileEvidence,
+    submitAssessment,
+    type CampusId,
+    type CompetencyLevel,
+    type CompetencyProfile,
+    type VerificationStatus,
+    type ViewerRole,
+  } from '../../lib/labs/competency';
+
+  const STORAGE_KEY = 'edu-ai-hub:lab-L15';
+
+  interface L15State {
+    viewerRole: ViewerRole;
+    viewerId: string;
+    campusFilter: CampusId | 'ALL';
+    selectedProfileId: string;
+    domainFilter: string;
+    statusFilter: VerificationStatus | 'ALL';
+    profiles: CompetencyProfile[];
+  }
+
+  function defaultState(): L15State {
+    const profiles = createDemoSeed();
+    return {
+      viewerRole: 'PHT',
+      viewerId: 'GV_DEMO_01',
+      campusFilter: 'ALL',
+      selectedProfileId: profiles[0].id,
+      domainFilter: 'ALL',
+      statusFilter: 'ALL',
+      profiles,
+    };
+  }
+
+  function loadState(): L15State {
+    try {
+      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null;
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw) as Partial<L15State>;
+      if (!Array.isArray(parsed.profiles) || parsed.profiles.length === 0) return defaultState();
+      const base = defaultState();
+      return {
+        viewerRole: isViewerRole(parsed.viewerRole) ? parsed.viewerRole : base.viewerRole,
+        viewerId: typeof parsed.viewerId === 'string' ? parsed.viewerId : base.viewerId,
+        campusFilter:
+          parsed.campusFilter === 'ALL' || isCampusId(parsed.campusFilter) ? parsed.campusFilter : 'ALL',
+        selectedProfileId:
+          typeof parsed.selectedProfileId === 'string' ? parsed.selectedProfileId : parsed.profiles[0].id,
+        domainFilter: typeof parsed.domainFilter === 'string' ? parsed.domainFilter : 'ALL',
+        statusFilter:
+          parsed.statusFilter === 'ALL' ||
+          parsed.statusFilter === 'verified' ||
+          parsed.statusFilter === 'pending' ||
+          parsed.statusFilter === 'need_revision' ||
+          parsed.statusFilter === 'unverified'
+            ? parsed.statusFilter
+            : 'ALL',
+        profiles: parsed.profiles as CompetencyProfile[],
+      };
+    } catch {
+      return defaultState();
+    }
+  }
+
+  function saveState(s: L15State): void {
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+      }
+    } catch {
+      // Bỏ qua khi trình duyệt chặn storage
+    }
+  }
+
+  const root = document.querySelector<HTMLElement>('#lab-l15')!;
+  const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+
+  const viewerRoleSel = $<HTMLSelectElement>('[data-viewer-role]');
+  const gvPickerWrap = $('[data-gv-picker-wrap]');
+  const viewerIdSel = $<HTMLSelectElement>('[data-viewer-id]');
+  const campusWrap = $('[data-campus-wrap]');
+  const campusSel = $<HTMLSelectElement>('[data-campus]');
+  const profileSel = $<HTMLSelectElement>('[data-profile-select]');
+  const rbacHint = $('[data-rbac-hint]');
+  const alertBox = $('[data-alert]');
+  const statusBox = $('[data-status]');
+  const profileHeader = $('[data-profile-header]');
+  const domainFilterSel = $<HTMLSelectElement>('[data-domain-filter]');
+  const statusFilterSel = $<HTMLSelectElement>('[data-status-filter]');
+  const assessmentList = $('[data-assessment-list]');
+  const reassessNoteInput = $<HTMLInputElement>('[data-reassess-note]');
+  const reassessBtn = $<HTMLButtonElement>('[data-act="reassess"]');
+  const historyList = $('[data-history-list]');
+  const planForm = $<HTMLFormElement>('[data-plan-form]');
+  const planCompSel = $<HTMLSelectElement>('[data-plan-comp]');
+  const planLevelSel = $<HTMLSelectElement>('[data-plan-level]');
+  const planDueInput = $<HTMLInputElement>('[data-plan-due]');
+  const planGoalInput = $<HTMLInputElement>('[data-plan-goal]');
+  const planMentorInput = $<HTMLInputElement>('[data-plan-mentor]');
+  const planList = $('[data-plan-list]');
+  const dashboardBox = $('[data-dashboard]');
+
+  const esc = (s: string) =>
+    s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  let st: L15State = loadState();
+
+  function getActorId(): string {
+    if (st.viewerRole === 'GV') return st.viewerId;
+    if (st.viewerRole === 'PHT') return 'PHT_DEMO_01';
+    if (st.viewerRole === 'CBQL') return 'CBQL_DEMO_01';
+    return 'REVIEWER_DEMO_01';
+  }
+
+  function getVisibleProfiles(): CompetencyProfile[] {
+    return filterProfilesByViewer(st.profiles, st.viewerRole, st.viewerId, st.campusFilter);
+  }
+
+  function getActiveProfile(visible: CompetencyProfile[]): CompetencyProfile | null {
+    if (visible.length === 0) return null;
+    const found = visible.find((p) => p.id === st.selectedProfileId);
+    if (found) return found;
+    st.selectedProfileId = visible[0].id;
+    return visible[0];
+  }
+
+  function updateProfile(next: CompetencyProfile) {
+    st.profiles = st.profiles.map((p) => (p.id === next.id ? next : p));
+    saveState(st);
+  }
+
+  function showAlert(msg: string, type: 'warn' | 'ok' = 'warn') {
+    if (!msg) {
+      alertBox.innerHTML = '';
+      return;
+    }
+    alertBox.innerHTML = `<div class="${type === 'warn' ? 'warn' : 'ok-box'}"><strong>${esc(msg)}</strong></div>`;
+  }
+
+  function renderControls(visible: CompetencyProfile[], active: CompetencyProfile | null) {
+    viewerRoleSel.value = st.viewerRole;
+    const isGv = st.viewerRole === 'GV';
+    gvPickerWrap.hidden = !isGv;
+    campusWrap.hidden = isGv;
+
+    const gvProfiles = st.profiles.filter((p) => p.role === 'GV');
+    viewerIdSel.innerHTML = gvProfiles
+      .map((p) => `<option value="${esc(p.id)}" ${p.id === st.viewerId ? 'selected' : ''}>${esc(p.id)} – ${esc(p.fullName)} (${p.campus})</option>`)
+      .join('');
+
+    campusSel.value = st.campusFilter;
+
+    profileSel.innerHTML = visible
+      .map(
+        (p) =>
+          `<option value="${esc(p.id)}" ${active && p.id === active.id ? 'selected' : ''}>${esc(p.id)} (${p.role} · ${p.campus} · v${p.version})</option>`,
+      )
+      .join('');
+
+    const roleMeta = VIEWER_ROLES.find((r) => r.id === st.viewerRole)!;
+    const perms = getRolePermissions(st.viewerRole);
+    rbacHint.textContent = isGv
+      ? `Quyền GV (TC04): Đang xem ${visible.length}/15 hồ sơ (chỉ hồ sơ của ${st.viewerId}). Không xem được hồ sơ đồng nghiệp và không tự duyệt minh chứng.`
+      : `Vai trò ${roleMeta.label}: ${roleMeta.desc}. Phạm vi hiển thị: ${visible.length} hồ sơ (${st.campusFilter === 'ALL' ? 'CS1 & CS2' : st.campusFilter}). Duyệt minh chứng: ${perms.canApprove ? 'Có (trừ hồ sơ của chính mình)' : 'Không'}.`;
+  }
+
+  function renderProfileHeader(active: CompetencyProfile | null) {
+    if (!active) {
+      profileHeader.innerHTML = '<div class="empty">Không có hồ sơ nào trong phạm vi lọc hiện tại.</div>';
+      return;
+    }
+    const fw = getFrameworkForRole(active.role);
+    const verified = active.items.filter((x) => x.evidenceRef.trim() && x.status === 'verified').length;
+    const pending = active.items.filter((x) => x.evidenceRef.trim() && x.status === 'pending').length;
+    const needRev = active.items.filter((x) => x.evidenceRef.trim() && x.status === 'need_revision').length;
+    const unverified = active.items.filter((x) => !x.evidenceRef.trim() || x.status === 'unverified').length;
+
+    profileHeader.innerHTML = `
+      <div class="card">
+        <div class="l15-item-head">
+          <div>
+            <strong>${esc(active.fullName)}</strong>
+            <span class="badge goc">${esc(active.id)}</span>
+            <span class="badge mo-rong">${active.role === 'GV' ? 'GV mầm non · 6 miền' : 'CBQL · 5 miền'}</span>
+            <span class="badge muted">${esc(active.campus)} · Phiên bản v${active.version}</span>
+          </div>
+          <span class="hint">Cập nhật: ${esc(active.updatedAt)}</span>
+        </div>
+        <p class="l15-meta"><strong>Bộ khung áp dụng (TC01):</strong> ${esc(fw.title)} — ${esc(fw.tableRef)} (${fw.domains.length} miền, ${fw.totalCompetencies} năng lực).</p>
+        <div class="toolbar" style="margin:.4rem 0 0">
+          <span class="badge ok">✓ Đã xác nhận: ${verified}/${active.items.length}</span>
+          <span class="badge muted">⏳ Chờ duyệt: ${pending}</span>
+          <span class="badge warn">✗ Cần bổ sung: ${needRev}</span>
+          <span class="badge warn">? Chưa xác nhận (thiếu MC): ${unverified}</span>
+        </div>
+      </div>`;
+  }
+
+  function renderDomainFilter(active: CompetencyProfile | null) {
+    if (!active) {
+      domainFilterSel.innerHTML = '<option value="ALL">Tất cả miền</option>';
+      return;
+    }
+    const fw = getFrameworkForRole(active.role);
+    const validIds = new Set(fw.domains.map((d) => String(d.id)));
+    if (st.domainFilter !== 'ALL' && !validIds.has(st.domainFilter)) {
+      st.domainFilter = 'ALL';
+    }
+    domainFilterSel.innerHTML = [
+      `<option value="ALL" ${st.domainFilter === 'ALL' ? 'selected' : ''}>Tất cả ${fw.domains.length} miền (${fw.totalCompetencies} tiêu chí)</option>`,
+      ...fw.domains.map(
+        (d) =>
+          `<option value="${d.id}" ${st.domainFilter === String(d.id) ? 'selected' : ''}>Miền ${d.id}. ${esc(d.name)} (${d.competencies.length})</option>`,
+      ),
+    ].join('');
+    statusFilterSel.value = st.statusFilter;
+  }
+
+  function renderAssessmentList(active: CompetencyProfile | null) {
+    if (!active) {
+      assessmentList.innerHTML = '';
+      return;
+    }
+    const perms = getRolePermissions(st.viewerRole);
+    const actor = getActorId();
+    const canEdit = perms.canSelfAssess && (st.viewerRole !== 'GV' || active.id === st.viewerId);
+
+    const filtered = active.items.filter((it) => {
+      if (st.domainFilter !== 'ALL' && String(it.domainId) !== st.domainFilter) return false;
+      const effStatus: VerificationStatus = !it.evidenceRef.trim() ? 'unverified' : it.status;
+      if (st.statusFilter !== 'ALL' && effStatus !== st.statusFilter) return false;
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      assessmentList.innerHTML = '<div class="empty">Không có tiêu chí nào khớp bộ lọc miền/trạng thái hiện tại.</div>';
+      return;
+    }
+
+    assessmentList.innerHTML = filtered
+      .map((it) => {
+        const effStatus: VerificationStatus = !it.evidenceRef.trim() ? 'unverified' : it.status;
+        const sm = STATUS_META[effStatus];
+        const levelOpts = LEVELS.map(
+          (lv) => `<option value="${lv.id}" ${it.selfLevel === lv.id ? 'selected' : ''}>${lv.name}</option>`,
+        ).join('');
+        const isSelfOwner = actor === active.id || actor === it.submittedBy;
+
+        const reviewHtml = perms.canApprove
+          ? `<div class="l15-review-box">
+              <div class="field-row">
+                <div class="field">
+                  <label for="l15-reason-${esc(it.competencyCode)}">Phản hồi của người duyệt (bắt buộc nếu từ chối)</label>
+                  <input type="text" id="l15-reason-${esc(it.competencyCode)}" data-review-reason="${esc(it.competencyCode)}" value="${esc(it.reviewReason ?? '')}" placeholder="Nhập lý do từ chối hoặc ghi chú xác nhận..." maxlength="260" />
+                </div>
+              </div>
+              <div class="toolbar" style="margin:.3rem 0 0">
+                <button class="btn small" type="button" data-act="approve" data-code="${esc(it.competencyCode)}">✓ Xác nhận minh chứng</button>
+                <button class="btn small secondary" type="button" data-act="reject" data-code="${esc(it.competencyCode)}">✗ Từ chối (Cần bổ sung)</button>
+                ${isSelfOwner ? '<span class="hint">Lưu ý: Người thực hiện không thể tự duyệt hồ sơ của chính mình.</span>' : ''}
+              </div>
+            </div>`
+          : '';
+
+        return `<article class="l15-item" data-comp-card="${esc(it.competencyCode)}">
+          <div class="l15-item-head">
+            <div class="l15-item-title">Miền ${it.domainId} · ${esc(it.competencyCode)} – ${esc(it.competencyName)}</div>
+            <span class="badge ${sm.badgeClass}">${sm.symbol} ${esc(sm.label)}</span>
+          </div>
+          <div class="field-row">
+            <div class="field" style="max-width:12rem">
+              <label for="l15-lv-${esc(it.competencyCode)}">Mức tự đánh giá</label>
+              <select id="l15-lv-${esc(it.competencyCode)}" data-item-level="${esc(it.competencyCode)}" ${canEdit ? '' : 'disabled'}>${levelOpts}</select>
+            </div>
+            <div class="field">
+              <label for="l15-ref-${esc(it.competencyCode)}">Mã / đường dẫn minh chứng giả lập (để trống = Chưa xác nhận)</label>
+              <input type="text" id="l15-ref-${esc(it.competencyCode)}" data-item-ref="${esc(it.competencyCode)}" value="${esc(it.evidenceRef)}" placeholder="Ví dụ: MC-CS1-${esc(active.id)}-${esc(it.competencyCode.replace('.', '_'))}.pdf" maxlength="160" ${canEdit ? '' : 'disabled'} />
+            </div>
+          </div>
+          <div class="field">
+            <label for="l15-note-${esc(it.competencyCode)}">Mô tả minh chứng (không ghi thông tin cá nhân trẻ/GV thật)</label>
+            <input type="text" id="l15-note-${esc(it.competencyCode)}" data-item-note="${esc(it.competencyCode)}" value="${esc(it.evidenceNote ?? '')}" maxlength="220" ${canEdit ? '' : 'disabled'} />
+          </div>
+          ${canEdit ? `<div class="toolbar" style="margin:.3rem 0"><button class="btn small" type="button" data-act="save-item" data-code="${esc(it.competencyCode)}">Lưu tự đánh giá &amp; nộp minh chứng</button></div>` : ''}
+          ${
+            it.reviewer
+              ? `<p class="l15-meta"><strong>Phản hồi duyệt gần nhất:</strong> ${esc(it.reviewReason ?? '')} — <em>${esc(it.reviewer)}</em> (${esc(it.reviewedAt ?? '')})</p>`
+              : ''
+          }
+          ${reviewHtml}
+        </article>`;
+      })
+      .join('');
+  }
+
+  function renderHistory(active: CompetencyProfile | null) {
+    if (!active) {
+      historyList.innerHTML = '';
+      reassessBtn.disabled = true;
+      return;
+    }
+    const perms = getRolePermissions(st.viewerRole);
+    reassessBtn.disabled = !perms.canSelfAssess;
+
+    if (active.history.length === 0) {
+      historyList.innerHTML = `<p class="hint">Phiên bản hiện tại: <strong>v${active.version}</strong>. Chưa có bản lịch sử tái đánh giá nào.</p>`;
+      return;
+    }
+
+    historyList.innerHTML = `
+      <p class="hint" style="margin-bottom:.4rem">Phiên bản hiện tại: <strong>v${active.version}</strong> · Đang lưu <strong>${active.history.length}</strong> bản lịch sử trước đó:</p>
+      ${[...active.history]
+        .reverse()
+        .map((snap) => {
+          const verified = snap.items.filter((x) => x.evidenceRef.trim() && x.status === 'verified').length;
+          const unverified = snap.items.filter((x) => !x.evidenceRef.trim() || x.status === 'unverified').length;
+          return `<div class="l15-history-item">
+            <strong>Phiên bản v${snap.version}</strong> · <span class="hint">${esc(snap.assessedAt)} · bởi ${esc(snap.assessedBy)}</span>
+            <div>${esc(snap.note)}</div>
+            <div class="hint">Tóm tắt bản lưu: Đã xác nhận ${verified}/${snap.items.length} · Chưa xác nhận (thiếu MC): ${unverified}</div>
+          </div>`;
+        })
+        .join('')}`;
+  }
+
+  function renderLearningPlans(active: CompetencyProfile | null) {
+    if (!active) {
+      planCompSel.innerHTML = '';
+      planList.innerHTML = '';
+      return;
+    }
+    const perms = getRolePermissions(st.viewerRole);
+    const submitBtn = planForm.querySelector<HTMLButtonElement>('[data-act="add-plan"]')!;
+    submitBtn.disabled = !perms.canCreatePlan;
+
+    const fw = getFrameworkForRole(active.role);
+    planCompSel.innerHTML = fw.domains
+      .flatMap((d) =>
+        d.competencies.map(
+          (c) => `<option value="${esc(c.code)}">Miền ${d.id} · ${esc(c.code)} – ${esc(c.name)}</option>`,
+        ),
+      )
+      .join('');
+
+    if (active.learningPlans.length === 0) {
+      planList.innerHTML = '<div class="empty">Chưa có kế hoạch bồi dưỡng nào cho hồ sơ này.</div>';
+      return;
+    }
+
+    planList.innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Tiêu chí</th>
+              <th>Mục tiêu</th>
+              <th>Mức đích</th>
+              <th>Người hỗ trợ</th>
+              <th>Hạn</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${active.learningPlans
+              .map(
+                (lp) => `<tr>
+                  <td><code>${esc(lp.id)}</code></td>
+                  <td>${esc(lp.competencyCode)} – ${esc(lp.competencyName)}</td>
+                  <td>${esc(lp.goal)}</td>
+                  <td><span class="badge mo-rong">${esc(LEVEL_LABEL[lp.targetLevel])}</span></td>
+                  <td>${esc(lp.mentorName)}</td>
+                  <td>${esc(lp.dueDate)}</td>
+                </tr>`,
+              )
+              .join('')}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  function renderDashboard(visible: CompetencyProfile[]) {
+    const stats = computeGapStats(visible);
+    dashboardBox.innerHTML = `
+      <p class="hint">
+        <strong>Mẫu số thống kê:</strong> ${stats.totalProfiles} hồ sơ (${stats.gvCount} GV, ${stats.cbqlCount} CBQL) ·
+        <strong>${stats.totalRecords}</strong> bản ghi tiêu chí ·
+        Không quy đổi điểm trung bình thành xếp loại chính thức.
+      </p>
+      <div class="grid">
+        <div class="card"><div class="stat">✓ ${stats.verifiedCount}</div><div>Đã xác nhận minh chứng</div><div class="hint">Mẫu số: ${stats.totalRecords} tiêu chí</div></div>
+        <div class="card"><div class="stat">⏳ ${stats.pendingCount}</div><div>Đang chờ duyệt</div><div class="hint">Đã nộp minh chứng</div></div>
+        <div class="card"><div class="stat">✗ ${stats.needRevisionCount}</div><div>Cần bổ sung</div><div class="hint">Đã trả lại kèm lý do</div></div>
+        <div class="card"><div class="stat">? ${stats.unverifiedCount}</div><div>Chưa xác nhận (thiếu MC)</div><div class="hint">KHÔNG tính 0 điểm</div></div>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <strong>Phân bố mức năng lực trên các tiêu chí ĐÃ XÁC NHẬN</strong>
+        <span class="hint">(Mẫu số = ${stats.verifiedCount} tiêu chí đã xác nhận; không gộp ${stats.unverifiedCount} tiêu chí thiếu minh chứng)</span>
+        <div class="toolbar" style="margin:.5rem 0 0">
+          <span class="badge goc">Cơ bản: ${stats.verifiedLevelCounts['co-ban']}</span>
+          <span class="badge mo-rong">Thành thạo: ${stats.verifiedLevelCounts['thanh-thao']}</span>
+          <span class="badge ok">Nâng cao: ${stats.verifiedLevelCounts['nang-cao']}</span>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-top:1rem">
+        <table>
+          <thead>
+            <tr>
+              <th>Nhóm</th>
+              <th>Miền năng lực</th>
+              <th>Tổng tiêu chí</th>
+              <th>✓ Đã xác nhận</th>
+              <th>⏳ Chờ duyệt</th>
+              <th>✗ Cần bổ sung</th>
+              <th>? Thiếu MC (Chưa XN)</th>
+              <th>Cơ bản (đã XN)</th>
+              <th>Tỉ lệ XN</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${stats.byDomain
+              .map(
+                (d) => `<tr>
+                  <td><span class="badge ${d.role === 'GV' ? 'mo-rong' : 'goc'}">${d.role}</span></td>
+                  <td>Miền ${d.domainId}. ${esc(d.domainName)}</td>
+                  <td>${d.totalRecords}</td>
+                  <td>${d.verifiedCount}</td>
+                  <td>${d.pendingCount}</td>
+                  <td>${d.needRevisionCount}</td>
+                  <td>${d.unverifiedCount}</td>
+                  <td>${d.coBanVerified}</td>
+                  <td>${d.verifiedRatePct === null ? '—' : `${d.verifiedRatePct}%`}</td>
+                </tr>`,
+              )
+              .join('')}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  function renderAll() {
+    const visible = getVisibleProfiles();
+    const active = getActiveProfile(visible);
+    renderControls(visible, active);
+    renderProfileHeader(active);
+    renderDomainFilter(active);
+    renderAssessmentList(active);
+    renderHistory(active);
+    renderLearningPlans(active);
+    renderDashboard(visible);
+  }
+
+  /* ---------- Sự kiện tương tác ---------- */
+
+  viewerRoleSel.addEventListener('change', () => {
+    if (!isViewerRole(viewerRoleSel.value)) return;
+    st.viewerRole = viewerRoleSel.value;
+    showAlert('');
+    saveState(st);
+    renderAll();
+    statusBox.textContent = `Đã chuyển sang góc nhìn vai trò ${viewerRoleSel.selectedOptions[0].text}.`;
+  });
+
+  viewerIdSel.addEventListener('change', () => {
+    st.viewerId = viewerIdSel.value;
+    st.selectedProfileId = st.viewerId;
+    showAlert('');
+    saveState(st);
+    renderAll();
+    statusBox.textContent = `Đang xem hồ sơ cá nhân của ${st.viewerId}.`;
+  });
+
+  campusSel.addEventListener('change', () => {
+    const v = campusSel.value;
+    st.campusFilter = v === 'ALL' || isCampusId(v) ? v : 'ALL';
+    showAlert('');
+    saveState(st);
+    renderAll();
+  });
+
+  profileSel.addEventListener('change', () => {
+    st.selectedProfileId = profileSel.value;
+    st.domainFilter = 'ALL';
+    showAlert('');
+    saveState(st);
+    renderAll();
+  });
+
+  domainFilterSel.addEventListener('change', () => {
+    st.domainFilter = domainFilterSel.value;
+    saveState(st);
+    renderAssessmentList(getActiveProfile(getVisibleProfiles()));
+  });
+
+  statusFilterSel.addEventListener('change', () => {
+    const v = statusFilterSel.value;
+    st.statusFilter =
+      v === 'ALL' || v === 'verified' || v === 'pending' || v === 'need_revision' || v === 'unverified'
+        ? v
+        : 'ALL';
+    saveState(st);
+    renderAssessmentList(getActiveProfile(getVisibleProfiles()));
+  });
+
+  assessmentList.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-act]');
+    if (!btn) return;
+    const act = btn.dataset.act;
+    const code = btn.dataset.code;
+    const active = getActiveProfile(getVisibleProfiles());
+    if (!active || !code) return;
+
+    const card = assessmentList.querySelector<HTMLElement>(`[data-comp-card="${code}"]`);
+    if (!card) return;
+
+    if (act === 'save-item') {
+      const lvEl = card.querySelector<HTMLSelectElement>(`[data-item-level="${code}"]`);
+      const refEl = card.querySelector<HTMLInputElement>(`[data-item-ref="${code}"]`);
+      const noteEl = card.querySelector<HTMLInputElement>(`[data-item-note="${code}"]`);
+      const selfLevel: CompetencyLevel = lvEl && isCompetencyLevel(lvEl.value) ? lvEl.value : 'co-ban';
+      const evidenceRef = refEl ? refEl.value : '';
+      const evidenceNote = noteEl ? noteEl.value : '';
+
+      const updated = submitAssessment(
+        active,
+        [{ competencyCode: code, selfLevel, evidenceRef, evidenceNote }],
+        getActorId(),
+      );
+      updateProfile(updated);
+      showAlert('');
+      renderAll();
+      statusBox.textContent = evidenceRef.trim()
+        ? `Đã lưu tự đánh giá và nộp minh chứng cho tiêu chí ${code} (trạng thái: Chờ duyệt).`
+        : `Đã lưu tiêu chí ${code} không có minh chứng → trạng thái: Chưa xác nhận (không tính 0).`;
+      return;
+    }
+
+    if (act === 'approve' || act === 'reject') {
+      const reasonEl = card.querySelector<HTMLInputElement>(`[data-review-reason="${code}"]`);
+      const reason = reasonEl ? reasonEl.value : '';
+      const res = reviewProfileEvidence(active, code, act, getActorId(), reason);
+      if (!res.ok) {
+        showAlert(res.error, 'warn');
+        reasonEl?.focus();
+        return;
+      }
+      updateProfile(res.profile);
+      showAlert(
+        act === 'approve'
+          ? `Đã xác nhận minh chứng tiêu chí ${code}.`
+          : `Đã từ chối minh chứng tiêu chí ${code} và chuyển trạng thái Cần bổ sung.`,
+        'ok',
+      );
+      renderAll();
+    }
+  });
+
+  reassessBtn.addEventListener('click', () => {
+    const active = getActiveProfile(getVisibleProfiles());
+    if (!active) return;
+    const note = reassessNoteInput.value.trim() || `Tái đánh giá từ phiên bản v${active.version}`;
+    const updated = reassessProfile(
+      active,
+      active.items.map((it) => ({
+        competencyCode: it.competencyCode,
+        selfLevel: it.selfLevel,
+        evidenceRef: it.evidenceRef,
+        evidenceNote: it.evidenceNote,
+      })),
+      getActorId(),
+      note,
+    );
+    updateProfile(updated);
+    reassessNoteInput.value = '';
+    showAlert(`Đã tạo phiên bản tái đánh giá v${updated.version} và lưu lịch sử v${active.version}.`, 'ok');
+    renderAll();
+  });
+
+  planForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const active = getActiveProfile(getVisibleProfiles());
+    if (!active) return;
+    const targetLevel: CompetencyLevel = isCompetencyLevel(planLevelSel.value) ? planLevelSel.value : 'thanh-thao';
+    const res = createLearningPlan(
+      active,
+      {
+        competencyCode: planCompSel.value,
+        targetLevel,
+        goal: planGoalInput.value,
+        mentorName: planMentorInput.value,
+        dueDate: planDueInput.value,
+      },
+      getActorId(),
+    );
+    if (!res.ok) {
+      showAlert(res.error, 'warn');
+      return;
+    }
+    updateProfile(res.profile);
+    planGoalInput.value = '';
+    planMentorInput.value = '';
+    showAlert(`Đã thêm kế hoạch bồi dưỡng ${res.plan.id} (người hỗ trợ: ${res.plan.mentorName}).`, 'ok');
+    renderAll();
+  });
+
+  $('[data-act="reset"]').addEventListener('click', () => {
+    st = defaultState();
+    saveState(st);
+    showAlert('');
+    renderAll();
+    statusBox.textContent = 'Đã khôi phục bộ dữ liệu DEMO ban đầu (12 GV, 3 CBQL, 2 cơ sở CS1/CS2).';
+  });
+
+  function downloadFile(content: string, filename: string, mime: string) {
+    const blob = new Blob([content], { type: mime });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  $('[data-act="export-md"]').addEventListener('click', () => {
+    const visible = getVisibleProfiles();
+    const roleMeta = VIEWER_ROLES.find((r) => r.id === st.viewerRole)!;
+    const campusLabel =
+      st.viewerRole === 'GV'
+        ? `Hồ sơ cá nhân (${st.viewerId})`
+        : st.campusFilter === 'ALL'
+          ? 'Tất cả cơ sở (CS1 & CS2)'
+          : CAMPUSES.find((c) => c.id === st.campusFilter)?.label ?? st.campusFilter;
+    const md = exportCompetencyMarkdown(visible, {
+      campusLabel,
+      viewerLabel: `${roleMeta.label} (${getActorId()})`,
+    });
+    downloadFile(md, `D1-02-nang-luc-so-${st.viewerRole.toLowerCase()}.md`, 'text/markdown;charset=utf-8');
+    statusBox.textContent = `Đã tải báo cáo Markdown cho ${visible.length} hồ sơ trong phạm vi quyền.`;
+  });
+
+  $('[data-act="export-csv"]').addEventListener('click', () => {
+    const visible = getVisibleProfiles();
+    const csv = '\uFEFF' + exportCompetencyCsv(visible);
+    downloadFile(csv, `D1-02-nang-luc-so-${st.viewerRole.toLowerCase()}.csv`, 'text/csv;charset=utf-8');
+    statusBox.textContent = `Đã tải bảng dữ liệu CSV (UTF-8) cho ${visible.length} hồ sơ.`;
+  });
+
+  renderAll();
+</script>

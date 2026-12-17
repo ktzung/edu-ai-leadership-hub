@@ -1,0 +1,889 @@
+---
+// Lab L18 – EduObservation (D4.03): Dự giờ số, phản hồi xây dựng & theo dõi cải tiến (SP7).
+// Logic thuần TypeScript ở src/lib/labs/observation.ts (có unit test).
+import {
+  ACTIVITY_TITLE,
+  ROLE_LABELS,
+  RUBRIC_DISCLAIMER,
+  RUBRIC_VERSION,
+  SCHOOL_DEMO_NAME,
+  type ViewerRole,
+} from '../../lib/labs/observation';
+
+const ROLES: ViewerRole[] = ['PHT', 'NGUOI_DU_GIO', 'GV'];
+---
+<section class="lab" id="lab-l18" aria-labelledby="l18-h">
+  <h2 id="l18-h">Thực hành – EduObservation (D4.03 · SP7)</h2>
+
+  <div class="warn" role="alert">
+    <strong>Nguyên tắc bắt buộc (mẫu nội bộ mầm non):</strong> {RUBRIC_DISCLAIMER}
+  </div>
+
+  <p class="note" role="note">
+    <strong>Chế độ ngoại tuyến – dữ liệu giả lập (DEMO).</strong> {SCHOOL_DEMO_NAME} · Hoạt động: <strong>{ACTIVITY_TITLE}</strong> · {RUBRIC_VERSION}. Dữ liệu lưu cục bộ trên trình duyệt (<code>edu-ai-hub:lab-L18</code>), không gửi ra ngoài và không dùng AI chấm điểm hay xếp hạng trẻ.
+  </p>
+
+  <!-- Thanh chọn vai trò (TC03) & bộ chọn hồ sơ -->
+  <div class="card">
+    <h3 style="margin-top:0">1. Phân quyền vai trò &amp; chọn hồ sơ dự giờ</h3>
+    <div class="l18-controls">
+      <div class="field">
+        <label for="l18-role">Vai trò đang xem (TC03)</label>
+        <select id="l18-role" data-role>
+          {ROLES.map((r) => <option value={r}>{ROLE_LABELS[r]}</option>)}
+        </select>
+      </div>
+
+      <div class="field" data-gv-picker-wrap hidden>
+        <label for="l18-gv-self">Tài khoản GV đăng nhập</label>
+        <select id="l18-gv-self" data-gv-self></select>
+      </div>
+
+      <div class="field">
+        <label for="l18-teacher">Giáo viên được quan sát</label>
+        <select id="l18-teacher" data-teacher></select>
+      </div>
+
+      <div class="field">
+        <label for="l18-round">Lần dự giờ</label>
+        <select id="l18-round" data-round>
+          <option value="1">Lần 1 (Khởi điểm)</option>
+          <option value="2">Lần 2 (Truy vết cải tiến)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="toolbar" style="margin-top:.75rem">
+      <button class="btn secondary small" type="button" data-act="reset">Khôi phục dữ liệu DEMO</button>
+      <span class="hint" data-rbac-note aria-live="polite"></span>
+    </div>
+  </div>
+
+  <!-- Thông tin phiếu & tổng hợp điểm động (không tính 0 khi bỏ trống) -->
+  <div class="card" style="margin-top:1rem" data-meta-card></div>
+
+  <!-- Phiếu quan sát 4 tiêu chí × 5 điểm -->
+  <div class="card" style="margin-top:1rem">
+    <h3 style="margin-top:0">2. Phiếu quan sát trên lớp (4 tiêu chí × 0–5 điểm)</h3>
+    <p class="hint">
+      Mỗi tiêu chí đã chấm điểm bắt buộc có <strong>minh chứng định tính ≥ 10 ký tự</strong> (TC01). Điểm hợp lệ từ <strong>0 đến 5</strong> (TC02). Nếu chưa quan sát tiêu chí nào, bấm <em>Bỏ trống</em> — hệ thống <strong>không tự tính 0</strong> và tự điều chỉnh mẫu số.
+    </p>
+    <div data-criteria-list></div>
+  </div>
+
+  <!-- Cổng kiểm soát ảnh trẻ em (TC05) -->
+  <div class="card" style="margin-top:1rem">
+    <h3 style="margin-top:0">3. Bảo vệ dữ liệu hình ảnh trẻ em (TC05 · Luật 91/2025/QH15)</h3>
+    <p class="hint">Ưu tiên ghi chép định tính. Chỉ đính kèm ảnh/video có mặt trẻ khi đã xác nhận phiếu đồng ý của cha mẹ/người giám hộ.</p>
+    <label class="l18-check">
+      <input type="checkbox" data-has-photo />
+      <span>Đính kèm ảnh/video minh chứng có mặt trẻ trong hoạt động</span>
+    </label>
+    <label class="l18-check">
+      <input type="checkbox" data-parent-consent />
+      <span>Đã xác nhận phiếu đồng ý của cha mẹ/người giám hộ theo Luật 91/2025/QH15</span>
+    </label>
+    <div class="field" style="margin-top:.5rem">
+      <label for="l18-photo-note">Ghi chú minh chứng ảnh (không ghi tên thật của trẻ)</label>
+      <input id="l18-photo-note" type="text" data-photo-note maxlength="240" placeholder="Ví dụ: Ảnh góc học liệu gỗ và thao tác tay của trẻ (đã đối chiếu phiếu đồng ý lớp)" />
+    </div>
+    <div data-photo-alert role="alert" style="margin-top:.5rem"></div>
+  </div>
+
+  <!-- Phản hồi xây dựng & hành động cải tiến -->
+  <div class="card" style="margin-top:1rem">
+    <h3 style="margin-top:0">4. Phản hồi xây dựng &amp; Kế hoạch cải tiến</h3>
+    <div class="l18-stack">
+      <div class="field">
+        <label for="l18-strengths">Ghi nhận điểm mạnh cụ thể</label>
+        <textarea id="l18-strengths" rows="2" data-strengths></textarea>
+      </div>
+      <div class="field">
+        <label for="l18-questions">Câu hỏi gợi mở trao đổi với giáo viên</label>
+        <textarea id="l18-questions" rows="2" data-questions></textarea>
+      </div>
+      <div class="field">
+        <label for="l18-overall">Nhận xét chung (bắt buộc ≥ 10 ký tự – TC01)</label>
+        <textarea id="l18-overall" rows="3" data-overall></textarea>
+      </div>
+    </div>
+
+    <div style="margin-top:1rem">
+      <h4 style="margin:0 0 .4rem">Hành động cải tiến giao trong lần dự giờ này</h4>
+      <ul class="l18-actions" data-actions-list></ul>
+      <div class="l18-add-action" data-add-action-wrap>
+        <input type="text" data-new-action placeholder="Nhập hành động cải tiến cụ thể, khả thi..." maxlength="220" aria-label="Hành động cải tiến mới" />
+        <input type="date" data-new-action-date aria-label="Hạn hoàn thành" />
+        <button class="btn small secondary" type="button" data-act="add-action">+ Thêm hành động</button>
+      </div>
+    </div>
+
+    <div data-r1-tracking-wrap style="margin-top:1rem" hidden>
+      <h4 style="margin:0 0 .4rem">Truy vết hành động cải tiến từ Lần 1 (TC04)</h4>
+      <p class="hint" style="margin-top:0">Đánh dấu các hành động cải tiến từ Lần 1 đã được giáo viên thực hiện ở Lần 2:</p>
+      <div data-r1-tracking-list></div>
+    </div>
+
+    <div data-validation-box role="alert" style="margin-top:.8rem"></div>
+
+    <div class="toolbar" style="margin-top:.9rem">
+      <button class="btn" type="button" data-act="save">Lưu phiếu dự giờ</button>
+      <button class="btn secondary" type="button" data-act="discuss">Đánh dấu đã trao đổi GV</button>
+      <button class="btn secondary" type="button" data-act="approve">Duyệt phiếu (PHT)</button>
+      <button class="btn secondary" type="button" data-act="export">Tải SP7 (Markdown)</button>
+    </div>
+    <p class="hint" data-status aria-live="polite" style="margin-top:.5rem"></p>
+  </div>
+
+  <!-- Đối chiếu tiến bộ Lần 1 vs Lần 2 (TC04) -->
+  <div class="card" style="margin-top:1rem">
+    <h3 style="margin-top:0">5. Đối chiếu tiến bộ Lần 1 → Lần 2 (TC04)</h3>
+    <div data-comparison aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+  #lab-l18,
+  #lab-l18 * {
+    box-sizing: border-box;
+  }
+  .l18-controls {
+    display: grid;
+    gap: .75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+  .l18-controls select,
+  #lab-l18 input[type='text'],
+  #lab-l18 input[type='date'],
+  #lab-l18 textarea {
+    width: 100%;
+    max-width: 100%;
+  }
+  .l18-stack {
+    display: grid;
+    gap: .75rem;
+  }
+  .l18-check {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+    margin: .45rem 0;
+    cursor: pointer;
+  }
+  .l18-check input {
+    margin-top: .2rem;
+    flex: none;
+  }
+  #lab-l18 :global(.l18-crit) {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: .75rem .85rem;
+    margin: .65rem 0;
+    background: var(--surface);
+  }
+  #lab-l18 :global(.l18-crit-head) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: .5rem;
+    margin-bottom: .35rem;
+  }
+  #lab-l18 :global(.l18-score-row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin: .45rem 0;
+  }
+  #lab-l18 :global(.l18-score-input) {
+    width: 5.5rem;
+    max-width: 100%;
+  }
+  .l18-actions {
+    padding-left: 1.2rem;
+    margin: .3rem 0 .6rem;
+  }
+  .l18-add-action {
+    display: grid;
+    gap: .5rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 640px) {
+    .l18-add-action {
+      grid-template-columns: minmax(0, 1fr) 10.5rem auto;
+      align-items: center;
+    }
+  }
+  #lab-l18 :global(.l18-table-wrap) {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  #lab-l18 :global(.l18-table) {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 20rem;
+    font-size: .92rem;
+  }
+  #lab-l18 :global(.l18-table th),
+  #lab-l18 :global(.l18-table td) {
+    border: 1px solid var(--line);
+    padding: .45rem .55rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  #lab-l18 :global(.l18-meta-grid) {
+    display: grid;
+    gap: .65rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    margin-top: .65rem;
+  }
+  #lab-l18 :global(.l18-stat-card) {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: .55rem .7rem;
+    background: var(--surface);
+  }
+</style>
+
+<script>
+  import {
+    ROLE_LABELS,
+    RUBRIC_CRITERIA,
+    STATUS_LABELS,
+    calculateScoreSummary,
+    canApproveObservation,
+    canEditObservation,
+    compareObservationRounds,
+    createDemoObservations,
+    createDemoTeachers,
+    exportObservationMarkdown,
+    filterObservationsByViewer,
+    isViewerRole,
+    validateObservation,
+    type ObservationRecord,
+    type ViewerRole,
+  } from '../../lib/labs/observation';
+
+  const STORAGE_KEY = 'edu-ai-hub:lab-L18';
+  const TEACHERS = createDemoTeachers();
+
+  interface LabState {
+    viewerRole: ViewerRole;
+    viewerTeacherId: string;
+    selectedTeacherId: string;
+    selectedRound: 1 | 2;
+    observations: ObservationRecord[];
+  }
+
+  function freshState(): LabState {
+    return {
+      viewerRole: 'PHT',
+      viewerTeacherId: TEACHERS[0].id,
+      selectedTeacherId: TEACHERS[0].id,
+      selectedRound: 1,
+      observations: createDemoObservations(),
+    };
+  }
+
+  function loadState(): LabState {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return freshState();
+      const parsed = JSON.parse(raw) as Partial<LabState>;
+      if (!parsed || !Array.isArray(parsed.observations) || parsed.observations.length === 0) {
+        return freshState();
+      }
+      const role: ViewerRole = isViewerRole(parsed.viewerRole) ? parsed.viewerRole : 'PHT';
+      const gvId = TEACHERS.some((t) => t.id === parsed.viewerTeacherId)
+        ? (parsed.viewerTeacherId as string)
+        : TEACHERS[0].id;
+      const selTeacher = TEACHERS.some((t) => t.id === parsed.selectedTeacherId)
+        ? (parsed.selectedTeacherId as string)
+        : TEACHERS[0].id;
+      const selRound: 1 | 2 = parsed.selectedRound === 2 ? 2 : 1;
+      return {
+        viewerRole: role,
+        viewerTeacherId: gvId,
+        selectedTeacherId: role === 'GV' ? gvId : selTeacher,
+        selectedRound: selRound,
+        observations: parsed.observations as ObservationRecord[],
+      };
+    } catch {
+      return freshState();
+    }
+  }
+
+  function persistState(s: LabState) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+    } catch {
+      // Bỏ qua khi trình duyệt chặn localStorage
+    }
+  }
+
+  const root = document.querySelector<HTMLElement>('#lab-l18')!;
+  const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const esc = (s: string) =>
+    s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  const roleSel = $<HTMLSelectElement>('[data-role]');
+  const gvWrap = $('[data-gv-picker-wrap]');
+  const gvSelfSel = $<HTMLSelectElement>('[data-gv-self]');
+  const teacherSel = $<HTMLSelectElement>('[data-teacher]');
+  const roundSel = $<HTMLSelectElement>('[data-round]');
+  const rbacNote = $('[data-rbac-note]');
+  const metaCard = $('[data-meta-card]');
+  const criteriaList = $('[data-criteria-list]');
+  const hasPhotoChk = $<HTMLInputElement>('[data-has-photo]');
+  const consentChk = $<HTMLInputElement>('[data-parent-consent]');
+  const photoNoteInput = $<HTMLInputElement>('[data-photo-note]');
+  const photoAlert = $('[data-photo-alert]');
+  const strengthsInput = $<HTMLTextAreaElement>('[data-strengths]');
+  const questionsInput = $<HTMLTextAreaElement>('[data-questions]');
+  const overallInput = $<HTMLTextAreaElement>('[data-overall]');
+  const actionsList = $('[data-actions-list]');
+  const addActionWrap = $('[data-add-action-wrap]');
+  const newActionInput = $<HTMLInputElement>('[data-new-action]');
+  const newActionDate = $<HTMLInputElement>('[data-new-action-date]');
+  const r1TrackingWrap = $('[data-r1-tracking-wrap]');
+  const r1TrackingList = $('[data-r1-tracking-list]');
+  const validationBox = $('[data-validation-box]');
+  const statusEl = $('[data-status]');
+  const comparisonBox = $('[data-comparison]');
+  const saveBtn = $<HTMLButtonElement>('[data-act="save"]');
+  const discussBtn = $<HTMLButtonElement>('[data-act="discuss"]');
+  const approveBtn = $<HTMLButtonElement>('[data-act="approve"]');
+
+  let state: LabState = loadState();
+
+  function visibleObservations(): ObservationRecord[] {
+    return filterObservationsByViewer(state.observations, state.viewerRole, state.viewerTeacherId);
+  }
+
+  function currentObservation(): ObservationRecord {
+    const visible = visibleObservations();
+    const match = visible.find(
+      (o) => o.teacherId === state.selectedTeacherId && o.round === state.selectedRound
+    );
+    if (match) return match;
+    const fallback = visible[0];
+    state.selectedTeacherId = fallback.teacherId;
+    state.selectedRound = fallback.round;
+    return fallback;
+  }
+
+  function findRoundForCurrentTeacher(round: 1 | 2): ObservationRecord | undefined {
+    return visibleObservations().find(
+      (o) => o.teacherId === state.selectedTeacherId && o.round === round
+    );
+  }
+
+  function renderSelectors() {
+    roleSel.value = state.viewerRole;
+    gvSelfSel.innerHTML = TEACHERS.map(
+      (t) => `<option value="${t.id}" ${t.id === state.viewerTeacherId ? 'selected' : ''}>${esc(t.code)} – ${esc(t.name)}</option>`
+    ).join('');
+
+    const isGv = state.viewerRole === 'GV';
+    gvWrap.hidden = !isGv;
+
+    const visible = visibleObservations();
+    const allowedTeacherIds = Array.from(new Set(visible.map((o) => o.teacherId)));
+    const allowedTeachers = TEACHERS.filter((t) => allowedTeacherIds.includes(t.id));
+
+    if (!allowedTeacherIds.includes(state.selectedTeacherId)) {
+      state.selectedTeacherId = allowedTeacherIds[0];
+    }
+
+    teacherSel.innerHTML = allowedTeachers
+      .map(
+        (t) =>
+          `<option value="${t.id}" ${t.id === state.selectedTeacherId ? 'selected' : ''}>${esc(t.code)} – ${esc(t.name)} (${esc(t.className)})</option>`
+      )
+      .join('');
+    teacherSel.disabled = isGv;
+    roundSel.value = String(state.selectedRound);
+
+    if (isGv) {
+      rbacNote.textContent = `TC03 đang áp dụng: Vai trò ${ROLE_LABELS.GV} (${state.viewerTeacherId}) chỉ xem được ${visible.length} hồ sơ của chính mình (chế độ chỉ đọc).`;
+    } else if (state.viewerRole === 'NGUOI_DU_GIO') {
+      rbacNote.textContent = `Vai trò ${ROLE_LABELS.NGUOI_DU_GIO}: xem ${visible.length} hồ sơ, được ghi quan sát và dự thảo phản hồi (không tự duyệt phiếu).`;
+    } else {
+      rbacNote.textContent = `Vai trò ${ROLE_LABELS.PHT}: xem ${visible.length} hồ sơ, được ghi nhận, giao cải tiến và duyệt phiếu.`;
+    }
+  }
+
+  function renderMetaAndSummary(obs: ObservationRecord) {
+    const sum = calculateScoreSummary(obs.ratings);
+    const badgeCls = obs.status === 'approved' ? 'ok' : obs.status === 'discussed' ? 'muted' : 'warn';
+    metaCard.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem">
+        <div>
+          <strong>${esc(obs.teacherName)}</strong> · <code>${esc(obs.teacherId)}</code> · ${esc(obs.className)} (${esc(obs.ageGroup)}) · ${esc(obs.campus)}
+        </div>
+        <span class="badge ${badgeCls}">${esc(STATUS_LABELS[obs.status])}</span>
+      </div>
+      <p class="hint" style="margin:.35rem 0 0">
+        Hoạt động: <strong>${esc(obs.activityTitle)}</strong> · Lần ${obs.round} · Ngày: ${esc(obs.date)} · Người dự giờ: ${esc(obs.observerName)}
+      </p>
+      <div class="l18-meta-grid">
+        <div class="l18-stat-card">
+          <div class="hint">Tổng điểm tiêu chí đã chấm</div>
+          <div style="font-size:1.25rem;font-weight:700">${sum.totalScore}/${sum.maxPossibleScore}</div>
+        </div>
+        <div class="l18-stat-card">
+          <div class="hint">Số tiêu chí đã chấm</div>
+          <div style="font-size:1.25rem;font-weight:700">${sum.ratedCount}/${sum.totalCriteria}</div>
+        </div>
+        <div class="l18-stat-card">
+          <div class="hint">Trung bình / tiêu chí đã chấm</div>
+          <div style="font-size:1.25rem;font-weight:700">${sum.averagePerRated !== null ? `${sum.averagePerRated}/5` : 'Chưa chấm'}</div>
+        </div>
+      </div>
+      ${
+        sum.unratedCount > 0
+          ? `<p class="hint" style="margin:.5rem 0 0"><strong>Lưu ý mẫu số động:</strong> Đang có ${sum.unratedCount} tiêu chí bỏ trống (không tính là 0; mẫu số tự điều chỉnh còn ${sum.maxPossibleScore} điểm).</p>`
+          : ''
+      }
+    `;
+  }
+
+  function renderCriteria(obs: ObservationRecord) {
+    const editable = canEditObservation(state.viewerRole);
+    criteriaList.innerHTML = RUBRIC_CRITERIA.map((c) => {
+      const r = obs.ratings.find((x) => x.criterionId === c.id) ?? {
+        criterionId: c.id,
+        score: null,
+        evidenceNote: '',
+      };
+      const scoreVal = r.score === null ? '' : String(r.score);
+      const outOfRange =
+        r.score !== null && (Number.isNaN(r.score) || r.score < 0 || r.score > 5);
+      const missingNote = r.score !== null && r.evidenceNote.trim().length < 10;
+
+      return `
+        <div class="l18-crit" data-crit="${c.id}">
+          <div class="l18-crit-head">
+            <div>
+              <strong>${esc(c.code)}. ${esc(c.title)}</strong>
+              <p class="hint" style="margin:.2rem 0 0">${esc(c.description)}</p>
+            </div>
+            <span class="badge ${r.score === null ? 'muted' : outOfRange ? 'warn' : 'ok'}">
+              ${r.score === null ? 'Chưa chấm (không tính 0)' : `${r.score}/5`}
+            </span>
+          </div>
+          <div class="l18-score-row">
+            <label for="l18-score-${c.id}">Điểm (0–5):</label>
+            <input
+              id="l18-score-${c.id}"
+              class="l18-score-input"
+              type="number"
+              step="1"
+              data-score-id="${c.id}"
+              value="${esc(scoreVal)}"
+              placeholder="Trống"
+              ${editable ? '' : 'disabled'}
+            />
+            ${
+              editable
+                ? `<button class="btn small secondary" type="button" data-clear-score="${c.id}">Bỏ trống (không tính 0)</button>`
+                : ''
+            }
+            ${outOfRange ? '<span class="badge warn">TC02: Ngoài thang 0–5</span>' : ''}
+          </div>
+          <div class="field">
+            <label for="l18-ev-${c.id}">Minh chứng định tính quan sát tại lớp ${r.score !== null ? '(bắt buộc ≥ 10 ký tự)' : '(tùy chọn khi bỏ trống)'}</label>
+            <textarea
+              id="l18-ev-${c.id}"
+              rows="2"
+              data-ev-id="${c.id}"
+              ${editable ? '' : 'disabled'}
+            >${esc(r.evidenceNote)}</textarea>
+            ${missingNote ? '<span class="hint" style="color:var(--warn-border, #b45309)">TC01: Cần nhập tối thiểu 10 ký tự minh chứng định tính.</span>' : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderPhotoGate(obs: ObservationRecord) {
+    const editable = canEditObservation(state.viewerRole);
+    hasPhotoChk.checked = obs.hasChildPhoto;
+    consentChk.checked = obs.parentConsentVerified;
+    photoNoteInput.value = obs.childPhotoNote ?? '';
+
+    hasPhotoChk.disabled = !editable;
+    consentChk.disabled = !editable;
+    photoNoteInput.disabled = !editable;
+
+    if (obs.hasChildPhoto && !obs.parentConsentVerified) {
+      photoAlert.innerHTML =
+        '<div class="warn"><strong>TC05 – BỊ CHẶN:</strong> Không thể lưu hoặc duyệt phiếu có đính kèm ảnh/video trẻ em khi chưa xác nhận phiếu đồng ý của cha mẹ/người giám hộ theo Luật 91/2025/QH15.</div>';
+    } else if (obs.hasChildPhoto && obs.parentConsentVerified) {
+      photoAlert.innerHTML =
+        '<div class="ok-box">Đã xác nhận phiếu đồng ý của phụ huynh theo Luật 91/2025/QH15. Chỉ lưu nội bộ, không đăng công khai.</div>';
+    } else {
+      photoAlert.innerHTML = '';
+    }
+  }
+
+  function renderFeedbackAndActions(obs: ObservationRecord) {
+    const editable = canEditObservation(state.viewerRole);
+    const approvable = canApproveObservation(state.viewerRole);
+
+    strengthsInput.value = obs.feedback.strengths;
+    questionsInput.value = obs.feedback.questions;
+    overallInput.value = obs.feedback.overallNote;
+
+    strengthsInput.disabled = !editable;
+    questionsInput.disabled = !editable;
+    overallInput.disabled = !editable;
+    addActionWrap.hidden = !editable;
+
+    actionsList.innerHTML = obs.improvementActions.length
+      ? obs.improvementActions
+          .map(
+            (a) =>
+              `<li>${esc(a.text)} <span class="hint">(Mục tiêu: ${esc(a.targetDate || 'chưa ấn định')})</span></li>`
+          )
+          .join('')
+      : '<li class="hint">Chưa có hành động cải tiến nào.</li>';
+
+    const r1 = findRoundForCurrentTeacher(1);
+    if (obs.round === 2 && r1 && r1.improvementActions.length > 0) {
+      r1TrackingWrap.hidden = false;
+      const addressed = new Set(obs.addressedActionIds ?? []);
+      r1TrackingList.innerHTML = r1.improvementActions
+        .map(
+          (a) => `
+          <label class="l18-check">
+            <input type="checkbox" data-track-r1="${esc(a.id)}" ${addressed.has(a.id) ? 'checked' : ''} ${editable ? '' : 'disabled'} />
+            <span>${esc(a.text)} <span class="hint">(Hạn Lần 1: ${esc(a.targetDate)})</span></span>
+          </label>
+        `
+        )
+        .join('');
+    } else {
+      r1TrackingWrap.hidden = true;
+      r1TrackingList.innerHTML = '';
+    }
+
+    saveBtn.disabled = !editable;
+    discussBtn.disabled = !editable;
+    approveBtn.disabled = !approvable;
+  }
+
+  function renderComparison() {
+    const r1 = findRoundForCurrentTeacher(1);
+    const r2 = findRoundForCurrentTeacher(2);
+    if (!r1 || !r2) {
+      comparisonBox.innerHTML = '<p class="hint">Cần đủ dữ liệu Lần 1 và Lần 2 của giáo viên để đối chiếu tiến bộ.</p>';
+      return;
+    }
+    const cmp = compareObservationRounds(r1, r2);
+    const trendBadge = (trend: string, delta: number | null) => {
+      if (trend === 'not_comparable' || delta === null) {
+        return '<span class="badge muted">Không so sánh (bỏ trống)</span>';
+      }
+      if (delta > 0) return `<span class="badge ok">+${delta} (Tiến bộ)</span>`;
+      if (delta < 0) return `<span class="badge warn">${delta} (Cần hỗ trợ)</span>`;
+      return '<span class="badge muted">0 (Giữ ổn định)</span>';
+    };
+
+    comparisonBox.innerHTML = `
+      <div class="l18-meta-grid" style="margin-bottom:.8rem">
+        <div class="l18-stat-card">
+          <div class="hint">Lần 1</div>
+          <strong>${cmp.round1Summary.totalScore}/${cmp.round1Summary.maxPossibleScore}</strong>
+          <div class="hint">TB: ${cmp.round1Summary.averagePerRated ?? 'N/A'}/5</div>
+        </div>
+        <div class="l18-stat-card">
+          <div class="hint">Lần 2</div>
+          <strong>${cmp.round2Summary.totalScore}/${cmp.round2Summary.maxPossibleScore}</strong>
+          <div class="hint">TB: ${cmp.round2Summary.averagePerRated ?? 'N/A'}/5</div>
+        </div>
+        <div class="l18-stat-card">
+          <div class="hint">Chênh lệch TB/tiêu chí</div>
+          <strong>${cmp.averageDelta !== null ? `${cmp.averageDelta > 0 ? '+' : ''}${cmp.averageDelta}` : 'N/A'}</strong>
+          <div class="hint">Không ép tiêu chí bỏ trống về 0</div>
+        </div>
+        <div class="l18-stat-card">
+          <div class="hint">Hành động Lần 1 đã thực hiện</div>
+          <strong>${cmp.addressedCount}/${cmp.totalActions}${cmp.completionRate !== null ? ` (${cmp.completionRate}%)` : ''}</strong>
+        </div>
+      </div>
+
+      <div class="l18-table-wrap">
+        <table class="l18-table">
+          <thead>
+            <tr>
+              <th>Tiêu chí</th>
+              <th>Lần 1</th>
+              <th>Lần 2</th>
+              <th>Tiến bộ</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${cmp.criteria
+              .map(
+                (c) => `
+              <tr>
+                <td><strong>${esc(c.code)}</strong> – ${esc(c.title)}</td>
+                <td>${c.round1Score !== null ? `${c.round1Score}/5` : 'Chưa chấm'}</td>
+                <td>${c.round2Score !== null ? `${c.round2Score}/5` : 'Chưa chấm'}</td>
+                <td>${trendBadge(c.trend, c.delta)}</td>
+              </tr>
+            `
+              )
+              .join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:.8rem">
+        <strong>Truy vết hành động cải tiến từ Lần 1:</strong>
+        <ul class="l18-actions">
+          ${cmp.actionsTracked
+            .map(
+              (a) =>
+                `<li><span class="badge ${a.addressedInRound2 ? 'ok' : 'muted'}">${a.addressedInRound2 ? '✓ Đã thực hiện ở Lần 2' : '○ Đang theo dõi'}</span> ${esc(a.text)}</li>`
+            )
+            .join('')}
+        </ul>
+      </div>
+    `;
+  }
+
+  function renderValidation(obs: ObservationRecord, showSuccess = false): boolean {
+    const res = validateObservation(obs);
+    if (!res.valid) {
+      validationBox.innerHTML = `
+        <div class="warn">
+          <strong>Không thể lưu/duyệt phiếu (${res.errors.length} lỗi kiểm tra):</strong>
+          <ul style="margin:.4rem 0 0;padding-left:1.2rem">
+            ${res.errors.map((e) => `<li><code>${esc(e.code)}</code>: ${esc(e.message)}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+      return false;
+    }
+    validationBox.innerHTML = showSuccess
+      ? '<div class="ok-box">Phiếu hợp lệ (đủ minh chứng định tính, đúng thang 0–5, tuân thủ bảo vệ ảnh trẻ em).</div>'
+      : '';
+    return true;
+  }
+
+  function renderAll(clearValidation = true) {
+    renderSelectors();
+    const obs = currentObservation();
+    renderMetaAndSummary(obs);
+    renderCriteria(obs);
+    renderPhotoGate(obs);
+    renderFeedbackAndActions(obs);
+    renderComparison();
+    if (clearValidation) validationBox.innerHTML = '';
+  }
+
+  /* ---------- Sự kiện tương tác ---------- */
+  roleSel.addEventListener('change', () => {
+    if (!isViewerRole(roleSel.value)) return;
+    state.viewerRole = roleSel.value;
+    if (state.viewerRole === 'GV') {
+      state.selectedTeacherId = state.viewerTeacherId;
+    }
+    persistState(state);
+    renderAll();
+    statusEl.textContent = `Đã chuyển sang vai trò ${ROLE_LABELS[state.viewerRole]}.`;
+  });
+
+  gvSelfSel.addEventListener('change', () => {
+    state.viewerTeacherId = gvSelfSel.value;
+    if (state.viewerRole === 'GV') {
+      state.selectedTeacherId = state.viewerTeacherId;
+    }
+    persistState(state);
+    renderAll();
+    statusEl.textContent = `Đang xem hồ sơ riêng của ${state.viewerTeacherId}.`;
+  });
+
+  teacherSel.addEventListener('change', () => {
+    state.selectedTeacherId = teacherSel.value;
+    persistState(state);
+    renderAll();
+  });
+
+  roundSel.addEventListener('change', () => {
+    state.selectedRound = roundSel.value === '2' ? 2 : 1;
+    persistState(state);
+    renderAll();
+  });
+
+  criteriaList.addEventListener('input', (e) => {
+    if (!canEditObservation(state.viewerRole)) return;
+    const obs = currentObservation();
+    const el = e.target as HTMLInputElement | HTMLTextAreaElement;
+    if (el.dataset.scoreId) {
+      const r = obs.ratings.find((x) => x.criterionId === el.dataset.scoreId);
+      if (r) {
+        r.score = el.value.trim() === '' ? null : Number(el.value);
+        renderMetaAndSummary(obs);
+        renderComparison();
+      }
+    } else if (el.dataset.evId) {
+      const r = obs.ratings.find((x) => x.criterionId === el.dataset.evId);
+      if (r) r.evidenceNote = el.value;
+    }
+  });
+
+  criteriaList.addEventListener('click', (e) => {
+    if (!canEditObservation(state.viewerRole)) return;
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-clear-score]');
+    if (!btn) return;
+    const obs = currentObservation();
+    const r = obs.ratings.find((x) => x.criterionId === btn.dataset.clearScore);
+    if (r) {
+      r.score = null;
+      renderAll(false);
+      statusEl.textContent = 'Đã bỏ trống tiêu chí (không tính 0, mẫu số đã tự cập nhật).';
+    }
+  });
+
+  hasPhotoChk.addEventListener('change', () => {
+    if (!canEditObservation(state.viewerRole)) return;
+    const obs = currentObservation();
+    obs.hasChildPhoto = hasPhotoChk.checked;
+    renderPhotoGate(obs);
+  });
+
+  consentChk.addEventListener('change', () => {
+    if (!canEditObservation(state.viewerRole)) return;
+    const obs = currentObservation();
+    obs.parentConsentVerified = consentChk.checked;
+    renderPhotoGate(obs);
+  });
+
+  photoNoteInput.addEventListener('input', () => {
+    if (!canEditObservation(state.viewerRole)) return;
+    currentObservation().childPhotoNote = photoNoteInput.value;
+  });
+
+  strengthsInput.addEventListener('input', () => {
+    if (!canEditObservation(state.viewerRole)) return;
+    currentObservation().feedback.strengths = strengthsInput.value;
+  });
+
+  questionsInput.addEventListener('input', () => {
+    if (!canEditObservation(state.viewerRole)) return;
+    currentObservation().feedback.questions = questionsInput.value;
+  });
+
+  overallInput.addEventListener('input', () => {
+    if (!canEditObservation(state.viewerRole)) return;
+    currentObservation().feedback.overallNote = overallInput.value;
+  });
+
+  $('[data-act="add-action"]').addEventListener('click', () => {
+    if (!canEditObservation(state.viewerRole)) return;
+    const text = newActionInput.value.trim();
+    if (!text) return;
+    const obs = currentObservation();
+    obs.improvementActions.push({
+      id: `act-${obs.teacherId.toLowerCase()}-${Date.now()}`,
+      text,
+      targetDate: newActionDate.value || '2026-04-15',
+      status: 'pending',
+    });
+    newActionInput.value = '';
+    persistState(state);
+    renderFeedbackAndActions(obs);
+    renderComparison();
+    statusEl.textContent = 'Đã thêm hành động cải tiến mới.';
+  });
+
+  r1TrackingList.addEventListener('change', (e) => {
+    if (!canEditObservation(state.viewerRole)) return;
+    const chk = e.target as HTMLInputElement;
+    const actId = chk.dataset.trackR1;
+    if (!actId) return;
+    const obs = currentObservation();
+    const set = new Set(obs.addressedActionIds ?? []);
+    if (chk.checked) set.add(actId);
+    else set.delete(actId);
+    obs.addressedActionIds = Array.from(set);
+    persistState(state);
+    renderComparison();
+    statusEl.textContent = 'Đã cập nhật truy vết hành động cải tiến Lần 1 → Lần 2.';
+  });
+
+  saveBtn.addEventListener('click', () => {
+    if (!canEditObservation(state.viewerRole)) return;
+    const obs = currentObservation();
+    renderCriteria(obs);
+    if (!renderValidation(obs, true)) {
+      statusEl.textContent = 'Lưu không thành công: vui lòng xử lý các lỗi kiểm tra ở trên.';
+      return;
+    }
+    persistState(state);
+    renderAll(false);
+    renderValidation(obs, true);
+    statusEl.textContent = `Đã lưu phiếu dự giờ Lần ${obs.round} của ${obs.teacherName} vào trình duyệt.`;
+  });
+
+  discussBtn.addEventListener('click', () => {
+    if (!canEditObservation(state.viewerRole)) return;
+    const obs = currentObservation();
+    if (!renderValidation(obs, false)) {
+      statusEl.textContent = 'Chưa thể chuyển trạng thái trao đổi do phiếu còn lỗi kiểm tra.';
+      return;
+    }
+    obs.status = 'discussed';
+    persistState(state);
+    renderAll(false);
+    renderValidation(obs, true);
+    statusEl.textContent = `Đã cập nhật trạng thái phiếu Lần ${obs.round} sang "Đã trao đổi GV".`;
+  });
+
+  approveBtn.addEventListener('click', () => {
+    if (!canApproveObservation(state.viewerRole)) return;
+    const obs = currentObservation();
+    if (!renderValidation(obs, false)) {
+      statusEl.textContent = 'Không thể duyệt phiếu: còn lỗi kiểm tra bắt buộc.';
+      return;
+    }
+    obs.status = 'approved';
+    obs.approvedBy = 'PHT Chuyên môn (DEMO)';
+    obs.approvedAt = new Date().toISOString().slice(0, 10);
+    persistState(state);
+    renderAll(false);
+    renderValidation(obs, true);
+    statusEl.textContent = `PHT chuyên môn đã duyệt phiếu Lần ${obs.round} của ${obs.teacherName}.`;
+  });
+
+  $('[data-act="export"]').addEventListener('click', () => {
+    const obs = currentObservation();
+    const r1 = findRoundForCurrentTeacher(1);
+    const r2 = findRoundForCurrentTeacher(2);
+    const cmp = r1 && r2 ? compareObservationRounds(r1, r2) : null;
+    const md = exportObservationMarkdown(obs, cmp);
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `SP7-du-gio-${obs.teacherId}-lan-${obs.round}.md`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    statusEl.textContent = `Đã tải SP7 (Markdown) cho ${obs.teacherId} – Lần ${obs.round}.`;
+  });
+
+  $('[data-act="reset"]').addEventListener('click', () => {
+    state = freshState();
+    persistState(state);
+    renderAll();
+    statusEl.textContent = 'Đã khôi phục toàn bộ dữ liệu DEMO (3 GV × 2 lần dự giờ).';
+  });
+
+  renderAll();
+</script>

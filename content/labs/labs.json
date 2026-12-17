@@ -338,5 +338,149 @@
     "status": "ready",
     "sourceTag": "MỞ RỘNG",
     "datasetIds": []
+  },
+  {
+    "id": "L15",
+    "title": "Digital Competency Center (Trung tâm Năng lực số – D1.02)",
+    "purpose": "Tự đánh giá năng lực số theo khung GV mầm non và CBQL, nộp & duyệt minh chứng, lập kế hoạch bồi dưỡng, thống kê khoảng trống (SP1, SP2).",
+    "sessionIds": [
+      "b1",
+      "b2"
+    ],
+    "lessonIds": [
+      "ss-b1-nang-luc-so-ket-noi-phu-huynh"
+    ],
+    "instructions": [
+      "Chọn vai trò (GV, PHT chuyên môn, CBQL, Người duyệt) và nạp bộ DEMO 12 GV + 3 CBQL",
+      "Nhập tự đánh giá theo đúng bộ khung vai trò, đính kèm minh chứng và gửi duyệt",
+      "Thử duyệt hoặc từ chối minh chứng có lý do; tái đánh giá và kiểm tra lịch sử phiên bản",
+      "Lập kế hoạch bồi dưỡng gắn người hỗ trợ, xem thống kê khoảng trống và xuất Markdown/CSV"
+    ],
+    "checks": [
+      "Phân biệt đúng khung GV mầm non và khung CBQL theo vai trò (TC01)",
+      "Từ chối minh chứng bắt buộc ghi lý do và chuyển trạng thái cần bổ sung (TC02)",
+      "Tái đánh giá lưu phiên bản mới, giữ nguyên lịch sử phiên bản trước (TC03)",
+      "Vai trò GV chỉ xem hồ sơ của chính mình, không xem hồ sơ người khác (TC04)",
+      "Thiếu minh chứng là chưa xác nhận, không tính là 0 và không quy điểm trung bình thành xếp loại chính thức (TC05)"
+    ],
+    "mode": "offline-demo",
+    "status": "ready",
+    "sourceTag": "MỞ RỘNG",
+    "datasetIds": []
+  },
+  {
+    "id": "L16",
+    "title": "EduAttendance (Điểm danh GV đa cơ sở & Bảng công – D1.03)",
+    "purpose": "Điểm danh giáo viên đa cơ sở, xếp ca (kể cả ca đôi/qua ngày), QR động có hạn, nghỉ nửa ngày, dạy thay, bảng công và khóa kỳ (SP6).",
+    "sessionIds": [
+      "b1",
+      "b6"
+    ],
+    "lessonIds": [
+      "ss-b6-4c-khao-thi-dashboard-skill"
+    ],
+    "instructions": [
+      "Chọn vai trò & cơ sở (DEMO 4 cơ sở, ca sáng/chiều/đôi/qua ngày, quên chấm ra, nghỉ nửa ngày)",
+      "Chấm công tập trung hoặc kiểm thử QR động có thời hạn, xử lý ca thiếu lượt và dạy thay",
+      "Thực hiện điều chỉnh có nhật ký (audit log), duyệt nghỉ nửa ngày và kiểm thử khóa bảng công",
+      "Xem KPI có mẫu số (mẫu số 0 = không áp dụng) và xuất CSV bảng công cho SP6"
+    ],
+    "checks": [
+      "Phát hiện trùng mã nhân sự khi nhập danh sách (TC01)",
+      "QR hết hạn bị từ chối điểm danh (TC02); ca qua ngày tính giờ đúng (TC03); nghỉ nửa ngày tính 0,5 công (TC04)",
+      "Phút muộn = max(0, giờ vào − giờ bắt đầu − dung sai); ca thiếu lượt chưa tính giờ; không tự khấu trừ lương",
+      "Bảng công đã khóa chặn sửa trực tiếp, chỉ cho điều chỉnh có log theo quyền (TC06)",
+      "Quản lý cơ sở chỉ xem và thao tác nhân sự thuộc cơ sở được phân công (TC07)"
+    ],
+    "mode": "offline-demo",
+    "status": "ready",
+    "sourceTag": "MỞ RỘNG",
+    "datasetIds": []
+  },
+  {
+    "id": "L17",
+    "title": "SOP Studio (Thiết kế, duyệt & phiên bản SOP – D2.02)",
+    "purpose": "Vẽ quy trình trước/sau, đánh dấu bước thừa và bước bắt buộc, gán RACI, chạy checklist theo lượt, xử lý ngoại lệ và quản lý phiên bản SOP (SP3).",
+    "sessionIds": [
+      "b3"
+    ],
+    "lessonIds": [
+      "ss-b3-dieu-hanh-so-tinh-gon"
+    ],
+    "instructions": [
+      "Chọn 1 trong 3 SOP DEMO (Xin nghỉ phép, Báo cáo bán trú, Kiểm tra sân chơi) hoặc tạo mới",
+      "So sánh Trước/Sau (số bước, phút, lỗi), đánh dấu bước bắt buộc/bước thừa và kiểm tra lỗi thiếu đầu ra hoặc vòng lặp",
+      "Chạy checklist một lượt thực tế, thử bỏ qua bước bắt buộc và ghi nhận ngoại lệ quá hạn",
+      "Tạo phiên bản SOP mới, xác minh lượt chạy cũ vẫn truy vết đúng phiên bản trước và xuất Markdown SP3"
+    ],
+    "checks": [
+      "Thiếu đầu ra của SOP bị báo lỗi kiểm tra (TC01)",
+      "Không cho hoàn thành lượt chạy khi bỏ qua bước bắt buộc (TC02)",
+      "Phát hiện lỗi vòng lặp bước trong quy trình (TC03)",
+      "Ngoại lệ quá hạn được gắn cảnh báo và chuyển người có thẩm quyền (TC04)",
+      "Nâng phiên bản SOP không làm thay đổi lịch sử lượt chạy đã hoàn thành (TC05)"
+    ],
+    "mode": "offline-demo",
+    "status": "ready",
+    "sourceTag": "MỞ RỘNG",
+    "datasetIds": []
+  },
+  {
+    "id": "L18",
+    "title": "EduObservation (Dự giờ số & Theo dõi cải tiến – D4.03)",
+    "purpose": "Lập lịch dự giờ, ghi nhận quan sát định tính theo thang mẫu nội bộ 4×5 (20 điểm), phản hồi mang tính xây dựng và theo dõi tiến bộ qua các lần dự giờ (SP7).",
+    "sessionIds": [
+      "b7",
+      "b8"
+    ],
+    "lessonIds": [
+      "ld-du-gio-theo-minh-chung"
+    ],
+    "instructions": [
+      "Chọn vai trò (PHT chuyên môn, Người dự giờ, GV) và nạp bộ DEMO 3 GV × 2 lần dự giờ (hoạt động phân loại hình khối)",
+      "Ghi minh chứng định tính cho 4 nhóm tiêu chí (thang 0–5 mẫu nội bộ), kiểm tra bắt buộc nhận xét và giới hạn điểm",
+      "Thử đính kèm ảnh trẻ khi chưa có xác nhận đồng ý của cha mẹ để kiểm tra rào chắn bảo vệ trẻ em",
+      "So sánh tiến bộ Lần 1 → Lần 2, giao hành động cải tiến và xuất phiếu dự giờ Markdown cho SP7"
+    ],
+    "checks": [
+      "Thiếu nhận xét minh chứng định tính bị báo lỗi, không cho lưu hoàn chỉnh (TC01)",
+      "Điểm ngoài thang 0–5 bị từ chối; thiếu tiêu chí không tự tính là 0 (TC02)",
+      "Vai trò GV chỉ xem được hồ sơ dự giờ của chính mình (TC03)",
+      "Dự giờ lần sau truy vết được hành động cải tiến từ lần trước (TC04)",
+      "Chặn đính kèm ảnh trẻ khi chưa xác nhận đồng ý của phụ huynh; ghi rõ thang 20 là mẫu nội bộ, không xếp hạng trẻ (TC05)"
+    ],
+    "mode": "offline-demo",
+    "status": "ready",
+    "sourceTag": "MỞ RỘNG",
+    "datasetIds": []
+  },
+  {
+    "id": "L19",
+    "title": "EduStrategy (Đề án CĐS & AI 2026–2030 – D4.06)",
+    "purpose": "Wizard 6 phần lập Đề án CĐS & AI 2026–2030 (cấu hình được 2026–2031): SWOT, mục tiêu SMART, RACI, phân kỳ, dự toán tách đầu tư/duy trì và ma trận rủi ro (SP7).",
+    "sessionIds": [
+      "b8"
+    ],
+    "lessonIds": [
+      "ss-b8-workshop-de-an",
+      "pb-m20-de-an-chuyen-doi-so"
+    ],
+    "instructions": [
+      "Nạp kịch bản DEMO Giảm nhập lặp bán trú (nhãn minh họa, chưa duyệt) hoặc cấu hình kỳ 2026–2030 / 2026–2031",
+      "Điền đủ 6 phần Đề án, SWOT, mục tiêu SMART có đường cơ sở, mẫu số và hạn hoàn thành",
+      "Kiểm tra RACI (mỗi việc đúng 1 A), tách dự toán Chi phí đầu tư và Chi phí duy trì, gán chủ sở hữu cho mọi rủi ro",
+      "Lưu phiên bản (xem lịch sử sửa) và xuất Đề án đủ 6 phần dạng Markdown/bản in cho SP7"
+    ],
+    "checks": [
+      "Mục tiêu SMART thiếu đường cơ sở, mẫu số hoặc hạn bị báo lỗi (TC01)",
+      "Nhiệm vụ có 0 A hoặc từ 2 A trở lên trong RACI bị báo lỗi (TC02)",
+      "Dự toán tách bạch và cộng riêng Chi phí đầu tư (CapEx) với Chi phí duy trì (OpEx) (TC03)",
+      "Rủi ro chưa có chủ sở hữu bị cảnh báo và chặn phê duyệt (TC04)",
+      "Xuất bản in/Markdown đủ 6 phần, ghi nhãn minh họa chưa duyệt và lưu lịch sử chỉnh sửa (TC05, TC06)"
+    ],
+    "mode": "offline-demo",
+    "status": "ready",
+    "sourceTag": "MỞ RỘNG",
+    "datasetIds": []
   }
 ]

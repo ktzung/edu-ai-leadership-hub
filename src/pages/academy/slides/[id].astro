@@ -23,6 +23,7 @@ function classifySlide(sl: TrainerSlide, idx: number) {
   if (!sl.table && (kUp.includes('MỞ ĐẦU') || kUp.includes('BẾ GIẢNG') || idx === 0)) {
     return 'cover' as const;
   }
+  if (sl.levels && !sl.table) return 'levels' as const;
   if (sl.table) return 'table' as const;
   return 'bullets' as const;
 }
@@ -380,6 +381,15 @@ function splitPoints(raw: string): { lead?: string; body: string }[] {
         gap: .35rem;
       }
 
+      .lv-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; }
+      .lv-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: .85rem 1rem; background: #fff; box-shadow: 0 4px 12px rgba(15,23,42,.04); }
+      .lv-head { font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding-bottom: .45rem; margin-bottom: .5rem; border-bottom: 1px dashed #cbd5e1; }
+      .lv-MN { border-top: 4px solid #db2777; } .lv-MN .lv-head { color: #be185d; }
+      .lv-TH { border-top: 4px solid #d97706; } .lv-TH .lv-head { color: #b45309; }
+      .lv-THCS { border-top: 4px solid #0d9488; } .lv-THCS .lv-head { color: #0f766e; }
+      .lv-THPT { border-top: 4px solid #1d4ed8; } .lv-THPT .lv-head { color: #1e40af; }
+      @media (max-width: 1024px) { .lv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 680px) { .lv-grid { grid-template-columns: 1fr; } }
       /* Table */
       .sl-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; border: 1px solid #cbd5e1; margin-top: .25rem; }
       .sl-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: .9rem; }
@@ -545,6 +555,7 @@ function splitPoints(raw: string): { lead?: string; body: string }[] {
                     {sl.takeaway && sl.takeaway !== sl.title && (
                       <div class="slide-takeaway">{sl.takeaway}</div>
                     )}
+                    {sl.visual && kind !== 'pedagogy' && <SlideVisual id={sl.visual} />}
                   </>
                 )}
 
@@ -616,7 +627,22 @@ function splitPoints(raw: string): { lead?: string; body: string }[] {
                   </div>
                 )}
 
-                {kind === 'bullets' && sl.bullets.length > 0 && (
+                {sl.levels && (kind === 'levels' || kind === 'pedagogy' || kind === 'table') && (
+                  <div class="lv-grid" style={kind === 'levels' ? '' : 'margin-top:.9rem'}>
+                    {([['MN', 'Mầm non'], ['TH', 'Tiểu học'], ['THCS', 'THCS'], ['THPT', 'THPT']] as const).map(([k, label]) => (
+                      <div class={`lv-card lv-${k}`}>
+                        <div class="lv-head">{label}</div>
+                        <ul class="ped-bullets">
+                          {splitPoints(sl.levels![k]).map((pt) => (
+                            <li>{pt.lead && <span class="pt-lead">{pt.lead}:</span>}<span>{pt.body}</span></li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {(kind === 'bullets' || kind === 'levels') && sl.bullets.length > 0 && (
                   <ul class="sl-list">
                     {sl.bullets.map((b, bi) => {
                       const sp = splitItem(b);

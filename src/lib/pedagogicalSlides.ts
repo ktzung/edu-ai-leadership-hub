@@ -1,11 +1,13 @@
 import type { TrainerSlide } from './sessionKits';
+import { DECKS_DAY12 } from './decksDay12';
+import { DECKS_DAY34 } from './decksDay34';
 
 /**
  * Bộ Web Slide bài giảng chuẩn mực, trực quan cho 8 buổi học (4 ngày)
  * Văn phong hành chính – sư phạm chuẩn, dễ hiểu, không khẩu ngữ.
  * Cấu trúc mỗi khái niệm: 1. Khái niệm / Thuật ngữ -> 2. Ví dụ thực tế tại trường -> 3. Ý nghĩa & Cách áp dụng.
  */
-export const PEDAGOGICAL_SLIDES: Record<string, TrainerSlide[]> = {
+const LEGACY_SLIDES: Record<string, TrainerSlide[]> = {
   // =========================================================================
   // BUỔI 1 (NGÀY 1 - SÁNG)
   // =========================================================================
@@ -605,3 +607,6 @@ export const PEDAGOGICAL_SLIDES: Record<string, TrainerSlide[]> = {
     },
   ],
 };
+
+/** Bộ slide hiện hành: xây dựng lại theo kịch bản giảng dạy 4 ngày (Ngày 1–2 và Ngày 3–4). */
+export const PEDAGOGICAL_SLIDES: Record<string, TrainerSlide[]> = { ...LEGACY_SLIDES, ...DECKS_DAY12, ...DECKS_DAY34 };

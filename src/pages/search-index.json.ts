@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import type { SearchDoc } from '../lib/search';
 import { u, lessonPath } from '../lib/url';
 import { isLabReady } from '../lib/labsReady';
+import { RACI_MATRICES, ADKAR_CASES, KOTTER_PLANS } from '../lib/handbooksData';
 import catalog49 from '../../content/apps/catalog49.json';
 
 /** Chỉ mục tìm kiếm tĩnh, sinh khi build. Không chứa dữ liệu người dùng. */
@@ -53,5 +54,11 @@ export const GET: APIRoute = async () => {
       text: `${app.code} ${app.name} ${app.description}`,
     });
   }
+  for (const m of RACI_MATRICES) {
+    docs.push({ id: m.id.toUpperCase(), type: 'resource', title: `Ma trận RACI: ${m.title}`, url: u('/handbooks/raci'), summary: `${m.domain} · ${m.legalRef}`, tags: ['RACI', 'sổ tay', m.domain], levels: [m.level], text: m.rows.map((r) => r.step).join(' ') + ' ' + m.note });
+  }
+  docs.push({ id: 'SO-TAY-RACI', type: 'resource', title: 'Sổ tay Ma trận RACI toàn diện (4 cấp học)', url: u('/handbooks/raci'), summary: '16 ma trận RACI mẫu, 5 quy tắc kiểm định và khung 4 bước tự lập cho mọi quy trình nhà trường.', tags: ['RACI', 'phân công', 'sổ tay'], levels: ['MN', 'TH', 'THCS', 'THPT'], text: 'ma tran raci nguoi thuc hien chiu trach nhiem tham van thong bao' });
+  docs.push({ id: 'SO-TAY-ADKAR', type: 'resource', title: 'Sổ tay Mô hình ADKAR (dùng độc lập cho cá nhân)', url: u('/handbooks/adkar'), summary: 'Phiếu chẩn đoán 5 bậc, 4 kịch bản đối thoại 1-1 và kế hoạch đồng hành 7 ngày cho 4 cấp học.', tags: ['ADKAR', 'dẫn dắt thay đổi', 'sổ tay'], levels: ['MN', 'TH', 'THCS', 'THPT'], text: ADKAR_CASES.map((c) => c.title + ' ' + c.context).join(' ') });
+  docs.push({ id: 'SO-TAY-KOTTER', type: 'resource', title: 'Sổ tay Mô hình Kotter 8 bước (dùng độc lập cho toàn trường)', url: u('/handbooks/kotter'), summary: 'Khung 3 giai đoạn – 8 bước, 4 kế hoạch toàn trường 30–60–90 ngày và 12 thắng lợi ngắn hạn.', tags: ['Kotter', 'dẫn dắt thay đổi', 'sổ tay'], levels: ['MN', 'TH', 'THCS', 'THPT'], text: KOTTER_PLANS.map((k) => k.initiative + ' ' + k.quickWins.join(' ')).join(' ') });
   return new Response(JSON.stringify(docs), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 };

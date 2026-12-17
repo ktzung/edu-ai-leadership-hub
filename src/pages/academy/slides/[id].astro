@@ -501,6 +501,7 @@ function splitPoints(raw: string): { lead?: string; body: string }[] {
         </header>
 
         <main class="deck-main" id="slide-stage">
+          <h1 class="sr-only">Trình chiếu Buổi {d.order}: {d.title}</h1>
           {prepared.map(({ sl, idx, kind }) => (
             <section
               id={`slide-${idx + 1}`}
@@ -515,7 +516,7 @@ function splitPoints(raw: string): { lead?: string; body: string }[] {
                   <div class="cover-split">
                     <div>
                       <div class="slide-kicker">{sl.kicker}</div>
-                      <h1 class="slide-h1">{sl.title}</h1>
+                      <h2 class="slide-h1">{sl.title}</h2>
                       {sl.takeaway && sl.takeaway !== sl.title && (
                         <div class="slide-takeaway">{sl.takeaway}</div>
                       )}
@@ -540,7 +541,7 @@ function splitPoints(raw: string): { lead?: string; body: string }[] {
                 ) : (
                   <>
                     <div class="slide-kicker">{sl.kicker}</div>
-                    <h1 class="slide-h1">{sl.title}</h1>
+                    <h2 class="slide-h1">{sl.title}</h2>
                     {sl.takeaway && sl.takeaway !== sl.title && (
                       <div class="slide-takeaway">{sl.takeaway}</div>
                     )}

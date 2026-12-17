@@ -3,6 +3,18 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { u } from '../../lib/url';
 const sessions = (await getCollection('sessions')).sort((a, b) => a.data.order - b.data.order);
+const lessons = await getCollection('lessons');
+const labCount = (await getCollection('labs')).length;
+const lessonOf: Record<string, string[]> = Object.fromEntries(
+  sessions.map((s) => [s.data.id, lessons.filter((l) => l.data.sessionId === s.data.id).map((l) => l.data.id)]),
+);
+const trackData = sessions.map((s) => ({
+  id: s.data.id,
+  order: s.data.order,
+  title: s.data.title,
+  product: s.data.portfolioId,
+  lessons: lessonOf[s.data.id] ?? [],
+}));
 const PRODUCTS: Record<string, string> = {
   P1: 'Tự đánh giá chuyển đổi số + kênh kết nối phụ huynh',
   P2: 'Ma trận RACI + quy tắc văn hóa số + quick win 30 ngày',
@@ -18,6 +30,30 @@ const PRODUCTS: Record<string, string> = {
     <p class="course-kicker">4 ngày · 8 buổi · 32 tiết</p>
     <h1>Chương trình bồi dưỡng</h1>
     <p class="lead">Chọn buổi học để xem nhiệm vụ theo cấp học, làm bài thực hành và lưu minh chứng vào <a href={u('/portfolio')}>hồ sơ sản phẩm</a>.</p>
+
+    <section class="card progress-panel no-print" aria-labelledby="my-progress-h" data-track={JSON.stringify(trackData)}>
+      <div class="progress-head">
+        <div>
+          <h2 id="my-progress-h" style="margin:0; font-size:1.15rem">Tiến độ của tôi</h2>
+          <p class="hint" style="margin:.15rem 0 0" data-progress-summary>Đang đọc tiến độ lưu trên trình duyệt…</p>
+        </div>
+        <a class="btn" href={u('/academy/session/b1')} data-continue>Bắt đầu Buổi 1 →</a>
+      </div>
+      <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Tỷ lệ hoàn thành khóa học">
+        <span data-progress-fill></span>
+      </div>
+      <ol class="progress-steps">
+        {trackData.map((t) => (
+          <li data-step={t.id}>
+            <a href={u(`/academy/session/${t.id}`)}>
+              <span class="step-num">{t.order}</span>
+              <span class="step-text"><strong>Buổi {t.order}</strong><small data-step-status>Chưa bắt đầu</small></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p class="hint" style="margin:.6rem 0 0">Một buổi được tính <strong>hoàn thành</strong> khi đã đánh dấu "Đã học" bài của buổi và nộp minh chứng sản phẩm tương ứng. Dữ liệu chỉ lưu trên máy của bạn.</p>
+    </section>
     {[1,2,3,4].map(day => (
       <section class="schedule-row">
         <h2>Ngày {day}</h2>
@@ -31,7 +67,7 @@ const PRODUCTS: Record<string, string> = {
         ))}
       </section>
     ))}
-    <p>Thực hành riêng từng kỹ năng tại <a href={u('/lab')}>14 phòng thực hành</a>.</p>
+    <p>Thực hành riêng từng kỹ năng tại <a href={u('/lab')}>{labCount} phòng thực hành</a>.</p>
   </div>
   <h2>Bảy nhóm sản phẩm và cách đánh giá</h2>
   <div class="table-wrap"><table>
@@ -40,3 +76,70 @@ const PRODUCTS: Record<string, string> = {
   </table></div>
   <p>Điểm khóa học = 40% quá trình (P1–P6) + 60% đề án cuối khóa (P7). Xem hướng dẫn nộp minh chứng tại <a href={u('/portfolio')}>Hồ sơ sản phẩm (P1–P7)</a>.</p>
 </BaseLayout>
+
+<style>
+  .progress-panel { margin: 1rem 0 1.5rem; border-top: 4px solid var(--teal); }
+  .progress-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .8rem; }
+  .progress-bar { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .progress-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--teal), #d97706); transition: width .3s ease; }
+  .progress-steps { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .5rem; }
+  .progress-steps a { display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .55rem .3rem; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--text); text-align: center; height: 100%; }
+  .progress-steps a:hover { border-color: var(--teal); }
+  .step-num { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; background: var(--bg); border: 2px solid var(--line); color: var(--muted); }
+  .step-text { display: flex; flex-direction: column; font-size: .84rem; line-height: 1.3; }
+  .step-text small { color: var(--muted); font-size: .74rem; }
+  li[data-state='partial'] .step-num { border-color: #d97706; color: #b45309; background: #fffbeb; }
+  li[data-state='done'] .step-num { border-color: var(--teal); background: var(--teal); color: #fff; }
+  li[data-state='next'] a { border-color: var(--teal); box-shadow: 0 0 0 2px rgba(15, 118, 110, .18); }
+  @media (max-width: 760px) { .progress-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>
+
+<script>
+  import { load } from '../../lib/storage';
+  const panel = document.querySelector<HTMLElement>('.progress-panel');
+  if (panel) {
+    type Track = { id: string; order: number; title: string; product: string; lessons: string[] };
+    const track: Track[] = JSON.parse(panel.dataset.track || '[]');
+    const s = load();
+    const hasEvidence = (pid: string) => {
+      const ev = s.evidence[pid];
+      return !!ev && (ev.links.length > 0 || ev.note.trim() !== '' || Object.values(ev.checklist).some(Boolean));
+    };
+    let done = 0;
+    let started = 0;
+    let nextId = '';
+    track.forEach((t) => {
+      const learned = t.lessons.some((id) => s.progress[id]?.done);
+      const submitted = hasEvidence(t.product);
+      const li = panel.querySelector<HTMLElement>(`[data-step="${t.id}"]`);
+      const status = li?.querySelector<HTMLElement>('[data-step-status]');
+      let state = 'todo';
+      let label = 'Chưa bắt đầu';
+      if (learned && submitted) { state = 'done'; label = 'Hoàn thành'; done++; }
+      else if (learned || submitted) { state = 'partial'; label = learned ? 'Chưa nộp ' + t.product : 'Chưa học bài'; started++; }
+      if (state !== 'done' && !nextId) nextId = t.id;
+      if (li) li.dataset.state = state;
+      if (status) status.textContent = label;
+    });
+    const pct = Math.round((done / track.length) * 100);
+    const fill = panel.querySelector<HTMLElement>('[data-progress-fill]');
+    const bar = panel.querySelector<HTMLElement>('[role="progressbar"]');
+    if (fill) fill.style.width = pct + '%';
+    bar?.setAttribute('aria-valuenow', String(pct));
+    const summary = panel.querySelector<HTMLElement>('[data-progress-summary]');
+    if (summary) summary.textContent = `Đã hoàn thành ${done}/${track.length} buổi (${pct}%) · ${started} buổi đang làm dở.`;
+    const cont = panel.querySelector<HTMLAnchorElement>('[data-continue]');
+    if (cont) {
+      if (nextId) {
+        const t = track.find((x) => x.id === nextId)!;
+        const li = panel.querySelector<HTMLElement>(`[data-step="${nextId}"]`);
+        if (li && li.dataset.state !== 'done') li.dataset.state = li.dataset.state === 'partial' ? 'partial' : 'next';
+        cont.href = cont.href.replace(/b1\/?$/, `${nextId}/`);
+        cont.textContent = done === 0 && started === 0 ? 'Bắt đầu Buổi 1 →' : `Tiếp tục Buổi ${t.order} →`;
+      } else {
+        cont.href = cont.href.replace(/academy\/session\/b1\/?$/, 'portfolio/');
+        cont.textContent = 'Xem hồ sơ P1–P7 →';
+      }
+    }
+  }
+</script>

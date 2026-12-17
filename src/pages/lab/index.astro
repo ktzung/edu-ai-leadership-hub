@@ -8,10 +8,26 @@ const ready = labs.filter((l) => isLabReady(l.data.id)).length;
 const TOOLS = ['Google Workspace / Microsoft 365', 'Excel / Sheets', 'Trello / Planner', 'eOffice / chữ ký số', 'ChatGPT / Gemini', 'NotebookLM', 'Canva / Gamma / PowerPoint', 'Looker Studio / công cụ web', 'GeoGebra / PhET / lab tự xây', 'AI Agent môi trường làm việc', 'LMS / kho học liệu'];
 const tools = (await getCollection('lessons')).filter((l) => l.data.kind === 'tool');
 ---
-<BaseLayout title="Phòng thực hành số & AI" section="lab" breadcrumb={[{ label: 'Phòng thực hành số & AI' }]}>
+<BaseLayout title="Phòng thực hành số & AI" section="lab" breadcrumb={[{ label: 'Phòng thực hành' }]}>
   <h1>Phòng thực hành số &amp; AI</h1>
-  <p class="lead">Ba lớp: hiểu công nghệ → thao tác công cụ → tạo sản phẩm. Lab chạy trên trình duyệt bằng dữ liệu giả, lưu cục bộ, ghi rõ chế độ ngoại tuyến. Không lab nào giả kết quả gọi mô hình AI.</p>
-  <p><strong>{ready}/{labs.length}</strong> lab đã chạy được. Các lab còn lại liệt kê mục đích và điều kiện kiểm tra để bạn biết phạm vi.</p>
+  <p class="lead">Trực tiếp thao tác trên trình duyệt với dữ liệu mẫu ẩn danh (Trường Minh Họa), lưu tiến độ cục bộ và hoạt động ổn định cả khi không có mạng.</p>
+
+  <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); margin:1rem 0 1.2rem">
+    <a class="card" style="border-top:3px solid var(--teal)" href={u('/prompts')}>
+      <strong style="color:var(--navy)">Thư viện Câu lệnh AI (Prompt) →</strong>
+      <p style="margin:.25rem 0 0; font-size:.88rem">Câu lệnh mẫu có bộ lọc chặn thông tin cá nhân nhạy cảm.</p>
+    </a>
+    <a class="card" style="border-top:3px solid var(--navy)" href={u('/skills')}>
+      <strong style="color:var(--navy)">Thư viện Kỹ năng AI (AI Skill) →</strong>
+      <p style="margin:.25rem 0 0; font-size:.88rem">13 gói trợ lý AI đóng gói sẵn cho quản trị và dạy học.</p>
+    </a>
+    <a class="card" style="border-top:3px solid #d97706" href={u('/apps')}>
+      <strong style="color:var(--navy)">Danh mục 49 Công cụ &amp; Ứng dụng →</strong>
+      <p style="margin:.25rem 0 0; font-size:.88rem">Tra cứu phần mềm phù hợp theo mục đích và cấp học.</p>
+    </a>
+  </div>
+
+  <p><strong>{ready}/{labs.length}</strong> phòng thực hành đã sẵn sàng sử dụng trực tiếp.</p>
   <div class="grid">
     {labs.map((l) => (
       <section class="card" id={l.data.id}>

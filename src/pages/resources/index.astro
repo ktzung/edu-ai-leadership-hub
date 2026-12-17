@@ -4,37 +4,171 @@ import { statSync } from 'node:fs';
 import path from 'node:path';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { u, LEVEL_LABEL } from '../../lib/url';
+
 const resources = (await getCollection('resources')).sort((a, b) => a.data.title.localeCompare(b.data.title, 'vi'));
 const size = (p: string) => {
   const bytes = statSync(path.join(process.cwd(), 'public', p)).size;
   return bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} KB`;
 };
-const TYPE: Record<string, string> = { dataset: 'Dữ liệu mẫu', template: 'Biểu mẫu', checklist: 'Checklist', rubric: 'Rubric', guide: 'Hướng dẫn', slide: 'Slide', prompt: 'Prompt', sop: 'SOP', 'mini-web': 'Web mini', image: 'Hình', bundle: 'Gói tải' };
+const TYPE: Record<string, string> = {
+  dataset: 'Dữ liệu mẫu',
+  template: 'Biểu mẫu',
+  checklist: 'Bảng kiểm',
+  rubric: 'Tiêu chí chấm',
+  guide: 'Hướng dẫn',
+  slide: 'Tài liệu trình chiếu',
+  prompt: 'Câu lệnh mẫu',
+  sop: 'Quy trình SOP',
+  'mini-web': 'Ứng dụng nhỏ',
+  image: 'Minh họa',
+  bundle: 'Gói tải về',
+};
 const legalCount = (await getCollection('legal')).length;
 const glossaryCount = (await getCollection('glossary')).length;
 const sampleCount = (await getCollection('samples')).length;
+const promptCount = (await getCollection('prompts')).length;
+const skillCount = (await getCollection('skills')).length;
+const typesPresent = Array.from(new Set(resources.map((r) => r.data.type)));
 ---
-<BaseLayout title="Tài nguyên & Văn bản" section="resources" breadcrumb={[{ label: 'Tài nguyên & Văn bản' }]}>
-  <h1>Tài nguyên &amp; Kho văn bản pháp quy</h1>
-  <p class="lead">Mọi tài nguyên tải được, có định dạng, kích thước, quyền sử dụng, nguồn, phiên bản và ngày cập nhật. Dữ liệu mẫu là hư cấu.</p>
-  <div class="grid">
-    <a class="card" style="border-top:4px solid var(--teal)" href={u('/handbooks')}><h2 style="font-size:1.1rem">Bộ 3 Sổ tay RACI · ADKAR · Kotter</h2><p>16 ma trận RACI mẫu cho 4 cấp học, phiếu chẩn đoán ADKAR tương tác và lộ trình Kotter 8 bước.</p></a>
-    <a class="card" href={u('/legal')}><h2 style="font-size:1.1rem">Kho văn bản pháp quy</h2><p>{legalCount} văn bản, có tình trạng hiệu lực và mức kiểm.</p></a>
-    <a class="card" href={u('/resources/samples')}><h2 style="font-size:1.1rem">Kho sản phẩm mẫu theo cấp học</h2><p>{sampleCount} sản phẩm hoàn chỉnh cho Mầm non, Tiểu học, THCS, THPT.</p></a>
-    <a class="card" href={u('/legal/tt18')}><h2 style="font-size:1.1rem">Khung năng lực số TT 18/2026</h2><p>6 miền, 20 năng lực thành phần, 3 mức; 24 năng lực bổ sung của CBQL.</p></a>
-    <a class="card" href={u('/resources/glossary')}><h2 style="font-size:1.1rem">Từ điển thuật ngữ</h2><p>{glossaryCount} thuật ngữ song ngữ, có ví dụ.</p></a>
+<BaseLayout title="Sổ tay & Kho tài liệu" section="resources" breadcrumb={[{ label: 'Sổ tay & Tài liệu' }]}>
+  <h1>Sổ tay &amp; Kho tài liệu bồi dưỡng</h1>
+  <p class="lead">Toàn bộ học liệu được phân loại rõ thành 4 nhóm mục đích sử dụng giúp Cán bộ quản lý và Giáo viên tra cứu nhanh chóng, không bị lẫn lộn.</p>
+
+  <h2>Nhóm 1 · Sổ tay Cẩm nang Quản trị &amp; Bồi dưỡng</h2>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); margin-bottom:1.4rem">
+    <a class="card" style="border-top:4px solid #0d9488" href={u('/handbooks/raci')}>
+      <span class="badge ok">16 MA TRẬN MẪU</span>
+      <h3 style="font-size:1.05rem; margin:.4rem 0 .2rem">Sổ tay Ma trận RACI</h3>
+      <p style="margin:0; font-size:.88rem">Phân công trách nhiệm cho mọi hoạt động nhà trường ở đủ 4 cấp học.</p>
+    </a>
+    <a class="card" style="border-top:4px solid #d97706" href={u('/handbooks/adkar')}>
+      <span class="badge mo-rong">CHO TỪNG CÁ NHÂN</span>
+      <h3 style="font-size:1.05rem; margin:.4rem 0 .2rem">Sổ tay Mô hình ADKAR</h3>
+      <p style="margin:0; font-size:.88rem">Phiếu chẩn đoán điểm nghẽn tương tác và kịch bản đồng hành 7 ngày.</p>
+    </a>
+    <a class="card" style="border-top:4px solid #0f294a" href={u('/handbooks/kotter')}>
+      <span class="badge goc">CHO TOÀN TRƯỜNG</span>
+      <h3 style="font-size:1.05rem; margin:.4rem 0 .2rem">Sổ tay Kotter 8 bước</h3>
+      <p style="margin:0; font-size:.88rem">Lộ trình 30–60–90 ngày và 12 thắng lợi ngắn hạn cho 4 cấp học.</p>
+    </a>
+    <a class="card" style="border-top:4px solid #475569" href={u('/leadership')}>
+      <span class="badge muted">ĐỘI NGŨ &amp; DỰ GIỜ</span>
+      <h3 style="font-size:1.05rem; margin:.4rem 0 .2rem">Bồi dưỡng GV &amp; Dự giờ</h3>
+      <p style="margin:0; font-size:.88rem">Tài liệu hướng dẫn đồng nghiệp tại tổ chuyên môn và dự giờ số.</p>
+    </a>
   </div>
-  <h2>Tệp tải về ({resources.length})</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th scope="col">Tài nguyên</th><th scope="col">Loại, định dạng</th><th scope="col">Dùng cho</th><th scope="col">Quyền, nguồn</th><th scope="col">Tải</th></tr></thead>
+
+  <h2>Nhóm 2 · Căn cứ Pháp lý &amp; Chuẩn thuật ngữ</h2>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); margin-bottom:1.4rem">
+    <a class="card" href={u('/legal')}>
+      <h3 style="font-size:1.05rem; margin-top:0">Kho văn bản pháp quy ({legalCount} văn bản)</h3>
+      <p style="margin:0; font-size:.9rem">Tra cứu tình trạng hiệu lực (Luật 91/2025, TT 15, TT 18, TT 70...) và cảnh báo văn bản hết hiệu lực.</p>
+    </a>
+    <a class="card" href={u('/legal/tt18')}>
+      <h3 style="font-size:1.05rem; margin-top:0">Khung Năng lực số TT 18/2026</h3>
+      <p style="margin:0; font-size:.9rem">6 miền, 20 năng lực thành phần, 3 mức độ dành cho Giáo viên và Cán bộ quản lý.</p>
+    </a>
+    <a class="card" href={u('/resources/glossary')}>
+      <h3 style="font-size:1.05rem; margin-top:0">Từ điển thuật ngữ ({glossaryCount} khái niệm)</h3>
+      <p style="margin:0; font-size:.9rem">Giải thích dễ hiểu các thuật ngữ chuyển đổi số và AI kèm ví dụ tại trường học.</p>
+    </a>
+  </div>
+
+  <h2>Nhóm 3 · Thư viện Sản phẩm mẫu &amp; Công cụ AI</h2>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); margin-bottom:1.6rem">
+    <a class="card" href={u('/resources/samples')}>
+      <h3 style="font-size:1.05rem; margin-top:0">Kho Sản phẩm mẫu ({sampleCount} mẫu)</h3>
+      <p style="margin:0; font-size:.9rem">Sản phẩm tham khảo hoàn chỉnh phân theo 4 cấp học Mầm non, Tiểu học, THCS, THPT.</p>
+    </a>
+    <a class="card" href={u('/prompts')}>
+      <h3 style="font-size:1.05rem; margin-top:0">Kho Câu lệnh AI ({promptCount} mẫu)</h3>
+      <p style="margin:0; font-size:.9rem">Câu lệnh theo cấu trúc R-C-T-I-F tích hợp bộ lọc chặn dữ liệu nhạy cảm.</p>
+    </a>
+    <a class="card" href={u('/skills')}>
+      <h3 style="font-size:1.05rem; margin-top:0">Kho Kỹ năng AI ({skillCount} gói)</h3>
+      <p style="margin:0; font-size:.9rem">Trợ lý AI đóng gói 4 thành phần sẵn sàng áp dụng cho tổ chuyên môn.</p>
+    </a>
+    <a class="card" href={u('/apps')}>
+      <h3 style="font-size:1.05rem; margin-top:0">Danh mục 49 Ứng dụng số</h3>
+      <p style="margin:0; font-size:.9rem">Gợi ý phần mềm, nền tảng phù hợp theo từng nhóm công việc tại trường.</p>
+    </a>
+  </div>
+
+  <h2>Nhóm 4 · Kho Tệp biểu mẫu &amp; Học liệu tải về ({resources.length} tệp)</h2>
+  <div class="card no-print" style="margin-bottom:1rem; background:var(--paper-soft)">
+    <div class="field-row">
+      <div class="field" style="max-width:15rem">
+        <label for="res-type">Loại học liệu</label>
+        <select id="res-type">
+          <option value="">Tất cả loại ({resources.length})</option>
+          {typesPresent.map((tp) => <option value={tp}>{TYPE[tp] ?? tp}</option>)}
+        </select>
+      </div>
+      <div class="field" style="max-width:14rem">
+        <label for="res-lv">Cấp học</label>
+        <select id="res-lv">
+          <option value="">Tất cả cấp học</option>
+          <option value="MN">Mầm non</option>
+          <option value="TH">Tiểu học</option>
+          <option value="THCS">THCS</option>
+          <option value="THPT">THPT</option>
+        </select>
+      </div>
+      <div class="field" style="flex:1; min-width:14rem">
+        <label for="res-q">Tìm nhanh theo tên tài liệu</label>
+        <input id="res-q" type="search" placeholder="Ví dụ: RACI, báo cáo tuần, học bạ, bảng điểm..." />
+      </div>
+    </div>
+    <p id="res-count" class="hint" style="margin:.4rem 0 0">Đang hiển thị {resources.length} / {resources.length} tệp học liệu.</p>
+  </div>
+
+  <div class="table-wrap"><table id="res-table">
+    <thead><tr><th scope="col">Tên tài liệu</th><th scope="col">Loại &amp; Định dạng</th><th scope="col">Cấp học &amp; Buổi</th><th scope="col">Tải về</th></tr></thead>
     <tbody>{resources.map((r) => (
-      <tr id={r.data.id}>
-        <td><strong>{r.data.title}</strong><br /><span class="hint">{r.data.description}</span><br /><span class="hint">Tiếp cận: {r.data.accessibility}</span></td>
-        <td>{TYPE[r.data.type]}<br />{r.data.format} · {size(r.data.localPath)}</td>
-        <td>{r.data.levels.map((l) => LEVEL_LABEL[l]).join(', ')}{r.data.sessionIds.length > 0 && <><br />Buổi: {r.data.sessionIds.join(', ')}</>}</td>
-        <td>{r.data.license}<br /><span class="hint">{r.data.provenance}. Tác giả: {r.data.author}. v{r.data.version}, {r.data.updatedAt.split('-').reverse().join('/')}</span>{r.data.fictional && <><br /><span class="badge muted">Dữ liệu hư cấu</span></>}</td>
-        <td><a class="btn small" href={u(`/${r.data.localPath}`)} download>Tải</a> <a class="btn small secondary" href={u(`/${r.data.localPath}`)} target="_blank" rel="noopener">Xem</a></td>
+      <tr
+        id={r.data.id}
+        data-type={r.data.type}
+        data-levels={r.data.levels.join(',')}
+        data-text={`${r.data.title} ${r.data.description} ${r.data.sessionIds.join(' ')}`.toLowerCase()}
+      >
+        <td>
+          <strong>{r.data.title}</strong>
+          <br /><span class="hint">{r.data.description}</span>
+        </td>
+        <td>{TYPE[r.data.type] ?? r.data.type}<br /><span class="hint">{r.data.format} · {size(r.data.localPath)}</span></td>
+        <td>{r.data.levels.map((l) => LEVEL_LABEL[l]).join(', ')}{r.data.sessionIds.length > 0 && <><br /><span class="hint">Buổi: {r.data.sessionIds.join(', ')}</span></>}</td>
+        <td style="white-space:nowrap">
+          <a class="btn small" href={u(`/${r.data.localPath}`)} download>Tải</a>{' '}
+          <a class="btn small secondary" href={u(`/${r.data.localPath}`)} target="_blank" rel="noopener">Xem</a>
+        </td>
       </tr>
     ))}</tbody>
   </table></div>
 </BaseLayout>
+
+<script>
+  const tpSel = document.getElementById('res-type') as HTMLSelectElement;
+  const lvSel = document.getElementById('res-lv') as HTMLSelectElement;
+  const qInp = document.getElementById('res-q') as HTMLInputElement;
+  const countEl = document.getElementById('res-count')!;
+  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#res-table tbody tr'));
+
+  function applyResFilter() {
+    const tp = tpSel.value;
+    const lv = lvSel.value;
+    const q = qInp.value.trim().toLowerCase();
+    let shown = 0;
+    rows.forEach((tr) => {
+      const ok =
+        (!tp || tr.dataset.type === tp) &&
+        (!lv || (tr.dataset.levels || '').split(',').includes(lv)) &&
+        (!q || (tr.dataset.text || '').includes(q));
+      tr.hidden = !ok;
+      if (ok) shown++;
+    });
+    countEl.textContent = `Đang hiển thị ${shown} / ${rows.length} tệp học liệu.`;
+  }
+  tpSel.addEventListener('change', applyResFilter);
+  lvSel.addEventListener('change', applyResFilter);
+  qInp.addEventListener('input', applyResFilter);
+</script>

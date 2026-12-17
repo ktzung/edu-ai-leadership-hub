@@ -6,10 +6,24 @@ const tasks = (await getCollection('tasks')).sort((a, b) => a.data.id.localeComp
 const playbooks = (await getCollection('lessons')).filter((l) => l.data.kind === 'playbook');
 const ready = new Map(playbooks.map((p) => [p.data.code, p]));
 ---
-<BaseLayout title="Thư viện nghiệp vụ quản trị" section="management" breadcrumb={[{ label: 'Nghiệp vụ' }]}>
-  <h1>Thư viện nghiệp vụ quản trị</h1>
-  <p class="lead">Tổ chức theo công việc, không theo logo công cụ. Mỗi playbook có SOP, biểu mẫu, prompt, dữ liệu giả, kết quả mẫu, người duyệt, cảnh báo pháp lý, chỉ số hiệu quả và phương án không dùng AI.</p>
-  <p><strong>{ready.size}/20</strong> playbook đã có bài đầy đủ. Các nghiệp vụ còn lại hiển thị tình huống và đầu ra cần đạt để bạn biết phạm vi.</p>
+<BaseLayout title="Quản trị trường học" section="management" breadcrumb={[{ label: 'Quản trị trường' }]}>
+  <h1>Quản trị trường học (20 nghiệp vụ &amp; Cẩm nang điều hành)</h1>
+  <p class="lead">Tổ chức theo từng đầu việc quản trị thực tế tại trường. Mỗi nghiệp vụ gồm quy trình chuẩn (SOP), biểu mẫu, câu lệnh AI, dữ liệu mẫu ẩn danh, căn cứ pháp lý và phương án không dùng AI.</p>
+
+  <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); margin:1rem 0 1.2rem">
+    <a class="card" style="border-top:4px solid var(--teal)" href={u('/handbooks')}>
+      <span class="badge ok">CẨM NANG QUẢN TRỊ</span>
+      <h2 style="font-size:1.08rem; margin:.4rem 0 .25rem">Bộ 3 Sổ tay RACI · ADKAR · Kotter</h2>
+      <p style="margin:0; font-size:.9rem">16 ma trận RACI mẫu cho 4 cấp học, phiếu chẩn đoán ADKAR tương tác và lộ trình Kotter 8 bước.</p>
+    </a>
+    <a class="card" style="border-top:4px solid var(--navy)" href={u('/leadership')}>
+      <span class="badge goc">PHÁT TRIỂN ĐỘI NGŨ</span>
+      <h2 style="font-size:1.08rem; margin:.4rem 0 .25rem">Bồi dưỡng giáo viên &amp; Dự giờ số</h2>
+      <p style="margin:0; font-size:.9rem">Hướng dẫn kèm cặp đồng nghiệp tại tổ chuyên môn, dự giờ theo minh chứng và nhân rộng 30–60–90 ngày.</p>
+    </a>
+  </div>
+
+  <p><strong>{ready.size}/20</strong> quy trình hướng dẫn đã hoàn thiện chi tiết. Các nghiệp vụ còn lại hiển thị tình huống và đầu ra cần đạt.</p>
   <form class="card no-print" id="task-filter" role="search">
     <div class="field-row">
       <div class="field"><label for="tf-q">Lọc theo việc</label><input id="tf-q" type="search" placeholder="ví dụ: bao cao, phan quyen" /></div>

@@ -1,0 +1,645 @@
+---
+interface Props {
+  id?: string;
+}
+const { id } = Astro.props;
+---
+{id && (
+  <div class="sl-visual" aria-hidden="true">
+    {id === 'stages-3' && (
+      <svg viewBox="0 0 820 210" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker></defs>
+        <rect x="20" y="95" width="220" height="95" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+        <text x="40" y="125" font-size="14" font-weight="800" fill="#475569">1. SỐ HÓA THÔNG TIN</text>
+        <text x="40" y="150" font-size="13" fill="#334155">Chụp sổ giấy → gửi Zalo</text>
+        <text x="40" y="172" font-size="12" fill="#dc2626" font-weight="700">✗ Vẫn làm thủ công</text>
+
+        <line x1="248" y1="130" x2="288" y2="110" stroke="#0f766e" stroke-width="3" marker-end="url(#arr)"/>
+
+        <rect x="298" y="55" width="225" height="135" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.2"/>
+        <text x="318" y="88" font-size="14" font-weight="800" fill="#b45309">2. SỐ HÓA QUY TRÌNH</text>
+        <text x="318" y="114" font-size="13" fill="#334155">Điểm danh trên phần mềm</text>
+        <text x="318" y="136" font-size="13" fill="#334155">Tự động cộng buổi nghỉ</text>
+        <text x="318" y="166" font-size="12" fill="#b45309" font-weight="700">△ Nhanh hơn, cần bỏ sổ giấy</text>
+
+        <line x1="531" y1="95" x2="571" y2="72" stroke="#0f766e" stroke-width="3" marker-end="url(#arr)"/>
+
+        <rect x="580" y="16" width="225" height="174" rx="14" fill="#0f294a" stroke="#14b8a6" stroke-width="3"/>
+        <text x="600" y="50" font-size="15" font-weight="800" fill="#fbbf24">3. CHUYỂN ĐỔI SỐ</text>
+        <text x="600" y="80" font-size="13" fill="#f8fafc">• 1 nguồn dữ liệu duy nhất</text>
+        <text x="600" y="106" font-size="13" fill="#f8fafc">• Cảnh báo HS nghỉ sớm</text>
+        <text x="600" y="132" font-size="13" fill="#f8fafc">• Bỏ hẳn sổ giấy trùng</text>
+        <text x="600" y="166" font-size="13" fill="#5eead4" font-weight="800">✓ Giảm tải &amp; Hỗ trợ kịp</text>
+      </svg>
+    )}
+
+    {id === 'two-frameworks' && (
+      <svg viewBox="0 0 820 200" xmlns="http://www.w3.org/2000/svg">
+        <rect x="24" y="18" width="365" height="164" rx="16" fill="#0f294a"/>
+        <circle cx="72" cy="64" r="24" fill="#14b8a6"/>
+        <text x="72" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">GV</text>
+        <text x="112" y="58" font-size="18" font-weight="800" fill="#fbbf24">TT 18/2026/TT-BGDĐT</text>
+        <text x="112" y="82" font-size="14" fill="#e2e8f0">Dành cho Giáo viên &amp; CBQL</text>
+        <rect x="44" y="106" width="325" height="56" rx="10" fill="rgba(255,255,255,.1)"/>
+        <text x="60" y="130" font-size="13.5" fill="#fff" font-weight="700">6 miền · 20 năng lực · 3 mức</text>
+        <text x="60" y="150" font-size="12.5" fill="#99f6e4">Cơ bản → Thành thạo → Nâng cao</text>
+
+        <rect x="430" y="18" width="365" height="164" rx="16" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+        <circle cx="478" cy="64" r="24" fill="#d97706"/>
+        <text x="478" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">HS</text>
+        <text x="518" y="58" font-size="18" font-weight="800" fill="#0f294a">TT 02/2025/TT-BGDĐT</text>
+        <text x="518" y="82" font-size="14" fill="#334155">Dành cho Người học (Học sinh)</text>
+        <rect x="450" y="106" width="325" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+        <text x="466" y="130" font-size="13.5" fill="#0f294a" font-weight="700">6 miền · 4 trình độ · 8 bậc</text>
+        <text x="466" y="150" font-size="12.5" fill="#0f766e">Từ Tiểu học đến THPT</text>
+      </svg>
+    )}
+
+    {id === 'self-assess' && (
+      <svg viewBox="0 0 820 195" xmlns="http://www.w3.org/2000/svg">
+        <rect x="25" y="95" width="170" height="80" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+        <text x="110" y="128" text-anchor="middle" font-size="16" font-weight="800" fill="#b91c1c">MỨC 1</text>
+        <text x="110" y="154" text-anchor="middle" font-size="13" fill="#7f1d1d">Chưa đáp ứng</text>
+
+        <rect x="220" y="58" width="170" height="117" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <text x="305" y="96" text-anchor="middle" font-size="16" font-weight="800" fill="#b45309">MỨC 2</text>
+        <text x="305" y="122" text-anchor="middle" font-size="13" fill="#78350f">Đáp ứng cơ bản</text>
+        <text x="305" y="146" text-anchor="middle" font-size="12" fill="#92400e">Có quy trình số</text>
+
+        <rect x="415" y="20" width="170" height="155" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
+        <text x="500" y="62" text-anchor="middle" font-size="16" font-weight="800" fill="#0f766e">MỨC 3</text>
+        <text x="500" y="88" text-anchor="middle" font-size="13" fill="#134e4a">Đáp ứng tốt</text>
+        <text x="500" y="114" text-anchor="middle" font-size="12" fill="#134e4a">Đồng bộ &amp; dữ liệu</text>
+
+        <rect x="615" y="20" width="185" height="155" rx="14" fill="#0f294a"/>
+        <text x="708" y="56" text-anchor="middle" font-size="15" font-weight="800" fill="#fbbf24">MINH CHỨNG</text>
+        <text x="635" y="88" font-size="13" fill="#fff">✓ Ảnh chụp thư mục</text>
+        <text x="635" y="114" font-size="13" fill="#fff">✓ Đường link thật</text>
+        <text x="635" y="140" font-size="13" fill="#fff">✓ Danh sách số liệu</text>
+        <text x="635" y="164" font-size="12" fill="#fca5a5">✗ Không ghi chung chung</text>
+      </svg>
+    )}
+
+    {id === 'bigdata-funnel' && (
+      <svg viewBox="0 0 820 195" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="20" width="205" height="44" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        <text x="122" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="#0369a1">Điểm danh chuyên cần</text>
+        <rect x="20" y="76" width="205" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <text x="122" y="103" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">Điểm kiểm tra / Nhận xét</text>
+        <rect x="20" y="132" width="205" height="44" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+        <text x="122" y="159" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">Sức khỏe / Bán trú</text>
+
+        <polygon points="245,30 470,68 470,128 245,166" fill="#0f294a"/>
+        <text x="355" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#fbbf24">KẾT NỐI</text>
+        <text x="355" y="116" text-anchor="middle" font-size="13" fill="#fff">1 Nguồn dữ liệu sạch</text>
+
+        <rect x="495" y="34" width="305" height="128" rx="16" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+        <text x="518" y="68" font-size="15" font-weight="800" fill="#0f766e">QUYẾT ĐỊNH KỊP THỜI</text>
+        <text x="518" y="96" font-size="13.5" fill="#1e293b">• Phát hiện HS nghỉ/giảm điểm sớm</text>
+        <text x="518" y="122" font-size="13.5" fill="#1e293b">• Bồi dưỡng đúng lỗ hổng kiến thức</text>
+        <text x="518" y="148" font-size="13.5" fill="#1e293b">• Không đoán bằng cảm tính</text>
+      </svg>
+    )}
+
+    {id === 'missing-vs-zero' && (
+      <svg viewBox="0 0 820 195" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="16" width="370" height="162" rx="14" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+        <text x="42" y="48" font-size="15" font-weight="800" fill="#b91c1c">✗ CÁCH TÍNH SAI (Quy thiếu về 0)</text>
+        <rect x="42" y="68" width="52" height="72" rx="6" fill="#0d9488"/><text x="68" y="156" text-anchor="middle" font-size="12" fill="#334155">Tổ 1</text>
+        <rect x="108" y="76" width="52" height="64" rx="6" fill="#0d9488"/><text x="134" y="156" text-anchor="middle" font-size="12" fill="#334155">Tổ 2</text>
+        <rect x="174" y="64" width="52" height="76" rx="6" fill="#0d9488"/><text x="200" y="156" text-anchor="middle" font-size="12" fill="#334155">Tổ 3</text>
+        <rect x="240" y="82" width="52" height="58" rx="6" fill="#0d9488"/><text x="266" y="156" text-anchor="middle" font-size="12" fill="#334155">Tổ 4</text>
+        <rect x="306" y="132" width="52" height="8" rx="3" fill="#ef4444"/><text x="332" y="124" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c">0%</text><text x="332" y="156" text-anchor="middle" font-size="12" fill="#b91c1c">Tổ 5</text>
+
+        <rect x="425" y="16" width="375" height="162" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+        <text x="447" y="48" font-size="15" font-weight="800" fill="#0f766e">✓ CÁCH TÍNH ĐÚNG (Ghi rõ mẫu số)</text>
+        <text x="447" y="84" font-size="14" font-weight="700" fill="#0f294a">• Tỷ lệ nộp: 4/5 tổ (80%)</text>
+        <text x="447" y="114" font-size="14" font-weight="700" fill="#0f294a">• Hoàn thành (4 tổ nộp): 31/36 (86,1%)</text>
+        <rect x="447" y="130" width="330" height="32" rx="8" fill="#fef3c7" stroke="#d97706" stroke-dasharray="4 3"/>
+        <text x="462" y="151" font-size="13" font-weight="700" fill="#92400e">Tổ 5: CHƯA NỘP (Tách riêng, không tính 0)</text>
+      </svg>
+    )}
+
+    {id === 'family-channels' && (
+      <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg">
+        <rect x="24" y="20" width="360" height="150" rx="14" fill="#0f294a"/>
+        <text x="48" y="54" font-size="16" font-weight="800" fill="#fbbf24">KÊNH 1 CHIỀU (THÔNG BÁO)</text>
+        <text x="48" y="86" font-size="13.5" fill="#fff">• Lịch học, lịch thi, thực đơn</text>
+        <text x="48" y="112" font-size="13.5" fill="#fff">• Chỉ BGH / GVCN gửi tin</text>
+        <text x="48" y="142" font-size="13" font-weight="700" fill="#5eead4">✓ Không bao giờ bị trôi tin quan trọng</text>
+
+        <rect x="430" y="20" width="366" height="150" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+        <text x="454" y="54" font-size="16" font-weight="800" fill="#b45309">KÊNH 2 CHIỀU (TRAO ĐỔI)</text>
+        <text x="454" y="86" font-size="13.5" fill="#1e293b">• Nhắn riêng 1-1 với GVCN về từng em</text>
+        <text x="454" y="112" font-size="13.5" fill="#1e293b">• Khung giờ: 07:00 – 20:00</text>
+        <text x="454" y="142" font-size="13" font-weight="700" fill="#b45309">✓ Việc khẩn gọi điện · Dự phòng SMS</text>
+      </svg>
+    )}
+
+    {id === 'privacy-shield' && (
+      <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg">
+        <rect x="24" y="20" width="340" height="150" rx="14" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+        <text x="46" y="52" font-size="15" font-weight="800" fill="#b91c1c">✗ CẤM ĐƯA LÊN NHÓM CHUNG / AI</text>
+        <text x="46" y="82" font-size="13.5" fill="#7f1d1d">• Họ tên + Ngày sinh + Lớp</text>
+        <text x="46" y="106" font-size="13.5" fill="#7f1d1d">• Số điện thoại, CCCD, địa chỉ</text>
+        <text x="46" y="130" font-size="13.5" fill="#7f1d1d">• Ảnh/giọng nói trẻ, hồ sơ sức khỏe</text>
+        <text x="46" y="154" font-size="13.5" fill="#7f1d1d">• Bảng điểm gắn tên thật</text>
+
+        <path d="M410 34 L452 48 L452 96 C452 132 410 156 410 156 C410 156 368 132 368 96 L368 48 Z" fill="#0f294a" stroke="#fbbf24" stroke-width="3"/>
+        <text x="410" y="92" text-anchor="middle" font-size="13" font-weight="800" fill="#fbbf24">LUẬT</text>
+        <text x="410" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">91/2025</text>
+
+        <rect x="468" y="20" width="328" height="150" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+        <text x="490" y="52" font-size="15" font-weight="800" fill="#0f766e">✓ AN TOÀN ĐƯỢC PHÉP DÙNG</text>
+        <text x="490" y="84" font-size="13.5" fill="#134e4a">• Dữ liệu đã xóa tên, SĐT, CCCD</text>
+        <text x="490" y="110" font-size="13.5" fill="#134e4a">• Dữ liệu mẫu (Trường Minh Họa)</text>
+        <text x="490" y="136" font-size="13.5" fill="#134e4a">• Số liệu thống kê tổng hợp chung</text>
+      </svg>
+    )}
+
+    {id === 'barriers-4' && (
+      <svg viewBox="0 0 820 185" xmlns="http://www.w3.org/2000/svg">
+        <rect x="18" y="22" width="185" height="140" rx="14" fill="#f8fafc" stroke="#0f294a" stroke-width="2"/>
+        <text x="110" y="54" text-anchor="middle" font-size="22" font-weight="800" fill="#0d9488">01</text>
+        <text x="110" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#0f294a">NHẬN THỨC</text>
+        <text x="110" y="110" text-anchor="middle" font-size="12.5" fill="#475569">"Việc của tổ Tin"</text>
+        <text x="110" y="134" text-anchor="middle" font-size="12" fill="#0f766e">→ Chỉ rõ lợi ích</text>
+
+        <rect x="218" y="22" width="185" height="140" rx="14" fill="#fef2f2" stroke="#ef4444" stroke-width="2.5"/>
+        <text x="310" y="54" text-anchor="middle" font-size="22" font-weight="800" fill="#dc2626">02</text>
+        <text x="310" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#991b1b">LÀM TRÙNG GIẤY</text>
+        <text x="310" y="110" text-anchor="middle" font-size="12.5" fill="#7f1d1d">Vừa sổ giấy vừa máy</text>
+        <text x="310" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">→ Gỡ ĐẦU TIÊN!</text>
+
+        <rect x="418" y="22" width="185" height="140" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+        <text x="510" y="54" text-anchor="middle" font-size="22" font-weight="800" fill="#d97706">03</text>
+        <text x="510" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">SỢ BẤM NHẦM</text>
+        <text x="510" y="110" text-anchor="middle" font-size="12.5" fill="#78350f">Thiếu người kèm</text>
+        <text x="510" y="134" text-anchor="middle" font-size="12" fill="#b45309">→ Kèm 1-1 bản nháp</text>
+
+        <rect x="618" y="22" width="185" height="140" rx="14" fill="#f8fafc" stroke="#0f294a" stroke-width="2"/>
+        <text x="710" y="54" text-anchor="middle" font-size="22" font-weight="800" fill="#0f294a">04</text>
+        <text x="710" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#0f294a">HẠ TẦNG RỜI RẠC</text>
+        <text x="710" y="110" text-anchor="middle" font-size="12.5" fill="#475569">Nhập lại nhiều nơi</text>
+        <text x="710" y="134" text-anchor="middle" font-size="12" fill="#0f766e">→ Chọn 1 nguồn chung</text>
+      </svg>
+    )}
+
+    {id === 'adkar-stairs' && (
+      <svg viewBox="0 0 820 205" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="125" width="146" height="65" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+        <text x="93" y="152" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">A · Nhận thức</text>
+        <text x="93" y="174" text-anchor="middle" font-size="12" fill="#134e4a">Hiểu vì sao đổi ✓</text>
+
+        <rect x="178" y="100" width="146" height="90" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+        <text x="251" y="132" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">D · Mong muốn</text>
+        <text x="251" y="156" text-anchor="middle" font-size="12" fill="#134e4a">Thấy có lợi ✓</text>
+
+        <rect x="336" y="72" width="148" height="118" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/>
+        <text x="410" y="105" text-anchor="middle" font-size="15" font-weight="800" fill="#b91c1c">K · Kiến thức ✗</text>
+        <text x="410" y="130" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">NGHẼN Ở ĐÂY</text>
+        <text x="410" y="154" text-anchor="middle" font-size="11.5" fill="#7f1d1d">→ Video 2 phút!</text>
+
+        <rect x="496" y="46" width="146" height="144" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+        <text x="569" y="88" text-anchor="middle" font-size="15" font-weight="800" fill="#334155">A · Khả năng</text>
+        <text x="569" y="114" text-anchor="middle" font-size="12" fill="#64748b">Tự làm thực tế</text>
+
+        <rect x="654" y="18" width="146" height="172" rx="10" fill="#0f294a"/>
+        <text x="727" y="66" text-anchor="middle" font-size="15" font-weight="800" fill="#fbbf24">R · Củng cố</text>
+        <text x="727" y="92" text-anchor="middle" font-size="12" fill="#e2e8f0">Giữ nếp lâu dài</text>
+      </svg>
+    )}
+
+    {id === 'kotter-3' && (
+      <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="karr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f294a"/></marker></defs>
+        <rect x="20" y="22" width="235" height="145" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+        <text x="40" y="54" font-size="15" font-weight="800" fill="#0f766e">GĐ 1 · TẠO TÂM THẾ</text>
+        <text x="40" y="84" font-size="13" fill="#1e293b">1. Nêu tính cấp bách</text>
+        <text x="40" y="108" font-size="13" fill="#1e293b">2. Lập nhóm nòng cốt</text>
+        <text x="40" y="132" font-size="13" fill="#1e293b">3. Chốt 1 mục tiêu rõ</text>
+
+        <line x1="262" y1="95" x2="290" y2="95" stroke="#0f294a" stroke-width="3" marker-end="url(#karr)"/>
+
+        <rect x="298" y="22" width="245" height="145" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="3"/>
+        <text x="318" y="54" font-size="15" font-weight="800" fill="#b45309">GĐ 2 · TẠO ĐÀ (30 NGÀY)</text>
+        <text x="318" y="84" font-size="13" fill="#1e293b">4. Truyền thông đơn giản</text>
+        <text x="318" y="108" font-size="13" fill="#1e293b">5. Tháo rào cản sổ giấy</text>
+        <text x="318" y="136" font-size="13.5" font-weight="800" fill="#b45309">6. Thắng lợi nhanh 30 ngày ★</text>
+
+        <line x1="550" y1="95" x2="578" y2="95" stroke="#0f294a" stroke-width="3" marker-end="url(#karr)"/>
+
+        <rect x="586" y="22" width="214" height="145" rx="14" fill="#0f294a"/>
+        <text x="606" y="54" font-size="15" font-weight="800" fill="#fbbf24">GĐ 3 · GIỮ NẾP</text>
+        <text x="606" y="88" font-size="13" fill="#fff">7. Nhân rộng từ tổ mẫu</text>
+        <text x="606" y="116" font-size="13" fill="#fff">8. Đưa vào quy chế trường</text>
+      </svg>
+    )}
+
+    {id === 'adkar-vs-kotter' && (
+      <svg viewBox="0 0 820 185" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="18" width="245" height="148" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+        <text x="142" y="50" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">CHỈ DÙNG ADKAR</text>
+        <text x="142" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#0f294a">1 – 3 Giáo viên / 1 Tổ</text>
+        <text x="142" y="106" text-anchor="middle" font-size="12.5" fill="#334155">Gỡ vướng thao tác cá nhân</text>
+        <text x="142" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#0d9488">✓ Độc lập, rất gọn</text>
+
+        <rect x="288" y="18" width="245" height="148" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+        <text x="410" y="50" text-anchor="middle" font-size="15" font-weight="800" fill="#b45309">CHỈ DÙNG KOTTER</text>
+        <text x="410" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#0f294a">Quy trình mới toàn trường</text>
+        <text x="410" y="106" text-anchor="middle" font-size="12.5" fill="#334155">Học bạ số, eOffice, Kho số</text>
+        <text x="410" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">✓ Độc lập, rõ lộ trình</text>
+
+        <rect x="556" y="18" width="245" height="148" rx="14" fill="#0f294a"/>
+        <text x="678" y="50" text-anchor="middle" font-size="15" font-weight="800" fill="#fbbf24">KẾT HỢP CẢ HAI</text>
+        <text x="678" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Đề án lớn cả năm học</text>
+        <text x="678" y="106" text-anchor="middle" font-size="12.5" fill="#cbd5e1">Kotter dẫn đường trường</text>
+        <text x="678" y="132" text-anchor="middle" font-size="12.5" fill="#5eead4">ADKAR kèm người còn vướng</text>
+      </svg>
+    )}
+
+    {id === 'raci-grid' && (
+      <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="16" width="182" height="156" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="111" y="64" text-anchor="middle" font-size="38" font-weight="900" fill="#15803d">R</text>
+        <text x="111" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#166534">NGƯỜI LÀM</text>
+        <text x="111" y="122" text-anchor="middle" font-size="12.5" fill="#14532d">Trực tiếp thực hiện</text>
+        <text x="111" y="146" text-anchor="middle" font-size="12" fill="#15803d">(Có thể nhiều R)</text>
+
+        <rect x="218" y="16" width="182" height="156" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/>
+        <text x="309" y="64" text-anchor="middle" font-size="38" font-weight="900" fill="#dc2626">A</text>
+        <text x="309" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#991b1b">CHỊU TRÁCH NHIỆM</text>
+        <text x="309" y="122" text-anchor="middle" font-size="12.5" fill="#7f1d1d">Ký duyệt cuối cùng</text>
+        <text x="309" y="146" text-anchor="middle" font-size="12.5" font-weight="800" fill="#dc2626">★ ĐÚNG 1 CHỮ A!</text>
+
+        <rect x="416" y="16" width="182" height="156" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+        <text x="507" y="64" text-anchor="middle" font-size="38" font-weight="900" fill="#d97706">C</text>
+        <text x="507" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">THAM VẤN</text>
+        <text x="507" y="122" text-anchor="middle" font-size="12.5" fill="#78350f">Hỏi ý kiến TRƯỚC</text>
+        <text x="507" y="146" text-anchor="middle" font-size="12" fill="#b45309">(Trao đổi 2 chiều)</text>
+
+        <rect x="614" y="16" width="182" height="156" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+        <text x="705" y="64" text-anchor="middle" font-size="38" font-weight="900" fill="#475569">I</text>
+        <text x="705" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">THÔNG BÁO</text>
+        <text x="705" y="122" text-anchor="middle" font-size="12.5" fill="#475569">Nhận kết quả SAU</text>
+        <text x="705" y="146" text-anchor="middle" font-size="12" fill="#64748b">(Thông tin 1 chiều)</text>
+      </svg>
+    )}
+
+    {id === 'culture-5' && (
+      <svg viewBox="0 0 820 175" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="28" width="146" height="118" rx="12" fill="#0f294a"/>
+        <text x="89" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#fbbf24">1. KÊNH</text>
+        <text x="89" y="96" text-anchor="middle" font-size="12.5" fill="#fff">Nhóm Công vụ</text>
+        <text x="89" y="118" text-anchor="middle" font-size="12" fill="#94a3b8">/ Nhóm lớp</text>
+
+        <rect x="176" y="28" width="146" height="118" rx="12" fill="#0f766e"/>
+        <text x="249" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">2. KHUNG GIỜ</text>
+        <text x="249" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#fde68a">07:00 – 20:00</text>
+        <text x="249" y="118" text-anchor="middle" font-size="12" fill="#ccfbf1">Tôn trọng giờ nghỉ</text>
+
+        <rect x="336" y="28" width="146" height="118" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <text x="409" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">3. VIỆC LÀM</text>
+        <text x="409" y="96" text-anchor="middle" font-size="12.5" fill="#1e293b">Đo được rõ ràng</text>
+        <text x="409" y="118" text-anchor="middle" font-size="12" fill="#475569">Không khẩu hiệu</text>
+
+        <rect x="496" y="28" width="146" height="118" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+        <text x="569" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#b45309">4. KHẨN CẤP</text>
+        <text x="569" y="96" text-anchor="middle" font-size="12.5" fill="#1e293b">Gọi điện trực tiếp</text>
+        <text x="569" y="118" text-anchor="middle" font-size="12" fill="#78350f">cho trực ban</text>
+
+        <rect x="656" y="28" width="146" height="118" rx="12" fill="#f1f5f9" stroke="#0f294a" stroke-width="2"/>
+        <text x="729" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#0f294a">5. DUY TRÌ</text>
+        <text x="729" y="96" text-anchor="middle" font-size="12.5" fill="#1e293b">PHT / TTCM nhắc</text>
+        <text x="729" y="118" text-anchor="middle" font-size="12" fill="#475569">Không xử phạt</text>
+      </svg>
+    )}
+
+    {id === 'kanban-3' && (
+      <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="16" width="245" height="158" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="20" y="16" width="245" height="36" rx="12" fill="#475569"/>
+        <text x="142" y="39" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">CẦN LÀM (To do)</text>
+        <rect x="34" y="66" width="217" height="38" rx="8" fill="#fff" stroke="#cbd5e1"/><text x="46" y="90" font-size="12.5" fill="#1e293b">• Lập lịch dự giờ tuần 16</text>
+        <rect x="34" y="114" width="217" height="38" rx="8" fill="#fff" stroke="#cbd5e1"/><text x="46" y="138" font-size="12.5" fill="#1e293b">• Rà soát học bạ khối 9</text>
+
+        <rect x="288" y="16" width="245" height="158" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+        <rect x="288" y="16" width="245" height="36" rx="12" fill="#d97706"/>
+        <text x="410" y="39" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">ĐANG LÀM (Doing)</text>
+        <rect x="302" y="66" width="217" height="44" rx="8" fill="#fff" stroke="#ef4444" stroke-width="2"/><text x="314" y="86" font-size="12.5" font-weight="700" fill="#b91c1c">• Duyệt đề giữa kỳ (Quá hạn!)</text><text x="314" y="102" font-size="11" fill="#64748b">Phụ trách: PHT</text>
+        <rect x="302" y="120" width="217" height="38" rx="8" fill="#fff" stroke="#fcd34d"/><text x="314" y="144" font-size="12.5" fill="#1e293b">• Tổng hợp báo cáo tuần</text>
+
+        <rect x="556" y="16" width="245" height="158" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+        <rect x="556" y="16" width="245" height="36" rx="12" fill="#0d9488"/>
+        <text x="678" y="39" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">ĐÃ XONG (Done ✓)</text>
+        <rect x="570" y="66" width="217" height="38" rx="8" fill="#fff" stroke="#99f6e4"/><text x="582" y="90" font-size="12.5" fill="#0f766e">✓ Gửi lịch họp phụ huynh</text>
+        <rect x="570" y="114" width="217" height="38" rx="8" fill="#fff" stroke="#99f6e4"/><text x="582" y="138" font-size="12.5" fill="#0f766e">✓ Công khai thực đơn tuần</text>
+      </svg>
+    )}
+
+    {id === 'sop-flow' && (
+      <svg viewBox="0 0 820 175" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="sarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0d9488"/></marker></defs>
+        <rect x="20" y="34" width="170" height="106" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <text x="105" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">BƯỚC 1</text>
+        <text x="105" y="94" text-anchor="middle" font-size="13" fill="#1e293b">Tổ trưởng điền Form</text>
+        <text x="105" y="118" text-anchor="middle" font-size="12" fill="#64748b">Thứ 5 · 16:00</text>
+        <line x1="196" y1="87" x2="222" y2="87" stroke="#0d9488" stroke-width="3" marker-end="url(#sarr)"/>
+
+        <rect x="230" y="34" width="170" height="106" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+        <text x="315" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="#b45309">BƯỚC 2</text>
+        <text x="315" y="94" text-anchor="middle" font-size="13" fill="#1e293b">Bảng tự cộng tổng</text>
+        <text x="315" y="118" text-anchor="middle" font-size="12" fill="#64748b">Thứ 6 · 08:00</text>
+        <line x1="406" y1="87" x2="432" y2="87" stroke="#0d9488" stroke-width="3" marker-end="url(#sarr)"/>
+
+        <rect x="440" y="34" width="170" height="106" rx="14" fill="#f1f5f9" stroke="#0f294a" stroke-width="2"/>
+        <text x="525" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="#0f294a">BƯỚC 3</text>
+        <text x="525" y="94" text-anchor="middle" font-size="13" fill="#1e293b">PHT kiểm &amp; Trình HT</text>
+        <text x="525" y="118" text-anchor="middle" font-size="12" fill="#64748b">Thứ 6 · 10:00</text>
+        <line x1="616" y1="87" x2="642" y2="87" stroke="#0d9488" stroke-width="3" marker-end="url(#sarr)"/>
+
+        <rect x="650" y="34" width="150" height="106" rx="14" fill="#0f294a"/>
+        <text x="725" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="#fbbf24">BƯỚC 4</text>
+        <text x="725" y="94" text-anchor="middle" font-size="13" fill="#fff">Lưu Drive chung</text>
+        <text x="725" y="118" text-anchor="middle" font-size="12" fill="#5eead4">Không phụ thuộc ai</text>
+      </svg>
+    )}
+
+    {id === 'kpi-compare' && (
+      <svg viewBox="0 0 820 180" xmlns="http://www.w3.org/2000/svg">
+        <rect x="24" y="20" width="365" height="140" rx="14" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+        <text x="48" y="54" font-size="16" font-weight="800" fill="#b91c1c">✗ KPI HÌNH THỨC (Cần tránh)</text>
+        <text x="48" y="88" font-size="14" fill="#7f1d1d">• "Số lượt giáo viên đăng nhập mỗi ngày"</text>
+        <text x="48" y="116" font-size="14" fill="#7f1d1d">• "Số công văn chuyển đổi số ban hành"</text>
+        <text x="48" y="144" font-size="12.5" font-weight="700" fill="#dc2626">→ Tạo áp lực ảo, làm đối phó</text>
+
+        <rect x="430" y="20" width="366" height="140" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+        <text x="454" y="54" font-size="16" font-weight="800" fill="#0f766e">✓ KPI THỰC CHẤT (Nên dùng)</text>
+        <text x="454" y="88" font-size="14" font-weight="700" fill="#0f294a">• Tổng hợp báo cáo: 120 phút → 20 phút</text>
+        <text x="454" y="116" font-size="14" font-weight="700" fill="#0f294a">• Đúng hạn: 5/5 tổ · Bỏ 100% file trùng</text>
+        <text x="454" y="144" font-size="12.5" font-weight="700" fill="#0d9488">→ Giảm việc thật, đo được rõ ràng</text>
+      </svg>
+    )}
+
+    {id === 'clean-data' && (
+      <svg viewBox="0 0 820 185" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="18" width="365" height="148" rx="14" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+        <text x="42" y="48" font-size="15" font-weight="800" fill="#b91c1c">✗ BẢNG TÍNH "BẨN" (Máy không cộng được)</text>
+        <rect x="42" y="64" width="320" height="28" fill="#fee2e2" stroke="#fca5a5"/><text x="52" y="83" font-size="12" fill="#991b1b">Gộp 3 ô tiêu đề (Merge cells)</text>
+        <rect x="42" y="92" width="160" height="28" fill="#fff" stroke="#fca5a5"/><text x="52" y="111" font-size="12" fill="#7f1d1d">5/3/2015 vs 05-03-15</text>
+        <rect x="202" y="92" width="160" height="28" fill="#fff" stroke="#fca5a5"/><text x="212" y="111" font-size="12" fill="#7f1d1d">"8,5 điểm" (lẫn chữ)</text>
+        <text x="42" y="148" font-size="12.5" font-weight="700" fill="#dc2626">→ Công thức SUM / lọc đều báo lỗi!</text>
+
+        <rect x="430" y="18" width="370" height="148" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+        <text x="452" y="48" font-size="15" font-weight="800" fill="#0f766e">✓ BẢNG TÍNH "SẠCH" (Chuẩn 100%)</text>
+        <rect x="452" y="64" width="108" height="28" fill="#0f294a"/><text x="464" y="83" font-size="12" font-weight="700" fill="#fff">Mã HS</text>
+        <rect x="560" y="64" width="110" height="28" fill="#0f294a"/><text x="572" y="83" font-size="12" font-weight="700" fill="#fff">Ngày sinh</text>
+        <rect x="670" y="64" width="108" height="28" fill="#0f294a"/><text x="682" y="83" font-size="12" font-weight="700" fill="#fff">Điểm Toán</text>
+        <rect x="452" y="92" width="108" height="28" fill="#fff" stroke="#cbd5e1"/><text x="464" y="111" font-size="12" fill="#1e293b">HS_01</text>
+        <rect x="560" y="92" width="110" height="28" fill="#fff" stroke="#cbd5e1"/><text x="572" y="111" font-size="12" fill="#1e293b">2015-03-05</text>
+        <rect x="670" y="92" width="108" height="28" fill="#fff" stroke="#cbd5e1"/><text x="682" y="111" font-size="12" fill="#1e293b">8.5</text>
+        <text x="452" y="148" font-size="12.5" font-weight="700" fill="#0f766e">✓ 1 dòng tiêu đề · 1 cột 1 kiểu dữ liệu</text>
+      </svg>
+    )}
+
+    {id === 'lock-2fa' && (
+      <svg viewBox="0 0 820 180" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="26" width="215" height="128" rx="14" fill="#f1f5f9" stroke="#0f294a" stroke-width="2"/>
+        <text x="135" y="62" text-anchor="middle" font-size="15" font-weight="800" fill="#0f294a">Ổ KHÓA 1</text>
+        <text x="135" y="94" text-anchor="middle" font-size="14" fill="#334155">Mật khẩu mạnh</text>
+        <text x="135" y="122" text-anchor="middle" font-size="12" fill="#64748b">(Thứ bạn NHỚ)</text>
+
+        <text x="275" y="98" text-anchor="middle" font-size="30" font-weight="800" fill="#0d9488">+</text>
+
+        <rect x="306" y="26" width="215" height="128" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+        <text x="413" y="62" text-anchor="middle" font-size="15" font-weight="800" fill="#b45309">Ổ KHÓA 2 (2FA)</text>
+        <text x="413" y="94" text-anchor="middle" font-size="14" fill="#1e293b">Mã 6 số điện thoại</text>
+        <text x="413" y="122" text-anchor="middle" font-size="12" fill="#92400e">(Thứ bạn CẦM)</text>
+
+        <text x="553" y="98" text-anchor="middle" font-size="30" font-weight="800" fill="#0f294a">=</text>
+
+        <rect x="584" y="26" width="210" height="128" rx="14" fill="#0f294a"/>
+        <text x="689" y="66" text-anchor="middle" font-size="16" font-weight="800" fill="#fbbf24">AN TOÀN &gt; 90%</text>
+        <text x="689" y="98" text-anchor="middle" font-size="13" fill="#fff">Lộ mật khẩu kẻ xấu</text>
+        <text x="689" y="120" text-anchor="middle" font-size="13" fill="#5eead4">vẫn KHÔNG vào được!</text>
+      </svg>
+    )}
+
+    {id === 'backup-321' && (
+      <svg viewBox="0 0 820 180" xmlns="http://www.w3.org/2000/svg">
+        <rect x="24" y="22" width="240" height="136" rx="14" fill="#0f294a"/>
+        <text x="144" y="76" text-anchor="middle" font-size="44" font-weight="900" fill="#fbbf24">3</text>
+        <text x="144" y="108" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">BẢN SAO DỮ LIỆU</text>
+        <text x="144" y="132" text-anchor="middle" font-size="12.5" fill="#cbd5e1">1 bản chính + 2 bản dự phòng</text>
+
+        <rect x="290" y="22" width="240" height="136" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+        <text x="410" y="76" text-anchor="middle" font-size="44" font-weight="900" fill="#0f766e">2</text>
+        <text x="410" y="108" text-anchor="middle" font-size="15" font-weight="800" fill="#0f294a">LOẠI THIẾT BỊ</text>
+        <text x="410" y="132" text-anchor="middle" font-size="12.5" fill="#334155">Máy tính + Ổ cứng rời</text>
+
+        <rect x="556" y="22" width="240" height="136" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+        <text x="676" y="76" text-anchor="middle" font-size="44" font-weight="900" fill="#d97706">1</text>
+        <text x="676" y="108" text-anchor="middle" font-size="15" font-weight="800" fill="#92400e">BẢN NGOÀI TRƯỜNG</text>
+        <text x="676" y="132" text-anchor="middle" font-size="12.5" fill="#78350f">Đám mây (Drive/OneDrive)</text>
+      </svg>
+    )}
+
+    {id === 'rctif-5' && (
+      <svg viewBox="0 0 820 175" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="24" width="146" height="126" rx="12" fill="#0f294a"/>
+        <text x="89" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#fbbf24">R</text>
+        <text x="89" y="92" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">VAI TRÒ</text>
+        <text x="89" y="116" text-anchor="middle" font-size="12" fill="#cbd5e1">Đóng vai PHT / GV</text>
+
+        <rect x="176" y="24" width="146" height="126" rx="12" fill="#0f766e"/>
+        <text x="249" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">C</text>
+        <text x="249" y="92" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fde68a">BỐI CẢNH</text>
+        <text x="249" y="116" text-anchor="middle" font-size="12" fill="#ccfbf1">Cấp học, tình huống</text>
+
+        <rect x="336" y="24" width="146" height="126" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+        <text x="409" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#0f766e">T</text>
+        <text x="409" y="92" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f294a">NHIỆM VỤ</text>
+        <text x="409" y="116" text-anchor="middle" font-size="12" fill="#334155">Viết / Tóm tắt gì?</text>
+
+        <rect x="496" y="24" width="146" height="126" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+        <text x="569" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#d97706">I</text>
+        <text x="569" y="92" text-anchor="middle" font-size="13.5" font-weight="800" fill="#92400e">RÀNG BUỘC</text>
+        <text x="569" y="116" text-anchor="middle" font-size="12" fill="#78350f">Dữ liệu &amp; Điều cấm</text>
+
+        <rect x="656" y="24" width="146" height="126" rx="12" fill="#f1f5f9" stroke="#0f294a" stroke-width="2"/>
+        <text x="729" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#0f294a">F</text>
+        <text x="729" y="92" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f294a">ĐỊNH DẠNG</text>
+        <text x="729" y="116" text-anchor="middle" font-size="12" fill="#475569">Bảng / Dưới 200 từ</text>
+      </svg>
+    )}
+
+    {id === 'grounded-ai' && (
+      <svg viewBox="0 0 820 180" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker></defs>
+        <rect x="20" y="26" width="220" height="128" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <text x="130" y="58" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">VĂN BẢN GỐC NẠP VÀO</text>
+        <text x="42" y="88" font-size="13" fill="#1e293b">• TT 15/2026 · TT 18/2026</text>
+        <text x="42" y="112" font-size="13" fill="#1e293b">• TT 70/2026 · Luật 91</text>
+        <text x="42" y="136" font-size="13" fill="#1e293b">• Quy chế nhà trường</text>
+
+        <line x1="248" y1="90" x2="294" y2="90" stroke="#0f766e" stroke-width="3" marker-end="url(#garr)"/>
+
+        <rect x="304" y="26" width="210" height="128" rx="14" fill="#0f294a"/>
+        <text x="409" y="66" text-anchor="middle" font-size="16" font-weight="800" fill="#fbbf24">NOTEBOOKLM</text>
+        <text x="409" y="96" text-anchor="middle" font-size="13" fill="#fff">Chỉ đọc đúng tài liệu</text>
+        <text x="409" y="118" text-anchor="middle" font-size="13" fill="#5eead4">KHÔNG tự bịa ngoài!</text>
+
+        <line x1="522" y1="90" x2="568" y2="90" stroke="#0f766e" stroke-width="3" marker-end="url(#garr)"/>
+
+        <rect x="578" y="26" width="222" height="128" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+        <text x="689" y="60" text-anchor="middle" font-size="14" font-weight="800" fill="#b45309">CÂU TRẢ LỜI CÓ NGUỒN</text>
+        <text x="598" y="92" font-size="13" fill="#1e293b">✓ Trích dẫn đúng Điều/Khoản</text>
+        <text x="598" y="118" font-size="13" fill="#1e293b">✓ Bấm số [1] kiểm chứng ngay</text>
+      </svg>
+    )}
+
+    {id === 'model-4c' && (
+      <svg viewBox="0 0 820 180" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="carr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f294a"/></marker></defs>
+        <rect x="18" y="26" width="175" height="128" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+        <text x="105" y="58" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">1. CONTEXT</text>
+        <text x="105" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#0f294a">Bối cảnh gần gũi</text>
+        <text x="105" y="110" text-anchor="middle" font-size="12" fill="#475569">VD: Chia bánh</text>
+        <line x1="198" y1="90" x2="218" y2="90" stroke="#0f294a" stroke-width="2.5" marker-end="url(#carr)"/>
+
+        <rect x="224" y="26" width="175" height="128" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+        <text x="311" y="58" text-anchor="middle" font-size="15" font-weight="800" fill="#b45309">2. CHALLENGE</text>
+        <text x="311" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#0f294a">Thử thách tò mò</text>
+        <text x="311" y="110" text-anchor="middle" font-size="12" fill="#475569">1/2 hay 2/4 nhiều hơn?</text>
+        <line x1="404" y1="90" x2="424" y2="90" stroke="#0f294a" stroke-width="2.5" marker-end="url(#carr)"/>
+
+        <rect x="430" y="26" width="175" height="128" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="517" y="58" text-anchor="middle" font-size="15" font-weight="800" fill="#1d4ed8">3. CONCEPT</text>
+        <text x="517" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#0f294a">Tự rút kiến thức</text>
+        <text x="517" y="110" text-anchor="middle" font-size="12" fill="#475569">Tô màu mô hình thấy bằng</text>
+        <line x1="610" y1="90" x2="630" y2="90" stroke="#0f294a" stroke-width="2.5" marker-end="url(#carr)"/>
+
+        <rect x="636" y="26" width="166" height="128" rx="14" fill="#0f294a"/>
+        <text x="719" y="58" text-anchor="middle" font-size="15" font-weight="800" fill="#fbbf24">4. CONCLUSION</text>
+        <text x="719" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Chốt &amp; Vận dụng</text>
+        <text x="719" y="110" text-anchor="middle" font-size="12" fill="#5eead4">HS giải thích bằng lời</text>
+      </svg>
+    )}
+
+    {id === 'ai-skill-box' && (
+      <svg viewBox="0 0 820 180" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="18" width="182" height="144" rx="14" fill="#0f294a"/>
+        <text x="111" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="#fbbf24">1. TRIGGER</text>
+        <text x="111" y="86" text-anchor="middle" font-size="13" fill="#fff">Khi nào dùng?</text>
+        <text x="111" y="114" text-anchor="middle" font-size="12" fill="#94a3b8">VD: Nhận xét TT 27</text>
+
+        <rect x="218" y="18" width="182" height="144" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+        <text x="309" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">2. SOP</text>
+        <text x="309" y="86" text-anchor="middle" font-size="13" fill="#1e293b">Các bước AI làm</text>
+        <text x="309" y="114" text-anchor="middle" font-size="12" fill="#475569">Đọc → Soát → Gợi ý</text>
+
+        <rect x="416" y="18" width="182" height="144" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+        <text x="507" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="#b45309">3. MẪU CHUẨN</text>
+        <text x="507" y="86" text-anchor="middle" font-size="13" fill="#1e293b">Tài liệu của trường</text>
+        <text x="507" y="114" text-anchor="middle" font-size="12" fill="#78350f">Văn bản, mẫu câu</text>
+
+        <rect x="614" y="18" width="182" height="144" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="705" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="#b91c1c">4. RÀO CHẮN</text>
+        <text x="705" y="86" text-anchor="middle" font-size="13" fill="#7f1d1d">Điều CẤM làm sai</text>
+        <text x="705" y="114" text-anchor="middle" font-size="12" fill="#b91c1c">Không bịa, không lộ tên</text>
+      </svg>
+    )}
+
+    {id === 'smart-4pillars' && (
+      <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="410,12 780,58 40,58" fill="#0f294a"/>
+        <text x="410" y="47" text-anchor="middle" font-size="15" font-weight="800" fill="#fbbf24">LỚP HỌC THÔNG MINH ĐỒNG BỘ 4 TRỤ CỘT</text>
+
+        <rect x="52" y="68" width="166" height="90" rx="8" fill="#f1f5f9" stroke="#0f294a" stroke-width="2"/>
+        <text x="135" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#0f294a">1. HẠ TẦNG</text>
+        <text x="135" y="128" text-anchor="middle" font-size="12.5" fill="#475569">Mạng &amp; Thiết bị ổn</text>
+
+        <rect x="236" y="68" width="166" height="90" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <text x="319" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">2. NỀN TẢNG LMS</text>
+        <text x="319" y="128" text-anchor="middle" font-size="12.5" fill="#134e4a">Giao &amp; thu bài 24/7</text>
+
+        <rect x="420" y="68" width="166" height="90" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+        <text x="503" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#b45309">3. HỌC LIỆU SỐ</text>
+        <text x="503" y="128" text-anchor="middle" font-size="12.5" fill="#78350f">Kho dùng chung tổ</text>
+
+        <rect x="604" y="68" width="166" height="90" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="687" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#1d4ed8">4. SƯ PHẠM SỐ</text>
+        <text x="687" y="128" text-anchor="middle" font-size="12.5" fill="#1e40af">Dạy chủ động (4C)</text>
+
+        <rect x="40" y="164" width="740" height="16" rx="4" fill="#0d9488"/>
+      </svg>
+    )}
+
+    {id === 'traffic-light' && (
+      <svg viewBox="0 0 820 180" xmlns="http://www.w3.org/2000/svg">
+        <rect x="24" y="20" width="240" height="140" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <circle cx="62" cy="56" r="16" fill="#dc2626"/>
+        <text x="90" y="62" font-size="16" font-weight="800" fill="#b91c1c">ĐÈN ĐỎ · CẤM</text>
+        <text x="46" y="102" font-size="13.5" fill="#7f1d1d">• Bài kiểm tra trên lớp</text>
+        <text x="46" y="128" font-size="13.5" fill="#7f1d1d">• Bài rèn kỹ năng cơ bản</text>
+
+        <rect x="290" y="20" width="240" height="140" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+        <circle cx="328" cy="56" r="16" fill="#f59e0b"/>
+        <text x="356" y="62" font-size="16" font-weight="800" fill="#b45309">ĐÈN VÀNG · GHI RÕ</text>
+        <text x="312" y="102" font-size="13.5" fill="#78350f">• Nhờ AI gợi ý dàn ý</text>
+        <text x="312" y="128" font-size="13.5" fill="#78350f">• Ghi chú rõ phần dùng AI</text>
+
+        <rect x="556" y="20" width="240" height="140" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <circle cx="594" cy="56" r="16" fill="#16a34a"/>
+        <text x="622" y="62" font-size="16" font-weight="800" fill="#15803d">ĐÈN XANH · TỰ HỌC</text>
+        <text x="578" y="102" font-size="13.5" fill="#14532d">• Tìm thêm ví dụ mở rộng</text>
+        <text x="578" y="128" font-size="13.5" fill="#14532d">• Luyện nói ngoại ngữ</text>
+      </svg>
+    )}
+
+    {id === 'smart-5' && (
+      <svg viewBox="0 0 820 175" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="24" width="146" height="126" rx="12" fill="#0f294a"/>
+        <text x="89" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#fbbf24">S</text>
+        <text x="89" y="92" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">CỤ THỂ</text>
+        <text x="89" y="116" text-anchor="middle" font-size="12" fill="#cbd5e1">Làm đúng việc gì?</text>
+
+        <rect x="176" y="24" width="146" height="126" rx="12" fill="#0f766e"/>
+        <text x="249" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">M</text>
+        <text x="249" y="92" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fde68a">ĐO ĐƯỢC</text>
+        <text x="249" y="116" text-anchor="middle" font-size="12" fill="#ccfbf1">5/5 tổ · 20 phút</text>
+
+        <rect x="336" y="24" width="146" height="126" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+        <text x="409" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#0f766e">A</text>
+        <text x="409" y="92" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f294a">KHẢ THI</text>
+        <text x="409" y="116" text-anchor="middle" font-size="12" fill="#334155">Vừa sức trường</text>
+
+        <rect x="496" y="24" width="146" height="126" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+        <text x="569" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#d97706">R</text>
+        <text x="569" y="92" text-anchor="middle" font-size="13.5" font-weight="800" fill="#92400e">THỰC TẾ</text>
+        <text x="569" y="116" text-anchor="middle" font-size="12" fill="#78350f">Giảm việc thật</text>
+
+        <rect x="656" y="24" width="146" height="126" rx="12" fill="#f1f5f9" stroke="#0f294a" stroke-width="2"/>
+        <text x="729" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#0f294a">T</text>
+        <text x="729" y="92" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f294a">CÓ HẠN</text>
+        <text x="729" y="116" text-anchor="middle" font-size="12" fill="#475569">Đến tháng 5/2027</text>
+      </svg>
+    )}
+  </div>
+)}
+
+<style>
+  .sl-visual {
+    margin: .15rem 0 .85rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .sl-visual svg {
+    width: 100%;
+    max-width: 860px;
+    height: auto;
+    max-height: 235px;
+    display: block;
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import TrainerGate from '../../../components/TrainerGate.astro';
+import SlideVisual from '../../../components/SlideVisual.astro';
 import { PEDAGOGICAL_SLIDES } from '../../../lib/pedagogicalSlides';
 import type { TrainerSlide } from '../../../lib/sessionKits';
 import { u } from '../../../lib/url';
@@ -414,29 +415,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 )}
 
                 {kind === 'pedagogy' && sl.pedagogy && (
-                  <div>
-                    <div class="ped-grid">
+                  <div style="display:flex; flex-direction:column; flex:1; justify-content:space-between">
+                    {sl.visual && <SlideVisual id={sl.visual} />}
+                    <div class="ped-grid" style="margin-bottom:0">
                       <div class="ped-card c-concept">
-                        <div class="ped-tag"><span class="ped-num">1</span> Khái niệm / Thuật ngữ là gì?</div>
+                        <div class="ped-tag"><span class="ped-num">1</span> Khái niệm</div>
                         <p class="ped-text">{sl.pedagogy.concept}</p>
                       </div>
                       <div class="ped-card c-example">
-                        <div class="ped-tag"><span class="ped-num">2</span> Ví dụ thực tế tại trường</div>
+                        <div class="ped-tag"><span class="ped-num">2</span> Ví dụ tại trường</div>
                         <p class="ped-text">{sl.pedagogy.example}</p>
                       </div>
                       <div class="ped-card c-theory">
-                        <div class="ped-tag"><span class="ped-num">3</span> Ý nghĩa lý thuyết &amp; Quy tắc</div>
+                        <div class="ped-tag"><span class="ped-num">3</span> Ý nghĩa &amp; Quy tắc</div>
                         <p class="ped-text">{sl.pedagogy.theory}</p>
                       </div>
                     </div>
-                    {sl.table && (
-                      <div class="sl-table-wrap">
-                        <table class="sl-table">
-                          <thead><tr>{sl.table.headers.map((h) => <th>{h}</th>)}</tr></thead>
-                          <tbody>{sl.table.rows.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
-                        </table>
-                      </div>
-                    )}
                   </div>
                 )}
 

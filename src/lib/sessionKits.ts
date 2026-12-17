@@ -28,6 +28,7 @@ export interface TrainerSlide {
   kicker: string;
   title: string;
   takeaway: string;
+  visual?: string;
   pedagogy?: {
     concept: string;
     example: string;

@@ -62,6 +62,30 @@ const sessionSamples = plain
       id="demo-samples"
     />
 
+    {/* 2B. HƯỚNG DẪN THỰC HÀNH TỪNG BƯỚC TẠO SẢN PHẨM */}
+    {plain?.buildSteps?.length > 0 && (
+      <section class="step-guide" id="how-to-build" aria-labelledby="how-to-build-h">
+        <span class="badge goc">Cầm tay chỉ việc · 5 bước</span>
+        <h2 id="how-to-build-h" style="margin:.35rem 0 .25rem">Hướng dẫn thực hành chi tiết để tự tạo Sản phẩm {d.portfolioId}</h2>
+        <p class="hint" style="margin:0">Làm lần lượt 5 bước dưới đây để tạo sản phẩm thật cho trường bạn dựa trên sản phẩm mẫu phía trên.</p>
+        <ol class="step-guide-list">
+          {plain.buildSteps.map((st, idx) => (
+            <li class="step-guide-item">
+              <span class="step-num" aria-hidden="true">{idx + 1}</span>
+              <div>
+                <h3>Bước {idx + 1}: {st.title}</h3>
+                <p>{st.detail}</p>
+                <div class="step-io">
+                  <span><strong>Đầu vào:</strong> {st.input}</span>
+                  <span><strong>Kết quả sau bước này:</strong> {st.output}</span>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
     {/* 3. CÔNG CỤ CHẠY THỬ TRỰC TIẾP (LAB DEMO) */}
     {labs.length > 0 && (
       <section id="practice" style="margin:1.25rem 0">

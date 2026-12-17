@@ -5,6 +5,7 @@ import Badges from '../../../components/Badges.astro';
 import LegalRefs from '../../../components/LegalRefs.astro';
 import { u, LEVEL_LABEL, ROLE_LABEL, lessonPath } from '../../../lib/url';
 import { AI_LEVEL_LABEL, KIND_LABEL, levelIndex, samplePath } from '../../../lib/samples';
+import { isLabReady } from '../../../lib/labsReady';
 
 export async function getStaticPaths() {
   const samples = await getCollection('samples');
@@ -15,6 +16,9 @@ const { s } = Astro.props;
 const d = s.data;
 const { Content } = await render(s);
 const lesson = (await getCollection('lessons')).find((l) => l.data.id === d.lessonId);
+const linkedLabs = lesson
+  ? (await getCollection('labs')).filter((l) => lesson.data.labIds.includes(l.data.id) && isLabReady(l.data.id))
+  : [];
 const siblings = (await getCollection('samples'))
   .filter((x) => x.data.lessonId === d.lessonId)
   .sort((a, b) => levelIndex(a.data.level) - levelIndex(b.data.level));
@@ -38,8 +42,55 @@ const sessions = (await getCollection('sessions')).filter((x) => d.sessionIds.in
           ? <span class="btn small" aria-current="page">{LEVEL_LABEL[x.data.level]}</span>
           : <a class="btn small secondary" href={u(samplePath(x.data.id))}>{LEVEL_LABEL[x.data.level]}</a>
       ))}
+      {linkedLabs.slice(0, 2).map((l) => (
+        <a class="btn small" href={u(`/lab/${l.data.id}`)}>Chạy thử công cụ {l.data.id} →</a>
+      ))}
       <button class="btn small secondary" type="button" onclick="window.print()">In mẫu (A4)</button>
     </nav>
+
+    <section class="step-guide no-print" aria-labelledby="sample-build-h">
+      <span class="badge goc">Hướng dẫn thực hành · 5 bước tạo sản phẩm thật</span>
+      <h2 id="sample-build-h" style="margin:.35rem 0 .25rem">Cách tự tạo "{d.productType}" cho trường {LEVEL_LABEL[d.level]} của bạn</h2>
+      <p class="hint" style="margin:0">Dùng sản phẩm mẫu bên dưới làm khung chuẩn, thay dữ liệu giả lập bằng số liệu thực tế của đơn vị bạn theo đúng 5 bước sau:</p>
+      <ol class="step-guide-list">
+        <li class="step-guide-item">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <h3>Bước 1: Chuẩn bị dữ liệu thật &amp; loại bỏ thông tin nhạy cảm</h3>
+            <p>Đối chiếu phần <strong>1. Bối cảnh</strong> của mẫu (đang minh họa cho: {d.school}) và chuẩn bị đúng các số liệu tương ứng của trường bạn (số lớp, sĩ số, danh sách tổ/bộ phận, người chịu trách nhiệm: {d.roles.map((r) => ROLE_LABEL[r]).join(', ')}). Tuyệt đối không đưa tên đầy đủ, số điện thoại, số CCCD, ảnh khuôn mặt hay thông tin sức khỏe cá nhân của học sinh/trẻ vào công cụ AI chưa được phép.</p>
+          </div>
+        </li>
+        <li class="step-guide-item">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <h3>Bước 2: Tạo bản nháp theo đúng cấu trúc bảng/mục của mẫu</h3>
+            <p>Mở mục <strong>2. Sản phẩm mẫu</strong> bên dưới để lấy đầy đủ cấu trúc tiêu đề, cột bảng, công thức và phần ký duyệt. {linkedLabs.length > 0 ? `Thực hành trực tiếp trên ${linkedLabs.map((l) => `Lab ${l.data.id} (${l.data.title})`).join(', ')} để hệ thống tự kiểm tra lỗi công thức/quy tắc trước khi xuất tệp.` : 'Sao chép cấu trúc bảng sang tài liệu Word/Excel/Google Docs của trường và thay từng dòng bằng số liệu thật (không để trống ô hoặc ghi "...").'}</p>
+          </div>
+        </li>
+        <li class="step-guide-item">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <h3>Bước 3: Áp dụng đúng mức độ AI ({AI_LEVEL_LABEL[d.aiLevel]}) &amp; kiểm chứng nguồn</h3>
+            <p>{d.aiLevel === 0 ? 'Sản phẩm này khuyến nghị làm trực tiếp không dùng AI để bảo vệ dữ liệu nhạy cảm và giữ trách nhiệm phê duyệt của nhà trường.' : `Nếu dùng AI hỗ trợ ở ${AI_LEVEL_LABEL[d.aiLevel]}, chỉ nhập dữ liệu đã ẩn danh, đối chiếu lại từng số liệu và căn cứ pháp lý trước khi đưa vào bản chính thức; AI chỉ tạo dự thảo, không thay người có thẩm quyền ký duyệt.`}</p>
+          </div>
+        </li>
+        <li class="step-guide-item">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div>
+            <h3>Bước 4: Tự rà soát theo {d.reviewChecklist.length} tiêu chí đạt &amp; tránh {d.commonMistakes.length} lỗi thường gặp</h3>
+            <p>Đọc mục <strong>3. Vì sao mẫu này đạt</strong> và <strong>4. Điều chỉnh cho trường của bạn</strong> ở cuối mẫu, sau đó tích đủ {d.reviewChecklist.length} ô kiểm tra bên dưới. Chú ý tránh các lỗi phổ biến nhất: {d.commonMistakes[0]}</p>
+          </div>
+        </li>
+        <li class="step-guide-item">
+          <span class="step-num" aria-hidden="true">5</span>
+          <div>
+            <h3>Bước 5: Trình duyệt nội bộ &amp; nộp minh chứng</h3>
+            <p>Gửi bản hoàn chỉnh cho người có thẩm quyền ({d.roles[0] ? ROLE_LABEL[d.roles[0]] : 'Ban giám hiệu'}) rà soát, ký duyệt và lưu vào thư mục công vụ của trường ở chế độ phân quyền phù hợp{d.portfolioId ? `; sau đó dán đường liên kết minh chứng vào Hồ sơ Sản phẩm ${d.portfolioId}` : ''}.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
     <div class="prose"><Content /></div>
     <section class="card" aria-labelledby="chk-h">
       <h2 id="chk-h" style="margin-top:0">Tự kiểm tra sản phẩm của bạn theo mẫu</h2>

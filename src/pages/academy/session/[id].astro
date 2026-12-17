@@ -5,6 +5,8 @@ import Badges from '../../../components/Badges.astro';
 import LegalRefs from '../../../components/LegalRefs.astro';
 import SessionKit from '../../../components/SessionKit.astro';
 import Tt18Framework from '../../../components/Tt18Framework.astro';
+import SampleShowcase from '../../../components/SampleShowcase.astro';
+import { SESSION_PLAIN } from '../../../lib/sessionPlain';
 import { u, LEVEL_LABEL, lessonPath } from '../../../lib/url';
 import { isLabReady } from '../../../lib/labsReady';
 
@@ -15,34 +17,73 @@ export async function getStaticPaths() {
 interface Props { s: CollectionEntry<'sessions'>; prev?: CollectionEntry<'sessions'>; next?: CollectionEntry<'sessions'> }
 const { s, prev, next } = Astro.props;
 const d = s.data;
-const labs = (await getCollection('labs')).filter((l) => d.labIds.includes(l.data.id));
+const plain = SESSION_PLAIN[d.id];
+const allLabs = await getCollection('labs');
+const labIdSet = new Set([...d.labIds, ...(plain?.primaryLabId ? [plain.primaryLabId] : []), ...(plain?.extraLabIds ?? [])]);
+const labs = allLabs.filter((l) => labIdSet.has(l.data.id));
+const primaryLab = labs.find((l) => l.data.id === plain?.primaryLabId) ?? labs[0];
 const lessons = (await getCollection('lessons')).filter((l) => l.data.sessionId === d.id || d.lessonIds.includes(l.data.id));
+const allSamples = await getCollection('samples');
+const sessionSamples = plain
+  ? allSamples.filter((x) => x.data.lessonId === plain.demoLessonId)
+  : allSamples.filter((x) => x.data.sessionIds.includes(d.id));
 ---
 <BaseLayout title={`Buổi ${d.order}: ${d.title}`} section="academy" breadcrumb={[{ label: 'Chương trình 8 buổi', href: '/academy' }, { label: `Buổi ${d.order}` }]}>
   <article data-session-id={d.id}>
     <Badges extra={[`Ngày ${d.day}`, `${d.slot === 'sang' ? 'Sáng' : 'Chiều'} ${d.timeRange}`, d.module, `Sản phẩm ${d.portfolioId}`]} />
     <h1>Buổi {d.order}: {d.title}</h1>
-    <p class="lead">{d.focus}</p>
-    <div class="ok-box"><p><strong>Mục tiêu buổi học</strong></p><ul>{d.objectives.map((o) => <li>{o}</li>)}</ul></div>
 
-    {d.corrections.length > 0 && (
-      <section class="note" aria-labelledby="corr-h">
-        <h2 id="corr-h" style="margin-top:0;font-size:1.1rem">Điểm cập nhật pháp lý &amp; chuyên môn mới</h2>
-        <ul>{d.corrections.map((c) => <li>{c}</li>)}</ul>
+    {/* 1. NHÌN NHANH TRONG 30 GIÂY — NGÔN NGỮ ĐỜI THƯỜNG */}
+    <section class="quick-summary" aria-label="Tóm tắt nhanh buổi học">
+      <div class="quick-summary-grid">
+        <div class="quick-summary-item">
+          <strong>1. Giải quyết việc gì ở trường?</strong>
+          <p>{plain ? plain.problem : d.focus}</p>
+        </div>
+        <div class="quick-summary-item">
+          <strong>2. Làm xong buổi này bạn có gì?</strong>
+          <p>{plain ? plain.tangibleOutput : `${d.portfolioId}: ${d.product}`}</p>
+        </div>
+      </div>
+      <div class="toolbar no-print" style="margin:0">
+        {sessionSamples.length > 0 && <a class="btn" href="#demo-samples">Xem sản phẩm mẫu (Demo) ↓</a>}
+        {primaryLab && isLabReady(primaryLab.data.id) && (
+          <a class="btn secondary" href={u(`/lab/${primaryLab.data.id}`)}>Chạy thử công cụ {primaryLab.data.id} →</a>
+        )}
+        <a class="btn secondary" href={u(`/portfolio#${d.portfolioId}`)}>Nộp {d.portfolioId}</a>
+      </div>
+    </section>
+
+    {/* 2. SẢN PHẨM MẪU HOÀN CHỈNH (XEM TRỰC TIẾP NGAY ĐẦU BUỔI) */}
+    <SampleShowcase
+      samples={sessionSamples}
+      labs={labs}
+      heading={`Sản phẩm mẫu ${d.portfolioId} (Demo hoàn chỉnh theo cấp học)`}
+      id="demo-samples"
+    />
+
+    {/* 3. CÔNG CỤ CHẠY THỬ TRỰC TIẾP (LAB DEMO) */}
+    {labs.length > 0 && (
+      <section id="practice" style="margin:1.25rem 0">
+        <h2>Công cụ thực hành trực tiếp (chạy ngay trên trình duyệt)</h2>
+        <p class="hint">Tất cả đều nạp sẵn dữ liệu giả lập để bạn bấm thử ngay, không cần cài đặt hay đăng nhập.</p>
+        <div class="grid">
+          {labs.map((l) => (
+            <div class="card" id={l.data.id}>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-bottom:.3rem">
+                <strong style="color:var(--navy)">Lab {l.data.id}: {l.data.title}</strong>
+                <span class={`badge ${isLabReady(l.data.id) ? 'ok' : 'muted'}`}>{isLabReady(l.data.id) ? 'Chạy được' : 'Đang xây dựng'}</span>
+              </div>
+              <p class="hint" style="margin:.25rem 0 .65rem">{l.data.purpose}</p>
+              {isLabReady(l.data.id) && <a class="btn small" href={u(`/lab/${l.data.id}`)}>Mở công cụ chạy thử →</a>}
+            </div>
+          ))}
+        </div>
       </section>
     )}
 
-    <section class="card" style="margin:1.2rem 0; border-left:4px solid var(--teal)">
-      <h2 style="margin-top:0; font-size:1.1rem">Lộ trình thực hành của Học viên trong buổi học</h2>
-      <ol style="margin:.4rem 0 0; padding-left:1.3rem">
-        <li><strong>Bước 1 · Khởi động &amp; Khảo sát nhanh:</strong> Xác định điểm nghẽn hiện tại tại đơn vị ở mục <a href="#kit-h">Khảo sát đầu buổi</a>.</li>
-        <li><strong>Bước 2 · Chọn đúng cấp học &amp; Thực hành:</strong> Xem <a href="#variants">bài tập phân hóa theo cấp học</a>, thực hành theo <a href="#practice">Phòng thực hành số</a> và <a href="#kit-ai">5 mức độ sử dụng AI</a> có tham số tùy chỉnh.</li>
-        <li><strong>Bước 3 · Hoàn thiện sản phẩm đầu ra:</strong> Đóng gói minh chứng <a href={u(`/portfolio#${d.portfolioId}`)}>Sản phẩm {d.portfolioId}</a> ({d.product}).</li>
-      </ol>
-    </section>
-
-    {d.id === 'b1' && <Tt18Framework />}
-    <h2 id="variants">Bài tập phân hóa theo cấp học</h2>
+    {/* 4. NHIỆM VỤ THEO CẤP HỌC */}
+    <h2 id="variants">Nhiệm vụ cụ thể theo cấp học</h2>
     <div class="field no-print" style="max-width:20rem">
       <label for="variant-filter">Hiển thị cấp học</label>
       <select id="variant-filter"><option value="">Cả 4 cấp</option>{Object.keys(d.variants).map((k) => <option value={k}>{LEVEL_LABEL[k]}</option>)}</select>
@@ -50,7 +91,7 @@ const lessons = (await getCollection('lessons')).filter((l) => l.data.sessionId 
     <div class="grid" data-variants>
       {Object.entries(d.variants).map(([k, v]) => (
         <section class="card" data-level={k}>
-          <h3>{LEVEL_LABEL[k]}</h3>
+          <h3 style="margin-top:0">{LEVEL_LABEL[k]}</h3>
           <p>{v.task}</p>
           <p class="meta"><strong>Sản phẩm:</strong> {v.product}</p>
           {v.cautions.length > 0 && <ul>{v.cautions.map((c) => <li>{c}</li>)}</ul>}
@@ -58,21 +99,39 @@ const lessons = (await getCollection('lessons')).filter((l) => l.data.sessionId 
       ))}
     </div>
 
-    <h2 id="practice">Thực hành và bài học chi tiết</h2>
-    {labs.length === 0 && lessons.length === 0 && <p class="empty">Buổi này chưa có lab hay bài học chi tiết trong Hub.</p>}
-    <ul>
-      {lessons.map((l) => <li><a href={u(lessonPath(l.data))}>{l.data.code ? `${l.data.code} – ` : ''}{l.data.title}</a> <span class="badge muted">bài 10 cấu phần</span></li>)}
-      {labs.map((l) => (
-        <li id={l.data.id}>
-          {isLabReady(l.data.id) ? <a href={u(`/lab/${l.data.id}`)}>Lab {l.data.id}: {l.data.title}</a> : <span>Lab {l.data.id}: {l.data.title}</span>}
-          {' '}<span class={`badge ${isLabReady(l.data.id) ? 'ok' : 'muted'}`}>{isLabReady(l.data.id) ? 'Chạy được' : 'Đang xây dựng'}</span>
-          <br /><span class="hint">{l.data.purpose}</span>
-        </li>
-      ))}
-    </ul>
-    <p>Nộp minh chứng sản phẩm <a href={u(`/portfolio#${d.portfolioId}`)}>{d.portfolioId}</a>: {d.product}</p>
-
+    {/* 5. KHẢO SÁT & THỰC HÀNH 5 MỨC ĐỘ AI */}
     <SessionKit sessionId={d.id} sessionOrder={d.order} sessionTitle={d.title} />
+
+    {/* 6. TÀI LIỆU ĐỌC SÂU, MỤC TIÊU & PHÁP LÝ (GỌN GÀNG, KHÔNG RỐI MẮT) */}
+    <details class="fold-card">
+      <summary>Xem chi tiết mục tiêu &amp; bài học đọc sâu ({lessons.length} bài)</summary>
+      <div style="margin-top:.75rem">
+        <p><strong>Mục tiêu buổi học:</strong></p>
+        <ul>{d.objectives.map((o) => <li>{o}</li>)}</ul>
+        {lessons.length > 0 && (
+          <>
+            <p><strong>Bài học hướng dẫn từng bước (10 cấu phần):</strong></p>
+            <ul>
+              {lessons.map((l) => <li><a href={u(lessonPath(l.data))}>{l.data.code ? `${l.data.code} – ` : ''}{l.data.title}</a></li>)}
+            </ul>
+          </>
+        )}
+      </div>
+    </details>
+
+    {d.id === 'b1' && (
+      <details class="fold-card">
+        <summary>Tra cứu Khung Năng lực số theo Thông tư 18/2026/TT-BGDĐT</summary>
+        <div style="margin-top:.75rem"><Tt18Framework /></div>
+      </details>
+    )}
+
+    {d.corrections.length > 0 && (
+      <section class="note" aria-labelledby="corr-h">
+        <h2 id="corr-h" style="margin-top:0;font-size:1.05rem">Lưu ý pháp lý &amp; chuyên môn mới</h2>
+        <ul>{d.corrections.map((c) => <li>{c}</li>)}</ul>
+      </section>
+    )}
 
     <LegalRefs refs={d.legalRefs} />
 

@@ -1,0 +1,95 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { u, LEVEL_LABEL } from '../lib/url';
+import { AI_LEVEL_LABEL, levelIndex, samplePath } from '../lib/samples';
+import { isLabReady } from '../lib/labsReady';
+
+interface Props {
+  samples: CollectionEntry<'samples'>[];
+  labs?: CollectionEntry<'labs'>[];
+  heading?: string;
+  id?: string;
+}
+
+const { samples, labs = [], heading = 'Xem trước sản phẩm mẫu (Demo theo cấp học)', id = 'demo-samples' } = Astro.props;
+const sorted = [...samples].sort((a, b) => levelIndex(a.data.level) - levelIndex(b.data.level));
+const rendered = await Promise.all(sorted.map(async (s) => ({ entry: s, rendered: await render(s) })));
+const readyLabs = labs.filter((l) => isLabReady(l.data.id));
+---
+{rendered.length > 0 && (
+  <section class="demo-showcase" id={id} aria-labelledby={`${id}-h`} data-demo-showcase>
+    <div class="demo-showcase-head">
+      <div>
+        <span class="badge ok">Sản phẩm thật (dữ liệu giả lập)</span>
+        <h2 id={`${id}-h`} style="margin:.3rem 0 .2rem">{heading}</h2>
+        <p class="hint" style="margin:0">Chọn đúng cấp học của bạn để nhìn tận mắt sản phẩm hoàn chỉnh trước khi bắt đầu làm.</p>
+      </div>
+      {readyLabs.length > 0 && (
+        <div class="toolbar" style="margin:0">
+          {readyLabs.slice(0, 2).map((l) => (
+            <a class="btn small" href={u(`/lab/${l.data.id}`)}>Chạy thử {l.data.id} →</a>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <div class="demo-tabs no-print" role="tablist" aria-label="Chọn cấp học xem sản phẩm mẫu">
+      {rendered.map(({ entry }, i) => (
+        <button
+          type="button"
+          role="tab"
+          class={`btn small ${i === 0 ? '' : 'secondary'}`}
+          data-demo-tab={entry.data.level}
+          aria-selected={i === 0 ? 'true' : 'false'}
+        >
+          {LEVEL_LABEL[entry.data.level]}
+        </button>
+      ))}
+    </div>
+
+    {rendered.map(({ entry, rendered: R }, i) => {
+      const d = entry.data;
+      const Content = R.Content;
+      return (
+        <div class="demo-panel" data-demo-panel={d.level} hidden={i !== 0}>
+          <div class="demo-meta-bar">
+            <div>
+              <strong style="color:var(--navy); font-size:1.02rem">{d.productType}</strong>
+              <p class="hint" style="margin:.2rem 0 0">{d.school} · {AI_LEVEL_LABEL[d.aiLevel]}</p>
+            </div>
+            <a class="btn small" href={u(samplePath(d.id))}>Mở toàn văn &amp; In A4 →</a>
+          </div>
+          <div class="demo-preview-box prose">
+            <Content />
+          </div>
+          <div class="demo-preview-foot">
+            <span class="hint">Đang xem trực tiếp sản phẩm mẫu cấp <strong>{LEVEL_LABEL[d.level]}</strong> (cuộn trong khung hoặc mở toàn văn để xem checklist &amp; in A4).</span>
+            <a class="btn small secondary" href={u(samplePath(d.id))}>Xem toàn văn sản phẩm mẫu →</a>
+          </div>
+        </div>
+      );
+    })}
+  </section>
+)}
+
+<script>
+  import { load } from '../lib/storage';
+  document.querySelectorAll<HTMLElement>('[data-demo-showcase]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-demo-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-demo-panel]')];
+    const selectLevel = (lv: string) => {
+      if (!tabs.some((t) => t.dataset.demoTab === lv)) return;
+      tabs.forEach((t) => {
+        const active = t.dataset.demoTab === lv;
+        t.setAttribute('aria-selected', String(active));
+        t.classList.toggle('secondary', !active);
+      });
+      panels.forEach((p) => {
+        p.hidden = p.dataset.demoPanel !== lv;
+      });
+    };
+    tabs.forEach((t) => t.addEventListener('click', () => selectLevel(t.dataset.demoTab!)));
+    const saved = load().profile.level;
+    if (saved) selectLevel(saved);
+  });
+</script>

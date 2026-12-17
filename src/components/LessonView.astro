@@ -2,8 +2,10 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Badges from './Badges.astro';
 import LegalRefs from './LegalRefs.astro';
-import { u, ROLE_LABEL, PROF_LABEL, LEVEL_LABEL } from '../lib/url';
-import { AI_LEVEL_LABEL, levelIndex, samplePath } from '../lib/samples';
+import SampleShowcase from './SampleShowcase.astro';
+import { u, ROLE_LABEL, PROF_LABEL } from '../lib/url';
+import { levelIndex } from '../lib/samples';
+import { isLabReady } from '../lib/labsReady';
 
 interface Props { entry: CollectionEntry<'lessons'>; next?: { href: string; label: string } }
 const { entry, next } = Astro.props;
@@ -22,30 +24,41 @@ const levelNames = ['không có minh chứng', 'đang hình thành', 'đạt', '
     <Badges sourceTag={d.sourceTag} reviewStatus={d.reviewStatus} levels={d.levels} extra={[PROF_LABEL[d.proficiency], `${d.durationMinutes} phút`, ...(d.code ? [d.code] : [])]} />
     <h1>{d.title}</h1>
     <p class="lead">{d.summary}</p>
-    <dl class="kv">
-      <dt>Dành cho</dt><dd>{d.roles.map((r) => ROLE_LABEL[r]).join(', ')}</dd>
-      {session && (<><dt>Thuộc buổi</dt><dd><a href={u(`/academy/session/${session.data.id}`)}>Buổi {session.data.order}: {session.data.title}</a></dd></>)}
-      <dt>Cần có trước</dt><dd>{d.prerequisites.length ? d.prerequisites.join('; ') : 'Không'}</dd>
-      <dt>Phiên bản</dt><dd>{d.version} · cập nhật {d.updatedAt.split('-').reverse().join('/')}</dd>
-    </dl>
-    <div class="ok-box">
-      <p><strong>Sau bài này, bạn làm được:</strong></p>
-      <ul>{d.objectives.map((o) => <li>{o}</li>)}</ul>
+    <div class="compact-meta">
+      <span><strong>Dành cho:</strong> {d.roles.map((r) => ROLE_LABEL[r]).join(', ')}</span>
+      {session && <span>· <strong>Thuộc:</strong> <a href={u(`/academy/session/${session.data.id}`)}>Buổi {session.data.order}</a></span>}
+      <span>· <strong>Phiên bản:</strong> {d.version} ({d.updatedAt.split('-').reverse().join('/')})</span>
+      {d.reviewStatus !== 'published' && <span>· <em>Tài liệu tập huấn thử ({d.reviewStatus === 'review' ? 'chờ duyệt' : 'bản nháp'})</em></span>}
     </div>
-    {d.reviewStatus !== 'published' && (
-      <p class="note" role="note">Bài đang ở trạng thái <strong>{d.reviewStatus === 'review' ? 'chờ duyệt' : 'bản nháp'}</strong>: chưa có người duyệt chuyên môn{d.legalRefs.length ? ' và pháp lý' : ''} ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p>
-    )}
+    <div class="ok-box">
+      <p style="margin-top:0"><strong>Sau bài này, bạn làm được:</strong></p>
+      <ul style="margin-bottom:0">{d.objectives.map((o) => <li>{o}</li>)}</ul>
+    </div>
     <div class="toolbar no-print">
-      <button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button>
+      {samples.length > 0 && <a class="btn" href="#demo-samples">Xem sản phẩm mẫu (Demo) ↓</a>}
+      {labs.filter((l) => isLabReady(l.data.id)).slice(0, 1).map((l) => (
+        <a class="btn secondary" href={u(`/lab/${l.data.id}`)}>Chạy thử công cụ {l.data.id} →</a>
+      ))}
+      <button class="btn secondary" type="button" data-done aria-pressed="false">Đánh dấu đã học</button>
       <button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button>
       <button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button>
     </div>
   </header>
 
+  {samples.length > 0 && (
+    <SampleShowcase
+      samples={samples}
+      labs={labs}
+      heading="Sản phẩm mẫu hoàn chỉnh (xem trước ngay trước khi đọc bài)"
+      id="demo-samples"
+    />
+  )}
+
   <div class="with-sidebar">
     <aside class="sidebar" aria-label="Mục lục bài">
       <strong>10 cấu phần</strong>
       <ol>{parts.map((h) => <li><a href={`#${h.slug}`}>{h.text.replace(/^\d+\.\s*/, '')}</a></li>)}</ol>
+      {samples.length > 0 && (<><strong>Sản phẩm mẫu</strong><ul><li><a href="#demo-samples">Xem {samples.length} mẫu theo cấp</a></li></ul></>)}
       {labs.length > 0 && (<><strong>Lab</strong><ul>{labs.map((l) => <li><a href={u(`/lab/${l.data.id}`)}>{l.data.id} {l.data.title}</a></li>)}</ul></>)}
       {prompts.length > 0 && (<><strong>Prompt</strong><ul>{prompts.map((p) => <li><a href={u(`/prompts#${p.data.id}`)}>{p.data.id}</a></li>)}</ul></>)}
       {resources.length > 0 && (<><strong>Tài nguyên</strong><ul>{resources.map((r) => <li><a href={u(`/${r.data.localPath}`)} download>{r.data.title}</a></li>)}</ul></>)}
@@ -53,23 +66,6 @@ const levelNames = ['không có minh chứng', 'đang hình thành', 'đạt', '
 
     <div class="prose">
       <Content />
-
-      {samples.length > 0 && (
-        <section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples>
-          <h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3>
-          <p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p>
-          <div class="grid">
-            {samples.map((s) => (
-              <a class="card" href={u(samplePath(s.data.id))} data-level={s.data.level}>
-                <span class="badge">{LEVEL_LABEL[s.data.level]}</span>
-                <strong style="display:block;margin:.35rem 0">{s.data.productType}</strong>
-                <span class="hint">{s.data.school}</span><br />
-                <span class="hint">{AI_LEVEL_LABEL[s.data.aiLevel]}</span>
-              </a>
-            ))}
-          </div>
-        </section>
-      )}
 
       <section class="quiz" aria-labelledby="quiz-h">
         <h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3>

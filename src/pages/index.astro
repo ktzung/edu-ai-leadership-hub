@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { u, ROLE_LABEL, lessonPath } from '../lib/url';
 import { isLabReady } from '../lib/labsReady';
+import { SESSION_PLAIN } from '../lib/sessionPlain';
 
 const sessions = (await getCollection('sessions')).sort((a, b) => a.data.order - b.data.order);
 const lessons = await getCollection('lessons');
@@ -33,29 +34,38 @@ const LEVELS = [
   { id: 'THPT', name: 'THPT', desc: 'Mức 3 QĐ 4725, TT 15, TT 70/2026 · Quản trị & AI' },
 ];
 
-const sessionTimelineData = sessions.map((s) => ({
-  id: s.data.id,
-  order: s.data.order,
-  day: s.data.day,
-  slot: s.data.slot === 'sang' ? 'Buổi sáng' : 'Buổi chiều',
-  timeRange: s.data.timeRange,
-  title: s.data.title,
-  focus: s.data.focus,
-  portfolioId: s.data.portfolioId,
-  product: s.data.product,
-  url: u(`/academy/session/${s.data.id}`),
-  variants: s.data.variants,
-}));
+const sessionTimelineData = sessions.map((s) => {
+  const plain = SESSION_PLAIN[s.data.id];
+  return {
+    id: s.data.id,
+    order: s.data.order,
+    day: s.data.day,
+    slot: s.data.slot === 'sang' ? 'Buổi sáng' : 'Buổi chiều',
+    timeRange: s.data.timeRange,
+    title: s.data.title,
+    focus: s.data.focus,
+    problem: plain?.problem ?? s.data.focus,
+    tangibleOutput: plain?.tangibleOutput ?? `${s.data.portfolioId}: ${s.data.product}`,
+    primaryLabId: plain?.primaryLabId ?? s.data.labIds[0] ?? null,
+    portfolioId: s.data.portfolioId,
+    product: s.data.product,
+    url: u(`/academy/session/${s.data.id}`),
+    demoUrl: u(`/academy/session/${s.data.id}#demo-samples`),
+    labUrl: plain?.primaryLabId ? u(`/lab/${plain.primaryLabId}`) : null,
+    variants: s.data.variants,
+  };
+});
 ---
 <BaseLayout title="Cổng Bồi dưỡng CĐS & AI Giáo dục">
   <section class="course-intro" aria-labelledby="course-heading">
     <div>
-      <p class="course-kicker">Chương trình bồi dưỡng 2026</p>
+      <p class="course-kicker">Chương trình bồi dưỡng 2026 · Có sẵn sản phẩm mẫu &amp; công cụ chạy thử</p>
       <h1 id="course-heading">Chuyển đổi số và AI <span>trong quản trị giáo dục</span></h1>
-      <p class="lead">Trong 4 ngày, thầy cô thực hành từ việc tinh gọn báo cáo đến xây dựng đề án chuyển đổi số cho trường mình.</p>
+      <p class="lead">Mỗi buổi học gắn với <strong>1 việc thật ở trường</strong>, <strong>1 sản phẩm mẫu làm sẵn theo cấp học</strong> và <strong>công cụ chạy thử ngay trên trình duyệt</strong>.</p>
       <div class="toolbar">
-        <a class="btn" href="#level-step-h">Bắt đầu học <span aria-hidden="true">↓</span></a>
-        <a class="btn secondary" href={u('/academy')}>Xem lịch 8 buổi</a>
+        <a class="btn" href={u('/resources/samples')}>Xem 168 sản phẩm mẫu (Demo)</a>
+        <a class="btn secondary" href={u('/lab')}>Chạy thử 19 công cụ mẫu</a>
+        <a class="btn secondary" href="#timeline-h">Lộ trình 8 buổi ↓</a>
       </div>
     </div>
     <img src={u('/workshop.png')} width="1500" height="844" alt="Minh họa giảng viên và cán bộ nhà trường cùng xem biểu đồ dữ liệu" fetchpriority="high"/>
@@ -91,13 +101,16 @@ const sessionTimelineData = sessions.map((s) => ({
             <span class="badge mo-rong">Sản phẩm {s.portfolioId}</span>
           </div>
           <h3 style="margin:0.2rem 0 0.35rem"><a href={s.url}>{s.title}</a></h3>
-          <p style="margin:0; font-size:0.95rem; color:var(--muted)">{s.focus}</p>
+          <p style="margin:0 0 .35rem; font-size:0.95rem"><strong>Giải quyết việc gì:</strong> {s.problem}</p>
+          <p style="margin:0; font-size:0.93rem; color:var(--teal)"><strong>Sản phẩm cầm tay:</strong> {s.tangibleOutput}</p>
           <div class="timeline-variant" data-variant-box>
             <strong>Nhiệm vụ theo cấp học:</strong> <span data-variant-text>Chọn cấp học ở trên để xem nhiệm vụ cụ thể.</span>
           </div>
-          <p style="margin:0.55rem 0 0; font-size:0.9rem">
+          <div class="toolbar no-print" style="margin:0.55rem 0 0">
             <a class="btn small" href={s.url}>Vào học Buổi {s.order} →</a>
-          </p>
+            <a class="btn small secondary" href={s.demoUrl}>Xem sản phẩm mẫu</a>
+            {s.labUrl && <a class="btn small secondary" href={s.labUrl}>Chạy thử {s.primaryLabId}</a>}
+          </div>
         </article>
       ))}
     </div>

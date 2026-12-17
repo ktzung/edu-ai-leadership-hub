@@ -21,10 +21,10 @@ const datasets = (await getCollection('resources')).filter((r) => d.datasetIds.i
   <Badges sourceTag={d.sourceTag} extra={['Ngoại tuyến', 'Dữ liệu giả lập']} />
   <h1>Lab {d.id}: {d.title}</h1>
   <p class="lead">{d.purpose}</p>
-  <div class="grid">
+  <div class="grid lab-top">
     <section class="card"><h2 style="font-size:1.1rem">Làm theo thứ tự</h2><ol>{d.instructions.map((x) => <li>{x}</li>)}</ol></section>
     <section class="card"><h2 style="font-size:1.1rem">Lab phải đúng các điều kiện</h2><ul>{d.checks.map((x) => <li>{x}</li>)}</ul></section>
-    <section class="card"><h2 style="font-size:1.1rem">Liên quan</h2><ul>
+    <section class="card lab-related"><h2 style="font-size:1.1rem">Liên quan</h2><ul>
       {lessons.slice(0, 12).map((l) => <li><a href={u(lessonPath(l.data))}>{l.data.code ? `${l.data.code} – ` : ''}{l.data.title}</a></li>)}
       {lessons.length > 12 && <li class="hint">và {lessons.length - 12} bài khác (tìm theo mã {d.id})</li>}
       {sessions.map((s) => <li><a href={u(`/academy/session/${s.data.id}`)}>Buổi {s.data.order}: {s.data.title}</a></li>)}
@@ -33,3 +33,11 @@ const datasets = (await getCollection('resources')).filter((r) => d.datasetIds.i
   </div>
   <Comp />
 </BaseLayout>
+
+<style>
+  .lab-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 760px) { .lab-top { grid-template-columns: 1fr; } }
+  .lab-related { grid-column: 1 / -1; }
+  .lab-related ul { columns: 3 18rem; column-gap: 2rem; margin: 0; }
+  .lab-related li { break-inside: avoid; margin-bottom: .35rem; }
+</style>

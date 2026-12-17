@@ -6,6 +6,8 @@ describe('Chuẩn hóa thuật ngữ thuần Việt', () => {
     expect(normalizeText('Mở Lab L04 và dùng Prompt mẫu')).toBe('Mở Phòng thực hành L04 và dùng Câu lệnh mẫu');
     expect(normalizeText('Đóng gói AI Skill có Checklist và Rubric')).toBe('Đóng gói Kỹ năng AI có Bảng kiểm và Tiêu chí đánh giá');
     expect(normalizeText('Thêm quick win 30 ngày')).toBe('Thêm thắng lợi nhanh 30 ngày');
+    expect(normalizeText('AI Lab')).toBe('Phòng thực hành');
+    expect(normalizeText('Resource Center')).toBe('Sổ tay & Tài liệu');
   });
   it('không lặp nghĩa khi đã có tiếng Việt kèm chú thích', () => {
     expect(normalizeText('Hồ sơ sản phẩm (Portfolio)')).toBe('Hồ sơ sản phẩm');

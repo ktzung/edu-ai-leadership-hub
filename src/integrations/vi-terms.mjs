@@ -36,6 +36,8 @@ export const RULES = [
   p(' ?\\((AI Skills?|Portfolio|Dashboard|Checklist|Rubric|Quick [Ww]in|Playbook|Prompt|Lab)\\)', ''),
   // Thuật ngữ
   w('App Center', 'Danh mục ứng dụng'),
+  w('Resource Center', 'Sổ tay & Tài liệu'),
+  w('AI Lab', 'Phòng thực hành'),
   w('Teaching Studio', 'Kho bài dạy'),
   w('Evidence & Portfolio', 'Hồ sơ sản phẩm'),
   w('AI Skills?', 'Kỹ năng AI'),

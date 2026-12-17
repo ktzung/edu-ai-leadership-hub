@@ -1,0 +1,251 @@
+---
+import type { SampleMetaForPersonalize } from '../lib/samplePersonalizer';
+
+interface Props {
+  meta: SampleMetaForPersonalize;
+  rawBody: string;
+}
+
+const { meta, rawBody } = Astro.props;
+const payloadJson = JSON.stringify({ meta, rawBody }).replace(/</g, '\\u003c');
+---
+<section class="personalizer-box no-print" aria-labelledby="pers-h" data-sample-personalizer>
+  <div class="personalizer-head">
+    <div>
+      <span class="badge ok">Tạo sản phẩm riêng cho trường bạn</span>
+      <h2 id="pers-h" style="margin:.3rem 0 .2rem">Cá nhân hóa sản phẩm mẫu này thành bản dự thảo của trường bạn</h2>
+      <p class="hint" style="margin:0">Điền 1 lần thông tin trường của bạn (tự lưu trên trình duyệt cho cả 168 sản phẩm mẫu), sau đó tải ngay bản Word (`.doc`), Markdown (`.md`) hoặc sao chép Prompt cá nhân hóa.</p>
+    </div>
+  </div>
+
+  <div class="personalizer-grid">
+    <div class="field">
+      <label for="pers-school">Tên trường của bạn</label>
+      <input id="pers-school" type="text" data-pf="schoolName" placeholder="VD: Trường Mầm non Hưng Bình" />
+    </div>
+    <div class="field">
+      <label for="pers-location">Địa bàn / Số điểm trường</label>
+      <input id="pers-location" type="text" data-pf="location" placeholder="VD: TP Vinh · 2 điểm trường" />
+    </div>
+    <div class="field">
+      <label for="pers-scale">Quy mô (lớp, HS/trẻ, GV)</label>
+      <input id="pers-scale" type="text" data-pf="scale" placeholder="VD: 14 lớp, 390 trẻ, 32 giáo viên" />
+    </div>
+    <div class="field">
+      <label for="pers-author">Người lập (vai trò / chức danh)</label>
+      <input id="pers-author" type="text" data-pf="authorName" placeholder="VD: Phó Hiệu trưởng chuyên môn" />
+    </div>
+    <div class="field">
+      <label for="pers-approver">Người phê duyệt</label>
+      <input id="pers-approver" type="text" data-pf="approverName" placeholder="VD: Hiệu trưởng" />
+    </div>
+    <div class="field">
+      <label for="pers-date">Ngày lập</label>
+      <input id="pers-date" type="text" data-pf="dateStr" placeholder="VD: 17/12/2026" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="pers-extra">Đặc thù riêng của trường (tùy chọn — không nhập SĐT, CCCD hay tên thật học sinh)</label>
+    <input id="pers-extra" type="text" data-pf="extraContext" placeholder="VD: Điểm lẻ cách 4 km sóng yếu; 100% trẻ ăn bán trú; mới triển khai học bạ số..." />
+  </div>
+
+  <div class="warn" data-pii-alert hidden role="alert"></div>
+
+  <div class="toolbar" style="margin:.75rem 0 .4rem">
+    <button class="btn" type="button" data-dl-word>Tải bản Word (.doc) cho trường bạn</button>
+    <button class="btn secondary" type="button" data-dl-md>Tải bản Markdown (.md)</button>
+    <button class="btn secondary" type="button" data-copy-prompt>Sao chép Prompt cá nhân hóa (AI)</button>
+    <button class="btn secondary" type="button" data-apply-page>Áp dụng tên trường lên trang này</button>
+    <button class="btn small secondary" type="button" data-clear-profile>Xóa thông tin đã lưu</button>
+  </div>
+  <p class="hint" data-pers-status aria-live="polite" style="margin:.25rem 0 0"></p>
+
+  <details class="fold-card" data-prompt-details style="margin-top:.8rem">
+    <summary>Xem trước câu lệnh Prompt R-C-T-I-F cá nhân hóa cho trường bạn</summary>
+    <pre data-prompt-preview style="margin-top:.6rem; white-space:pre-wrap; max-height:22rem; overflow-y:auto"></pre>
+  </details>
+
+  <script type="application/json" data-pers-payload set:html={payloadJson} />
+</section>
+
+<script>
+  import {
+    DEFAULT_SCHOOL_PROFILE,
+    checkProfilePii,
+    buildPersonalizedMarkdown,
+    buildPersonalizedWordHtml,
+    buildPersonalizedPrompt,
+    extractSampleSchoolName,
+    type SchoolProfile,
+    type SampleMetaForPersonalize,
+  } from '../lib/samplePersonalizer';
+
+  const STORAGE_KEY = 'edu-ai-hub:school-profile';
+
+  function loadProfile(): SchoolProfile {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return { ...DEFAULT_SCHOOL_PROFILE, ...JSON.parse(raw) };
+    } catch { /* ignore */ }
+    return { ...DEFAULT_SCHOOL_PROFILE, dateStr: new Date().toLocaleDateString('vi-VN') };
+  }
+
+  function saveProfile(p: SchoolProfile) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch { /* ignore */ }
+  }
+
+  function triggerDownload(filename: string, content: string, mime: string) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-sample-personalizer]').forEach((root) => {
+    const payloadEl = root.querySelector<HTMLScriptElement>('[data-pers-payload]');
+    if (!payloadEl) return;
+    const { meta, rawBody } = JSON.parse(payloadEl.textContent || '{}') as {
+      meta: SampleMetaForPersonalize;
+      rawBody: string;
+    };
+
+    const inputs = [...root.querySelectorAll<HTMLInputElement>('[data-pf]')];
+    const piiAlert = root.querySelector<HTMLElement>('[data-pii-alert]')!;
+    const statusEl = root.querySelector<HTMLElement>('[data-pers-status]')!;
+    const promptPre = root.querySelector<HTMLElement>('[data-prompt-preview]')!;
+    const promptDetails = root.querySelector<HTMLDetailsElement>('[data-prompt-details]')!;
+
+    const readForm = (): SchoolProfile => {
+      const p: SchoolProfile = { ...DEFAULT_SCHOOL_PROFILE };
+      inputs.forEach((inp) => {
+        const k = inp.dataset.pf as keyof SchoolProfile;
+        p[k] = inp.value;
+      });
+      return p;
+    };
+
+    const writeForm = (p: SchoolProfile) => {
+      inputs.forEach((inp) => {
+        const k = inp.dataset.pf as keyof SchoolProfile;
+        inp.value = p[k] || '';
+      });
+    };
+
+    const refreshPreviewAndPii = (): { profile: SchoolProfile; blocked: boolean } => {
+      const profile = readForm();
+      saveProfile(profile);
+      const { blocking, warnings } = checkProfilePii(profile);
+      if (blocking.length > 0) {
+        piiAlert.hidden = false;
+        piiAlert.innerHTML = `<strong>Đã chặn dữ liệu nhận dạng cá nhân:</strong> Phát hiện ${blocking.map((f) => `${f.label} ("${f.match}")`).join(', ')}. Vui lòng xóa SĐT, CCCD hoặc email thật trước khi xuất tệp hoặc sao chép Prompt.`;
+      } else if (warnings.length > 0) {
+        piiAlert.hidden = false;
+        piiAlert.innerHTML = `<strong>Lưu ý kiểm tra dữ liệu:</strong> ${warnings.map((f) => `${f.label} ("${f.match}")`).join(', ')}. Hãy chắc chắn không đưa thông tin thật của học sinh/trẻ em.`;
+      } else {
+        piiAlert.hidden = true;
+        piiAlert.textContent = '';
+      }
+      promptPre.textContent = buildPersonalizedPrompt(meta, rawBody, profile);
+      return { profile, blocked: blocking.length > 0 };
+    };
+
+    writeForm(loadProfile());
+    refreshPreviewAndPii();
+
+    inputs.forEach((inp) => inp.addEventListener('input', refreshPreviewAndPii));
+
+    const slugSchool = (name: string) =>
+      (name || 'truong-cua-ban')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/gi, 'd')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '')
+        .slice(0, 40) || 'truong-cua-ban';
+
+    root.querySelector<HTMLButtonElement>('[data-dl-word]')?.addEventListener('click', () => {
+      const { profile, blocked } = refreshPreviewAndPii();
+      if (blocked) {
+        statusEl.textContent = 'Không thể tải tệp khi còn SĐT, CCCD hoặc email thật trong thông tin nhập.';
+        return;
+      }
+      const proseEl = document.querySelector<HTMLElement>('.sample .prose');
+      const html = buildPersonalizedWordHtml(meta, proseEl?.innerHTML || '', profile);
+      const fname = `${meta.id}--${slugSchool(profile.schoolName)}.doc`;
+      triggerDownload(fname, html, 'application/msword;charset=utf-8');
+      statusEl.textContent = `Đã tải bản Word "${fname}". Mở bằng Microsoft Word hoặc Google Docs để điền số liệu thật của trường và trình duyệt.`;
+    });
+
+    root.querySelector<HTMLButtonElement>('[data-dl-md]')?.addEventListener('click', () => {
+      const { profile, blocked } = refreshPreviewAndPii();
+      if (blocked) {
+        statusEl.textContent = 'Không thể tải tệp khi còn SĐT, CCCD hoặc email thật trong thông tin nhập.';
+        return;
+      }
+      const md = buildPersonalizedMarkdown(meta, rawBody, profile);
+      const fname = `${meta.id}--${slugSchool(profile.schoolName)}.md`;
+      triggerDownload(fname, md, 'text/markdown;charset=utf-8');
+      statusEl.textContent = `Đã tải bản Markdown "${fname}".`;
+    });
+
+    root.querySelector<HTMLButtonElement>('[data-copy-prompt]')?.addEventListener('click', async () => {
+      const { profile, blocked } = refreshPreviewAndPii();
+      if (blocked) {
+        statusEl.textContent = 'Đã chặn sao chép vì phát hiện SĐT, CCCD hoặc email thật.';
+        return;
+      }
+      const prompt = buildPersonalizedPrompt(meta, rawBody, profile);
+      promptDetails.open = true;
+      try {
+        await navigator.clipboard.writeText(prompt);
+        statusEl.textContent = 'Đã sao chép Prompt cá nhân hóa! Dán vào ChatGPT / Gemini / NotebookLM (tài khoản được phép) để tạo bản nháp riêng cho trường bạn.';
+      } catch {
+        statusEl.textContent = 'Trình duyệt chặn tự động sao chép — bạn có thể bôi đen và copy trực tiếp trong khung xem trước bên dưới.';
+      }
+    });
+
+    root.querySelector<HTMLButtonElement>('[data-apply-page]')?.addEventListener('click', () => {
+      const { profile, blocked } = refreshPreviewAndPii();
+      if (blocked) {
+        statusEl.textContent = 'Vui lòng xóa SĐT, CCCD hoặc email thật trước khi áp dụng.';
+        return;
+      }
+      if (!profile.schoolName.trim()) {
+        statusEl.textContent = 'Hãy nhập "Tên trường của bạn" trước khi bấm Áp dụng.';
+        return;
+      }
+      const sampleSchool = extractSampleSchoolName(meta.school);
+      const article = document.querySelector<HTMLElement>('.sample');
+      if (article && sampleSchool) {
+        const re = new RegExp(sampleSchool.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+        const h1 = article.querySelector('h1');
+        if (h1 && h1.textContent) h1.textContent = h1.textContent.replace(re, profile.schoolName.trim());
+        const prose = article.querySelector('.prose');
+        if (prose) {
+          const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT);
+          let node: Node | null;
+          while ((node = walker.nextNode())) {
+            if (node.nodeValue && re.test(node.nodeValue)) {
+              node.nodeValue = node.nodeValue.replace(re, profile.schoolName.trim());
+            }
+          }
+        }
+      }
+      statusEl.textContent = `Đã thay tên trường mẫu thành "${profile.schoolName.trim()}" trên trang này. Bạn có thể bấm "In mẫu (A4)" ngay bây giờ.`;
+    });
+
+    root.querySelector<HTMLButtonElement>('[data-clear-profile]')?.addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
+      writeForm({ ...DEFAULT_SCHOOL_PROFILE, dateStr: new Date().toLocaleDateString('vi-VN') });
+      refreshPreviewAndPii();
+      statusEl.textContent = 'Đã xóa thông tin trường lưu trên trình duyệt.';
+    });
+  });
+</script>

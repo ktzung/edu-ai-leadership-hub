@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Badges from '../../../components/Badges.astro';
 import LegalRefs from '../../../components/LegalRefs.astro';
+import SamplePersonalizer from '../../../components/SamplePersonalizer.astro';
 import { u, LEVEL_LABEL, ROLE_LABEL, lessonPath } from '../../../lib/url';
 import { AI_LEVEL_LABEL, KIND_LABEL, levelIndex, samplePath } from '../../../lib/samples';
 import { isLabReady } from '../../../lib/labsReady';
@@ -47,6 +48,24 @@ const sessions = (await getCollection('sessions')).filter((x) => d.sessionIds.in
       ))}
       <button class="btn small secondary" type="button" onclick="window.print()">In mẫu (A4)</button>
     </nav>
+
+    <SamplePersonalizer
+      meta={{
+        id: d.id,
+        title: d.title,
+        level: d.level,
+        levelLabel: LEVEL_LABEL[d.level],
+        productType: d.productType,
+        school: d.school,
+        aiLevel: d.aiLevel,
+        aiLevelLabel: AI_LEVEL_LABEL[d.aiLevel],
+        portfolioId: d.portfolioId,
+        roles: d.roles,
+        reviewChecklist: d.reviewChecklist,
+        commonMistakes: d.commonMistakes,
+      }}
+      rawBody={s.body ?? ''}
+    />
 
     <section class="step-guide no-print" aria-labelledby="sample-build-h">
       <span class="badge goc">Hướng dẫn thực hành · 5 bước tạo sản phẩm thật</span>

@@ -36,7 +36,7 @@ const CRITERIA = [
       <tbody>{CRITERIA.map((c, i) => (
         <tr><th scope="row">{c}</th>
           {[0, 1, 2, 3].map((v) => <td><label><span class="sr-only">{c}: mức {v}</span><input type="radio" name={`c${i}`} value={v} /></label></td>)}
-          <td><label class="sr-only" for={`ev${i}`}>Minh chứng cho {c}</label><input id={`ev${i}`} type="text" name={`ev${i}`} /></td></tr>
+          <td><label class="sr-only" for={`ev${i}`}>Minh chứng cho {c}</label><input id={`ev${i}`} type="text" name={`ev${i}`} placeholder="VD: Trích lời nói, thao tác hoặc sản phẩm quan sát được của học sinh" /></td></tr>
       ))}</tbody>
     </table></div>
     <p id="obs-summary" aria-live="polite" class="hint"></p>

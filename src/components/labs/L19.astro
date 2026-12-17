@@ -16,7 +16,7 @@ import { ILLUSTRATIVE_LABEL, STRATEGY_SECTIONS } from '../../lib/labs/strategy';
     <div class="l19-meta-grid">
       <div class="field">
         <label for="l19-school">Tên trường / cơ sở (giả định)</label>
-        <input id="l19-school" type="text" data-meta="schoolName" />
+        <input id="l19-school" type="text" data-meta="schoolName" placeholder="VD: Trường Mầm non Bình Minh (DEMO)" />
       </div>
       <div class="field">
         <label for="l19-period">Giai đoạn kế hoạch</label>
@@ -27,7 +27,7 @@ import { ILLUSTRATIVE_LABEL, STRATEGY_SECTIONS } from '../../lib/labs/strategy';
       </div>
       <div class="field">
         <label for="l19-focus">Bài toán trọng tâm thí điểm</label>
-        <input id="l19-focus" type="text" data-meta="focusTopic" />
+        <input id="l19-focus" type="text" data-meta="focusTopic" placeholder="VD: Giảm nhập lặp báo cáo suất ăn bán trú" />
       </div>
     </div>
     <div class="toolbar l19-top-bar">
@@ -61,11 +61,11 @@ import { ILLUSTRATIVE_LABEL, STRATEGY_SECTIONS } from '../../lib/labs/strategy';
       <h3 style="margin-top:0">1. Căn cứ &amp; hiện trạng</h3>
       <div class="field">
         <label for="l19-basis">Căn cứ tham chiếu <span class="hint">(ghi rõ văn bản cần xác minh hiệu lực bản gốc)</span></label>
-        <textarea id="l19-basis" rows="3" data-meta="basis"></textarea>
+        <textarea id="l19-basis" rows="3" data-meta="basis" placeholder="VD: Văn bản chỉ đạo CĐS của Sở GD&ĐT, kế hoạch năm học (cần đối chiếu bản gốc)"></textarea>
       </div>
       <div class="field">
         <label for="l19-state">Hiện trạng vận hành &amp; điểm nghẽn</label>
-        <textarea id="l19-state" rows="4" data-meta="currentState"></textarea>
+        <textarea id="l19-state" rows="4" data-meta="currentState" placeholder="VD: Báo cáo suất ăn đang tổng hợp thủ công qua nhiều sổ và nhóm nhắn tin, dễ sai lệch"></textarea>
       </div>
     </div>
 
@@ -75,19 +75,19 @@ import { ILLUSTRATIVE_LABEL, STRATEGY_SECTIONS } from '../../lib/labs/strategy';
       <div class="grid l19-swot-grid">
         <div class="field">
           <label for="l19-swot-s">Điểm mạnh (Strengths)</label>
-          <textarea id="l19-swot-s" rows="4" data-swot="strengths"></textarea>
+          <textarea id="l19-swot-s" rows="4" data-swot="strengths" placeholder="VD: Ban giám hiệu ủng hộ đổi mới; 80% giáo viên sử dụng thành thạo biểu mẫu số"></textarea>
         </div>
         <div class="field">
           <label for="l19-swot-w">Điểm yếu (Weaknesses)</label>
-          <textarea id="l19-swot-w" rows="4" data-swot="weaknesses"></textarea>
+          <textarea id="l19-swot-w" rows="4" data-swot="weaknesses" placeholder="VD: Dữ liệu phân tán giữa các cơ sở; kỹ năng số giữa các tổ chuyên môn chưa đồng đều"></textarea>
         </div>
         <div class="field">
           <label for="l19-swot-o">Cơ hội (Opportunities)</label>
-          <textarea id="l19-swot-o" rows="4" data-swot="opportunities"></textarea>
+          <textarea id="l19-swot-o" rows="4" data-swot="opportunities" placeholder="VD: Chương trình tập huấn AI và CĐS của ngành; sẵn có công cụ mã nguồn mở miễn phí"></textarea>
         </div>
         <div class="field">
           <label for="l19-swot-t">Thách thức (Threats)</label>
-          <textarea id="l19-swot-t" rows="4" data-swot="threats"></textarea>
+          <textarea id="l19-swot-t" rows="4" data-swot="threats" placeholder="VD: Nguy cơ lộ lọt dữ liệu trẻ em nếu dùng công cụ công khai không kiểm soát"></textarea>
         </div>
       </div>
     </div>
@@ -147,7 +147,7 @@ import { ILLUSTRATIVE_LABEL, STRATEGY_SECTIONS } from '../../lib/labs/strategy';
     <div class="l19-meta-grid">
       <div class="field">
         <label for="l19-actor">Người thực hiện</label>
-        <input id="l19-actor" type="text" value="Hiệu trưởng (DEMO)" data-ver="actor" />
+        <input id="l19-actor" type="text" value="Hiệu trưởng (DEMO)" data-ver="actor" placeholder="VD: Hiệu trưởng (DEMO)" />
       </div>
       <div class="field">
         <label for="l19-note">Ghi chú thay đổi phiên bản</label>
@@ -309,29 +309,29 @@ import { ILLUSTRATIVE_LABEL, STRATEGY_SECTIONS } from '../../lib/labs/strategy';
         </div>
         <div class="field">
           <label>Tên mục tiêu</label>
-          <input type="text" data-obj-f="title" data-id="${esc(obj.id)}" value="${esc(obj.title)}" aria-invalid="${!obj.title.trim()}" />
+          <input type="text" data-obj-f="title" data-id="${esc(obj.id)}" value="${esc(obj.title)}" placeholder="VD: Giảm 60% thời gian tổng hợp báo cáo suất ăn bán trú" aria-invalid="${!obj.title.trim()}" />
         </div>
         <div class="l19-item-grid">
           <div class="field">
             <label>Đường cơ sở (Baseline) *</label>
-            <input type="text" data-obj-f="baseline" data-id="${esc(obj.id)}" value="${esc(obj.baseline)}" aria-invalid="${!obj.baseline.trim()}" />
+            <input type="text" data-obj-f="baseline" data-id="${esc(obj.id)}" value="${esc(obj.baseline)}" placeholder="VD: 45 phút/ngày" aria-invalid="${!obj.baseline.trim()}" />
           </div>
           <div class="field">
             <label>Mẫu số (Phạm vi đo) *</label>
-            <input type="text" data-obj-f="denominator" data-id="${esc(obj.id)}" value="${esc(obj.denominator)}" aria-invalid="${!obj.denominator.trim()}" />
+            <input type="text" data-obj-f="denominator" data-id="${esc(obj.id)}" value="${esc(obj.denominator)}" placeholder="VD: 12 lớp bán trú / 2 cơ sở" aria-invalid="${!obj.denominator.trim()}" />
           </div>
           <div class="field">
             <label>Chỉ tiêu mục tiêu (Target) *</label>
-            <input type="text" data-obj-f="target" data-id="${esc(obj.id)}" value="${esc(obj.target)}" aria-invalid="${!obj.target.trim()}" />
+            <input type="text" data-obj-f="target" data-id="${esc(obj.id)}" value="${esc(obj.target)}" placeholder="VD: ≤ 15 phút/ngày" aria-invalid="${!obj.target.trim()}" />
           </div>
           <div class="field">
             <label>Hạn hoàn thành (Deadline) *</label>
-            <input type="text" data-obj-f="deadline" data-id="${esc(obj.id)}" value="${esc(obj.deadline)}" aria-invalid="${!obj.deadline.trim()}" />
+            <input type="text" data-obj-f="deadline" data-id="${esc(obj.id)}" value="${esc(obj.deadline)}" placeholder="VD: 12/2026" aria-invalid="${!obj.deadline.trim()}" />
           </div>
         </div>
         <div class="field">
           <label>Nguồn minh chứng</label>
-          <input type="text" data-obj-f="evidenceSource" data-id="${esc(obj.id)}" value="${esc(obj.evidenceSource)}" />
+          <input type="text" data-obj-f="evidenceSource" data-id="${esc(obj.id)}" value="${esc(obj.evidenceSource)}" placeholder="VD: Nhật ký tổng hợp báo cáo tuần của bộ phận nuôi dưỡng" />
         </div>
       </div>`,
       )
@@ -360,10 +360,10 @@ import { ILLUSTRATIVE_LABEL, STRATEGY_SECTIONS } from '../../lib/labs/strategy';
             <button class="btn small secondary" type="button" data-rm="task" data-id="${esc(t.id)}">Xóa</button>
           </div>
           <div class="l19-item-grid">
-            <div class="field"><label>Giai đoạn</label><input type="text" data-task-f="phase" data-id="${esc(t.id)}" value="${esc(t.phase)}" /></div>
-            <div class="field"><label>Tên nhiệm vụ</label><input type="text" data-task-f="name" data-id="${esc(t.id)}" value="${esc(t.name)}" /></div>
-            <div class="field"><label>Sản phẩm đầu ra</label><input type="text" data-task-f="deliverable" data-id="${esc(t.id)}" value="${esc(t.deliverable)}" /></div>
-            <div class="field"><label>Cổng nghiệm thu</label><input type="text" data-task-f="gate" data-id="${esc(t.id)}" value="${esc(t.gate)}" /></div>
+            <div class="field"><label>Giai đoạn</label><input type="text" data-task-f="phase" data-id="${esc(t.id)}" value="${esc(t.phase)}" placeholder="VD: Giai đoạn 1 (2026–2027)" /></div>
+            <div class="field"><label>Tên nhiệm vụ</label><input type="text" data-task-f="name" data-id="${esc(t.id)}" value="${esc(t.name)}" placeholder="VD: Chuẩn hóa biểu mẫu báo suất ăn dùng chung" /></div>
+            <div class="field"><label>Sản phẩm đầu ra</label><input type="text" data-task-f="deliverable" data-id="${esc(t.id)}" value="${esc(t.deliverable)}" placeholder="VD: Biểu mẫu số & hướng dẫn vận hành" /></div>
+            <div class="field"><label>Cổng nghiệm thu</label><input type="text" data-task-f="gate" data-id="${esc(t.id)}" value="${esc(t.gate)}" placeholder="VD: Nghiệm thu chạy thử 2 tuần không sai lệch" /></div>
           </div>
           <div class="table-wrap l19-raci-table">
             <table>
@@ -417,15 +417,15 @@ import { ILLUSTRATIVE_LABEL, STRATEGY_SECTIONS } from '../../lib/labs/strategy';
               .map(
                 (item) => `
               <tr>
-                <td><input type="text" data-bud-f="name" data-id="${esc(item.id)}" value="${esc(item.name)}" /></td>
+                <td><input type="text" data-bud-f="name" data-id="${esc(item.id)}" value="${esc(item.name)}" placeholder="VD: Thiết bị máy tính bảng điểm danh cơ sở" /></td>
                 <td>
                   <select data-bud-f="type" data-id="${esc(item.id)}">
                     <option value="capex" ${item.type === 'capex' ? 'selected' : ''}>Đầu tư ban đầu (Capex)</option>
                     <option value="opex" ${item.type === 'opex' ? 'selected' : ''}>Duy trì hằng năm (Opex)</option>
                   </select>
                 </td>
-                <td><input type="number" step="0.5" data-bud-f="amount" data-id="${esc(item.id)}" value="${item.amount}" aria-invalid="${item.amount < 0 || !Number.isFinite(item.amount)}" /></td>
-                <td><input type="text" data-bud-f="note" data-id="${esc(item.id)}" value="${esc(item.note)}" /></td>
+                <td><input type="number" step="0.5" data-bud-f="amount" data-id="${esc(item.id)}" value="${item.amount}" placeholder="VD: 15" aria-invalid="${item.amount < 0 || !Number.isFinite(item.amount)}" /></td>
+                <td><input type="text" data-bud-f="note" data-id="${esc(item.id)}" value="${esc(item.note)}" placeholder="VD: Số liệu minh họa, chờ duyệt dự toán" /></td>
                 <td><button class="btn small secondary" type="button" data-rm="bud" data-id="${esc(item.id)}">Xóa</button></td>
               </tr>`,
               )
@@ -452,7 +452,7 @@ import { ILLUSTRATIVE_LABEL, STRATEGY_SECTIONS } from '../../lib/labs/strategy';
         </div>
         <div class="field">
           <label>Mô tả rủi ro</label>
-          <input type="text" data-risk-f="title" data-id="${esc(r.id)}" value="${esc(r.title)}" />
+          <input type="text" data-risk-f="title" data-id="${esc(r.id)}" value="${esc(r.title)}" placeholder="VD: Nhập thông tin cá nhân trẻ vào công cụ AI công khai" />
         </div>
         <div class="l19-item-grid">
           <div class="field">
@@ -465,12 +465,12 @@ import { ILLUSTRATIVE_LABEL, STRATEGY_SECTIONS } from '../../lib/labs/strategy';
           </div>
           <div class="field">
             <label>Chủ sở hữu rủi ro (Owner) *</label>
-            <input type="text" data-risk-f="owner" data-id="${esc(r.id)}" value="${esc(r.owner)}" aria-invalid="${!r.owner.trim()}" />
+            <input type="text" data-risk-f="owner" data-id="${esc(r.id)}" value="${esc(r.owner)}" placeholder="VD: Phó Hiệu trưởng / Phụ trách CNTT" aria-invalid="${!r.owner.trim()}" />
           </div>
         </div>
         <div class="field">
           <label>Biện pháp ứng phó &amp; bảo vệ dữ liệu *</label>
-          <textarea rows="2" data-risk-f="mitigation" data-id="${esc(r.id)}" aria-invalid="${!r.mitigation.trim()}">${esc(r.mitigation)}</textarea>
+          <textarea rows="2" data-risk-f="mitigation" data-id="${esc(r.id)}" placeholder="VD: Ban hành quy định ẩn danh mã trẻ và rà soát định kỳ hằng tháng" aria-invalid="${!r.mitigation.trim()}">${esc(r.mitigation)}</textarea>
         </div>
       </div>`,
       )

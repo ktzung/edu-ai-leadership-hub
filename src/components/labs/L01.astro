@@ -151,7 +151,7 @@ import { LEVELS, CHANNELS, CRISIS_SCENARIO } from '../../lib/labs/selfAssessment
       return `<fieldset class="ev"><legend>${i + 1}. ${esc(e.text)}</legend>
         <div class="opts">${opts}</div>
         <label for="l01-note-${e.id}" class="hint">Ghi chú minh chứng (nơi lưu, số văn bản giả lập; không ghi tên học sinh)</label>
-        <input type="text" id="l01-note-${e.id}" data-note="${e.id}" value="${esc(d.notes[e.id] ?? '')}" maxlength="300"></fieldset>`;
+        <input type="text" id="l01-note-${e.id}" data-note="${e.id}" value="${esc(d.notes[e.id] ?? '')}" maxlength="300" placeholder="VD: Kế hoạch số 01/KH-THMH (giả lập), lưu ổ chung"></fieldset>`;
     }).join('');
     renderSummary();
   }

@@ -8,6 +8,37 @@ interface Props {
 
 const { meta, rawBody } = Astro.props;
 const payloadJson = JSON.stringify({ meta, rawBody }).replace(/</g, '\\u003c');
+const PH_BY_LEVEL: Record<string, { school: string; loc: string; scale: string; author: string; extra: string }> = {
+  MN: {
+    school: 'VD: Trường Mầm non Hưng Bình',
+    loc: 'VD: TP Vinh · 2 điểm trường',
+    scale: 'VD: 14 nhóm lớp, 390 trẻ, 32 giáo viên',
+    author: 'VD: Phó Hiệu trưởng chuyên môn',
+    extra: 'VD: Điểm lẻ cách 4 km sóng yếu; 100% trẻ ăn bán trú; không cho trẻ dùng màn hình...',
+  },
+  TH: {
+    school: 'VD: Trường Tiểu học Lê Mao',
+    loc: 'VD: TP Vinh · 1 điểm trường chính',
+    scale: 'VD: 22 lớp, 780 học sinh, 38 giáo viên',
+    author: 'VD: Phó Hiệu trưởng phụ trách chuyên môn',
+    extra: 'VD: Đang triển khai học bạ số theo TT 70/2026; một số GV lớn tuổi cần hỗ trợ 1:1...',
+  },
+  THCS: {
+    school: 'VD: Trường THCS Quang Trung',
+    loc: 'VD: Huyện Diễn Châu · 1 điểm trường',
+    scale: 'VD: 20 lớp, 820 học sinh, 46 giáo viên',
+    author: 'VD: Tổ trưởng chuyên môn / PHT',
+    extra: 'VD: 4 tổ chuyên môn; đang chuẩn hóa kiểm tra định kỳ và báo cáo tuần...',
+  },
+  THPT: {
+    school: 'VD: Trường THPT Phan Bội Châu',
+    loc: 'VD: TP Vinh · 1 cơ sở',
+    scale: 'VD: 36 lớp, 1.480 học sinh, 88 giáo viên',
+    author: 'VD: Phó Hiệu trưởng / Tổ trưởng Toán–Tin',
+    extra: 'VD: Có 2 phòng máy tính kiểm tra trực tuyến; cần phương án dự phòng theo Đ15 TT 89/2026...',
+  },
+};
+const ph = PH_BY_LEVEL[meta.level] ?? PH_BY_LEVEL.THCS;
 ---
 <section class="personalizer-box no-print" aria-labelledby="pers-h" data-sample-personalizer>
   <div class="personalizer-head">
@@ -21,19 +52,19 @@ const payloadJson = JSON.stringify({ meta, rawBody }).replace(/</g, '\\u003c');
   <div class="personalizer-grid">
     <div class="field">
       <label for="pers-school">Tên trường của bạn</label>
-      <input id="pers-school" type="text" data-pf="schoolName" placeholder="VD: Trường Mầm non Hưng Bình" />
+      <input id="pers-school" type="text" data-pf="schoolName" placeholder={ph.school} />
     </div>
     <div class="field">
       <label for="pers-location">Địa bàn / Số điểm trường</label>
-      <input id="pers-location" type="text" data-pf="location" placeholder="VD: TP Vinh · 2 điểm trường" />
+      <input id="pers-location" type="text" data-pf="location" placeholder={ph.loc} />
     </div>
     <div class="field">
       <label for="pers-scale">Quy mô (lớp, HS/trẻ, GV)</label>
-      <input id="pers-scale" type="text" data-pf="scale" placeholder="VD: 14 lớp, 390 trẻ, 32 giáo viên" />
+      <input id="pers-scale" type="text" data-pf="scale" placeholder={ph.scale} />
     </div>
     <div class="field">
       <label for="pers-author">Người lập (vai trò / chức danh)</label>
-      <input id="pers-author" type="text" data-pf="authorName" placeholder="VD: Phó Hiệu trưởng chuyên môn" />
+      <input id="pers-author" type="text" data-pf="authorName" placeholder={ph.author} />
     </div>
     <div class="field">
       <label for="pers-approver">Người phê duyệt</label>
@@ -47,7 +78,7 @@ const payloadJson = JSON.stringify({ meta, rawBody }).replace(/</g, '\\u003c');
 
   <div class="field">
     <label for="pers-extra">Đặc thù riêng của trường (tùy chọn — không nhập SĐT, CCCD hay tên thật học sinh)</label>
-    <input id="pers-extra" type="text" data-pf="extraContext" placeholder="VD: Điểm lẻ cách 4 km sóng yếu; 100% trẻ ăn bán trú; mới triển khai học bạ số..." />
+    <input id="pers-extra" type="text" data-pf="extraContext" placeholder={ph.extra} />
   </div>
 
   <div class="warn" data-pii-alert hidden role="alert"></div>

@@ -28,8 +28,8 @@ const P = [
           <legend class="sr-only">Checklist {p.id}</legend>
           {p.checks.map((c, i) => <label class="opt" style="font-weight:400"><input type="checkbox" data-check={i} /> <span>{c}</span></label>)}
         </fieldset>
-        <div class="field"><label for={`${p.id}-links`}>Liên kết minh chứng (mỗi dòng một liên kết)</label><textarea id={`${p.id}-links`} data-links rows="2"></textarea></div>
-        <div class="field"><label for={`${p.id}-note`}>Ghi chú</label><input id={`${p.id}-note`} type="text" data-note /></div>
+        <div class="field"><label for={`${p.id}-links`}>Liên kết minh chứng (mỗi dòng một liên kết)</label><textarea id={`${p.id}-links`} data-links rows="2" placeholder="VD: https://drive.google.com/file/d/... (chế độ chỉ xem, không chứa dữ liệu cá nhân HS)"></textarea></div>
+        <div class="field"><label for={`${p.id}-note`}>Ghi chú</label><input id={`${p.id}-note`} type="text" data-note placeholder="VD: Đã rà checklist, chờ Hiệu trưởng duyệt" /></div>
         <p class="hint" data-status aria-live="polite"></p>
       </section>
     );
@@ -40,7 +40,7 @@ const P = [
   <form class="card" id="score-form" novalidate>
     <div class="field-row">
       {['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'].map((p) => (
-        <div class="field" style="flex:1 1 7rem"><label for={`s-${p}`}>{p}</label><input id={`s-${p}`} name={p} type="number" min="0" max="100" step="0.1" inputmode="decimal" /></div>
+        <div class="field" style="flex:1 1 7rem"><label for={`s-${p}`}>{p}</label><input id={`s-${p}`} name={p} type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="0–100" /></div>
       ))}
     </div>
     <div class="toolbar"><button class="btn" type="submit">Tính điểm</button><button class="btn secondary" type="button" data-sample>Ví dụ: P1–P6 = 80, P7 = 90</button><button class="btn secondary" type="reset">Xóa</button></div>

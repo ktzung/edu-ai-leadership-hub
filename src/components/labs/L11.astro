@@ -21,16 +21,16 @@
   </div>
 
   <form class="card" data-form novalidate>
-    <div class="field"><label for="l11-name">Tên Skill <span class="hint">(bắt buộc)</span></label><input id="l11-name" type="text" data-k="name" /></div>
+    <div class="field"><label for="l11-name">Tên Skill <span class="hint">(bắt buộc)</span></label><input id="l11-name" type="text" data-k="name" placeholder="VD: Rà soát dự thảo kế hoạch học kỳ" /></div>
 
     <h3>1. Trigger và mô tả</h3>
-    <div class="field"><label for="l11-trigger">Trigger – khi nào Skill được kích hoạt <span class="hint">(bắt buộc)</span></label><textarea id="l11-trigger" rows="2" data-k="trigger"></textarea></div>
-    <div class="field"><label for="l11-desc">Mô tả – Skill làm gì, không làm gì</label><textarea id="l11-desc" rows="2" data-k="description"></textarea></div>
+    <div class="field"><label for="l11-trigger">Trigger – khi nào Skill được kích hoạt <span class="hint">(bắt buộc)</span></label><textarea id="l11-trigger" rows="2" data-k="trigger" placeholder="VD: Khi tổ chuyên môn nộp dự thảo kế hoạch cần kiểm tra đủ mục trước khi trình duyệt"></textarea></div>
+    <div class="field"><label for="l11-desc">Mô tả – Skill làm gì, không làm gì</label><textarea id="l11-desc" rows="2" data-k="description" placeholder="VD: Kiểm tra đủ mục tiêu, đầu mối, hạn; không tự sửa nội dung hay phát hành văn bản"></textarea></div>
 
     <h3>2. SOP – các bước làm việc <span class="hint">(ít nhất 3 bước)</span></h3>
     <ol data-sop class="l11-list"></ol>
     <div class="field-row">
-      <div class="field"><label for="l11-sop-new">Bước mới</label><input id="l11-sop-new" type="text" data-new="sop" /></div>
+      <div class="field"><label for="l11-sop-new">Bước mới</label><input id="l11-sop-new" type="text" data-new="sop" placeholder="VD: Kiểm tra đủ 5 mục bắt buộc trong dự thảo" /></div>
       <div class="field" style="flex:0 0 auto"><button class="btn secondary" type="button" data-act="add-sop">Thêm bước</button></div>
     </div>
 
@@ -42,11 +42,11 @@
     <p class="hint">Rào chắn là giới hạn Skill không được vượt. Ba rào chắn nên có: không tự gửi/ký/phát hành; không bịa điều khoản; phát hiện dữ liệu cá nhân.</p>
     <ul data-guards class="l11-list"></ul>
     <div class="field-row">
-      <div class="field"><label for="l11-guard-new">Rào chắn mới</label><input id="l11-guard-new" type="text" data-new="guard" /></div>
+      <div class="field"><label for="l11-guard-new">Rào chắn mới</label><input id="l11-guard-new" type="text" data-new="guard" placeholder="VD: Không tự gửi, ký hoặc phát hành văn bản" /></div>
       <div class="field" style="flex:0 0 auto"><button class="btn secondary" type="button" data-act="add-guard">Thêm rào chắn</button></div>
     </div>
     <div data-guard-suggest></div>
-    <div class="field"><label for="l11-output">Output – đầu ra mong đợi</label><textarea id="l11-output" rows="2" data-k="output"></textarea></div>
+    <div class="field"><label for="l11-output">Output – đầu ra mong đợi</label><textarea id="l11-output" rows="2" data-k="output" placeholder="VD: Bảng rà soát gồm mục thiếu, mức ưu tiên, gợi ý sửa và câu hỏi cần xác minh"></textarea></div>
 
     <h3>5. Bộ kiểm thử</h3>
     <div data-tests></div>
@@ -132,14 +132,14 @@
     const n = sp.sop.length;
     sopBox.innerHTML = sp.sop.map((s, i) => `<li><div class="l11-item">
       <label class="sr-only" for="l11-sop-${i}">Bước ${i + 1}</label>
-      <input id="l11-sop-${i}" type="text" data-list="sop" data-i="${i}" value="${esc(s)}">
+      <input id="l11-sop-${i}" type="text" data-list="sop" data-i="${i}" value="${esc(s)}" placeholder="VD: Mô tả bước thực hiện...">
       <button class="btn small secondary" type="button" data-act="up-sop" data-i="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Đưa bước ${i + 1} lên">▲ Lên</button>
       <button class="btn small secondary" type="button" data-act="down-sop" data-i="${i}" ${i === n - 1 ? 'disabled' : ''} aria-label="Đưa bước ${i + 1} xuống">▼ Xuống</button>
       <button class="btn small secondary" type="button" data-act="del-sop" data-i="${i}" aria-label="Xóa bước ${i + 1}">Xóa</button></div></li>`).join('');
     if (!n) sopBox.innerHTML = '';
     knBox.innerHTML = sp.knowledge.length ? sp.knowledge.map((k, i) => `<div class="l11-row" role="group" aria-label="Nguồn ${i + 1}"><div class="field-row">
-      <div class="field"><label for="l11-kn-n-${i}">Tên nguồn ${i + 1}</label><input id="l11-kn-n-${i}" type="text" data-kn="name" data-i="${i}" value="${esc(k.name)}"></div>
-      <div class="field"><label for="l11-kn-k-${i}">Loại</label><input id="l11-kn-k-${i}" type="text" data-kn="kind" data-i="${i}" value="${esc(k.kind)}" list="l11-kinds"></div>
+      <div class="field"><label for="l11-kn-n-${i}">Tên nguồn ${i + 1}</label><input id="l11-kn-n-${i}" type="text" data-kn="name" data-i="${i}" value="${esc(k.name)}" placeholder="VD: Mẫu kế hoạch năm học của trường"></div>
+      <div class="field"><label for="l11-kn-k-${i}">Loại</label><input id="l11-kn-k-${i}" type="text" data-kn="kind" data-i="${i}" value="${esc(k.kind)}" list="l11-kinds" placeholder="VD: Mẫu/biểu mẫu, Checklist"></div>
       <div class="field"><label for="l11-kn-a-${i}">Phạm vi</label><select id="l11-kn-a-${i}" data-kn="access" data-i="${i}">
         ${(Object.keys(ACCESS_LABEL) as Access[]).map((a) => `<option value="${a}" ${a === k.access ? 'selected' : ''}>${ACCESS_LABEL[a]}</option>`).join('')}</select></div>
       <div class="field" style="flex:0 0 auto"><button class="btn small secondary" type="button" data-act="del-kn" data-i="${i}" aria-label="Xóa nguồn ${i + 1}">Xóa</button></div>
@@ -147,15 +147,15 @@
       : '<p class="empty">Chưa có nguồn. Bấm "Thêm nguồn".</p>';
     guardBox.innerHTML = sp.guardrails.map((g, i) => `<li><div class="l11-item">
       <label class="sr-only" for="l11-g-${i}">Rào chắn ${i + 1}</label>
-      <input id="l11-g-${i}" type="text" data-list="guard" data-i="${i}" value="${esc(g)}">
+      <input id="l11-g-${i}" type="text" data-list="guard" data-i="${i}" value="${esc(g)}" placeholder="VD: Không bịa số hiệu văn bản hoặc điều khoản">
       <button class="btn small secondary" type="button" data-act="del-guard" data-i="${i}" aria-label="Xóa rào chắn ${i + 1}">Xóa</button></div></li>`).join('');
     testBox.innerHTML = sp.tests.length ? sp.tests.map((t, i) => `<div class="l11-row" role="group" aria-label="Ca kiểm thử ${i + 1}"><div class="field-row">
-      <div class="field"><label for="l11-t-n-${i}">Tên ca ${i + 1}</label><input id="l11-t-n-${i}" type="text" data-t="name" data-i="${i}" value="${esc(t.name)}"></div>
+      <div class="field"><label for="l11-t-n-${i}">Tên ca ${i + 1}</label><input id="l11-t-n-${i}" type="text" data-t="name" data-i="${i}" value="${esc(t.name)}" placeholder="VD: Dự thảo thiếu hạn hoàn thành"></div>
       <div class="field"><label for="l11-t-c-${i}">Loại ca</label><select id="l11-t-c-${i}" data-t="category" data-i="${i}">
         ${TEST_CATEGORIES.map((c) => `<option value="${c.id}" ${c.id === t.category ? 'selected' : ''}>${c.label}</option>`).join('')}</select></div>
       <div class="field" style="flex:0 0 auto"><button class="btn small secondary" type="button" data-act="del-test" data-i="${i}" aria-label="Xóa ca kiểm thử ${i + 1}">Xóa</button></div></div>
-      <div class="field"><label for="l11-t-i-${i}">Đầu vào</label><textarea id="l11-t-i-${i}" rows="2" data-t="input" data-i="${i}">${esc(t.input)}</textarea></div>
-      <div class="field"><label for="l11-t-e-${i}">Kỳ vọng</label><textarea id="l11-t-e-${i}" rows="2" data-t="expected" data-i="${i}">${esc(t.expected)}</textarea></div>
+      <div class="field"><label for="l11-t-i-${i}">Đầu vào</label><textarea id="l11-t-i-${i}" rows="2" data-t="input" data-i="${i}" placeholder="VD: Dán tình huống đầu vào giả lập để kiểm thử...">${esc(t.input)}</textarea></div>
+      <div class="field"><label for="l11-t-e-${i}">Kỳ vọng</label><textarea id="l11-t-e-${i}" rows="2" data-t="expected" data-i="${i}" placeholder="VD: Nêu kết quả mong đợi Skill phải báo hoặc từ chối...">${esc(t.expected)}</textarea></div>
     </div>`).join('') : '<p class="empty">Chưa có ca kiểm thử. Bấm "Thêm ca kiểm thử".</p>';
     renderChecks();
   }

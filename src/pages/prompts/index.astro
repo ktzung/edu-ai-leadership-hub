@@ -25,8 +25,8 @@ const prompts = (await getCollection('prompts')).sort((a, b) => a.data.id.locale
             <div class="field">
               <label for={`${d.id}-${v.name}`}>{v.label}{v.required ? ' (bắt buộc)' : ''}</label>
               {v.multiline
-                ? <textarea id={`${d.id}-${v.name}`} name={v.name} data-example={v.example} rows="6"></textarea>
-                : <input id={`${d.id}-${v.name}`} name={v.name} type="text" data-example={v.example} />}
+                ? <textarea id={`${d.id}-${v.name}`} name={v.name} data-example={v.example} rows="6" placeholder={`VD: ${v.example}`}></textarea>
+                : <input id={`${d.id}-${v.name}`} name={v.name} type="text" data-example={v.example} placeholder={`VD: ${v.example}`} />}
               <span class="hint">Ví dụ: {v.example.split('\n')[0]}{v.example.includes('\n') ? ' …' : ''}</span>
             </div>
           ))}

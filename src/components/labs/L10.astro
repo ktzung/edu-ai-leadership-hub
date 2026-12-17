@@ -25,14 +25,14 @@ import { LEVEL_NOTE, TEMPLATES } from '../../lib/labs/exam';
   <form class="card" data-info novalidate>
     <h3>Thông tin đề</h3>
     <div class="field-row">
-      <div class="field"><label for="l10-title">Tên đề</label><input id="l10-title" name="title" type="text" /></div>
-      <div class="field"><label for="l10-subject">Môn</label><input id="l10-subject" name="subject" type="text" /></div>
+      <div class="field"><label for="l10-title">Tên đề</label><input id="l10-title" name="title" type="text" placeholder="VD: Đề kiểm tra cuối học kỳ I môn Toán 9" /></div>
+      <div class="field"><label for="l10-subject">Môn</label><input id="l10-subject" name="subject" type="text" placeholder="VD: Toán, Ngữ văn" /></div>
       <div class="field"><label for="l10-cap">Cấp học</label><select id="l10-cap" name="cap"><option value="">Chọn cấp</option><option>TH</option><option>THCS</option><option>THPT</option></select></div>
-      <div class="field"><label for="l10-grade">Lớp</label><input id="l10-grade" name="grade" type="text" size="4" /></div>
+      <div class="field"><label for="l10-grade">Lớp</label><input id="l10-grade" name="grade" type="text" size="4" placeholder="VD: 9" /></div>
     </div>
     <div class="field-row">
-      <div class="field"><label for="l10-tq">Số câu của đề</label><input id="l10-tq" name="targetQuestions" type="text" inputmode="numeric" /></div>
-      <div class="field"><label for="l10-tp">Tổng điểm của đề</label><input id="l10-tp" name="targetPoints" type="text" inputmode="decimal" /></div>
+      <div class="field"><label for="l10-tq">Số câu của đề</label><input id="l10-tq" name="targetQuestions" type="text" inputmode="numeric" placeholder="VD: 10" /></div>
+      <div class="field"><label for="l10-tp">Tổng điểm của đề</label><input id="l10-tp" name="targetPoints" type="text" inputmode="decimal" placeholder="VD: 10" /></div>
     </div>
   </form>
 
@@ -142,7 +142,7 @@ import { LEVEL_NOTE, TEMPLATES } from '../../lib/labs/exam';
       <button class="btn small secondary" type="button" data-del-obj="${i}" aria-label="Xóa mục tiêu ${i + 1}">Xóa</button></div>`).join('');
     $('[data-levels]').innerHTML = m.levels.map((l, j) => `<div class="row-in">
       <label class="sr-only" for="l10-lv-${j}">Tên mức ${j + 1}</label>
-      <span aria-hidden="true">${j + 1}.</span><input id="l10-lv-${j}" type="text" data-level="${j}" value="${esc(l)}">
+      <span aria-hidden="true">${j + 1}.</span><input id="l10-lv-${j}" type="text" data-level="${j}" value="${esc(l)}" placeholder="VD: Nhận biết, Thông hiểu, Vận dụng">
       <button class="btn small secondary" type="button" data-del-level="${j}" aria-label="Xóa mức ${j + 1}">Xóa</button></div>`).join('');
 
     $<HTMLTableSectionElement>('[data-matrix] thead').innerHTML = `<tr><th scope="col">Mục tiêu</th>${m.levels.map((l, j) => `<th scope="col" data-lv-head="${j}">${esc(l || `Mức ${j + 1}`)}</th>`).join('')}<th scope="col">Cộng</th></tr>`;
@@ -150,8 +150,8 @@ import { LEVEL_NOTE, TEMPLATES } from '../../lib/labs/exam';
       const c = m.cells[i][j];
       const name = `${o.text || `mục tiêu ${i + 1}`} – ${l || `mức ${j + 1}`}`;
       return `<td><div class="cell">
-        <label for="l10-c-${i}-${j}">Số câu<span class="sr-only"> ${esc(name)}</span></label><input id="l10-c-${i}-${j}" type="text" inputmode="numeric" data-cell="${i},${j},count" value="${numStr(c.count)}">
-        <label for="l10-p-${i}-${j}">Điểm<span class="sr-only"> ${esc(name)}</span></label><input id="l10-p-${i}-${j}" type="text" inputmode="decimal" data-cell="${i},${j},points" value="${numStr(c.points)}">
+        <label for="l10-c-${i}-${j}">Số câu<span class="sr-only"> ${esc(name)}</span></label><input id="l10-c-${i}-${j}" type="text" inputmode="numeric" data-cell="${i},${j},count" value="${numStr(c.count)}" placeholder="0">
+        <label for="l10-p-${i}-${j}">Điểm<span class="sr-only"> ${esc(name)}</span></label><input id="l10-p-${i}-${j}" type="text" inputmode="decimal" data-cell="${i},${j},points" value="${numStr(c.points)}" placeholder="0">
       </div></td>`;
     }).join('')}<td data-row-total="${i}"></td></tr>`).join('');
     renderChecks();
@@ -194,8 +194,8 @@ import { LEVEL_NOTE, TEMPLATES } from '../../lib/labs/exam';
     return `<div class="q" data-q="${i}">
       <h4>Câu ${q.no} · ${esc(q.level)} · ${fmt(q.points)} điểm <span class="badge ${ok ? 'ok' : 'warn'}" data-q-badge>${ok ? '✓ ' : '⏳ '}${STATUS_LABEL[q.status]}</span></h4>
       <p class="hint">Mục tiêu: ${esc(q.objective)}</p>
-      <div class="field"><label for="l10-stem-${i}">Nội dung câu hỏi</label><textarea id="l10-stem-${i}" data-q-field="stem" data-i="${i}" rows="2">${esc(q.stem)}</textarea></div>
-      <div class="field"><label for="l10-ans-${i}">Đáp án / hướng dẫn chấm</label><textarea id="l10-ans-${i}" data-q-field="answer" data-i="${i}" rows="2">${esc(q.answer)}</textarea></div>
+      <div class="field"><label for="l10-stem-${i}">Nội dung câu hỏi</label><textarea id="l10-stem-${i}" data-q-field="stem" data-i="${i}" rows="2" placeholder="VD: Soạn đề bài câu hỏi phù hợp mục tiêu và mức độ...">${esc(q.stem)}</textarea></div>
+      <div class="field"><label for="l10-ans-${i}">Đáp án / hướng dẫn chấm</label><textarea id="l10-ans-${i}" data-q-field="answer" data-i="${i}" rows="2" placeholder="VD: Ghi đáp án chi tiết và biểu điểm chấm...">${esc(q.answer)}</textarea></div>
       <button class="btn small ${ok ? 'secondary' : ''}" type="button" data-approve="${i}">${ok ? 'Bỏ duyệt' : 'Duyệt đáp án'}</button>
       <span class="hint" data-q-msg aria-live="polite"></span>
     </div>`;

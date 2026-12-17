@@ -26,7 +26,7 @@ const sampleHref = u('downloads/datasets/hs-demo-loi.csv');
   <div class="card">
     <div class="field">
       <label for="l05-csv">Dán nội dung CSV <span class="hint">(dòng đầu là tiêu đề)</span></label>
-      <textarea id="l05-csv" rows="6" spellcheck="false" data-csv></textarea>
+      <textarea id="l05-csv" rows="6" spellcheck="false" data-csv placeholder="VD: id,lop,ngay_cap_nhat,trang_thai,chuyen_can (dòng đầu là tiêu đề)"></textarea>
     </div>
     <div class="field-row">
       <div class="field l05-filefield"><label for="l05-file">Hoặc chọn tệp CSV <span class="hint">(UTF-8, tối đa 1 MB)</span></label><input id="l05-file" class="l05-file" type="file" accept=".csv,text/csv" data-file /></div>
@@ -34,7 +34,7 @@ const sampleHref = u('downloads/datasets/hs-demo-loi.csv');
     </div>
     <div class="field">
       <label for="l05-handler">Người xử lý <span class="hint">(bắt buộc khi áp dụng; ghi chức danh hoặc mã, ví dụ PHT_DEMO)</span></label>
-      <input id="l05-handler" type="text" maxlength="60" autocomplete="off" data-handler />
+      <input id="l05-handler" type="text" maxlength="60" autocomplete="off" data-handler placeholder="VD: PHT_DEMO hoặc Tổ trưởng Toán" />
     </div>
     <div data-msg role="alert" aria-live="assertive"></div>
   </div>

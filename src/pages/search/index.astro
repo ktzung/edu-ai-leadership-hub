@@ -8,7 +8,7 @@ const TYPES: Record<string, string> = { '': 'Tất cả', session: 'Buổi học
   <p class="lead">Gõ việc cần làm, mã bài (M04, b3, L04) hoặc số hiệu văn bản. Tìm được cả khi gõ không dấu.</p>
   <form id="search-page" class="card no-print" data-index={u('/search-index.json')}>
     <div class="field-row">
-      <div class="field"><label for="q">Từ khóa</label><input id="q" type="search" name="q" autocomplete="off" /></div>
+      <div class="field"><label for="q">Từ khóa</label><input id="q" type="search" name="q" autocomplete="off" placeholder="VD: báo cáo tuần, Luật 91/2025, RACI, Mầm non, SOP..." /></div>
       <div class="field"><label for="type">Loại</label><select id="type" name="type">{Object.entries(TYPES).map(([k, v]) => <option value={k}>{v}</option>)}</select></div>
       <div class="field"><label for="level">Cấp học</label><select id="level" name="level"><option value="">Tất cả</option><option value="MN">Mầm non</option><option value="TH">Tiểu học</option><option value="THCS">THCS</option><option value="THPT">THPT</option></select></div>
       <div class="field" style="flex:0 0 auto"><button class="btn" type="submit">Tìm</button></div>

@@ -510,7 +510,7 @@ import {
           </div>
           <div class="field">
             <label for="l15-note-${esc(it.competencyCode)}">Mô tả minh chứng (không ghi thông tin cá nhân trẻ/GV thật)</label>
-            <input type="text" id="l15-note-${esc(it.competencyCode)}" data-item-note="${esc(it.competencyCode)}" value="${esc(it.evidenceNote ?? '')}" maxlength="220" ${canEdit ? '' : 'disabled'} />
+            <input type="text" id="l15-note-${esc(it.competencyCode)}" data-item-note="${esc(it.competencyCode)}" value="${esc(it.evidenceNote ?? '')}" placeholder="VD: Giáo án số tổ chức góc học tập, không chứa ảnh nhận diện trẻ" maxlength="220" ${canEdit ? '' : 'disabled'} />
           </div>
           ${canEdit ? `<div class="toolbar" style="margin:.3rem 0"><button class="btn small" type="button" data-act="save-item" data-code="${esc(it.competencyCode)}">Lưu tự đánh giá &amp; nộp minh chứng</button></div>` : ''}
           ${

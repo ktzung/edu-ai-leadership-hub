@@ -13,13 +13,13 @@
   <form class="card" data-form novalidate>
     <h3 style="margin-top:0">Biểu mẫu tổ trưởng điền</h3>
     <div class="field-row">
-      <div class="field"><label for="l04-week">Tuần <span class="hint">(bắt buộc)</span></label><input id="l04-week" name="week" type="text" value="T15" required /></div>
+      <div class="field"><label for="l04-week">Tuần <span class="hint">(bắt buộc)</span></label><input id="l04-week" name="week" type="text" value="T15" placeholder="VD: T15" required /></div>
       <div class="field"><label for="l04-team">Tổ <span class="hint">(bắt buộc)</span></label>
         <select id="l04-team" name="team" required><option value="">Chọn tổ</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
-      <div class="field"><label for="l04-planned">Số việc kế hoạch</label><input id="l04-planned" name="planned" type="text" inputmode="numeric" required /></div>
-      <div class="field"><label for="l04-completed">Số việc hoàn thành</label><input id="l04-completed" name="completed" type="text" inputmode="numeric" required /></div>
+      <div class="field"><label for="l04-planned">Số việc kế hoạch</label><input id="l04-planned" name="planned" type="text" inputmode="numeric" placeholder="VD: 5" required /></div>
+      <div class="field"><label for="l04-completed">Số việc hoàn thành</label><input id="l04-completed" name="completed" type="text" inputmode="numeric" placeholder="VD: 4" required /></div>
     </div>
-    <div class="field"><label for="l04-note">Vướng mắc <span class="hint">(không ghi tên học sinh)</span></label><input id="l04-note" name="note" type="text" /></div>
+    <div class="field"><label for="l04-note">Vướng mắc <span class="hint">(không ghi tên học sinh)</span></label><input id="l04-note" name="note" type="text" placeholder="VD: Chờ lịch họp liên tổ (không ghi tên HS)" /></div>
     <button class="btn" type="submit">Gửi báo cáo</button>
     <div data-errors role="alert" aria-live="assertive"></div>
   </form>
@@ -39,7 +39,7 @@
     <button class="btn secondary" type="button" data-act="draft">Bản nháp báo cáo</button>
   </div>
   <label for="l04-draft" class="sr-only">Bản nháp báo cáo</label>
-  <textarea id="l04-draft" data-draft hidden rows="8"></textarea>
+  <textarea id="l04-draft" data-draft hidden rows="8" placeholder="Bản nháp báo cáo tuần sẽ hiển thị tại đây để bạn xem và chỉnh sửa..."></textarea>
   <p data-status class="hint" aria-live="polite"></p>
 </section>
 
@@ -67,8 +67,8 @@
     tbody.innerHTML = rows.map((r, i) => {
       const dup = r.week === w && (counts.get(r.team) ?? 0) > 1;
       return `<tr><td>${i + 1}</td><td>${esc(r.week)}</td><td>${esc(r.team)}</td>
-        <td><input aria-label="Kế hoạch dòng ${i + 1}" data-edit="planned" data-i="${i}" value="${r.planned}" inputmode="numeric" size="4"></td>
-        <td><input aria-label="Hoàn thành dòng ${i + 1}" data-edit="completed" data-i="${i}" value="${r.completed}" inputmode="numeric" size="4"></td>
+        <td><input aria-label="Kế hoạch dòng ${i + 1}" data-edit="planned" data-i="${i}" value="${r.planned}" inputmode="numeric" size="4" placeholder="VD: 5"></td>
+        <td><input aria-label="Hoàn thành dòng ${i + 1}" data-edit="completed" data-i="${i}" value="${r.completed}" inputmode="numeric" size="4" placeholder="VD: 4"></td>
         <td>${dup ? '<span class="badge warn">TRÙNG: tổ nộp hơn 1 lần</span>' : '<span class="badge ok">Hợp lệ</span>'}</td>
         <td><button class="btn small secondary" type="button" data-del="${i}" aria-label="Xóa dòng ${i + 1}">Xóa</button></td></tr>`;
     }).join('');

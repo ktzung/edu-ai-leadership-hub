@@ -96,15 +96,15 @@ const ROLES: ViewerRole[] = ['PHT', 'NGUOI_DU_GIO', 'GV'];
     <div class="l18-stack">
       <div class="field">
         <label for="l18-strengths">Ghi nhận điểm mạnh cụ thể</label>
-        <textarea id="l18-strengths" rows="2" data-strengths></textarea>
+        <textarea id="l18-strengths" rows="2" data-strengths placeholder="VD: Giáo viên tổ chức chuyển tiếp hoạt động nhịp nhàng, tạo không khí tích cực"></textarea>
       </div>
       <div class="field">
         <label for="l18-questions">Câu hỏi gợi mở trao đổi với giáo viên</label>
-        <textarea id="l18-questions" rows="2" data-questions></textarea>
+        <textarea id="l18-questions" rows="2" data-questions placeholder="VD: Cô dự kiến điều chỉnh gì để trẻ nhút nhát tham gia nhóm nhiều hơn?"></textarea>
       </div>
       <div class="field">
         <label for="l18-overall">Nhận xét chung (bắt buộc ≥ 10 ký tự – TC01)</label>
-        <textarea id="l18-overall" rows="3" data-overall></textarea>
+        <textarea id="l18-overall" rows="3" data-overall placeholder="VD: Hoạt động bám sát mục tiêu độ tuổi, cần tăng thời lượng tương tác nhóm nhỏ"></textarea>
       </div>
     </div>
 
@@ -499,6 +499,7 @@ const ROLES: ViewerRole[] = ['PHT', 'NGUOI_DU_GIO', 'GV'];
               id="l18-ev-${c.id}"
               rows="2"
               data-ev-id="${c.id}"
+              placeholder="VD: Ghi nhận hành vi cụ thể quan sát tại lớp (tối thiểu 10 ký tự)"
               ${editable ? '' : 'disabled'}
             >${esc(r.evidenceNote)}</textarea>
             ${missingNote ? '<span class="hint" style="color:var(--warn-border, #b45309)">TC01: Cần nhập tối thiểu 10 ký tự minh chứng định tính.</span>' : ''}

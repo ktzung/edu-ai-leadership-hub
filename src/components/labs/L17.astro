@@ -37,47 +37,47 @@
     <div class="field-row">
       <div class="field">
         <label for="l17-title">Tên SOP <span class="hint">(bắt buộc)</span></label>
-        <input id="l17-title" type="text" data-meta="title" maxlength="120" />
+        <input id="l17-title" type="text" data-meta="title" maxlength="120" placeholder="VD: Quy trình đón trả trẻ an toàn đầu – cuối ngày" />
       </div>
       <div class="field">
         <label for="l17-owner">Chủ quy trình</label>
-        <input id="l17-owner" type="text" data-meta="ownerRole" maxlength="80" />
+        <input id="l17-owner" type="text" data-meta="ownerRole" maxlength="80" placeholder="VD: Phó Hiệu trưởng phụ trách chuyên môn" />
       </div>
       <div class="field">
         <label for="l17-approver">Người phê duyệt thẩm quyền</label>
-        <input id="l17-approver" type="text" data-meta="approverRole" maxlength="80" />
+        <input id="l17-approver" type="text" data-meta="approverRole" maxlength="80" placeholder="VD: Hiệu trưởng" />
       </div>
     </div>
     <div class="field-row">
       <div class="field">
         <label for="l17-trigger">Điều kiện kích hoạt (Trigger) <span class="hint">(bắt buộc)</span></label>
-        <input id="l17-trigger" type="text" data-meta="trigger" maxlength="200" />
+        <input id="l17-trigger" type="text" data-meta="trigger" maxlength="200" placeholder="VD: Khi có giáo viên đăng ký nghỉ phép hoặc đến giờ đón trẻ" />
       </div>
       <div class="field">
         <label for="l17-input">Đầu vào (Input)</label>
-        <input id="l17-input" type="text" data-meta="input" maxlength="200" />
+        <input id="l17-input" type="text" data-meta="input" maxlength="200" placeholder="VD: Sổ điểm danh lớp, đơn đề nghị hoặc lịch trực cơ sở" />
       </div>
     </div>
     <div class="field">
       <label for="l17-output">Đầu ra chuẩn (Expected Output) <span class="hint">(bắt buộc — xóa trống để thử TC01)</span></label>
-      <input id="l17-output" type="text" data-meta="expectedOutput" maxlength="220" />
+      <input id="l17-output" type="text" data-meta="expectedOutput" maxlength="220" placeholder="VD: Biên bản bàn giao đầy đủ chữ ký và lưu hồ sơ đúng hạn" />
     </div>
     <div class="field-row">
       <div class="field">
         <label for="l17-bmin">Thời gian Trước (phút)</label>
-        <input id="l17-bmin" type="number" min="0" max="999" data-metric="beforeMinutes" />
+        <input id="l17-bmin" type="number" min="0" max="999" data-metric="beforeMinutes" placeholder="VD: 45" />
       </div>
       <div class="field">
         <label for="l17-amin">Thời gian Sau (phút)</label>
-        <input id="l17-amin" type="number" min="0" max="999" data-metric="afterMinutes" />
+        <input id="l17-amin" type="number" min="0" max="999" data-metric="afterMinutes" placeholder="VD: 15" />
       </div>
       <div class="field">
         <label for="l17-berr">Tỷ lệ lỗi Trước (%)</label>
-        <input id="l17-berr" type="number" min="0" max="100" step="0.5" data-metric="beforeError" />
+        <input id="l17-berr" type="number" min="0" max="100" step="0.5" data-metric="beforeError" placeholder="VD: 12" />
       </div>
       <div class="field">
         <label for="l17-aerr">Tỷ lệ lỗi Sau (%)</label>
-        <input id="l17-aerr" type="number" min="0" max="100" step="0.5" data-metric="afterError" />
+        <input id="l17-aerr" type="number" min="0" max="100" step="0.5" data-metric="afterError" placeholder="VD: 2" />
       </div>
     </div>
   </div>
@@ -111,11 +111,11 @@
         </div>
         <div class="field">
           <label for="l17-st-r">R (Người thực hiện)</label>
-          <input id="l17-st-r" name="raciR" type="text" maxlength="60" value="Giáo viên / Nhân viên" />
+          <input id="l17-st-r" name="raciR" type="text" maxlength="60" value="Giáo viên / Nhân viên" placeholder="VD: Giáo viên chủ nhiệm / Nhân viên y tế" />
         </div>
         <div class="field">
           <label for="l17-st-a">A (Người chịu trách nhiệm)</label>
-          <input id="l17-st-a" name="raciA" type="text" maxlength="60" value="Phó Hiệu trưởng" />
+          <input id="l17-st-a" name="raciA" type="text" maxlength="60" value="Phó Hiệu trưởng" placeholder="VD: Phó Hiệu trưởng / Hiệu trưởng" />
         </div>
       </div>
       <div class="toolbar" style="margin-bottom:0; align-items:center">
@@ -133,7 +133,7 @@
     <div class="field-row">
       <div class="field">
         <label for="l17-actor">Người thực hiện lượt chạy (vai trò)</label>
-        <input id="l17-actor" type="text" data-actor value="Tổ trưởng Chuyên môn" maxlength="80" />
+        <input id="l17-actor" type="text" data-actor value="Tổ trưởng Chuyên môn" maxlength="80" placeholder="VD: Tổ trưởng Chuyên môn" />
       </div>
       <div class="field" style="flex:0 0 auto">
         <span class="hint" data-run-ver></span>
@@ -187,7 +187,7 @@
         </div>
         <div class="field">
           <label for="l17-ex-role">Chuyển người có thẩm quyền</label>
-          <input id="l17-ex-role" name="approverRole" type="text" maxlength="60" value="Hiệu trưởng" />
+          <input id="l17-ex-role" name="approverRole" type="text" maxlength="60" value="Hiệu trưởng" placeholder="VD: Hiệu trưởng / Phó Hiệu trưởng" />
         </div>
       </div>
       <button class="btn small" type="submit">Thêm ngoại lệ</button>
@@ -205,7 +205,7 @@
         </div>
         <div class="field">
           <label for="l17-pub-approver">Người phê duyệt phiên bản</label>
-          <input id="l17-pub-approver" name="approver" type="text" maxlength="80" value="Hiệu trưởng" />
+          <input id="l17-pub-approver" name="approver" type="text" maxlength="80" value="Hiệu trưởng" placeholder="VD: Hiệu trưởng" />
         </div>
       </div>
       <div class="toolbar" style="margin-bottom:0">

@@ -25,8 +25,8 @@ import { COLS, WASTES, WASTE_CASES } from '../../lib/labs/kanban';
   <form class="card" data-form novalidate>
     <h4 style="margin-top:0" data-form-title>Thêm thẻ việc</h4>
     <div class="field-row">
-      <div class="field"><label for="l03-title">Tiêu đề việc <span class="hint">(bắt buộc)</span></label><input id="l03-title" name="title" type="text" maxlength="150" /></div>
-      <div class="field"><label for="l03-owner">Người phụ trách <span class="hint">(bắt buộc, ghi vai trò)</span></label><input id="l03-owner" name="owner" type="text" maxlength="60" list="l03-owners" /><datalist id="l03-owners" data-owner-list></datalist></div>
+      <div class="field"><label for="l03-title">Tiêu đề việc <span class="hint">(bắt buộc)</span></label><input id="l03-title" name="title" type="text" maxlength="150" placeholder="VD: Tổng hợp báo cáo chuyên môn tuần 15" /></div>
+      <div class="field"><label for="l03-owner">Người phụ trách <span class="hint">(bắt buộc, ghi vai trò)</span></label><input id="l03-owner" name="owner" type="text" maxlength="60" list="l03-owners" placeholder="VD: PHT phụ trách chuyên môn" /><datalist id="l03-owners" data-owner-list></datalist></div>
       <div class="field"><label for="l03-due">Hạn</label><input id="l03-due" name="due" type="date" /></div>
     </div>
     <div class="toolbar" style="margin-bottom:0">

@@ -25,8 +25,8 @@ import { PILLARS, RULES, DISCLAIMER } from '../../lib/labs/smartSchool';
 
   <form class="card" data-form novalidate>
     <div class="field-row">
-      <div class="field"><label for="l12-budget">Ngân sách giả định cả giai đoạn <span class="hint">(triệu đồng)</span></label><input id="l12-budget" type="number" min="0" step="any" inputmode="decimal" data-top="budget" /></div>
-      <div class="field"><label for="l12-hours">Giờ bồi dưỡng có thể huy động <span class="hint">(giờ)</span></label><input id="l12-hours" type="number" min="0" step="any" inputmode="decimal" data-top="hours" /></div>
+      <div class="field"><label for="l12-budget">Ngân sách giả định cả giai đoạn <span class="hint">(triệu đồng)</span></label><input id="l12-budget" type="number" min="0" step="any" inputmode="decimal" data-top="budget" placeholder="VD: 500" /></div>
+      <div class="field"><label for="l12-hours">Giờ bồi dưỡng có thể huy động <span class="hint">(giờ)</span></label><input id="l12-hours" type="number" min="0" step="any" inputmode="decimal" data-top="hours" placeholder="VD: 600" /></div>
     </div>
     <div class="grid">
       {PILLARS.map((p) => (
@@ -37,11 +37,11 @@ import { PILLARS, RULES, DISCLAIMER } from '../../lib/labs/smartSchool';
           <div class="field"><label for={`l12-mr-${p.id}`}>Ngân sách – thanh trượt <span class="hint">(triệu đồng)</span></label>
             <input id={`l12-mr-${p.id}`} type="range" min="0" step="5" data-range="money" data-p={p.id} /></div>
           <div class="field"><label for={`l12-mn-${p.id}`}>Ngân sách – nhập số <span class="hint">(triệu đồng)</span></label>
-            <input id={`l12-mn-${p.id}`} type="number" min="0" step="any" inputmode="decimal" data-num="money" data-p={p.id} /></div>
+            <input id={`l12-mn-${p.id}`} type="number" min="0" step="any" inputmode="decimal" data-num="money" data-p={p.id} placeholder="VD: 100" /></div>
           <div class="field"><label for={`l12-hr-${p.id}`}>Giờ bồi dưỡng – thanh trượt <span class="hint">(giờ)</span></label>
             <input id={`l12-hr-${p.id}`} type="range" min="0" step="10" data-range="hrs" data-p={p.id} /></div>
           <div class="field"><label for={`l12-hn-${p.id}`}>Giờ bồi dưỡng – nhập số <span class="hint">(giờ)</span></label>
-            <input id={`l12-hn-${p.id}`} type="number" min="0" step="any" inputmode="decimal" data-num="hrs" data-p={p.id} /></div>
+            <input id={`l12-hn-${p.id}`} type="number" min="0" step="any" inputmode="decimal" data-num="hrs" data-p={p.id} placeholder="VD: 120" /></div>
           <p class="hint" data-share={p.id}></p>
         </fieldset>
       ))}

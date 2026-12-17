@@ -47,7 +47,7 @@ import { LEVELS } from '../../lib/labs/raci';
   <p class="hint">Việc nhỏ làm được trong 30 ngày để tạo thắng lợi ngắn hạn. Thước đo nên có con số kiểm được; không dùng số văn bản hay số lượt đăng nhập để đo chất lượng giáo viên.</p>
   <form class="card" data-qw novalidate>
     <div class="field-row">
-      <div class="field"><label for="l02-qw-task">Việc</label><input id="l02-qw-task" name="task" type="text" maxlength="150" /></div>
+      <div class="field"><label for="l02-qw-task">Việc</label><input id="l02-qw-task" name="task" type="text" maxlength="150" placeholder="VD: Thống nhất 1 mẫu báo cáo tuần dùng chung" /></div>
       <div class="field"><label for="l02-qw-measure">Thước đo</label><input id="l02-qw-measure" name="measure" type="text" maxlength="150" placeholder="Ví dụ: 5/5 tổ nộp báo cáo đúng hạn" /></div>
       <div class="field"><label for="l02-qw-owner">Người phụ trách</label><select id="l02-qw-owner" name="owner"></select></div>
       <div class="field"><label for="l02-qw-due">Hạn <span class="hint">(trong 30 ngày)</span></label><input id="l02-qw-due" name="due" type="date" /></div>
@@ -107,9 +107,9 @@ import { LEVELS } from '../../lib/labs/raci';
   function renderMatrix() {
     levelSel.value = m.level;
     thead.innerHTML = `<tr><th scope="col">Nhiệm vụ</th>${m.roles.map((r, j) =>
-      `<th scope="col"><label class="sr-only" for="l02-role-${j}">Tên vai trò ${j + 1}</label><input type="text" id="l02-role-${j}" data-role="${j}" value="${esc(r)}" maxlength="120"></th>`).join('')}<th scope="col">Kiểm tra</th></tr>`;
+      `<th scope="col"><label class="sr-only" for="l02-role-${j}">Tên vai trò ${j + 1}</label><input type="text" id="l02-role-${j}" data-role="${j}" value="${esc(r)}" maxlength="120" placeholder="VD: Hiệu trưởng, PHT, Tổ trưởng..."></th>`).join('')}<th scope="col">Kiểm tra</th></tr>`;
     tbody.innerHTML = m.tasks.map((t, i) => `<tr>
-      <th scope="row"><label class="sr-only" for="l02-task-${i}">Tên nhiệm vụ ${i + 1}</label><input type="text" id="l02-task-${i}" data-task="${i}" value="${esc(t)}" maxlength="120"></th>
+      <th scope="row"><label class="sr-only" for="l02-task-${i}">Tên nhiệm vụ ${i + 1}</label><input type="text" id="l02-task-${i}" data-task="${i}" value="${esc(t)}" maxlength="120" placeholder="VD: Rà soát kế hoạch học kỳ II"></th>
       ${m.roles.map((_, j) => `<td><label class="sr-only" for="l02-c-${i}-${j}" data-lbl="${i}-${j}"></label>
         <select id="l02-c-${i}-${j}" data-cell="${i}-${j}">${CODES.map((c) => `<option value="${c}" ${m.cells[i][j] === c ? 'selected' : ''}>${c || '—'}</option>`).join('')}</select></td>`).join('')}
       <td data-row-status="${i}"></td></tr>`).join('');

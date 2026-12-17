@@ -1,0 +1,310 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { u } from '../../lib/url';
+import {
+  SYSTEMS, DOMAINS, WAVES, LEVEL_LABEL, GLOBAL_PARAMS, TECH_OPTIONS,
+  buildPrompt, levelNoteText, type LevelKey,
+} from '../../lib/schoolSystems';
+
+const levelKeys: (LevelKey | 'LC')[] = ['MN', 'TH', 'THCS', 'THPT', 'LC'];
+const cards = SYSTEMS.map((s) => ({
+  s,
+  prompt: buildPrompt(s),
+  notes: JSON.stringify(Object.fromEntries(levelKeys.map((k) => [k, levelNoteText(s, k)]))),
+}));
+const domainKeys = Object.keys(DOMAINS) as (keyof typeof DOMAINS)[];
+---
+<BaseLayout
+  title="Danh mục hệ thống số nhà trường"
+  section="management"
+  description="16 hệ thống số nhà trường nên xây dựng, sắp theo lộ trình ưu tiên, kèm câu lệnh tổng có tham số để sao chép vào tác tử AI."
+  breadcrumb={[{ label: 'Quản trị trường', href: '/management' }, { label: 'Danh mục hệ thống số' }]}
+>
+  <section class="sys-hero">
+    <div>
+      <span class="badge ok">GÓC NHÌN CÁN BỘ QUẢN LÝ</span>
+      <h1>Danh mục hệ thống số nhà trường và câu lệnh tổng cho tác tử AI</h1>
+      <p class="lead">16 hệ thống thiết yếu, chia thành 5 nhóm nghiệp vụ và 3 giai đoạn triển khai. Mỗi hệ thống có mô tả ngắn, lưu ý trước khi xây và một <strong>câu lệnh tổng</strong> đầy đủ 13 mục để giáo viên điền thông tin của trường rồi sao chép vào tác tử AI lập trình.</p>
+    </div>
+    <ol class="sys-steps">
+      <li><strong>Điền thông tin chung</strong><span>Tên trường, cấp học, nền tảng: điền một lần, áp dụng cho mọi câu lệnh.</span></li>
+      <li><strong>Chọn hệ thống</strong><span>Lọc theo nhóm, cấp học hoặc giai đoạn ưu tiên.</span></li>
+      <li><strong>Tùy chỉnh tham số riêng</strong><span>Mở “Câu lệnh tổng”, sửa các ô tham số của hệ thống.</span></li>
+      <li><strong>Sao chép và làm việc với tác tử</strong><span>Dán vào tác tử AI; trả lời câu hỏi làm rõ, duyệt kiến trúc trước khi xây.</span></li>
+    </ol>
+  </section>
+
+  <section class="sys-global card" aria-labelledby="g-title">
+    <h2 id="g-title">Bước 1 · Thông tin chung của trường</h2>
+    <p class="hint">Thông tin được lưu trên trình duyệt của bạn và tự động điền vào cả 16 câu lệnh. Không nhập dữ liệu cá nhân của học sinh.</p>
+    <div class="g-grid">
+      <label><span>Cấp học</span>
+        <select id="g-level">
+          {levelKeys.map((k) => <option value={k} selected={k === 'THCS'}>{k === 'LC' ? 'Liên cấp (nhiều cấp học)' : LEVEL_LABEL[k]}</option>)}
+        </select>
+      </label>
+      <label class="wide"><span>Nền tảng công nghệ ưu tiên</span>
+        <select id="g-tech">{TECH_OPTIONS.map((t) => <option value={t}>{t}</option>)}</select>
+      </label>
+      {GLOBAL_PARAMS.map((p) => (
+        <label class={p.defaultVal.length > 40 ? 'wide' : ''}><span>{p.label}</span><input type="text" data-global-key={p.key} value={p.defaultVal} /></label>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="road-title">
+    <h2 id="road-title">Lộ trình ưu tiên triển khai</h2>
+    <p class="hint">Nguyên tắc: không xây lại chức năng đã có trên cơ sở dữ liệu ngành, phần mềm quản lý trường học hoặc hệ thống dùng chung của Sở, Phòng; chỉ xây phần bổ trợ còn thiếu.</p>
+    <div class="road">
+      {([1, 2, 3] as const).map((w) => (
+        <div class={`road-col w${w}`}>
+          <h3>{WAVES[w].label}</h3>
+          <p>{WAVES[w].desc}</p>
+          <ul>
+            {SYSTEMS.filter((s) => s.wave === w).map((s) => (
+              <li><a href={`#${s.id}`}><span class="dot" style={`background:${DOMAINS[s.domain].color}`}></span>{s.id} · {s.name}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="list-title">
+    <h2 id="list-title">Bước 2 · Chọn hệ thống và lấy câu lệnh tổng</h2>
+    <form class="card sys-filter no-print" id="sys-filter" role="search">
+      <label><span>Nhóm nghiệp vụ</span>
+        <select id="f-domain"><option value="">Tất cả nhóm</option>{domainKeys.map((d) => <option value={d}>{DOMAINS[d].label}</option>)}</select>
+      </label>
+      <label><span>Cấp học áp dụng</span>
+        <select id="f-level"><option value="">Mọi cấp học</option>{(['MN', 'TH', 'THCS', 'THPT'] as const).map((l) => <option value={l}>{LEVEL_LABEL[l]}</option>)}</select>
+      </label>
+      <label><span>Giai đoạn</span>
+        <select id="f-wave"><option value="">Mọi giai đoạn</option><option value="1">Giai đoạn 1</option><option value="2">Giai đoạn 2</option><option value="3">Giai đoạn 3</option></select>
+      </label>
+      <button class="btn secondary" type="reset">Xóa lọc</button>
+      <p id="f-count" class="hint" aria-live="polite"></p>
+    </form>
+
+    <div class="domain-legend">
+      {domainKeys.map((d) => <span><i style={`background:${DOMAINS[d].color}`}></i>{DOMAINS[d].label}</span>)}
+    </div>
+
+    <div class="sys-list">
+      {cards.map(({ s, prompt, notes }) => (
+        <article class="sys-card" id={s.id} data-domain={s.domain} data-levels={s.levels.join(' ')} data-wave={String(s.wave)} style={`--dc:${DOMAINS[s.domain].color}`}>
+          <header class="sys-head">
+            <span class="sys-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={s.icon} /></svg>
+            </span>
+            <div class="sys-title">
+              <small>{s.id} · {DOMAINS[s.domain].label}</small>
+              <h3>{s.name}</h3>
+            </div>
+            <div class="sys-tags">
+              <span class="tag">Giai đoạn {s.wave}</span>
+              <span class="tag">Độ khó: {s.effort}</span>
+              <span class="tag">{s.levels.length === 4 ? 'Cả 4 cấp học' : s.levels.map((l) => LEVEL_LABEL[l]).join(', ')}</span>
+            </div>
+          </header>
+
+          <div class="sys-body">
+            <div class="sys-info">
+              <p class="purpose">{s.purpose}</p>
+              <p class="mini"><strong>Người dùng chính:</strong> {s.users.join(' · ')}</p>
+              <div class="check-first"><strong>Kiểm tra trước khi xây</strong><span>{s.checkFirst}</span></div>
+            </div>
+            <div class="sys-feat">
+              <strong>Chức năng bắt buộc của bản đầu tiên</strong>
+              <ul>{s.mvp.map((m) => <li>{m.replace(/\{\{([a-z_]+)\}\}/g, (_, k) => s.params.find((p) => p.key === k)?.defaultVal ?? '…')}</li>)}</ul>
+            </div>
+          </div>
+
+          <details class="sys-prompt">
+            <summary>Câu lệnh tổng: tùy chỉnh và sao chép</summary>
+            <div class="prompt-wrap">
+              <div class="p-params">
+                <strong>Tham số riêng của hệ thống</strong>
+                {s.params.map((p) => (
+                  <label><span>{p.label}</span><input type="text" data-param-key={p.key} value={p.defaultVal} /></label>
+                ))}
+                <p class="hint">Thông tin chung (tên trường, cấp học, nền tảng…) lấy từ Bước 1.</p>
+                <button type="button" class="btn copy-btn">Sao chép câu lệnh tổng</button>
+              </div>
+              <pre class="p-preview" data-raw={prompt} data-notes={notes}>{prompt}</pre>
+            </div>
+          </details>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="card tips" aria-labelledby="tip-title">
+    <h2 id="tip-title">Lưu ý khi làm việc với tác tử AI</h2>
+    <ul>
+      <li><strong>Làm từng hệ thống một.</strong> Hoàn thành, nghiệm thu bản đầu tiên rồi mới mở rộng.</li>
+      <li><strong>Duyệt trước khi xây.</strong> Yêu cầu tác tử trình bày kiến trúc, sơ đồ dữ liệu và danh sách màn hình; chỉ đồng ý khi đã rõ phân quyền.</li>
+      <li><strong>Chỉ dùng dữ liệu mẫu ẩn danh.</strong> Dữ liệu thật chỉ nhập sau khi đã kiểm tra phân quyền và sao lưu.</li>
+      <li><strong>Phân công trách nhiệm rõ ràng.</strong> Mỗi hệ thống cần một người chịu trách nhiệm vận hành; xem <a href={u('/handbooks/raci')}>Sổ tay Ma trận RACI</a>.</li>
+      <li><strong>Khai báo dữ liệu.</strong> Mọi hệ thống mới đều được ghi vào Sổ đăng ký dữ liệu (<a href="#S15">S15</a>).</li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .sys-hero { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:1.4rem; align-items:start; margin-bottom:1.2rem; }
+  .sys-hero h1 { margin:.4rem 0 .5rem; }
+  .sys-steps { list-style:none; counter-reset:st; margin:0; padding:0; display:grid; gap:.55rem; }
+  .sys-steps li { counter-increment:st; position:relative; padding:.6rem .8rem .6rem 3rem; border:1px dashed var(--line); border-radius:10px; background:var(--paper-soft, #f8fafc); display:flex; flex-direction:column; gap:.1rem; }
+  .sys-steps li::before { content:counter(st); position:absolute; left:.8rem; top:50%; transform:translateY(-50%); width:1.7rem; height:1.7rem; border-radius:50%; background:var(--teal, #0d9488); color:#fff; display:grid; place-items:center; font-weight:700; }
+  .sys-steps span { font-size:.88rem; color:var(--muted, #475569); }
+
+  .sys-global h2 { margin-top:0; }
+  .g-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:.7rem 1rem; }
+  .g-grid label, .p-params label, .sys-filter label { display:flex; flex-direction:column; gap:.25rem; font-size:.86rem; font-weight:600; color:var(--ink); }
+  .g-grid .wide { grid-column:span 2; }
+  .g-grid input, .g-grid select, .p-params input, .sys-filter select { font:inherit; font-weight:400; padding:.45rem .6rem; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); min-width:0; }
+
+  .road { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1rem; margin:.6rem 0 1.4rem; }
+  .road-col { border:1px dashed var(--line); border-radius:12px; padding:.9rem 1rem; background:#fff; border-top:4px solid var(--teal, #0d9488); }
+  .road-col.w2 { border-top-color:#2563eb; }
+  .road-col.w3 { border-top-color:#d97706; }
+  .road-col h3 { margin:0 0 .25rem; font-size:1rem; color:var(--navy); }
+  .road-col p { margin:0 0 .5rem; font-size:.86rem; color:var(--muted, #475569); }
+  .road-col ul { margin:0; padding:0; list-style:none; display:grid; gap:.3rem; }
+  .road-col a { display:flex; align-items:center; gap:.45rem; font-size:.9rem; text-decoration:none; }
+  .road-col a:hover { text-decoration:underline; }
+  .dot, .domain-legend i { width:.65rem; height:.65rem; border-radius:50%; flex:0 0 auto; display:inline-block; }
+
+  .sys-filter { display:flex; flex-wrap:wrap; align-items:flex-end; gap:.7rem 1rem; }
+  .sys-filter label { flex:1 1 200px; }
+  .sys-filter #f-count { flex-basis:100%; margin:0; }
+  .domain-legend { display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; margin:.7rem 0 1rem; font-size:.86rem; }
+  .domain-legend span { display:inline-flex; align-items:center; gap:.4rem; }
+
+  .sys-list { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap:1rem; align-items:start; grid-auto-flow:dense; }
+  .sys-card { background:#fff; border:1px solid var(--line); border-left:5px solid var(--dc); border-radius:12px; padding:1rem 1.1rem; scroll-margin-top:90px; }
+  .sys-card:has(details[open]) { grid-column:1 / -1; }
+  .sys-head { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem; }
+  .sys-icon { width:48px; height:48px; border-radius:12px; display:grid; place-items:center; color:var(--dc); background:color-mix(in srgb, var(--dc) 12%, white); flex:0 0 auto; }
+  .sys-title { flex:1 1 220px; min-width:0; }
+  .sys-title small { color:var(--muted, #475569); font-size:.78rem; font-weight:600; letter-spacing:.02em; }
+  .sys-title h3 { margin:.1rem 0 0; font-size:1.08rem; color:var(--navy); }
+  .sys-tags { display:flex; flex-wrap:wrap; gap:.3rem; }
+  .tag { font-size:.75rem; padding:.15rem .5rem; border-radius:999px; border:1px dashed var(--line); background:var(--paper-soft, #f8fafc); white-space:nowrap; }
+
+  .sys-body { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:1rem; margin-top:.8rem; }
+  .purpose { margin:0 0 .45rem; font-weight:600; }
+  .mini { margin:0 0 .55rem; font-size:.88rem; }
+  .check-first { border:1px dashed #f59e0b; background:#fffbeb; border-radius:8px; padding:.5rem .7rem; font-size:.85rem; display:flex; flex-direction:column; gap:.15rem; }
+  .check-first strong { color:#92400e; }
+  .sys-feat strong { font-size:.88rem; color:var(--navy); }
+  .sys-feat ul { margin:.3rem 0 0; padding-left:1.1rem; font-size:.88rem; }
+  .sys-feat li { margin-bottom:.2rem; }
+
+  .sys-prompt { margin-top:.9rem; border-top:1px dashed var(--line); padding-top:.7rem; }
+  .sys-prompt summary { cursor:pointer; font-weight:700; color:var(--dc); list-style:none; display:inline-flex; align-items:center; gap:.4rem; padding:.4rem .8rem; border:1px solid currentColor; border-radius:8px; }
+  .sys-prompt summary::before { content:'▸'; transition:transform .15s; }
+  .sys-prompt[open] summary::before { transform:rotate(90deg); }
+  .prompt-wrap { display:grid; grid-template-columns:minmax(240px, 320px) minmax(0,1fr); gap:1rem; margin-top:.8rem; align-items:start; }
+  .p-params { display:flex; flex-direction:column; gap:.55rem; padding:.8rem; border:1px dashed var(--line); border-radius:10px; background:var(--paper-soft, #f8fafc); position:sticky; top:80px; }
+  .p-params .hint { margin:0; font-size:.8rem; }
+  .p-preview { margin:0; padding:.9rem 1rem; border:1px solid var(--line); border-radius:10px; background:#fbfdff; font-family:inherit; font-size:.86rem; line-height:1.6; white-space:pre-wrap; word-break:break-word; max-height:640px; overflow:auto; color:var(--ink); }
+  .tips ul { margin:.3rem 0 0; padding-left:1.1rem; columns:2 320px; column-gap:2rem; }
+  .tips li { margin-bottom:.4rem; break-inside:avoid; }
+
+  @media (max-width: 900px) {
+    .sys-hero, .road, .sys-body, .prompt-wrap { grid-template-columns:1fr; }
+    .p-params { position:static; }
+    .g-grid .wide { grid-column:auto; }
+  }
+</style>
+
+<script>
+  const LEVEL_TEXT: Record<string, string> = { MN: 'cấp Mầm non', TH: 'cấp Tiểu học', THCS: 'cấp THCS', THPT: 'cấp THPT', LC: 'trường liên cấp' };
+  const STORE = 'sys-global-v1';
+
+  function init() {
+    const level = document.getElementById('g-level') as HTMLSelectElement | null;
+    const tech = document.getElementById('g-tech') as HTMLSelectElement | null;
+    const globals = Array.from(document.querySelectorAll<HTMLInputElement>('input[data-global-key]'));
+    if (!level || !tech) return;
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
+      if (saved.level) level.value = saved.level;
+      if (saved.tech) tech.value = saved.tech;
+      globals.forEach((g) => { const v = saved[g.dataset.globalKey || '']; if (typeof v === 'string' && v) g.value = v; });
+    } catch { /* bỏ qua dữ liệu lưu lỗi */ }
+
+    const save = () => {
+      const o: Record<string, string> = { level: level.value, tech: tech.value };
+      globals.forEach((g) => { o[g.dataset.globalKey || ''] = g.value; });
+      try { localStorage.setItem(STORE, JSON.stringify(o)); } catch { /* bộ nhớ đầy hoặc bị chặn */ }
+    };
+
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.sys-card'));
+    const renderCard = (card: HTMLElement) => {
+      const pre = card.querySelector<HTMLElement>('.p-preview');
+      if (!pre) return;
+      let out = pre.dataset.raw || '';
+      const notes = JSON.parse(pre.dataset.notes || '{}');
+      card.querySelectorAll<HTMLInputElement>('input[data-param-key]').forEach((i) => {
+        out = out.split(`{{${i.dataset.paramKey}}}`).join(i.value.trim() || `[${i.dataset.paramKey}]`);
+      });
+      globals.forEach((g) => {
+        out = out.split(`{{${g.dataset.globalKey}}}`).join(g.value.trim() || `[${g.dataset.globalKey}]`);
+      });
+      out = out.split('{{cap_hoc}}').join(LEVEL_TEXT[level.value] || level.value)
+        .split('{{cong_nghe}}').join(tech.value)
+        .split('{{yeu_cau_cap_hoc}}').join(notes[level.value] || '');
+      pre.textContent = out;
+    };
+    const renderAll = () => { cards.forEach(renderCard); save(); };
+
+    [level, tech].forEach((el) => el.addEventListener('change', renderAll));
+    globals.forEach((g) => g.addEventListener('input', renderAll));
+    cards.forEach((card) => {
+      card.querySelectorAll<HTMLInputElement>('input[data-param-key]').forEach((i) => i.addEventListener('input', () => renderCard(card)));
+      const btn = card.querySelector<HTMLButtonElement>('.copy-btn');
+      btn?.addEventListener('click', async () => {
+        const text = card.querySelector('.p-preview')?.textContent || '';
+        const old = btn.textContent;
+        try { await navigator.clipboard.writeText(text); btn.textContent = 'Đã sao chép'; }
+        catch { btn.textContent = 'Hãy bôi đen văn bản và nhấn Ctrl+C'; }
+        setTimeout(() => { btn.textContent = old; }, 1800);
+      });
+    });
+    renderAll();
+
+    // Bộ lọc
+    const fd = document.getElementById('f-domain') as HTMLSelectElement;
+    const fl = document.getElementById('f-level') as HTMLSelectElement;
+    const fw = document.getElementById('f-wave') as HTMLSelectElement;
+    const count = document.getElementById('f-count');
+    const applyFilter = () => {
+      let n = 0;
+      cards.forEach((c) => {
+        const ok = (!fd.value || c.dataset.domain === fd.value)
+          && (!fl.value || (c.dataset.levels || '').split(' ').includes(fl.value))
+          && (!fw.value || c.dataset.wave === fw.value);
+        c.hidden = !ok;
+        if (ok) n++;
+      });
+      if (count) count.textContent = `Đang hiển thị ${n}/${cards.length} hệ thống.`;
+    };
+    [fd, fl, fw].forEach((el) => el.addEventListener('change', applyFilter));
+    document.getElementById('sys-filter')?.addEventListener('reset', () => setTimeout(applyFilter, 0));
+    applyFilter();
+
+    // Mở sẵn câu lệnh khi truy cập bằng liên kết #Sxx
+    const openFromHash = () => {
+      const el = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+      const d = el?.querySelector('details');
+      if (d) d.open = true;
+    };
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+  }
+  init();
+</script>

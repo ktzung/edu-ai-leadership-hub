@@ -5,6 +5,7 @@ import { u, lessonPath } from '../lib/url';
 import { isLabReady } from '../lib/labsReady';
 import { RACI_MATRICES, ADKAR_CASES, KOTTER_PLANS } from '../lib/handbooksData';
 import catalog49 from '../../content/apps/catalog49.json';
+import { SYSTEMS, DOMAINS } from '../lib/schoolSystems';
 
 /** Chỉ mục tìm kiếm tĩnh, sinh khi build. Không chứa dữ liệu người dùng. */
 export const GET: APIRoute = async () => {
@@ -56,6 +57,9 @@ export const GET: APIRoute = async () => {
   }
   for (const m of RACI_MATRICES) {
     docs.push({ id: m.id.toUpperCase(), type: 'resource', title: `Ma trận RACI: ${m.title}`, url: u('/handbooks/raci'), summary: `${m.domain} · ${m.legalRef}`, tags: ['RACI', 'sổ tay', m.domain], levels: [m.level], text: m.rows.map((r) => r.step).join(' ') + ' ' + m.note });
+  }
+  for (const s of SYSTEMS) {
+    docs.push({ id: s.id, type: 'resource', title: `Hệ thống số: ${s.name}`, url: u(`/systems#${s.id}`), summary: `${s.purpose} (${DOMAINS[s.domain].label}, giai đoạn ${s.wave})`, tags: ['hệ thống số', 'câu lệnh tổng', DOMAINS[s.domain].label], levels: [...s.levels], text: s.mvp.join(' ') + ' ' + s.goals.join(' ') });
   }
   docs.push({ id: 'SO-TAY-RACI', type: 'resource', title: 'Sổ tay Ma trận RACI toàn diện (4 cấp học)', url: u('/handbooks/raci'), summary: '16 ma trận RACI mẫu, 5 quy tắc kiểm định và khung 4 bước tự lập cho mọi quy trình nhà trường.', tags: ['RACI', 'phân công', 'sổ tay'], levels: ['MN', 'TH', 'THCS', 'THPT'], text: 'ma tran raci nguoi thuc hien chiu trach nhiem tham van thong bao' });
   docs.push({ id: 'SO-TAY-ADKAR', type: 'resource', title: 'Sổ tay Mô hình ADKAR (dùng độc lập cho cá nhân)', url: u('/handbooks/adkar'), summary: 'Phiếu chẩn đoán 5 bậc, 4 kịch bản đối thoại 1-1 và kế hoạch đồng hành 7 ngày cho 4 cấp học.', tags: ['ADKAR', 'dẫn dắt thay đổi', 'sổ tay'], levels: ['MN', 'TH', 'THCS', 'THPT'], text: ADKAR_CASES.map((c) => c.title + ' ' + c.context).join(' ') });

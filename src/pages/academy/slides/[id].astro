@@ -36,6 +36,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Slide Bài Giảng · Buổi {d.order}: {d.title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
     <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
     <style>
       * { box-sizing: border-box; }
@@ -45,7 +48,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         height: 100%;
         background: #0b1220;
         color: #f8fafc;
-        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
         overflow-x: hidden;
       }
       .deck-shell {
@@ -126,9 +129,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
         padding: 1.1rem 1.4rem;
       }
       .slide-frame {
-        width: min(94vw, 1240px);
-        min-height: min(70vh, 660px);
-        aspect-ratio: 16 / 9;
+        width: min(94vw, 1260px);
+        min-height: min(72vh, 690px);
         background: #ffffff;
         color: #0f172a;
         border-radius: 16px;
@@ -261,10 +263,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
       .c-theory .ped-num { background: #0f294a; }
       .ped-text {
         margin: 0;
-        font-size: clamp(.9rem, 1.12vw, 1.02rem);
+        font-size: clamp(.88rem, 1.05vw, .98rem);
         line-height: 1.55;
         color: #1e293b;
       }
+      .ped-bullets {
+        margin: 0;
+        padding-left: 1.15rem;
+        display: grid;
+        gap: .38rem;
+        font-size: clamp(.86rem, 1.02vw, .96rem);
+        line-height: 1.52;
+        color: #1e293b;
+      }
+      .ped-bullets li::marker { color: #0f766e; font-weight: 700; }
+      .c-example .ped-bullets li::marker { color: #d97706; }
+      .c-theory .ped-bullets li::marker { color: #0f294a; }
 
       /* Bullet list */
       .sl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
@@ -415,20 +429,26 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 )}
 
                 {kind === 'pedagogy' && sl.pedagogy && (
-                  <div style="display:flex; flex-direction:column; flex:1; justify-content:space-between">
+                  <div style="display:flex; flex-direction:column; flex:1; justify-content:space-between; gap:.65rem">
                     {sl.visual && <SlideVisual id={sl.visual} />}
                     <div class="ped-grid" style="margin-bottom:0">
                       <div class="ped-card c-concept">
-                        <div class="ped-tag"><span class="ped-num">1</span> Khái niệm</div>
-                        <p class="ped-text">{sl.pedagogy.concept}</p>
+                        <div class="ped-tag"><span class="ped-num">1</span> Khái niệm / Thuật ngữ</div>
+                        <ul class="ped-bullets">
+                          {sl.pedagogy.concept.split(' | ').map((pt) => <li>{pt}</li>)}
+                        </ul>
                       </div>
                       <div class="ped-card c-example">
-                        <div class="ped-tag"><span class="ped-num">2</span> Ví dụ tại trường</div>
-                        <p class="ped-text">{sl.pedagogy.example}</p>
+                        <div class="ped-tag"><span class="ped-num">2</span> Ví dụ thực tế tại trường</div>
+                        <ul class="ped-bullets">
+                          {sl.pedagogy.example.split(' | ').map((pt) => <li>{pt}</li>)}
+                        </ul>
                       </div>
                       <div class="ped-card c-theory">
-                        <div class="ped-tag"><span class="ped-num">3</span> Ý nghĩa &amp; Quy tắc</div>
-                        <p class="ped-text">{sl.pedagogy.theory}</p>
+                        <div class="ped-tag"><span class="ped-num">3</span> Ý nghĩa &amp; Cách áp dụng</div>
+                        <ul class="ped-bullets">
+                          {sl.pedagogy.theory.split(' | ').map((pt) => <li>{pt}</li>)}
+                        </ul>
                       </div>
                     </div>
                   </div>

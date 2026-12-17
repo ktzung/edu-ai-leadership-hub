@@ -1,0 +1,31 @@
+{
+  "id": "p-k25-nc",
+  "title": "Câu hỏi phân tích và nhận xét mẫu có lỗi cho biểu đồ khí hậu (Địa lý THCS)",
+  "problem": "GV cần câu hỏi phân tích biểu đồ nhiệt độ – lượng mưa và một nhận xét mẫu có lỗi cài sẵn để học sinh sửa, nhưng AI hay cộng sai, tự thêm số liệu trạm thật hoặc viết nhận xét không có số.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k25-nang-cao", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Địa lý THCS, hỗ trợ giáo viên soạn câu hỏi phân tích biểu đồ khí hậu. Bạn không viết bài thay học sinh và không chấm điểm.\nBối cảnh: lớp {{lop}}. Học sinh vẽ biểu đồ cột (lượng mưa, mm, trục trái) và đường (nhiệt độ, °C, trục phải) từ bảng số liệu sau của {{ten_tram}}: {{bang_so_lieu}}. Quy ước tháng mưa trong tổ: {{quy_uoc_thang_mua}}. Học sinh hay đọc nhầm trục và nhận xét không có số.\nNhiệm vụ: (a) tính nhiệt độ trung bình năm, biên độ nhiệt năm, tổng lượng mưa, các tháng mưa và lượng mưa mùa mưa, ghi đầy đủ phép tính; (b) viết 5 câu hỏi phân tích từ dễ đến khó có đáp án; (c) viết một nhận xét mẫu 4 câu, trong đó đúng 3 câu có lỗi điển hình (nhầm trục, nhầm tổng với mùa, sai quy ước) và 1 câu đúng, kèm đáp án sửa.\nRàng buộc: chỉ dùng số trong bảng đã cho, không thêm trạm, năm hay số liệu khác; mọi con số phải kèm đơn vị; nếu bảng thiếu tháng hoặc đơn vị, dừng lại và hỏi GV. Không gán mã yêu cầu cần đạt; không dùng tên học sinh thật.\nĐịnh dạng: (1) bảng chỉ số – phép tính – kết quả; (2) 5 câu hỏi đánh số kèm đáp án; (3) nhận xét mẫu có lỗi và bảng sửa lỗi; (4) 3 điều GV cần tự tính lại. Dòng đầu ghi 'BẢN NHÁP – GV tính lại trước khi dùng'.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "8", "required": true },
+    { "name": "ten_tram", "label": "Tên trạm và nguồn", "example": "Trạm Minh Họa (số liệu giả lập)", "required": true },
+    { "name": "bang_so_lieu", "label": "Bảng 12 tháng (nhiệt độ °C; lượng mưa mm)", "example": "T: 16,5 17,8 20,4 24,1 27,6 29,3 29,6 29,0 27,8 25,2 21,6 18,0; R: 20 28 45 90 190 240 290 320 260 130 50 22", "required": true, "multiline": true },
+    { "name": "quy_uoc_thang_mua", "label": "Quy ước tháng mưa", "example": "lượng mưa tháng từ 100 mm trở lên", "required": true }
+  ],
+  "sampleInput": "Lớp 8; Trạm Minh Họa (giả lập); bảng 12 tháng như ví dụ; tháng mưa từ 100 mm.",
+  "sampleOutput": "BẢN NHÁP – GV tính lại trước khi dùng\n(1) Trung bình năm = 286,9 : 12 ≈ 23,9 °C; biên độ = 29,6 − 16,5 = 13,1 °C; tổng mưa = 1685 mm; tháng mưa 5–10, cộng 1430 mm (≈ 85%).\n(2) Câu 1: Tháng nào mưa nhiều nhất? Đáp án: tháng 8, 320 mm (trục trái)...\n(3) Nhận xét mẫu: 'Nóng nhất tháng 8' (sai – tháng 7, 29,6 °C); 'Mùa mưa từ tháng 4' (sai – tháng 4 có 90 mm)...\n(4) Tính lại tổng 12 tháng; kiểm tháng 10 (130 mm) có trong mùa mưa.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tính lại bằng máy tính cầm tay: trung bình năm, biên độ, tổng mưa, lượng mưa mùa mưa",
+    "Kiểm tra AI không thêm trạm, năm hoặc số liệu ngoài bảng đã nhập",
+    "Kiểm tra nhận xét mẫu có đúng 3 câu sai, 1 câu đúng và đáp án sửa khớp bảng số"
+  ],
+  "safeguards": [
+    "Chỉ dùng số liệu giả lập ghi rõ, hoặc số liệu SGK/Atlat có tên trạm, giai đoạn, nguồn",
+    "Không để AI viết nhận xét cho học sinh chép; học sinh tự viết và tự sửa",
+    "Không dán bài làm có tên học sinh vào công cụ AI"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

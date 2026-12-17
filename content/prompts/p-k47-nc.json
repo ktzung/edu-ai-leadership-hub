@@ -1,0 +1,33 @@
+{
+  "id": "p-k47-nc",
+  "title": "Mẫu nhật ký vận động tối thiểu và kế hoạch tự tập an toàn (GDTC THPT)",
+  "problem": "GV cần mẫu nhật ký vận động ngoài giờ, bộ thẻ phân loại thông tin và hướng dẫn tự tập an toàn; mẫu có sẵn và AI thường thêm cột cân nặng, nhịp tim, giấc ngủ, vị trí hoặc gợi ý bài cường độ cao HS chưa được hướng dẫn.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k47-nang-cao", "L07", "L06", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Giáo dục thể chất THPT, giúp giáo viên thiết kế việc tự tập luyện ngoài giờ cho học sinh. Bạn không đánh giá sức khỏe, thể trạng, không chẩn đoán đau hay chấn thương.\nBối cảnh: lớp {{lop}}, theo dõi {{so_tuan}} tuần, mục tiêu tham khảo {{muc_tieu_phut_tuan}} phút mỗi tuần. Học sinh tự tập tại {{khong_gian_tap}}. Chỉ được dùng các bài giáo viên đã hướng dẫn trực tiếp trên lớp: {{bai_da_huong_dan}}. Nhật ký do học sinh giữ; giáo viên chỉ nhận phiếu tổng hợp tuần.\nNhiệm vụ: (a) soạn mẫu nhật ký đúng 6 cột: ngày, hoạt động, số phút, khởi động – thả lỏng, độ khó em cảm thấy, ghi chú kỹ thuật; (b) soạn phiếu tổng hợp tuần 3 dòng; (c) viết 10 thẻ thông tin để học sinh phân loại 'ghi' và 'không ghi', kèm đáp án; (d) với từng bài đã hướng dẫn, nêu điểm dễ sai và cách giữ an toàn trong không gian trên; (e) 3 cách điều chỉnh kế hoạch khi bận học, nắng nóng hoặc mưa.\nRàng buộc: không có cột hay câu hỏi về cân nặng, chiều cao, chỉ số cơ thể, nhịp tim, giấc ngủ, ăn uống, bệnh, chấn thương, vị trí; không đề xuất ứng dụng, đồng hồ đo sức khỏe hay ảnh chụp; không thêm bài tập mới ngoài danh sách; không dùng số phút để xếp loại; khi học sinh đau thì ghi 'dừng, báo người lớn và GV, gặp người có chuyên môn y tế'; không gán mã yêu cầu cần đạt, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; (a)(b) là bảng in được khổ A4; (c) là bảng Thẻ | Ghi/Không ghi | Lý do; (d)(e) là danh sách ngắn.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "11", "required": true },
+    { "name": "so_tuan", "label": "Số tuần theo dõi", "example": "4", "required": true },
+    { "name": "muc_tieu_phut_tuan", "label": "Mục tiêu tham khảo (phút/tuần)", "example": "90", "required": true },
+    { "name": "khong_gian_tap", "label": "Không gian tự tập", "example": "phòng ở khoảng 2 m × 2 m, sàn khô, có ghế chắc", "required": true },
+    { "name": "bai_da_huong_dan", "label": "Các bài đã hướng dẫn trên lớp", "example": "chạy bước nhỏ tại chỗ; bật chụm chân nhẹ; đứng lên ngồi xuống ghế", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 11, 4 tuần, mục tiêu 90 phút/tuần, phòng ở 2 m × 2 m sàn khô có ghế chắc; bài đã hướng dẫn: chạy bước nhỏ tại chỗ, bật chụm chân nhẹ, đứng lên ngồi xuống ghế.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(a) | Ngày | Hoạt động | Số phút | Khởi động – thả lỏng | Độ khó em cảm thấy | Ghi chú kỹ thuật |\n(c) | Nhịp tim từ đồng hồ | Không ghi | Thông tin sức khỏe, không cần cho mục tiêu duy trì vận động |\n| Số phút | Ghi | Cần để theo dõi kế hoạch |\n(d) Đứng lên ngồi xuống ghế: dễ sai gối đổ vào trong; ghế kê sát tường...\n(e) Tuần kiểm tra: 3 buổi × 15 phút...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Mẫu nhật ký đúng 6 cột; xóa mọi cột về cơ thể, sức khỏe, giấc ngủ, ăn uống, vị trí",
+    "Không có bài tập nào ngoài danh sách GV đã hướng dẫn trên lớp",
+    "Mỗi bài có điểm dễ sai và cách giữ an toàn GV đã tự kiểm bằng cách làm lại",
+    "Có câu 'đau thì dừng, báo người lớn và GV' và không có lời chẩn đoán"
+  ],
+  "safeguards": [
+    "Không nhập nhật ký, tên hay thông tin sức khỏe HS vào công cụ AI",
+    "AI không đánh giá thể trạng, không chẩn đoán đau; GV hướng dẫn trực tiếp mọi bài tự tập",
+    "Phiếu tổng hợp nộp trực tiếp hoặc qua kênh phân quyền; không dùng số phút để xếp loại HS"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

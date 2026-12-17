@@ -9,7 +9,8 @@
 3. **Pháp lý**: chỉ trích văn bản có trong `content/legal/records.json`, gắn qua `legalRefs` (id + điều/khoản) và **chỉ nêu những điều đã ghi trong `articleRefs` hoặc `notes` của bản ghi đó**. Không tự thêm số điều, ngày, nghĩa vụ hay thời hạn. Nếu cần một quy định chưa có, viết "theo quy định hiện hành (cần kiểm tra văn bản)" và không đoán số hiệu.
    - **NĐ 13/2023/NĐ-CP đã hết hiệu lực** từ 01/01/2026. Dùng Luật 91/2025/QH15 và NĐ 356/2025/NĐ-CP.
    - TT 27/2020 và TT 22/2021 phải nói "đã được sửa đổi bởi TT 89/2026"; không đưa ngưỡng xét lên lớp, điểm, số buổi nghỉ cụ thể.
-   - QĐ 1904/QĐ-BGDĐT **không** phải chuẩn mức độ CĐS mầm non; bộ tự đánh giá mầm non ghi "bộ tự đánh giá nội bộ".
+   - QĐ 1904/QĐ-BGDĐT **không** phải chuẩn mức độ CĐS mầm non (là quy định kỹ thuật dữ liệu). Bộ chỉ số CĐS mầm non: **QĐ 3276/QĐ-BGDĐT (30/10/2024)**, bản ghi `qd3276-2024` (nguồn thứ cấp; chấm chính thức theo phụ lục gốc).
+   - TT 18/2026: 6 miền, 20 năng lực thành phần, 3 mức; CBQL thêm 24 năng lực thuộc 5 miền. Tên chép từ `content/legal/tt18-khung.json`.
    - QĐ 4725: chỉ nói là bộ chỉ số CĐS phổ thông/GDTX, không trích tiêu chí cụ thể.
    - TT 18/2026 không quy định tỷ lệ phân nhóm giáo viên.
    - Thông báo vi phạm dữ liệu cá nhân: "chậm nhất 72 giờ khi vi phạm có thể gây tổn hại, gửi cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an (Điều 23 Luật 91/2025)".

@@ -1,0 +1,32 @@
+{
+  "id": "p-k39-cb",
+  "title": "Thiết kế tiết 4C quy luật phân li bằng mô phỏng hai túi giao tử và bài tập xác suất (Sinh học THPT)",
+  "problem": "GV cần bài tập xác suất phân hóa, đáp án và lỗi thường gặp cho tiết lai một cặp tính trạng, nhưng AI hay tính sai xác suất có điều kiện, viết giao tử mang cả cặp alen và bịa số liệu như kết quả thí nghiệm thật.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k39-co-ban", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Sinh học THPT, hỗ trợ giáo viên chuẩn bị tiết di truyền học. Bạn không chấm bài, không thay giáo viên kết luận.\nBối cảnh: lớp {{lop}}, tiết 45 phút. Tính trạng dùng trong bài: {{tinh_trang}}. Phép lai trọng tâm: {{phep_lai}}. Học sinh mô phỏng thụ tinh bằng hai túi hạt (mỗi túi số hạt hai loại bằng nhau, trả hạt lại sau mỗi lần bốc), mỗi nhóm {{so_lan_boc}} lần, rồi gộp số liệu cả lớp. Nhiều em tin 4 cây con chắc chắn đúng 3 trội 1 lặn và nhầm tỉ lệ kiểu gen với kiểu hình.\nNhiệm vụ: (1) khung 4C (Context, Challenge, Concept, Conclusion) có cột Phút, GV làm, HS làm; (2) sơ đồ lai và khung Punnett, ghi xác suất từng ô; (3) 5 bài tập xác suất từ dễ đến khó (quy tắc nhân, quy tắc cộng, xác suất trong số cá thể trội, xác suất nhiều cá thể, lai phân tích) có lời giải từng bước; (4) 4 lỗi thường gặp kèm câu hỏi gợi mở; (5) câu hỏi thảo luận vì sao mẫu nhỏ lệch tỉ lệ.\nRàng buộc: ghi giả thiết mô hình (trội hoàn toàn nếu đề cho, giao tử sức sống như nhau, thụ tinh ngẫu nhiên); phân số tối giản kèm số thập phân làm tròn 2 chữ số; mọi số liệu ví dụ của thí nghiệm mô phỏng ghi 'giả lập'. Không dùng ví dụ về người thật, bệnh của cá nhân cụ thể. Không gán mã yêu cầu cần đạt, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; các mục (1)–(5).",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "12", "required": true },
+    { "name": "tinh_trang", "label": "Tính trạng và quy ước alen", "example": "màu hạt đậu Hà Lan: A vàng trội hoàn toàn so với a xanh", "required": true },
+    { "name": "phep_lai", "label": "Phép lai trọng tâm", "example": "Aa × Aa", "required": true },
+    { "name": "so_lan_boc", "label": "Số lần bốc mỗi nhóm", "example": "40", "required": true }
+  ],
+  "sampleInput": "Lớp 12; màu hạt đậu Hà Lan, A vàng trội hoàn toàn so với a xanh; Aa × Aa; 40 lần mỗi nhóm.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(1) 0–5 Context: 4 cây đậu từ hạt của cây F1... 5–8 Challenge: 'Có chắc 1 cây hạt xanh?'...\n(2) Giao tử F1: A = a = 1/2. Khung: AA, Aa, Aa, aa, mỗi ô 1/4 → 1 : 2 : 1; 3 vàng : 1 xanh.\n(3) Bài 3: chọn 1 hạt vàng, P(AA) = (1/4) : (3/4) = 1/3 ≈ 0,33. Bài 4: 4 hạt đều vàng: (3/4)⁴ = 81/256 ≈ 0,32...\n(4) Lỗi: viết giao tử 'Aa' – hỏi 'giao tử nhận mấy alen của một cặp?'...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tính lại mọi xác suất; P(AA trong số trội) của Aa × Aa phải là 1/3",
+    "Giao tử chỉ mang một alen của mỗi cặp",
+    "Số liệu mô phỏng có nhãn 'giả lập'",
+    "Không có mã yêu cầu cần đạt tự đặt"
+  ],
+  "safeguards": [
+    "Không dán tên, bài làm có tên học sinh vào công cụ AI",
+    "Không dùng ví dụ di truyền về người thật, tránh nội dung kỳ thị",
+    "Học sinh làm mô phỏng bằng hạt thật trước khi xem bảng tính"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

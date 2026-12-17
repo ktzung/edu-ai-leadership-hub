@@ -1,0 +1,32 @@
+{
+  "id": "p-k40-nc",
+  "title": "Câu hỏi bối cảnh và đối chiếu khớp – vênh cho hai tư liệu lịch sử (Lịch sử THPT)",
+  "problem": "GV muốn có câu hỏi gợi mở để học sinh phân tích tác giả, thời gian, mục đích của hai tư liệu và viết kết luận có mức chắc chắn, nhưng AI dễ thêm chi tiết ngoài văn bản, gán tư liệu cho người thật hoặc tự kết luận tư liệu nào đúng.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k40-nang-cao", "L14", "b7"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Lịch sử THPT, giúp giáo viên soạn câu hỏi phân tích sử liệu. Bạn chỉ làm việc với văn bản giáo viên dán vào, không bổ sung kiến thức lịch sử.\nBối cảnh: lớp {{lop}}. Câu hỏi lịch sử của tiết: {{cau_hoi_lich_su}}. Tư liệu A (nguyên văn, kèm dòng xuất xứ): {{tu_lieu_a}}. Tư liệu B (nguyên văn, kèm dòng xuất xứ): {{tu_lieu_b}}. Nếu dòng xuất xứ ghi 'tư liệu hư cấu', giữ nguyên nhãn đó trong mọi câu.\nNhiệm vụ: (a) với mỗi tư liệu, viết 5 câu hỏi bối cảnh: ai viết, khi nào và cách sự kiện bao lâu, viết cho ai, để làm gì, lợi ích gì gắn với nội dung; ghi gợi ý trả lời lấy đúng chữ trong dòng xuất xứ; (b) lập bảng điểm khớp và điểm vênh, mỗi điểm dẫn số câu của tư liệu; (c) phân loại từng câu của hai tư liệu thành sự kiện, diễn giải hoặc giả thuyết, kèm dấu hiệu; (d) gợi ý một dạng nguồn thứ ba có thể dùng để đối chứng, không bịa nội dung của nguồn đó; (e) một kết luận mẫu chia ba mức: chắc chắn, có khả năng, chưa đủ căn cứ.\nRàng buộc: không thêm sự kiện, tên người, ngày, số liệu, trích dẫn hay chi tiết không có trong hai văn bản; không gán tư liệu cho tác giả có thật; không kết luận một tư liệu đúng hay sai toàn bộ, chỉ nói đáng tin cho câu hỏi nào; nếu thiếu dòng xuất xứ, ghi 'GV kiểm tra nguồn trong SGK'. Không dùng tên học sinh thật; không gán mã yêu cầu cần đạt, nếu nhắc ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Không chấm điểm.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; các mục (a)–(e) có tiêu đề; bảng cho mục (b).",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "10", "required": true },
+    { "name": "cau_hoi_lich_su", "label": "Câu hỏi lịch sử của tiết", "example": "Năm 1931 việc dời chợ làng Minh Họa được đón nhận thế nào?", "required": true },
+    { "name": "tu_lieu_a", "label": "Tư liệu A (nguyên văn, xuất xứ)", "example": "Tư liệu hư cấu. Đơn của 12 người buôn bán ở bến chợ gửi hội đồng làng Minh Họa, 3/1931: (1) Chúng tôi buôn bán ở bến chợ đã nhiều năm. (2) Nay nghe tin làng định dời chợ lên bãi đất đầu làng... (5) Xin làng xét lại.", "required": true, "multiline": true },
+    { "name": "tu_lieu_b", "label": "Tư liệu B (nguyên văn, xuất xứ)", "example": "Tư liệu hư cấu. Lược sử làng Minh Họa, ban biên soạn của làng, in 2005: (1) Năm 1931, theo quyết định của hội đồng làng, chợ được dời lên bãi đất đầu làng cao ráo. (2) Dân làng đồng lòng ủng hộ. (3) Từ đó chợ ngày càng đông vui.", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 10; câu hỏi về việc dời chợ năm 1931; tư liệu A là lá đơn 3/1931, tư liệu B là lược sử in 2005, cả hai ghi 'tư liệu hư cấu'.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(a) Tư liệu A – Ai viết? Gợi ý: 12 người buôn bán ở bến chợ (theo dòng xuất xứ). Cách sự kiện bao lâu? Gợi ý: viết trước khi dời chợ, cùng năm 1931...\n(b) | Khớp | A(2) – B(1): dời lên bãi đất đầu làng | ... | Vênh | A(5) xin xét lại – B(2) đồng lòng ủng hộ |\n(c) B(2): diễn giải – khái quát thái độ của cả làng, không dẫn nguồn...\n(d) Nguồn thứ ba có thể tìm: biên bản họp hội đồng làng, sổ sách chợ (GV kiểm tra có tồn tại không)...\n(e) Chắc chắn: có kế hoạch dời chợ năm 1931 và có người phản đối. Chưa đủ căn cứ: cả làng nghĩ gì...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đối chiếu từng gợi ý với nguyên văn hai tư liệu; gạch mọi chi tiết không có trong văn bản",
+    "Kiểm tra AI không kết luận tư liệu đúng/sai toàn bộ",
+    "Kiểm tra nhãn 'tư liệu hư cấu' được giữ nguyên",
+    "Kiểm tra mục (d) không bịa nội dung của nguồn thứ ba"
+  ],
+  "safeguards": [
+    "Chỉ dán tư liệu tự viết hoặc tư liệu SGK chép đúng nguyên văn, có trang",
+    "Không dán bài làm có tên học sinh vào công cụ AI",
+    "AI không chấm bài; GV đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

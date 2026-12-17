@@ -94,7 +94,9 @@ const lessons = defineCollection({
   loader: glob({ pattern: '**/*.md', base: 'content/lessons' }),
   schema: z.object({
     id: z.string(),
-    kind: z.enum(['session', 'playbook', 'tool', 'kit', 'leadership']),
+    kind: z.enum(['session', 'playbook', 'tool', 'kit', 'leadership', 'case', 'bridge']),
+    // V3: gắn module (m1, m2, m3, workshop) cho bài tình huống theo cấp, cầu nối và (tùy chọn) bài khác
+    moduleIds: z.array(z.enum(['m1', 'm2', 'm3', 'workshop'])).default([]),
     code: z.string().optional(),
     title: z.string(),
     summary: z.string().min(40),
@@ -236,4 +238,176 @@ const glossary = defineCollection({
   schema: z.object({ id: z.string(), term: z.string(), en: z.string().optional(), definition: z.string().min(20), example: z.string().optional() }),
 });
 
-export const collections = { legal, sessions, lessons, prompts, skills, labs, resources, catalog, tasks, glossary };
+// V3 – Curriculum manifest ------------------------------------------------------------------------------
+export const MODULE_IDS = ['m1', 'm2', 'm3', 'workshop'] as const;
+export const LEVEL_SLUGS = ['mn', 'th', 'thcs', 'thpt'] as const;
+const moduleId = z.enum(MODULE_IDS);
+const levelSlug = z.enum(LEVEL_SLUGS);
+const sessionIdEnum = z.enum(['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8']);
+
+const modules = defineCollection({
+  loader: file('content/curriculum/modules.json'),
+  schema: z.object({
+    id: moduleId,
+    order: z.number().int(),
+    code: z.string(),
+    title: z.string(),
+    officialLabel: z.string(),
+    note: z.string().optional(),
+    sourceRef: z.string(),
+    sessionIds: z.array(sessionIdEnum).min(1),
+    productIds: z.array(z.string()),
+    objectives: z.array(z.string()).min(2),
+    competencies: z.object({ knowledge: z.array(z.string()), skills: z.array(z.string()), leadership: z.array(z.string()) }),
+    prerequisites: z.array(z.string()),
+  }),
+});
+
+const agendaBlockV3 = z.object({
+  id: z.string(),
+  kind: z.enum(['diagnostic', 'bridge', 'concept', 'demo', 'discussion', 'practice', 'assessment', 'transfer', 'break']),
+  minutes: z.number().int().positive(),
+  title: z.string(),
+  lessonIds: z.array(z.string()).default([]),
+  labIds: z.array(z.string()).default([]),
+  promptIds: z.array(z.string()).default([]),
+  resourceIds: z.array(z.string()).default([]),
+  activity: z.string().default(''),
+  script: z.string().default(''),
+  evidence: z.array(z.string()).default([]),
+  deckSlideIds: z.array(z.string()).default([]),
+});
+
+const bundles = defineCollection({
+  loader: glob({ pattern: '*.json', base: 'content/curriculum/bundles' }),
+  schema: z.object({
+    id: z.string().regex(/^(mn|th|thcs|thpt)--(m1|m2|m3|workshop)--(full|condensed)-v\d+$/),
+    level: levelSlug,
+    moduleId,
+    profile: z.enum(['original-4days', 'modular', 'custom-assignment']),
+    scope: z.enum(['full', 'condensed']),
+    sourceSessionIds: z.array(sessionIdEnum).min(1),
+    title: z.string(),
+    summary: z.string(),
+    bridgeMinutes: z.number().int().nonnegative().default(0),
+    slots: z.array(z.object({ id: z.string(), label: z.string(), durationMinutes: z.number().int().positive(), blocks: z.array(agendaBlockV3).min(1) })).default([]),
+    linkedProducts: z.array(z.object({ productId: z.string(), scope: z.enum(['mini', 'full']), label: z.string() })).default([]),
+    coverage: z.array(z.object({ originalSessionId: sessionIdEnum, state: z.enum(['covered', 'partial', 'self-study', 'not-covered']), lessonIds: z.array(z.string()).default([]), reason: z.string().optional() })).default([]),
+    caseLessonId: z.string().optional(),
+    deckId: z.string().optional(),
+    version: z.string(),
+    updatedAt: isoDate,
+    reviewStatus: z.enum(REVIEW),
+  }),
+});
+
+const deckSlide = z.object({
+  id: z.string(),
+  section: z.string(),
+  title: z.string().max(110),
+  layout: z.enum(['title', 'diagram', 'compare', 'steps', 'data', 'quote', 'lab', 'recap', 'question']),
+  svg: z.string().optional(),
+  points: z.array(z.string().max(120)).max(4).default([]),
+  notes: z.string().min(60),
+  sources: z.array(z.string()).default([]),
+  labId: z.string().optional(),
+  lessonId: z.string().optional(),
+  minutes: z.number().nonnegative().optional(),
+  demoLabel: z.boolean().default(false),
+});
+
+const decks = defineCollection({
+  loader: glob({ pattern: '*.json', base: 'content/curriculum/decks' }),
+  schema: z.object({
+    id: z.string(),
+    bundleId: z.string(),
+    title: z.string(),
+    level: levelSlug,
+    moduleId,
+    version: z.string(),
+    updatedAt: isoDate,
+    reviewStatus: z.enum(REVIEW),
+    slides: z.array(deckSlide).min(4),
+  }),
+});
+
+const assignments = defineCollection({
+  loader: file('content/curriculum/assignments.json'),
+  schema: z.object({
+    id: z.string(),
+    classDisplayName: z.string(),
+    level: levelSlug,
+    moduleId,
+    bundleId: z.string(),
+    date: isoDate.optional(),
+    timeSlotIds: z.array(z.string()).min(1),
+    location: z.string().optional(),
+    moduleTitleAsAssigned: z.string().optional(),
+    notes: z.string().optional(),
+    source: z.string(),
+  }),
+});
+
+// Kho sản phẩm mẫu đầu ra theo cấp học ---------------------------------------------------------
+// content/samples/<lessonId>/<mn|th|thcs|thpt>.md: một sản phẩm hoàn chỉnh (dữ liệu hư cấu) cho một bài, một cấp học.
+const samples = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: 'content/samples' }),
+  schema: z.object({
+    id: z.string().regex(/^smp-[a-z0-9-]+--(mn|th|thcs|thpt)$/),
+    lessonId: z.string(),
+    level,
+    title: z.string().min(10),
+    productType: z.string(),
+    summary: z.string().min(40),
+    sessionIds: z.array(z.string().regex(/^b[1-8]$/)).default([]),
+    portfolioId: z.enum(['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7']).optional(),
+    aiLevel: z.number().int().min(0).max(5).default(0), // 0 = làm không dùng AI
+    school: z.string(),
+    roles: z.array(role).min(1),
+    legalRefs: z.array(legalRef).default([]),
+    reviewChecklist: z.array(z.string().min(10)).min(4),
+    commonMistakes: z.array(z.string().min(10)).min(2),
+    authorship: z.string().min(20),
+    updatedAt: isoDate,
+    reviewStatus: z.enum(REVIEW),
+  }),
+});
+// Bài tập 5 mức độ sử dụng AI theo từng buổi -----------------------------------------------------
+const practiceParam = z.object({ key: z.string().regex(/^[a-z_]+$/), label: z.string(), defaultVal: z.string() });
+const practiceVariant = z.object({ context: z.string().min(40), params: z.record(z.string(), z.string()).default({}) });
+const practice = defineCollection({
+  loader: glob({ pattern: '*.json', base: 'content/practice' }),
+  schema: z.object({
+    sessionId: z.string().regex(/^b[1-8]$/),
+    thread: z.string().min(20), // sợi chỉ nội dung nối 5 mức
+    levels: z
+      .array(
+        z.object({
+          level: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]),
+          title: z.string().min(10),
+          linked: z.object({
+            slides: z.string(),
+            content: z.string().min(10),
+            labIds: z.array(z.string()).default([]),
+            promptIds: z.array(z.string()).default([]),
+            skillIds: z.array(z.string()).default([]),
+            portfolioId: z.enum(['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7']).optional(),
+            tt18: z.array(z.string().regex(/^[1-6]\.[1-4]$/)).default([]),
+          }),
+          task: z.string().min(40),
+          steps: z.array(z.string().min(10)).min(3),
+          params: z.array(practiceParam).min(1),
+          templateTitle: z.string(),
+          templateBody: z.string().min(80),
+          verify: z.string().min(30),
+          output: z.string().min(20), // sản phẩm nộp, gắn sản phẩm của buổi
+          variants: z.object({ MN: practiceVariant, TH: practiceVariant, THCS: practiceVariant, THPT: practiceVariant }),
+        }),
+      )
+      .length(5),
+    legalRefs: z.array(legalRef).default([]),
+    updatedAt: isoDate,
+  }),
+});
+
+export const collections = { legal, sessions, lessons, prompts, skills, labs, resources, catalog, tasks, glossary, modules, bundles, decks, assignments, samples, practice };

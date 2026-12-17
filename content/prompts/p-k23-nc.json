@@ -1,0 +1,31 @@
+{
+  "id": "p-k23-nc",
+  "title": "Dựng lưới thức ăn và kịch bản 'một loài giảm' cho tiết hệ sinh thái (KHTN 8)",
+  "problem": "GV muốn đổi lưới thức ăn sang hệ sinh thái gần học sinh và có thêm kịch bản dự đoán tác động, nhưng AI có thể ghép quan hệ thức ăn sai sinh học, vẽ ngược mũi tên hoặc đưa dự đoán chắc chắn một chiều.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k23-nang-cao", "L14", "b7"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Khoa học tự nhiên lớp 8 (Sinh vật và môi trường), hỗ trợ giáo viên soạn học liệu. Bạn không thay giáo viên kiểm chứng kiến thức.\nBối cảnh: lớp {{lop}}. Lớp đã học chuỗi thức ăn thẳng trên Lab L14 (Cỏ → Châu chấu → Ếch → Rắn → Đại bàng). GV muốn dựng lưới thức ăn đơn giản cho hệ sinh thái {{he_sinh_thai}} với các loài: {{danh_sach_loai}}.\nNhiệm vụ: (a) liệt kê quan hệ thức ăn giữa các loài dưới dạng 'A → B' (B ăn A), chỉ giữ quan hệ phổ biến, chắc chắn; đánh dấu [CẦN KIỂM] với quan hệ không chắc; (b) viết 3 chuỗi thức ăn dài nhất; (c) chỉ ra loài ở nhiều bậc dinh dưỡng; (d) vị trí và vai trò sinh vật phân giải; (e) 2 kịch bản 'một loài giảm mạnh' kèm dự đoán ít nhất 2 tác động, mỗi tác động nêu mũi tên được lần theo; (f) 3 câu trắc nghiệm có đáp án và giải thích.\nRàng buộc: mũi tên luôn đi từ thức ăn đến sinh vật ăn nó; dự đoán dùng từ 'có thể' và nêu điều kiện; không gán nhãn 'loài có hại/có ích' cố định; ghi rõ đây là mô hình đơn giản hóa; nếu hệ sinh thái là tưởng tượng, ghi rõ. Năng lượng giảm qua các bậc chỉ nêu 'một phần nhỏ, thường nêu gần đúng khoảng 10%'. Không dùng tên học sinh thật, không gán mã yêu cầu cần đạt; nếu nhắc, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; các mục (a)–(f); cuối cùng là danh sách quan hệ GV cần kiểm trong SGK.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "8", "required": true },
+    { "name": "he_sinh_thai", "label": "Hệ sinh thái", "example": "ao cá tưởng tượng ở xã Minh Họa", "required": true },
+    { "name": "danh_sach_loai", "label": "Danh sách loài", "example": "tảo, bèo, tôm, cá rô, cò, vi khuẩn phân giải", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 8; ao cá tưởng tượng; tảo, bèo, tôm, cá rô, cò, vi khuẩn phân giải.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(a) Tảo → Tôm; Tảo → Cá rô; Tôm → Cá rô; Cá rô → Cò; Tôm → Cò; Bèo → Cá rô [CẦN KIỂM]...\n(b) Tảo → Tôm → Cá rô → Cò...\n(c) Cá rô: bậc 1 khi ăn tảo, bậc 2 khi ăn tôm...\n(d) Vi khuẩn phân giải xác, chất thải của mọi loài thành chất khoáng...\n(e) Cò giảm mạnh: cá rô có thể tăng, tôm có thể giảm vì bị ăn nhiều hơn...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Kiểm từng quan hệ 'A → B' trong SGK hoặc tài liệu tin cậy; bỏ mọi quan hệ [CẦN KIỂM] chưa xác nhận",
+    "Kiểm chiều mũi tên: từ thức ăn đến sinh vật ăn nó",
+    "Kiểm dự đoán có từ 'có thể' và lần theo mũi tên, không khẳng định chắc chắn",
+    "Kiểm ghi chú mô hình đơn giản hóa và địa danh tưởng tượng"
+  ],
+  "safeguards": [
+    "Không dán tên hay bài làm có tên học sinh vào công cụ AI",
+    "Không đưa con số sinh thái cụ thể của địa phương thật khi chưa có nguồn",
+    "AI không chấm bài; GV đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

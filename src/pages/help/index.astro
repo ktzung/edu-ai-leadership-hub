@@ -2,41 +2,37 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { u } from '../../lib/url';
 ---
-<BaseLayout title="Trợ giúp" breadcrumb={[{ label: 'Trợ giúp' }]}>
-  <h1>Trợ giúp</h1>
+<BaseLayout title="Hướng dẫn sử dụng" breadcrumb={[{ label: 'Hướng dẫn sử dụng' }]}>
+  <h1>Hướng dẫn sử dụng Cổng bồi dưỡng</h1>
 
-  <h2 id="start">Bắt đầu</h2>
+  <h2 id="start">1. Bắt đầu nhanh cho Học viên</h2>
   <ol>
-    <li>Ở <a href={u('/')}>trang chủ</a>, chọn cấp học, vai trò và việc muốn giải quyết (hoặc bỏ qua).</li>
-    <li>Mở bài được gợi ý. Mỗi bài có 10 phần, từ <em>Vấn đề thực</em> đến <em>Đánh giá</em>; mục lục ở cột trái.</li>
-    <li>Làm lab ngay trên trình duyệt, đánh dấu đã học, lưu minh chứng vào <a href={u('/portfolio')}>Portfolio</a>.</li>
+    <li>Tại <a href={u('/')}>Trang chủ</a>, chọn đúng <strong>Cấp học</strong> của bạn (Mầm non, Tiểu học, THCS hoặc THPT) để hệ thống tự lọc nội dung phù hợp trên toàn bộ lộ trình 8 buổi.</li>
+    <li>Mở từng buổi học trong mục <a href={u('/academy')}>8 buổi học</a> để hoàn thành khảo sát nhanh đầu buổi, thực hành 5 mức độ sử dụng AI với tham số của trường mình và mở các bài thực hành tương tác.</li>
+    <li>Hoàn thiện các bài thực hành tại <a href={u('/lab')}>Phòng thực hành số &amp; AI</a>, đánh dấu đã học và lưu minh chứng vào <a href={u('/portfolio')}>Hồ sơ sản phẩm (P1–P7)</a>.</li>
   </ol>
 
-  <h2 id="privacy">Quyền riêng tư và an toàn</h2>
-  <p>Năm nguyên tắc vận hành của Hub:</p>
+  <h2 id="privacy">2. Nguyên tắc bảo mật và an toàn thông tin</h2>
+  <p>Năm nguyên tắc sử dụng trí tuệ nhân tạo an toàn tại nhà trường:</p>
   <ol>
-    <li><strong>Dữ liệu tối thiểu, đúng mục đích.</strong> Mọi ví dụ, lab và tài nguyên dùng dữ liệu hư cấu (Trường Minh Họa, mã HS_DEMO).</li>
-    <li><strong>Kiểm chứng và có nguồn.</strong> Trích dẫn pháp lý ghi mức kiểm, ngày kiểm và trạng thái duyệt.</li>
-    <li><strong>Con người duyệt.</strong> AI không chấm, xếp loại chính thức, quyết định tuyển sinh, thi đua, kỷ luật, chẩn đoán, phê duyệt văn bản hay giao dịch.</li>
-    <li><strong>Minh bạch và công bằng.</strong> Mọi tỷ lệ ghi mẫu số; dữ liệu thiếu không bị coi là 0; không xếp hạng cá nhân công khai.</li>
-    <li><strong>Bảo mật và trách nhiệm.</strong> Không lưu khóa API, mật khẩu hay dữ liệu cá nhân trong Hub.</li>
+    <li><strong>Dữ liệu tối thiểu, đúng mục đích:</strong> Toàn bộ ví dụ và bài thực hành sử dụng dữ liệu mẫu ẩn danh (<em>Trường Minh Họa</em>, mã <code>HS_DEMO</code>).</li>
+    <li><strong>Kiểm chứng và có căn cứ:</strong> Các nội dung pháp lý luôn ghi rõ số hiệu văn bản và ngày hiệu lực để đối chiếu.</li>
+    <li><strong>Con người kiểm duyệt cuối cùng:</strong> AI chỉ hỗ trợ soạn thảo, phân tích và gợi ý; không tự ý chấm điểm, xếp loại chính thức hay phê duyệt văn bản.</li>
+    <li><strong>Minh bạch và công bằng:</strong> Mọi tỷ lệ thống kê đều ghi rõ mẫu số; dữ liệu còn thiếu được ghi nhận riêng, không quy về 0.</li>
+    <li><strong>Không chia sẻ dữ liệu định danh:</strong> Tuyệt đối không đưa hồ sơ cá nhân, số điện thoại, CCCD, ảnh/giọng nói trẻ em hay bảng điểm gắn tên thật lên công cụ AI công cộng.</li>
   </ol>
-  <p>Hub không có máy chủ thu dữ liệu. Tiến độ, ghi chú, minh chứng và dữ liệu lab lưu trong <code>localStorage</code> của trình duyệt. Bạn có thể xuất, nhập hoặc xóa toàn bộ ở <a href={u('/portfolio')}>Portfolio</a>. Trên máy dùng chung, xóa dữ liệu sau khi dùng.</p>
-  <p>Mã như HS01 chưa chắc đã ẩn danh nếu còn liên kết ngược được với hồ sơ. Không tải hồ sơ định danh, ảnh hoặc giọng nói của trẻ, dữ liệu sức khỏe, bảng điểm gắn cá nhân hay tài liệu nội bộ lên công cụ AI công cộng.</p>
+  <p>Tiến độ học tập, ghi chú và kết quả khảo sát được lưu trực tiếp trên trình duyệt của bạn (không gửi lên máy chủ bên ngoài). Bạn có thể sao lưu, khôi phục hoặc xóa toàn bộ dữ liệu thực hành tại mục <a href={u('/portfolio')}>Hồ sơ sản phẩm</a>. Nếu dùng máy tính công cộng, hãy xóa dữ liệu sau khi kết thúc buổi học.</p>
 
-  <h2 id="offline">Chế độ ngoại tuyến</h2>
-  <p>Sau khi tải trang, các bài học và lab chạy không cần mạng. Hub không gọi dịch vụ AI nào. Tính năng cần mạng duy nhất là mở liên kết văn bản gốc trên cổng chính thức. Để dùng hoàn toàn không mạng, giảng viên có thể sao chép thư mục build (<code>dist/</code>) vào máy và mở bằng một máy chủ tĩnh cục bộ.</p>
+  <h2 id="print">3. In tài liệu và sử dụng trên điện thoại</h2>
+  <p>Mỗi bài học đều có nút <em>In bài (A4)</em> tự động ẩn thanh điều hướng và giữ gọn bảng biểu. Giao diện hỗ trợ đầy đủ trên điện thoại, có nút tăng/giảm cỡ chữ (<strong>A− / A+</strong>) và chế độ <strong>Nền tối</strong> ở góc trên bên phải.</p>
 
-  <h2 id="print">In và thiết bị</h2>
-  <p>Mỗi bài có nút <em>In bài (A4)</em>; bản in ẩn menu và giữ bảng không bị cắt. Giao diện dùng được trên điện thoại từ 360 px, có tăng/giảm cỡ chữ (A−/A+) và nền tối.</p>
-
-  <h2 id="status">Hub này là gì và không là gì</h2>
-  <p>Đây là bản tự học chạy tĩnh, đang xây dựng theo từng mốc; xem <a href={u('/admin/content')}>trạng thái học liệu</a>. Hub không đại diện cơ quan quản lý giáo dục, không cấp chứng nhận được công nhận, và không thay ý kiến pháp lý. Huy hiệu hay điểm trong Hub là tự đánh giá tham chiếu.</p>
-
-  <h2 id="trouble">Sự cố thường gặp</h2>
+  <h2 id="trouble">4. Xử lý nhanh các tình huống thường gặp</h2>
   <dl class="kv">
-    <dt>Không lưu được tiến độ</dt><dd>Trình duyệt chặn bộ nhớ cục bộ (chế độ ẩn danh hoặc chính sách của máy). Dùng chế độ thường hoặc xuất JSON sau mỗi buổi.</dd>
-    <dt>Không sao chép được prompt</dt><dd>Hub chặn khi phát hiện số điện thoại, email, dãy số giống CCCD; xóa chúng. Với họ tên, đánh dấu xác nhận nếu là tên giả lập.</dd>
-    <dt>Tìm không thấy</dt><dd>Thử bỏ dấu, bỏ bớt từ, hoặc tìm theo mã bài (M04, b3, L04).</dd>
+    <dt>Không lưu được tiến độ học tập</dt>
+    <dd>Trình duyệt đang mở ở chế độ ẩn danh hoặc chặn bộ nhớ cục bộ. Hãy chuyển sang cửa sổ thông thường hoặc xuất tệp sao lưu JSON sau mỗi buổi học.</dd>
+    <dt>Hệ thống chặn nút sao chép câu lệnh mẫu</dt>
+    <dd>Bộ lọc an toàn phát hiện số điện thoại, địa chỉ thư điện tử hoặc dãy số giống CCCD trong nội dung nhập. Hãy thay bằng dữ liệu mẫu ẩn danh để tiếp tục.</dd>
+    <dt>Không tìm thấy nội dung mong muốn</dt>
+    <dd>Thử tìm theo từ khóa ngắn (có hoặc không dấu), hoặc tra theo mã bài (ví dụ: <code>M04</code>, <code>L04</code>) trên thanh tìm kiếm.</dd>
   </dl>
 </BaseLayout>

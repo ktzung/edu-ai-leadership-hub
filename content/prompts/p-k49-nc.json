@@ -1,0 +1,31 @@
+{
+  "id": "p-k49-nc",
+  "title": "Soạn hồ sơ ứng viên hư cấu và bộ câu hỏi phỏng vấn giả lập (HĐTN, hướng nghiệp lớp 12)",
+  "problem": "GV cần hồ sơ hư cấu và bộ câu hỏi an toàn để HS luyện phỏng vấn ba vai, nhưng AI hay thêm thành tích phóng đại, câu hỏi về gia cảnh, sức khỏe hoặc viết sẵn câu trả lời mẫu để HS học thuộc.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k49-nang-cao", "kit-k49-co-ban", "L07", "b6"],
+  "template": "Vai trò: bạn là trợ lý soạn học liệu Hoạt động trải nghiệm, hướng nghiệp lớp 12. Bạn không đánh giá học sinh, không chấm phỏng vấn, không dự báo nghề, không chẩn đoán tâm lý.\nBối cảnh: lớp {{lop}}, tiết 45 phút; nhóm 3 học sinh luân phiên vai người hỏi, ứng viên, người quan sát cho {{chuong_trinh_gia_lap}} (chương trình giả lập). Ứng viên dùng hồ sơ hư cấu, không kể chuyện riêng. Lĩnh vực quan tâm của các hồ sơ: {{linh_vuc}}.\nNhiệm vụ: (a) soạn {{so_ho_so}} hồ sơ ứng viên hư cấu, mã UV_DEMO_A, UV_DEMO_B…, mỗi hồ sơ 4–5 dòng gồm hoạt động đã làm ở mức trường, lớp, câu lạc bộ, một việc đã xử lý có kết quả và một điều chưa tốt; (b) soạn 6 câu hỏi phỏng vấn tập trung vào việc đã làm; (c) với một câu hỏi, viết 3 câu trả lời để học sinh phân tích: một câu chỉ có tính từ khen bản thân, một câu đủ Tình huống – Nhiệm vụ – Hành động – Kết quả, một câu có thành tích không có trong hồ sơ.\nRàng buộc: không tên người, trường, địa danh thật (dùng 'Minh Họa' và ghi giả lập); không thành tích cấp tỉnh, quốc gia; không câu hỏi về gia cảnh, thu nhập, sức khỏe, tôn giáo, ngoại hình, giới tính, kế hoạch gia đình; không gợi ý nghề theo giới. Không viết câu trả lời mẫu cho mọi câu hỏi. Không gán mã yêu cầu cần đạt. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; (1) hồ sơ; (2) bảng 6 câu hỏi kèm mục đích; (3) ba câu trả lời phân tích, đánh dấu câu nào là phản ví dụ; (4) danh sách câu hỏi bạn đã tự loại và lý do.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "12", "required": true },
+    { "name": "chuong_trinh_gia_lap", "label": "Tên chương trình giả lập", "example": "Chương trình thực tập hướng nghiệp mùa hè Minh Họa", "required": true },
+    { "name": "linh_vuc", "label": "Lĩnh vực quan tâm của hồ sơ", "example": "kỹ thuật điện, điều dưỡng", "required": true },
+    { "name": "so_ho_so", "label": "Số hồ sơ hư cấu", "example": "2", "required": true }
+  ],
+  "sampleInput": "Lớp 12; Chương trình thực tập hướng nghiệp mùa hè Minh Họa; kỹ thuật điện, điều dưỡng; 2 hồ sơ.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(1) UV_DEMO_A (hư cấu): thành viên CLB Công nghệ 2 năm; thay jack cắm loa lớp bị lỏng; chưa tốt: run khi nói trước đông người... UV_DEMO_B (hư cấu): tình nguyện 6 buổi hướng dẫn người cao tuổi gọi video...\n(2) Q2. Kể một lần em giải quyết một việc khó – mục đích: tìm ví dụ có hành động và kết quả...\n(3) Câu X chỉ có tính từ (phản ví dụ); câu Y đủ bốn phần; câu Z có 'giải nhất robot cấp tỉnh' không có trong hồ sơ (phản ví dụ)...\n(4) Đã loại: 'Bố mẹ em làm nghề gì?' – hỏi gia cảnh.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Hồ sơ không có tên thật, thành tích cấp tỉnh, quốc gia, chi tiết gia cảnh hay sức khỏe",
+    "Bộ câu hỏi chỉ hỏi về việc đã làm, cách nghĩ, cách học; không câu nào phân biệt",
+    "Câu trả lời phản ví dụ được đánh dấu rõ, không phát cho HS học thuộc"
+  ],
+  "safeguards": [
+    "Không nhập câu trả lời, giọng nói, hình ảnh của học sinh vào AI",
+    "AI không chấm phỏng vấn, không đánh giá tính cách, không định hướng nghề cho từng học sinh",
+    "Dữ liệu trong hồ sơ là hư cấu và ghi rõ hư cấu"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "p-k40-cb",
+  "title": "Câu phân loại sự kiện – diễn giải – giả thuyết cho timeline theo nguồn (Lịch sử THPT)",
+  "problem": "GV cần thêm câu để học sinh phân loại sự kiện, diễn giải, giả thuyết và câu hỏi về thứ tự trước – sau khác với nhân quả, nhưng AI có thể sai tháng, năm, tự thêm mốc, số liệu hoặc trích dẫn không có trong SGK.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k40-co-ban", "L14", "b7"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Lịch sử THPT, giúp giáo viên soạn câu luyện tập về sử liệu. Bạn không cung cấp kiến thức lịch sử mới và không thay SGK.\nBối cảnh: lớp {{lop}}, chủ đề {{chu_de}}. Học sinh dựng trục thời gian ba làn (trong nước, đối ngoại, khu vực) tỉ lệ {{ti_le_truc}}, mỗi mốc có thẻ nguồn. GV đã kiểm tra trong SGK danh sách mốc sau và chỉ được dùng đúng các mốc này: {{danh_sach_moc}}.\nNhiệm vụ: (a) viết 9 câu, mỗi loại 3 câu: sự kiện, diễn giải, giả thuyết; mỗi câu chỉ nhắc mốc có trong danh sách; ghi đáp án và dấu hiệu nhận biết; (b) đánh dấu trong 3 câu diễn giải câu nào có căn cứ trong danh sách, câu nào thiếu tiêu chí; (c) 3 câu hỏi thảo luận giúp học sinh thấy thứ tự trước – sau không tự chứng minh nhân quả; (d) bảng vị trí (cm) của từng mốc theo tỉ lệ, kèm phép tính; (e) 3 lỗi thường gặp và cách GV hỗ trợ.\nRàng buộc: tuyệt đối không thêm năm, tháng, ngày, sự kiện, nhân vật, số liệu, lời phát biểu hay trích dẫn ngoài danh sách; nếu cần thông tin chưa có, ghi 'GV kiểm tra nguồn trong SGK'. Không đề xuất ảnh tư liệu tải trên mạng. Không dùng tên học sinh thật. Không gán mã yêu cầu cần đạt; nếu nhắc, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Không chấm điểm học sinh.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; các mục (a)–(e); đáp án đặt ngay dưới từng câu.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "12", "required": true },
+    { "name": "chu_de", "label": "Chủ đề", "example": "Đổi mới và hội nhập quốc tế của Việt Nam (1967–2007)", "required": true },
+    { "name": "ti_le_truc", "label": "Tỉ lệ trục", "example": "1 cm = 1 năm, điểm đầu năm 1967", "required": true },
+    { "name": "danh_sach_moc", "label": "Danh sách mốc đã kiểm trong SGK", "example": "8/1967 ASEAN thành lập; 9/1977 Việt Nam thành viên Liên hợp quốc; 12/1986 Đại hội VI đề ra đường lối Đổi mới; 7/1995 bình thường hóa quan hệ Việt Nam – Hoa Kỳ; 7/1995 Việt Nam gia nhập ASEAN; 11/1998 Việt Nam gia nhập APEC; 4/1999 ASEAN gồm 10 nước; 1/2007 Việt Nam thành viên WTO", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 12; Đổi mới và hội nhập quốc tế; 1 cm = 1 năm từ 1967; 8 mốc đã kiểm trong SGK như ví dụ.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(a) Sự kiện 1: Tháng 11/1998, Việt Nam gia nhập APEC. Dấu hiệu: việc đã xảy ra, có thời gian...\nDiễn giải 1: Các mốc 1995–2007 cho thấy Việt Nam mở rộng quan hệ đa phương. Dấu hiệu: nhận định nối nhiều sự kiện...\nGiả thuyết 1: Nếu ASEAN không kết nạp Việt Nam năm 1995, có thể việc vào APEC đã chậm hơn. Dấu hiệu: câu 'nếu… có thể'...\n(c) Thẻ 1986 nằm trước thẻ 2007. Cần thêm gì để nói thẻ 1986 là một nguyên nhân?...\n(d) 1995: 1995 − 1967 = 28 cm; 2007: 40 cm...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đối chiếu từng tháng, năm trong đầu ra với danh sách mốc và SGK; xóa mốc AI tự thêm",
+    "Kiểm tra mỗi câu có đúng loại đã gán; câu diễn giải không bị viết như sự kiện",
+    "Tính lại vị trí cm và khoảng cách năm",
+    "Kiểm tra không có trích dẫn, lời phát biểu, số liệu hay ảnh ngoài SGK"
+  ],
+  "safeguards": [
+    "Chỉ dùng mốc GV đã kiểm tra nguồn trong SGK",
+    "Không dán tên hay bài làm có tên học sinh vào công cụ AI",
+    "AI không chấm bài; GV đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

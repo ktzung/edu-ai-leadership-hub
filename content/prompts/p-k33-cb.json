@@ -1,0 +1,32 @@
+{
+  "id": "p-k33-cb",
+  "title": "Rà phiếu sở thích và gợi ý nhiều lối cho tiết hướng nghiệp không định mệnh (HĐTN-HN THCS)",
+  "problem": "GV cần danh sách hoạt động trung tính cho phiếu sở thích và ví dụ 'một sở thích – nhiều lối' sát địa phương, nhưng AI hay gán nghề, dùng nhãn tính cách, gợi ý theo giới tính và tự nhận là có thể tư vấn nghề cho từng học sinh.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k33-co-ban", "L06", "L07", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Hoạt động trải nghiệm, hướng nghiệp THCS, giúp giáo viên chuẩn bị tiết khảo sát sở thích. Bạn không tư vấn nghề cho học sinh, không chẩn đoán tâm lý, không phân loại tính cách.\nBối cảnh: lớp {{lop}}, tiết 45 phút. Học sinh tự đánh dấu 12 hoạt động theo ba mức (thích / chưa thử / chưa thích lúc này) trên phiếu giấy tự giữ, rồi vẽ sơ đồ 'một sở thích – nhiều lối'. Điều kiện địa phương: {{dieu_kien_dia_phuong}}.\nNhiệm vụ: (a) rà danh sách hoạt động dưới đây, chỉ ra câu nào gắn giới tính, hoàn cảnh gia đình, sức khỏe hoặc nhãn tính cách, và viết lại trung tính: {{danh_sach_hoat_dong}}; (b) với mỗi sở thích {{so_thich_vi_du}}, liệt kê 6 lĩnh vực công việc hoặc hoạt động khác nhau, ít nhất 2 lĩnh vực có ở địa phương đã nêu, kèm một hoạt động trải nghiệm HS lớp {{lop}} làm được an toàn trong trường; (c) viết 5 câu GV dùng khi HS hỏi 'em nên làm nghề gì?' mà không gán nghề; (d) checklist rà phiếu trước khi in.\nRàng buộc: không đưa kết luận dạng 'em hợp nghề…'; không dùng thang đo tâm lý hay tên bài trắc nghiệm; không gợi ý theo giới; không hỏi thu nhập, nghề của cha mẹ; nếu không chắc một nghề có ở địa phương, ghi 'GV kiểm tra'; không gán mã yêu cầu cần đạt, nếu cần ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; (a) bảng Câu gốc | Vấn đề | Câu viết lại; (b) mỗi sở thích một danh sách; (c)(d) danh sách đánh số.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "8", "required": true },
+    { "name": "dieu_kien_dia_phuong", "label": "Điều kiện địa phương", "example": "xã ven biển, có hợp tác xã, trạm y tế, xưởng cơ khí nhỏ", "required": true },
+    { "name": "danh_sach_hoat_dong", "label": "Danh sách hoạt động cần rà", "example": "vẽ; sửa đồ; con gái có thích nấu ăn không; bạn là người hướng nội?; giúp bạn học", "required": true, "multiline": true },
+    { "name": "so_thich_vi_du", "label": "Sở thích ví dụ", "example": "sửa đồ, chăm cây, kể chuyện", "required": true }
+  ],
+  "sampleInput": "Lớp 8; xã ven biển có hợp tác xã, trạm y tế, xưởng cơ khí nhỏ; danh sách có câu 'con gái có thích nấu ăn không', 'bạn là người hướng nội?'; sở thích sửa đồ, chăm cây, kể chuyện.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(a) | 'Con gái có thích nấu ăn không?' | Gắn giới tính | 'Em có thích nấu một món đơn giản không?' |\n| 'Bạn là người hướng nội?' | Nhãn tính cách | Bỏ câu |\n(b) Chăm cây: trồng trọt ở hợp tác xã (GV kiểm tra), chăm vườn trường, bảo vệ rừng ngập mặn (GV kiểm tra), nghiên cứu giống cây, bán nông sản, cảnh quan... Trải nghiệm: tham gia một buổi chăm vườn trường.\n(c) 'Hôm nay em thích điều gì? Em muốn thử gì trước để biết thêm?'...\n(d) [ ] không có câu gắn giới; [ ] không có cột nghề gợi ý...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Gạch mọi câu dạng 'em hợp nghề…' hoặc nhãn tính cách AI đưa vào",
+    "Kiểm tra từng lĩnh vực 'có ở địa phương' bằng hiểu biết của GV, nhà trường",
+    "Kiểm tra không có câu hỏi về giới tính, thu nhập, nghề cha mẹ, sức khỏe",
+    "Kiểm tra không có mã yêu cầu cần đạt tự đặt"
+  ],
+  "safeguards": [
+    "Không nhập phiếu, câu trả lời hay tên HS vào công cụ AI",
+    "AI không quyết định, không tư vấn hướng nghiệp cho từng HS, không chẩn đoán tâm lý",
+    "Phiếu là thông tin cá nhân của trẻ em; HS giữ, GV chỉ đếm ẩn danh (Luật 91/2025)"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

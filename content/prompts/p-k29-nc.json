@@ -1,0 +1,33 @@
+{
+  "id": "p-k29-nc",
+  "title": "Thiết kế thí nghiệm mô hình nhà tiết kiệm năng lượng an toàn, công bằng (Công nghệ THCS)",
+  "problem": "GV cần phiếu thí nghiệm, câu hỏi về biến số và cách đọc số liệu cho dự án mô hình nhà tiết kiệm năng lượng, nhưng AI hay gợi ý nguồn nhiệt nguy hiểm (đèn sợi đốt, nước sôi), tự bịa 'kết quả mong đợi' và đưa kết luận vượt quá điều mô hình chứng minh.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k29-nang-cao", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Công nghệ THCS, giúp giáo viên chuẩn bị một thí nghiệm đơn giản trên mô hình nhà ở. Bạn không tạo số liệu thay học sinh và không chấm sản phẩm.\nBối cảnh: lớp {{lop}}, tiết {{thoi_luong}}, nhóm 4 học sinh. Mỗi nhóm có hai hộp giấy cùng cỡ làm mô hình nhà; một hộp lót {{vat_lieu_cach_nhiet}}. Nguồn nhiệt là cốc 200 mL nước ấm khoảng 45 °C do GV rót. Dụng cụ đo: {{dung_cu_do}}. Đo 5 phút một lần trong 20 phút.\nNhiệm vụ: viết phiếu thí nghiệm gồm: câu hỏi nghiên cứu; biến thay đổi, biến đo, ít nhất 5 biến giữ nguyên; các bước làm có mốc phút; bảng số liệu trống; 3 câu hỏi đọc đồ thị có đáp án dạng công thức (độ giảm = nhiệt độ đầu − nhiệt độ cuối); 1 tình huống số liệu lạ và cách xử lý không sửa số; khung kết luận 2 câu (một câu có số, một câu nêu giới hạn mô hình); 3 giải pháp tiết kiệm năng lượng cho nhà thật phù hợp {{dieu_kien_dia_phuong}}.\nRàng buộc an toàn: nước không quá 50 °C và do GV rót; không dùng nước sôi, bếp, đèn sợi đốt, đèn halogen, điện lưới, lửa; không dùng nhiệt kế thủy ngân; không cắt xốp bằng dao nóng. Không đưa bảng 'kết quả mong đợi' cho học sinh. Không kết luận số phần trăm tiết kiệm điện của nhà thật. Không gán mã yêu cầu cần đạt; nếu cần nhắc, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin về dụng cụ thì hỏi lại.\nĐịnh dạng: (1) câu hỏi nghiên cứu; (2) bảng biến số; (3) các bước có mốc phút; (4) bảng số liệu trống; (5) câu hỏi và đáp án; (6) tình huống số liệu lạ; (7) khung kết luận; (8) 3 giải pháp nhà thật; (9) danh sách kiểm tra an toàn. Dòng đầu ghi 'BẢN NHÁP – GV kiểm tra an toàn và số liệu trước khi dùng'.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "6", "required": true },
+    { "name": "thoi_luong", "label": "Thời lượng tiết", "example": "45 phút", "required": true },
+    { "name": "vat_lieu_cach_nhiet", "label": "Vật liệu cách nhiệt thử nghiệm", "example": "xốp tái sử dụng dày 2 cm ở 4 vách, đáy và nắp", "required": true },
+    { "name": "dung_cu_do", "label": "Dụng cụ đo có sẵn", "example": "2 nhiệt kế rượu cùng loại, đồng hồ bấm giờ", "required": true },
+    { "name": "dieu_kien_dia_phuong", "label": "Điều kiện khí hậu, nhà ở địa phương (không ghi địa chỉ cụ thể)", "example": "mùa hè nóng, gió Lào; nhà ống mái tôn", "required": false, "multiline": true }
+  ],
+  "sampleInput": "Lớp 6, 45 phút; xốp tái sử dụng 2 cm; 2 nhiệt kế rượu, đồng hồ; mùa hè nóng, nhà mái tôn.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra an toàn và số liệu trước khi dùng\n(1) Lớp xốp 2 cm có làm nước trong mô hình nhà nguội chậm hơn không?\n(2) Biến thay đổi: lớp xốp. Biến đo: nhiệt độ nước. Giữ nguyên: cỡ hộp, cốc, 200 mL nước, nhiệt độ đầu, vị trí đặt, giờ đọc, loại nhiệt kế.\n(3) 0–8 phút làm hộp; 8 phút GV rót nước; đọc ở phút 0, 5, 10, 15, 20, không mở nắp...\n(5) Câu 1: độ giảm của hộp A = nhiệt độ phút 0 − nhiệt độ phút 20...\n(6) Một mốc tăng từ 43 lên 44 °C: giữ số, ghi chú nghi đọc sai, đo lại lần sau.\n(7) 'Trong thí nghiệm này, hộp lót xốp giảm ... °C, hộp không lót giảm ... °C. Mô hình nhỏ, chỉ đo 20 phút, chưa cho biết nhà thật tiết kiệm bao nhiêu điện.'\n(8) Lót trần cách nhiệt dưới mái tôn; mở cửa đón gió xuyên phòng; trồng cây che nắng hướng tây.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Gạch mọi nguồn nhiệt, dụng cụ ngoài danh sách an toàn (nước sôi, đèn sợi đốt, nhiệt kế thủy ngân, lửa)",
+    "Kiểm tra phiếu không chứa số liệu 'mong đợi' đưa cho học sinh",
+    "Kiểm tra biến số: chỉ một biến thay đổi, đủ biến giữ nguyên",
+    "Kiểm tra kết luận mẫu có câu giới hạn mô hình, không có phần trăm tiết kiệm điện; không có mã yêu cầu cần đạt tự đặt"
+  ],
+  "safeguards": [
+    "Không dán tên, ảnh học sinh hay địa chỉ nhà học sinh vào công cụ AI",
+    "AI không chấm mô hình, không xếp loại học sinh; GV đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026",
+    "Đầu ra AI không thay thế đánh giá an toàn của GV tại phòng học thật"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

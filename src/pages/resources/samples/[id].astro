@@ -1,0 +1,52 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Badges from '../../../components/Badges.astro';
+import LegalRefs from '../../../components/LegalRefs.astro';
+import { u, LEVEL_LABEL, ROLE_LABEL, lessonPath } from '../../../lib/url';
+import { AI_LEVEL_LABEL, KIND_LABEL, levelIndex, samplePath } from '../../../lib/samples';
+
+export async function getStaticPaths() {
+  const samples = await getCollection('samples');
+  return samples.map((s) => ({ params: { id: s.data.id }, props: { s } }));
+}
+interface Props { s: CollectionEntry<'samples'> }
+const { s } = Astro.props;
+const d = s.data;
+const { Content } = await render(s);
+const lesson = (await getCollection('lessons')).find((l) => l.data.id === d.lessonId);
+const siblings = (await getCollection('samples'))
+  .filter((x) => x.data.lessonId === d.lessonId)
+  .sort((a, b) => levelIndex(a.data.level) - levelIndex(b.data.level));
+const sessions = (await getCollection('sessions')).filter((x) => d.sessionIds.includes(x.data.id));
+---
+<BaseLayout title={d.title} section="resources" breadcrumb={[{ label: 'Tài nguyên & Văn bản', href: '/resources' }, { label: 'Kho sản phẩm mẫu', href: '/resources/samples' }, { label: LEVEL_LABEL[d.level] }]}>
+  <article class="sample" data-sample-id={d.id}>
+    <Badges reviewStatus={d.reviewStatus} levels={[d.level]} extra={[d.productType, AI_LEVEL_LABEL[d.aiLevel], ...(d.portfolioId ? [`Sản phẩm ${d.portfolioId}`] : [])]} />
+    <h1>{d.title}</h1>
+    <p class="lead">{d.summary}</p>
+    <dl class="kv">
+      <dt>Bài học</dt><dd>{lesson ? <a href={u(lessonPath(lesson.data))}>{lesson.data.code ? `${lesson.data.code} – ` : ''}{lesson.data.title}</a> : d.lessonId} <span class="hint">({lesson ? KIND_LABEL[lesson.data.kind] : ''})</span></dd>
+      {sessions.length > 0 && <><dt>Buổi học</dt><dd>{sessions.map((x, i) => <>{i > 0 && ', '}<a href={u(`/academy/session/${x.data.id}`)}>Buổi {x.data.order}</a></>)}</dd></>}
+      <dt>Đơn vị (hư cấu)</dt><dd>{d.school}</dd>
+      <dt>Người làm</dt><dd>{d.roles.map((r) => ROLE_LABEL[r]).join(', ')}</dd>
+    </dl>
+    <p class="note" role="note"><strong>Mẫu minh họa.</strong> {d.authorship} Không sao chép nguyên văn vào hồ sơ thật; thay bằng dữ liệu, căn cứ và người chịu trách nhiệm của đơn vị bạn.</p>
+    <nav class="toolbar no-print" aria-label="Mẫu cùng bài theo cấp học">
+      {siblings.map((x) => (
+        x.data.id === d.id
+          ? <span class="btn small" aria-current="page">{LEVEL_LABEL[x.data.level]}</span>
+          : <a class="btn small secondary" href={u(samplePath(x.data.id))}>{LEVEL_LABEL[x.data.level]}</a>
+      ))}
+      <button class="btn small secondary" type="button" onclick="window.print()">In mẫu (A4)</button>
+    </nav>
+    <div class="prose"><Content /></div>
+    <section class="card" aria-labelledby="chk-h">
+      <h2 id="chk-h" style="margin-top:0">Tự kiểm tra sản phẩm của bạn theo mẫu</h2>
+      <ul class="checklist">{d.reviewChecklist.map((c, i) => <li><label class="opt"><input type="checkbox" data-chk={i} /> <span>{c}</span></label></li>)}</ul>
+      <h3>Lỗi thường gặp</h3>
+      <ul>{d.commonMistakes.map((c) => <li>{c}</li>)}</ul>
+    </section>
+    <LegalRefs refs={d.legalRefs} />
+  </article>
+</BaseLayout>

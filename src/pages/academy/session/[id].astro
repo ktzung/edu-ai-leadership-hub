@@ -3,6 +3,8 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Badges from '../../../components/Badges.astro';
 import LegalRefs from '../../../components/LegalRefs.astro';
+import SessionKit from '../../../components/SessionKit.astro';
+import Tt18Framework from '../../../components/Tt18Framework.astro';
 import { u, LEVEL_LABEL, lessonPath } from '../../../lib/url';
 import { isLabReady } from '../../../lib/labsReady';
 
@@ -15,38 +17,31 @@ const { s, prev, next } = Astro.props;
 const d = s.data;
 const labs = (await getCollection('labs')).filter((l) => d.labIds.includes(l.data.id));
 const lessons = (await getCollection('lessons')).filter((l) => l.data.sessionId === d.id || d.lessonIds.includes(l.data.id));
-const KIND: Record<string, string> = { lecture: 'Giảng giải', practice: 'Thực hành', discussion: 'Thảo luận', break: 'Nghỉ', survey: 'Khởi động', presentation: 'Trình bày' };
 ---
-<BaseLayout title={`Buổi ${d.order}: ${d.title}`} section="academy" breadcrumb={[{ label: 'Management Academy', href: '/academy' }, { label: `Buổi ${d.order}` }]}>
+<BaseLayout title={`Buổi ${d.order}: ${d.title}`} section="academy" breadcrumb={[{ label: 'Chương trình 8 buổi', href: '/academy' }, { label: `Buổi ${d.order}` }]}>
   <article data-session-id={d.id}>
-    <Badges sourceTag={d.sourceTag} extra={[`Ngày ${d.day}`, `${d.slot === 'sang' ? 'Sáng' : 'Chiều'} ${d.timeRange}`, d.module, `Sản phẩm ${d.portfolioId}`]} />
+    <Badges extra={[`Ngày ${d.day}`, `${d.slot === 'sang' ? 'Sáng' : 'Chiều'} ${d.timeRange}`, d.module, `Sản phẩm ${d.portfolioId}`]} />
     <h1>Buổi {d.order}: {d.title}</h1>
     <p class="lead">{d.focus}</p>
     <div class="ok-box"><p><strong>Mục tiêu buổi học</strong></p><ul>{d.objectives.map((o) => <li>{o}</li>)}</ul></div>
 
     {d.corrections.length > 0 && (
       <section class="note" aria-labelledby="corr-h">
-        <h2 id="corr-h" style="margin-top:0;font-size:1.1rem"><span class="badge hieu-chinh">HIỆU CHỈNH</span> Điểm cập nhật so với kịch bản gốc</h2>
+        <h2 id="corr-h" style="margin-top:0;font-size:1.1rem">Điểm cập nhật pháp lý &amp; chuyên môn mới</h2>
         <ul>{d.corrections.map((c) => <li>{c}</li>)}</ul>
       </section>
     )}
 
-    <h2 id="agenda">Tiến trình buổi học</h2>
-    <p class="hint">Nội dung giờ, hoạt động và học liệu lấy nguyên từ kịch bản gốc ({d.slides}).</p>
-    <div class="table-wrap"><table>
-      <thead><tr><th scope="col">Thời gian</th><th scope="col">Nội dung</th><th scope="col">Giảng viên</th><th scope="col">Học viên</th><th scope="col">Học liệu</th></tr></thead>
-      <tbody>{d.agenda.map((a) => (
-        <tr>
-          <td><strong>{a.time}</strong><br /><span class="hint">{a.minutes} phút · {KIND[a.kind]}</span></td>
-          <td>{a.title}</td>
-          <td><ul>{a.trainer.map((x) => <li>{x}</li>)}</ul></td>
-          <td><ul>{a.learner.map((x) => <li>{x}</li>)}</ul></td>
-          <td>{a.materials.join('; ') || '—'}</td>
-        </tr>
-      ))}</tbody>
-    </table></div>
-    <p class="hint">Tổng: {d.agenda.reduce((t, a) => t + a.minutes, 0)} phút.</p>
+    <section class="card" style="margin:1.2rem 0; border-left:4px solid var(--teal)">
+      <h2 style="margin-top:0; font-size:1.1rem">Lộ trình thực hành của Học viên trong buổi học</h2>
+      <ol style="margin:.4rem 0 0; padding-left:1.3rem">
+        <li><strong>Bước 1 · Khởi động &amp; Khảo sát nhanh:</strong> Xác định điểm nghẽn hiện tại tại đơn vị ở mục <a href="#kit-h">Khảo sát đầu buổi</a>.</li>
+        <li><strong>Bước 2 · Chọn đúng cấp học &amp; Thực hành:</strong> Xem <a href="#variants">bài tập phân hóa theo cấp học</a>, thực hành theo <a href="#practice">Phòng thực hành số</a> và <a href="#kit-ai">5 mức độ sử dụng AI</a> có tham số tùy chỉnh.</li>
+        <li><strong>Bước 3 · Hoàn thiện sản phẩm đầu ra:</strong> Đóng gói minh chứng <a href={u(`/portfolio#${d.portfolioId}`)}>Sản phẩm {d.portfolioId}</a> ({d.product}).</li>
+      </ol>
+    </section>
 
+    {d.id === 'b1' && <Tt18Framework />}
     <h2 id="variants">Bài tập phân hóa theo cấp học</h2>
     <div class="field no-print" style="max-width:20rem">
       <label for="variant-filter">Hiển thị cấp học</label>
@@ -76,6 +71,8 @@ const KIND: Record<string, string> = { lecture: 'Giảng giải', practice: 'Th�
       ))}
     </ul>
     <p>Nộp minh chứng sản phẩm <a href={u(`/portfolio#${d.portfolioId}`)}>{d.portfolioId}</a>: {d.product}</p>
+
+    <SessionKit sessionId={d.id} sessionOrder={d.order} sessionTitle={d.title} />
 
     <LegalRefs refs={d.legalRefs} />
 

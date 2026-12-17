@@ -97,6 +97,7 @@ function jaccard(a, b) {
 
 const lessonFiles = walk(path.join(root, 'content/lessons'), '.md');
 const lessonIds = new Set();
+const lessonMeta = new Map();
 const kits = [];
 for (const file of lessonFiles) {
   const f = rel(file);
@@ -110,6 +111,7 @@ for (const file of lessonFiles) {
   const body = m[2];
   if (lessonIds.has(fm.id)) err(f, `trùng id ${fm.id}`);
   lessonIds.add(fm.id);
+  lessonMeta.set(fm.id, { kind: fm.kind, levels: fm.levels ?? [], sessionId: fm.sessionId, file: f });
 
   const secs = splitSections(body);
   const titles = secs.map((s) => s.title);
@@ -219,6 +221,104 @@ for (const { file, data } of skills) {
 }
 // Prompt phủ nghiệp vụ
 for (const { file, data } of prompts) for (const r of data.related) if (!promptOrLesson.has(r) && !/^L\d\d$/.test(r) && !sessionIds.has(r)) err(rel(file), `related không tồn tại: ${r}`);
+
+// ----- Quy tắc pháp lý chung cho văn bản tự do (mẫu, bài tập) -----
+function checkLegalText(f, text) {
+  if (/Nghị định 13\/2023|NĐ 13\/2023/.test(text) && !/(hết hiệu lực|thay thế|thay NĐ)/.test(text)) err(f, 'nhắc NĐ 13/2023 mà không nói đã hết hiệu lực');
+  if (/QĐ 1904|1904\/QĐ/.test(text) && !/không phải/.test(text)) err(f, 'QĐ 1904/QĐ-BGDĐT là quy định kỹ thuật dữ liệu, không dùng làm chuẩn CĐS mầm non (mầm non: QĐ 3276/2024)');
+  if (/(TT|Thông tư) ?18/.test(text) && /\d+\s*[–-]\s*\d+\s*%/.test(text) && /(Nhóm|nhóm) [123]/.test(text)) err(f, 'TT 18/2026 không quy định tỉ lệ phân nhóm GV; bỏ các tỉ lệ % gán cho nhóm');
+  if (/\b0\d{9}\b|\b\d{12}\b/.test(text)) err(f, 'có dãy số giống SĐT/CCCD; dùng dữ liệu giả không có dạng số thật');
+  for (const m of text.matchAll(/[\w.+-]+@([\w-]+\.)+[a-z]{2,}/gi)) if (!/example|minhhoa|demo/i.test(m[0])) err(f, `email thật hoặc giống thật: ${m[0]}; dùng tên miền example`);
+}
+const tt18 = readJson(path.join(root, 'content/legal/tt18-khung.json'));
+const tt18Codes = new Set(tt18.domains.flatMap((d) => d.competencies.map((c) => c.code)));
+const skillIds = new Set(skills.map((s) => s.data.id));
+const LV = { MN: 'mn', TH: 'th', THCS: 'thcs', THPT: 'thpt' };
+
+// ----- Kho sản phẩm mẫu -----
+const SAMPLE_PARTS = ['Bối cảnh', 'Sản phẩm mẫu', 'Vì sao mẫu này đạt', 'Điều chỉnh cho trường của bạn'];
+const SAMPLE_MIN = { 'Bối cảnh': 200, 'Sản phẩm mẫu': 1200, 'Vì sao mẫu này đạt': 200, 'Điều chỉnh cho trường của bạn': 150 };
+const sampleDir = path.join(root, 'content/samples');
+const sampleFiles = existsSync(sampleDir) ? walk(sampleDir, '.md') : [];
+const samplesByLesson = new Map();
+const sampleIds = new Set();
+for (const file of sampleFiles) {
+  const f = rel(file);
+  const m = readFileSync(file, 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!m) { err(f, 'thiếu frontmatter'); continue; }
+  let fm;
+  try { fm = parseYaml(m[1]); } catch (e) { err(f, `YAML lỗi: ${e.message.split('\n')[0]}`); continue; }
+  const body = m[2];
+  const [dirName, base] = [path.basename(path.dirname(file)), path.basename(file, '.md')];
+  const lv = LV[fm.level];
+  if (fm.lessonId !== dirName) err(f, `lessonId (${fm.lessonId}) phải trùng tên thư mục ${dirName}`);
+  if (lv !== base) err(f, `level ${fm.level} phải trùng tên tệp ${base}.md`);
+  if (fm.id !== `smp-${fm.lessonId}--${lv}`) err(f, `id phải là smp-${fm.lessonId}--${lv}`);
+  if (sampleIds.has(fm.id)) err(f, `trùng id ${fm.id}`);
+  sampleIds.add(fm.id);
+  const lesson = lessonMeta.get(fm.lessonId);
+  if (!lesson) err(f, `lessonId không tồn tại: ${fm.lessonId}`);
+  else {
+    if (!lesson.levels.includes(fm.level)) err(f, `bài ${fm.lessonId} không dành cho cấp ${fm.level}`);
+    if (lesson.sessionId && !(fm.sessionIds ?? []).includes(lesson.sessionId)) err(f, `sessionIds phải có ${lesson.sessionId} (buổi của bài)`);
+  }
+  for (const s of fm.sessionIds ?? []) if (!sessionIds.has(s)) err(f, `sessionIds không tồn tại: ${s}`);
+  checkLegalRefs(f, fm.legalRefs);
+  const secs = splitSections(body);
+  const titles = secs.map((s) => s.title);
+  if (titles.join('|') !== SAMPLE_PARTS.join('|')) err(f, `phải có đúng 4 mục "## ${SAMPLE_PARTS.join('", "## ')}" theo thứ tự; đang có: ${titles.join(' | ')}`);
+  for (const s of secs) if (SAMPLE_MIN[s.title] && visibleLen(s.text) < SAMPLE_MIN[s.title]) err(f, `mục "${s.title}" quá ngắn (${visibleLen(s.text)} < ${SAMPLE_MIN[s.title]} ký tự)`);
+  if (!/(hư cấu|giả lập)/i.test(body + fm.school)) err(f, 'phải ghi rõ trường/dữ liệu hư cấu hoặc giả lập');
+  if ((fm.aiLevel ?? 0) > 0 && !/không phải kết quả gọi mô hình/.test(body)) err(f, 'mẫu có dùng AI phải ghi "(… không phải kết quả gọi mô hình)" ở phần đầu ra AI');
+  if (/\]\(\//.test(body)) err(f, 'không dùng liên kết tuyệt đối "/..." trong thân mẫu');
+  checkLegalText(f, body);
+  const product = secs.find((s) => s.title === 'Sản phẩm mẫu')?.text ?? '';
+  if (!samplesByLesson.has(fm.lessonId)) samplesByLesson.set(fm.lessonId, []);
+  samplesByLesson.get(fm.lessonId).push({ f, level: fm.level, sh: shingles(product) });
+}
+for (const [id, list] of samplesByLesson) {
+  for (let i = 0; i < list.length; i++)
+    for (let j = i + 1; j < list.length; j++) {
+      const s = jaccard(list[i].sh, list[j].sh);
+      if (s > 0.5) err(list[i].f, `sản phẩm mẫu trùng ${(s * 100).toFixed(0)}% với ${list[j].f}; mỗi cấp học phải có sản phẩm riêng`);
+    }
+}
+// Độ phủ: bài buổi học, playbook, công cụ, lãnh đạo cần mẫu cho mọi cấp của bài.
+const missingSamples = [];
+for (const [id, l] of lessonMeta) {
+  if (!['session', 'playbook', 'tool', 'leadership'].includes(l.kind)) continue;
+  const have = new Set((samplesByLesson.get(id) ?? []).map((s) => s.level));
+  for (const lvName of l.levels) if (!have.has(lvName)) missingSamples.push(`${id}/${LV[lvName]}`);
+}
+if (missingSamples.length) (process.argv.includes('--require-samples') ? (m) => err('content/samples', m) : (m) => warnings.push(m))(`còn thiếu ${missingSamples.length} sản phẩm mẫu theo cấp: ${missingSamples.slice(0, 12).join(', ')}${missingSamples.length > 12 ? ', …' : ''}`);
+
+// ----- Bài tập 5 mức độ AI theo buổi -----
+const practiceDir = path.join(root, 'content/practice');
+const practiceFiles = existsSync(practiceDir) ? walk(practiceDir, '.json') : [];
+for (const file of practiceFiles) {
+  const f = rel(file);
+  let data;
+  try { data = readJson(file); } catch (e) { err(f, `JSON lỗi: ${e.message}`); continue; }
+  if (path.basename(file, '.json') !== data.sessionId) err(f, `tên tệp phải là ${data.sessionId}.json`);
+  if (!sessionIds.has(data.sessionId)) err(f, `sessionId không tồn tại: ${data.sessionId}`);
+  checkLegalRefs(f, data.legalRefs);
+  (data.levels ?? []).forEach((lv, i) => {
+    const at = `${f} mức ${lv.level}`;
+    if (lv.level !== i + 1) err(f, `mức thứ ${i + 1} phải có level ${i + 1}`);
+    const used = new Set([...lv.templateBody.matchAll(/\{\{([a-z_]+)\}\}/g)].map((m) => m[1]));
+    const declared = new Set(lv.params.map((p) => p.key));
+    for (const k of used) if (!declared.has(k)) err(at, `biến {{${k}}} chưa khai báo trong params`);
+    for (const k of declared) if (!used.has(k)) err(at, `tham số ${k} khai báo nhưng không dùng trong templateBody`);
+    for (const [cap, v] of Object.entries(lv.variants ?? {})) for (const k of Object.keys(v.params ?? {})) if (!declared.has(k)) err(at, `biến thể ${cap} đặt tham số lạ: ${k}`);
+    const ctx = Object.values(lv.variants ?? {}).map((v) => v.context);
+    if (new Set(ctx).size !== ctx.length) err(at, 'ngữ cảnh 4 cấp học phải khác nhau');
+    for (const id of lv.linked?.labIds ?? []) if (!labIds.has(id)) err(at, `labIds không tồn tại: ${id}`);
+    for (const id of lv.linked?.promptIds ?? []) if (!promptIds.has(id)) err(at, `promptIds không tồn tại: ${id}`);
+    for (const id of lv.linked?.skillIds ?? []) if (!skillIds.has(id)) err(at, `skillIds không tồn tại: ${id}`);
+    for (const c of lv.linked?.tt18 ?? []) if (!tt18Codes.has(c)) err(at, `năng lực TT 18 không tồn tại: ${c}`);
+    checkLegalText(at, [lv.task, lv.templateBody, lv.verify, ...lv.steps, ...ctx].join('\n'));
+  });
+}
 
 // --only <tiền tố đường dẫn> (lặp được): chỉ báo lỗi của file mình đang làm, khi nhiều người viết song song.
 const only = process.argv.flatMap((a, i, arr) => (a === '--only' ? [arr[i + 1]] : []));

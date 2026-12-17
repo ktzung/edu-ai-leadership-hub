@@ -1,0 +1,32 @@
+{
+  "id": "p-k32-cb",
+  "title": "Tách pha chuyển động và lời hô cho tiết GDTC an toàn (THCS)",
+  "problem": "GV GDTC cần mô tả các pha của một động tác để tự vẽ thẻ, lời hô ngắn và trò chơi bổ trợ, nhưng AI có thể mô tả sai kỹ thuật, gợi ý quay video HS, đo thành tích để xếp hạng hoặc đánh giá thể trạng.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k32-co-ban", "L07", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Giáo dục thể chất THCS, giúp giáo viên chuẩn bị tiết dạy. Bạn không thay giáo viên làm mẫu, không đánh giá thể trạng hay sức khỏe học sinh.\nBối cảnh: lớp {{lop}}, sĩ số {{si_so}}, tiết 45 phút ngoài sân, điều kiện sân: {{dieu_kien_san}}. Động tác: {{dong_tac}}. Học sinh xem mẫu nhanh nên không tách được các pha; nhiều em làm sai ở pha cuối, có nguy cơ chấn thương.\nNhiệm vụ: (a) chia động tác thành 3–5 pha theo đúng thứ tự, mỗi pha mô tả vị trí tay, thân, gối, bàn chân đủ để GV tự vẽ hình người nét đơn; (b) viết lời hô ngắn (≤ 6 chữ) cho từng pha; (c) gợi ý 2 trò chơi khởi động hoặc bổ trợ phù hợp sân; (d) liệt kê 5 lỗi thường gặp kèm cách sửa không cần thiết bị; (e) checklist an toàn trước và trong tiết.\nRàng buộc: không đề xuất quay, chụp học sinh; không đo, công bố hay xếp hạng thành tích; không hỏi, không ghi cân nặng, chiều cao, bệnh, chấn thương của học sinh; không dùng AI phân tích tư thế, thể trạng; nếu không chắc một chi tiết kỹ thuật thì ghi 'GV kiểm tra lại theo SGK'; không gán mã yêu cầu cần đạt, nếu cần ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; phần (a)(b) dạng bảng Pha | Tay | Thân | Gối | Chân | Lời hô; các phần còn lại dạng danh sách.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "6", "required": true },
+    { "name": "si_so", "label": "Sĩ số", "example": "40", "required": true },
+    { "name": "dieu_kien_san", "label": "Điều kiện sân, thảm", "example": "sân xi măng, có 2 thảm 2 m × 1 m", "required": true },
+    { "name": "dong_tac", "label": "Động tác", "example": "bật xa tại chỗ", "required": true }
+  ],
+  "sampleInput": "Lớp 6, sĩ số 40, sân xi măng có 2 thảm 2 m × 1 m, động tác bật xa tại chỗ.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(a)(b) | 1 Chuẩn bị | Tay đưa ra sau | Thân hơi đổ trước | Gối khuỵu vừa | Hai chân rộng bằng vai | 'Khuỵu gối, tay sau' |\n| 2 Đạp | Vung ra trước lên cao | Hướng trước | Duỗi | Đạp mạnh hai chân | 'Vung tay, đạp!' | ...\n(c) Trò 'nhảy qua suối' hai vạch phấn 60 cm...\n(d) Tiếp đất thẳng gối – tập nhảy nhẹ từ bậc thấp rồi khuỵu...\n(e) Kiểm tra sân khô, khoảng cách hàng ≥ 2 m, giới hạn số lần bật...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "GV tự làm từng tư thế theo mô tả của AI; loại mọi mô tả gối thẳng khi tiếp đất hoặc thân ngả sau",
+    "Đối chiếu kỹ thuật với SGK và kế hoạch dạy học của trường",
+    "Gạch bỏ mọi gợi ý quay HS, đo và xếp hạng thành tích",
+    "Kiểm tra không có câu hỏi về cân nặng, sức khỏe, chấn thương HS"
+  ],
+  "safeguards": [
+    "Không đưa ảnh, video, tên HS vào công cụ AI",
+    "AI không đánh giá thể trạng, sức khỏe hay kỹ thuật của từng HS",
+    "GV nhận xét HS theo TT 22/2021 đã được sửa đổi bởi TT 89/2026; không xếp hạng theo thành tích trong tiết"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

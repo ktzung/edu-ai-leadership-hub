@@ -1,0 +1,32 @@
+{
+  "id": "p-k21-nc",
+  "title": "Soát phiếu thí nghiệm mạch điện về an toàn, cách mắc dụng cụ đo và số liệu (KHTN – Vật lý THCS)",
+  "problem": "Trước tiết đo điện, GV cần soát phiếu thí nghiệm: quy tắc an toàn, cách mắc ampe kế, vôn kế, độ chia nhỏ nhất và đáp án số chỉ. Tự soát dễ sót lỗi; AI có thể bỏ quên quy tắc an toàn hoặc tính sai số chỉ.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k21-nang-cao", "kit-k21-co-ban", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Khoa học tự nhiên (Vật lý) THCS, chuyên soát học liệu thí nghiệm điện về an toàn và tính đúng. Bạn không thay giáo viên kiểm mạch thật.\nBối cảnh: lớp {{lop}} làm thí nghiệm mạch một đèn. Nguồn điện được phép dùng: {{nguon_dien}}. Dụng cụ đo của trường: {{dung_cu_do}}. Thí nghiệm có đo cường độ dòng điện ở hai phía đèn và hiệu điện thế hai đầu đèn; các cách mắc sai chỉ được thử trên phần mềm mô phỏng.\nPhiếu nháp của giáo viên:\n{{ban_nhap_phieu}}\nNhiệm vụ: (1) liệt kê lỗi về an toàn điện còn thiếu hoặc sai trong phiếu; (2) kiểm mọi sơ đồ, câu mô tả cách mắc: ampe kế phải nối tiếp, vôn kế phải song song; (3) tính lại mọi đáp án số chỉ từ thang đo và số vạch, ghi phép tính; (4) chỉ ra câu nào có thể khiến học sinh nghĩ dòng điện giảm sau khi qua đèn; (5) đề xuất cách sửa ngắn cho từng lỗi.\nRàng buộc: không đề xuất dùng điện lưới, ổ cắm hay nguồn ngoài danh sách được phép; không đề xuất thử mắc sai trên mạch thật; giữ nguyên nội dung đúng của giáo viên, chỉ đề xuất sửa. Nếu thiếu thông tin về thang đo hoặc nguồn, hỏi lại thay vì đoán. Không gán mã yêu cầu cần đạt (ghi 'GV đối chiếu Chương trình GDPT 2018, TT 32/2018 sửa đổi bởi TT 17/2025').\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; bảng 4 cột (Vị trí trong phiếu | Vấn đề | Loại: an toàn / cách mắc / số liệu / quan niệm | Đề xuất sửa); cuối cùng là danh sách phép tính số chỉ đã kiểm.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "8", "required": true },
+    { "name": "nguon_dien", "label": "Nguồn điện được phép dùng", "example": "2 pin 1,5 V mắc nối tiếp", "required": true },
+    { "name": "dung_cu_do", "label": "Dụng cụ đo và thang đo", "example": "ampe kế thang 0,6 A và 3 A (30 vạch); vôn kế thang 3 V và 6 V (30 vạch)", "required": true, "multiline": true },
+    { "name": "ban_nhap_phieu", "label": "Bản nháp phiếu thí nghiệm (không tên học sinh)", "example": "Bài 1. Lắp mạch, đóng công tắc rồi nối ampe kế... Bài 2. Ampe kế thang 0,6 A, kim ở vạch 14, số chỉ là ...", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 8; 2 pin 1,5 V; ampe kế 0,6 A/3 A, vôn kế 3 V/6 V, 30 vạch; phiếu nháp có câu 'đóng công tắc rồi nối ampe kế' và câu 'dòng điện bị đèn tiêu thụ một phần'.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n| Bài 1 | 'Đóng công tắc rồi nối ampe kế' – lắp khi mạch kín | an toàn | Đổi thành 'mở công tắc, lắp xong, GV kiểm rồi mới đóng' |\n| Bài 1 | Chưa nhắc chọn thang lớn nhất trước | an toàn | Thêm bước chọn thang 3 A trước |\n| Bài 3 | 'Dòng điện bị đèn tiêu thụ một phần' | quan niệm | Đổi thành 'đèn nhận năng lượng điện; cường độ như nhau ở mọi điểm của mạch không phân nhánh' |\nPhép tính: 0,6 A : 30 = 0,02 A; 14 × 0,02 = 0,28 A.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tự tính lại mọi số chỉ từ thang đo và số vạch của thiết bị trường",
+    "Phiếu sau khi sửa có đủ 5 bước an toàn và không có ổ cắm, điện lưới",
+    "Cách mắc sai chỉ xuất hiện trong phần mô phỏng",
+    "GV vẫn tự lắp thử mạch thật trước tiết; AI không thay bước này"
+  ],
+  "safeguards": [
+    "Không dán tên, ảnh học sinh vào công cụ AI",
+    "Tuyệt đối không dùng điện lưới cho thí nghiệm của học sinh; chỉ nguồn hiệu điện thế thấp do GV cấp",
+    "AI không chấm điểm; đánh giá học sinh THCS theo TT 22/2021 đã được sửa đổi bởi TT 89/2026 do GV thực hiện"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

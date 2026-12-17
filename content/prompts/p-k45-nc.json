@@ -1,0 +1,33 @@
+{
+  "id": "p-k45-nc",
+  "title": "Tạo bộ số đo luyện tập cho dự án tưới nhỏ giọt mô hình, có đáp án và quy tắc an toàn (Công nghệ THPT)",
+  "problem": "GV cần thêm bộ số đo lưu lượng để các nhóm luyện tính độ đồng đều, thời gian tưới và tổng nước, nhưng AI hay tính sai, bỏ giả thiết lưu lượng không đổi và gợi ý bơm cắm điện lưới, kim tiêm hoặc hóa chất không phù hợp lớp học.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k45-nang-cao", "kit-k45-co-ban", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Công nghệ THPT (định hướng nông nghiệp), giúp giáo viên chuẩn bị dữ liệu luyện tập cho dự án mô hình tưới nhỏ giọt trọng lực. Bạn không làm dự án thay học sinh và không chấm bài.\nBối cảnh: lớp {{lop}}, mô hình dùng bình nhựa treo cao, một ống chính, {{so_chau}} đầu nhỏ giọt cho {{so_chau}} chậu. Nhu cầu nước giả định: {{nhu_cau_nuoc}}. Ràng buộc của dự án: {{rang_buoc}}. Độ đồng đều trong bài tính bằng lưu lượng nhỏ nhất chia lưu lượng trung bình (chỉ số của bài học, không phải tiêu chuẩn kỹ thuật).\nNhiệm vụ: (1) tạo 2 bộ số đo giả lập (mL trong 10 phút) cho mỗi chậu: lần 1 chậu càng xa nguồn càng ít nước, độ đồng đều dưới 80%; lần 2 sau một cải tiến nêu rõ (nâng bình, cấp nước hai đầu hoặc chỉnh đầu nhỏ giọt), độ đồng đều trên 90% nhưng còn 1 chậu chưa đạt nhu cầu ± 10%; (2) với mỗi lần tính: trung bình, độ đồng đều, thời gian để chậu ít nước nhất đủ nhu cầu (làm tròn lên phút), lượng nước chậu nhiều nhất nhận khi đó, tổng nước dùng; ghi giả thiết lưu lượng không đổi; (3) 4 câu hỏi phiếu học tập có đáp án; (4) 4 quy tắc an toàn điện, nước, vật sắc, vệ sinh. Gợi ý cho nhóm cần hỗ trợ: {{nhom_can_ho_tro}}.\nRàng buộc: không gợi ý thiết bị điện lưới, kim tiêm, phân bón, thuốc bảo vệ thực vật; tự tính lại mọi con số trước khi trả lời. Không dùng tên người thật; không gán mã yêu cầu cần đạt, nếu cần ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV tính lại và đo thử trước khi dùng'; sau đó bảng số đo 2 lần, bảng kết quả tính có phép tính, 4 câu hỏi có đáp án, 4 quy tắc an toàn.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "11", "required": true },
+    { "name": "so_chau", "label": "Số chậu", "example": "4", "required": true },
+    { "name": "nhu_cau_nuoc", "label": "Nhu cầu nước giả định mỗi chậu", "example": "250 mL/chậu/ngày", "required": true },
+    { "name": "rang_buoc", "label": "Ràng buộc của dự án", "example": "không điện lưới, vật liệu tái sử dụng, chi phí ≤ 50.000 đ", "required": true, "multiline": true },
+    { "name": "nhom_can_ho_tro", "label": "Mô tả nhóm cần hỗ trợ (không ghi tên)", "example": "khoảng 3 nhóm tính thời gian theo trung bình, quên giả thiết", "required": false, "multiline": true }
+  ],
+  "sampleInput": "Lớp 11; 4 chậu; 250 mL/chậu/ngày; không điện lưới, vật liệu tái sử dụng, chi phí ≤ 50.000 đ; 3 nhóm tính thời gian theo trung bình.",
+  "sampleOutput": "BẢN NHÁP – GV tính lại và đo thử trước khi dùng\nLần 1 (mL/10 phút): 60, 52, 44, 36. TB 192 : 4 = 48; đồng đều 36 : 48 = 75%. Chậu 4: 3,6 mL/phút → 250 : 3,6 ≈ 69,4 → 70 phút; chậu 1: 6,0 × 70 = 420 mL; tổng 19,2 × 70 = 1.344 mL. Giả thiết: lưu lượng không đổi khi mực nước hạ.\nLần 2 (nâng bình từ 60 lên 90 cm): 54, 50, 48, 46. TB 49,5; đồng đều 46 : 49,5 ≈ 93%; 250 : 4,6 ≈ 54,3 → 55 phút; chậu 1: 5,4 × 55 = 297 mL – vượt 275 mL, chưa đạt...\nAn toàn: không dùng điện lưới gần nước; GV đục lỗ, HS không dùng vật sắc...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tính lại trung bình, độ đồng đều (nhỏ nhất chia trung bình), thời gian làm tròn lên, lượng nước chậu nhiều nhất và tổng nước",
+    "Kiểm lần 1 dưới 80%, lần 2 trên 90% và còn đúng 1 chậu chưa đạt nhu cầu ± 10%",
+    "Kiểm có ghi giả thiết lưu lượng không đổi",
+    "Xóa mọi gợi ý điện lưới, kim tiêm, phân bón, thuốc bảo vệ thực vật"
+  ],
+  "safeguards": [
+    "Không dán ảnh, tên học sinh vào công cụ AI",
+    "AI không chấm sản phẩm, không xếp loại học sinh; GV đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026",
+    "GV thử mô hình và kiểm quy tắc an toàn trước khi cho HS làm"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

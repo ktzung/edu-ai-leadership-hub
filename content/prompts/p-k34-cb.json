@@ -1,0 +1,31 @@
+{
+  "id": "p-k34-cb",
+  "title": "Soạn bộ thẻ tư liệu di sản có ba mức kiểm chứng (Giáo dục địa phương THCS)",
+  "problem": "GV cần thêm thẻ tư liệu và thẻ phản ví dụ cho tiết tìm tư liệu di sản, nhưng AI hay tự thêm năm xây, tên người, danh hiệu cho di tích mà không có nguồn.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k34-co-ban", "L08", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Giáo dục địa phương THCS, giúp giáo viên soạn học liệu. Bạn không phải nguồn sử liệu và không được bổ sung sự kiện.\nBối cảnh: lớp {{lop}}, tiết 45 phút. Di sản dùng trong bài: {{di_san}}. Học sinh hay chép thông tin từ mạng xã hội hoặc AI mà không hỏi nguồn. Tài liệu giáo viên cung cấp (chỉ được dùng đúng nội dung này): {{tai_lieu_cung_cap}}.\nNhiệm vụ: soạn {{so_the}} thẻ tư liệu ngắn để học sinh xếp vào ba mức: A (có đơn vị/tác giả, thời điểm, căn cứ), B (lời kể, ảnh gia đình, một nguồn), C (không tác giả, không căn cứ, đầu ra AI). Mỗi mức ít nhất một thẻ. Kèm đáp án mức và một lý do cho từng thẻ, cùng 5 câu hỏi thẻ nguồn.\nRàng buộc: thẻ A và B chỉ lấy thông tin có trong tài liệu được cung cấp; không tự viết năm, tên người, số liệu, danh hiệu. Thẻ C được phép là thông tin sai, nhưng phải ghi rõ trong đáp án là 'thông tin không kiểm chứng, do người soạn đặt ra làm phản ví dụ'. Nếu di sản là địa danh tưởng tượng, ghi '(tưởng tượng)' sau tên. Thẻ có ảnh người phải ghi điều kiện xin phép. Không dùng tên thật của người dân. Không gán mã yêu cầu cần đạt; nếu cần, ghi 'GV đối chiếu Chương trình GDPT 2018 và tài liệu GDĐP đã được phê duyệt'. Thiếu tài liệu thì hỏi lại, không đoán.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; (1) danh sách thẻ đánh số T1…; (2) bảng Thẻ – Mức – Lý do; (3) 3 lỗi học sinh hay mắc khi xếp và câu hỏi gợi mở cho từng lỗi.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "7", "required": true },
+    { "name": "di_san", "label": "Di sản dùng trong bài", "example": "giếng làng thôn Đông, xã Minh Họa (tưởng tượng)", "required": true },
+    { "name": "tai_lieu_cung_cap", "label": "Đoạn tài liệu GV cung cấp (đã duyệt hoặc giả lập)", "example": "Tài liệu GDĐP xã Minh Họa (giả lập), tr. 12: giếng được tu sửa năm 2010 bằng tiền góp của các hộ.", "required": true, "multiline": true },
+    { "name": "so_the", "label": "Số thẻ", "example": "6", "required": true }
+  ],
+  "sampleInput": "Lớp 7; giếng làng thôn Đông, xã Minh Họa (tưởng tượng); tài liệu giả lập: tu sửa năm 2010 bằng tiền góp; 6 thẻ.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(1) T1. Tài liệu GDĐP xã Minh Họa (giả lập), tr. 12: giếng được tu sửa năm 2010... T2. Lời kể một người cao tuổi (không ghi tên, đã đồng ý)... T3. Bài đăng không tác giả: 'giếng có từ 500 năm' (phản ví dụ do người soạn đặt ra)...\n(2) T1 – A – có đơn vị biên soạn, trang, năm; T2 – B – lời kể một người; T3 – C – không tác giả, không căn cứ...\n(3) Lỗi: tin thẻ có năm cụ thể – hỏi 'năm này dựa vào đâu?'...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Mọi năm, tên, số liệu ở thẻ A và B đều có trong tài liệu GV đã cung cấp",
+    "Thẻ C được ghi rõ là phản ví dụ, không để lẫn vào sản phẩm trưng bày",
+    "Địa danh tưởng tượng có ghi '(tưởng tượng)'; không có tên người dân thật"
+  ],
+  "safeguards": [
+    "Không dán ảnh, tên người dân hay học sinh vào công cụ AI",
+    "AI không phải nguồn sử liệu; không dùng đầu ra AI làm thẻ mức A",
+    "Ảnh có mặt người chỉ dùng khi đã được đồng ý"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

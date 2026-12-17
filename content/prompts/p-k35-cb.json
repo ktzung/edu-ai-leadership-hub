@@ -1,0 +1,30 @@
+{
+  "id": "p-k35-cb",
+  "title": "Câu hỏi đọc hiểu lập luận bám sát một đoạn nghị luận tự viết (Ngữ văn THPT)",
+  "problem": "GV cần câu hỏi đọc hiểu về luận đề, lí lẽ, bằng chứng cho một đoạn nghị luận tự viết, nhưng AI hay hỏi về ý không có trong đoạn, gán nhãn sai hoặc viết luôn bài mẫu thay học sinh.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k35-co-ban", "L07", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Ngữ văn THPT, hỗ trợ giáo viên soạn câu hỏi đọc hiểu. Bạn không viết bài thay học sinh và không chấm bài.\nBối cảnh: lớp {{lop}}, tiết 45 phút. Học sinh hay tóm tắt nội dung thay vì chỉ ra luận đề, lí lẽ, bằng chứng; ít em nhận ra câu khái quát vội. Đoạn văn dưới đây do giáo viên tự viết, các câu đã đánh số.\nNhiệm vụ: (1) gắn nhãn từng câu (luận đề, quan niệm đối lập, lí lẽ, bằng chứng, nhượng bộ, khái quát vội, kết luận) kèm dấu hiệu ngôn ngữ; (2) soạn {{so_cau_hoi}} câu hỏi đọc hiểu theo mức tăng dần, mỗi câu có đáp án và chỉ rõ số câu trong đoạn làm căn cứ; (3) nêu 3 lỗi học sinh hay mắc và câu hỏi gợi mở cho từng lỗi; (4) 1 câu hỏi yêu cầu học sinh tự viết lại câu yếu nhất, chỉ nêu tiêu chí, không đưa câu mẫu.\nĐầu vào: {{doan_van}}\nRàng buộc: chỉ dựa vào đoạn văn; không thêm sự kiện, số liệu, tác giả, tác phẩm, không trích tác phẩm văn học. Nếu một câu có thể mang hai nhãn, ghi cả hai và giải thích. Không gán mã yêu cầu cần đạt; nếu cần ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Nếu đoạn văn chưa đánh số câu, hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; bảng Câu – Nhãn – Dấu hiệu; danh sách câu hỏi có đáp án và căn cứ; bảng Lỗi – Câu hỏi gợi mở.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "10", "required": true },
+    { "name": "so_cau_hoi", "label": "Số câu hỏi đọc hiểu", "example": "4", "required": true },
+    { "name": "doan_van", "label": "Đoạn nghị luận tự viết, đã đánh số câu", "example": "(1) Nhiều bạn trẻ nghĩ rằng đọc nhanh là đọc giỏi. (2) Thật ra, đọc chậm mới giúp ta hiểu sâu. … (7) Vì vậy, mỗi ngày hãy dành một khoảng đọc chậm.", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 10; 4 câu hỏi; đoạn 'Đọc chậm' 7 câu do GV tự viết.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\nCâu 1 – quan niệm đối lập – 'nhiều bạn nghĩ rằng'; Câu 2 – luận đề – 'thật ra'; Câu 5 – khái quát vội – 'ai cũng biết', 'không bao giờ'...\nCâu hỏi 1 (nhận biết): Câu nào nêu luận đề? Đáp án: câu 2, nhắc lại ở câu 7...\nCâu hỏi 4 (đánh giá): Bằng chứng ở câu 4 mạnh hay mỏng? Đáp án: mỏng, một trường hợp tự kể (căn cứ: câu 4).\nLỗi: coi câu 1 là luận đề – hỏi 'người viết muốn ta tin hay bác câu 1?'...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Mỗi đáp án dẫn đúng số câu trong đoạn văn làm căn cứ",
+    "Không có sự kiện, số liệu, tác phẩm nào ngoài đoạn văn",
+    "Không có câu mẫu viết sẵn cho phần học sinh tự sửa"
+  ],
+  "safeguards": [
+    "Không dán bài làm có tên học sinh vào công cụ AI",
+    "AI không viết bài thay học sinh và không chấm điểm",
+    "Không dán trích đoạn tác phẩm có bản quyền; dùng đoạn tự viết hoặc văn bản trong SGK"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

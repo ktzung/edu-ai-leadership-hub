@@ -1,0 +1,33 @@
+{
+  "id": "p-k45-cb",
+  "title": "Tạo đề thiết kế kỹ thuật có tiêu chí đo được và ma trận quyết định có trọng số (Công nghệ THPT)",
+  "problem": "GV cần thêm đề thiết kế kỹ thuật cho các nhóm, nhưng AI hay viết tiêu chí mơ hồ (chắc, đẹp, tiện), không tách tiêu chí bắt buộc với tiêu chí so sánh, cộng điểm ma trận sai và gợi ý dụng cụ, vật liệu không an toàn cho lớp học.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k45-co-ban", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Công nghệ THPT, giúp giáo viên soạn đề thiết kế kỹ thuật cho nhóm học sinh. Bạn không làm sản phẩm thay học sinh và không chấm bài.\nBối cảnh: lớp {{lop}}, tiết học quy trình thiết kế kỹ thuật. Sản phẩm cần thiết kế: {{san_pham}}. Người dùng và nơi dùng: {{nguoi_dung}}. Vật liệu, dụng cụ được phép: {{vat_lieu}}. Không dùng súng keo nhiệt, máy cắt điện; dao rọc giấy chỉ dùng có tấm lót và GV giám sát.\nNhiệm vụ: (1) viết 5 tiêu chí đo được, mỗi tiêu chí ghi đại lượng, ngưỡng, dụng cụ đo và loại (bắt buộc hoặc so sánh), ít nhất 2 tiêu chí bắt buộc; (2) mô tả ngắn 3 phương án khác nhau về cấu tạo; (3) lập ma trận quyết định: điểm 1–5 cho mỗi phương án theo 4 tiêu chí so sánh, trọng số tổng 100%, ghi phép tính điểm có trọng số; có 1 phương án tổng điểm không trọng số cao nhất nhưng không đạt tiêu chí bắt buộc; (4) mô tả số đo của một nguyên mẫu không đạt đúng 1 tiêu chí để lớp phát hiện và đề xuất sửa; (5) 3 quy tắc an toàn. Gợi ý cho nhóm cần hỗ trợ: {{nhom_can_ho_tro}}.\nRàng buộc: kích thước ghi bằng mm, khối lượng bằng g, tiền bằng đồng; tự cộng lại điểm và kiểm tổng trọng số bằng 100% trước khi trả lời. Không dùng tên người thật; không gán mã yêu cầu cần đạt, nếu cần ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV cộng lại điểm và thử nguyên mẫu trước khi dùng'; sau đó bảng tiêu chí, mô tả 3 phương án, bảng ma trận có cột điểm có trọng số, bảng số đo nguyên mẫu, 3 quy tắc an toàn.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "10", "required": true },
+    { "name": "san_pham", "label": "Sản phẩm cần thiết kế", "example": "hộp đựng bút có 3 ngăn", "required": true },
+    { "name": "nguoi_dung", "label": "Người dùng và nơi dùng", "example": "HS dùng trên bàn học", "required": true },
+    { "name": "vat_lieu", "label": "Vật liệu, dụng cụ được phép", "example": "bìa carton tái sử dụng, keo sữa, băng dính giấy, kéo, thước", "required": true, "multiline": true },
+    { "name": "nhom_can_ho_tro", "label": "Mô tả nhóm cần hỗ trợ (không ghi tên)", "example": "khoảng 3 nhóm viết tiêu chí chung chung, nhân trọng số sai", "required": false, "multiline": true }
+  ],
+  "sampleInput": "Lớp 10; hộp đựng bút 3 ngăn; HS dùng trên bàn học; bìa carton tái sử dụng, keo sữa, băng dính giấy, kéo, thước; 3 nhóm nhân trọng số sai.",
+  "sampleOutput": "BẢN NHÁP – GV cộng lại điểm và thử nguyên mẫu trước khi dùng\nTiêu chí: (1) Chứa 12 bút, mỗi ngăn đứng được bút dài 150 mm – bắt buộc – đếm, thước. (2) Không đổ khi nghiêng 15° – bắt buộc – thước đo độ... (3) Đáy không quá 120 × 80 mm – so sánh...\nPhương án: A hộp gấp từ 1 tấm; B 3 ống cuộn dán chung; C hộp ghép từ 5 mảnh rời.\nMa trận (chắc chắn 40%, dễ làm 25%, chi phí 20%, gọn 15%): A 4, 4, 5, 3 → 4,05; B 3, 4, 5, 4 → 3,80; C 2, 5, 5, 5 (tổng 17, cao nhất) nhưng đổ khi nghiêng 15° → loại.\nNguyên mẫu: ngăn cao 60 mm, bút 150 mm đổ ra ngoài – không đạt tiêu chí (1); đề xuất tăng ngăn lên 90 mm...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Kiểm mỗi tiêu chí có đại lượng, ngưỡng, dụng cụ đo; có ít nhất 2 tiêu chí bắt buộc",
+    "Cộng lại điểm có trọng số từng phương án; tổng trọng số đúng 100%",
+    "Kiểm phương án bị loại thật sự không đạt tiêu chí bắt buộc",
+    "Làm thử nguyên mẫu hoặc tính lại số đo; bỏ gợi ý dụng cụ, vật liệu không an toàn"
+  ],
+  "safeguards": [
+    "Không dán ảnh, tên học sinh vào công cụ AI",
+    "AI không chấm sản phẩm, không xếp loại học sinh; GV đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026",
+    "GV kiểm quy tắc an toàn dụng cụ cắt trước khi phát đề cho HS"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

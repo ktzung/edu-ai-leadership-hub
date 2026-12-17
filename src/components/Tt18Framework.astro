@@ -1,0 +1,90 @@
+---
+// Khung năng lực số TT 18/2026: 6 miền, 20 năng lực thành phần, 3 mức; 24 năng lực bổ sung của CBQL.
+// Dữ liệu chép từ Phụ lục bản PDF ký số: content/legal/tt18-khung.json.
+import khung from '../../content/legal/tt18-khung.json';
+import { u } from '../lib/url';
+interface Props { compact?: boolean; headingId?: string }
+const { compact = false, headingId = 'tt18-h' } = Astro.props;
+const total = khung.domains.reduce((n, d) => n + d.competencies.length, 0);
+const totalCbql = khung.cbql.domains.reduce((n, d) => n + d.competencies.length, 0);
+const levelName = Object.fromEntries(khung.levels.map((l) => [l.id, l.name]));
+---
+<section class="tt18" aria-labelledby={headingId} data-tt18>
+  <h2 id={headingId}>Khung năng lực số TT 18/2026: {khung.domains.length} miền, {total} năng lực thành phần</h2>
+  <p class="hint">
+    Nguồn: {khung.source}, đọc ngày {khung.verifiedAt.split('-').reverse().join('/')}.
+    <a href={khung.sourceUrl} rel="noopener" target="_blank">Mở PDF gốc</a> ·
+    <a href={u('/legal#tt18-2026')}>Hồ sơ văn bản</a>
+  </p>
+
+  <div class="grid tt18-domains">
+    {khung.domains.map((d) => (
+      <section class="card" data-domain={d.id}>
+        <p class="tt18-kicker">Miền {d.id} · {d.competencies.length} năng lực</p>
+        <h3>{d.name}</h3>
+        {!compact && <p class="hint">{d.summary}</p>}
+        <dl class="tt18-list">
+          {d.competencies.map((c) => (
+            <div>
+              <dt><span class="tt18-code">{c.code}</span> {c.name}</dt>
+              {!compact && <dd>{c.definition}</dd>}
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </div>
+
+  <h3>Ba mức độ ({khung.levelsPage})</h3>
+  <div class="table-wrap">
+    <table>
+      <caption>Mức sau bao gồm tiêu chí của mức trước. Ví dụ năng lực {khung.example.code}. {khung.example.name} ({khung.example.table}), trích nguyên văn.</caption>
+      <thead><tr><th scope="col">Mức</th><th scope="col">Ý nghĩa</th><th scope="col">Ví dụ {khung.example.code} {khung.example.name}</th></tr></thead>
+      <tbody>
+        {khung.levels.map((l) => (
+          <tr>
+            <th scope="row">{l.name}</th>
+            <td>{l.meaning}</td>
+            <td><ul>{(khung.example.byLevel as Record<string, string[]>)[l.id].map((x) => <li>{x}</li>)}</ul></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <details class="card" open={!compact}>
+    <summary><strong>CBQL: thêm {totalCbql} năng lực thuộc {khung.cbql.domains.length} miền ({khung.cbql.table})</strong></summary>
+    <p>{khung.cbql.intro}</p>
+    <div class="grid">
+      {khung.cbql.domains.map((d) => (
+        <section data-cbql-domain={d.id}>
+          <h4>Miền {d.id}. {d.name}</h4>
+          <ol class="tt18-cbql">{d.competencies.map((c) => <li><span class="tt18-code">{c.code}</span> {c.name}</li>)}</ol>
+        </section>
+      ))}
+    </div>
+  </details>
+
+  <div class="note">
+    <p><strong>Đọc đúng khung</strong></p>
+    <ul>{khung.cautions.map((c) => <li>{c}</li>)}</ul>
+    <p class="hint">Bảng mô tả theo cấp học: {khung.tables.map((t) => `${t.name} (${t.pages})`).join('; ')}. Mỗi mức trong bảng: {Object.values(levelName).join(' – ')}.</p>
+  </div>
+</section>
+
+<style>
+  .tt18 { margin: 1.6rem 0; }
+  .tt18-domains { margin: .8rem 0 1.2rem; }
+  .tt18-kicker { margin: 0; color: var(--teal); font-weight: 700; font-size: .82rem; text-transform: uppercase; letter-spacing: .02em; }
+  .tt18 h3 { margin: .2rem 0 .4rem; }
+  .tt18-list { margin: .4rem 0 0; }
+  .tt18-list div { margin: .45rem 0; }
+  .tt18-list dt { font-weight: 600; }
+  .tt18-list dd { margin: .15rem 0 0; color: var(--muted, #4a5b6c); font-size: .92rem; }
+  .tt18-code { display: inline-block; min-width: 2.2rem; font-variant-numeric: tabular-nums; color: var(--teal); font-weight: 700; }
+  .tt18-cbql { padding-left: 0; list-style: none; }
+  .tt18-cbql li { margin: .35rem 0; }
+  .tt18 table ul { margin: 0; padding-left: 1.1rem; }
+  .tt18 caption { text-align: left; padding: .3rem 0; color: var(--muted, #4a5b6c); }
+  .tt18 details summary { cursor: pointer; }
+</style>

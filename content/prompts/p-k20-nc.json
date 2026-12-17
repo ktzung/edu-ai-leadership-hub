@@ -1,0 +1,32 @@
+{
+  "id": "p-k20-nc",
+  "title": "Lập bảng cộng dồn và câu hỏi thảo luận từ số liệu thí nghiệm xác suất của lớp (Toán THCS)",
+  "problem": "Sau thí nghiệm tung vật, GV cần nhanh bảng tần số tương đối cộng dồn và câu hỏi thảo luận từ số liệu thật của lớp, nhưng AI hay cộng các tỉ lệ, làm tròn không nhất quán và gọi ước lượng là 'xác suất chính xác'.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k20-nang-cao", "kit-k20-co-ban", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Toán THCS (mạch Thống kê và Xác suất), giúp giáo viên chuẩn bị phần thảo luận sau thí nghiệm. Bạn không chấm điểm, không đánh giá học sinh hay nhóm.\nBối cảnh: lớp {{lop}} làm thí nghiệm với biến cố '{{bien_co}}'. Mỗi nhóm thử {{so_lan_moi_nhom}} lần. Số lần biến cố xảy ra theo nhóm (chỉ ghi chữ cái nhóm): {{ket_qua_cac_nhom}}.\nNhiệm vụ: (1) tính tần số tương đối của từng nhóm; (2) lập bảng cộng dồn theo thứ tự nhóm: tổng số lần thử, tổng số lần xảy ra, tần số tương đối cộng dồn; (3) nêu khoảng dao động của các nhóm và của đường cộng dồn từ nhóm thứ ba trở đi; (4) viết 4 câu hỏi thảo luận giúp học sinh thấy kết quả ổn định dần khi số lần thử tăng; (5) nêu 3 lỗi tính toán học sinh hay mắc với bộ số liệu này.\nRàng buộc: cộng dồn bằng số lần (không cộng các tỉ lệ); làm tròn đến hàng phần nghìn thống nhất; ghi phép chia cho mỗi ô. Luôn gọi kết quả là 'ước lượng xác suất', kèm điều kiện thí nghiệm; không khẳng định xác suất chính xác trừ khi biến cố có xác suất lý thuyết rõ ràng. Nếu tổng số liệu không khớp số nhóm hoặc số lần, dừng lại và báo lỗi. Không nhắc tên học sinh. Nếu thiếu dữ liệu, hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; bảng từng nhóm; bảng cộng dồn; danh sách câu hỏi; danh sách lỗi; dòng cuối 'Tổng kiểm tra: … lần xảy ra / … lần thử'.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "8", "required": true },
+    { "name": "bien_co", "label": "Biến cố", "example": "nắp chai rơi ngửa (mặt trong hướng lên)", "required": true },
+    { "name": "so_lan_moi_nhom", "label": "Số lần thử mỗi nhóm", "example": "50", "required": true },
+    { "name": "ket_qua_cac_nhom", "label": "Số lần xảy ra theo nhóm (không tên học sinh)", "example": "A 18, B 22, C 15, D 20, E 19, F 23, G 17, H 21", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 8; nắp chai rơi ngửa; 50 lần mỗi nhóm; A 18, B 22, C 15, D 20, E 19, F 23, G 17, H 21.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\nTừng nhóm: A 18/50 = 0,360; B 22/50 = 0,440; C 15/50 = 0,300; ... H 21/50 = 0,420.\nCộng dồn: sau A 18/50 = 0,360; sau B 40/100 = 0,400; sau C 55/150 ≈ 0,367; sau D 75/200 = 0,375; ... sau H 155/400 ≈ 0,388.\nDao động: nhóm 0,300–0,460; cộng dồn từ nhóm C: 0,367–0,390.\nCâu hỏi: 'Vì sao nhóm C và F khác nhau nhiều mà đường cộng dồn ít thay đổi?'...\nLỗi: chia cho số lần sấp; cộng các tỉ lệ; làm tròn không thống nhất.\nTổng kiểm tra: 155 lần xảy ra / 400 lần thử.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tự tính lại từng ô cộng dồn bằng bảng tính hoặc máy tính cầm tay",
+    "Tổng số lần xảy ra và tổng số lần thử khớp với dữ liệu lớp",
+    "Không có câu gọi ước lượng là xác suất chính xác",
+    "Câu hỏi thảo luận dùng đúng số liệu của lớp, không thêm dữ liệu khác"
+  ],
+  "safeguards": [
+    "Chỉ dán số liệu tổng hợp theo nhóm, không tên hay mã học sinh",
+    "AI không chấm điểm, không xếp hạng nhóm; đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026 do GV thực hiện",
+    "Thí nghiệm dùng vật nhỏ an toàn, không dùng đồ sắc nhọn hay vật nhỏ dễ nuốt với học sinh nhỏ tuổi"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

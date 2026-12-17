@@ -1,0 +1,32 @@
+{
+  "id": "p-k19-nc",
+  "title": "Tạo bộ nguồn giả lập để luyện phản biện nguồn trong bài nghị luận (Ngữ văn THCS)",
+  "problem": "GV cần nhiều bộ nguồn luyện tập có độ tin cậy khác nhau cho bài nghị luận, nhưng AI hay gắn tên báo, cơ quan, khảo sát có thật hoặc đưa tỉ lệ cộng không khớp.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k19-nang-cao", "kit-k19-co-ban", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Ngữ văn THCS, giúp giáo viên soạn học liệu luyện phản biện nguồn. Bạn không viết bài nghị luận thay học sinh.\nBối cảnh: lớp {{lop}} đang học viết đoạn văn nghị luận về chủ đề '{{chu_de}}'. Học sinh kiểm nguồn bằng 4 câu hỏi: Ai viết? Khi nào? Bằng chứng gì, thu thập thế nào? Viết để làm gì?\nNhiệm vụ: tạo {{so_nguon}} nguồn giả lập ngắn (mỗi nguồn 2–4 câu) về chủ đề trên, có độ tin cậy khác nhau, gồm ít nhất một nguồn dùng được, một nguồn dùng thận trọng, một nguồn không dùng. Sau đó viết một đoạn văn 4–5 câu có ít nhất 3 lỗi lập luận (khái quát quá mức, dùng nguồn không rõ, kết luận không theo lý lẽ) để học sinh tìm lỗi.\nRàng buộc: mọi nguồn ghi 'NGUỒN GIẢ LẬP'; chỉ dùng tên 'Trường Minh Họa', 'GV A', 'GV B', ứng dụng tưởng tượng; không dùng tên báo, cơ quan, người, khảo sát, nghiên cứu có thật. Nếu có số liệu, các phần phải cộng đúng bằng tổng và ghi phép tính tỉ lệ. Không nhắm vào học sinh, nhóm người hay địa phương cụ thể. Mức độ phù hợp: {{muc_do}}. Nếu chủ đề không phù hợp lứa tuổi, nói rõ và đề xuất chủ đề khác.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; (1) danh sách nguồn A, B, C…; (2) bảng đáp án: Nguồn | Ai viết | Khi nào | Bằng chứng | Mục đích | Kết luận và lý do; (3) đoạn văn có lỗi; (4) đáp án các lỗi; (5) phép tính kiểm tra số liệu.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "8", "required": true },
+    { "name": "chu_de", "label": "Chủ đề nghị luận", "example": "có nên mang điện thoại đến trường", "required": true },
+    { "name": "so_nguon", "label": "Số nguồn", "example": "4", "required": true },
+    { "name": "muc_do", "label": "Mức độ phù hợp với lớp", "example": "câu ngắn, số liệu đơn giản, tối đa 2 con số mỗi nguồn", "required": false, "multiline": true }
+  ],
+  "sampleInput": "Lớp 8; chủ đề 'có nên mang điện thoại đến trường'; 4 nguồn; câu ngắn, số liệu đơn giản.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(1) Nguồn A – NGUỒN GIẢ LẬP: Bản tin Trường Minh Họa, tháng 11, nhóm GV khối 8: phiếu ẩn danh, 100 học sinh trả lời; 70 em mang điện thoại, trong đó 25 em nói từng bị phân tâm trong giờ... Nguồn B – NGUỒN GIẢ LẬP: bài đăng không tác giả: 'Điện thoại làm mọi học sinh mất tập trung'...\n(2) A: dùng được, ghi giới hạn một trường; B: không dùng, không tác giả, khái quát 'mọi'...\n(3) Đoạn văn có lỗi: 'Ai mang điện thoại cũng mất tập trung...'\n(5) Kiểm tra: 25/70 ≈ 36%; 70/100 = 70%.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Không có tên báo, cơ quan, người hay khảo sát có thật trong bộ nguồn",
+    "Tự tính lại mọi tỉ lệ; các phần cộng đúng bằng tổng",
+    "Có đủ ba mức dùng được, thận trọng, không dùng với lý do theo 4 câu hỏi",
+    "Đoạn văn có lỗi chứa đúng số lỗi ghi trong đáp án"
+  ],
+  "safeguards": [
+    "Không dán bài viết có tên học sinh vào công cụ AI",
+    "Bộ nguồn chỉ dùng trong lớp, ghi rõ giả lập, không đăng công khai như tin thật",
+    "AI không chấm điểm; đánh giá học sinh THCS theo TT 22/2021 đã được sửa đổi bởi TT 89/2026, do GV thực hiện"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

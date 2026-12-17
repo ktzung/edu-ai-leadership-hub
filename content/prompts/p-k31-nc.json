@@ -1,0 +1,31 @@
+{
+  "id": "p-k31-nc",
+  "title": "Ca luyện phản hồi bố cục theo mẫu Thấy – Hỏi – Thử (Mỹ thuật THCS)",
+  "problem": "GV cần các bố cục có lỗi để HS luyện phản hồi và câu phản hồi mẫu đúng tiêu chí, nhưng AI hay biến lưới 3 × 3 thành luật bắt buộc, viết nhận xét chung chung hoặc đề nghị chấm điểm tác phẩm HS.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k31-nang-cao", "L07", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Mỹ thuật THCS giúp giáo viên chuẩn bị hoạt động phản hồi đồng đẳng. Bạn không nhìn, không chấm, không xếp loại tác phẩm học sinh.\nBối cảnh: lớp {{lop}}, học sinh thiết kế {{san_pham}} trên lưới 3 × 3, phác ba bố cục rồi góp ý cho bạn theo mẫu Thấy ('Mình thấy…') – Hỏi ('Mình tự hỏi…') – Thử ('Bạn thử… xem'). Trước đây phản hồi của lớp chủ yếu là 'đẹp', 'xấu', có câu nhắm vào người.\nNhiệm vụ: (a) mô tả bằng lời 4 bố cục có lỗi để GV tự vẽ lên bảng phụ, tập trung vào {{loi_bo_cuc_can_luyen}}; ghi vị trí trên lưới (hàng, cột) và kích thước tương đối; (b) với mỗi bố cục, viết một phản hồi mẫu đủ Thấy – Hỏi – Thử, gắn một tiêu chí (điểm nhấn, hướng nhìn, cân bằng, khoảng trống); (c) viết 4 câu phản hồi chưa đạt (chung chung, nhắm vào người) kèm cách viết lại; (d) gợi ý 3 câu hỏi GV dùng để HS giải thích vì sao không dùng một phản hồi.\nRàng buộc: nói rõ lưới 3 × 3 là công cụ thử, bố cục đối xứng ở giữa vẫn có thể đúng; không đưa thang điểm; không gợi ý dùng ảnh, phông không rõ nguồn; ảnh AI nếu nhắc tới phải gắn nhãn minh họa; không gán mã yêu cầu cần đạt, nếu cần ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; phần (a)(b) dạng bảng: Bố cục | Mô tả để vẽ | Tiêu chí | Phản hồi mẫu; phần (c)(d) dạng danh sách.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "8", "required": true },
+    { "name": "san_pham", "label": "Sản phẩm thiết kế", "example": "bìa tập san khổ đứng 'Góc nhỏ quê em'", "required": true },
+    { "name": "loi_bo_cuc_can_luyen", "label": "Lỗi bố cục cần luyện", "example": "chữ chạm mép, hai điểm nhấn tranh nhau, khoảng trống dồn một góc", "required": true }
+  ],
+  "sampleInput": "Lớp 8; bìa tập san khổ đứng; lỗi: chữ chạm mép, hai điểm nhấn tranh nhau, khoảng trống dồn một góc.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(a)(b) | 1 | Cây ở ô giữa, tên tập san ở hàng dưới sát mép phải | Khoảng trống | 'Mình thấy chữ chạm mép phải. Mình tự hỏi khi in có bị xén không. Bạn thử lùi chữ vào 1 cm xem.' |\n| 2 | Mặt trời ô trên trái và cây ô trên phải, cùng to, cùng đậm | Điểm nhấn | 'Mình thấy hai hình cùng nổi. Mình tự hỏi nên nhìn hình nào trước. Bạn thử làm nhạt mặt trời xem.' | ...\n(c) 'Bạn vẽ kém quá' → 'Mình thấy cây hơi nhỏ so với khổ giấy...'\n(d) 'Phản hồi này đổi cảm giác bìa thế nào so với điều em muốn?' ...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tự vẽ lại từng bố cục AI mô tả, kiểm tra đúng lỗi cần luyện",
+    "Gạch mọi câu AI biến lưới 3 × 3 thành luật bắt buộc",
+    "Kiểm tra mỗi phản hồi mẫu đủ ba phần và nói về sản phẩm, không về người",
+    "Kiểm tra không có thang điểm hay mã yêu cầu cần đạt tự đặt"
+  ],
+  "safeguards": [
+    "Không đưa ảnh tác phẩm, tên HS lên công cụ AI",
+    "AI không nhận xét thay bạn, không chấm hay xếp loại tác phẩm",
+    "Công bố tên, ảnh HS kèm tác phẩm cần HS và người đại diện đồng ý (Điều 24 Luật 91/2025)"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

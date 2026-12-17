@@ -1,0 +1,33 @@
+{
+  "id": "p-k29-cb",
+  "title": "Soạn đề bài thiết kế kỹ thuật có tiêu chí đo được và ma trận lựa chọn (Công nghệ THCS)",
+  "problem": "GV cần thêm đề bài thiết kế, tiêu chí mẫu và ma trận lựa chọn cho tiết quy trình thiết kế kỹ thuật, nhưng AI hay viết tiêu chí không đo được ('đẹp, chắc'), cộng sai điểm có trọng số và gợi ý vật liệu, dụng cụ không an toàn cho học sinh.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k29-co-ban", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Công nghệ THCS, giúp giáo viên chuẩn bị tiết học về quy trình thiết kế kỹ thuật. Bạn không làm thay học sinh và không chấm sản phẩm.\nBối cảnh: lớp {{lop}}, tiết {{thoi_luong}}, học sinh làm việc nhóm 4 người. Đề bài thiết kế: {{de_bai}}. Vật liệu và dụng cụ có sẵn: {{vat_lieu_co_san}}. Lớp dùng năm bước: xác định vấn đề và tiêu chí; tìm hiểu, đề xuất, chọn giải pháp; làm nguyên mẫu; thử nghiệm, đánh giá; lập hồ sơ kỹ thuật.\nNhiệm vụ: viết câu vấn đề; 4 tiêu chí đo được, mỗi tiêu chí có con số, đơn vị và dụng cụ đo, ghi rõ tiêu chí bắt buộc hay mong muốn; 3 ý tưởng giải pháp mô tả bằng lời đủ để học sinh vẽ phác; một ma trận lựa chọn có trọng số {{trong_so}} với điểm 1–3 và tổng điểm; bảng thử nghiệm mẫu có một lần chưa đạt và một điều chỉnh cụ thể; 3 câu hỏi kiểm tra có đáp án.\nRàng buộc: chỉ dùng vật liệu và dụng cụ trong danh sách có sẵn; không đề xuất dao rọc giấy cho học sinh, keo nóng, nguồn nhiệt hay điện lưới. Tiêu chí không được dùng từ chung như 'đẹp, chắc, tiện' mà không có số. Ghi phép nhân trong từng ô ma trận và tự cộng lại hai lần. Không gán mã yêu cầu cần đạt; nếu cần nhắc, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin về vật liệu hay thời lượng thì hỏi lại.\nĐịnh dạng: (1) câu vấn đề; (2) bảng tiêu chí: tiêu chí, con số, dụng cụ đo, bắt buộc/mong muốn; (3) mô tả 3 ý tưởng; (4) bảng ma trận có phép nhân và tổng; (5) bảng thử nghiệm mẫu; (6) 3 câu hỏi có đáp án; (7) lưu ý an toàn. Dòng đầu ghi 'BẢN NHÁP – GV kiểm tra số liệu và an toàn trước khi dùng'.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "8", "required": true },
+    { "name": "thoi_luong", "label": "Thời lượng tiết", "example": "45 phút", "required": true },
+    { "name": "de_bai", "label": "Đề bài thiết kế", "example": "giá đỡ sách đọc để bàn học, làm từ bìa tái sử dụng", "required": true, "multiline": true },
+    { "name": "vat_lieu_co_san", "label": "Vật liệu và dụng cụ có sẵn", "example": "bìa carton A4, băng dính giấy, kéo đầu tròn, thước 30 cm, thước đo góc, cân nhà bếp", "required": true, "multiline": true },
+    { "name": "trong_so", "label": "Trọng số các tiêu chí", "example": "chắc chắn 3, chỉnh góc 2, gấp gọn 2, dễ làm 1", "required": true }
+  ],
+  "sampleInput": "Lớp 8, 45 phút; giá đỡ sách bằng bìa; bìa, băng dính giấy, kéo đầu tròn, thước, thước đo góc, cân; trọng số 3, 2, 2, 1.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra số liệu và an toàn trước khi dùng\n(1) Vấn đề: sách nằm phẳng trên bàn nên học sinh phải cúi khi đọc.\n(2) Giữ 0,6 kg trong 3 phút – cân, đồng hồ – bắt buộc; góc mặt đỡ 60°–70° – thước đo góc – bắt buộc; gấp phẳng ≤ 3 cm – thước – mong muốn...\n(3) A gấp tam giác; B mặt đỡ có chân chống chữ L; C hai tấm cài khe chéo (GV cắt khe sẵn).\n(4) B: 2 × 3 + 3 × 2 + 3 × 2 + 2 × 1 = 20; A: 3 × 3 + 1 × 2 + 2 × 2 + 3 × 1 = 18...\n(5) Lần 1 góc 72° chưa đạt → dời chân chống ra sau 1 cm → lần 2 góc 66° đạt.\n(6) Câu 1: tiêu chí nào đo được?...\n(7) Không dùng dao rọc giấy, keo nóng; GV cắt khe sẵn.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Mỗi tiêu chí có con số, đơn vị và dụng cụ đo có thật trong lớp",
+    "Tính lại từng ô ma trận và tổng điểm bằng tay",
+    "Gạch mọi vật liệu, dụng cụ ngoài danh sách có sẵn hoặc không an toàn cho học sinh",
+    "Kiểm tra bảng thử nghiệm có ít nhất một lần chưa đạt và điều chỉnh cụ thể; không có mã yêu cầu cần đạt tự đặt"
+  ],
+  "safeguards": [
+    "Không dán tên, ảnh học sinh hay ảnh sản phẩm có mặt học sinh vào công cụ AI",
+    "AI không chấm sản phẩm, không xếp loại học sinh; GV đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026",
+    "Mọi hoạt động cắt, dán do GV kiểm soát an toàn; đầu ra AI không thay thế đánh giá rủi ro của GV"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

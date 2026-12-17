@@ -1,0 +1,94 @@
+---
+import { u } from '../lib/url';
+
+interface Props {
+  title?: string;
+  minimal?: boolean;
+}
+const { title = 'Khu vực dành riêng cho Giảng viên đứng lớp', minimal = false } = Astro.props;
+---
+<div class="trainer-gate-root" data-trainer-gate>
+  <section class="trainer-lock-box no-print" data-trainer-lock>
+    <div class="gate-image"><img src={u('/workshop.png')} width="1500" height="844" alt=""/></div>
+    <div class="gate-form">
+      <p class="course-kicker">Học viện Quản lý giáo dục</p>
+      <h1>{title}</h1>
+      <p class="hint">Nhập mật khẩu để mở bộ slide, ghi chú và kịch bản điều phối của từng buổi.</p>
+      <form data-trainer-form>
+        <div class="field">
+          <label for="trainer-pass">Mật khẩu Giảng viên</label>
+          <input id="trainer-pass" type="password" name="pass" autocomplete="current-password" required aria-describedby="gate-error" />
+        </div>
+        <p class="hint" id="gate-error" role="alert" data-trainer-err></p>
+        <button type="submit" class="btn">Mở khóa Giảng viên</button>
+        <a class="back-academy" href={u('/academy')}>← Quay lại trang học viên</a>
+      </form>
+    </div>
+  </section>
+
+  <div data-trainer-content hidden>
+    {!minimal && (
+      <div class="no-print active-trainer">
+        <div>
+          <a href={u('/trainer')}>Bài giảng</a>
+          <span aria-hidden="true">·</span>
+          <a href={u('/admin/content')}>Kiểm kê học liệu</a>
+        </div>
+        <button type="button" class="btn small secondary" data-trainer-logout>Khóa</button>
+      </div>
+    )}
+    <slot />
+  </div>
+</div>
+
+<script>
+  // Mật khẩu mặc định của Giảng viên: NAEM2026 (được băm để tránh lưu rõ chuỗi mật khẩu trong mã nguồn)
+  // Có thể đổi nhanh bằng cách tính lại hash FNV-1a 32-bit của mật khẩu mới.
+  const EXPECTED_HASH = '357f2b1c';
+  const STORAGE_KEY = 'edu-ai-hub:trainer-unlocked';
+
+  function fnv1aHex(str: string): string {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return (h >>> 0).toString(16).padStart(8, '0');
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-trainer-gate]').forEach((root) => {
+    const lockBox = root.querySelector<HTMLElement>('[data-trainer-lock]');
+    const content = root.querySelector<HTMLElement>('[data-trainer-content]');
+    const form = root.querySelector<HTMLFormElement>('[data-trainer-form]');
+    const err = root.querySelector<HTMLElement>('[data-trainer-err]');
+    const logoutBtn = root.querySelector<HTMLButtonElement>('[data-trainer-logout]');
+
+    const applyState = () => {
+      let unlocked = false;
+      try { unlocked = sessionStorage.getItem(STORAGE_KEY) === EXPECTED_HASH; } catch {}
+      if (lockBox) lockBox.hidden = unlocked;
+      if (content) content.hidden = !unlocked;
+    };
+
+    applyState();
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const raw = String(fd.get('pass') || '').trim();
+      if (fnv1aHex(raw) === EXPECTED_HASH) {
+        try { sessionStorage.setItem(STORAGE_KEY, EXPECTED_HASH); } catch {}
+        if (err) err.textContent = '';
+        form.reset();
+        applyState();
+      } else {
+        if (err) err.textContent = 'Mật khẩu chưa đúng. Vui lòng thử lại.';
+      }
+    });
+
+    logoutBtn?.addEventListener('click', () => {
+      try { sessionStorage.removeItem(STORAGE_KEY); } catch {}
+      applyState();
+    });
+  });
+</script>

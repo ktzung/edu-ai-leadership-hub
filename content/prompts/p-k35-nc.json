@@ -1,0 +1,30 @@
+{
+  "id": "p-k35-nc",
+  "title": "Soạn bài nháp luyện đối chiếu nguồn có đủ bốn loại sai lệch (Ngữ văn THPT)",
+  "problem": "GV cần thêm bài nháp nghị luận giả lập kèm nguồn giả lập để HS luyện đối chiếu và sửa bài, nhưng AI hay dùng số liệu, tên báo, chuyên gia có thật hoặc viết luôn bài sửa hoàn chỉnh cho học sinh chép.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k35-nang-cao", "L08", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Ngữ văn THPT, giúp giáo viên soạn học liệu luyện đối chiếu nguồn. Bạn không viết bài thay học sinh.\nBối cảnh: lớp {{lop}}, tiết luyện sửa bài nghị luận xã hội. Học sinh hay làm tròn số liệu theo hướng có lợi, cắt ý người nói khỏi ngữ cảnh và dẫn 'theo báo' không tên.\nNhiệm vụ: soạn (1) hai nguồn giả lập ngắn về chủ đề {{chu_de}}: một bản tóm tắt khảo sát giả lập của trường có cỡ mẫu {{co_mau}} và ghi chú giới hạn mẫu, một lời phát biểu giả lập của người trong trường có câu nhượng bộ; (2) một đoạn nháp 5 câu đánh số, cố ý chứa đúng 1 câu khớp nguồn, 1 câu lệch số liệu, 1 câu sai ngữ cảnh, 1 câu không có nguồn và 1 câu kết luận mạnh hơn căn cứ; (3) đáp án cho giáo viên: loại sai lệch của từng câu và căn cứ trong nguồn, kèm câu hỏi gợi mở để học sinh tự sửa.\nRàng buộc: mọi nguồn, số liệu, người nói đều giả lập và ghi rõ '(giả lập)'; không dùng tên báo, tổ chức, chuyên gia, số liệu có thật. Phần trăm phải tính đúng từ số đếm và cỡ mẫu. Không viết bản sửa hoàn chỉnh; chỉ đưa câu hỏi gợi mở. Không gán mã yêu cầu cần đạt. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; mục Nguồn A, Nguồn B; mục Đoạn nháp; bảng đáp án Câu – Loại – Căn cứ – Câu hỏi gợi mở.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "11", "required": true },
+    { "name": "chu_de", "label": "Chủ đề nghị luận", "example": "học sinh mang bình nước riêng thay chai nhựa", "required": true },
+    { "name": "co_mau", "label": "Cỡ mẫu khảo sát giả lập", "example": "150", "required": true }
+  ],
+  "sampleInput": "Lớp 11; chủ đề học sinh mang bình nước riêng; cỡ mẫu 150.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\nNguồn A (giả lập): khảo sát tự nguyện 150 HS, 66 em (44%) mang bình nước riêng hằng ngày; mẫu không đại diện toàn trường.\nNguồn B (giả lập): GV phụ trách Đoàn trường: 'Bình riêng giảm rác nhựa, nhưng không phải bạn nào cũng có điều kiện mua...'\nĐoạn nháp: [C1] Gần 70% học sinh đã mang bình riêng... [C4] Theo báo, mỗi lớp thải 10 kg nhựa mỗi tuần...\nĐáp án: C1 – lệch số – nguồn A ghi 66/150 = 44% – 'Nguồn A ghi bao nhiêu em?'...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tính lại mọi phần trăm từ số đếm và cỡ mẫu",
+    "Đoạn nháp có đủ năm loại câu như yêu cầu, đáp án chỉ đúng căn cứ trong nguồn",
+    "Không có tên báo, tổ chức, người hay số liệu có thật; không có bản sửa hoàn chỉnh"
+  ],
+  "safeguards": [
+    "Không dán bài làm có tên học sinh vào công cụ AI",
+    "AI không viết bài thay học sinh, không chấm và không kết luận gian lận",
+    "Học sinh khai báo việc dùng AI; GV xử lý theo quy chế của nhà trường"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

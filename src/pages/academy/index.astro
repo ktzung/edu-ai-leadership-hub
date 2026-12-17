@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Badges from '../../components/Badges.astro';
 import { u } from '../../lib/url';
 const sessions = (await getCollection('sessions')).sort((a, b) => a.data.order - b.data.order);
 const PRODUCTS: Record<string, string> = {
@@ -15,27 +14,29 @@ const PRODUCTS: Record<string, string> = {
 };
 ---
 <BaseLayout title="Chương trình 8 buổi" section="academy" breadcrumb={[{ label: 'Chương trình 8 buổi' }]}>
-  <Badges sourceTag="GỐC" />
-  <h1>Chương trình bồi dưỡng: 4 ngày, 8 buổi, 32 tiết</h1>
-  <p class="lead">Khung kế thừa kịch bản gốc: 08:00–11:30 và 13:30–17:00, mỗi buổi 210 phút có nghỉ giải lao. Mỗi buổi có hoạt động giảng viên, học viên, bài tập phân hóa 4 cấp học và một sản phẩm portfolio.</p>
-  <div class="note" role="note">
-    <p><span class="badge hieu-chinh">HIỆU CHỈNH</span> Tỷ lệ 35% lý thuyết, 20% thảo luận, 45% thực hành là mục tiêu thiết kế, cần đo trên lớp thật. Thời lượng ghi theo giờ đồng hồ, không tự quy đổi sang chuẩn tiết khác.</p>
-  </div>
-  <div class="grid">
-    {sessions.map((s) => (
-      <section class="card">
-        <p class="meta">Ngày {s.data.day} · {s.data.slot === 'sang' ? 'Sáng' : 'Chiều'} {s.data.timeRange} · {s.data.module}</p>
-        <h2 style="font-size:1.15rem"><a href={u(`/academy/session/${s.data.id}`)}>Buổi {s.data.order}: {s.data.title}</a></h2>
-        <p>{s.data.focus}</p>
-        <p class="meta">Sản phẩm {s.data.portfolioId}: {s.data.product}</p>
-        <p class="meta">Slide: {s.data.slides}</p>
+  <div class="course-schedule">
+    <p class="course-kicker">4 ngày · 8 buổi · 32 tiết</p>
+    <h1>Chương trình bồi dưỡng</h1>
+    <p class="lead">Chọn buổi học để xem nhiệm vụ theo cấp học, làm bài thực hành và lưu minh chứng vào <a href={u('/portfolio')}>hồ sơ sản phẩm</a>.</p>
+    {[1,2,3,4].map(day => (
+      <section class="schedule-row">
+        <h2>Ngày {day}</h2>
+        {sessions.filter(s => s.data.day === day).map(({data:s}) => (
+          <a class="schedule-link" href={u(`/academy/session/${s.id}`)}>
+            <small>Buổi {s.order} · {s.timeRange}</small>
+            <h3>{s.title} <span aria-hidden="true">→</span></h3>
+            <p>{s.focus}</p>
+            <div><strong>{s.portfolioId}</strong> {s.product}</div>
+          </a>
+        ))}
       </section>
     ))}
+    <p>Thực hành riêng từng kỹ năng tại <a href={u('/lab')}>14 phòng thực hành</a>.</p>
   </div>
   <h2>Bảy nhóm sản phẩm và cách đánh giá</h2>
   <div class="table-wrap"><table>
     <thead><tr><th scope="col">Mã</th><th scope="col">Sản phẩm</th><th scope="col">Buổi</th></tr></thead>
     <tbody>{Object.entries(PRODUCTS).map(([k, v]) => (<tr><td><a href={u(`/portfolio#${k}`)}>{k}</a></td><td>{v}</td><td>{sessions.filter((s) => s.data.portfolioId === k).map((s) => `Buổi ${s.data.order}`).join(', ')}</td></tr>))}</tbody>
   </table></div>
-  <p>Điểm khóa học = 40% quá trình (P1–P6) + 60% đề án cuối khóa (P7). Xem cách tính minh bạch tại <a href={u('/portfolio')}>Evidence &amp; Portfolio</a>.</p>
+  <p>Điểm khóa học = 40% quá trình (P1–P6) + 60% đề án cuối khóa (P7). Xem hướng dẫn nộp minh chứng tại <a href={u('/portfolio')}>Hồ sơ sản phẩm (P1–P7)</a>.</p>
 </BaseLayout>

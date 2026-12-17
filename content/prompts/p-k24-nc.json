@@ -1,0 +1,32 @@
+{
+  "id": "p-k24-nc",
+  "title": "Câu hỏi đối chiếu hai tư liệu GV cung cấp, không thêm nguồn (Lịch sử THCS)",
+  "problem": "GV muốn có câu hỏi hỏi nguồn, bảng đối chiếu và câu phân loại sự kiện – chú giải – giả thuyết cho hai tư liệu, nhưng AI dễ bịa trích dẫn, gán tư liệu cho người thật hoặc thêm chi tiết lịch sử không có trong tư liệu.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k24-nang-cao", "L14", "b7"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Lịch sử THCS, giúp giáo viên soạn câu hỏi khai thác tư liệu. Bạn chỉ làm việc với văn bản giáo viên cung cấp.\nBối cảnh: lớp {{lop}}. Nguồn của hai tư liệu: {{nguon_tu_lieu}}. Học sinh thường tin tư liệu dài hơn, không hỏi ai viết, khi nào, để làm gì.\nTư liệu A: \"{{tu_lieu_a}}\"\nTư liệu B: \"{{tu_lieu_b}}\"\nNhiệm vụ: (a) với mỗi tư liệu, liệt kê thông tin nguồn suy ra được từ văn bản (người viết, thời điểm, mục đích, dựa vào đâu); thông tin nào văn bản không nói thì ghi 'không rõ'; (b) bảng đối chiếu ba cột: cả hai cùng nói, nói khác nhau, chỉ một bên nói; (c) 6 câu cho học sinh phân loại sự kiện / chú giải / giả thuyết, lấy nguyên văn hoặc diễn đạt sát từ hai tư liệu, kèm đáp án và lý do; (d) mẫu kết luận hai phần 'Khẳng định được' và 'Cần thêm nguồn'; (e) 3 câu hỏi phân hóa cho học sinh khá.\nRàng buộc: không thêm bất kỳ sự kiện, năm, tên người, địa danh, số liệu hay trích dẫn nào ngoài hai tư liệu; không khẳng định tư liệu nào đúng; nếu tư liệu là hư cấu, nhắc lại 'tư liệu hư cấu, không dùng làm kiến thức lịch sử'; nếu là tư liệu SGK, nhắc GV ghi tên sách, trang. Không tìm hay đề xuất tư liệu mới. Không dùng tên học sinh thật, không gán mã yêu cầu cần đạt; nếu nhắc, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; các mục (a)–(e).",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "8", "required": true },
+    { "name": "nguon_tu_lieu", "label": "Nguồn của hai tư liệu", "example": "hư cấu, nhóm biên soạn tự viết; xã Minh Họa là địa danh tưởng tượng", "required": true },
+    { "name": "tu_lieu_a", "label": "Tư liệu A (dán nguyên văn)", "example": "Ngày mồng 5 tháng 8, mưa to ba ngày liền, nước sông Ngân dâng cao. Đê đoạn xóm Đông vỡ một quãng chừng 30 trượng...", "required": true, "multiline": true },
+    { "name": "tu_lieu_b", "label": "Tư liệu B (dán nguyên văn)", "example": "Theo lời các cụ cao tuổi trong xã kể lại, năm ấy đê vỡ ở xóm Tây, nước tràn vào hơn nửa làng...", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 8; hai tư liệu hư cấu về trận vỡ đê ở xã Minh Họa (tờ trình của lý trưởng và ghi chép của thầy giáo làng 60 năm sau).",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\nTư liệu hư cấu, không dùng làm kiến thức lịch sử.\n(a) A: người viết – lý trưởng (theo tiêu đề GV cung cấp); thời điểm – ngay sau sự việc; mục đích – xin giảm thuế; dựa vào đâu – không rõ. B: người viết – thầy giáo làng; dựa vào lời kể của các cụ...\n(b) Cả hai: đê vỡ do nước lên, làng đắp lại. Khác: xóm Đông/xóm Tây...\n(c) 'Có lẽ đê đã yếu từ trước' – giả thuyết, vì có 'có lẽ'...\n(d) Khẳng định được: năm ấy đê vỡ và được đắp lại. Cần thêm nguồn: vị trí, quy mô...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đối chiếu từng câu trong đầu ra với hai tư liệu; xóa chi tiết không có trong tư liệu",
+    "Kiểm tra AI không khẳng định tư liệu nào đúng và không đề xuất tư liệu mới",
+    "Kiểm tra đáp án phân loại khớp định nghĩa sự kiện, chú giải, giả thuyết trong bài và Lab L14",
+    "Kiểm tra dòng ghi nguồn: hư cấu hoặc SGK có tên sách, trang"
+  ],
+  "safeguards": [
+    "Chỉ dán tư liệu hư cấu do GV viết hoặc tư liệu trong SGK, nguồn nhà trường được phép dùng",
+    "Không trình bày đoạn do AI viết như tư liệu lịch sử thật",
+    "Không dán tên hay bài làm có tên học sinh vào công cụ AI"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

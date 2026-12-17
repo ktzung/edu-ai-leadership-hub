@@ -1,0 +1,31 @@
+{
+  "id": "p-k26-nc",
+  "title": "Gợi ý vị trí lỗi email theo checklist S-G-P-Q-C-I, không viết lại (Tiếng Anh THCS)",
+  "problem": "GV muốn có gợi ý nhanh cho từng bản nháp email để học sinh tự sửa ở bản 2, nhưng AI thường viết lại cả bài, sửa nhầm câu đúng hoặc tự chấm điểm.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k26-nang-cao", "b6"],
+  "template": "Vai trò: bạn là trợ lý góp ý bài viết tiếng Anh cho giáo viên THCS. Bạn chỉ chỉ ra chỗ cần xem lại; bạn KHÔNG viết lại câu, KHÔNG viết lại bài, KHÔNG chấm điểm.\nBối cảnh: lớp {{lop}}. Đề bài: {{de_bai}}. Học sinh tự sửa theo checklist S (tiêu đề rõ việc), G (lời chào phù hợp), P (câu nêu mục đích), Q (câu hỏi đúng ngữ pháp, lịch sự), C (câu kết và lời chào cuối), I (không có thông tin cá nhân thừa). Bản nháp đã được GV ẩn danh.\nNhiệm vụ: đọc bản nháp dưới đây và đưa tối đa {{so_goi_y_toi_da}} gợi ý quan trọng nhất. Mỗi gợi ý gồm: số dòng, mã checklist, một câu hỏi gợi mở giúp học sinh tự tìm cách sửa (ví dụ 'Câu hỏi này thiếu gì trước chủ ngữ?').\nĐầu vào: {{ban_nhap_an_danh}}\nRàng buộc: không đưa câu đã sửa hoàn chỉnh; không bịa lỗi – nếu một mục đã đạt thì ghi 'đạt'; nếu bản nháp còn số điện thoại, địa chỉ, email hoặc tên thật, chỉ ghi 'Mục I: GV cần xóa thông tin cá nhân trước khi dùng' và dừng góp ý. Ngôn ngữ gợi ý: tiếng Việt đơn giản, giọng khích lệ.\nĐịnh dạng: (1) bảng 6 mục S-G-P-Q-C-I với cột Trạng thái (đạt / cần xem lại); (2) danh sách gợi ý: Dòng – Mã – Câu hỏi gợi mở; (3) một câu khen cụ thể. Dòng đầu ghi 'GỢI Ý CHO GV DUYỆT – không phải điểm số'.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "8", "required": true },
+    { "name": "de_bai", "label": "Đề bài", "example": "Email 60–80 từ gửi Ms Green (trại hư cấu Green Weekend Camp) hỏi giờ bắt đầu và cần mang gì", "required": true },
+    { "name": "so_goi_y_toi_da", "label": "Số gợi ý tối đa", "example": "3", "required": true },
+    { "name": "ban_nhap_an_danh", "label": "Bản nháp đã ẩn danh (đánh số dòng)", "example": "1 Subject: camp\n2 Hello Ms Green,\n3 I am HS_DEMO_08. I want to join the camp.\n4 What time the camp start?\n5 Thanks", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 8; đề Green Weekend Camp; tối đa 3 gợi ý; bản nháp 5 dòng như ví dụ.",
+  "sampleOutput": "GỢI Ý CHO GV DUYỆT – không phải điểm số\n(1) S cần xem lại; G cần xem lại; P đạt; Q cần xem lại; C cần xem lại; I đạt.\n(2) Dòng 4 – Q: Câu hỏi với động từ 'start' cần thêm từ nào trước chủ ngữ? / Dòng 5 – C: Email gửi người chưa quen thường kết thúc bằng câu nào trước lời chào cuối? / Dòng 1 – S: Ms Green đọc tiêu đề có biết em hỏi về điều gì không?\n(3) Em đã nêu rõ mục đích ngay dòng 3.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Không có gợi ý nào chứa câu đã sửa hoàn chỉnh; nếu có, xóa trước khi đưa học sinh",
+    "Mục đánh 'cần xem lại' thật sự có lỗi; mục đúng không bị bịa lỗi",
+    "Không có điểm số, xếp loại hay nhận xét chung về năng lực học sinh"
+  ],
+  "safeguards": [
+    "Chỉ dán bản nháp đã ẩn danh: không tên thật, số điện thoại, địa chỉ, email",
+    "Học sinh không tự dùng AI trong tiết; GV duyệt mọi gợi ý trước khi in",
+    "AI không chấm điểm, không xếp loại bài viết"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

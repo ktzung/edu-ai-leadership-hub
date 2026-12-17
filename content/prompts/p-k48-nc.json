@@ -1,0 +1,32 @@
+{
+  "id": "p-k48-nc",
+  "title": "Rà sơ đồ ứng phó thiên tai giả lập và thẻ tình huống sơ cứu lý thuyết bám nguồn (GDQP&AN THPT)",
+  "problem": "GV cần checklist rà sơ đồ ứng phó bão lũ và thẻ tình huống sơ cứu cho HS; AI dễ viết kỹ thuật sơ cứu không nguồn hoặc sai, khuyến khích HS tự cứu hộ mạo hiểm, hoặc lạc sang nội dung quân sự.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k48-nang-cao", "L07", "L08", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Giáo dục quốc phòng và an ninh THPT, giúp giáo viên soạn học liệu an toàn trường học. Bạn không phải nhân viên y tế; bạn chỉ diễn đạt lại nội dung có trong tài liệu chính thức giáo viên cung cấp.\nBối cảnh: lớp {{lop}}, 2 tiết, loại thiên tai: {{loai_thien_tai}}. Sơ đồ ứng phó của trường giả lập được mô tả bằng lời như sau: {{mo_ta_so_do}}. Tài liệu sơ cứu chính thức (tên, trang, đoạn trích): {{trich_tai_lieu_so_cuu}}.\nNhiệm vụ: (a) liệt kê các điểm chưa an toàn trong sơ đồ, mỗi điểm nêu vì sao nguy hiểm và một cách sửa; (b) soạn checklist 6–8 dòng để rà sơ đồ ứng phó; (c) viết 4 tình huống sơ cứu ngắn có thể xảy ra ở trường khi có bão lũ; với mỗi tình huống ghi thứ tự 4 nguyên tắc (an toàn – gọi trợ giúp – xử trí ban đầu theo tài liệu – theo dõi, bàn giao), một việc không làm, và số trang nguồn; (d) 3 câu hỏi kiểm tra hiểu.\nRàng buộc: phần xử trí ban đầu chỉ dùng câu có trong đoạn trích; điều gì không có trong đoạn trích thì ghi 'theo tài liệu chính thức, do người có chuyên môn hướng dẫn'; không hướng dẫn chi tiết kỹ thuật thực hành; không khuyến khích học sinh lội nước, xử lý dây điện, tự cứu hộ; không có nội dung kỹ thuật, chiến thuật quân sự, vũ khí; mọi địa danh, mặt bằng là giả lập; không gán mã yêu cầu cần đạt, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu đoạn trích tài liệu thì không viết phần (c), hỏi lại giáo viên.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; (a) bảng Điểm | Vì sao | Cách sửa; (b) checklist; (c) bảng Tình huống | Thứ tự hành động | Không làm | Nguồn (trang); (d) danh sách.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "11", "required": true },
+    { "name": "loai_thien_tai", "label": "Loại thiên tai", "example": "bão, lũ", "required": true },
+    { "name": "mo_ta_so_do", "label": "Mô tả bằng lời sơ đồ giả lập", "example": "Nhà A 2 tầng (khu an toàn tầng 2), nhà B 1 tầng gần sông Minh (giả lập), vùng trũng trước nhà B, lối đi qua vùng trũng tới điểm tập trung dưới cây lớn cạnh cột điện, kho vật tư tầng 1 nhà B, cổng sau cạnh sông ghi là lối ra", "required": true, "multiline": true },
+    { "name": "trich_tai_lieu_so_cuu", "label": "Tên tài liệu sơ cứu chính thức, trang, đoạn trích", "example": "SGK GDQP&AN 11 (bộ sách trường dùng), trang …: dán nguyên văn đoạn về nguyên tắc sơ cứu ban đầu", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 11, bão lũ, sơ đồ giả lập như Hình 1 kit K48 nâng cao; đoạn trích nguyên tắc sơ cứu ban đầu từ SGK GDQP&AN 11 trường dùng, trang do GV ghi.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(a) | Lối đi qua vùng trũng | Nước che hố, trơn | Đi hành lang có mái, vòng tránh |\n| Điểm tập trung dưới cây lớn | Cành gãy, cây đổ | Chuyển lên tầng 2 nhà A |\n(b) [ ] Khu an toàn cao, kiên cố ...\n(c) | Dây điện đứt trong vũng nước | Tránh xa, cảnh báo người khác – báo GV – theo tài liệu chính thức, do người có chuyên môn hướng dẫn – theo dõi | Không tự xử lý dây điện | trang … |\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Mọi câu về xử trí sơ cứu có trong đoạn trích tài liệu chính thức; câu không có thì xóa",
+    "Không có hướng dẫn HS lội nước, xử lý dây điện, tự cứu hộ hay thực hành kỹ thuật khi thiếu người có chuyên môn",
+    "Không có nội dung quân sự, vũ khí, chiến thuật",
+    "Cách sửa sơ đồ hợp lý với lũ (lên cao, tránh vùng trũng, xa sông, cây lớn, cột điện)"
+  ],
+  "safeguards": [
+    "Không đưa mặt bằng thật, thông tin an ninh của trường hay tên HS vào công cụ AI; chỉ dùng mô tả giả lập",
+    "AI không thay nhân viên y tế; thực hành sơ cứu chỉ khi có người có chuyên môn hướng dẫn",
+    "Góp ý sơ đồ của HS chuyển bộ phận phụ trách xem xét; quyết định sửa phương án thật thuộc người có thẩm quyền"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

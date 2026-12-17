@@ -1,0 +1,33 @@
+{
+  "id": "p-k43-cb",
+  "title": "Tạo ngân sách cá nhân giả định có đáp án tính đúng cho tiết 4C (GDKT&PL THPT)",
+  "problem": "GV cần nhiều ngân sách giả định khác mức thu để HS luyện tính thu, chi, tiết kiệm và đối chiếu kế hoạch với thực tế, nhưng AI hay cộng sai, tính tỉ lệ tiết kiệm trên tổng chi và chèn lời khuyên vay, đầu tư không phù hợp HS.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k43-co-ban", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Giáo dục kinh tế và pháp luật THPT, giúp giáo viên chuẩn bị học liệu. Bạn không tư vấn tài chính cho học sinh và không chấm bài.\nBối cảnh: lớp {{lop}}, chủ đề lập kế hoạch tài chính cá nhân. Lớp dùng ngân sách GIẢ ĐỊNH của một bạn mã HS_DEMO_07, không hỏi thu nhập thật của gia đình học sinh. Mức thu giả định: {{muc_thu_gia_dinh}}. Mục tiêu tiết kiệm của nhân vật: {{muc_tieu}}.\nNhiệm vụ: (1) lập bảng ngân sách kế hoạch gồm {{so_khoan_chi}} khoản chi, ghi nhóm thiết yếu hoặc mong muốn, có ít nhất 1 khoản có thể xếp theo hai cách và nêu lý do; (2) lập sổ chi thực tế lệch kế hoạch ở đúng 3 khoản, trong đó 1 khoản phát sinh không có trong kế hoạch, sao cho tháng đó bị thâm hụt; (3) viết 5 câu hỏi phiếu học tập: tính tổng và tỉ lệ tiết kiệm, phân loại, tính chênh lệch và số dư, lập kế hoạch tháng sau có tiết kiệm trước và dự phòng, phát hiện lỗi chia tỉ lệ cho tổng chi; (4) đáp án có phép tính.\nĐầu vào và ràng buộc: tiền làm tròn nghìn đồng, viết có dấu chấm phân cách (1.000.000 đ). Tỉ lệ tiết kiệm luôn chia cho tổng thu. Tự kiểm: tổng các nhóm cộng tiết kiệm phải bằng tổng thu; ghi dòng kiểm này trong đáp án. Không gợi ý vay, đầu tư, mua bán tiền ảo, cá cược; không dùng tên người thật; không gán mã yêu cầu cần đạt, nếu cần ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin thì hỏi lại. Gợi ý cho nhóm cần hỗ trợ: {{nhom_can_ho_tro}}.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV cộng lại mọi tổng trước khi dùng'; sau đó bảng ngân sách (Khoản, Nhóm, Kế hoạch, Thực tế), 5 câu hỏi, bảng đáp án, 3 lỗi thường gặp kèm cách hỗ trợ.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "10", "required": true },
+    { "name": "muc_thu_gia_dinh", "label": "Mức thu giả định mỗi tháng", "example": "800.000 đ/tháng", "required": true },
+    { "name": "muc_tieu", "label": "Mục tiêu tiết kiệm của nhân vật giả định", "example": "mua máy tính cầm tay 360.000 đ sau 4 tháng", "required": true },
+    { "name": "so_khoan_chi", "label": "Số khoản chi kế hoạch", "example": "7", "required": true },
+    { "name": "nhom_can_ho_tro", "label": "Mô tả nhóm cần hỗ trợ (không ghi tên)", "example": "khoảng 8 em chia tỉ lệ tiết kiệm cho tổng chi, quên khoản phát sinh", "required": false, "multiline": true }
+  ],
+  "sampleInput": "Lớp 10; thu giả định 800.000 đ/tháng; mục tiêu máy tính cầm tay 360.000 đ sau 4 tháng; 7 khoản chi; khoảng 8 em chia tỉ lệ cho tổng chi.",
+  "sampleOutput": "BẢN NHÁP – GV cộng lại mọi tổng trước khi dùng\nBảng ngân sách: ăn sáng 264.000 (TY); đi lại 80.000 (TY); đồ dùng học tập 70.000 (TY); data 60.000 (TY hoặc MM, nêu lý do); ăn vặt 100.000 (MM); giải trí 96.000 (MM); quà 40.000 (MM). Tổng chi 710.000; tiết kiệm 90.000 = 90.000 : 800.000 = 11,25%. Kiểm: 474.000 + 236.000 + 90.000 = 800.000.\nSổ chi thực tế: ăn vặt 150.000 (+50.000); ăn sáng 276.000 (+12.000); thay dây sạc 45.000 (phát sinh). Tổng 817.000; số dư −17.000 đ.\nCâu 4: cần 360.000 : 4 = 90.000 đ/tháng; kế hoạch tháng sau thêm dự phòng 30.000 đ, giảm ăn vặt...\nLỗi thường gặp: chia 90.000 cho 710.000 ≈ 12,7% – nhắc chia cho tổng thu...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Cộng lại tổng chi kế hoạch, tổng chi thực tế; kiểm tổng nhóm thiết yếu + mong muốn + tiết kiệm bằng tổng thu",
+    "Kiểm mọi tỉ lệ tiết kiệm chia cho tổng thu, không chia cho tổng chi",
+    "Kiểm sổ chi thực tế lệch đúng 3 khoản và thật sự gây thâm hụt",
+    "Xóa mọi lời khuyên vay, đầu tư, tiền ảo, cá cược và chi tiết gợi hoàn cảnh gia đình thật"
+  ],
+  "safeguards": [
+    "Không nhập thu nhập, chi tiêu thật của gia đình học sinh vào công cụ AI",
+    "AI không tư vấn tài chính cho học sinh, không chấm bài; GV đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026",
+    "Đầu ra là bản nháp cho GV; không phát cho HS khi chưa kiểm phép tính"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

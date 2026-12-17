@@ -1,0 +1,182 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TrainerGate from '../../components/TrainerGate.astro';
+import { PPTX_SLIDES } from '../../lib/pptxSlides';
+import Icon from '../../components/DeckIcon.astro';
+import { u } from '../../lib/url';
+
+const sessions = (await getCollection('sessions')).sort((a, b) => a.data.order - b.data.order);
+const KIND: Record<string, string> = {
+  lecture: 'Giảng giải',
+  practice: 'Thực hành',
+  discussion: 'Thảo luận',
+  break: 'Nghỉ',
+  survey: 'Khởi động',
+  presentation: 'Trình bày',
+};
+const totalSlides = sessions.reduce((sum, s) => sum + (PPTX_SLIDES[s.data.id]?.length ?? 0), 0);
+
+// Giữ tham chiếu gốc trong kịch bản DOCX. Cổng giảng viên mở đúng trang của bản Final.
+const finalPages: Record<string, [string, number, number]> = {
+  'Ngày 4, slide 1–8': ['b7', 1, 20],
+  'Ngày 4, slide 9–14': ['b7', 21, 29],
+  'Ngày 4, slide 15–18': ['b7', 30, 34],
+  'Ngày 4, slide 19–22': ['b8', 36, 37], // Xem trước khung đề án vào cuối buổi sáng.
+  'Ngày 4, slide 23–27': ['b8', 35, 53],
+  'Ngày 4, slide 28': ['b8', 54, 55],
+  'Ngày 4, slide 29': ['b8', 56, 58],
+};
+function slideLink(material: string, sessionId: string) {
+  const range = finalPages[material];
+  if (!range) return;
+  const [id, first, last] = range;
+  const deck = PPTX_SLIDES[id];
+  const index = deck.findIndex(s => s.page === first);
+  if (index < 0 || !deck.some(s => s.page === last)) throw new Error(`Sai trang trình chiếu cho ${material}`);
+  return {
+    href: u(`/academy/slides/${id}#slide-${index + 1}`),
+    label: `Ngày 4, slide ${first}–${last}` + (id === sessionId ? '' : ' (xem trước Buổi 8)'),
+  };
+}
+---
+<BaseLayout title="Cổng Giảng viên đứng lớp" breadcrumb={[{ label: 'Cổng Giảng viên' }]}>
+  <TrainerGate title="Đăng nhập Cổng Giảng viên đứng lớp">
+    <div class="no-print">
+      <h1>Trình chiếu bài giảng</h1>
+      <p class="lead">4 ngày học · {sessions.length} buổi · {totalSlides} slide</p>
+      <div class="day-library">
+        {[1,2,3,4].map(day => {
+          const pair = sessions.filter(s => s.data.day === day);
+          const count = pair.reduce((n,s) => n + PPTX_SLIDES[s.data.id].length, 0);
+          return (
+            <section class="day-group">
+              <div class="day-heading">
+                <h2>Ngày {day}</h2>
+                <a href={u(`/slides/ngay-${day}.pptx`)} download aria-label={`Tải PowerPoint ngày ${day}, ${count} slide`}><Icon name="download"/> PPTX · {count} slide</a>
+              </div>
+              {pair.map(({data:s}) => {
+                const deck = PPTX_SLIDES[s.id];
+                const url = u(`/academy/slides/${s.id}`);
+                return (
+                  <article class="library-entry">
+                    <a href={url} tabindex="-1" aria-hidden="true"><img src={u(`/slides/day-${day}/${deck[0].page}-sm.webp`)} alt="" width="448" height="252"/></a>
+                    <div>
+                      <small>Buổi {s.order} · {s.timeRange} · {deck.length} slide</small>
+                      <h3><a href={url}>{s.title}</a></h3>
+                      <div class="toolbar">
+                        <a class="btn small" href={url}><Icon name="play"/> Trình chiếu</a>
+                        <a href={`#agenda-${s.id}`}>Tiến trình</a>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </section>
+          );
+        })}
+      </div>
+    </div>
+    <h2>Tiến trình và kịch bản điều phối</h2>
+    <p class="hint">Nội dung này được ẩn hoàn toàn trên trang Học viên để tránh gây nhiễu khi tập huấn.</p>
+
+    <div class="toolbar no-print" role="tablist" aria-label="Chọn buổi học để xem tiến trình" style="margin:.8rem 0">
+      {sessions.map((s, idx) => (
+        <button
+          type="button"
+          role="tab"
+          class={`btn small ${idx === 0 ? '' : 'secondary'}`}
+          data-agenda-tab={s.data.id}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+        >
+          Buổi {s.data.order} (Ngày {s.data.day})
+        </button>
+      ))}
+    </div>
+
+    {sessions.map((s, idx) => {
+      const d = s.data;
+      return (
+        <section
+          id={`agenda-${d.id}`}
+          class="card"
+          data-agenda-panel={d.id}
+          hidden={idx !== 0}
+          style="margin:1rem 0 1.5rem"
+        >
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.6rem; margin-bottom:.6rem">
+            <div>
+              <span class="badge goc">NGÀY {d.day} · BUỔI {d.order}</span>
+              <h3 style="margin:.35rem 0 0">{d.title}</h3>
+              <p class="hint" style="margin:.2rem 0 0">Tổng thời lượng: {d.agenda.reduce((t, a) => t + a.minutes, 0)} phút · Sản phẩm {d.portfolioId}: {d.product}</p>
+            </div>
+            <div class="toolbar no-print">
+              <a class="btn small" href={u(`/academy/slides/${d.id}`)}>Mở Slide Buổi {d.order} →</a>
+              <a class="btn small secondary" href={u(`/academy/session/${d.id}`)}>Xem trang Học viên</a>
+              <button class="btn small secondary" type="button" onclick="window.print()">In kịch bản (A4)</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Thời gian</th>
+                  <th scope="col">Nội dung</th>
+                  <th scope="col">Hoạt động Giảng viên</th>
+                  <th scope="col">Hoạt động Học viên</th>
+                  <th scope="col">Học liệu</th>
+                </tr>
+              </thead>
+              <tbody>
+                {d.agenda.map((a) => (
+                  <tr>
+                    <td><strong>{a.time}</strong><br /><span class="hint">{a.minutes} phút · {KIND[a.kind]}</span></td>
+                    <td>{a.title}</td>
+                    <td><ul>{a.trainer.map((x) => <li>{x}</li>)}</ul></td>
+                    <td><ul>{a.learner.map((x) => <li>{x}</li>)}</ul></td>
+                    <td>{a.materials.length ? a.materials.map((material, i) => {
+                      const link = slideLink(material, d.id);
+                      return <>{i > 0 && '; '}{link ? <a href={link.href}>{link.label}</a> : material}</>;
+                    }) : '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      );
+    })}
+  </TrainerGate>
+</BaseLayout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-agenda-tab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-agenda-panel]');
+  const selectAgenda = (id: string) => {
+    tabs.forEach((t) => {
+      const active = t.dataset.agendaTab === id;
+      t.classList.toggle('secondary', !active);
+      t.setAttribute('aria-selected', String(active));
+    });
+    panels.forEach((p) => {
+      p.hidden = p.dataset.agendaPanel !== id;
+    });
+  };
+  const syncAgenda = () => {
+    const id = location.hash.replace('#agenda-', '');
+    if (Array.from(panels).some(p => p.dataset.agendaPanel === id)) {
+      selectAgenda(id);
+      document.getElementById('agenda-' + id)?.scrollIntoView();
+    }
+  };
+  window.addEventListener('hashchange', syncAgenda);
+  syncAgenda();
+  tabs.forEach((t) => t.addEventListener('click', () => selectAgenda(t.dataset.agendaTab!)));
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#agenda-"]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const id = a.getAttribute('href')!.replace('#agenda-', '');
+      selectAgenda(id);
+    });
+  });
+</script>

@@ -1,0 +1,32 @@
+{
+  "id": "p-k37-cb",
+  "title": "Thiết kế tiết 4C dao động và sóng trên dây lò xo, kiểm v = λf (Vật lý THPT)",
+  "problem": "GV cần câu hỏi dự đoán, bảng số tham khảo và lỗi thường gặp cho tiết đo chu kỳ, biên độ và bước sóng, nhưng AI hay lấy khoảng cách hai nút làm bước sóng, nói tăng tần số làm tăng tốc độ sóng hoặc bỏ giả thiết mô hình.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k37-co-ban", "L13", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Vật lý THPT, hỗ trợ giáo viên chuẩn bị tiết thí nghiệm. Bạn không dạy thay, không chấm điểm học sinh.\nBối cảnh: lớp {{lop}}, tiết 45 phút. Phần 1: học sinh đo chu kỳ, tần số, biên độ của con lắc dài 0,25 m và đối chiếu Lab L13 phần Con lắc (T = 2π√(L/g), g = 9,81 m/s², góc nhỏ). Phần 2: học sinh tạo sóng dừng trên dây dài {{chieu_dai_day}} bằng {{do_dung}}; tốc độ sóng giáo viên ước lượng khoảng {{toc_do_uoc_luong}}. Nhiều em tin rung nhanh hơn thì sóng chạy nhanh hơn, nhầm biên độ với khoảng cách hai biên.\nNhiệm vụ: (1) khung 4C (Context, Challenge, Concept, Conclusion) có cột Phút, GV làm, HS làm; (2) bảng cho 2, 3, 4 bó sóng: khoảng cách hai nút, λ, f = v : λ, ghi phép tính; (3) 3 câu hỏi dự đoán và 3 câu kiểm tra có đáp án; (4) 4 lỗi thường gặp kèm câu hỏi gợi mở; (5) hướng dẫn an toàn khi trải và rung dây.\nRàng buộc: λ bằng 2 lần khoảng cách hai nút liền kề; nêu rõ tần số do nguồn quyết định, tốc độ sóng do môi trường (độ căng, loại dây) quyết định; ghi giả thiết mô hình (độ căng không đổi, đầu tay coi gần đúng là nút, góc con lắc nhỏ). Làm tròn 2 chữ số thập phân, dùng dấu phẩy thập phân. Không gán mã yêu cầu cần đạt, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; các mục (1)–(5) dạng bảng hoặc danh sách ngắn.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "11", "required": true },
+    { "name": "chieu_dai_day", "label": "Chiều dài dây khi căng", "example": "3,0 m", "required": true },
+    { "name": "do_dung", "label": "Đồ dùng tạo sóng", "example": "3 lò xo nhựa nối dài, buộc một đầu vào chân bàn; đồng hồ bấm giây; vạch băng dính mỗi 0,25 m", "required": true, "multiline": true },
+    { "name": "toc_do_uoc_luong", "label": "Tốc độ sóng ước lượng", "example": "3,0 m/s", "required": true }
+  ],
+  "sampleInput": "Lớp 11; dây 3,0 m; lò xo nhựa nối dài, đồng hồ bấm giây, vạch sàn mỗi 0,25 m; tốc độ ước lượng 3,0 m/s.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(1) 0–4 Context: con lắc 0,25 m và dây lò xo trên sàn... 4–7 Challenge: 'Rung nhanh gấp đôi thì sóng chạy nhanh gấp đôi?'...\n(2) 2 bó: nút cách 1,50 m, λ = 3,00 m, f = 3,0 : 3,00 = 1,00 Hz; 3 bó: 1,00 m, λ = 2,00 m, f = 1,50 Hz; 4 bó: 0,75 m, λ = 1,50 m, f = 2,00 Hz.\n(3) Kiểm tra: f = 1,5 Hz, λ = 2,0 m → v = 3,0 m/s...\n(4) Lỗi: lấy khoảng cách nút làm λ – hỏi 'một bó là mấy phần bước sóng?'...\n(5) Không trải dây chắn cửa; không buông đầu dây đang căng...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tính lại mọi λ, f, v bằng máy tính cầm tay; λ = 2 × khoảng cách nút",
+    "Đối chiếu T con lắc với Lab L13 (0,25 m → 1,00 s)",
+    "Không có câu nào nói tăng tần số làm tăng tốc độ sóng",
+    "Không có mã yêu cầu cần đạt tự đặt"
+  ],
+  "safeguards": [
+    "Không dán tên, ảnh học sinh vào công cụ AI",
+    "Học sinh đo bằng dây và con lắc thật trước khi xem mô phỏng",
+    "Dây trải an toàn, không kéo lò xo quá giới hạn, không buông đột ngột"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

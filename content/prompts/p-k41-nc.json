@@ -1,0 +1,32 @@
+{
+  "id": "p-k41-nc",
+  "title": "Bảng chỉ số khí hậu và câu hỏi phân tích theo vùng từ số liệu trạm (Địa lý THPT)",
+  "problem": "GV cần bảng chỉ số khí hậu cho nhiều trạm và câu hỏi so sánh theo vùng, nhưng AI có thể cộng sai, dùng (cao nhất + thấp nhất) : 2, gắn số liệu giả lập với vùng thật hoặc viết giải thích như sự thật đã chứng minh.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k41-nang-cao", "b7"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Địa lý THPT, giúp giáo viên chuẩn bị bài phân tích khí hậu. Bạn chỉ dùng số liệu giáo viên cung cấp.\nBối cảnh: lớp {{lop}}. Bảng nhiệt độ (°C) và lượng mưa (mm) 12 tháng của các trạm: {{bang_khi_hau}}. Nguồn: {{nguon_so_lieu}}. Quy ước dùng trong tiết: {{quy_uoc}}. Nếu nguồn ghi 'giả lập', gọi trạm đúng tên trong bảng và không gắn với địa phương thật.\nNhiệm vụ: (a) bảng 6 chỉ số cho từng trạm: nhiệt độ trung bình năm (tổng 12 tháng : 12, ghi cả tổng), biên độ nhiệt năm, số tháng lạnh theo quy ước, tổng lượng mưa, số tháng mùa mưa theo quy ước, thời gian mùa mưa và tháng mưa lớn nhất; trình bày phép tính; (b) liệt kê các ca ranh giới (tháng đúng bằng ngưỡng) và cách xếp; (c) 5 câu hỏi so sánh giữa các trạm có đáp án bằng số, trong đó có một câu cho thấy tổng mưa lớn không đồng nghĩa mùa mưa dài nếu số liệu thể hiện điều đó; (d) mô tả biểu đồ đường nhiệt độ: thang trục, đơn vị, ký hiệu từng trạm không chỉ dựa vào màu; (e) 3 dòng mẫu nhận định – số liệu – giải thích, phần giải thích ghi 'diễn giải, GV đối chiếu SGK'.\nRàng buộc: không sửa, thêm hay làm tròn lại số liệu đầu vào; làm tròn kết quả 1 chữ số thập phân và ghi giá trị chưa làm tròn; không đưa số liệu trạm thật ngoài bảng; nếu bảng thiếu tháng hoặc sai đơn vị, dừng và báo chỗ thiếu. Không dùng tên học sinh thật; không gán mã yêu cầu cần đạt, nếu nhắc ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Không chấm điểm học sinh.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV tính lại trước khi dùng'; các mục (a)–(e); bảng cho (a).",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "12", "required": true },
+    { "name": "bang_khi_hau", "label": "Bảng nhiệt độ, lượng mưa 12 tháng từng trạm", "example": "Trạm Bắc Minh Họa – nhiệt: 16,5; 17,5; 20,0; 24,0; 27,5; 29,0; 29,5; 29,0; 27,5; 25,0; 21,5; 18,0 – mưa: 20; 30; 45; 90; 190; 240; 290; 320; 250; 130; 45; 20 | Trạm Trung Minh Họa ... | Trạm Nam Minh Họa ...", "required": true, "multiline": true },
+    { "name": "nguon_so_lieu", "label": "Nguồn số liệu (tên, trang hoặc 'giả lập')", "example": "Số liệu giả lập do nhóm biên soạn đặt", "required": true },
+    { "name": "quy_uoc", "label": "Quy ước tháng lạnh, tháng mùa mưa", "example": "Tháng lạnh: dưới 18 °C; tháng mùa mưa: từ 100 mm trở lên", "required": true }
+  ],
+  "sampleInput": "Lớp 12; ba trạm Bắc, Trung, Nam Minh Họa (giả lập); quy ước tháng lạnh dưới 18 °C, mùa mưa từ 100 mm.",
+  "sampleOutput": "BẢN NHÁP – GV tính lại trước khi dùng\n(a) Trạm Bắc Minh Họa: tổng nhiệt 285,0; TB năm 285,0 : 12 = 23,75 ≈ 23,8 °C; biên độ 29,5 − 16,5 = 13,0 °C; tháng lạnh: I, II (2 tháng); tổng mưa 1 670 mm; mùa mưa V–X (6 tháng); mưa lớn nhất VIII (320 mm)...\n(b) Ca ranh giới: tháng XII Trạm Bắc đúng 18,0 °C, không tính là tháng lạnh...\n(c) Câu 3: Trạm nào mưa nhiều nhất? Mùa mưa của trạm đó dài bao nhiêu tháng? Đáp án: Trạm Trung, 2 050 mm, chỉ 5 tháng...\n(e) Nhận định: biên độ nhiệt giảm từ bắc vào nam – Số liệu: 13,0; 8,5; 3,0 °C – Giải thích: diễn giải, GV đối chiếu SGK...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Cộng lại 12 tháng nhiệt và mưa từng trạm bằng bảng tính",
+    "Kiểm tra trung bình năm tính bằng tổng : 12, không phải (cao nhất + thấp nhất) : 2",
+    "Kiểm tra các ca ranh giới xếp đúng quy ước đã nhập",
+    "Kiểm tra số liệu giả lập không bị gắn với vùng, trạm thật"
+  ],
+  "safeguards": [
+    "Số liệu giả lập giữ nhãn 'giả lập'; số liệu thật phải có tên trạm, nguồn, trang",
+    "Không dán bài làm có tên học sinh vào công cụ AI",
+    "AI không chấm bài; GV đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

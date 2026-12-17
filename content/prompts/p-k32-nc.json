@@ -1,0 +1,31 @@
+{
+  "id": "p-k32-nc",
+  "title": "Mẫu nhật ký mục tiêu vận động không thu dữ liệu sức khỏe (GDTC THCS)",
+  "problem": "GV cần mẫu nhật ký vận động, ví dụ mục tiêu hành vi và câu phản tư cho HS, nhưng AI hay tự thêm cân nặng, BMI, nhịp tim, giấc ngủ, dữ liệu đồng hồ thông minh và bảng xếp hạng lớp.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k32-nang-cao", "L06", "L07", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Giáo dục thể chất THCS, giúp giáo viên soạn công cụ cho học sinh tự theo dõi thói quen vận động. Bạn không đánh giá thể trạng, sức khỏe, vóc dáng của học sinh.\nBối cảnh: lớp {{lop}}, chu kỳ {{so_tuan}} tuần. Học sinh tự chọn hoạt động trong danh sách {{hoat_dong_kha_thi}}. Nhật ký là giấy, học sinh tự giữ; cuối kỳ lớp chỉ tổng hợp phiếu kín đạt / gần đạt / chưa đạt mục tiêu tự đặt.\nNhiệm vụ: (a) thiết kế mẫu nhật ký A5 một trang; (b) viết 6 ví dụ mục tiêu hành vi đếm được (số buổi, số phút, số lần tập kỹ thuật) ở ba mức khởi đầu khác nhau; (c) viết 4 mục tiêu chưa đạt (mơ hồ, so với bạn, dựa trên vóc dáng) kèm cách viết lại; (d) viết 5 câu hỏi phản tư hằng tuần; (e) một câu nhắc học sinh dừng tập và báo người lớn khi đau, mệt bất thường.\nRàng buộc: không có bất kỳ trường nào về cân nặng, chiều cao, chỉ số cơ thể, nhịp tim, giấc ngủ, bệnh, thuốc, chấn thương chi tiết, ảnh cơ thể, dữ liệu thiết bị đeo, vị trí; không bảng xếp hạng; không lời khuyên ăn uống, giảm cân; không gán mã yêu cầu cần đạt, nếu cần ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Nếu thấy cần dữ liệu sức khỏe, ghi 'không thu – chuyển y tế trường, gia đình' thay vì thêm trường. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; (a) bảng có cột Tuần và các cột hành vi; (b)–(e) dạng danh sách đánh số.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "8", "required": true },
+    { "name": "so_tuan", "label": "Số tuần theo dõi", "example": "4", "required": true },
+    { "name": "hoat_dong_kha_thi", "label": "Hoạt động HS có thể tự tập", "example": "nhảy dây, đá cầu, chạy bước nhỏ tại chỗ, đi bộ nhanh", "required": true }
+  ],
+  "sampleInput": "Lớp 8; 4 tuần; nhảy dây, đá cầu, chạy bước nhỏ tại chỗ, đi bộ nhanh.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(a) | Tuần | Số buổi | Tổng phút | Có khởi động? | Bài dễ/vừa/khó | Tuần sau chỉnh gì |...\n(b) 1. Mỗi tuần nhảy dây 2 buổi, mỗi buổi 10 phút (mức khởi đầu). 2. Mỗi tuần đá cầu 3 buổi, mỗi buổi 20 phút...\n(c) 'Em sẽ gầy đi' → 'Mỗi tuần đi bộ nhanh 3 buổi, mỗi buổi 20 phút'...\n(d) Tuần này điều gì giúp em tập đều hơn?...\n(e) Nếu thấy đau, chóng mặt, mệt bất thường: dừng tập, báo GV hoặc người lớn ngay.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Rà từng cột: xóa mọi trường về cơ thể, sức khỏe, thiết bị, vị trí nếu AI thêm vào",
+    "Kiểm tra mọi mục tiêu ví dụ đếm được mà không cần dụng cụ đo cơ thể",
+    "Kiểm tra không có bảng xếp hạng, so sánh giữa HS",
+    "Kiểm tra không có lời khuyên ăn uống, giảm cân và không có mã yêu cầu cần đạt tự đặt"
+  ],
+  "safeguards": [
+    "Không dán nhật ký, phiếu hay bất kỳ thông tin sức khỏe nào của HS vào công cụ AI",
+    "AI không đánh giá thể trạng, không phân loại HS; đối chiếu danh mục dữ liệu nhạy cảm tại Điều 4 NĐ 356/2025",
+    "Dữ liệu trẻ em xử lý theo Luật 91/2025; cách an toàn nhất là không thu"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

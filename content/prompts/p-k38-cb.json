@@ -1,0 +1,31 @@
+{
+  "id": "p-k38-cb",
+  "title": "Thiết kế tiết 4C tốc độ phản ứng với viên sủi và giấm, thí nghiệm thay một yếu tố (Hóa học THPT)",
+  "problem": "GV cần bảng biến, câu hỏi và lỗi thường gặp cho tiết đo tốc độ phản ứng bằng vật dụng an toàn, nhưng AI hay viết phương trình sai hệ số, trình bày số liệu giả như số đo thật và giải thích chung chung 'vì chất mạnh hơn'.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k38-co-ban", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Hóa học THPT, hỗ trợ giáo viên chuẩn bị tiết thí nghiệm an toàn. Bạn không chấm điểm, không thay giáo viên kết luận.\nBối cảnh: lớp {{lop}}, tiết 45 phút. Học sinh làm ba thí nghiệm, mỗi thí nghiệm chỉ thay một yếu tố (nhiệt độ, diện tích bề mặt, nồng độ) với đồ dùng: {{do_dung}}. Các mức dự kiến: {{cac_muc}}. Nhiều em thay nhiều yếu tố cùng lúc và nghĩ thời gian dài là phản ứng nhanh.\nNhiệm vụ: (1) khung 4C (Context, Challenge, Concept, Conclusion) có cột Phút, GV làm, HS làm; (2) bảng biến thay đổi, biến đo, ít nhất 3 biến giữ cố định cho từng thí nghiệm; (3) phương trình hóa học của các phản ứng dùng trong bài, cân bằng đúng; (4) cách tính tốc độ (ΔV : Δt hoặc 1 : t) kèm một ví dụ số ghi rõ 'số giả lập'; (5) giải thích từng yếu tố bằng thuyết va chạm, phân biệt số va chạm và va chạm hiệu quả; (6) 4 lỗi thường gặp kèm câu hỏi gợi mở; (7) danh sách an toàn.\nRàng buộc: chỉ dùng vật dụng an toàn, nước ấm tối đa khoảng 40 °C, không nếm, đeo kính. Mọi số liệu ví dụ phải ghi 'giả lập', không trình bày như số đo. Không gán mã yêu cầu cần đạt, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; các mục (1)–(7) dạng bảng hoặc danh sách ngắn.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "10", "required": true },
+    { "name": "do_dung", "label": "Đồ dùng có sẵn", "example": "viên sủi vitamin C, giấm ăn, baking soda 1 g, cốc nhựa, ống đong 100 mL, đồng hồ bấm giây, nhiệt kế, kính bảo hộ", "required": true, "multiline": true },
+    { "name": "cac_muc", "label": "Các mức của từng yếu tố", "example": "nhiệt độ 15, 25, 35 °C; viên nguyên, 4 mảnh, bột; giấm nguyên, pha 1 : 1, pha 1 : 3", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 10; viên sủi, giấm, baking soda, ống đong, đồng hồ, kính; 15/25/35 °C; nguyên/4 mảnh/bột; giấm nguyên, 1 : 1, 1 : 3.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(1) 0–4 Context: viên sủi trong cốc đá và cốc ấm... 4–8 Challenge: mỗi lần chỉ thay một thứ...\n(2) Nhiệt độ: thay nhiệt độ; đo thời gian hết sủi; cố định 100 mL nước, 1/4 viên nguyên, cách thả...\n(3) NaHCO₃ + CH₃COOH → CH₃COONa + CO₂ + H₂O...\n(4) Ví dụ (số giả lập): 62 mL trong 20 s → 3,1 mL/s; 80 s → 1/80 = 0,0125 s⁻¹...\n(6) Lỗi: 'cốc lạnh 80 s nên nhanh hơn' – hỏi 'mỗi giây phản ứng được bao nhiêu?'...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Kiểm cân bằng phương trình với SGK",
+    "Mọi số liệu ví dụ có nhãn 'giả lập'; phép tính tốc độ đúng đơn vị",
+    "Mỗi thí nghiệm chỉ thay một yếu tố",
+    "Không có mã yêu cầu cần đạt tự đặt"
+  ],
+  "safeguards": [
+    "Không dán tên, ảnh học sinh vào công cụ AI",
+    "Không đề xuất hóa chất nguy hiểm cho học sinh tự làm ngoài phòng thí nghiệm",
+    "Học sinh đo thật trước khi xem mô phỏng hoặc video"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

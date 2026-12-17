@@ -1,0 +1,33 @@
+{
+  "id": "p-k28-cb",
+  "title": "Thiết kế tiết 4C tìm kiếm tuần tự và nhị phân có bảng vết đúng (Tin học THCS)",
+  "problem": "GV cần thêm dãy số, câu hỏi phân hóa và bảng vết cho tiết thuật toán tìm kiếm, nhưng AI hay đếm sai số bước so sánh, chọn ô giữa không nhất quán và khẳng định sai rằng tìm nhị phân luôn nhanh hơn.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k28-co-ban", "L13", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Tin học THCS, hỗ trợ giáo viên chuẩn bị tiết dạy. Bạn không dạy thay và không chấm bài học sinh.\nBối cảnh: lớp {{lop}}, tiết {{thoi_luong}}. Học sinh đã biết khái niệm thuật toán, đầu vào, đầu ra. Nhiều em cho rằng tìm nhị phân luôn ít bước hơn và dùng được cho mọi dãy. Dãy dùng trong lớp: {{day_so}}. Quy tắc ô giữa cả lớp dùng: (đầu + cuối) chia 2, làm tròn xuống.\nNhiệm vụ: thiết kế khung 4C (Context, Challenge, Concept, Conclusion) cho bài tìm kiếm tuần tự và tìm kiếm nhị phân. Với từng giá trị cần tìm {{gia_tri_can_tim}}, viết bảng vết nhị phân (bước, ô giữa, giá trị, so sánh, khoảng còn lại) và số bước tuần tự. Thêm 1 phản ví dụ dãy chưa sắp xếp làm nhị phân kết luận sai, 1 ca tuần tự ít bước hơn nhị phân, 3 câu hỏi kiểm tra có đáp án, 4 lỗi thường gặp kèm cách hỗ trợ bằng thẻ số. Gợi ý cho nhóm cần hỗ trợ: {{nhom_can_ho_tro}}.\nRàng buộc: mỗi lần xét một phần tử là một bước so sánh; dùng đúng một quy tắc ô giữa; tự kiểm lại từng bảng vết trước khi trả lời. Không viết câu 'nhị phân luôn nhanh hơn'. Không dùng tên học sinh thật, không gán mã yêu cầu cần đạt; nếu cần nhắc, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin về dãy hay lớp thì hỏi lại, không tự đoán.\nĐịnh dạng: (1) bảng 4C có cột Phút, GV làm, HS làm; (2) bảng vết cho từng giá trị; (3) phản ví dụ và ca tuần tự thắng; (4) 3 câu hỏi có đáp án và giải thích; (5) bảng lỗi thường gặp – cách hỗ trợ. Dòng đầu ghi 'BẢN NHÁP – GV chạy lại từng bảng vết trước khi dùng'.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "7", "required": true },
+    { "name": "thoi_luong", "label": "Thời lượng tiết", "example": "45 phút", "required": true },
+    { "name": "day_so", "label": "Dãy số đã sắp xếp (ghi kèm số ô)", "example": "ô 0–15: 3, 8, 12, 15, 20, 24, 27, 32, 36, 39, 44, 48, 51, 56, 60, 63", "required": true, "multiline": true },
+    { "name": "gia_tri_can_tim", "label": "Các giá trị cần tìm", "example": "24, 60, 40", "required": true },
+    { "name": "nhom_can_ho_tro", "label": "Mô tả nhóm cần hỗ trợ (không ghi tên)", "example": "khoảng 6 em chọn ô giữa theo cảm tính, đếm số lần chia đôi thay cho số ô đã xét", "required": false, "multiline": true }
+  ],
+  "sampleInput": "Lớp 7, 45 phút; dãy 16 số của Lab L13 (3 đến 63); tìm 24, 60, 40; khoảng 6 em chọn ô giữa theo cảm tính.",
+  "sampleOutput": "BẢN NHÁP – GV chạy lại từng bảng vết trước khi dùng\n(1) 0–5 phút Context: 16 thẻ úp đã xếp tăng dần... 5–10 Challenge: 'lật nhiều nhất bao nhiêu thẻ?'... 10–27 Concept: lật thẻ, ghi bảng vết, kiểm trên Lab L13... 40–45 Conclusion: tuần tự tối đa 16 bước, nhị phân tối đa 5 bước, nhị phân cần dãy sắp xếp.\n(2) Tìm 24: ô 7 = 32 > 24 → ô 0–6; ô 3 = 15 < 24 → ô 4–6; ô 5 = 24, tìm thấy, 3 bước; tuần tự 6 bước. Tìm 60: ô 7, 11, 13, 14, 4 bước; tuần tự 15. Tìm 40: ô 7, 11, 9, 10, khoảng rỗng, 4 bước; tuần tự 16.\n(3) Dãy 27, 3, 56, 12, 44, 8, 63, 20 tìm 44: nhị phân xét ô 3, 5, 6 rồi kết luận sai 'không có'. Tìm 3: tuần tự 1 bước, nhị phân 4 bước.\n(4) Câu 1: dãy 16 phần tử, nhị phân tối đa mấy bước? Đáp án 5...\n(5) Lỗi: chọn ô giữa làm tròn lên – nhắc quy tắc, chạy lại bằng thẻ...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Chạy lại từng bảng vết bằng tay hoặc Lab L13 phần Thuật toán; số bước phải khớp (16 phần tử: tuần tự tối đa 16, nhị phân tối đa 5)",
+    "Kiểm tra mọi bước dùng cùng một quy tắc ô giữa làm tròn xuống",
+    "Kiểm tra phản ví dụ thật sự cho kết luận sai và dãy được ghi rõ là chưa sắp xếp",
+    "Bỏ mọi câu khẳng định nhị phân luôn nhanh hơn; không có mã yêu cầu cần đạt tự đặt"
+  ],
+  "safeguards": [
+    "Không dán tên, ảnh hay bài làm có tên học sinh vào công cụ AI",
+    "AI không chấm bài, không xếp loại học sinh; GV đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026",
+    "Đầu ra là bản nháp cho GV; không đưa trực tiếp cho học sinh khi chưa kiểm"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

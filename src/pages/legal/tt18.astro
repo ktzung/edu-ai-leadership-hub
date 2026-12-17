@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Tt18Framework from '../../components/Tt18Framework.astro';
+import { u } from '../../lib/url';
+---
+<BaseLayout title="Khung năng lực số TT 18/2026" section="resources" breadcrumb={[{ label: 'Resource Center', href: '/resources' }, { label: 'Kho văn bản', href: '/legal' }, { label: 'Khung NLS TT 18/2026' }]}>
+  <h1>Khung năng lực số giáo viên, CBQL (TT 18/2026)</h1>
+  <p class="lead">Toàn bộ 6 miền, 20 năng lực thành phần kèm định nghĩa, 3 mức độ và 24 năng lực bổ sung của cán bộ quản lý, chép từ Phụ lục bản ký số.</p>
+  <p class="hint">Dùng cùng Buổi 1 (<a href={u('/academy/session/b1')}>trang buổi học</a>, Ngày 1 slide 10–14) và Buổi 2 (phân nhóm hỗ trợ theo minh chứng).</p>
+  <Tt18Framework headingId="tt18-full" />
+</BaseLayout>

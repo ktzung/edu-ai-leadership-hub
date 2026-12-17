@@ -1,0 +1,30 @@
+{
+  "id": "p-k27-cb",
+  "title": "Tình huống hư cấu và thẻ bình luận cho tiết ứng xử số (GDCD THCS)",
+  "problem": "GV cần thêm tình huống ứng xử trên mạng và thẻ bình luận để học sinh luyện sơ đồ ba câu hỏi, nhưng AI hay tạo tình huống quá nặng nề, dùng từ ngữ thô, gắn tên mạng xã hội hay người thật.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k27-co-ban", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Giáo dục công dân THCS, giúp giáo viên soạn tình huống thảo luận về ứng xử trên không gian mạng. Bạn không tư vấn tâm lý và không đánh giá học sinh.\nBối cảnh: lớp {{lop}}. Học sinh dùng sơ đồ ba câu hỏi trước khi đăng, bình luận, chia sẻ: (1) Có thật, đã kiểm chứng? (2) Có thể làm ai buồn, xấu hổ? (3) Người liên quan đã đồng ý? Lớp cần luyện thêm vai người chứng kiến. Chủ đề tình huống: {{chu_de_tinh_huong}}.\nNhiệm vụ: viết {{so_tinh_huong}} tình huống ngắn (3–4 câu), mỗi tình huống dừng ở một hình thoi khác nhau, kèm đáp án chỗ dừng và việc nên làm. Viết thêm 6 thẻ bình luận chia đều cho 3 cột Tôn trọng / Gây tổn thương / Cần sửa lại, kèm câu viết lại cho thẻ cần sửa.\nRàng buộc: mọi nhân vật dùng mã HS_DEMO_xx, trường là Trường Minh Họa (giả lập); không dùng tên người thật, tên mạng xã hội cụ thể, ảnh thật; không từ ngữ thô tục, không mô tả bạo lực nặng, không chủ đề tự hại (nếu GV yêu cầu chủ đề này, trả lời rằng cần chuyên viên tư vấn học đường). Mỗi tình huống phải có ít nhất một việc an toàn học sinh làm được (hỏi thăm, không chia sẻ, báo người lớn tin cậy). Không gán mã yêu cầu cần đạt.\nĐịnh dạng: (1) bảng Tình huống – Hình thoi dừng – Việc nên làm; (2) bảng 6 thẻ – Cột đúng – Lý do – Câu viết lại; (3) 2 câu hỏi thảo luận mở. Dòng đầu ghi 'BẢN NHÁP – GV đọc và sửa trước khi dùng'.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "7", "required": true },
+    { "name": "chu_de_tinh_huong", "label": "Chủ đề tình huống", "example": "nhóm chat lớp, ảnh chụp chung, tin đồn về kỳ kiểm tra", "required": true },
+    { "name": "so_tinh_huong", "label": "Số tình huống", "example": "3", "required": true }
+  ],
+  "sampleInput": "Lớp 7; nhóm chat lớp, ảnh chụp chung, tin đồn về kỳ kiểm tra; 3 tình huống.",
+  "sampleOutput": "BẢN NHÁP – GV đọc và sửa trước khi dùng\n(1) Tình huống 1: HS_DEMO_04 nhận tin 'đề kiểm tra bị lộ' từ tài khoản lạ... – dừng ở hình thoi 1 – không chia sẻ, hỏi GV bộ môn. Tình huống 2: ảnh chụp chung có bạn đang ăn dở... – hình thoi 3 – hỏi bạn trước khi đăng...\n(2) Thẻ 'Cảm ơn bạn đã gửi bài, mình học được nhiều' – Tôn trọng; thẻ 'Đăng ảnh xấu của nó lên đi' – Gây tổn thương...\n(3) Khi nào im lặng là tiếp tay?\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đi lại sơ đồ ba câu hỏi cho từng tình huống: chỗ dừng AI ghi phải đúng",
+    "Kiểm tra không có tên thật, tên mạng xã hội cụ thể, từ ngữ thô hay chủ đề tự hại",
+    "Mỗi tình huống có ít nhất một việc an toàn học sinh làm được"
+  ],
+  "safeguards": [
+    "Không dán tin nhắn, ảnh chụp màn hình thật của học sinh vào công cụ AI",
+    "Sự việc thật xảy ra trong lớp do GV chủ nhiệm và nhà trường xử lý, không đưa vào prompt",
+    "AI không đánh giá, không phân loại học sinh"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

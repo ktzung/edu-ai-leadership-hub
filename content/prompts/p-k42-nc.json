@@ -1,0 +1,32 @@
+{
+  "id": "p-k42-nc",
+  "title": "Tối đa 5 câu hỏi gợi ý sửa bài luận tiếng Anh – không viết lại, không chấm điểm (Tiếng Anh THPT)",
+  "problem": "GV muốn AI hỗ trợ phản hồi bản nháp bài luận nhưng công cụ thường viết lại cả bài hoặc cho điểm, khiến học sinh chép thay vì tự sửa; cần một prompt chỉ cho phép câu hỏi chỉ vị trí và loại lỗi.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k42-nang-cao", "b7"],
+  "template": "Vai trò: bạn là người đặt câu hỏi gợi mở cho học sinh THPT đang tự sửa bài luận tiếng Anh. Bạn không phải người viết, không phải người chấm.\nBối cảnh: lớp {{lop}}. Đề bài: {{de_bai}}. Bản nháp đã được giáo viên xóa tên và mã học sinh, các câu được đánh số: {{ban_nhap}}. Học sinh sẽ tự sửa và ghi nhật ký sửa (câu gốc, câu sửa, lý do, nguồn gợi ý).\nNhiệm vụ: viết tối đa {{so_cau_hoi_toi_da}} câu hỏi bằng tiếng Anh đơn giản, ưu tiên theo thứ tự: (1) luận điểm có nêu một quan điểm rõ không; (2) câu chủ đề có khớp luận điểm không; (3) lý do có ví dụ cụ thể hay chỉ khái quát; (4) có đáp lại ý phản đối không; (5) lỗi ngữ pháp lặp lại, đặc biệt đuôi -s số nhiều và ngôi thứ ba. Mỗi câu hỏi mở đầu bằng nhãn trong ngoặc vuông ([Thesis], [Topic sentence], [Evidence], [Counter-argument], [Grammar]) và chỉ rõ số câu liên quan.\nRàng buộc: tuyệt đối không viết lại câu, không đưa câu mẫu đã sửa, không đưa từ thay thế cụ thể, không chấm điểm hay xếp mức; không khen chung chung; không thêm số liệu hay ví dụ thay học sinh. Nếu bản nháp có tên người, số điện thoại hay thông tin riêng, dừng và nhắc giáo viên xóa trước. Nếu được yêu cầu 'rewrite', từ chối và nhắc lại vai trò. Không xử lý file âm thanh hay bản ghi giọng nói.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV đọc trước khi phát cho học sinh'; danh sách đánh số các câu hỏi; dòng cuối nhắc học sinh ghi nguồn gợi ý 'AI' trong nhật ký sửa.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "12", "required": true },
+    { "name": "de_bai", "label": "Đề bài", "example": "Should high school students have part-time jobs? Give your opinion.", "required": true },
+    { "name": "ban_nhap", "label": "Bản nháp đã xóa tên, đánh số câu", "example": "(1) Nowadays, many student want to have part-time job. (2) In my opinion, it have advantages and disadvantages. (3) Firstly, part-time job help students earn money... (7) In conclusion, students should think carefully.", "required": true, "multiline": true },
+    { "name": "so_cau_hoi_toi_da", "label": "Số câu hỏi tối đa", "example": "5", "required": true }
+  ],
+  "sampleInput": "Lớp 12; đề part-time jobs; Draft 1 giả lập 7 câu, không tên; tối đa 5 câu hỏi.",
+  "sampleOutput": "BẢN NHÁP – GV đọc trước khi phát cho học sinh\n1. [Thesis] Sentence 2 says \"advantages and disadvantages\". Which side do you finally support?\n2. [Evidence] Sentence 5: which skill do you mean? Can you add one example from your experience?\n3. [Counter-argument] Sentence 6 says students are busy. How would you answer this point?\n4. [Grammar] Sentences 1, 3, 4, 6: are these nouns one or many?\n5. [Grammar] Check the verbs after \"it\" and \"everybody\".\nRemember: write \"AI\" as the source in your revision log.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Gạch mọi dòng có câu viết lại, từ thay thế cụ thể hoặc điểm số",
+    "Kiểm tra mỗi câu hỏi chỉ đúng số câu trong bản nháp",
+    "Kiểm tra số câu hỏi không vượt mức tối đa",
+    "Kiểm tra bản nháp dán vào không còn tên, mã học sinh"
+  ],
+  "safeguards": [
+    "Chỉ dán bản nháp đã xóa tên, mã; không dán file âm thanh hay bản ghi giọng học sinh",
+    "Không dùng trong bài kiểm tra; ở bài luyện, học sinh khai báo dùng AI",
+    "AI không chấm bài; GV đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

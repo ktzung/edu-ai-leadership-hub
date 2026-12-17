@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { STATUS_LABEL, VERIFICATION_LABEL, reviewLabel, warningFor, fmtDate } from '../../lib/legal';
+import { u } from '../../lib/url';
 const all = (await getCollection('legal')).map((e) => e.data).sort((a, b) => b.issueDate.localeCompare(a.issueDate));
 const counts = Object.entries(VERIFICATION_LABEL).map(([k, v]) => ({ v, n: all.filter((r) => r.verification === k).length }));
 ---
@@ -32,6 +33,7 @@ const counts = Object.entries(VERIFICATION_LABEL).map(([k, v]) => ({ v, n: all.f
             <td>{r.title}<br /><span class="hint">{r.scope}</span>
               {r.articleRefs.length > 0 && <details><summary>Điều khoản dùng trong khóa</summary><ul>{r.articleRefs.map((a) => <li>{a}</li>)}</ul></details>}
               {r.notes && <p class="hint">{r.notes}</p>}
+              {r.id === 'tt18-2026' && <p><a href={u('/legal/tt18')}>Xem chi tiết 6 miền, 20 năng lực và năng lực CBQL</a></p>}
               {w && <div class={r.status === 'expired' ? 'warn' : 'note'} role="note">{w}</div>}
             </td>
             <td>{fmtDate(r.issueDate)}<br />{r.effectiveDate ? `Hiệu lực ${fmtDate(r.effectiveDate)}` : <span class="hint">Chưa ghi ngày hiệu lực</span>}{r.expiredDate && <><br />Hết hiệu lực {fmtDate(r.expiredDate)}</>}</td>

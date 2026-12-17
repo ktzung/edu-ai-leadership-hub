@@ -1,0 +1,146 @@
+---
+// Bài tập 5 mức độ sử dụng AI gắn với nội dung từng buổi; mỗi mức có biến thể 4 cấp học.
+// Dữ liệu: content/practice/<bX>.json (schema `practice`).
+import { getCollection, type CollectionEntry } from 'astro:content';
+import khung from '../../content/legal/tt18-khung.json';
+import { LEVEL_META } from '../lib/sessionKits';
+import { u, LEVEL_LABEL } from '../lib/url';
+import { LEVEL_ORDER, LEVEL_SLUG, samplePath } from '../lib/samples';
+
+interface Props { data: CollectionEntry<'practice'>['data']; sessionOrder: number }
+const { data, sessionOrder } = Astro.props;
+const tt18Name = new Map(khung.domains.flatMap((d) => d.competencies.map((c) => [c.code, c.name] as const)));
+const sessionLesson = (await getCollection('lessons')).find((l) => l.data.kind === 'session' && l.data.sessionId === data.sessionId);
+const sampleIds = new Set((await getCollection('samples')).map((s) => s.data.id));
+const sampleFor = Object.fromEntries(
+  LEVEL_ORDER.map((lv) => {
+    const id = sessionLesson ? `smp-${sessionLesson.data.id}--${LEVEL_SLUG[lv]}` : '';
+    return [lv, sampleIds.has(id) ? u(samplePath(id)) : ''];
+  }),
+);
+---
+<div id="kit-ai" class="card ai-practice" style="margin:1.2rem 0" data-practice={data.sessionId}>
+  <h3 style="margin-top:0">2. Bài tập thực hành theo 5 mức độ sử dụng AI, gắn với nội dung Buổi {sessionOrder}</h3>
+  <p><strong>Sợi chỉ của buổi:</strong> {data.thread}</p>
+  <div class="field-row no-print">
+    <div class="field" style="max-width:16rem">
+      <label for={`ai-cap-${data.sessionId}`}>Cấp học của bạn</label>
+      <select id={`ai-cap-${data.sessionId}`} data-ai-cap>
+        {LEVEL_ORDER.map((lv) => <option value={lv}>{LEVEL_LABEL[lv]}</option>)}
+      </select>
+    </div>
+    <p class="hint" style="align-self:flex-end">Đổi cấp học để thay ngữ cảnh, tham số mặc định và sản phẩm mẫu của cả 5 mức.</p>
+  </div>
+  <div class="toolbar no-print" role="tablist" aria-label="5 mức độ sử dụng AI">
+    {data.levels.map((lv, i) => (
+      <button type="button" role="tab" id={`ai-tab-${data.sessionId}-${lv.level}`} aria-controls={`ai-panel-${data.sessionId}-${lv.level}`}
+        class={`btn small ${i === 0 ? '' : 'secondary'}`} data-ai-tab={lv.level} aria-selected={i === 0 ? 'true' : 'false'}>
+        Mức {lv.level}
+      </button>
+    ))}
+  </div>
+  <div class="ai-panels">
+    {data.levels.map((lv, i) => {
+      const meta = LEVEL_META[lv.level];
+      return (
+        <div class="ai-panel" role="tabpanel" id={`ai-panel-${data.sessionId}-${lv.level}`} aria-labelledby={`ai-tab-${data.sessionId}-${lv.level}`}
+          data-ai-panel={lv.level} hidden={i !== 0} data-variants={JSON.stringify(lv.variants)} data-samples={JSON.stringify(sampleFor)}
+          style="border:1px dashed var(--line); border-radius:8px; padding:.9rem 1rem; background:var(--bg)">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-bottom:.4rem">
+            <strong style="color:var(--navy); font-size:1.02rem">{meta.name}</strong>
+            <span class="badge mo-rong">{meta.badge}</span>
+          </div>
+          <h4 style="margin:.2rem 0 .5rem">{lv.title}</h4>
+          <div class="ok-box" style="margin:.4rem 0">
+            <p style="margin:0 0 .3rem"><strong>Gắn với nội dung buổi</strong></p>
+            <ul style="margin:0">
+              <li>{lv.linked.content} <span class="hint">({lv.linked.slides})</span></li>
+              {lv.linked.labIds.length > 0 && <li>Lab: {lv.linked.labIds.map((id, k) => <>{k > 0 && ', '}<a href={u(`/lab/${id}`)}>{id}</a></>)}</li>}
+              {lv.linked.promptIds.length > 0 && <li>Prompt: {lv.linked.promptIds.map((id, k) => <>{k > 0 && ', '}<a href={u(`/prompts#${id}`)}>{id}</a></>)}</li>}
+              {lv.linked.skillIds.length > 0 && <li>Skill: {lv.linked.skillIds.map((id, k) => <>{k > 0 && ', '}<a href={u(`/skills#${id}`)}>{id}</a></>)}</li>}
+              {lv.linked.tt18.length > 0 && <li>Năng lực TT 18/2026: {lv.linked.tt18.map((c) => `${c} ${tt18Name.get(c)}`).join('; ')}</li>}
+              {lv.linked.portfolioId && <li>Nộp vào <a href={u(`/portfolio#${lv.linked.portfolioId}`)}>Sản phẩm {lv.linked.portfolioId}</a></li>}
+            </ul>
+          </div>
+          <p style="margin:.4rem 0"><strong>Nhiệm vụ:</strong> {lv.task}</p>
+          <p style="margin:.4rem 0"><strong>Ngữ cảnh theo cấp học:</strong> <span data-ai-context>{lv.variants.THCS.context}</span></p>
+          <p style="margin:.5rem 0 .2rem"><strong>Cách làm từng bước:</strong></p>
+          <ol style="margin:.2rem 0 .6rem; padding-left:1.3rem">{lv.steps.map((st) => <li style="margin-bottom:.25rem">{st}</li>)}</ol>
+          <div class="param-box" style="margin:.75rem 0; padding:.75rem .9rem; border:1px dashed var(--line); border-radius:8px; background:var(--paper-soft)">
+            <div style="font-size:.86rem; font-weight:700; color:var(--navy); margin-bottom:.5rem">Tham số tùy chỉnh theo trường / lớp của bạn:</div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:.55rem .8rem">
+              {lv.params.map((p) => (
+                <label style="display:flex; flex-direction:column; gap:.2rem; font-size:.84rem; color:var(--ink)">
+                  <span style="font-weight:600">{p.label}</span>
+                  <input type="text" value={lv.variants.THCS.params[p.key] ?? p.defaultVal} data-param-key={p.key} data-default={p.defaultVal}
+                    style="padding:.4rem .55rem; border:1px solid var(--line); border-radius:6px; font-size:.88rem; background:var(--bg); color:var(--ink)" />
+                </label>
+              ))}
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; margin:.8rem 0 .35rem">
+              <strong style="font-size:.9rem; color:var(--teal)">{lv.templateTitle}</strong>
+              <button type="button" class="btn secondary copy-tpl-btn" style="padding:.32rem .7rem; font-size:.82rem">Sao chép khung / câu lệnh</button>
+            </div>
+            <pre class="tpl-preview" data-raw-template={lv.templateBody}
+              style="margin:0; padding:.75rem .9rem; border:1px solid var(--line); border-radius:6px; background:var(--bg); font-size:.86rem; line-height:1.55; white-space:pre-wrap; word-break:break-word; font-family:inherit; color:var(--ink)">{lv.templateBody}</pre>
+          </div>
+          <p class="note" style="margin:.4rem 0 0; font-size:.9rem"><strong>Kiểm chứng &amp; An toàn:</strong> {lv.verify}</p>
+          <p style="margin:.6rem 0 0"><strong>Sản phẩm nộp:</strong> {lv.output}
+            <a class="ai-sample-link" data-ai-sample href="#" hidden>Xem sản phẩm mẫu của cấp học này</a></p>
+        </div>
+      );
+    })}
+  </div>
+</div>
+
+<script>
+  import { load } from '../lib/storage';
+  document.querySelectorAll<HTMLElement>('.ai-practice').forEach((root) => {
+    const cap = root.querySelector<HTMLSelectElement>('[data-ai-cap]')!;
+    const pageFilter = document.querySelector<HTMLSelectElement>('#variant-filter');
+    cap.value = load().profile.level || pageFilter?.value || 'THCS';
+    const tabs = root.querySelectorAll<HTMLButtonElement>('[data-ai-tab]');
+    const panels = root.querySelectorAll<HTMLElement>('[data-ai-panel]');
+    tabs.forEach((tab) => tab.addEventListener('click', () => {
+      tabs.forEach((t) => { const on = t === tab; t.classList.toggle('secondary', !on); t.setAttribute('aria-selected', String(on)); });
+      panels.forEach((p) => { p.hidden = p.dataset.aiPanel !== tab.dataset.aiTab; });
+    }));
+    const renders: (() => void)[] = [];
+    panels.forEach((panel) => {
+      const variants = JSON.parse(panel.dataset.variants || '{}') as Record<string, { context: string; params: Record<string, string> }>;
+      const samples = JSON.parse(panel.dataset.samples || '{}') as Record<string, string>;
+      const inputs = [...panel.querySelectorAll<HTMLInputElement>('input[data-param-key]')];
+      const preview = panel.querySelector<HTMLElement>('.tpl-preview')!;
+      const ctx = panel.querySelector<HTMLElement>('[data-ai-context]')!;
+      const link = panel.querySelector<HTMLAnchorElement>('[data-ai-sample]')!;
+      const copyBtn = panel.querySelector<HTMLButtonElement>('.copy-tpl-btn');
+      const raw = preview.dataset.rawTemplate || '';
+      const render = () => {
+        let out = raw;
+        inputs.forEach((inp) => { const k = inp.dataset.paramKey!; out = out.split(`{{${k}}}`).join(inp.value.trim() || `[${k}]`); });
+        preview.textContent = out;
+      };
+      const applyCap = () => {
+        const v = variants[cap.value];
+        if (!v) return;
+        ctx.textContent = v.context;
+        inputs.forEach((inp) => { inp.value = v.params[inp.dataset.paramKey!] ?? inp.dataset.default ?? ''; });
+        link.hidden = !samples[cap.value];
+        if (samples[cap.value]) link.href = samples[cap.value];
+        render();
+      };
+      inputs.forEach((inp) => inp.addEventListener('input', render));
+      copyBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(preview.textContent || '');
+          const old = copyBtn.textContent; copyBtn.textContent = 'Đã sao chép!'; setTimeout(() => { copyBtn.textContent = old; }, 1600);
+        } catch { copyBtn.textContent = 'Hãy bôi đen và Ctrl+C'; }
+      });
+      renders.push(applyCap);
+    });
+    const all = () => renders.forEach((f) => f());
+    cap.addEventListener('change', all);
+    pageFilter?.addEventListener('change', () => { if (pageFilter.value) { cap.value = pageFilter.value; all(); } });
+    all();
+  });
+</script>

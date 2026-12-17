@@ -1,0 +1,32 @@
+{
+  "id": "p-k42-cb",
+  "title": "Thẻ vai và ngân hàng ngôn ngữ cho thảo luận tiếng Anh về vấn đề xã hội (Tiếng Anh THPT)",
+  "problem": "GV cần thẻ vai, câu mở đầu và cụm từ phản hồi theo trình độ cho một buổi thảo luận, nhưng AI có thể dùng từ quá khó, viết câu thiếu tự nhiên, chèn số liệu hoặc 'nghiên cứu cho thấy' không có nguồn.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k42-co-ban", "L14", "b7"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Tiếng Anh THPT, giúp giáo viên chuẩn bị một buổi thảo luận nói theo khung Claim – Reason – Example – Respond. Bạn chỉ soạn tài liệu cho giáo viên, không đánh giá học sinh.\nBối cảnh: lớp {{lop}}, trình độ khoảng {{trinh_do}}. Câu hỏi thảo luận: {{chu_de}}. Hình thức fishbowl: vòng trong nói, vòng ngoài quan sát bằng phiếu.\nNhiệm vụ: (a) viết {{so_the_vai}} thẻ vai chia đều các phe ủng hộ, phản đối, trung gian, thêm một Moderator và một Summariser; mỗi thẻ có 2 ý gợi ý bằng cụm từ ngắn, không viết sẵn cả đoạn; (b) ngân hàng 10 từ hoặc cụm từ của chủ đề, kèm nghĩa tiếng Việt và một câu ví dụ đơn giản; (c) 12 cụm từ chức năng chia nhóm: nêu ý kiến, đưa lý do, đưa ví dụ, build, challenge lịch sự, hỏi làm rõ; (d) một đoạn hội thoại mẫu 5 lượt có đủ C-R-E-R, dán nhãn từng lượt; (e) 4 lỗi người Việt hay mắc khi nói về chủ đề này và cách GV sửa sau thảo luận.\nRàng buộc: dùng từ vựng phù hợp trình độ đã nêu; không đưa số liệu, phần trăm, tên nghiên cứu, tên tổ chức hay trích dẫn; ví dụ chỉ là trải nghiệm đời thường, ghi rõ tự viết; không dùng tên người thật; không gợi ý ghi âm học sinh hay gửi giọng nói lên công cụ AI. Không gán mã yêu cầu cần đạt; nếu nhắc, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; các mục (a)–(e); thẻ vai trình bày dạng bảng để in.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "11", "required": true },
+    { "name": "trinh_do", "label": "Trình độ ước lượng", "example": "A2–B1", "required": true },
+    { "name": "chu_de", "label": "Câu hỏi thảo luận", "example": "Should community service be compulsory for high school students?", "required": true },
+    { "name": "so_the_vai", "label": "Số thẻ vai", "example": "8", "required": true }
+  ],
+  "sampleInput": "Lớp 11; A2–B1; Should community service be compulsory for high school students?; 8 thẻ vai.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(a) | A1 – For | builds teamwork; connects students with neighbours | B1 – Against | heavy workload; forced help may not be meaningful | ... | M – Moderator | invite quiet students; ask for examples |\n(b) compulsory – bắt buộc – Homework is compulsory in my class...\n(c) Challenge politely: I see your point, but... / That's a fair point; however...\n(d) A: In my view, it should be compulsory because it builds skills. [Claim + Reason] B: I see your point, but we already have a heavy workload. [Respond – challenge]...\n(e) 'I am agree' → 'I agree'...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đọc lại từng câu, thay từ vượt trình độ lớp",
+    "Xóa mọi số liệu, phần trăm, 'research shows' không có nguồn",
+    "Kiểm tra đoạn mẫu có đủ Claim, Reason, Example và ít nhất 2 lượt Respond",
+    "Kiểm tra không có tên người thật và không gợi ý ghi âm học sinh"
+  ],
+  "safeguards": [
+    "Không dán tên, bài nói hay bản ghi giọng học sinh vào công cụ AI",
+    "Thẻ vai chỉ gợi ý cụm từ, không viết sẵn đoạn để học sinh đọc",
+    "AI không chấm nói; GV đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

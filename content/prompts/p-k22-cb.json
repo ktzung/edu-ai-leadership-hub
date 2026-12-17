@@ -1,0 +1,32 @@
+{
+  "id": "p-k22-cb",
+  "title": "Thiết kế tiết 4C mô hình hạt và ba thể của chất (KHTN THCS – Hóa học)",
+  "problem": "GV cần thêm tình huống đời sống, câu hỏi phân hóa và cách sửa quan niệm sai cho tiết mô hình hạt, nhưng AI hay viết 'hạt nở to khi nóng', 'hạt tan chảy' hoặc vẽ hạt khí to hơn hạt rắn.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k22-co-ban", "b7"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Khoa học tự nhiên THCS (mạch Chất và sự biến đổi của chất), hỗ trợ giáo viên chuẩn bị tiết dạy. Bạn không dạy thay, không chấm bài và không nhận xét học sinh.\nBối cảnh: lớp {{lop}}, tiết {{thoi_luong}}. Học sinh đã biết vật thể, chất. Quan niệm sai đã gặp trong lớp: {{quan_niem_sai}}. Đồ dùng có sẵn: {{do_dung_co_san}}.\nNhiệm vụ: thiết kế khung 4C (Context, Challenge, Concept, Conclusion) cho bài các thể rắn, lỏng, khí giải thích bằng mô hình hạt. Viết 3 câu hỏi kiểm tra có đáp án, 4 quan niệm sai kèm cách sửa bằng thí nghiệm hoặc hình, 1 câu phiếu ra cửa và 2 tình huống đời sống mới để học sinh tự giải thích.\nRàng buộc khoa học: hạt ở ba thể có cùng kích thước; ba thể chỉ khác sắp xếp, khoảng cách và mức chuyển động; giữa các hạt là khoảng trống, không phải không khí; hạt không tan chảy, không nở to. Ghi rõ giả thiết của mô hình (khoảng cách không theo tỉ lệ). Thí nghiệm chỉ dùng vật liệu an toàn (xi lanh nhựa không kim, nước, cát, chai nhựa); không đề xuất hóa chất, lửa hay nhiệt độ cao. Không dùng tên học sinh thật, không gán mã yêu cầu cần đạt; nếu nhắc, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin thì hỏi lại, không đoán.\nĐịnh dạng: (1) bảng 4C có cột Phút, GV làm, HS làm; (2) mô tả bằng lời hình mô hình ba ô đủ để GV tự vẽ; (3) 3 câu hỏi có đáp án và giải thích; (4) bảng quan niệm sai – cách sửa; (5) danh sách GV tự kiểm trước khi dùng. Dòng đầu ghi 'BẢN NHÁP – GV kiểm tra trước khi dùng'.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "6", "required": true },
+    { "name": "thoi_luong", "label": "Thời lượng tiết", "example": "45 phút", "required": true },
+    { "name": "quan_niem_sai", "label": "Quan niệm sai đã gặp (không ghi tên)", "example": "hạt nở to khi thành khí; giữa các hạt có không khí", "required": true, "multiline": true },
+    { "name": "do_dung_co_san", "label": "Đồ dùng có sẵn", "example": "xi lanh nhựa không kim 10 mL, nước, cát khô, máy chiếu", "required": true }
+  ],
+  "sampleInput": "Lớp 6, 45 phút; quan niệm sai: hạt nở to khi thành khí, giữa các hạt có không khí; đồ dùng: xi lanh không kim, nước, cát khô.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(1) 0–5 Context: bóp bóng bay và cục tẩy... 5–10 Challenge: dự đoán xi lanh khí, nước, cát cái nào ấn được nhiều nhất... 10–20 Concept: ấn xi lanh, ghi thể tích... 38–45 Conclusion: giải thích bằng khoảng trống giữa hạt.\n(2) Ba ô vuông cùng cỡ; hạt tròn cùng đường kính; rắn 4×4 sát nhau, lỏng sát nhau lệch hàng ở đáy, khí 5 hạt rải xa nhau.\n(3) Câu 1: vì sao khí nén được? Đáp án: giữa các hạt khí có khoảng trống lớn...\n(4) 'Hạt nở to' – cho đo cỡ hạt trên hình; 'giữa hạt có không khí' – hỏi lại không khí là gì...\n(5) Kiểm cỡ hạt ba ô; xi lanh không kim.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Gạch bỏ mọi câu nói hạt nở to, co lại, tan chảy hoặc hạt khí to hơn hạt rắn",
+    "Kiểm tra mô tả hình: ba ô cùng cỡ, hạt cùng cỡ, có ghi khoảng cách không theo tỉ lệ",
+    "Kiểm tra thí nghiệm chỉ dùng vật liệu an toàn, không hóa chất, không lửa",
+    "Kiểm tra không có mã yêu cầu cần đạt tự đặt"
+  ],
+  "safeguards": [
+    "Không dán tên, ảnh hay bài làm có tên học sinh vào công cụ AI",
+    "AI không chấm bài, không nhận xét chính thức; GV đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026",
+    "Thí nghiệm do GV kiểm tra an toàn trước; xi lanh không có kim"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

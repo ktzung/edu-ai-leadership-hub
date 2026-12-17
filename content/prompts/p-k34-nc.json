@@ -1,0 +1,30 @@
+{
+  "id": "p-k34-nc",
+  "title": "Rà danh sách điểm bản đồ cộng đồng: câu hỏi kiểm chứng và cảnh báo quyền riêng tư (GDĐP THCS)",
+  "problem": "GV có danh sách điểm do các nhóm HS ghi cho bản đồ cộng đồng và cần rà nhanh điểm nào thiếu nguồn, điểm nào vi phạm quyền riêng tư, nhưng AI dễ tự bổ sung thông tin về địa phương hoặc tự quyết định trạng thái.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k34-nang-cao", "L14", "b6"],
+  "template": "Vai trò: bạn là trợ lý giúp giáo viên Giáo dục địa phương THCS rà soát bản nháp bản đồ cộng đồng của học sinh. Bạn không biết thực địa và không được bổ sung bất kỳ thông tin nào về địa phương.\nBối cảnh: lớp {{lop}}, địa bàn {{dia_ban}}. Quy tắc trạng thái của lớp: đã kiểm chứng khi có hai nguồn độc lập; cần kiểm tra khi chỉ có một nguồn hoặc hai nguồn mâu thuẫn; không đưa lên khi là nhà riêng, có tên người, ảnh chưa xin phép, hoặc thông tin không có nguồn.\nNhiệm vụ: với từng điểm trong danh sách dưới đây, (a) đề xuất trạng thái theo đúng quy tắc trên và nêu lý do; (b) tách phần thông tin kèm theo chưa có nguồn cần bỏ khỏi nhãn; (c) viết 1 câu hỏi kiểm chứng để học sinh đi hỏi tiếp; (d) đánh dấu mọi dấu hiệu vi phạm quyền riêng tư (nhà riêng, tên người, ảnh có người, ảnh trẻ em).\nĐầu vào: {{danh_sach_diem}}\nRàng buộc: chỉ dựa vào đầu vào; không thêm năm, số liệu, tên người, vị trí. Hai lời kể truyền miệng từ cùng một người không tính là hai nguồn. Ứng dụng bản đồ trực tuyến chỉ là một nguồn. Đề xuất của bạn là gợi ý; giáo viên và học sinh quyết định trạng thái. Không gán mã yêu cầu cần đạt. Thiếu thông tin thì ghi 'thiếu thông tin' thay vì đoán.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; bảng Mã – Đề xuất trạng thái – Lý do – Thông tin cần bỏ – Câu hỏi kiểm chứng – Cảnh báo quyền; cuối cùng là danh sách 'cần kiểm tra'.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "8", "required": true },
+    { "name": "dia_ban", "label": "Địa bàn (ghi rõ nếu tưởng tượng)", "example": "xã Minh Họa (tưởng tượng)", "required": true },
+    { "name": "danh_sach_diem", "label": "Danh sách điểm và cách nhóm biết (không ghi tên người, không dán ảnh)", "example": "P3 Chợ phiên họp ngày 5 và 10 – lời kể của bà một bạn, một lần đi chợ; P5 Cây đa 300 tuổi – quan sát, tài liệu xã có cây đa, '300 tuổi' từ bài mạng; P7 Sân bóng – quan sát, ảnh có trẻ nhỏ chưa xin phép", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 8; xã Minh Họa (tưởng tượng); P3 chợ phiên (lời kể + một lần đi chợ), P5 cây đa '300 tuổi' (quan sát + tài liệu xã + bài mạng), P7 sân bóng (quan sát, ảnh có trẻ nhỏ chưa xin phép).",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\nP3 – Cần kiểm tra – một lần đi chợ xác nhận chợ có thật nhưng chưa xác nhận lịch – bỏ 'ngày 5 và 10' khỏi nhãn cho đến khi kiểm – 'Hỏi hai người bán hàng: chợ họp những ngày nào?' – không.\nP5 – Đã kiểm chứng (vị trí) – quan sát + tài liệu xã – bỏ '300 tuổi' – 'Tài liệu nào ghi tuổi cây?' – không.\nP7 – Đã kiểm chứng (vị trí) – quan sát – bỏ ảnh – ... – ảnh trẻ em chưa có đồng ý, không dùng.\nCần kiểm tra: P3 lịch chợ.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đề xuất trạng thái khớp đúng quy tắc hai nguồn độc lập của lớp",
+    "AI không thêm năm, số liệu, tên người hay vị trí ngoài đầu vào",
+    "Mọi ảnh có người, nhất là trẻ em, đều được đánh dấu cảnh báo"
+  ],
+  "safeguards": [
+    "Không dán ảnh, tên chủ hộ, địa chỉ nhà riêng vào công cụ AI",
+    "AI chỉ gợi ý; GV và HS quyết định trạng thái, nhà trường duyệt trước khi treo",
+    "Không đăng bản đồ lên mạng khi chưa được nhà trường duyệt"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

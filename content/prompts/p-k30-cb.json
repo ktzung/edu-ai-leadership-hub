@@ -1,0 +1,32 @@
+{
+  "id": "p-k30-cb",
+  "title": "Soạn hoạt động vận động cảm nhận phách mạnh, nhịp 2/4 và 3/4 không dùng bản ghi có bản quyền (Âm nhạc THCS)",
+  "problem": "GV cần thêm câu chữ tự viết, trò chơi vận động và câu hỏi nghe – gọi tên nhịp, nhưng AI hay chia ô nhịp sai số phách, nhầm nhịp với tốc độ và gợi ý phát bản ghi bài hát nổi tiếng không rõ quyền sử dụng.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k30-co-ban", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Âm nhạc THCS, giúp giáo viên chuẩn bị hoạt động cảm nhận phách và nhịp. Bạn không đánh giá giọng hát hay năng khiếu của học sinh.\nBối cảnh: lớp {{lop}}, tiết {{thoi_luong}}. Học sinh đã biết vỗ tay theo GV. Nhiều em nhầm nhịp với tốc độ nhanh, chậm. Nhịp mục tiêu: {{nhip_muc_tieu}}. Điều kiện lớp: {{dieu_kien_lop}}.\nNhiệm vụ: thiết kế khung 4C (Context, Challenge, Concept, Conclusion) có bảng phút. Viết 4 câu chữ nguyên bản về trường lớp, mỗi tiếng một phách, số tiếng chia hết cho số phách của ô nhịp; chia sẵn ô nhịp bằng dấu | và in hoa tiếng ở phách mạnh. Đề xuất 2 trò chơi vận động (động tác khác nhau cho phách mạnh và phách nhẹ), 1 biến thể cho học sinh hạn chế vận động. Viết 4 ca nghe – gọi tên nhịp, trong đó có ca cùng nhịp nhưng đổi tốc độ. Viết 3 câu hỏi kiểm tra có đáp án.\nRàng buộc: mọi ví dụ âm thanh do GV tự vỗ, tự hát hoặc dùng máy đếm nhịp; không đề xuất phát, tải hay chia sẻ bản ghi bài hát thương mại; không trích lời bài hát có bản quyền. Tự đếm lại số tiếng và số phách từng câu trước khi trả lời. Không ghi âm, ghi hình học sinh. Không gán mã yêu cầu cần đạt; nếu cần nhắc, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: (1) bảng 4C có cột Phút, GV làm, HS làm; (2) 4 câu chữ đã chia ô nhịp, ghi số tiếng; (3) 2 trò chơi và 1 biến thể; (4) bảng ca nghe – đáp án; (5) 3 câu hỏi có đáp án và giải thích. Dòng đầu ghi 'BẢN NHÁP – GV đếm lại phách và kiểm nguồn âm thanh trước khi dùng'.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "6", "required": true },
+    { "name": "thoi_luong", "label": "Thời lượng tiết", "example": "45 phút", "required": true },
+    { "name": "nhip_muc_tieu", "label": "Nhịp mục tiêu", "example": "2/4 và 3/4", "required": true },
+    { "name": "dieu_kien_lop", "label": "Điều kiện lớp (không ghi tên học sinh)", "example": "36 học sinh, phòng chật, không có loa; 1 em hạn chế vận động tay", "required": false, "multiline": true }
+  ],
+  "sampleInput": "Lớp 6, 45 phút; nhịp 2/4 và 3/4; 36 học sinh, không có loa, 1 em hạn chế vận động tay.",
+  "sampleOutput": "BẢN NHÁP – GV đếm lại phách và kiểm nguồn âm thanh trước khi dùng\n(1) 0–5 phút Context: bước tại chỗ 'một – hai', đung đưa 'đưa – lại – lại'... 5–10 Challenge: GV vỗ hai đoạn cùng tốc độ...\n(2) Nhịp 2/4 (8 tiếng): TRỐNG trường | VANG lên | EM vào | LỚP học. Nhịp 3/4 (6 tiếng): LÁ vàng rơi | GIÓ nhẹ đưa...\n(3) Trò 1: phách mạnh vỗ tay, phách nhẹ chạm vai. Biến thể: gật đầu ở phách mạnh, gõ ngón tay ở phách nhẹ.\n(4) MẠNH nhẹ nhẹ ×4 tốc độ 120 → vẫn 3/4...\n(5) Câu 1: nhịp 3/4 có mấy phách mỗi ô? Đáp án 3...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đếm lại số tiếng của từng câu chữ; mỗi ô nhịp đúng 2 hoặc 3 phách",
+    "Kiểm tra tiếng in hoa đúng là tiếng đầu ô nhịp",
+    "Gạch mọi gợi ý phát bản ghi, trích lời bài hát không rõ quyền sử dụng",
+    "Kiểm tra có ca cùng nhịp khác tốc độ; không có mã yêu cầu cần đạt tự đặt"
+  ],
+  "safeguards": [
+    "Không ghi âm, ghi hình hay dán giọng, ảnh học sinh vào công cụ AI",
+    "AI không chấm phần trình diễn, không xếp loại học sinh; GV đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026",
+    "Dùng bản ghi của người khác theo quy định hiện hành về quyền tác giả (cần kiểm tra văn bản); ưu tiên GV tự trình bày"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

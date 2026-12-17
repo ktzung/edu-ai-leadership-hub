@@ -1,0 +1,33 @@
+{
+  "id": "p-k46-cb",
+  "title": "Bộ câu hỏi phân tích tác phẩm 4 tầng từ mô tả bằng lời (Mỹ thuật/Âm nhạc THPT)",
+  "problem": "GV cần câu hỏi dẫn HS đi từ mô tả tới đánh giá có căn cứ, nhưng AI hay bịa năm sáng tác, chất liệu, ý đồ tác giả và đưa sẵn một diễn giải 'đúng'; tải ảnh tác phẩm không rõ quyền lên AI cũng là rủi ro.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k46-co-ban", "L07", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Mỹ thuật và Âm nhạc THPT, giúp giáo viên soạn câu hỏi phân tích tác phẩm. Bạn không viết bài phân tích thay học sinh và không chấm bài.\nBối cảnh: lớp {{lop}}, tiết {{thoi_luong}} phút. Tác phẩm: {{ten_tac_pham}}, nguồn: {{nguon_tac_pham}}. Bạn không xem được tác phẩm; chỉ dựa vào mô tả bằng lời của giáo viên dưới đây. Học sinh hay nhận xét chung chung hoặc chép lời bình có sẵn.\nNhiệm vụ: (a) viết 3 câu hỏi cho mỗi tầng Mô tả – Phân tích yếu tố tạo hình (hoặc yếu tố âm nhạc) – Diễn giải – Đánh giá có tiêu chí; (b) viết 3 câu mô tả mẫu chỉ dùng thông tin có trong mô tả của giáo viên; (c) nêu 4 lỗi thường gặp của học sinh và câu hỏi gợi mở để sửa; (d) gợi ý 3 tiêu chí đánh giá học sinh có thể chọn.\nĐầu vào và ràng buộc: mô tả của giáo viên: {{mo_ta_bang_loi}}. Không thêm năm sáng tác, chất liệu, tiểu sử, câu nói của tác giả nếu không có trong mô tả; nếu cần thì ghi 'GV tra SGK'. Không đưa một diễn giải duy nhất là đúng. Không đề nghị tìm, tải hay vẽ lại ảnh tác phẩm. Không gán mã yêu cầu cần đạt; ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin thì hỏi lại trước khi viết.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; phần (a) là bảng Tầng | Câu hỏi 1 | Câu hỏi 2 | Câu hỏi 3; các phần còn lại là danh sách gạch đầu dòng, câu ngắn.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "10", "required": true },
+    { "name": "thoi_luong", "label": "Thời lượng tiết (phút)", "example": "45", "required": true },
+    { "name": "ten_tac_pham", "label": "Tên tác phẩm", "example": "Tranh phong cảnh minh họa (Hình 1 kit K46)", "required": true },
+    { "name": "nguon_tac_pham", "label": "Nguồn tác phẩm và quyền sử dụng", "example": "Minh họa nguyên bản của nhóm biên soạn; hoặc SGK Mỹ thuật 10, trang …", "required": true },
+    { "name": "mo_ta_bang_loi", "label": "Mô tả bằng lời do GV viết", "example": "Khung ngang. Mặt trời tròn góc trên trái. Dãy núi thấp. Đường chân trời ở một phần ba dưới. Thuyền nhỏ màu nâu gần góc dưới phải. Mặt nước có vài nét ngang.", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 10, tiết 45 phút, tác phẩm: tranh phong cảnh minh họa (Hình 1 kit K46), nguồn: minh họa nguyên bản; mô tả: khung ngang, mặt trời góc trên trái, núi thấp, chân trời ở một phần ba dưới, thuyền nhỏ nâu gần góc dưới phải.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(a) | Mô tả | Em thấy những vật nào? | Thuyền nằm ở đâu trong khung? | Mảng trời lớn hay nhỏ so với mảng nước? |\n| Phân tích | Đường nét nào chạy dài nhất? | Điểm nhấn nằm gần giao điểm nào của lưới chia ba? | ... |\n(b) Thuyền nhỏ màu nâu nằm gần góc dưới phải. ...\n(c) Viết 'tranh đẹp' ở tầng mô tả → hỏi 'đẹp ở chỗ nào, chỉ cho cô'...\n(d) Điểm nhấn có rõ không; ...\nNăm sáng tác: GV tra SGK.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Mọi thông tin về tác giả, năm, chất liệu khớp SGK hoặc trang bảo tàng; dòng không kiểm được thì xóa",
+    "Câu hỏi tầng Mô tả không chứa từ khen chê, không gợi ý sẵn cảm xúc",
+    "Không có câu nào khẳng định một diễn giải duy nhất đúng",
+    "Câu mô tả mẫu chỉ dùng chi tiết có trong mô tả GV đã viết"
+  ],
+  "safeguards": [
+    "Không tải ảnh tác phẩm không rõ quyền sử dụng hoặc bài viết có tên HS lên công cụ AI",
+    "AI không chấm, không xếp loại bài phân tích của HS",
+    "Chỉ dùng tác phẩm trong SGK hoặc có ghi rõ phạm vi công cộng/giấy phép mở; ghi nguồn trên bản chiếu và bản in"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

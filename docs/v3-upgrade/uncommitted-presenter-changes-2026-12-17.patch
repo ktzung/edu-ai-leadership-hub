@@ -1,0 +1,784 @@
+diff --git a/src/layouts/BaseLayout.astro b/src/layouts/BaseLayout.astro
+index e2f9b7d..c022a54 100644
+--- a/src/layouts/BaseLayout.astro
++++ b/src/layouts/BaseLayout.astro
+@@ -12,13 +12,13 @@ interface Props {
+ const { title, description = 'Hệ sinh thái bồi dưỡng chuyển đổi số và AI cho cán bộ quản lý, giáo viên các cấp học.', breadcrumb = [], section = '' } = Astro.props;
+ 
+ const NAV = [
+-  { key: 'academy', label: 'Chương trình 8 buổi', href: '/academy', hint: 'Lộ trình 4 ngày, 8 buổi học' },
+-  { key: 'management', label: '20 việc quản trị', href: '/management', hint: 'Quy trình chuẩn và biểu mẫu thực tế' },
+-  { key: 'teaching', label: 'Bài dạy theo cấp & môn', href: '/teaching', hint: 'Thiết kế bài dạy theo cấp, lớp, môn' },
+-  { key: 'leadership', label: 'Dẫn dắt & Bồi dưỡng GV', href: '/leadership', hint: 'Hướng dẫn đồng nghiệp, dự giờ, nhân rộng' },
+-  { key: 'lab', label: 'Phòng thực hành số & AI', href: '/lab', hint: 'Thực hành trực tiếp trên trình duyệt' },
+-  { key: 'resources', label: 'Tài nguyên & Văn bản', href: '/resources', hint: 'Kho văn bản pháp lý, từ điển thuật ngữ' },
+-  { key: 'portfolio', label: 'Hồ sơ sản phẩm (P1–P7)', href: '/portfolio', hint: 'Danh mục 7 sản phẩm và tiêu chí đánh giá' },
++  { key: 'academy', label: '8 buổi học', href: '/academy', hint: 'Lộ trình 4 ngày, 8 buổi học', icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' },
++  { key: 'management', label: '20 việc quản trị', href: '/management', hint: 'Quy trình chuẩn và biểu mẫu thực tế', icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4' },
++  { key: 'teaching', label: 'Bài dạy', href: '/teaching', hint: 'Thiết kế bài dạy theo cấp, lớp, môn', icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253' },
++  { key: 'leadership', label: 'Bồi dưỡng GV', href: '/leadership', hint: 'Hướng dẫn đồng nghiệp, dự giờ, nhân rộng', icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z' },
++  { key: 'lab', label: 'Thực hành AI', href: '/lab', hint: 'Thực hành trực tiếp trên trình duyệt', icon: 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' },
++  { key: 'resources', label: 'Văn bản', href: '/resources', hint: 'Kho văn bản pháp lý, từ điển thuật ngữ', icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' },
++  { key: 'portfolio', label: 'Sản phẩm', href: '/portfolio', hint: 'Danh mục 7 sản phẩm đầu ra (P1–P7)', icon: 'M5 13l4 4L19 7' },
+ ];
+ const pageTitle = title === 'Cổng Bồi dưỡng CĐS & AI Giáo dục' ? title : `${title} · Cổng Bồi dưỡng CĐS & AI`;
+ ---
+@@ -42,10 +42,15 @@ const pageTitle = title === 'Cổng Bồi dưỡng CĐS & AI Giáo dục' ? titl
+     <a class="skip" href="#main">Bỏ qua, đến nội dung chính</a>
+     <header class="site-header">
+       <div class="bar">
+-        <a class="brand" href={u('/')}>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục<small>Học liệu tự học dành cho Cán bộ quản lý và Giáo viên các cấp</small></a>
++        <a class="brand" href={u('/')}>
++          <span class="brand-mark" aria-hidden="true">
++            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
++          </span>
++          <span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span>
++        </a>
+         <form class="search-form" role="search" action={u('/search')} method="get">
+           <label class="sr-only" for="q-top">Tìm kiếm</label>
+-          <input id="q-top" type="search" name="q" placeholder="Tìm việc cần làm, có hoặc không dấu" autocomplete="off" />
++          <input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off" />
+           <button class="btn small" type="submit">Tìm</button>
+         </form>
+         <div class="tools no-print" aria-label="Tùy chọn hiển thị">
+@@ -53,13 +58,19 @@ const pageTitle = title === 'Cổng Bồi dưỡng CĐS & AI Giáo dục' ? titl
+           <button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button>
+           <button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button>
+         </div>
++        <a class="trainer-shortcut" href={u('/trainer')}>
++          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"/></svg> Giảng viên
++        </a>
+       </div>
+       <nav class="nav" aria-label="Không gian chính">
+         <details open>
+           <summary>Danh mục trang</summary>
+           <ul>
+             {NAV.map((n) => (
+-              <li><a href={u(n.href)} title={n.hint} aria-current={section === n.key ? 'page' : undefined}>{n.label}</a></li>
++              <li><a href={u(n.href)} title={n.hint} aria-current={section === n.key ? 'page' : undefined}>
++                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={n.icon}/></svg>
++                <span>{n.label}</span>
++              </a></li>
+             ))}
+           </ul>
+         </details>
+@@ -80,9 +91,34 @@ const pageTitle = title === 'Cổng Bồi dưỡng CĐS & AI Giáo dục' ? titl
+     </main>
+     <footer class="site-footer">
+       <div class="inner">
+-        <p>Bản tự học chạy tĩnh. Tiến độ và ghi chú chỉ lưu trong trình duyệt của bạn. Dữ liệu trong ví dụ, lab và tài nguyên là hư cấu (Trường Minh Họa, mã HS_DEMO).</p>
+-        <p>Website không đại diện cơ quan quản lý giáo dục và không cấp chứng nhận. Huy hiệu trên trang là tự đánh giá tham chiếu. Trích dẫn pháp lý ghi rõ mức kiểm và trạng thái duyệt.</p>
+-        <p><a href={u('/help')}>Trợ giúp, quyền riêng tư và chế độ ngoại tuyến</a> · <a href={u('/legal')}>Kho văn bản</a> · <a href={u('/admin/content')}>Trạng thái học liệu</a></p>
++        <div class="footer-grid">
++          <div>
++            <h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3>
++            <p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p>
++          </div>
++          <div>
++            <h3>Lộ trình học tập</h3>
++            <ul>
++              <li><a href={u('/academy')}>Chương trình 8 buổi</a></li>
++              <li><a href={u('/management')}>20 việc quản trị</a></li>
++              <li><a href={u('/teaching')}>Bài dạy theo cấp &amp; môn</a></li>
++              <li><a href={u('/leadership')}>Bồi dưỡng giáo viên</a></li>
++            </ul>
++          </div>
++          <div>
++            <h3>Thực hành &amp; Tra cứu</h3>
++            <ul>
++              <li><a href={u('/lab')}>Phòng thực hành số &amp; AI</a></li>
++              <li><a href={u('/legal')}>Kho văn bản pháp quy</a></li>
++              <li><a href={u('/portfolio')}>Hồ sơ sản phẩm (P1–P7)</a></li>
++              <li><a href={u('/help')}>Hướng dẫn sử dụng</a></li>
++            </ul>
++          </div>
++        </div>
++        <div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem">
++          <span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span>
++          <a href={u('/trainer')} style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a>
++        </div>
+       </div>
+     </footer>
+     <script>
+@@ -115,7 +151,10 @@ const pageTitle = title === 'Cổng Bồi dưỡng CĐS & AI Giáo dục' ? titl
+       );
+       // Menu trên màn hình nhỏ mặc định đóng.
+       const det = document.querySelector<HTMLDetailsElement>('.nav details');
+-      if (det && window.matchMedia('(max-width: 760px)').matches) det.open = false;
++      const compact = window.matchMedia('(max-width: 760px)');
++      const syncNavigation = () => { if (det) det.open = !compact.matches; };
++      syncNavigation();
++      compact.addEventListener('change', syncNavigation);
+     </script>
+   </body>
+ </html>
+diff --git a/src/pages/academy/index.astro b/src/pages/academy/index.astro
+index ee1520d..6c4b2a9 100644
+--- a/src/pages/academy/index.astro
++++ b/src/pages/academy/index.astro
+@@ -1,7 +1,6 @@
+ ---
+ import { getCollection } from 'astro:content';
+ import BaseLayout from '../../layouts/BaseLayout.astro';
+-import Badges from '../../components/Badges.astro';
+ import { u } from '../../lib/url';
+ const sessions = (await getCollection('sessions')).sort((a, b) => a.data.order - b.data.order);
+ const PRODUCTS: Record<string, string> = {
+@@ -15,27 +14,29 @@ const PRODUCTS: Record<string, string> = {
+ };
+ ---
+ <BaseLayout title="Chương trình 8 buổi" section="academy" breadcrumb={[{ label: 'Chương trình 8 buổi' }]}>
+-  <Badges sourceTag="GỐC" />
+-  <h1>Chương trình bồi dưỡng: 4 ngày, 8 buổi, 32 tiết</h1>
+-  <p class="lead">Khung kế thừa kịch bản gốc: 08:00–11:30 và 13:30–17:00, mỗi buổi 210 phút có nghỉ giải lao. Mỗi buổi có hoạt động giảng viên, học viên, bài tập phân hóa 4 cấp học và một sản phẩm portfolio.</p>
+-  <div class="note" role="note">
+-    <p><span class="badge hieu-chinh">HIỆU CHỈNH</span> Tỷ lệ 35% lý thuyết, 20% thảo luận, 45% thực hành là mục tiêu thiết kế, cần đo trên lớp thật. Thời lượng ghi theo giờ đồng hồ, không tự quy đổi sang chuẩn tiết khác.</p>
+-  </div>
+-  <div class="grid">
+-    {sessions.map((s) => (
+-      <section class="card">
+-        <p class="meta">Ngày {s.data.day} · {s.data.slot === 'sang' ? 'Sáng' : 'Chiều'} {s.data.timeRange} · {s.data.module}</p>
+-        <h2 style="font-size:1.15rem"><a href={u(`/academy/session/${s.data.id}`)}>Buổi {s.data.order}: {s.data.title}</a></h2>
+-        <p>{s.data.focus}</p>
+-        <p class="meta">Sản phẩm {s.data.portfolioId}: {s.data.product}</p>
+-        <p class="meta">Slide: {s.data.slides}</p>
++  <div class="course-schedule">
++    <p class="course-kicker">4 ngày · 8 buổi · 32 tiết</p>
++    <h1>Chương trình bồi dưỡng</h1>
++    <p class="lead">Chọn buổi học để xem nhiệm vụ theo cấp học, làm bài thực hành và lưu minh chứng vào <a href={u('/portfolio')}>hồ sơ sản phẩm</a>.</p>
++    {[1,2,3,4].map(day => (
++      <section class="schedule-row">
++        <h2>Ngày {day}</h2>
++        {sessions.filter(s => s.data.day === day).map(({data:s}) => (
++          <a class="schedule-link" href={u(`/academy/session/${s.id}`)}>
++            <small>Buổi {s.order} · {s.timeRange}</small>
++            <h3>{s.title} <span aria-hidden="true">→</span></h3>
++            <p>{s.focus}</p>
++            <div><strong>{s.portfolioId}</strong> {s.product}</div>
++          </a>
++        ))}
+       </section>
+     ))}
++    <p>Thực hành riêng từng kỹ năng tại <a href={u('/lab')}>14 phòng thực hành</a>.</p>
+   </div>
+   <h2>Bảy nhóm sản phẩm và cách đánh giá</h2>
+   <div class="table-wrap"><table>
+     <thead><tr><th scope="col">Mã</th><th scope="col">Sản phẩm</th><th scope="col">Buổi</th></tr></thead>
+     <tbody>{Object.entries(PRODUCTS).map(([k, v]) => (<tr><td><a href={u(`/portfolio#${k}`)}>{k}</a></td><td>{v}</td><td>{sessions.filter((s) => s.data.portfolioId === k).map((s) => `Buổi ${s.data.order}`).join(', ')}</td></tr>))}</tbody>
+   </table></div>
+-  <p>Điểm khóa học = 40% quá trình (P1–P6) + 60% đề án cuối khóa (P7). Xem cách tính minh bạch tại <a href={u('/portfolio')}>Evidence &amp; Portfolio</a>.</p>
++  <p>Điểm khóa học = 40% quá trình (P1–P6) + 60% đề án cuối khóa (P7). Xem hướng dẫn nộp minh chứng tại <a href={u('/portfolio')}>Hồ sơ sản phẩm (P1–P7)</a>.</p>
+ </BaseLayout>
+diff --git a/src/pages/academy/session/[id].astro b/src/pages/academy/session/[id].astro
+index 76b3453..d404ed3 100644
+--- a/src/pages/academy/session/[id].astro
++++ b/src/pages/academy/session/[id].astro
+@@ -3,6 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
+ import BaseLayout from '../../../layouts/BaseLayout.astro';
+ import Badges from '../../../components/Badges.astro';
+ import LegalRefs from '../../../components/LegalRefs.astro';
++import SessionKit from '../../../components/SessionKit.astro';
+ import { u, LEVEL_LABEL, lessonPath } from '../../../lib/url';
+ import { isLabReady } from '../../../lib/labsReady';
+ 
+@@ -15,37 +16,29 @@ const { s, prev, next } = Astro.props;
+ const d = s.data;
+ const labs = (await getCollection('labs')).filter((l) => d.labIds.includes(l.data.id));
+ const lessons = (await getCollection('lessons')).filter((l) => l.data.sessionId === d.id || d.lessonIds.includes(l.data.id));
+-const KIND: Record<string, string> = { lecture: 'Giảng giải', practice: 'Thực hành', discussion: 'Thảo luận', break: 'Nghỉ', survey: 'Khởi động', presentation: 'Trình bày' };
+ ---
+-<BaseLayout title={`Buổi ${d.order}: ${d.title}`} section="academy" breadcrumb={[{ label: 'Management Academy', href: '/academy' }, { label: `Buổi ${d.order}` }]}>
++<BaseLayout title={`Buổi ${d.order}: ${d.title}`} section="academy" breadcrumb={[{ label: 'Chương trình 8 buổi', href: '/academy' }, { label: `Buổi ${d.order}` }]}>
+   <article data-session-id={d.id}>
+-    <Badges sourceTag={d.sourceTag} extra={[`Ngày ${d.day}`, `${d.slot === 'sang' ? 'Sáng' : 'Chiều'} ${d.timeRange}`, d.module, `Sản phẩm ${d.portfolioId}`]} />
++    <Badges extra={[`Ngày ${d.day}`, `${d.slot === 'sang' ? 'Sáng' : 'Chiều'} ${d.timeRange}`, d.module, `Sản phẩm ${d.portfolioId}`]} />
+     <h1>Buổi {d.order}: {d.title}</h1>
+     <p class="lead">{d.focus}</p>
+     <div class="ok-box"><p><strong>Mục tiêu buổi học</strong></p><ul>{d.objectives.map((o) => <li>{o}</li>)}</ul></div>
+ 
+     {d.corrections.length > 0 && (
+       <section class="note" aria-labelledby="corr-h">
+-        <h2 id="corr-h" style="margin-top:0;font-size:1.1rem"><span class="badge hieu-chinh">HIỆU CHỈNH</span> Điểm cập nhật so với kịch bản gốc</h2>
++        <h2 id="corr-h" style="margin-top:0;font-size:1.1rem">Điểm cập nhật pháp lý &amp; chuyên môn mới</h2>
+         <ul>{d.corrections.map((c) => <li>{c}</li>)}</ul>
+       </section>
+     )}
+ 
+-    <h2 id="agenda">Tiến trình buổi học</h2>
+-    <p class="hint">Nội dung giờ, hoạt động và học liệu lấy nguyên từ kịch bản gốc ({d.slides}).</p>
+-    <div class="table-wrap"><table>
+-      <thead><tr><th scope="col">Thời gian</th><th scope="col">Nội dung</th><th scope="col">Giảng viên</th><th scope="col">Học viên</th><th scope="col">Học liệu</th></tr></thead>
+-      <tbody>{d.agenda.map((a) => (
+-        <tr>
+-          <td><strong>{a.time}</strong><br /><span class="hint">{a.minutes} phút · {KIND[a.kind]}</span></td>
+-          <td>{a.title}</td>
+-          <td><ul>{a.trainer.map((x) => <li>{x}</li>)}</ul></td>
+-          <td><ul>{a.learner.map((x) => <li>{x}</li>)}</ul></td>
+-          <td>{a.materials.join('; ') || '—'}</td>
+-        </tr>
+-      ))}</tbody>
+-    </table></div>
+-    <p class="hint">Tổng: {d.agenda.reduce((t, a) => t + a.minutes, 0)} phút.</p>
++    <section class="card" style="margin:1.2rem 0; border-left:4px solid var(--teal)">
++      <h2 style="margin-top:0; font-size:1.1rem">Lộ trình thực hành của Học viên trong buổi học</h2>
++      <ol style="margin:.4rem 0 0; padding-left:1.3rem">
++        <li><strong>Bước 1 · Khởi động &amp; Khảo sát nhanh:</strong> Xác định điểm nghẽn hiện tại tại đơn vị ở mục <a href="#kit-h">Khảo sát đầu buổi</a>.</li>
++        <li><strong>Bước 2 · Chọn đúng cấp học &amp; Thực hành:</strong> Xem <a href="#variants">bài tập phân hóa theo cấp học</a>, thực hành theo <a href="#practice">Phòng thực hành số</a> và <a href="#kit-ai">5 mức độ sử dụng AI</a> có tham số tùy chỉnh.</li>
++        <li><strong>Bước 3 · Hoàn thiện sản phẩm đầu ra:</strong> Đóng gói minh chứng <a href={u(`/portfolio#${d.portfolioId}`)}>Sản phẩm {d.portfolioId}</a> ({d.product}).</li>
++      </ol>
++    </section>
+ 
+     <h2 id="variants">Bài tập phân hóa theo cấp học</h2>
+     <div class="field no-print" style="max-width:20rem">
+@@ -77,6 +70,8 @@ const KIND: Record<string, string> = { lecture: 'Giảng giải', practice: 'Th
+     </ul>
+     <p>Nộp minh chứng sản phẩm <a href={u(`/portfolio#${d.portfolioId}`)}>{d.portfolioId}</a>: {d.product}</p>
+ 
++    <SessionKit sessionId={d.id} sessionOrder={d.order} sessionTitle={d.title} />
++
+     <LegalRefs refs={d.legalRefs} />
+ 
+     <nav class="toolbar no-print" aria-label="Chuyển buổi">
+diff --git a/src/pages/admin/content.astro b/src/pages/admin/content.astro
+index ea0b180..79e6fb1 100644
+--- a/src/pages/admin/content.astro
++++ b/src/pages/admin/content.astro
+@@ -1,6 +1,7 @@
+ ---
+ import { getCollection } from 'astro:content';
+ import BaseLayout from '../../layouts/BaseLayout.astro';
++import TrainerGate from '../../components/TrainerGate.astro';
+ import { u, REVIEW_LABEL, lessonPath } from '../../lib/url';
+ const lessons = await getCollection('lessons');
+ const prompts = await getCollection('prompts');
+@@ -15,13 +16,14 @@ const rows = [
+ ];
+ const by = (s: string) => rows.filter((r) => r.status === s).length;
+ ---
+-<BaseLayout title="Trạng thái học liệu" breadcrumb={[{ label: 'Trạng thái học liệu' }]}>
+-  <h1>Trạng thái học liệu</h1>
+-  <p class="lead">Bảng kiểm kê nội dung theo quy trình bản nháp → chờ duyệt → đã duyệt → lưu trữ. Sinh tự động khi build.</p>
+-  <p class="note" role="note">Bản tĩnh này chỉ đọc. Sửa, duyệt, xuất bản và thu hồi thực hiện trên kho mã nguồn (sửa tệp trong <code>content/</code>, đổi <code>reviewStatus</code>, build lại). Quản trị trực tuyến có đăng nhập cần backend riêng và chưa có trong bản này.</p>
+-  <ul>{Object.entries(REVIEW_LABEL).map(([k, v]) => <li>{v}: {by(k)}</li>)}<li>Văn bản pháp quy chưa có người duyệt: {legal.filter((l) => !l.data.reviewer).length}/{legal.length}</li></ul>
++<BaseLayout title="Kiểm kê học liệu" breadcrumb={[{ label: 'Cổng Giảng viên', href: '/trainer' }, { label: 'Kiểm kê học liệu' }]}>
++  <TrainerGate title="Mở khóa Bảng kiểm kê học liệu">
++  <h1>Kiểm kê trạng thái học liệu</h1>
++  <p class="lead">Bảng tổng hợp toàn bộ bài học, câu lệnh mẫu, gói kỹ năng AI và văn bản pháp quy theo trạng thái rà soát.</p>
++  <ul>{Object.entries(REVIEW_LABEL).map(([k, v]) => <li>{v}: {by(k)}</li>)}<li>Văn bản pháp quy đang chờ rà soát bổ sung: {legal.filter((l) => !l.data.reviewer).length}/{legal.length}</li></ul>
+   <div class="table-wrap"><table>
+     <thead><tr><th scope="col">Loại</th><th scope="col">Mã</th><th scope="col">Tên</th><th scope="col">Trạng thái</th><th scope="col">Phiên bản</th><th scope="col">Cập nhật</th></tr></thead>
+     <tbody>{rows.map((r) => (<tr><td>{r.kind}</td><td>{r.id}</td><td><a href={u(r.href)}>{r.title}</a></td><td>{REVIEW_LABEL[r.status]}</td><td>{r.version}</td><td>{r.updated.split('-').reverse().join('/')}</td></tr>))}</tbody>
+   </table></div>
++  </TrainerGate>
+ </BaseLayout>
+diff --git a/src/pages/help/index.astro b/src/pages/help/index.astro
+index 2516427..712b710 100644
+--- a/src/pages/help/index.astro
++++ b/src/pages/help/index.astro
+@@ -2,41 +2,37 @@
+ import BaseLayout from '../../layouts/BaseLayout.astro';
+ import { u } from '../../lib/url';
+ ---
+-<BaseLayout title="Trợ giúp" breadcrumb={[{ label: 'Trợ giúp' }]}>
+-  <h1>Trợ giúp</h1>
++<BaseLayout title="Hướng dẫn sử dụng" breadcrumb={[{ label: 'Hướng dẫn sử dụng' }]}>
++  <h1>Hướng dẫn sử dụng Cổng bồi dưỡng</h1>
+ 
+-  <h2 id="start">Bắt đầu</h2>
++  <h2 id="start">1. Bắt đầu nhanh cho Học viên</h2>
+   <ol>
+-    <li>Ở <a href={u('/')}>trang chủ</a>, chọn cấp học, vai trò và việc muốn giải quyết (hoặc bỏ qua).</li>
+-    <li>Mở bài được gợi ý. Mỗi bài có 10 phần, từ <em>Vấn đề thực</em> đến <em>Đánh giá</em>; mục lục ở cột trái.</li>
+-    <li>Làm lab ngay trên trình duyệt, đánh dấu đã học, lưu minh chứng vào <a href={u('/portfolio')}>Portfolio</a>.</li>
++    <li>Tại <a href={u('/')}>Trang chủ</a>, chọn đúng <strong>Cấp học</strong> của bạn (Mầm non, Tiểu học, THCS hoặc THPT) để hệ thống tự lọc nội dung phù hợp trên toàn bộ lộ trình 8 buổi.</li>
++    <li>Mở từng buổi học trong mục <a href={u('/academy')}>8 buổi học</a> để hoàn thành khảo sát nhanh đầu buổi, thực hành 5 mức độ sử dụng AI với tham số của trường mình và mở các bài thực hành tương tác.</li>
++    <li>Hoàn thiện các bài thực hành tại <a href={u('/lab')}>Phòng thực hành số &amp; AI</a>, đánh dấu đã học và lưu minh chứng vào <a href={u('/portfolio')}>Hồ sơ sản phẩm (P1–P7)</a>.</li>
+   </ol>
+ 
+-  <h2 id="privacy">Quyền riêng tư và an toàn</h2>
+-  <p>Năm nguyên tắc vận hành của Hub:</p>
++  <h2 id="privacy">2. Nguyên tắc bảo mật và an toàn thông tin</h2>
++  <p>Năm nguyên tắc sử dụng trí tuệ nhân tạo an toàn tại nhà trường:</p>
+   <ol>
+-    <li><strong>Dữ liệu tối thiểu, đúng mục đích.</strong> Mọi ví dụ, lab và tài nguyên dùng dữ liệu hư cấu (Trường Minh Họa, mã HS_DEMO).</li>
+-    <li><strong>Kiểm chứng và có nguồn.</strong> Trích dẫn pháp lý ghi mức kiểm, ngày kiểm và trạng thái duyệt.</li>
+-    <li><strong>Con người duyệt.</strong> AI không chấm, xếp loại chính thức, quyết định tuyển sinh, thi đua, kỷ luật, chẩn đoán, phê duyệt văn bản hay giao dịch.</li>
+-    <li><strong>Minh bạch và công bằng.</strong> Mọi tỷ lệ ghi mẫu số; dữ liệu thiếu không bị coi là 0; không xếp hạng cá nhân công khai.</li>
+-    <li><strong>Bảo mật và trách nhiệm.</strong> Không lưu khóa API, mật khẩu hay dữ liệu cá nhân trong Hub.</li>
++    <li><strong>Dữ liệu tối thiểu, đúng mục đích:</strong> Toàn bộ ví dụ và bài thực hành sử dụng dữ liệu mẫu ẩn danh (<em>Trường Minh Họa</em>, mã <code>HS_DEMO</code>).</li>
++    <li><strong>Kiểm chứng và có căn cứ:</strong> Các nội dung pháp lý luôn ghi rõ số hiệu văn bản và ngày hiệu lực để đối chiếu.</li>
++    <li><strong>Con người kiểm duyệt cuối cùng:</strong> AI chỉ hỗ trợ soạn thảo, phân tích và gợi ý; không tự ý chấm điểm, xếp loại chính thức hay phê duyệt văn bản.</li>
++    <li><strong>Minh bạch và công bằng:</strong> Mọi tỷ lệ thống kê đều ghi rõ mẫu số; dữ liệu còn thiếu được ghi nhận riêng, không quy về 0.</li>
++    <li><strong>Không chia sẻ dữ liệu định danh:</strong> Tuyệt đối không đưa hồ sơ cá nhân, số điện thoại, CCCD, ảnh/giọng nói trẻ em hay bảng điểm gắn tên thật lên công cụ AI công cộng.</li>
+   </ol>
+-  <p>Hub không có máy chủ thu dữ liệu. Tiến độ, ghi chú, minh chứng và dữ liệu lab lưu trong <code>localStorage</code> của trình duyệt. Bạn có thể xuất, nhập hoặc xóa toàn bộ ở <a href={u('/portfolio')}>Portfolio</a>. Trên máy dùng chung, xóa dữ liệu sau khi dùng.</p>
+-  <p>Mã như HS01 chưa chắc đã ẩn danh nếu còn liên kết ngược được với hồ sơ. Không tải hồ sơ định danh, ảnh hoặc giọng nói của trẻ, dữ liệu sức khỏe, bảng điểm gắn cá nhân hay tài liệu nội bộ lên công cụ AI công cộng.</p>
++  <p>Tiến độ học tập, ghi chú và kết quả khảo sát được lưu trực tiếp trên trình duyệt của bạn (không gửi lên máy chủ bên ngoài). Bạn có thể sao lưu, khôi phục hoặc xóa toàn bộ dữ liệu thực hành tại mục <a href={u('/portfolio')}>Hồ sơ sản phẩm</a>. Nếu dùng máy tính công cộng, hãy xóa dữ liệu sau khi kết thúc buổi học.</p>
+ 
+-  <h2 id="offline">Chế độ ngoại tuyến</h2>
+-  <p>Sau khi tải trang, các bài học và lab chạy không cần mạng. Hub không gọi dịch vụ AI nào. Tính năng cần mạng duy nhất là mở liên kết văn bản gốc trên cổng chính thức. Để dùng hoàn toàn không mạng, giảng viên có thể sao chép thư mục build (<code>dist/</code>) vào máy và mở bằng một máy chủ tĩnh cục bộ.</p>
++  <h2 id="print">3. In tài liệu và sử dụng trên điện thoại</h2>
++  <p>Mỗi bài học đều có nút <em>In bài (A4)</em> tự động ẩn thanh điều hướng và giữ gọn bảng biểu. Giao diện hỗ trợ đầy đủ trên điện thoại, có nút tăng/giảm cỡ chữ (<strong>A− / A+</strong>) và chế độ <strong>Nền tối</strong> ở góc trên bên phải.</p>
+ 
+-  <h2 id="print">In và thiết bị</h2>
+-  <p>Mỗi bài có nút <em>In bài (A4)</em>; bản in ẩn menu và giữ bảng không bị cắt. Giao diện dùng được trên điện thoại từ 360 px, có tăng/giảm cỡ chữ (A−/A+) và nền tối.</p>
+-
+-  <h2 id="status">Hub này là gì và không là gì</h2>
+-  <p>Đây là bản tự học chạy tĩnh, đang xây dựng theo từng mốc; xem <a href={u('/admin/content')}>trạng thái học liệu</a>. Hub không đại diện cơ quan quản lý giáo dục, không cấp chứng nhận được công nhận, và không thay ý kiến pháp lý. Huy hiệu hay điểm trong Hub là tự đánh giá tham chiếu.</p>
+-
+-  <h2 id="trouble">Sự cố thường gặp</h2>
++  <h2 id="trouble">4. Xử lý nhanh các tình huống thường gặp</h2>
+   <dl class="kv">
+-    <dt>Không lưu được tiến độ</dt><dd>Trình duyệt chặn bộ nhớ cục bộ (chế độ ẩn danh hoặc chính sách của máy). Dùng chế độ thường hoặc xuất JSON sau mỗi buổi.</dd>
+-    <dt>Không sao chép được prompt</dt><dd>Hub chặn khi phát hiện số điện thoại, email, dãy số giống CCCD; xóa chúng. Với họ tên, đánh dấu xác nhận nếu là tên giả lập.</dd>
+-    <dt>Tìm không thấy</dt><dd>Thử bỏ dấu, bỏ bớt từ, hoặc tìm theo mã bài (M04, b3, L04).</dd>
++    <dt>Không lưu được tiến độ học tập</dt>
++    <dd>Trình duyệt đang mở ở chế độ ẩn danh hoặc chặn bộ nhớ cục bộ. Hãy chuyển sang cửa sổ thông thường hoặc xuất tệp sao lưu JSON sau mỗi buổi học.</dd>
++    <dt>Hệ thống chặn nút sao chép câu lệnh mẫu</dt>
++    <dd>Bộ lọc an toàn phát hiện số điện thoại, địa chỉ thư điện tử hoặc dãy số giống CCCD trong nội dung nhập. Hãy thay bằng dữ liệu mẫu ẩn danh để tiếp tục.</dd>
++    <dt>Không tìm thấy nội dung mong muốn</dt>
++    <dd>Thử tìm theo từ khóa ngắn (có hoặc không dấu), hoặc tra theo mã bài (ví dụ: <code>M04</code>, <code>L04</code>) trên thanh tìm kiếm.</dd>
+   </dl>
+ </BaseLayout>
+diff --git a/src/pages/index.astro b/src/pages/index.astro
+index 6546ac7..8f34a0f 100644
+--- a/src/pages/index.astro
++++ b/src/pages/index.astro
+@@ -16,13 +16,13 @@ const recItems = [
+ ];
+ 
+ const SPACES = [
+-  { href: '/academy', title: 'Chương trình 8 buổi', text: 'Lộ trình 4 ngày học theo kịch bản chuẩn, có nội dung riêng cho 4 cấp học và 7 sản phẩm đầu ra.' },
+-  { href: '/management', title: '20 việc quản trị', text: 'Quy trình thao tác chuẩn, biểu mẫu, câu lệnh mẫu, dữ liệu giả lập và chỉ số đo lường hiệu quả.' },
+-  { href: '/teaching', title: 'Bài dạy theo cấp & môn', text: 'Kịch bản bài dạy theo cấp học, lớp và môn học; có mô phỏng trực quan và phiếu hướng dẫn.' },
+-  { href: '/leadership', title: 'Dẫn dắt & Bồi dưỡng GV', text: 'Kịch bản hướng dẫn lại đồng nghiệp trong 15/45/90 phút, phiếu dự giờ và kế hoạch nhân rộng.' },
+-  { href: '/lab', title: 'Phòng thực hành số & AI', text: 'Thực hành trực tiếp trên trình duyệt với dữ liệu giả lập và công cụ kiểm tra ẩn danh dữ liệu.' },
+-  { href: '/resources', title: 'Tài nguyên & Văn bản', text: 'Biểu mẫu tải về, kho văn bản pháp quy có mức kiểm chứng và từ điển giải thích thuật ngữ.' },
+-  { href: '/portfolio', title: 'Hồ sơ sản phẩm (P1–P7)', text: 'Danh mục kiểm tra 7 sản phẩm, nơi lưu minh chứng và bảng tiêu chí đánh giá (40% quá trình + 60% đề án).' },
++  { href: '/academy', title: 'Chương trình 8 buổi', text: 'Lộ trình 4 ngày học theo kịch bản chuẩn, có nội dung riêng cho 4 cấp học và 7 sản phẩm đầu ra.', icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' },
++  { href: '/management', title: '20 việc quản trị', text: 'Quy trình thao tác chuẩn, biểu mẫu, câu lệnh mẫu, dữ liệu mẫu và chỉ số đo lường hiệu quả.', icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4' },
++  { href: '/teaching', title: 'Bài dạy theo cấp & môn', text: 'Kịch bản bài dạy theo cấp học, lớp và môn học; có mô phỏng trực quan và phiếu hướng dẫn.', icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253' },
++  { href: '/leadership', title: 'Dẫn dắt & Bồi dưỡng GV', text: 'Kịch bản hướng dẫn lại đồng nghiệp trong 15/45/90 phút, phiếu dự giờ và kế hoạch nhân rộng.', icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z' },
++  { href: '/lab', title: 'Phòng thực hành số & AI', text: 'Thực hành trực tiếp trên trình duyệt với dữ liệu mẫu và công cụ kiểm tra ẩn danh dữ liệu.', icon: 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' },
++  { href: '/resources', title: 'Tài nguyên & Văn bản', text: 'Biểu mẫu tải về, kho văn bản pháp quy cập nhật năm 2026 và từ điển giải thích thuật ngữ.', icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' },
++  { href: '/portfolio', title: 'Hồ sơ sản phẩm (P1–P7)', text: 'Danh mục kiểm tra 7 sản phẩm, nơi lưu minh chứng và bảng tiêu chí đánh giá (40% quá trình + 60% đề án).', icon: 'M5 13l4 4L19 7' },
+ ];
+ 
+ const LEVELS = [
+@@ -47,13 +47,23 @@ const sessionTimelineData = sessions.map((s) => ({
+ }));
+ ---
+ <BaseLayout title="Cổng Bồi dưỡng CĐS & AI Giáo dục">
+-  <h1>Làm chủ quản trị bằng công nghệ số và AI, rồi hướng dẫn lại giáo viên</h1>
+-  <p class="lead">Mục tiêu là giảm tải công việc hành chính, nâng cao chất lượng dạy học và bảo đảm an toàn cho học sinh. Mỗi bài học trả lời rõ: hiểu bản chất gì, thao tác thế nào, kiểm chứng ra sao và hướng dẫn lại đồng nghiệp như thế nào.</p>
++  <section class="course-intro" aria-labelledby="course-heading">
++    <div>
++      <p class="course-kicker">Chương trình bồi dưỡng 2026</p>
++      <h1 id="course-heading">Chuyển đổi số và AI <span>trong quản trị giáo dục</span></h1>
++      <p class="lead">Trong 4 ngày, thầy cô thực hành từ việc tinh gọn báo cáo đến xây dựng đề án chuyển đổi số cho trường mình.</p>
++      <div class="toolbar">
++        <a class="btn" href="#level-step-h">Bắt đầu học <span aria-hidden="true">↓</span></a>
++        <a class="btn secondary" href={u('/academy')}>Xem lịch 8 buổi</a>
++      </div>
++    </div>
++    <img src={u('/workshop.png')} width="1500" height="844" alt="Minh họa giảng viên và cán bộ nhà trường cùng xem biểu đồ dữ liệu" fetchpriority="high"/>
++  </section>
+ 
+   <!-- BƯỚC 1: CHỌN CẤP HỌC -->
+-  <section class="card no-print" aria-labelledby="level-step-h">
+-    <h2 id="level-step-h" style="margin-top:0">Bước 1: Chọn cấp học của bạn</h2>
+-    <p class="hint">Chọn cấp học để toàn bộ lộ trình 4 ngày bên dưới hiển thị đúng nhiệm vụ, văn bản pháp lý và sản phẩm của trường bạn.</p>
++  <section class="levels no-print" aria-labelledby="level-step-h">
++    <h2 id="level-step-h" style="margin-top:0">Chọn cấp học</h2>
++
+     <div class="level-bar" role="group" aria-label="Chọn cấp học">
+       {LEVELS.map((lv) => (
+         <button type="button" class="level-btn" data-level-pick={lv.id} aria-pressed="false">
+@@ -67,10 +77,13 @@ const sessionTimelineData = sessions.map((s) => ({
+ 
+   <!-- BƯỚC 2: ĐI THEO MẠCH TIMELINE -->
+   <section aria-labelledby="timeline-h">
+-    <h2 id="timeline-h">Bước 2: Đi theo mạch thời gian (4 ngày · 8 buổi)</h2>
++    <h2 id="timeline-h">Lộ trình học tập</h2>
++    <div class="day-picks no-print" role="group" aria-label="Lọc lộ trình theo ngày">
++      {[0,1,2,3,4].map(day => <button type="button" data-pick-day={day} aria-pressed={day === 0 ? 'true' : 'false'}>{day ? `Ngày ${day}` : 'Tất cả'}</button>)}
++    </div>
+     <div class="timeline" id="timeline-list">
+       {sessionTimelineData.map((s) => (
+-        <article class="timeline-item" data-session-id={s.id}>
++        <article class="timeline-item" data-day={s.day} data-session-id={s.id}>
+           <div class="timeline-meta">
+             <span class="timeline-day">Ngày {s.day} · {s.slot} ({s.timeRange})</span>
+             <span class="badge">Buổi {s.order}</span>
+@@ -79,7 +92,7 @@ const sessionTimelineData = sessions.map((s) => ({
+           <h3 style="margin:0.2rem 0 0.35rem"><a href={s.url}>{s.title}</a></h3>
+           <p style="margin:0; font-size:0.95rem; color:var(--muted)">{s.focus}</p>
+           <div class="timeline-variant" data-variant-box>
+-            <strong>Nhiệm vụ theo cấp học:</strong> <span data-variant-text>Chọn cấp học ở Bước 1 để xem nhiệm vụ cụ thể.</span>
++            <strong>Nhiệm vụ theo cấp học:</strong> <span data-variant-text>Chọn cấp học ở trên để xem nhiệm vụ cụ thể.</span>
+           </div>
+           <p style="margin:0.55rem 0 0; font-size:0.9rem">
+             <a class="btn small" href={s.url}>Vào học Buổi {s.order} →</a>
+@@ -92,7 +105,7 @@ const sessionTimelineData = sessions.map((s) => ({
+ 
+   <!-- BỘ LỌC TÌM NHANH -->
+   <section class="card no-print" aria-labelledby="chooser-h" id="chooser" style="margin-top:1.5rem">
+-    <details>
++    <details open>
+       <summary style="cursor:pointer; font-weight:700; color:var(--navy)" id="chooser-h">Tìm gợi ý theo vai trò, quỹ thời gian hoặc vấn đề cụ thể</summary>
+       <p class="hint" style="margin-top:.5rem">Lựa chọn chỉ lưu trên trình duyệt này và không khóa bất kỳ học liệu nào.</p>
+       <form id="profile-form" data-all={u('/academy')}>
+@@ -132,7 +145,17 @@ const sessionTimelineData = sessions.map((s) => ({
+   <section aria-labelledby="spaces-h">
+     <h2 id="spaces-h">Các khu vực học tập</h2>
+     <div class="grid">
+-      {SPACES.map((s) => (<div class="card"><h3><a href={u(s.href)}>{s.title}</a></h3><p>{s.text}</p></div>))}
++      {SPACES.map((s) => (
++        <div class="card">
++          <div class="card-head">
++            <span class="icon-badge" aria-hidden="true">
++              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={s.icon}/></svg>
++            </span>
++            <h3><a href={u(s.href)}>{s.title}</a></h3>
++          </div>
++          <p>{s.text}</p>
++        </div>
++      ))}
+     </div>
+   </section>
+ </BaseLayout>
+@@ -144,6 +167,15 @@ const sessionTimelineData = sessions.map((s) => ({
+   type Task = { id: string; name: string; problem: string; keywords: string[]; url: string };
+   type SessionItem = { id: string; variants?: Record<string, { task: string; product: string }> };
+ 
++  const picks = document.querySelectorAll<HTMLButtonElement>('[data-pick-day]');
++  picks.forEach(button => button.addEventListener('click', () => {
++    const day = button.dataset.pickDay;
++    picks.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
++    document.querySelectorAll<HTMLElement>('.timeline-item').forEach(row => {
++      row.hidden = day !== '0' && day !== row.dataset.day;
++    });
++  }));
++
+   const items = JSON.parse(document.getElementById('rec-data')!.textContent!) as Item[];
+   const tasks = JSON.parse(document.getElementById('task-data')!.textContent!) as Task[];
+   const timelineData = JSON.parse(document.getElementById('timeline-data')!.textContent!) as SessionItem[];
+@@ -174,7 +206,7 @@ const sessionTimelineData = sessions.map((s) => ({
+       if (lvl && s.variants && s.variants[lvl]) {
+         textEl.textContent = s.variants[lvl].task;
+       } else {
+-        textEl.textContent = 'Chọn cấp học ở Bước 1 để xem nhiệm vụ cụ thể.';
++        textEl.textContent = 'Chọn cấp học ở trên để xem nhiệm vụ cụ thể.';
+       }
+     }
+   }
+diff --git a/src/pages/leadership/index.astro b/src/pages/leadership/index.astro
+index b7cf763..61d896b 100644
+--- a/src/pages/leadership/index.astro
++++ b/src/pages/leadership/index.astro
+@@ -56,7 +56,7 @@ const CRITERIA = [
+       <section class="card"><p class="meta">{l.data.levels.join(', ')} · {l.data.durationMinutes} phút</p><h3 style="margin:.2rem 0"><a href={u(`/leadership/${l.data.id}`)}>{l.data.title}</a></h3><p>{l.data.summary}</p></section>
+     ))}</div>
+   )}
+-  <p>Mỗi lesson kit trong <a href={u('/teaching')}>Teaching Studio</a> cũng có mục <em>Hướng dẫn lại</em> để TTCM tập huấn cho tổ.</p>
++  <p>Mỗi bộ học liệu bài dạy trong mục <a href={u('/teaching')}>Bài dạy theo cấp &amp; môn</a> cũng có phần <em>Hướng dẫn lại</em> để Tổ trưởng chuyên môn tập huấn cho tổ.</p>
+ </BaseLayout>
+ 
+ <script>
+diff --git a/src/pages/search-index.json.ts b/src/pages/search-index.json.ts
+index 9e2a658..e8a5fa7 100644
+--- a/src/pages/search-index.json.ts
++++ b/src/pages/search-index.json.ts
+@@ -11,7 +11,7 @@ export const GET: APIRoute = async () => {
+ 
+   for (const s of await getCollection('sessions')) {
+     const d = s.data;
+-    docs.push({ id: d.id.toUpperCase(), type: 'session', title: `Buổi ${d.order}: ${d.title}`, url: u(`/academy/session/${d.id}`), summary: d.focus, tags: [d.module, d.portfolioId, d.product], levels: [], text: d.agenda.map((a) => `${a.title} ${a.trainer.join(' ')} ${a.learner.join(' ')}`).join(' ') + Object.values(d.variants).map((v) => v.task).join(' ') });
++    docs.push({ id: d.id.toUpperCase(), type: 'session', title: `Buổi ${d.order}: ${d.title}`, url: u(`/academy/session/${d.id}`), summary: d.focus, tags: [d.module, d.portfolioId, d.product], levels: [], text: d.objectives.join(' ') + ' ' + Object.values(d.variants).map((v) => v.task).join(' ') });
+   }
+   for (const l of await getCollection('lessons')) {
+     const d = l.data;
+diff --git a/src/pages/teaching/[id].astro b/src/pages/teaching/[id].astro
+index 4a5c726..789db68 100644
+--- a/src/pages/teaching/[id].astro
++++ b/src/pages/teaching/[id].astro
+@@ -10,6 +10,6 @@ export async function getStaticPaths() {
+ interface Props { entry: CollectionEntry<'lessons'> }
+ const { entry } = Astro.props;
+ ---
+-<BaseLayout title={entry.data.title} description={entry.data.summary} section="teaching" breadcrumb={[{ label: 'Teaching Studio', href: '/teaching' }, { label: entry.data.title }]}>
++<BaseLayout title={entry.data.title} description={entry.data.summary} section="teaching" breadcrumb={[{ label: 'Bài dạy theo cấp & môn', href: '/teaching' }, { label: entry.data.title }]}>
+   <LessonView entry={entry} />
+ </BaseLayout>
+diff --git a/src/styles/global.css b/src/styles/global.css
+index 1f4e141..c468ced 100644
+--- a/src/styles/global.css
++++ b/src/styles/global.css
+@@ -17,8 +17,8 @@
+   --line: #d5dde6;
+   --focus: #b45309;
+   --radius: 10px;
+-  --maxw: 72rem;
+-  --font: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
++  --maxw: 76rem;
++  --font: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+   color-scheme: light;
+ }
+ :root[data-theme='dark'] {
+@@ -62,29 +62,47 @@ th { background: var(--teal-bg); color: var(--navy); }
+ .skip:focus { left: .5rem; top: .5rem; }
+ .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+ 
+-/* Header */
+-.site-header { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+-.bar { max-width: var(--maxw); margin: 0 auto; padding: .5rem 1rem; display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+-.brand { font-weight: 800; color: var(--navy); text-decoration: none; letter-spacing: .01em; margin-right: auto; }
+-.brand small { display: block; font-weight: 500; color: var(--muted); font-size: .72rem; }
+-.search-form { display: flex; gap: .3rem; flex: 1 1 14rem; max-width: 22rem; }
+-.search-form input { flex: 1; min-width: 0; }
++/* Header nổi bật & Navbar gọn, responsive */
++.site-header {
++  position: relative; z-index: 30;
++  background: #102c41;
++  color: #ffffff;
++}
++.bar { max-width: var(--maxw); margin: 0 auto; padding: .6rem 1rem; display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
++.brand { display: flex; align-items: center; gap: .6rem; font-weight: 800; color: #ffffff; text-decoration: none; letter-spacing: .01em; margin-right: auto; font-size: 1.05rem; }
++.brand:hover { color: #fde68a; }
++.brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 2.15rem; height: 2.15rem; border-radius: 8px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); color: #fcd34d; flex-shrink: 0; }
++.brand small { display: block; font-weight: 500; color: #cbd5e1; font-size: .74rem; line-height: 1.2; }
++.search-form { display: flex; gap: .3rem; flex: 1 1 13rem; max-width: 20rem; }
++.search-form input { flex: 1; min-width: 0; background: rgba(255,255,255,0.95); color: #0f2242; border: 1px solid transparent; }
++.search-form .btn { background: #d49b24; border-color: #d49b24; color: #0f2242; font-weight: 700; }
++.search-form .btn:hover { background: #eab308; color: #0f2242; }
+ .tools { display: flex; gap: .3rem; }
+-.nav { max-width: var(--maxw); margin: 0 auto; padding: 0 1rem .4rem; }
+-.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .2rem .9rem; }
+-.nav a { text-decoration: none; color: var(--navy-2); font-weight: 600; font-size: .93rem; padding: .25rem 0; display: inline-block; border-bottom: 3px solid transparent; }
+-.nav a[aria-current='page'] { border-bottom-color: var(--teal); color: var(--teal); }
++.tools .btn.secondary { color: #e2e8f0; border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); }
++.tools .btn.secondary:hover { background: rgba(255,255,255,0.18); color: #ffffff; }
++
++.nav { max-width: var(--maxw); margin: 0 auto; padding: 0 1rem .45rem; }
++.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; overflow-x: auto; gap: .25rem .45rem; scrollbar-width: none; }
++.nav ul::-webkit-scrollbar { display: none; }
++.nav a {
++  text-decoration: none; color: #e2e8f0; font-weight: 600; font-size: .86rem;
++  padding: .35rem .6rem; display: inline-flex; align-items: center; gap: .35rem;
++  border-radius: 6px; white-space: nowrap; transition: background .15s, color .15s;
++}
++.nav a:hover { background: rgba(255,255,255,0.12); color: #ffffff; }
++.nav a[aria-current='page'] { background: rgba(255,255,255,0.18); color: #fcd34d; box-shadow: inset 0 -2px 0 #fcd34d; }
++.nav a svg { width: 15px; height: 15px; flex-shrink: 0; opacity: .9; }
+ .nav details > summary { display: none; }
+ @media (max-width: 760px) {
+-  .nav details > summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 700; padding: .3rem 0; color: var(--navy); }
++  .nav details > summary { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; cursor: pointer; font-weight: 700; padding: .3rem 0; color: #fcd34d; }
+   .nav details:not([open]) ul { display: none; }
+-  .nav ul { flex-direction: column; gap: 0; padding-bottom: .4rem; }
+-  .nav a { min-height: 44px; display: flex; align-items: center; border-bottom: 1px solid var(--line); width: 100%; }
++  .nav ul { flex-direction: column; gap: .15rem; padding-bottom: .5rem; overflow-x: visible; }
++  .nav a { min-height: 44px; display: flex; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); border-radius: 0; width: 100%; }
+   .search-form { max-width: none; order: 3; flex-basis: 100%; }
+   .kv { grid-template-columns: 1fr; gap: .15rem; }
+   .kv dt { margin-top: .5rem; }
+-  h1 { font-size: 1.5rem; }
+-  h2 { font-size: 1.22rem; }
++  h1 { font-size: 1.45rem; }
++  h2 { font-size: 1.2rem; }
+ }
+ 
+ /* Chọn cấp học & Mạch thời gian (Timeline) */
+@@ -176,8 +194,168 @@ figure.visual figcaption { font-size: .9rem; color: var(--muted); margin-top: .4
+ .quiz .opt { display: flex; gap: .5rem; align-items: flex-start; font-weight: 400; margin: .3rem 0; }
+ .feedback { margin-top: .5rem; }
+ .status-done::before { content: '✓ '; }
+-.site-footer { border-top: 1px solid var(--line); background: var(--surface); }
+-.site-footer .inner { max-width: var(--maxw); margin: 0 auto; padding: 1.2rem 1rem; font-size: .88rem; color: var(--muted); }
++.site-footer {
++  border-top: 4px solid #d49b24;
++  background: #0f2242;
++  color: #cbd5e1;
++  margin-top: 2rem;
++}
++.site-footer .inner { max-width: var(--maxw); margin: 0 auto; padding: 2rem 1rem 1.8rem; font-size: .9rem; }
++.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1.5rem; }
++@media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; } }
++.site-footer h3 { color: #ffffff; margin: 0 0 .5rem; font-size: 1rem; }
++.site-footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .35rem; }
++.site-footer a { color: #99f6e4; text-decoration: none; }
++.site-footer a:hover { color: #fcd34d; text-decoration: underline; }
++.footer-bottom { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.14); font-size: .82rem; color: #94a3b8; }
++
++/* Course icons */
++.icon-badge {
++  display: inline-flex; align-items: center; justify-content: center;
++  width: 2.1rem; height: 2.1rem; border-radius: 8px;
++  background: var(--teal-bg); color: var(--teal); margin-bottom: .5rem;
++}
++.card-head { display: flex; align-items: center; gap: .55rem; margin-bottom: .35rem; }
++.card-head h3 { margin: 0; }
++
++/* Course navigation and workshop materials */
++[hidden] { display:none !important; }
++.bar { padding-block:.85rem; }
++.brand { letter-spacing:-.015em; line-height:1.4; }
++.brand small { margin-top:.18rem; letter-spacing:0; }
++.brand-mark { width:2.6rem; height:2.6rem; background:#94e6d7; color:#102c41; border:0; border-radius:11px; }
++.site-header .search-form input { font-size:1rem; padding-left:.85rem; border:0; border-radius:8px 0 0 8px; }
++.search-form { gap:0; }
++.search-form .btn.small { border-radius:0 8px 8px 0; background:#99e3d8; border-color:#99e3d8; color:#0c2937; padding-inline:.85rem; }
++.tools { gap:0; }
++.tools .btn.secondary { border:0; background:none; min-height:44px; min-width:44px; }
++.trainer-shortcut { color:white; display:flex; align-items:center; gap:6px; font-weight:600; font-size:.91rem; text-decoration:none; padding:0 .8rem; min-height:44px; border:1px solid #7392a5; border-radius:8px; }
++.trainer-shortcut:hover { color:#9deada; border-color:currentColor; }
++.nav { padding-bottom:0; border-top:1px solid #ffffff24; }
++.nav ul { justify-content:space-between; }
++.nav a { min-height:46px; font-size:.9rem; color:#eff6fb; }
++.nav a[aria-current=page] { color:#94e6d7; background:transparent; box-shadow:inset 0 -3px #94e6d7; border-radius:0; }
++.site-footer { background:#102c41; border-color:#19958c; }
++.badge { white-space:normal; overflow-wrap:anywhere; }
++#main { overflow-wrap:anywhere; }
++#main h1, #main h2, #main h3 { text-wrap:pretty; letter-spacing:-.018em; }
++#main :is(.field,input,select,.card,.toolbar,.field-row) { min-width:0; max-width:100%; }
++#main .btn { min-height:44px; }
++#main .card { box-shadow:0 2px 5px #143c5210; }
++#main .card p:last-child { margin-bottom:0; }
++#main :is(.card,.timeline-item) h3 a { text-decoration:none; }
++#main :is(.card,.timeline-item) h3 a:hover { text-decoration:underline; }
++.course-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.07fr); gap:3rem; align-items:center; margin:1.2rem 0 2.4rem; }
++.course-kicker { margin:0; font-size:.82rem; line-height:1.5; font-weight:750; text-transform:uppercase; letter-spacing:.08em; color:var(--teal); }
++.course-kicker::before { content:''; display:inline-block; width:1.8rem; height:3px; background:currentColor; margin:0 .65rem .22rem 0; }
++#main .course-intro h1 { margin:.8rem 0 1rem; font-size:clamp(2rem,3.65vw,2.95rem); letter-spacing:-.04em; line-height:1.16; text-wrap:balance; }
++.course-intro h1 span { color:var(--teal); display:block; }
++.course-intro .lead { max-width:52ch; line-height:1.55; }
++.course-intro .toolbar { margin:1.4rem 0 0; gap:.75rem; }
++.course-intro .btn { padding:.65rem 1.1rem; border-radius:8px; }
++.course-intro img { width:100%; height:auto; aspect-ratio:1.64; object-fit:cover; border-radius:16px; }
++.levels { padding:1.5rem 0 1.25rem; border-block:1px solid var(--line); }
++.level-bar { gap:.85rem; margin:.8rem 0; }
++.level-btn { position:relative; padding:.9rem 1.05rem; gap:5px; border-width:1px; }
++.level-btn strong { font-size:1.05rem; padding-right:1rem; }
++.level-btn::after { content:''; position:absolute; top:1.1rem; right:1rem; width:16px; height:16px; border-radius:50%; border:1.5px solid var(--line); }
++.level-btn[aria-pressed=true]::after { background:var(--teal); box-shadow:inset 0 0 0 3px var(--surface); border-color:var(--teal); }
++.level-btn[aria-pressed=true] { box-shadow:inset 0 0 0 1px var(--teal); }
++#level-status { margin:0; }
++.day-picks { display:flex; flex-wrap:wrap; gap:6px; }
++.day-picks button { color:var(--navy); background:var(--surface); border:1px solid var(--line); border-radius:8px; min-height:44px; padding-inline:1rem; cursor:pointer; font-size:.94rem; font-weight:600; }
++.day-picks button:hover { border-color:var(--teal); }
++.day-picks [aria-pressed=true] { background:var(--navy); color:var(--surface); }
++.course-schedule { margin-top:1.6rem; }
++.schedule-row { display:grid; grid-template-columns:8rem repeat(2,minmax(0,1fr)); gap:1.4rem; border-top:1px solid var(--line); padding-block:1.35rem; }
++.schedule-row h2 { margin:.5rem 0; }
++.schedule-link { display:block; text-decoration:none; border-left:3px solid var(--teal); padding:.65rem 1.2rem; color:var(--text); }
++.schedule-link:hover { background:var(--teal-bg); }
++.schedule-link h3 { margin:.4rem 0; font-size:1.2rem; }
++.schedule-link p { font-size:.93rem; margin:.65rem 0; }
++.schedule-link div { color:var(--muted); font-size:.88rem; }
++.schedule-link strong { color:var(--teal); padding-right:.4rem; }
++.schedule-link small,.library-entry small { font-weight:650; color:var(--teal); }
++.active-trainer,.active-trainer > div,.day-heading,.day-heading a { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
++.active-trainer,.day-heading { justify-content:space-between; }
++.active-trainer { padding-block:.7rem; margin-bottom:1rem; border-bottom:1px solid var(--line); font-size:.9rem; }
++.day-library { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; }
++.day-heading { border-bottom:2px solid var(--teal); }
++.day-heading h2 { margin:0; font-size:1.35rem; }
++.day-heading a { min-height:44px; font-size:.9rem; font-weight:600; text-decoration:none; }
++.library-entry { display:grid; grid-template-columns:36% minmax(0,1fr); align-items:center; gap:1.1rem; padding:1.1rem 0; border-bottom:1px solid var(--line); }
++.library-entry img { width:100%; height:auto; display:block; border-radius:7px; box-shadow:0 2px 9px #162f4324; }
++.library-entry h3 { font-size:1.05rem; line-height:1.4; margin:.25rem 0; }
++.library-entry h3 a { color:inherit; text-decoration:none; }
++.library-entry h3 a:hover { text-decoration:underline; }
++.library-entry .toolbar { margin:.6rem 0 0; align-items:center; gap:1rem; font-size:.9rem; }
++[data-agenda-panel] { scroll-margin-top:1rem; }
++.trainer-lock-box { display:grid; grid-template-columns:1fr 1.25fr; width:min(100%,54rem); margin:clamp(1.6rem,7vh,5rem) auto; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:var(--surface); box-shadow:0 12px 40px #0d293d14; }
++.gate-image { position:relative; }
++.gate-image img { position:absolute; inset:0; height:100%; width:100%; object-fit:cover; }
++.gate-form { min-width:0; padding:clamp(1.3rem,3.5vw,3rem); }
++.gate-form h1 { font-size:1.65rem; margin:.8rem 0; }
++.gate-form label { font-size:.94rem; }
++.gate-form input { background:var(--surface); border:1px solid #899daf; border-radius:8px; padding:.7rem; width:100%; min-width:0; }
++.gate-form button { width:100%; min-height:48px; }
++.back-academy { display:block; text-align:center; margin-top:.8rem; font-size:.91rem; }
++#gate-error { color:var(--warn-border); }
++@media (max-width:1040px) {
++  .day-library { grid-template-columns:1fr; }
++  .course-intro { gap:1.5rem; }
++  .course-intro img { aspect-ratio:1.32; }
++  .nav a { padding-inline:.4rem; }
++  .schedule-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
++  .schedule-row h2 { grid-column:1/-1; }
++}
++@media (max-width:870px) {
++  .bar { gap:8px; }
++  .bar .search-form { flex-basis:10rem; }
++  .nav ul { flex-wrap:wrap; }
++  .nav a { font-size:.84rem; }
++  .level-bar { grid-template-columns:repeat(2,minmax(0,1fr)); }
++}
++@media (max-width:760px) {
++  .bar { padding-block:.65rem; }
++  .bar .search-form { order:3; flex:1 1 100%; max-width:none; }
++  .tools { position:absolute; bottom:0; right:.7rem; }
++  .site-header:has(.nav details[open]) .tools { display:none; }
++  .brand { font-size:.92rem; gap:7px; }
++  .brand-mark { width:32px; height:36px; }
++  .brand small { font-size:.64rem; }
++  .trainer-shortcut { font-size:.8rem; padding:0 .5rem; }
++  .nav details > summary { font-size:.86rem; color:#94e6d7; }
++  .nav details > summary::before { content:''; width:14px; height:10px; background:linear-gradient(currentColor 0 2px,transparent 2px 4px,currentColor 4px 6px,transparent 6px 8px,currentColor 8px); }
++  .course-intro { grid-template-columns:1fr; margin:.65rem 0 1.3rem; gap:1.3rem; }
++  .course-intro img { aspect-ratio:2.15; border-radius:10px; }
++  .course-intro .lead { font-size:1rem; }
++  .course-intro .btn { font-size:.9rem; padding:.5rem .65rem; }
++  .course-intro .toolbar { margin-top:.9rem; gap:.5rem; }
++  .levels { padding:1rem 0; }
++  .level-bar { gap:.55rem; }
++  .level-btn { padding:.65rem; }
++  .level-btn::after { right:.6rem; top:.9rem; }
++  .schedule-row { grid-template-columns:minmax(0,1fr); gap:.8rem; }
++  .schedule-link { padding:.4rem .8rem; }
++  .day-picks { gap:4px; }
++  .day-picks button { padding-inline:.45rem; font-size:.82rem; flex:1; }
++  .trainer-lock-box { grid-template-columns:1fr; }
++  .gate-image { height:9rem; }
++}
++@media (max-width:540px) {
++  .library-entry { grid-template-columns:1fr; gap:.75rem; }
++  .library-entry img { max-height:14rem; object-fit:contain; }
++}
++@media (max-width:410px) {
++  .brand small { display:none; }
++  .brand { font-size:.86rem; }
++  .trainer-shortcut { padding:0 .4rem; gap:4px; }
++  .course-kicker { font-size:.72rem; }
++  .course-kicker::before { width:1.25rem; }
++  #main .course-intro h1 { font-size:1.8rem; }
++}
++@media (max-width:350px) { .trainer-shortcut svg { display:none; } .brand-mark { display:none; } }
++
+ 
+ @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+ 
+@@ -185,7 +363,7 @@ figure.visual figcaption { font-size: .9rem; color: var(--muted); margin-top: .4
+   @page { size: A4; margin: 15mm 14mm; }
+   :root { --bg: #fff; --surface: #fff; }
+   body { font-size: 11pt; }
+-  .site-header, .site-footer, .sidebar, .toolbar, .no-print, .search-form, .skip { display: none !important; }
++  .site-header, .site-footer, .sidebar, .toolbar, .no-print, .search-form, .skip, .day-picks { display: none !important; }
+   .with-sidebar { display: block; }
+   main { max-width: none; padding: 0; }
+   a { color: #000; }
+diff --git a/tests/e2e/m1.spec.ts b/tests/e2e/m1.spec.ts
+index c2dc42d..55c408a 100644
+--- a/tests/e2e/m1.spec.ts
++++ b/tests/e2e/m1.spec.ts
+@@ -20,7 +20,7 @@ test.describe('Trang chủ và hành trình chọn vai trò', () => {
+     await page.goto('/');
+     await page.getByRole('button', { name: 'Bỏ qua, xem tất cả' }).click();
+     await expect(page.locator('#recs')).toContainText('Đã bỏ qua khảo sát');
+-    await expect(page.getByRole('link', { name: 'Bài dạy theo cấp & môn' }).first()).toBeVisible();
++    await expect(page.getByRole('link', { name: 'Bài dạy' }).first()).toBeVisible();
+   });
+ });
+ 

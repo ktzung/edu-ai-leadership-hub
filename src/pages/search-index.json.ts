@@ -11,7 +11,7 @@ export const GET: APIRoute = async () => {
 
   for (const s of await getCollection('sessions')) {
     const d = s.data;
-    docs.push({ id: d.id.toUpperCase(), type: 'session', title: `Buổi ${d.order}: ${d.title}`, url: u(`/academy/session/${d.id}`), summary: d.focus, tags: [d.module, d.portfolioId, d.product], levels: [], text: d.agenda.map((a) => `${a.title} ${a.trainer.join(' ')} ${a.learner.join(' ')}`).join(' ') + Object.values(d.variants).map((v) => v.task).join(' ') });
+    docs.push({ id: d.id.toUpperCase(), type: 'session', title: `Buổi ${d.order}: ${d.title}`, url: u(`/academy/session/${d.id}`), summary: d.focus, tags: [d.module, d.portfolioId, d.product], levels: [], text: d.objectives.join(' ') + ' ' + Object.values(d.variants).map((v) => v.task).join(' ') });
   }
   for (const l of await getCollection('lessons')) {
     const d = l.data;

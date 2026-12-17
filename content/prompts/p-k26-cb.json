@@ -1,0 +1,31 @@
+{
+  "id": "p-k26-cb",
+  "title": "Thẻ vai hội thoại hỏi – chỉ đường theo bản đồ và trình độ (Tiếng Anh THCS)",
+  "problem": "GV cần thêm thẻ vai và biến thể hội thoại chỉ đường cho các nhóm trình độ khác nhau, nhưng AI hay dùng từ quá khó, chỉ đường không khớp bản đồ hoặc gợi ý ghi âm học sinh để chấm phát âm.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k26-co-ban", "L14", "b7"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Tiếng Anh THCS, giúp giáo viên soạn thẻ vai đóng vai hỏi và chỉ đường. Bạn không đánh giá học sinh.\nBối cảnh: lớp {{lop}}, trình độ {{trinh_do}}. Lớp dùng bản đồ phố tưởng tượng mô tả như sau: {{mo_ta_ban_do}}. Điểm xuất phát: {{diem_xuat_phat}}. Học sinh thuộc cụm từ rời rạc, hay nhầm trái/phải theo tờ giấy và thiếu câu mở – đóng lịch sự.\nNhiệm vụ: viết 3 cặp thẻ vai (Tourist không có bản đồ – Local có bản đồ), mỗi cặp một điểm đến khác nhau; với mỗi điểm đến viết câu chỉ đường mẫu gồm hướng đi, mốc và vị trí (opposite, next to, on your right). Thêm 1 hội thoại mẫu 6 lượt có câu mở, câu hỏi lại (Sorry, could you say that again?) và câu đáp lời cảm ơn.\nRàng buộc: chỉ dùng địa điểm có trong mô tả bản đồ; trái/phải tính theo người đang đi; từ vựng không vượt trình độ đã nêu, nếu dùng từ mới thì in đậm và giải nghĩa tiếng Việt. Không đề xuất ghi âm, không đề xuất gửi giọng nói hay ảnh học sinh lên công cụ nào. Không dùng tên học sinh thật; không gán mã yêu cầu cần đạt. Nếu mô tả bản đồ thiếu hướng đi hay thứ tự lối rẽ, hỏi lại thay vì đoán.\nĐịnh dạng: (1) bảng thẻ vai: Điểm đến – Thẻ Tourist – Thẻ Local – Câu chỉ đường mẫu; (2) hội thoại 6 lượt; (3) 4 lỗi thường gặp và cách sửa trên lớp không cần thiết bị. Dòng đầu ghi 'BẢN NHÁP – GV đi lại từng tuyến trên bản đồ trước khi dùng'.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "7", "required": true },
+    { "name": "trinh_do", "label": "Trình độ", "example": "A1–A2, đã học go straight, turn left/right, next to", "required": true },
+    { "name": "mo_ta_ban_do", "label": "Mô tả bản đồ (đường, thứ tự địa điểm)", "example": "Main Street chạy đông – tây; đi về phía đông: bên trái Bank, lối rẽ 1 Lotus Road, Hotel, Café, lối rẽ 2 Park Road; bên phải Bookshop đối diện Hotel, Bus Station sau Park Road; trên Park Road: Park bên trái, Art Gallery bên phải", "required": true, "multiline": true },
+    { "name": "diem_xuat_phat", "label": "Điểm xuất phát", "example": "đầu phía tây Main Street, mặt hướng đông", "required": true }
+  ],
+  "sampleInput": "Lớp 7, A1–A2; bản đồ Minh Hoa Town như ví dụ; xuất phát đầu phía tây Main Street.",
+  "sampleOutput": "BẢN NHÁP – GV đi lại từng tuyến trên bản đồ trước khi dùng\n(1) Art Gallery – Tourist: 'You want to see the gallery. You have no map.' – Local: 'Help politely.' – 'Go straight along Main Street and take the second turning on the left. The gallery is on your right, opposite the park.'\nBookshop – '...cross Lotus Road. The bookshop is on your right, opposite the hotel.'\n(2) Tourist: Excuse me... / You: Sure... / Tourist: Sorry, could you say that again?...\n(3) Lỗi: trái/phải theo tờ giấy – cho học sinh đứng dậy quay theo chiều đi...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đi lại từng tuyến AI viết trên bản đồ in; trái/phải phải đúng theo chiều đi",
+    "Kiểm tra chỉ có địa điểm trong mô tả, không có địa danh thật",
+    "Đối chiếu từ vựng với trình độ lớp và câu đáp lịch sự với Lab L14 phần Hội thoại"
+  ],
+  "safeguards": [
+    "Không ghi âm, không gửi giọng nói hay ảnh học sinh lên công cụ AI",
+    "Không dán tên học sinh thật vào prompt",
+    "AI không chấm điểm nói hay xếp loại học sinh"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "p-k48-cb",
+  "title": "Bộ thẻ tin cảnh báo thiên tai giả lập để luyện kiểm chứng (GDQP&AN THPT)",
+  "problem": "GV cần bộ thẻ tin vừa giống tin thật vừa an toàn để HS luyện phân biệt bản tin chính thức và tin đồn; AI dễ bịa cấp độ rủi ro, số liệu, dùng tên cơ quan thật hoặc tạo tin giống tin giả mạo có thể bị lan truyền ra ngoài.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k48-co-ban", "L07", "L08", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Giáo dục quốc phòng và an ninh THPT, giúp giáo viên soạn học liệu về kiến thức công dân và an toàn trước thiên tai. Bạn không dự báo thời tiết và không thay kênh cảnh báo chính thức.\nBối cảnh: lớp {{lop}}, tiết 45 phút, loại thiên tai: {{loai_thien_tai}}. Học sinh hay chia sẻ tin đồn qua mạng xã hội. Mọi địa danh dùng tên giả lập: {{dia_danh_gia_lap}}.\nNhiệm vụ: (a) viết {{so_the}} thẻ tin ngắn, khoảng một nửa đủ 5 phần (cơ quan phát, thời gian, khu vực, mức độ, hành động khuyến nghị), số còn lại thiếu một hoặc nhiều phần hoặc có dấu hiệu tin đồn; (b) bảng đáp án phân loại kèm lý do; (c) 4 câu hỏi thảo luận về trách nhiệm công dân khi có cảnh báo; (d) danh sách 10 vật dụng túi đồ khẩn cấp gia đình kèm lý do và 4 vật không nên ưu tiên.\nRàng buộc: mọi tên cơ quan, địa danh có chữ '(giả lập)'; không dùng tên, logo, số hiệu của cơ quan thật; không nêu cấp độ rủi ro hay số liệu cụ thể như thể là thật; không viết thẻ có số tài khoản, số điện thoại, đường dẫn; không có nội dung kỹ thuật, chiến thuật quân sự, vũ khí; hành động khuyến nghị chỉ là việc an toàn phổ thông, việc cứu hộ để lực lượng chức năng; nghĩa vụ pháp lý ghi 'theo quy định hiện hành, GV kiểm tra văn bản'; không gán mã yêu cầu cần đạt, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; (a) danh sách đánh số; (b) bảng Thẻ | Phân loại | Lý do; (c)(d) danh sách ngắn.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "10", "required": true },
+    { "name": "loai_thien_tai", "label": "Loại thiên tai", "example": "bão và lũ", "required": true },
+    { "name": "dia_danh_gia_lap", "label": "Địa danh giả lập", "example": "tỉnh Minh Họa, sông Minh, xã Minh An", "required": true },
+    { "name": "so_the", "label": "Số thẻ tin", "example": "8", "required": true }
+  ],
+  "sampleInput": "Lớp 10, bão và lũ, địa danh giả lập tỉnh Minh Họa, sông Minh, xã Minh An; 8 thẻ.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(a) 1. Đài KTTV tỉnh Minh Họa (giả lập), 7 giờ ngày 12/10: nguy cơ lũ cao ven sông Minh (giả lập); không qua ngầm tràn.\n2. 'Nghe nói nước sắp ngập cả huyện, chia sẻ gấp!'...\n(b) | 1 | Chính thức, làm theo | Đủ 5 phần |\n| 2 | Chưa kiểm chứng | Không nguồn, không thời gian, giục giã |\n(d) Đèn pin và pin dự phòng – mất điện thường xảy ra; không ưu tiên nến thơm – dễ gây cháy...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Mọi tên cơ quan, địa danh trong thẻ có chữ '(giả lập)'; không trùng tên, logo cơ quan thật",
+    "Không có cấp độ rủi ro, số liệu, số tài khoản, số điện thoại hay đường dẫn trong thẻ",
+    "Đáp án phân loại nhất quán với 5 phần của bản tin",
+    "Không có nội dung quân sự, vũ khí; việc cứu hộ để lực lượng chức năng"
+  ],
+  "safeguards": [
+    "Thẻ chỉ dùng trong lớp, in ra giấy; không đăng lên mạng để tránh bị hiểu là tin thật",
+    "AI không thay kênh cảnh báo chính thức; GV giới thiệu kênh thật đã tự kiểm tra",
+    "Không đưa tên, ảnh HS hay ảnh nạn nhân thiên tai vào công cụ AI"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

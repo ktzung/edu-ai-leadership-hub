@@ -1,0 +1,33 @@
+{
+  "id": "p-k46-nc",
+  "title": "Câu hỏi phản tư portfolio sáng tác và mẫu khai báo AI (Âm nhạc/Mỹ thuật THPT)",
+  "problem": "GV muốn đánh giá quá trình sáng tác chứ không chỉ sản phẩm cuối, cần câu hỏi phản tư cho từng trang portfolio và mẫu khai báo AI rõ ràng; AI dễ viết câu hỏi chung chung, gợi ý dùng công cụ phát hiện AI hoặc tự sáng tác thay HS.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k46-nang-cao", "L07", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn nghệ thuật THPT, giúp giáo viên thiết kế hồ sơ quá trình (portfolio) cho dự án sáng tác. Bạn không sáng tác thay học sinh, không chấm và không kết luận học sinh gian lận.\nBối cảnh: lớp {{lop}}, dự án {{so_tiet}} tiết, nhánh {{nhanh_sang_tac}}, chủ đề {{chu_de}}. Portfolio gồm 4 trang: ý tưởng, phác thảo 1, bản sửa kèm lý do, hoàn thiện kèm phản tư. Lớp dùng quy ước nhãn AI sau: {{quy_uoc_nhan_ai}}.\nNhiệm vụ: (a) viết 2 câu hỏi phản tư cho mỗi trang, buộc học sinh nói cụ thể điều đã làm hoặc đã sửa; (b) viết 4 ca ngắn để học sinh luyện gắn nhãn AI, kèm đáp án và lý do; (c) soạn mẫu phiếu khai báo AI một trang dạng bảng; (d) gợi ý 4 câu giáo viên hỏi khi một bài có dấu hiệu không phải tự làm, theo hướng trao đổi.\nRàng buộc: không đề nghị dùng công cụ phát hiện AI để kết luận; không yêu cầu học sinh nộp tác phẩm hoặc tên lên dịch vụ AI; không sáng tác hộ hình ảnh, tiết tấu, giai điệu; nhãn là quy ước nội bộ, không viện dẫn điều luật; quyền tác giả của học sinh ghi 'theo quy định hiện hành, GV kiểm tra văn bản'; không gán mã yêu cầu cần đạt, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; (a) bảng Trang | Câu hỏi 1 | Câu hỏi 2; (b) bảng Ca | Nhãn | Lý do; (c) bảng in được; (d) danh sách.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "11", "required": true },
+    { "name": "so_tiet", "label": "Số tiết của dự án", "example": "2", "required": true },
+    { "name": "nhanh_sang_tac", "label": "Nhánh sáng tác", "example": "Âm nhạc – tiết tấu và giai điệu ngũ cung 4 ô nhịp 2/4", "required": true },
+    { "name": "chu_de", "label": "Chủ đề", "example": "Trường xanh", "required": true },
+    { "name": "quy_uoc_nhan_ai", "label": "Quy ước nhãn AI của lớp", "example": "N0 không dùng AI; N1 AI gợi ý ý tưởng, không có trong sản phẩm; N2 AI tạo một phần, HS sửa và ghi rõ; N3 AI tạo phần lớn, không tính là sáng tác của HS", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 11, dự án 2 tiết, nhánh Âm nhạc (tiết tấu và giai điệu ngũ cung 4 ô nhịp 2/4), chủ đề Trường xanh, quy ước N0–N3 như kit K46 nâng cao.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(a) | Trang 2 Phác thảo 1 | Em chọn tiết tấu này cho ô 1 vì sao? | Ô nào em thấy chưa ổn nhất? |\n| Trang 3 Bản sửa | Em đã đổi những nốt nào? | Ai góp ý, em đồng ý hay không, vì sao? |\n(b) | Nhờ AI gợi ý tiết tấu ô 3, em đổi 2 nốt | N2 | AI tạo một phần, phải ghi ô 3 | ...\n(d) 'Em vỗ lại cho thầy nghe ô 2 và kể vì sao em chọn' ...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Mỗi câu hỏi phản tư buộc HS nêu việc cụ thể (đổi gì, vì sao), không hỏi chung chung",
+    "Đáp án gắn nhãn khớp quy ước lớp; ca N3 không được tính là sáng tác của HS",
+    "Không có gợi ý dùng công cụ phát hiện AI hay đưa bài HS lên AI",
+    "Nhánh Âm nhạc: ví dụ tiết tấu trong đầu ra đủ phách mỗi ô nhịp"
+  ],
+  "safeguards": [
+    "Không nhập tên, ảnh, bản ghi âm hay tác phẩm của HS vào công cụ AI",
+    "AI không chấm, không xếp loại, không kết luận gian lận; GV trao đổi trực tiếp với HS",
+    "Trưng bày, đăng tải tác phẩm chỉ theo phiếu đồng ý HS đã chọn; HS chưa thành niên có thêm ý kiến cha mẹ khi trưng bày ngoài lớp"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

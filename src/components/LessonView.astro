@@ -2,7 +2,8 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Badges from './Badges.astro';
 import LegalRefs from './LegalRefs.astro';
-import { u, ROLE_LABEL, PROF_LABEL } from '../lib/url';
+import { u, ROLE_LABEL, PROF_LABEL, LEVEL_LABEL } from '../lib/url';
+import { AI_LEVEL_LABEL, levelIndex, samplePath } from '../lib/samples';
 
 interface Props { entry: CollectionEntry<'lessons'>; next?: { href: string; label: string } }
 const { entry, next } = Astro.props;
@@ -13,6 +14,7 @@ const prompts = (await getCollection('prompts')).filter((p) => d.promptIds.inclu
 const resources = (await getCollection('resources')).filter((r) => d.resourceIds.includes(r.data.id));
 const labs = (await getCollection('labs')).filter((l) => d.labIds.includes(l.data.id));
 const session = d.sessionId ? (await getCollection('sessions')).find((s) => s.data.id === d.sessionId) : undefined;
+const samples = (await getCollection('samples')).filter((s) => s.data.lessonId === d.id).sort((a, b) => levelIndex(a.data.level) - levelIndex(b.data.level));
 const levelNames = ['không có minh chứng', 'đang hình thành', 'đạt', 'vượt yêu cầu'];
 ---
 <article class="lesson" data-lesson-id={d.id}>
@@ -51,6 +53,23 @@ const levelNames = ['không có minh chứng', 'đang hình thành', 'đạt', '
 
     <div class="prose">
       <Content />
+
+      {samples.length > 0 && (
+        <section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples>
+          <h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3>
+          <p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p>
+          <div class="grid">
+            {samples.map((s) => (
+              <a class="card" href={u(samplePath(s.data.id))} data-level={s.data.level}>
+                <span class="badge">{LEVEL_LABEL[s.data.level]}</span>
+                <strong style="display:block;margin:.35rem 0">{s.data.productType}</strong>
+                <span class="hint">{s.data.school}</span><br />
+                <span class="hint">{AI_LEVEL_LABEL[s.data.aiLevel]}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section class="quiz" aria-labelledby="quiz-h">
         <h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3>

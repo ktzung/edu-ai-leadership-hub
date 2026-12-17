@@ -1,0 +1,116 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { u, LEVEL_LABEL, lessonPath } from '../../../lib/url';
+import { KIND_LABEL, LEVEL_ORDER, samplePath } from '../../../lib/samples';
+
+const samples = await getCollection('samples');
+const lessons = (await getCollection('lessons')).map((l) => l.data);
+const sessions = (await getCollection('sessions')).map((s) => s.data).sort((a, b) => a.order - b.order);
+const byLesson = new Map<string, typeof samples>();
+for (const s of samples) byLesson.set(s.data.lessonId, [...(byLesson.get(s.data.lessonId) ?? []), s]);
+const KINDS = ['session', 'playbook', 'tool', 'leadership'] as const;
+const sortKey = (l: (typeof lessons)[number]) => `${l.sessionId ?? 'b9'}-${l.code ?? l.id}`;
+const groups = KINDS.map((k) => ({
+  kind: k,
+  rows: lessons.filter((l) => l.kind === k).sort((a, b) => sortKey(a).localeCompare(sortKey(b), 'vi')),
+}));
+// Lesson kit đã theo một cấp học: mẫu đầu ra nằm trong mục 7 của chính kit.
+const kits = lessons.filter((l) => l.kind === 'kit').sort((a, b) => (a.code ?? '').localeCompare(b.code ?? '') || a.id.localeCompare(b.id));
+const totalCells = groups.reduce((n, g) => n + g.rows.reduce((m, l) => m + l.levels.length, 0), 0);
+const sessionOf = (l: (typeof lessons)[number], list: typeof samples) =>
+  [...new Set([l.sessionId, ...list.flatMap((s) => s.data.sessionIds)].filter(Boolean))].join(' ');
+---
+<BaseLayout title="Kho sản phẩm mẫu theo cấp học" section="resources" breadcrumb={[{ label: 'Tài nguyên & Văn bản', href: '/resources' }, { label: 'Kho sản phẩm mẫu' }]}>
+  <h1>Kho sản phẩm mẫu đầu ra theo cấp học</h1>
+  <p class="lead">Mỗi bài học có sản phẩm hoàn chỉnh cho Mầm non, Tiểu học, THCS và THPT: đọc mẫu, đối chiếu checklist, rồi làm sản phẩm của trường mình.</p>
+  <p class="note" role="note">Toàn bộ là <strong>mẫu minh họa do nhóm biên soạn viết</strong> với trường và dữ liệu hư cấu. Phần ghi "đầu ra AI" là minh họa, không phải kết quả gọi mô hình. Đã có {samples.length}/{totalCells} mẫu cho bài buổi học, playbook, công cụ và bài lãnh đạo; {kits.length} lesson kit có mẫu đầu ra trong mục 7 của từng kit.</p>
+
+  <form class="card no-print" id="smp-filter" role="search" aria-label="Lọc sản phẩm mẫu">
+    <div class="field-row">
+      <div class="field"><label for="smp-level">Cấp học</label><select id="smp-level"><option value="">Cả 4 cấp</option>{LEVEL_ORDER.map((l) => <option value={l}>{LEVEL_LABEL[l]}</option>)}</select></div>
+      <div class="field"><label for="smp-session">Buổi học</label><select id="smp-session"><option value="">Mọi buổi</option>{sessions.map((s) => <option value={s.id}>Buổi {s.order}: {s.title}</option>)}</select></div>
+      <div class="field"><label for="smp-kind">Loại bài</label><select id="smp-kind"><option value="">Mọi loại</option>{[...KINDS, 'kit'].map((k) => <option value={k}>{KIND_LABEL[k]}</option>)}</select></div>
+      <div class="field"><label for="smp-q">Tìm</label><input id="smp-q" type="search" placeholder="ví dụ: báo cáo tuần, RACI, bán trú" autocomplete="off" /></div>
+    </div>
+    <p class="hint" id="smp-count" aria-live="polite"></p>
+  </form>
+
+  {groups.map((g) => (
+    <section data-kind-group={g.kind} aria-labelledby={`g-${g.kind}`}>
+      <h2 id={`g-${g.kind}`}>{KIND_LABEL[g.kind]} ({g.rows.length})</h2>
+      <div class="table-wrap"><table class="smp-table">
+        <thead><tr><th scope="col">Bài học</th>{LEVEL_ORDER.map((lv) => <th scope="col" data-col={lv}>{LEVEL_LABEL[lv]}</th>)}</tr></thead>
+        <tbody>
+          {g.rows.map((l) => {
+            const list = byLesson.get(l.id) ?? [];
+            return (
+              <tr data-kind={l.kind} data-sessions={sessionOf(l, list)} data-text={`${l.code ?? ''} ${l.title} ${list.map((s) => `${s.data.title} ${s.data.productType}`).join(' ')}`}>
+                <th scope="row"><a href={u(lessonPath(l))}>{l.code ? `${l.code} – ` : ''}{l.title}</a>{l.sessionId && <span class="hint"> · Buổi {l.sessionId.slice(1)}</span>}</th>
+                {LEVEL_ORDER.map((lv) => {
+                  const smp = list.find((s) => s.data.level === lv);
+                  return (
+                    <td data-col={lv}>
+                      {smp ? <a href={u(samplePath(smp.data.id))}>{smp.data.productType}</a>
+                        : l.levels.includes(lv) ? <span class="hint">Đang biên soạn</span> : <span class="hint">Không áp dụng</span>}
+                    </td>
+                  );
+                })}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table></div>
+    </section>
+  ))}
+
+  <section data-kind-group="kit" aria-labelledby="g-kit">
+    <h2 id="g-kit">{KIND_LABEL.kit} ({kits.length})</h2>
+    <p class="hint">Mỗi kit thuộc một cấp học. Mẫu đầu ra đúng, checklist và ca kiểm thử nằm ở mục "7. Kiểm tra sản phẩm" của kit.</p>
+    <div class="table-wrap"><table class="smp-table">
+      <thead><tr><th scope="col">Mã</th><th scope="col">Lesson kit</th><th scope="col">Cấp, lớp</th><th scope="col">Môn</th></tr></thead>
+      <tbody>{kits.map((k) => (
+        <tr data-kind="kit" data-level={k.levels[0]} data-sessions="" data-text={`${k.code} ${k.title} ${k.subject ?? ''} ${k.topic ?? ''}`}>
+          <td>{k.code}</td>
+          <td><a href={u(lessonPath(k))}>{k.title}</a></td>
+          <td>{LEVEL_LABEL[k.levels[0]]} · {k.grades.join(', ')}</td>
+          <td>{k.subject}</td>
+        </tr>
+      ))}</tbody>
+    </table></div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { fold } from '../../../lib/normalize';
+  import { load } from '../../../lib/storage';
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const lv = $<HTMLSelectElement>('#smp-level');
+  const ss = $<HTMLSelectElement>('#smp-session');
+  const kd = $<HTMLSelectElement>('#smp-kind');
+  const q = $<HTMLInputElement>('#smp-q');
+  const count = $<HTMLElement>('#smp-count');
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>('.smp-table tbody tr')];
+  const params = new URLSearchParams(location.search);
+  lv.value = params.get('level') ?? load().profile.level ?? '';
+  ss.value = params.get('session') ?? '';
+  kd.value = params.get('kind') ?? '';
+  function apply() {
+    const words = fold(q.value).split(' ').filter(Boolean);
+    let n = 0;
+    for (const r of rows) {
+      const show = (!kd.value || r.dataset.kind === kd.value)
+        && (!ss.value || (r.dataset.sessions ?? '').split(' ').includes(ss.value))
+        && (!lv.value || !r.dataset.level || r.dataset.level === lv.value)
+        && words.every((w) => fold(r.dataset.text ?? '').includes(w));
+      r.hidden = !show;
+      if (show) n++;
+    }
+    document.querySelectorAll<HTMLElement>('[data-col]').forEach((c) => { c.hidden = !!lv.value && c.dataset.col !== lv.value; });
+    document.querySelectorAll<HTMLElement>('[data-kind-group]').forEach((g) => { g.hidden = ![...g.querySelectorAll<HTMLElement>('tbody tr')].some((r) => !r.hidden); });
+    count.textContent = `Hiển thị ${n}/${rows.length} bài.`;
+  }
+  [lv, ss, kd].forEach((el) => el.addEventListener('change', apply));
+  q.addEventListener('input', apply);
+  apply();
+</script>

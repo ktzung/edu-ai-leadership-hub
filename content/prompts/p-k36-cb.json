@@ -1,0 +1,32 @@
+{
+  "id": "p-k36-cb",
+  "title": "Thiết kế tiết 4C đạo hàm là tốc độ tức thời, có bảng tốc độ trung bình kiểm được (Toán THPT)",
+  "problem": "GV cần bối cảnh và bảng tốc độ trung bình để dẫn HS tới đạo hàm, nhưng AI hay tính sai số thập phân, đưa công thức đạo hàm trước khi HS khám phá và mô tả tiếp tuyến sai.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k36-co-ban", "L13", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Toán THPT, hỗ trợ giáo viên chuẩn bị tiết dạy. Bạn không chấm bài và không thay giáo viên kết luận.\nBối cảnh: lớp {{lop}}, tiết 45 phút. Học sinh đã học giới hạn ở mức giới thiệu; nhiều em nhầm tốc độ tức thời với s(t)/t và thay h = 0 vào thương sai phân. Mô hình dùng trong bài: {{ham_so}}, xét tại t₀ = {{thoi_diem}}. Bối cảnh thực tế muốn dùng: {{boi_canh}}.\nNhiệm vụ: (1) khung 4C (Context, Challenge, Concept, Conclusion) có cột Phút, GV làm, HS làm; (2) bảng tốc độ trung bình trên [t₀; t₀ + h] với h = {{danh_sach_h}}, ghi đủ s(t₀ + h) và tốc độ trung bình, kèm biểu thức rút gọn theo h; (3) phương trình tiếp tuyến tại t₀ và một điểm thứ hai để giáo viên vẽ; (4) 3 câu hỏi có đáp án, 4 lỗi thường gặp kèm câu hỏi gợi mở.\nRàng buộc: tính chính xác, không làm tròn khi số hữu hạn; ghi rõ đơn vị; ghi giả thiết mô hình. Công thức đạo hàm chỉ xuất hiện ở bước Conclusion, sau khi học sinh đã thấy xu hướng từ bảng. Không gán mã yêu cầu cần đạt; nếu cần ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; bảng 4C; bảng số; phương trình tiếp tuyến; câu hỏi; bảng lỗi.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "11", "required": true },
+    { "name": "ham_so", "label": "Hàm mô hình và đơn vị", "example": "s(t) = t² (m), t tính bằng giây, 0 ≤ t ≤ 3", "required": true },
+    { "name": "thoi_diem", "label": "Thời điểm t₀", "example": "1", "required": true },
+    { "name": "danh_sach_h", "label": "Các giá trị h", "example": "1; 0,5; 0,1; 0,01; 0,001; −0,1; −0,01", "required": true },
+    { "name": "boi_canh", "label": "Bối cảnh thực tế", "example": "viên bi lăn trên máng nghiêng, bỏ qua ma sát", "required": false }
+  ],
+  "sampleInput": "Lớp 11; s(t) = t² (m); t₀ = 1; h = 1; 0,5; 0,1; 0,01; 0,001; −0,1; −0,01; viên bi lăn trên máng nghiêng.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(1) 0–5 Context: viên bi lăn, bảng s = 0; 1; 4; 9... 5–9 Challenge: 'Tại đúng t = 1 s bi chạy nhanh bao nhiêu?'...\n(2) h = 1: s(2) = 4, TB = 3 m/s; h = 0,1: s(1,1) = 1,21, TB = 2,1 m/s; h = −0,1: s(0,9) = 0,81, TB = 1,9 m/s... Rút gọn: 2 + h.\n(3) Tiếp tuyến: s = 2t − 1, đi qua (1; 1) và (0,5; 0).\n(4) Lỗi: lấy s(1)/1 = 1 m/s – hỏi 'đó là tốc độ trên khoảng nào?'...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tính lại từng ô của bảng bằng máy tính cầm tay",
+    "Kiểm tiếp tuyến đi qua điểm (t₀; s(t₀)) và có hệ số góc bằng giới hạn của bảng",
+    "Công thức đạo hàm không xuất hiện trước bước Conclusion"
+  ],
+  "safeguards": [
+    "Không dán bài làm có tên học sinh vào công cụ AI",
+    "AI không chấm bài, không xếp loại học sinh",
+    "Ghi rõ giả thiết mô hình, không trình bày như số liệu đo thật"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

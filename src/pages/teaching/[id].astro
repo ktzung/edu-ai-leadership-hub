@@ -10,6 +10,6 @@ export async function getStaticPaths() {
 interface Props { entry: CollectionEntry<'lessons'> }
 const { entry } = Astro.props;
 ---
-<BaseLayout title={entry.data.title} description={entry.data.summary} section="teaching" breadcrumb={[{ label: 'Teaching Studio', href: '/teaching' }, { label: entry.data.title }]}>
+<BaseLayout title={entry.data.title} description={entry.data.summary} section="teaching" breadcrumb={[{ label: 'Bài dạy theo cấp & môn', href: '/teaching' }, { label: entry.data.title }]}>
   <LessonView entry={entry} />
 </BaseLayout>

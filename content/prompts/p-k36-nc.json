@@ -1,0 +1,31 @@
+{
+  "id": "p-k36-nc",
+  "title": "Soạn tình huống ngụy biện và câu hỏi phân hóa cho bài xác suất – tần suất (Toán THPT)",
+  "problem": "GV cần thêm tình huống ngụy biện xác suất và câu hỏi phân hóa dựa trên dữ liệu tung xúc xắc của lớp, nhưng AI hay đếm sai không gian mẫu, coi tần suất là xác suất hoặc bịa dữ liệu thực nghiệm.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k36-nang-cao", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Toán THPT, hỗ trợ giáo viên soạn câu hỏi cho bài xác suất cổ điển và tần suất thực nghiệm. Bạn không chấm bài.\nBối cảnh: lớp {{lop}}. Thí nghiệm: {{thi_nghiem}}. Giả thiết mô hình: xúc xắc hoặc đồng xu cân đối, các lần thử độc lập. Dữ liệu lớp đã thu (giáo viên cung cấp, không được thay đổi): {{du_lieu_lop}}.\nNhiệm vụ: (1) liệt kê không gian mẫu và số kết quả thuận lợi cho từng biến cố trong danh sách {{bien_co}}, tính xác suất dạng phân số tối giản và số thập phân 3 chữ số; (2) tính tần suất của các biến cố đó từ dữ liệu lớp và nêu chênh lệch; (3) viết 3 câu hỏi phân hóa (nhận biết, vận dụng, giải thích) có đáp án; (4) viết 2 tình huống ngụy biện (ví dụ ngụy biện con bạc, coi các tổng đồng khả năng) kèm lời giải thích ngắn cho học sinh.\nRàng buộc: đếm trên các kết quả đồng khả năng, phân biệt thứ tự hai con; không bịa thêm dữ liệu thực nghiệm; nếu tổng dữ liệu không khớp số lần thử, báo lỗi thay vì sửa. Không khuyến khích cá cược. Không gán mã yêu cầu cần đạt; nếu cần ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; bảng Biến cố – Số kết quả thuận lợi – Xác suất – Tần suất lớp; danh sách câu hỏi; hai tình huống.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "10", "required": true },
+    { "name": "thi_nghiem", "label": "Thí nghiệm và số lần thử", "example": "tung hai xúc xắc đỏ, xanh; 10 nhóm × 36 lần = 360 lần", "required": true },
+    { "name": "du_lieu_lop", "label": "Dữ liệu lớp (số lần theo từng kết quả)", "example": "tổng 2…12: 9, 22, 28, 41, 47, 63, 52, 37, 33, 18, 10", "required": true, "multiline": true },
+    { "name": "bien_co", "label": "Các biến cố cần tính", "example": "tổng bằng 7; tổng bằng 2; tổng ≥ 10", "required": true }
+  ],
+  "sampleInput": "Lớp 10; hai xúc xắc, 360 lần; dữ liệu 9, 22, 28, 41, 47, 63, 52, 37, 33, 18, 10; biến cố tổng 7, tổng 2, tổng ≥ 10.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\nKiểm tổng dữ liệu: 360, khớp.\nTổng 7 – 6 kết quả – 1/6 ≈ 0,167 – 63/360 = 0,175.\nTổng 2 – 1 kết quả – 1/36 ≈ 0,028 – 9/360 = 0,025.\nTổng ≥ 10 – 6 kết quả – 1/6 ≈ 0,167 – 61/360 ≈ 0,169.\nTình huống 1: 'Vừa ra 7 ba lần liền, lần sau khó ra 7' – sai, các lần tung độc lập...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đếm lại số kết quả thuận lợi bằng bảng 6 × 6",
+    "Kiểm tổng dữ liệu lớp bằng số lần thử và tính lại tần suất",
+    "AI không thêm dữ liệu thực nghiệm ngoài dữ liệu GV cung cấp"
+  ],
+  "safeguards": [
+    "Không dán tên học sinh hay bài làm có tên vào công cụ AI",
+    "AI không chấm bài, không xếp loại học sinh",
+    "Không dùng nội dung để khuyến khích cá cược, trò may rủi có tiền"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

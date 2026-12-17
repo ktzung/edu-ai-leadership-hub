@@ -1,0 +1,32 @@
+{
+  "id": "p-k22-nc",
+  "title": "Bài tập và thí nghiệm an toàn về bảo toàn khối lượng, hệ kín và hệ hở (KHTN 8)",
+  "problem": "GV cần bài tập phân hóa và câu hỏi giải thích số liệu cân cho tiết bảo toàn khối lượng, nhưng AI có thể tính sai khối lượng mol, đề xuất hóa chất nguy hiểm hoặc lượng chất lớn gây bật nắp chai.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k22-nang-cao", "b7"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Khoa học tự nhiên lớp 8 (phần Hóa học), hỗ trợ giáo viên soạn bài tập. Bạn không chấm điểm và không thay giáo viên quyết định thí nghiệm.\nBối cảnh: lớp {{lop}}. Thí nghiệm biểu diễn do GV làm: phản ứng giấm ăn với baking soda (NaHCO₃) trong chai nhựa cứng có nắp và chai mở nắp, lượng chất {{luong_chat}}. Thiết bị: {{thiet_bi}}. Học sinh thường kết luận 'chất bị mất' khi cân giảm và đếm phân tử thay cho nguyên tử.\nNhiệm vụ: (a) viết 4 bài tập từ dễ đến khó dùng bộ số liệu {{so_lieu}}: tính chênh lệch, đếm nguyên tử hai vế, tính khối lượng CO₂ tối đa, giải thích vì sao số đo nhỏ hơn lý thuyết; (b) 3 câu trắc nghiệm có đáp án và giải thích; (c) bảng lỗi thường gặp – cách hỗ trợ; (d) gợi ý một bảng tính lab ảo đếm nguyên tử.\nRàng buộc: dùng khối lượng nguyên tử Na = 23, H = 1, C = 12, O = 16 và trình bày từng bước tính. Phân biệt rõ bảo toàn số nguyên tử với số phân tử, tổng khối lượng với khối lượng từng chất. Không đề xuất hóa chất nào khác ngoài giấm và baking soda, không tăng lượng chất, không dùng chai thủy tinh, không đốt, không cho học sinh tự pha. Ghi rõ số liệu là giả lập. Không dùng tên học sinh thật, không gán mã yêu cầu cần đạt; nếu nhắc, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Không chắc phép tính thì ghi 'cần GV kiểm lại'.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; sau đó các mục (a)–(d) có đáp án đặt ngay dưới từng bài.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "8", "required": true },
+    { "name": "luong_chat", "label": "Lượng chất dùng", "example": "0,84 g NaHCO₃ và 50 g giấm ăn khoảng 5%", "required": true },
+    { "name": "thiet_bi", "label": "Thiết bị có sẵn", "example": "cân điện tử 0,01 g, hai chai nhựa cứng 1,5 L, kính bảo hộ", "required": true },
+    { "name": "so_lieu", "label": "Bộ số liệu (giả lập hoặc đo tại lớp)", "example": "chai kín 112,46 g trước và sau; chai mở 112,46 g trước, 112,07 g sau", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 8; 0,84 g NaHCO₃ và 50 g giấm; cân 0,01 g, chai nhựa 1,5 L; chai kín 112,46 → 112,46 g, chai mở 112,46 → 112,07 g.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(a) Bài 1: chênh lệch chai kín 0,00 g, chai mở 0,39 g. Bài 2: hai vế đều có Na 1, H 5, C 3, O 5. Bài 3: 0,84 : 84 = 0,01 mol → 0,01 × 44 = 0,44 g CO₂. Bài 4: một phần CO₂ còn tan trong dung dịch hoặc đọng trong chai...\n(b) Câu 1: đại lượng luôn bảo toàn là số nguyên tử mỗi nguyên tố...\n(c) 'Chất biến mất' – so với chai kín...\n(d) Cột A nguyên tố, B vế trái, C vế phải, D = B − C phải bằng 0.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tính lại mọi khối lượng mol và đáp số bằng tay (NaHCO₃ = 84, CO₂ = 44)",
+    "Đếm lại nguyên tử hai vế phương trình AI viết",
+    "Gạch bỏ mọi đề xuất hóa chất khác, lửa, chai thủy tinh hoặc lượng chất lớn hơn",
+    "Kiểm tra số liệu được ghi là giả lập"
+  ],
+  "safeguards": [
+    "Thí nghiệm do GV biểu diễn với lượng chất đã tính, có kính bảo hộ",
+    "Không dán tên hay bài làm có tên học sinh vào công cụ AI",
+    "AI không chấm điểm; GV đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "p-k50-cb",
+  "title": "Soạn bộ luyện câu hỏi nghiên cứu và bảng đếm giả lập cho vấn đề địa phương (Giáo dục địa phương THPT)",
+  "problem": "GV cần câu hỏi nghiên cứu mẫu đạt và chưa đạt, cùng bảng số liệu giả lập có tổng đúng, để HS luyện đặt câu hỏi và kết luận đúng phạm vi; AI hay gán số liệu bịa cho địa phương thật và cộng sai dòng tổng.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k50-co-ban", "L09", "L08", "b6"],
+  "template": "Vai trò: bạn là trợ lý soạn học liệu Giáo dục địa phương THPT. Bạn không phải nguồn số liệu về địa phương và không được đưa số liệu thống kê thật.\nBối cảnh: lớp {{lop}}, tiết 45 phút. Địa phương dùng trong bài: {{dia_phuong}}. Hiện tượng học sinh quan sát: {{hien_tuong}}. Học sinh hay đặt câu hỏi quá rộng, dùng số liệu không nguồn và kết luận vượt dữ liệu.\nNhiệm vụ: (a) viết 5 câu hỏi nghiên cứu về hiện tượng, gồm ít nhất 2 câu đạt và 3 câu chưa đạt theo 4 tiêu chí: cụ thể, đo được, làm được trong 1–2 tuần, tôn trọng (không quy lỗi, không nhắm cá nhân); (b) bảng đáp án chấm từng tiêu chí; (c) một bảng đếm giả lập cho {{so_quay}} điểm quan sát, mỗi dòng có số lượt, số đếm, tỷ lệ phần trăm, kèm dòng tổng và tỷ lệ chung tính từ tổng đếm; (d) một kết luận mẫu 2–3 câu nêu đúng phạm vi dữ liệu và một điều dữ liệu chưa cho biết.\nRàng buộc: mọi số liệu ghi '(giả lập)'; không đưa số liệu thật, tên cơ quan, văn bản cho địa phương nếu giáo viên không cung cấp; nếu địa phương là tưởng tượng, ghi '(tưởng tượng)'. Không câu hỏi nào yêu cầu chụp mặt, ghi tên, biển số người dân. Tự cộng kiểm dòng tổng và ghi phép tính. Không gán mã yêu cầu cần đạt; nếu cần, ghi 'GV đối chiếu Chương trình GDPT 2018 và tài liệu GDĐP đã được phê duyệt'. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; (1) 5 câu hỏi; (2) bảng chấm 4 tiêu chí; (3) bảng đếm giả lập và phép tính kiểm tổng; (4) kết luận mẫu; (5) 3 lỗi học sinh hay mắc khi kết luận.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "10", "required": true },
+    { "name": "dia_phuong", "label": "Địa phương (tưởng tượng hoặc theo tài liệu GDĐP đã duyệt)", "example": "phường Bến Mới, Tỉnh Minh Họa (tưởng tượng)", "required": true },
+    { "name": "hien_tuong", "label": "Hiện tượng học sinh quan sát", "example": "nhiều túi nilon dùng một lần ở chợ dân sinh", "required": true, "multiline": true },
+    { "name": "so_quay", "label": "Số điểm quan sát trong bảng đếm", "example": "4", "required": true }
+  ],
+  "sampleInput": "Lớp 10; phường Bến Mới, Tỉnh Minh Họa (tưởng tượng); túi nilon ở chợ dân sinh; 4 điểm quan sát.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(1) Q1. Làm sao để Tỉnh Minh Họa hết rác nhựa? Q2. Trong buổi sáng thứ Bảy, bao nhiêu phần trăm lượt mua ở 4 quầy chợ Bến Mới dùng túi nilon mới?...\n(2) Q1 – chưa cụ thể, chưa đo được; Q2 – đạt cả 4 tiêu chí...\n(3) Rau 41/50 = 82% (giả lập); Thịt 47/50 = 94%; Đồ khô 30/50 = 60%; Trái cây 38/50 = 76%; tổng 41 + 47 + 30 + 38 = 156; 156/200 = 78%.\n(4) Sáng thứ Bảy, ở 4 quầy chợ Bến Mới, 156/200 lượt (78%) dùng túi nilon mới; chưa đại diện cho cả tỉnh; chưa biết lý do...\n(5) Kết luận cho cả tỉnh; không ghi mẫu số; coi giả thuyết là kết quả.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Mọi dòng tổng và tỷ lệ đã được GV cộng, chia lại bằng máy tính",
+    "Không có số liệu thật, tên cơ quan hay văn bản cho địa phương mà GV không cung cấp",
+    "Không câu hỏi nào nhắm vào cá nhân hoặc đòi thu ảnh, tên người dân"
+  ],
+  "safeguards": [
+    "Không nhập ảnh, tên, thông tin của người dân hay học sinh vào AI",
+    "AI không phải nguồn số liệu địa phương; số liệu thật lấy từ tài liệu đã duyệt hoặc cơ quan có thẩm quyền",
+    "Địa phương tưởng tượng và số liệu giả lập luôn được ghi nhãn"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

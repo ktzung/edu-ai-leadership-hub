@@ -1,0 +1,33 @@
+{
+  "id": "p-k30-nc",
+  "title": "Soạn bài luyện đọc tiết tấu và tiêu chí phản hồi cho tiết sáng tác nguyên bản (Âm nhạc THCS)",
+  "problem": "GV cần bài luyện đọc tiết tấu, ô nhịp có lỗi để học sinh sửa và phiếu phản hồi cho tiết sáng tác, nhưng AI hay đếm sai phách, đưa tiết tấu trùng bài hát có bản quyền và dễ bị dùng để sáng tác thay học sinh.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k30-nang-cao", "kit-k30-co-ban", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Âm nhạc THCS, giúp giáo viên chuẩn bị bài luyện cho tiết sáng tác tiết tấu. Bạn không sáng tác thay học sinh và không chấm sản phẩm của học sinh.\nBối cảnh: lớp {{lop}}, tiết {{thoi_luong}}, nhịp 2/4. Học sinh đọc tiết tấu bằng tên: ta = nốt đen (1 phách), ti = móc đơn (½ phách), ta-a = nốt trắng (2 phách), nghỉ = dấu lặng đen (1 phách). Trường độ được dùng: {{truong_do_su_dung}}.\nNhiệm vụ: (a) viết 6 bài luyện đọc, mỗi bài {{so_o_nhip}} ô nhịp, ngăn ô bằng dấu |, ghi phép cộng phách dưới mỗi ô; (b) viết 6 ô nhịp đơn lẻ để học sinh phân loại đúng/sai, trong đó 2 ô sai (thừa hoặc thiếu phách) kèm đáp án; (c) viết phiếu phản hồi đồng đẳng gồm 3 câu mở cụ thể; (d) viết 3 câu hỏi kiểm tra có đáp án về trường độ và cấu trúc câu hỏi – câu trả lời; (e) gợi ý cách GV phát hiện bài chép và cách trao đổi riêng, tôn trọng học sinh. Lưu ý về nhóm cần hỗ trợ: {{nhom_can_ho_tro}}.\nRàng buộc: bài luyện là tiết tấu do bạn tự sắp xếp, không lấy từ bài hát có sẵn, không nêu tên bài hát hay nghệ sĩ; không viết sẵn 'bài sáng tác mẫu' để học sinh chép. Tự cộng lại phách từng ô hai lần. Không đề xuất phát nhạc nền, công cụ AI tạo nhạc, ghi hình học sinh hay đăng mạng. Không gán mã yêu cầu cần đạt; nếu cần nhắc, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: (1) bảng 6 bài luyện kèm phép cộng; (2) bảng 6 ô đơn lẻ, cột Đúng/Sai và giải thích; (3) phiếu phản hồi; (4) 3 câu hỏi có đáp án; (5) gợi ý xử lý bài chép. Dòng đầu ghi 'BẢN NHÁP – GV đếm lại phách trước khi dùng'.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "8", "required": true },
+    { "name": "thoi_luong", "label": "Thời lượng tiết", "example": "45 phút", "required": true },
+    { "name": "truong_do_su_dung", "label": "Các trường độ được dùng", "example": "ta, ti, ta-a, nghỉ", "required": true },
+    { "name": "so_o_nhip", "label": "Số ô nhịp mỗi bài luyện", "example": "4", "required": true },
+    { "name": "nhom_can_ho_tro", "label": "Mô tả nhóm cần hỗ trợ (không ghi tên)", "example": "khoảng 5 em hay rút ngắn ta-a và bỏ qua dấu lặng", "required": false, "multiline": true }
+  ],
+  "sampleInput": "Lớp 8, 45 phút; ta, ti, ta-a, nghỉ; 4 ô nhịp; khoảng 5 em rút ngắn ta-a, bỏ qua dấu lặng.",
+  "sampleOutput": "BẢN NHÁP – GV đếm lại phách trước khi dùng\n(1) Bài 1: ta ti ti | ta-a | ti ti ti ti | ta nghỉ (1 + ½ + ½ = 2; 2; ½ × 4 = 2; 1 + 1 = 2)...\n(2) ta ta ti ti – Sai, 3 phách; ti ta – Sai, 1½ phách; nghỉ ta – Đúng...\n(3) 'Em thích ô … vì …'; 'Ô … làm em nhớ lại ô … vì …'; 'Em gợi ý thử … ở ô … để …'.\n(4) Câu 1: ô nào thừa phách?...\n(5) So bản nháp và nhật ký; nếu giống bài có sẵn, trao đổi riêng và cho làm lại.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Cộng lại phách từng ô của mọi bài luyện; mỗi ô nhịp 2/4 đúng 2 phách, trừ các ô cố ý sai đã đánh dấu",
+    "Kiểm tra không có tên bài hát, nghệ sĩ, lời bài hát hay tiết tấu nhận ra được của bài có bản quyền",
+    "Gạch mọi 'bài sáng tác mẫu' hoàn chỉnh có thể bị học sinh chép",
+    "Kiểm tra không có gợi ý ghi hình, đăng mạng, dùng AI tạo nhạc; không có mã yêu cầu cần đạt tự đặt"
+  ],
+  "safeguards": [
+    "Không dán giọng, hình ảnh hay bài sáng tác có tên học sinh vào công cụ AI",
+    "AI không chấm sáng tác, không xếp loại học sinh; GV đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026",
+    "Ghi hình, công bố phần trình diễn chỉ khi có sự đồng ý của học sinh và người đại diện (Điều 24 Luật 91/2025/QH15); dùng bản ghi người khác theo quy định hiện hành về quyền tác giả (cần kiểm tra văn bản)"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

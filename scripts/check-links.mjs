@@ -55,6 +55,17 @@ for (const file of html) {
     if (hash && target.endsWith('.html') && !idsOf(target).has(decodeURIComponent(hash))) errors.push(`${path.relative(dist, file)} → ${raw} (không có neo #${hash})`);
   }
 }
+// Mọi bài trong content/lessons phải có trang đã build (Astro bỏ qua im lặng bài có frontmatter YAML hỏng).
+const { parse: parseYaml } = await import('yaml');
+const lessonDir = path.join(root, 'content/lessons');
+const lessonFiles = (function w(d) { return readdirSync(d).flatMap((f) => { const p = path.join(d, f); return statSync(p).isDirectory() ? w(p) : p.endsWith('.md') ? [p] : []; }); })(lessonDir);
+const routeOf = (fm) => ({ playbook: `management/${fm.code}`, kit: `teaching/${fm.id}`, tool: `lab/tools/${fm.code ?? fm.id}`, leadership: `leadership/${fm.id}`, session: `academy/lesson/${fm.id}` })[fm.kind];
+for (const f of lessonFiles) {
+  const m = readFileSync(f, 'utf8').match(/^---\n([\s\S]*?)\n---/);
+  const fm = m ? parseYaml(m[1]) : {};
+  const page = path.join(dist, routeOf(fm) ?? '__none__', 'index.html');
+  if (!existsSync(page)) errors.push(`${path.relative(root, f)} → không có trang build ${routeOf(fm)} (frontmatter có thể sai kiểu với schema)`);
+}
 if (errors.length) {
   console.error(`check-links: ${errors.length} liên kết hỏng\n  ` + errors.join('\n  '));
   process.exit(1);

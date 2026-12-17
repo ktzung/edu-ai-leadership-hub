@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 test.describe('Trang chủ và hành trình chọn vai trò', () => {
   test('nhập nhu cầu "giảm báo cáo tuần lặp" → gợi ý bài M04', async ({ page }) => {
     await page.goto('/');
-    await page.getByLabel('Cấp học').selectOption('THCS');
-    await page.getByLabel('Vai trò').selectOption('PHT');
+    await page.getByLabel('Cấp học', { exact: true }).selectOption('THCS');
+    await page.getByLabel('Vai trò', { exact: true }).selectOption('PHT');
     await page.getByLabel(/Việc bạn muốn giải quyết/).fill('giảm báo cáo tuần lặp');
     await page.getByRole('button', { name: 'Gợi ý cho tôi' }).click();
     const recs = page.locator('#recs');
@@ -14,13 +14,13 @@ test.describe('Trang chủ và hành trình chọn vai trò', () => {
     await expect(recs).toContainText('M04 Báo cáo');
     // Lựa chọn được nhớ sau khi tải lại
     await page.reload();
-    await expect(page.getByLabel('Cấp học')).toHaveValue('THCS');
+    await expect(page.getByLabel('Cấp học', { exact: true })).toHaveValue('THCS');
   });
   test('bỏ qua khảo sát vẫn xem được mọi không gian', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Bỏ qua, xem tất cả' }).click();
     await expect(page.locator('#recs')).toContainText('Đã bỏ qua khảo sát');
-    await expect(page.getByRole('link', { name: 'Bài dạy theo cấp & môn' }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Bài dạy' }).first()).toBeVisible();
   });
 });
 

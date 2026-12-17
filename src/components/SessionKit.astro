@@ -1,0 +1,188 @@
+---
+import { getCollection } from 'astro:content';
+import { SESSION_KITS } from '../lib/sessionKits';
+import { u } from '../lib/url';
+import AiPractice from './AiPractice.astro';
+
+interface Props {
+  sessionId: string;
+  sessionOrder: number;
+  sessionTitle: string;
+}
+const { sessionId, sessionOrder, sessionTitle } = Astro.props;
+const kit = SESSION_KITS[sessionId];
+// Bài tập 5 mức gắn nội dung buổi (content/practice); thiếu thì dùng bộ cũ trong sessionKits.ts.
+const practice = (await getCollection('practice')).find((p) => p.data.sessionId === sessionId)?.data;
+---
+{kit && (
+  <section class="session-kit" aria-labelledby="kit-h" data-kit-id={sessionId}>
+    <h2 id="kit-h">Khảo sát &amp; Thực hành AI Buổi {sessionOrder}</h2>
+    <p class="hint">Hoàn thành khảo sát nhanh đầu buổi, sau đó chọn mức độ phù hợp để thực hành trực tiếp với tham số và khung mẫu của trường mình.</p>
+
+    <!-- 1. Form khảo sát tương tác -->
+    <div class="card no-print" style="margin:1.2rem 0">
+      <h3 style="margin-top:0">1. {kit.surveyTitle}</h3>
+      <form class="kit-survey" data-survey-key={`edu-ai-hub:survey:${sessionId}`}>
+        {kit.surveyQuestions.map((q) => (
+          <fieldset style="border:1px solid var(--line); border-radius:8px; padding:.65rem .9rem; margin-bottom:.75rem">
+            <legend style="font-weight:700; font-size:.95rem; padding:0 .3rem">{q.label}</legend>
+            {q.options.map((opt) => (
+              <label style="display:flex; align-items:flex-start; gap:.5rem; font-weight:400; margin:.3rem 0; cursor:pointer">
+                <input type="radio" name={q.id} value={opt} required style="margin-top:.25rem" />
+                <span>{opt}</span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+        <div class="toolbar">
+          <button class="btn small" type="submit">Lưu kết quả khảo sát</button>
+          <span class="hint kit-survey-status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+
+    <!-- 2. Bài tập thực hành gắn với 5 mức độ sử dụng AI -->
+    {practice ? <AiPractice data={practice} sessionOrder={sessionOrder} /> : (
+    <div id="kit-ai" class="card ai-legacy" style="margin:1.2rem 0">
+      <h3 style="margin-top:0">2. Bài tập thực hành theo 5 mức độ sử dụng AI</h3>
+      <p class="hint">Chọn từng mức độ để xem ngữ cảnh thực tế tại trường và các bước thao tác cụ thể:</p>
+      <div class="toolbar no-print" role="tablist" aria-label="5 mức độ sử dụng AI">
+        {kit.aiExercises.map((ex, i) => (
+          <button
+            type="button"
+            role="tab"
+            class={`btn small ${i === 0 ? '' : 'secondary'}`}
+            data-ai-tab={ex.level}
+            aria-selected={i === 0 ? 'true' : 'false'}
+          >
+            Mức {ex.level}
+          </button>
+        ))}
+      </div>
+      <div class="ai-panels">
+        {kit.aiExercises.map((ex, i) => (
+          <div class="ai-panel" data-ai-panel={ex.level} hidden={i !== 0} style="border:1px dashed var(--line); border-radius:8px; padding:.9rem 1rem; background:var(--bg)">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-bottom:.5rem">
+              <strong style="color:var(--navy); font-size:1.02rem">{ex.name}</strong>
+              <span class="badge mo-rong">{ex.badge}</span>
+            </div>
+            <p style="margin:.3rem 0"><strong>Ngữ cảnh thực tế:</strong> {ex.context}</p>
+            <p style="margin:.5rem 0 .2rem"><strong>Cách làm từng bước:</strong></p>
+            <ol style="margin:.2rem 0 .6rem; padding-left:1.3rem">
+              {ex.steps.map((st) => <li style="margin-bottom:.25rem">{st}</li>)}
+            </ol>
+
+            <div class="param-box" style="margin:.75rem 0; padding:.75rem .9rem; border:1px dashed var(--line); border-radius:8px; background:var(--paper-soft)">
+              <div style="font-size:.86rem; font-weight:700; color:var(--navy); margin-bottom:.5rem">
+                Tham số tùy chỉnh theo trường / lớp của bạn:
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:.55rem .8rem">
+                {ex.params.map((p) => (
+                  <label style="display:flex; flex-direction:column; gap:.2rem; font-size:.84rem; color:var(--ink)">
+                    <span style="font-weight:600">{p.label}</span>
+                    <input
+                      type="text"
+                      value={p.defaultVal}
+                      data-param-key={p.key}
+                      style="padding:.4rem .55rem; border:1px solid var(--line); border-radius:6px; font-size:.88rem; background:var(--bg); color:var(--ink)"
+                    />
+                  </label>
+                ))}
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; margin:.8rem 0 .35rem">
+                <strong style="font-size:.9rem; color:var(--teal)">{ex.templateTitle}</strong>
+                <button type="button" class="btn secondary copy-tpl-btn" style="padding:.32rem .7rem; font-size:.82rem">
+                  Sao chép khung / câu lệnh
+                </button>
+              </div>
+              <pre
+                class="tpl-preview"
+                data-raw-template={ex.templateBody}
+                style="margin:0; padding:.75rem .9rem; border:1px solid var(--line); border-radius:6px; background:var(--bg); font-size:.86rem; line-height:1.55; white-space:pre-wrap; word-break:break-word; font-family:inherit; color:var(--ink)"
+              >{ex.templateBody}</pre>
+            </div>
+
+            <p class="note" style="margin:.4rem 0 0; font-size:.9rem"><strong>Kiểm chứng &amp; An toàn:</strong> {ex.verify}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+    )}
+  </section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('.session-kit').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('.kit-survey');
+    const status = root.querySelector<HTMLElement>('.kit-survey-status');
+    if (form && status) {
+      const key = form.dataset.surveyKey!;
+      try {
+        const saved = JSON.parse(localStorage.getItem(key) || 'null');
+        if (saved) {
+          Object.entries(saved).forEach(([k, v]) => {
+            const inp = form.querySelector<HTMLInputElement>(`input[name="${k}"][value="${CSS.escape(String(v))}"]`);
+            if (inp) inp.checked = true;
+          });
+          status.textContent = 'Đã lưu câu trả lời trên trình duyệt.';
+        }
+      } catch {}
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data: Record<string, string> = {};
+        new FormData(form).forEach((v, k) => { data[k] = String(v); });
+        try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
+        status.textContent = 'Đã ghi nhận khảo sát thành công!';
+      });
+    }
+
+    const tabs = root.querySelectorAll<HTMLButtonElement>('.ai-legacy [data-ai-tab]');
+    const panels = root.querySelectorAll<HTMLElement>('.ai-legacy [data-ai-panel]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const lvl = tab.dataset.aiTab;
+        tabs.forEach((t) => {
+          const active = t.dataset.aiTab === lvl;
+          t.classList.toggle('secondary', !active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => {
+          p.hidden = p.dataset.aiPanel !== lvl;
+        });
+      });
+    });
+
+    panels.forEach((panel) => {
+      const inputs = panel.querySelectorAll<HTMLInputElement>('input[data-param-key]');
+      const preview = panel.querySelector<HTMLElement>('.tpl-preview');
+      const copyBtn = panel.querySelector<HTMLButtonElement>('.copy-tpl-btn');
+      if (!preview) return;
+      const raw = preview.dataset.rawTemplate || '';
+      const renderTemplate = () => {
+        let out = raw;
+        inputs.forEach((inp) => {
+          const k = inp.dataset.paramKey || '';
+          const val = inp.value.trim() || inp.defaultValue || `[${k}]`;
+          out = out.split(`{{${k}}}`).join(val);
+        });
+        preview.textContent = out;
+      };
+      renderTemplate();
+      inputs.forEach((inp) => inp.addEventListener('input', renderTemplate));
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const text = preview.textContent || '';
+          try {
+            await navigator.clipboard.writeText(text);
+            const old = copyBtn.textContent;
+            copyBtn.textContent = 'Đã sao chép!';
+            setTimeout(() => { copyBtn.textContent = old; }, 1600);
+          } catch {
+            copyBtn.textContent = 'Hãy bôi đen và Ctrl+C';
+          }
+        });
+      }
+    });
+  });
+</script>

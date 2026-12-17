@@ -1,0 +1,32 @@
+{
+  "id": "p-k41-cb",
+  "title": "Bài luyện mật độ dân số và bản đồ phân tầng từ bảng số liệu có nguồn (Địa lý THPT)",
+  "problem": "GV cần thêm bài luyện tính mật độ, tỉ trọng, chia lớp bản đồ và câu nhận xét có số liệu, nhưng AI có thể tính sai, lấy trung bình cộng các mật độ hoặc tự bịa số liệu 'thật' không nguồn.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k41-co-ban", "L14", "b7"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Địa lý THPT, giúp giáo viên soạn bài luyện kỹ năng số liệu dân cư. Bạn chỉ dùng số liệu giáo viên cung cấp.\nBối cảnh: lớp {{lop}}, vùng {{ten_vung}}. Bảng số liệu (khu vực, diện tích km², dân số người): {{bang_so_lieu}}. Nguồn số liệu: {{nguon_so_lieu}}. Nếu nguồn ghi 'giả lập', giữ nguyên chữ 'số liệu giả lập' ở mọi bảng và câu hỏi.\nNhiệm vụ: (a) bảng đáp án mật độ từng khu vực, trình bày phép tính, đơn vị người/km²; (b) mật độ chung = tổng dân số : tổng diện tích, và một câu chỉ ra vì sao trung bình cộng các mật độ cho kết quả sai, kèm con số sai đó; (c) đề xuất 4 lớp chia mật độ có ranh giới rõ, xếp từng khu vực vào lớp, nêu một khu vực nằm sát ranh giới; (d) tỉ trọng diện tích và dân số (%), làm tròn 1 chữ số thập phân, kiểm tra tổng xấp xỉ 100; (e) 4 câu hỏi luyện tập mới dùng đúng bảng này, có đáp án; (f) 3 câu nhận xét mẫu có số liệu và 1 câu giải thích được ghi rõ là diễn giải cần đối chiếu SGK.\nRàng buộc: không thêm, sửa hay làm tròn lại số liệu đầu vào; không đưa số liệu thống kê của địa phương thật; mọi phép tính viết đủ bước để GV kiểm lại; nếu số liệu thiếu hoặc mâu thuẫn, dừng và liệt kê chỗ thiếu thay vì đoán. Không dùng tên học sinh thật; không gán mã yêu cầu cần đạt, nếu nhắc ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Không chấm điểm học sinh.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV tính lại trước khi dùng'; các mục (a)–(f); bảng cho (a), (c), (d).",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "10", "required": true },
+    { "name": "ten_vung", "label": "Tên vùng", "example": "Tỉnh Minh Họa (vùng tưởng tượng)", "required": true },
+    { "name": "bang_so_lieu", "label": "Bảng số liệu (khu vực; diện tích; dân số)", "example": "Minh Tâm; 120; 240000 | Hồ Sen; 480; 336000 | Ven Biển; 360; 180000 | Đồi Chè; 900; 162000 | Núi Mây; 1640; 82000", "required": true, "multiline": true },
+    { "name": "nguon_so_lieu", "label": "Nguồn số liệu (tên, năm, trang hoặc 'giả lập')", "example": "Số liệu giả lập do nhóm biên soạn đặt", "required": true }
+  ],
+  "sampleInput": "Lớp 10; Tỉnh Minh Họa; bảng 5 khu vực như ví dụ; nguồn: số liệu giả lập.",
+  "sampleOutput": "BẢN NHÁP – GV tính lại trước khi dùng\n(a) Minh Tâm: 240 000 : 120 = 2 000 người/km²; Hồ Sen: 336 000 : 480 = 700 người/km²... (số liệu giả lập)\n(b) Mật độ chung: 1 000 000 : 3 500 ≈ 286 người/km². Trung bình cộng 5 mật độ = 686, sai vì coi khu vực 120 km² nặng như khu vực 1 640 km²...\n(c) Lớp I dưới 100; II 100–499; III 500–999; IV từ 1 000. Ven Biển 500 nằm đúng ranh giới lớp III...\n(d) Núi Mây: diện tích 46,9%, dân số 8,2%...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tính lại mọi mật độ, tỉ trọng bằng máy tính hoặc bảng tính",
+    "Kiểm tra mật độ chung tính bằng tổng dân số : tổng diện tích",
+    "Kiểm tra AI không thêm số liệu địa phương thật hay sửa số đầu vào",
+    "Kiểm tra câu giải thích được ghi là diễn giải, đối chiếu SGK"
+  ],
+  "safeguards": [
+    "Số liệu giả lập phải giữ nhãn 'giả lập'; số liệu thật phải có nguồn, năm, đơn vị",
+    "Không dán bài làm có tên học sinh vào công cụ AI",
+    "AI không chấm bài; GV đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

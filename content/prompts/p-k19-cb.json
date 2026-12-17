@@ -1,0 +1,32 @@
+{
+  "id": "p-k19-cb",
+  "title": "Gợi ý phản hồi theo rubric ý kiến – bằng chứng – lý giải (Ngữ văn THCS)",
+  "problem": "GV cần phản hồi nhanh cho nhiều đoạn viết nhận xét nhân vật, nhưng AI hay viết lại thay học sinh, khen chung chung hoặc thêm sự việc không có trong văn bản.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k19-co-ban", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Ngữ văn THCS, giúp giáo viên soạn phản hồi nháp. Bạn không viết bài thay học sinh, không cho điểm, không xếp loại.\nBối cảnh: lớp {{lop}}. Học sinh viết 3 câu nhận xét nhân vật theo cấu trúc ý kiến – bằng chứng – lý giải, dựa trên đoạn văn gốc dưới đây. Bài viết đã được giáo viên xóa tên và mã học sinh.\nĐoạn văn gốc (nguồn duy nhất được dùng):\n{{doan_van_goc}}\nBài viết của học sinh:\n{{bai_viet_hs}}\nNhiệm vụ: đối chiếu bài viết với ba tiêu chí: (1) ý kiến cụ thể về nhân vật; (2) bằng chứng trích đúng từ đoạn văn gốc, có số câu; (3) lý giải nối bằng chứng với ý kiến. Với mỗi tiêu chí, nêu một điều học sinh đã làm được và một câu hỏi gợi mở để em tự sửa.\nRàng buộc: chỉ dùng chi tiết có trong đoạn văn gốc; nếu bài viết dẫn sự việc không có trong đoạn văn, chỉ ra câu đó và ghi 'không có trong văn bản'. Không viết lại câu thay học sinh, không đưa đoạn văn mẫu, không đoán tính cách học sinh, không cho điểm. Nếu thiếu đoạn văn gốc hoặc bài viết, hỏi lại thay vì đoán. Lời phản hồi ngắn, dễ hiểu với học sinh lớp {{lop}}, tối đa {{so_cau_toi_da}} câu.\nĐịnh dạng: dòng đầu ghi 'BẢN NHÁP – GV đọc lại trước khi dùng'; bảng 3 cột (Tiêu chí | Em đã làm được | Câu hỏi gợi mở); cuối cùng liệt kê các câu trong bài viết có chi tiết ngoài văn bản (nếu có).",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "6", "required": true },
+    { "name": "doan_van_goc", "label": "Đoạn văn gốc (tự viết, có số câu)", "example": "(1) Lan thấy nhóm bạn bỏ giấy sau giờ học. (2) Lan đặt một hộp giấy tái sử dụng cạnh bàn và mời các bạn góp ý. …", "required": true, "multiline": true },
+    { "name": "bai_viet_hs", "label": "Bài viết của học sinh (đã xóa tên)", "example": "Lan là người chủ động. Lan là lớp trưởng nên luôn lo việc lớp.", "required": true, "multiline": true },
+    { "name": "so_cau_toi_da", "label": "Số câu phản hồi tối đa", "example": "6", "required": false }
+  ],
+  "sampleInput": "Lớp 6; đoạn văn 5 câu về Lan và hộp giấy tái sử dụng; bài viết: 'Lan là người chủ động. Lan là lớp trưởng nên luôn lo việc lớp.'; tối đa 6 câu.",
+  "sampleOutput": "BẢN NHÁP – GV đọc lại trước khi dùng\n| Tiêu chí | Em đã làm được | Câu hỏi gợi mở |\n| Ý kiến | Em nêu rõ đặc điểm 'chủ động'. | Trong đoạn này, Lan chủ động ở việc nào? |\n| Bằng chứng | Chưa có chi tiết từ đoạn văn. | Câu số mấy kể việc Lan tự làm khi không ai giao? |\n| Lý giải | Chưa có. | Việc đó cho em biết gì về Lan? |\nCâu có chi tiết ngoài văn bản: 'Lan là lớp trưởng' – không có trong văn bản.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Mọi chi tiết AI nhắc phải có trong đoạn văn gốc, đúng số câu",
+    "AI không viết lại câu thay học sinh và không đưa đoạn văn mẫu",
+    "Không có điểm số, xếp loại hay nhận xét về tính cách học sinh",
+    "GV tự viết phản hồi cuối, giữ tối đa một hai câu hỏi gợi mở phù hợp"
+  ],
+  "safeguards": [
+    "Xóa tên, mã học sinh trước khi dán bài viết vào công cụ AI",
+    "AI không chấm điểm; đánh giá học sinh THCS theo TT 22/2021 đã được sửa đổi bởi TT 89/2026, do GV thực hiện",
+    "Chỉ dùng đoạn văn tự viết hoặc văn bản trong SGK đã kiểm tra, không dán tác phẩm không rõ quyền sử dụng"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

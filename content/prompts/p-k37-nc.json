@@ -1,0 +1,32 @@
+{
+  "id": "p-k37-nc",
+  "title": "Soạn bộ điểm dò điện trường và đáp án chồng chất vectơ (Vật lý THPT)",
+  "problem": "GV cần nhiều bộ số cho hoạt động lập bản đồ điện trường, nhưng AI thường sai lũy thừa 10, cộng độ lớn thay vì cộng vectơ và mô tả đường sức như quỹ đạo của điện tích.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k37-nang-cao", "b6"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Vật lý THPT, hỗ trợ giáo viên soạn phiếu học tập về điện trường. Bạn không chấm bài, không thay giáo viên kết luận.\nBối cảnh: lớp {{lop}}, tiết 45 phút. Học sinh lập 'bản đồ điện trường' trên giấy kẻ ô: tính E = F/q bằng điện tích thử, rồi cộng vectơ cho hệ hai điện tích. Mô hình: điện tích điểm đứng yên trong không khí, k = 9,0 × 10⁹ N·m²/C², điện tích thử nhỏ. Hệ điện tích: {{dien_tich}}, khoảng cách {{khoang_cach}}.\nNhiệm vụ: (1) bảng E và F với hai điện tích thử khác nhau tại 3 khoảng cách để chứng minh F/q không đổi; (2) tại các điểm {{diem_do}}: tính từng vectơ thành phần (độ lớn, chiều), vectơ tổng (độ lớn, chiều), ghi đủ phép tính; (3) 3 câu hỏi kiểm tra có đáp án và giải thích; (4) 4 lỗi thường gặp (E phụ thuộc q, cộng độ lớn, đường sức cắt nhau, đường sức là quỹ đạo) kèm câu hỏi gợi mở.\nRàng buộc: đổi đơn vị rõ (nC sang C, cm sang m); dùng dấu phẩy thập phân; làm tròn 3 chữ số có nghĩa; luôn ghi giả thiết mô hình; không đề xuất thí nghiệm điện áp cao cho học sinh tự làm. Không gán mã yêu cầu cần đạt, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Nếu điểm dò trùng vị trí điện tích hoặc thiếu dữ liệu, hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; mục (1)–(4) dạng bảng.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "11", "required": true },
+    { "name": "dien_tich", "label": "Các điện tích và vị trí", "example": "+4,0 nC tại A, −4,0 nC tại B", "required": true },
+    { "name": "khoang_cach", "label": "Khoảng cách AB", "example": "0,20 m", "required": true },
+    { "name": "diem_do", "label": "Các điểm cần tính E", "example": "I trung điểm AB; N trên đường AB ngoài đoạn, cách B 0,10 m; P trên trung trực, cách I 0,10 m", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 11; +4,0 nC tại A, −4,0 nC tại B; AB = 0,20 m; điểm I, N, P như ví dụ.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(1) Q = 4,0 × 10⁻⁹ C: r = 0,10 m → E = 3600 V/m; q = 1,0 nC → F = 3,6 × 10⁻⁶ N; q = 2,0 nC → F = 7,2 × 10⁻⁶ N; F/q = 3600 V/m...\n(2) I: E_A = E_B = 3600 V/m, cùng hướng A → B, tổng 7200 V/m. N: E_A = 400 V/m, E_B = 3600 V/m ngược chiều, tổng 3200 V/m hướng về B. P: mỗi vectơ 1800 V/m, tổng 1800√2 ≈ 2550 V/m song song AB...\n(4) Lỗi: lấy 3600 − 3600 = 0 tại I – hỏi 'vectơ do điện tích âm hướng về đâu?'...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Tính lại mọi E bằng máy tính cầm tay, kiểm lũy thừa 10",
+    "Chạy các ca kiểm thử của kit: 0,10 m → 3600 V/m; trung điểm cặp cùng dấu → 0",
+    "Vectơ tổng được cộng theo quy tắc hình bình hành, không cộng độ lớn",
+    "Không có mã yêu cầu cần đạt tự đặt"
+  ],
+  "safeguards": [
+    "Không dán tên, bài làm có tên học sinh vào công cụ AI",
+    "Không đưa thí nghiệm điện áp cao hoặc điện lưới cho học sinh tự làm",
+    "Ghi rõ số liệu là tính theo mô hình, không phải số đo"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

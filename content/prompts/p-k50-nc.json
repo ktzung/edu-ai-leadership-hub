@@ -1,0 +1,31 @@
+{
+  "id": "p-k50-nc",
+  "title": "Soạn thẻ nguồn dữ liệu có giấy phép và bảng số liệu giả lập cho báo cáo địa phương (Giáo dục địa phương THPT)",
+  "problem": "GV cần bộ thẻ nguồn giả lập với nhiều loại giấy phép (kể cả nguồn không được dùng và nguồn chứa dữ liệu cá nhân) cùng bảng số liệu tính được, để HS luyện quyền sử dụng và ghi nguồn; AI hay mô tả sai điều kiện giấy phép và nhầm điểm phần trăm với phần trăm.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THPT"],
+  "related": ["kit-k50-nang-cao", "kit-k50-co-ban", "L08", "L06", "b6"],
+  "template": "Vai trò: bạn là trợ lý soạn học liệu Giáo dục địa phương THPT về dữ liệu mở và quyền sử dụng. Bạn không tư vấn pháp lý và không đưa số liệu thật.\nBối cảnh: lớp {{lop}}, tiết 45 phút; học sinh viết báo cáo về {{chu_de_bao_cao}} ở {{dia_phuong}}. Học sinh hay dán ảnh có bản quyền, dùng bảng không rõ giấy phép, ghi 'Nguồn: Internet' và viết 'tăng 15%' khi tỷ lệ tăng 15 điểm phần trăm.\nNhiệm vụ: (a) soạn 6 thẻ nguồn giả lập, mỗi thẻ ghi tên dữ liệu, đơn vị, nơi đăng, giấy phép; dùng các giấy phép: {{loai_giay_phep}}; thêm một thẻ không ghi giấy phép và một thẻ chứa dữ liệu cá nhân (chỉ mô tả, ghi 'đã che', không có tên, số thật); (b) bảng đáp án: được dùng hay không, phải làm gì, đối chiếu đúng điều kiện của từng giấy phép; (c) một bảng số liệu giả lập 4 đơn vị, hai năm, kèm số hộ hoặc dân số, và lời giải: thay đổi theo điểm phần trăm, thay đổi tương đối, tỷ lệ chung có trọng số, trung bình cộng; (d) một dòng ghi nguồn mẫu đủ tên, tác giả, nơi lấy, giấy phép.\nRàng buộc: mọi nguồn, số liệu ghi '(giả lập)'; địa phương tưởng tượng ghi '(tưởng tượng)'; không tạo đường dẫn giả như thật; không nêu số hiệu điều luật về sở hữu trí tuệ, viết 'theo quy định hiện hành (cần kiểm tra văn bản)'. Làm tròn 1 chữ số thập phân, dùng dấu phẩy thập phân, ghi phép tính. Không gán mã yêu cầu cần đạt. Thiếu thông tin thì hỏi lại.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; (1) 6 thẻ N1…N6; (2) bảng đáp án; (3) bảng số liệu và lời giải; (4) dòng ghi nguồn mẫu; (5) 3 lỗi học sinh hay mắc.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "11", "required": true },
+    { "name": "chu_de_bao_cao", "label": "Chủ đề báo cáo", "example": "nước sạch ở bốn xã", "required": true },
+    { "name": "dia_phuong", "label": "Địa phương (tưởng tượng hoặc theo tài liệu GDĐP đã duyệt)", "example": "Tỉnh Minh Họa (tưởng tượng)", "required": true },
+    { "name": "loai_giay_phep", "label": "Các loại giấy phép cần có trong bộ thẻ", "example": "CC0, CC BY 4.0, CC BY-SA 4.0, mọi quyền được bảo lưu", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 11; nước sạch ở bốn xã; Tỉnh Minh Họa (tưởng tượng); CC0, CC BY 4.0, CC BY-SA 4.0, mọi quyền được bảo lưu.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(1) N1. Tỷ lệ hộ được cấp nước sạch theo xã, 2023 và 2025 – Sở Xây dựng Tỉnh Minh Họa (giả lập) – CC BY 4.0... N5. Ảnh chụp danh sách hộ có tên, số điện thoại (đã che, giả lập)...\n(2) N1 – dùng, ghi nguồn và nêu phần đã tính thêm; N4 – mọi quyền được bảo lưu, không chép; N5 – dữ liệu cá nhân, dừng...\n(3) Xã Đông 35,0% → 50,0%: +15,0 điểm phần trăm; 15,0/35,0 ≈ +42,9%. Tỷ lệ chung 3 254/5 000 ≈ 65,1%; trung bình cộng ≈ 64,9%.\n(4) Tên – đơn vị – nơi lấy – CC BY 4.0; nhóm tính thêm cột thay đổi.\n(5) Viết 'tăng 15%'; xóa tên nhưng giữ địa chỉ; lấy trung bình cộng làm tỷ lệ chung.\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Mô tả từng giấy phép đã đối chiếu trang giấy phép gốc (CC BY yêu cầu ghi công, BY-SA chia sẻ cùng giấy phép, NC phi thương mại)",
+    "Mọi phép tính điểm phần trăm, thay đổi tương đối, tỷ lệ chung đã được GV tính lại",
+    "Thẻ dữ liệu cá nhân không chứa tên, địa chỉ, số điện thoại thật; mọi nguồn ghi giả lập"
+  ],
+  "safeguards": [
+    "Không nhập danh sách, ảnh có người dân hay học sinh vào AI",
+    "AI không thay cho việc đọc giấy phép gốc và không tư vấn pháp lý",
+    "Không tạo đường dẫn, tên cơ quan giả như thật mà không ghi giả lập"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

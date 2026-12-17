@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TrainerGate from '../../components/TrainerGate.astro';
 import { u, REVIEW_LABEL, lessonPath } from '../../lib/url';
 const lessons = await getCollection('lessons');
 const prompts = await getCollection('prompts');
@@ -15,13 +16,14 @@ const rows = [
 ];
 const by = (s: string) => rows.filter((r) => r.status === s).length;
 ---
-<BaseLayout title="Trạng thái học liệu" breadcrumb={[{ label: 'Trạng thái học liệu' }]}>
-  <h1>Trạng thái học liệu</h1>
-  <p class="lead">Bảng kiểm kê nội dung theo quy trình bản nháp → chờ duyệt → đã duyệt → lưu trữ. Sinh tự động khi build.</p>
-  <p class="note" role="note">Bản tĩnh này chỉ đọc. Sửa, duyệt, xuất bản và thu hồi thực hiện trên kho mã nguồn (sửa tệp trong <code>content/</code>, đổi <code>reviewStatus</code>, build lại). Quản trị trực tuyến có đăng nhập cần backend riêng và chưa có trong bản này.</p>
-  <ul>{Object.entries(REVIEW_LABEL).map(([k, v]) => <li>{v}: {by(k)}</li>)}<li>Văn bản pháp quy chưa có người duyệt: {legal.filter((l) => !l.data.reviewer).length}/{legal.length}</li></ul>
+<BaseLayout title="Kiểm kê học liệu" breadcrumb={[{ label: 'Cổng Giảng viên', href: '/trainer' }, { label: 'Kiểm kê học liệu' }]}>
+  <TrainerGate title="Mở khóa Bảng kiểm kê học liệu">
+  <h1>Kiểm kê trạng thái học liệu</h1>
+  <p class="lead">Bảng tổng hợp toàn bộ bài học, câu lệnh mẫu, gói kỹ năng AI và văn bản pháp quy theo trạng thái rà soát.</p>
+  <ul>{Object.entries(REVIEW_LABEL).map(([k, v]) => <li>{v}: {by(k)}</li>)}<li>Văn bản pháp quy đang chờ rà soát bổ sung: {legal.filter((l) => !l.data.reviewer).length}/{legal.length}</li></ul>
   <div class="table-wrap"><table>
     <thead><tr><th scope="col">Loại</th><th scope="col">Mã</th><th scope="col">Tên</th><th scope="col">Trạng thái</th><th scope="col">Phiên bản</th><th scope="col">Cập nhật</th></tr></thead>
     <tbody>{rows.map((r) => (<tr><td>{r.kind}</td><td>{r.id}</td><td><a href={u(r.href)}>{r.title}</a></td><td>{REVIEW_LABEL[r.status]}</td><td>{r.version}</td><td>{r.updated.split('-').reverse().join('/')}</td></tr>))}</tbody>
   </table></div>
+  </TrainerGate>
 </BaseLayout>

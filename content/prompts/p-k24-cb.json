@@ -1,0 +1,32 @@
+{
+  "id": "p-k24-cb",
+  "title": "Câu hỏi luyện trục thời gian có tỉ lệ cho một giai đoạn lịch sử (Lịch sử THCS)",
+  "problem": "GV cần thêm câu hỏi tính thời gian, xác định thế kỷ và đọc nhịp của trục thời gian, nhưng AI có thể sai năm, tự thêm sự kiện, số liệu hoặc trích dẫn không có trong SGK.",
+  "audience": ["GV", "TTCM"],
+  "levels": ["THCS"],
+  "related": ["kit-k24-co-ban", "L14", "b7"],
+  "template": "Vai trò: bạn là trợ lý chuyên môn Lịch sử THCS, hỗ trợ giáo viên soạn câu hỏi luyện tập. Bạn không cung cấp kiến thức lịch sử mới và không thay SGK.\nBối cảnh: lớp {{lop}}, giai đoạn {{giai_doan}}. Học sinh dựng trục thời gian có tỉ lệ {{ti_le}} trên băng giấy. GV đã kiểm tra trong SGK danh sách mốc sau và chỉ được dùng đúng các mốc này: {{danh_sach_moc}}.\nNhiệm vụ: (a) viết 5 câu hỏi tính khoảng thời gian giữa hai mốc; (b) 4 câu xác định thế kỷ, trong đó có ít nhất một năm dễ nhầm (năm tròn trăm hoặc năm có ba chữ số); (c) bảng vị trí (cm) của từng mốc trên băng theo tỉ lệ, kèm phép tính; (d) 3 câu hỏi thảo luận về nhịp thời gian (đoạn dày mốc, đoạn trống) mà không cần thêm sự kiện; (e) 3 lỗi thường gặp kèm cách hỗ trợ.\nRàng buộc: tuyệt đối không thêm năm, sự kiện, nhân vật, số liệu, lời nói hay trích dẫn ngoài danh sách mốc; nếu thấy danh sách thiếu thông tin, ghi 'GV kiểm tra nguồn trong SGK' thay vì bổ sung. Thế kỷ tính theo quy ước: thế kỷ X gồm năm 901–1000. Trình bày từng phép tính. Không dùng tên học sinh thật, không gán mã yêu cầu cần đạt; nếu nhắc, ghi 'GV đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025)'. Không đề xuất tranh, ảnh tải trên mạng.\nĐịnh dạng: dòng đầu 'BẢN NHÁP – GV kiểm tra trước khi dùng'; các mục (a)–(e), đáp án đặt ngay dưới từng câu.",
+  "variables": [
+    { "name": "lop", "label": "Lớp", "example": "7", "required": true },
+    { "name": "giai_doan", "label": "Giai đoạn", "example": "938–1226 (Ngô – Đinh – Tiền Lê – Lý)", "required": true },
+    { "name": "ti_le", "label": "Tỉ lệ trục", "example": "1 cm = 5 năm, điểm đầu năm 938", "required": true },
+    { "name": "danh_sach_moc", "label": "Danh sách mốc đã kiểm trong SGK", "example": "938 Bạch Đằng; 968 Đại Cồ Việt; 981 kháng chiến chống Tống thắng lợi; 1009 nhà Lý; 1010 dời đô Thăng Long; 1054 quốc hiệu Đại Việt; 1077 Như Nguyệt; 1226 nhà Trần thay nhà Lý", "required": true, "multiline": true }
+  ],
+  "sampleInput": "Lớp 7; 938–1226; 1 cm = 5 năm từ năm 938; 8 mốc đã kiểm trong SGK như ví dụ.",
+  "sampleOutput": "BẢN NHÁP – GV kiểm tra trước khi dùng\n(a) Câu 1: từ năm 1010 đến năm 1226 là bao nhiêu năm? Đáp án: 1226 − 1010 = 216 năm...\n(b) Câu 1: năm 1000 thuộc thế kỷ nào? Đáp án: thế kỷ X (901–1000)...\n(c) 1010: (1010 − 938) : 5 = 14,4 cm; 1054: 116 : 5 = 23,2 cm...\n(d) Vì sao đoạn 1077–1226 trên trục trống? Gợi ý: bộ thẻ chưa chọn mốc ở đoạn này, không phải không có sự kiện...\n(e) Đo từ số 0 thay vì từ năm 938 – nhắc 'đo từ điểm đầu'...\n(Đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình.)",
+  "verify": [
+    "Đối chiếu từng năm trong đầu ra với danh sách mốc và SGK; xóa mốc AI tự thêm",
+    "Tính lại mọi khoảng thời gian, thế kỷ và vị trí cm",
+    "Kiểm tra không có trích dẫn, lời nói nhân vật hay số liệu ngoài SGK",
+    "Đối chiếu thứ tự với Lab L14 phần Timeline cho các mốc trùng"
+  ],
+  "safeguards": [
+    "Chỉ dùng mốc GV đã kiểm tra nguồn trong SGK",
+    "Không dán tên hay bài làm có tên học sinh vào công cụ AI",
+    "AI không chấm bài; GV đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026"
+  ],
+  "sourceTag": "MỞ RỘNG",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-16",
+  "reviewStatus": "review"
+}

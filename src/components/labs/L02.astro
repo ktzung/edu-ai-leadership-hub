@@ -1,6 +1,7 @@
 ---
 // Lab L02 – Ma trận RACI + quick win 30 ngày. Logic trong src/lib/labs/raci.ts (có unit test).
 import { LEVELS } from '../../lib/labs/raci';
+import { u } from '../../lib/url';
 ---
 <section class="lab" id="lab-l02" aria-labelledby="l02-h">
   <h2 id="l02-h">Thực hành</h2>
@@ -43,6 +44,7 @@ import { LEVELS } from '../../lib/labs/raci';
   <div class="toolbar">
     <button class="btn" type="button" data-act="sample">Nạp dữ liệu mẫu</button>
     <button class="btn secondary" type="button" data-act="reset">Làm lại từ đầu</button>
+    <a class="btn small secondary" href={u('/handbooks/raci')}>Xem 16 Ma trận RACI mẫu (4 cấp) →</a>
   </div>
 
   <h3>Ma trận 5 nhiệm vụ × 5 vai trò</h3>

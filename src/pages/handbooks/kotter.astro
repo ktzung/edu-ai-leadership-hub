@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { KOTTER_FRAMEWORK, KOTTER_PLANS } from '../../lib/handbooksData';
+import { u } from '../../lib/url';
+---
+<BaseLayout
+  title="Sổ tay Mô hình Kotter 8 bước Toàn diện (Dùng độc lập cho toàn trường)"
+  section="resources"
+  breadcrumb={[
+    { label: 'Bộ 3 Sổ tay', href: '/handbooks' },
+    { label: 'Sổ tay Kotter 8 bước' },
+  ]}
+>
+  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem">
+    <div>
+      <span class="badge goc">DÙNG ĐỘC LẬP CHO TOÀN TRƯỜNG · 4 CẤP HỌC</span>
+      <h1 style="margin:.4rem 0 .2rem">Sổ tay Mô hình Kotter 8 bước Toàn diện</h1>
+    </div>
+    <div class="toolbar no-print">
+      <button type="button" class="btn small secondary" onclick="window.print()">In Sổ tay (A4)</button>
+    </div>
+  </div>
+  <p class="lead">
+    Cẩm nang hướng dẫn Hiệu trưởng và Ban Giám hiệu tổ chức triển khai một chủ trương hoặc quy trình chuyển đổi số mới đồng bộ trên phạm vi toàn trường — sử dụng độc lập mà không bắt buộc đi kèm ADKAR.
+  </p>
+
+  <h2>Phần I. Khung tổng quát 3 Giai đoạn – 8 bước Kotter cho mọi chủ trương</h2>
+  <div class="table-wrap" style="margin-bottom:1.5rem">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Giai đoạn</th>
+          <th scope="col">Bước triển khai</th>
+          <th scope="col">Nội dung Ban Giám hiệu thực hiện</th>
+          <th scope="col">Minh chứng đầu ra</th>
+          <th scope="col">Sai lầm cần tránh</th>
+        </tr>
+      </thead>
+      <tbody>
+        {KOTTER_FRAMEWORK.map((row) => (
+          <tr>
+            <td><strong>{row.phase}</strong></td>
+            <td><strong>{row.step}</strong></td>
+            <td>{row.doList}</td>
+            <td>{row.evidence}</td>
+            <td>{row.avoid}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Phần II. Bốn kế hoạch triển khai mẫu toàn trường theo 4 cấp học</h2>
+  <div class="toolbar no-print" role="tablist" aria-label="Chọn cấp học kế hoạch Kotter" style="margin:.7rem 0 1rem">
+    <button type="button" class="btn small" data-kotter-tab="">Tất cả 4 cấp học</button>
+    {KOTTER_PLANS.map((p) => (
+      <button type="button" class="btn small secondary" data-kotter-tab={p.level}>{p.levelLabel}</button>
+    ))}
+  </div>
+
+  <div style="display:grid; gap:1.4rem">
+    {KOTTER_PLANS.map((p) => (
+      <article class="card kotter-plan" data-level={p.level} style="border-left:4px solid var(--navy)">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-bottom:.4rem">
+          <span class="badge goc">{p.levelLabel}</span>
+          <span class="badge ok">KẾ HOẠCH TOÀN TRƯỜNG 30–60–90 NGÀY</span>
+        </div>
+        <h3 style="margin:.25rem 0 .45rem; font-size:1.18rem">{p.initiative}</h3>
+        <div class="ok-box" style="margin:.5rem 0 1rem; font-size:.94rem">
+          <strong>Mục tiêu KPI định lượng trước / sau:</strong> {p.kpiBeforeAfter}
+        </div>
+
+        <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:.9rem">
+          {p.stages.map((st) => (
+            <div style="background:var(--paper-soft); border:1px dashed var(--line); border-radius:8px; padding:.85rem 1rem">
+              <div style="font-size:.78rem; font-weight:800; color:var(--teal); text-transform:uppercase">{st.steps}</div>
+              <strong style="color:var(--navy); display:block; margin:.2rem 0 .45rem">{st.phase}</strong>
+              <ul style="margin:0 0 .55rem; padding-left:1.15rem; font-size:.9rem; line-height:1.52">
+                {st.actions.map((a) => <li style="margin-bottom:.3rem">{a}</li>)}
+              </ul>
+              <div class="hint" style="font-size:.82rem"><strong>Minh chứng:</strong> {st.evidence}</div>
+            </div>
+          ))}
+        </div>
+
+        <div class="note" style="margin-top:.9rem">
+          <strong>Gợi ý 3 Thắng lợi ngắn hạn 30 ngày (Quick Win) cho cấp {p.levelLabel}:</strong>
+          <ul style="margin:.35rem 0 0; padding-left:1.25rem; font-size:.93rem">
+            {p.quickWins.map((qw) => <li style="margin-bottom:.25rem">{qw}</li>)}
+          </ul>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <nav class="toolbar no-print" style="margin-top:1.5rem">
+    <a class="btn secondary" href={u('/handbooks/adkar')}>← Sổ tay ADKAR</a>
+    <a class="btn" href={u('/handbooks/raci')}>Xem Sổ tay RACI Toàn diện →</a>
+    <a class="btn secondary" href={u('/handbooks')}>Về Bộ 3 Sổ tay</a>
+  </nav>
+</BaseLayout>
+
+<script>
+  import { load } from '../../lib/storage';
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-kotter-tab]'));
+  const plans = Array.from(document.querySelectorAll<HTMLElement>('.kotter-plan'));
+  function filterPlan(lv: string) {
+    tabs.forEach((t) => t.classList.toggle('secondary', t.dataset.kotterTab !== lv));
+    plans.forEach((p) => { p.hidden = !!lv && p.dataset.level !== lv; });
+  }
+  tabs.forEach((t) => t.addEventListener('click', () => filterPlan(t.dataset.kotterTab || '')));
+  const savedLv = load().profile.level;
+  if (savedLv && ['MN', 'TH', 'THCS', 'THPT'].includes(savedLv)) filterPlan(savedLv);
+</script>

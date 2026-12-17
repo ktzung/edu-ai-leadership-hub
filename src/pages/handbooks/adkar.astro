@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ADKAR_STEPS, ADKAR_CASES } from '../../lib/handbooksData';
+import { u } from '../../lib/url';
+---
+<BaseLayout
+  title="Sổ tay Mô hình ADKAR Toàn diện (Dùng độc lập cho cá nhân)"
+  section="resources"
+  breadcrumb={[
+    { label: 'Bộ 3 Sổ tay', href: '/handbooks' },
+    { label: 'Sổ tay ADKAR' },
+  ]}
+>
+  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem">
+    <div>
+      <span class="badge mo-rong">DÙNG ĐỘC LẬP CHO CÁ NHÂN · 4 CẤP HỌC</span>
+      <h1 style="margin:.4rem 0 .2rem">Sổ tay Mô hình ADKAR Toàn diện</h1>
+    </div>
+    <div class="toolbar no-print">
+      <button type="button" class="btn small secondary" onclick="window.print()">In Sổ tay (A4)</button>
+    </div>
+  </div>
+  <p class="lead">
+    Cẩm nang hướng dẫn cán bộ quản lý và tổ trưởng chuyên môn đồng hành, tháo gỡ vướng mắc cho từng giáo viên khi tiếp cận quy trình hoặc công cụ số mới — vận dụng độc lập mà không bắt buộc đi kèm Kotter.
+  </p>
+
+  <h2>Phần I. Cấu trúc 5 bậc ADKAR và Dấu hiệu nhận diện điểm nghẽn</h2>
+  <div class="table-wrap" style="margin-bottom:1.3rem">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Bậc ADKAR</th>
+          <th scope="col">Câu hỏi chẩn đoán</th>
+          <th scope="col">Biểu hiện khi bị nghẽn</th>
+          <th scope="col">Hành động hỗ trợ đúng trọng tâm</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ADKAR_STEPS.map((st) => (
+          <tr>
+            <td><strong>{st.name}</strong></td>
+            <td>{st.question}</td>
+            <td>{st.sign}</td>
+            <td>{st.action}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Phần II. Công cụ chẩn đoán nhanh điểm nghẽn ADKAR (Tương tác)</h2>
+  <section class="card no-print" style="margin-bottom:1.5rem; border-top:4px solid #d97706">
+    <p class="hint" style="margin-top:0">
+      Chấm điểm mức độ sẵn sàng từ <strong>1 (Rất thấp)</strong> đến <strong>5 (Rất tốt)</strong> cho 1 tình huống cá nhân giả lập. Hệ thống sẽ xác định <strong>bậc đầu tiên dưới 3 điểm</strong> (điểm nghẽn cần ưu tiên gỡ trước).
+    </p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:.8rem">
+      {ADKAR_STEPS.map((st, idx) => (
+        <label class="field" style="margin:0">
+          <span style="font-weight:700; font-size:.9rem">{idx + 1}. {st.name}</span>
+          <select class="adkar-score" data-code={st.code} data-name={st.name} data-action={st.action}>
+            <option value="1">1 – Rất thấp (Chưa có)</option>
+            <option value="2" selected={idx === 2}>2 – Thấp (Còn vướng)</option>
+            <option value="3" selected={idx !== 2 && idx > 2}>3 – Trung bình</option>
+            <option value="4" selected={idx < 2}>4 – Khá tốt</option>
+            <option value="5">5 – Rất tốt</option>
+          </select>
+        </label>
+      ))}
+    </div>
+    <div id="adkar-result" class="ok-box" style="margin-top:1rem" aria-live="polite"></div>
+  </section>
+
+  <h2>Phần III. Bốn kịch bản đối thoại 1-1 và Kế hoạch hỗ trợ 7 ngày (4 cấp học)</h2>
+  <div class="toolbar no-print" role="tablist" aria-label="Chọn cấp học kịch bản ADKAR" style="margin:.7rem 0 1rem">
+    <button type="button" class="btn small" data-adkar-tab="">Tất cả 4 cấp học</button>
+    {ADKAR_CASES.map((c) => (
+      <button type="button" class="btn small secondary" data-adkar-tab={c.level}>{c.levelLabel}</button>
+    ))}
+  </div>
+
+  <div style="display:grid; gap:1.3rem">
+    {ADKAR_CASES.map((c) => (
+      <article class="card adkar-case" data-level={c.level} style="border-left:4px solid #d97706">
+        <div style="display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:.4rem">
+          <span class="badge goc">{c.levelLabel}</span>
+          <span class="badge warn">{c.bottleneckLabel}</span>
+        </div>
+        <h3 style="margin:.25rem 0 .5rem; font-size:1.15rem">{c.title}</h3>
+        <p style="margin:0 0 .8rem"><strong>Bối cảnh thực tế:</strong> {c.context}</p>
+
+        <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:1rem">
+          <div style="background:var(--paper-soft); border:1px dashed var(--line); border-radius:8px; padding:.85rem 1rem">
+            <strong style="color:var(--navy); display:block; margin-bottom:.4rem">Gợi ý lời thoại đối thoại 1-1 chuẩn mực</strong>
+            <ul style="margin:0; padding-left:1.2rem; font-size:.93rem; line-height:1.55">
+              {c.dialogue.map((line) => <li style="margin-bottom:.35rem">{line}</li>)}
+            </ul>
+          </div>
+          <div style="background:var(--paper-soft); border:1px dashed var(--line); border-radius:8px; padding:.85rem 1rem">
+            <strong style="color:var(--teal); display:block; margin-bottom:.4rem">Kế hoạch đồng hành 7 ngày tại tổ</strong>
+            <ol style="margin:0; padding-left:1.2rem; font-size:.93rem; line-height:1.55">
+              {c.plan7Days.map((step) => <li style="margin-bottom:.35rem">{step}</li>)}
+            </ol>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <h2>Phần IV. Nguyên tắc ứng xử nhân văn khi áp dụng ADKAR</h2>
+  <div class="note">
+    <ul style="margin:0; padding-left:1.3rem; line-height:1.65">
+      <li><strong>Không gán nhãn theo độ tuổi:</strong> Chẩn đoán dựa trên biểu hiện công việc cụ thể, không nhận định "giáo viên lớn tuổi ngại công nghệ".</li>
+      <li><strong>Không công khai danh sách cần hỗ trợ trước hội đồng:</strong> Tổ chức kèm cặp kín đáo, tôn trọng trong tổ chuyên môn.</li>
+      <li><strong>Luôn gỡ rào cản làm trùng trước:</strong> Nếu quy trình nội bộ còn yêu cầu nộp song song giấy và máy, cần điều chỉnh quy trình trước khi yêu cầu cá nhân thay đổi.</li>
+    </ul>
+  </div>
+
+  <nav class="toolbar no-print" style="margin-top:1.5rem">
+    <a class="btn secondary" href={u('/handbooks/raci')}>← Sổ tay RACI</a>
+    <a class="btn" href={u('/handbooks/kotter')}>Tiếp theo: Sổ tay Kotter 8 bước →</a>
+    <a class="btn secondary" href={u('/handbooks')}>Về Bộ 3 Sổ tay</a>
+  </nav>
+</BaseLayout>
+
+<script>
+  import { load } from '../../lib/storage';
+  const selects = Array.from(document.querySelectorAll<HTMLSelectElement>('.adkar-score'));
+  const resBox = document.getElementById('adkar-result')!;
+
+  function calcAdkar() {
+    let firstBlocked: HTMLSelectElement | null = null;
+    for (const s of selects) {
+      if (Number(s.value) <= 3 && !firstBlocked) {
+        if (Number(s.value) < 3) { firstBlocked = s; break; }
+      }
+    }
+    if (!firstBlocked) {
+      const lowest = selects.reduce((a, b) => (Number(b.value) < Number(a.value) ? b : a));
+      resBox.innerHTML = `<strong>Kết quả chẩn đoán:</strong> Không có bậc nào dưới 3 điểm. Bậc thấp nhất hiện tại là <strong>${lowest.dataset.name}</strong> (${lowest.value}/5).<br/><strong>Gợi ý tiếp theo:</strong> ${lowest.dataset.action}`;
+      return;
+    }
+    resBox.innerHTML = `<strong>Điểm nghẽn ưu tiên cần gỡ trước:</strong> <span style="color:#b91c1c">${firstBlocked.dataset.name} (${firstBlocked.value}/5 điểm)</span>.<br/><strong>Hành động đề xuất trong 7 ngày:</strong> ${firstBlocked.dataset.action}`;
+  }
+  selects.forEach((s) => s.addEventListener('change', calcAdkar));
+  calcAdkar();
+
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-adkar-tab]'));
+  const cases = Array.from(document.querySelectorAll<HTMLElement>('.adkar-case'));
+  function filterCase(lv: string) {
+    tabs.forEach((t) => t.classList.toggle('secondary', t.dataset.adkarTab !== lv));
+    cases.forEach((c) => { c.hidden = !!lv && c.dataset.level !== lv; });
+  }
+  tabs.forEach((t) => t.addEventListener('click', () => filterCase(t.dataset.adkarTab || '')));
+  const savedLv = load().profile.level;
+  if (savedLv && ['MN', 'TH', 'THCS', 'THPT'].includes(savedLv)) filterCase(savedLv);
+</script>

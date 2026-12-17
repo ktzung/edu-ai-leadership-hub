@@ -18,6 +18,7 @@ const sampleCount = (await getCollection('samples')).length;
   <h1>Tài nguyên &amp; Kho văn bản pháp quy</h1>
   <p class="lead">Mọi tài nguyên tải được, có định dạng, kích thước, quyền sử dụng, nguồn, phiên bản và ngày cập nhật. Dữ liệu mẫu là hư cấu.</p>
   <div class="grid">
+    <a class="card" style="border-top:4px solid var(--teal)" href={u('/handbooks')}><h2 style="font-size:1.1rem">Bộ 3 Sổ tay RACI · ADKAR · Kotter</h2><p>16 ma trận RACI mẫu cho 4 cấp học, phiếu chẩn đoán ADKAR tương tác và lộ trình Kotter 8 bước.</p></a>
     <a class="card" href={u('/legal')}><h2 style="font-size:1.1rem">Kho văn bản pháp quy</h2><p>{legalCount} văn bản, có tình trạng hiệu lực và mức kiểm.</p></a>
     <a class="card" href={u('/resources/samples')}><h2 style="font-size:1.1rem">Kho sản phẩm mẫu theo cấp học</h2><p>{sampleCount} sản phẩm hoàn chỉnh cho Mầm non, Tiểu học, THCS, THPT.</p></a>
     <a class="card" href={u('/legal/tt18')}><h2 style="font-size:1.1rem">Khung năng lực số TT 18/2026</h2><p>6 miền, 20 năng lực thành phần, 3 mức; 24 năng lực bổ sung của CBQL.</p></a>

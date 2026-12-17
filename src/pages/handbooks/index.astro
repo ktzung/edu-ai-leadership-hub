@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { u } from '../../lib/url';
+---
+<BaseLayout
+  title="Bộ 3 Sổ tay Cẩm nang Quản trị Chuyển đổi số"
+  section="resources"
+  breadcrumb={[{ label: 'Tài nguyên & Văn bản', href: '/resources' }, { label: 'Bộ 3 Sổ tay Cẩm nang' }]}
+>
+  <h1>Bộ 3 Sổ tay Cẩm nang Quản trị Chuyển đổi số (4 cấp học)</h1>
+  <p class="lead">
+    Ba cuốn sổ tay độc lập, chuẩn hóa theo văn phong hành chính – sư phạm, cung cấp đầy đủ khái niệm, khung áp dụng tổng quát và bộ biểu mẫu chi tiết cho Mầm non, Tiểu học, THCS và THPT.
+  </p>
+
+  <div class="ok-box" style="margin:1.1rem 0 1.5rem">
+    <strong>Nguyên tắc sử dụng độc lập:</strong> Ba công cụ <strong>RACI</strong>, <strong>ADKAR</strong> và <strong>Kotter</strong> có thể sử dụng hoàn toàn độc lập tùy theo bài toán thực tế tại nhà trường — không bắt buộc phải kết hợp đồng thời.
+  </div>
+
+  <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:1.2rem">
+    <section class="card" style="border-top:5px solid #0d9488; display:flex; flex-direction:column; justify-content:space-between">
+      <div>
+        <span class="badge ok">CẨM NANG PHÂN CÔNG</span>
+        <h2 style="margin:.6rem 0 .45rem; font-size:1.3rem">1. Sổ tay Ma trận RACI Toàn diện</h2>
+        <p>Chỉ dẫn chi tiết cách phân định rõ <strong>R – A – C – I</strong> cho mọi hoạt động nhà trường (không giới hạn ở bán trú).</p>
+        <ul style="padding-left:1.2rem; font-size:.94rem">
+          <li><strong>16 Ma trận RACI mẫu</strong> phủ kín 4 cấp học (Mầm non, Tiểu học, THCS, THPT).</li>
+          <li>Bao quát: Học bạ số, Coi thi, Tuyển sinh, Bán trú, Thiết bị, Tài chính, eOffice, An toàn thông tin.</li>
+          <li>Kèm khung trống 4 bước tự lập cho mọi quy trình khác và nút in A4.</li>
+        </ul>
+      </div>
+      <div class="toolbar" style="margin-top:1rem">
+        <a class="btn" href={u('/handbooks/raci')}>Mở Sổ tay RACI →</a>
+        <a class="btn small secondary" href={u('/lab/L02')}>Thực hành Lab L02</a>
+      </div>
+    </section>
+
+    <section class="card" style="border-top:5px solid #d97706; display:flex; flex-direction:column; justify-content:space-between">
+      <div>
+        <span class="badge mo-rong">DÙNG ĐỘC LẬP CHO CÁ NHÂN</span>
+        <h2 style="margin:.6rem 0 .45rem; font-size:1.3rem">2. Sổ tay Mô hình ADKAR Toàn diện</h2>
+        <p>Cẩm nang hỗ trợ <strong>từng giáo viên / nhân viên</strong> vượt qua vướng mắc khi tiếp cận công cụ và quy trình mới.</p>
+        <ul style="padding-left:1.2rem; font-size:.94rem">
+          <li><strong>Phiếu chẩn đoán tương tác 5 bậc</strong> (A – D – K – A – R) tự xác định đúng điểm nghẽn.</li>
+          <li><strong>4 kịch bản đối thoại 1-1 &amp; kế hoạch 7 ngày</strong> mẫu cho Mầm non, Tiểu học, THCS, THPT.</li>
+          <li>Bộ câu hỏi lắng nghe chuẩn mực, nhân văn, không phân loại theo độ tuổi.</li>
+        </ul>
+      </div>
+      <div class="toolbar" style="margin-top:1rem">
+        <a class="btn" href={u('/handbooks/adkar')}>Mở Sổ tay ADKAR →</a>
+      </div>
+    </section>
+
+    <section class="card" style="border-top:5px solid #0f294a; display:flex; flex-direction:column; justify-content:space-between">
+      <div>
+        <span class="badge goc">DÙNG ĐỘC LẬP CHO TOÀN TRƯỜNG</span>
+        <h2 style="margin:.6rem 0 .45rem; font-size:1.3rem">3. Sổ tay Mô hình Kotter 8 bước</h2>
+        <p>Cẩm nang dành cho Ban Giám hiệu dẫn dắt <strong>một chủ trương hoặc quy trình mới trên phạm vi toàn trường</strong>.</p>
+        <ul style="padding-left:1.2rem; font-size:.94rem">
+          <li>Khung 3 giai đoạn – 8 bước kèm minh chứng đầu ra và sai lầm cần tránh.</li>
+          <li><strong>4 kế hoạch triển khai mẫu toàn trường</strong> theo từng cấp học (mốc 30–60–90 ngày).</li>
+          <li><strong>Thư viện 12 Thắng lợi ngắn hạn 30 ngày (Quick Win)</strong> có thước đo định lượng.</li>
+        </ul>
+      </div>
+      <div class="toolbar" style="margin-top:1rem">
+        <a class="btn" href={u('/handbooks/kotter')}>Mở Sổ tay Kotter →</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:1.5rem">
+    <h2 style="margin-top:0; font-size:1.15rem">Bảng tra cứu nhanh: Khi nào mở cuốn Sổ tay nào?</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Bài toán thực tế tại nhà trường</th>
+            <th scope="col">Sổ tay phù hợp</th>
+            <th scope="col">Kết quả đầu ra</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Công việc bị chồng chéo, thiếu người chịu trách nhiệm cuối hoặc chưa rõ vai trò giữa BGH, Tổ trưởng, GV, Văn thư</td>
+            <td><a href={u('/handbooks/raci')}><strong>Sổ tay RACI</strong></a></td>
+            <td>Bảng phân công rõ duy nhất 1 chữ A cho từng đầu việc</td>
+          </tr>
+          <tr>
+            <td>1–3 giáo viên hoặc một nhóm nhỏ còn lúng túng thao tác, lo ngại tăng khối lượng công việc</td>
+            <td><a href={u('/handbooks/adkar')}><strong>Sổ tay ADKAR</strong></a> (độc lập)</td>
+            <td>Xác định đúng bậc nghẽn cá nhân và kế hoạch đồng hành 7 ngày</td>
+          </tr>
+          <tr>
+            <td>Triển khai đồng bộ một quy trình mới toàn trường (Học bạ số, eOffice, Báo cáo tuần 1 lần, Kho học liệu)</td>
+            <td><a href={u('/handbooks/kotter')}><strong>Sổ tay Kotter</strong></a> (độc lập)</td>
+            <td>Lộ trình 3 giai đoạn kèm Thắng lợi ngắn hạn 30 ngày có KPI</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>

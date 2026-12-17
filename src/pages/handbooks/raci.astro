@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { RACI_MATRICES, LEVEL_META } from '../../lib/handbooksData';
+import { u } from '../../lib/url';
+
+const domains = Array.from(new Set(RACI_MATRICES.map((m) => m.domain)));
+---
+<BaseLayout
+  title="Sổ tay Ma trận RACI Toàn diện (4 cấp học)"
+  section="resources"
+  breadcrumb={[
+    { label: 'Bộ 3 Sổ tay', href: '/handbooks' },
+    { label: 'Sổ tay Ma trận RACI' },
+  ]}
+>
+  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem">
+    <div>
+      <span class="badge ok">CẨM NANG PHÂN CÔNG TRÁCH NHIỆM · 4 CẤP HỌC</span>
+      <h1 style="margin:.4rem 0 .2rem">Sổ tay Ma trận RACI Toàn diện</h1>
+    </div>
+    <div class="toolbar no-print">
+      <a class="btn small" href={u('/lab/L02')}>Thực hành tự lập RACI (Lab L02) →</a>
+      <button type="button" class="btn small secondary" onclick="window.print()">In Sổ tay (A4)</button>
+    </div>
+  </div>
+  <p class="lead">
+    Cẩm nang hướng dẫn phân định trách nhiệm rõ ràng cho mọi hoạt động quản trị, chuyên môn, học vụ, tài chính, bán trú và an toàn thông tin tại cơ sở giáo dục Mầm non, Tiểu học, THCS và THPT.
+  </p>
+
+  <h2>Phần I. Bản chất Ma trận RACI và 5 Quy tắc kiểm định bắt buộc</h2>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:.85rem; margin-bottom:1.1rem">
+    <div class="card" style="border-top:4px solid #16a34a">
+      <strong style="font-size:1.3rem; color:#15803d">R – Responsible</strong>
+      <div style="font-weight:700; margin:.2rem 0">Người trực tiếp thực hiện</div>
+      <p style="margin:0; font-size:.92rem">Thực hiện đầu việc được giao. Một đầu việc có thể có nhiều người cùng thực hiện (nhiều R).</p>
+    </div>
+    <div class="card" style="border-top:4px solid #dc2626">
+      <strong style="font-size:1.3rem; color:#b91c1c">A – Accountable</strong>
+      <div style="font-weight:700; margin:.2rem 0">Người chịu trách nhiệm cuối</div>
+      <p style="margin:0; font-size:.92rem">Người có thẩm quyền quyết định, ký duyệt và chịu trách nhiệm cuối cùng. <strong>Mỗi hàng chỉ có duy nhất 1 chữ A.</strong></p>
+    </div>
+    <div class="card" style="border-top:4px solid #d97706">
+      <strong style="font-size:1.3rem; color:#b45309">C – Consulted</strong>
+      <div style="font-weight:700; margin:.2rem 0">Người được tham vấn</div>
+      <p style="margin:0; font-size:.92rem">Đóng góp ý kiến chuyên môn hoặc rà soát <em>trước</em> khi phê duyệt (trao đổi hai chiều).</p>
+    </div>
+    <div class="card" style="border-top:4px solid #64748b">
+      <strong style="font-size:1.3rem; color:#334155">I – Informed</strong>
+      <div style="font-weight:700; margin:.2rem 0">Người được thông báo</div>
+      <p style="margin:0; font-size:.92rem">Tiếp nhận kết quả hoặc quyết định <em>sau</em> khi công việc hoàn thành (thông tin một chiều).</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Năm quy tắc vàng kiểm tra mọi Ma trận RACI trước khi ban hành:</strong>
+    <ol style="margin:.4rem 0 0; padding-left:1.3rem">
+      <li><strong>Mỗi hàng đầu việc có duy nhất 01 chữ A:</strong> Có từ 2 chữ A trở lên dễ dẫn tới đùn đẩy trách nhiệm; không có chữ A sẽ dẫn tới bỏ trống công việc.</li>
+      <li><strong>Mỗi hàng có ít nhất 01 chữ R:</strong> Nếu thiếu chữ R, công việc không có người trực tiếp triển khai.</li>
+      <li><strong>Chữ A phải gắn đúng thẩm quyền pháp lý:</strong> Không gán chữ A của Hiệu trưởng cho Văn thư hoặc Giáo viên đối với các quyết định thuộc thẩm quyền thủ trưởng đơn vị.</li>
+      <li><strong>Ghi theo chức danh, không ghi họ tên cá nhân:</strong> Bảo đảm ma trận vẫn có giá trị khi thay đổi nhân sự.</li>
+      <li><strong>Phân bổ hợp lý tải công việc theo cột:</strong> Nếu một cột chức danh có quá nhiều chữ R và A, cần rà soát phân cấp hợp lý để tránh quá tải.</li>
+    </ol>
+  </div>
+
+  <h2>Phần II. Khung tổng quát 4 bước tự lập RACI cho bất kỳ quy trình nào</h2>
+  <div class="card" style="margin-bottom:1.4rem">
+    <ol style="margin:0; padding-left:1.3rem; line-height:1.65">
+      <li><strong>Bước 1 · Xác định tên quy trình:</strong> Chọn một hoạt động đang có nhiều bộ phận cùng tham gia (ví dụ: Tổ chức ngoại khóa, Kiểm định chất lượng, Thư viện số, Thi giáo viên dạy giỏi...).</li>
+      <li><strong>Bước 2 · Chia thành 5 bước theo trình tự thời gian (làm Hàng):</strong> Chuẩn bị kế hoạch → Triển khai thực hiện → Rà soát, đối chiếu → Phê duyệt, ký ban hành → Lưu trữ và công bố.</li>
+      <li><strong>Bước 3 · Xác định 4–6 chức danh tham gia (làm Cột):</strong> Hiệu trưởng, Phó Hiệu trưởng, Tổ trưởng chuyên môn, Giáo viên, Văn thư / Kế toán / Y tế / Thiết bị.</li>
+      <li><strong>Bước 4 · Điền mã R – A – C – I và kiểm tra 5 quy tắc vàng:</strong> Có thể thực hành kiểm lỗi tự động tại <a href={u('/lab/L02')}>Lab L02</a>.</li>
+    </ol>
+  </div>
+
+  <h2>Phần III. Thư viện 16 Ma trận RACI mẫu toàn diện theo 4 cấp học</h2>
+  <div class="card no-print" style="margin-bottom:1.2rem; background:var(--paper-soft)">
+    <div class="field-row">
+      <div class="field" style="max-width:16rem">
+        <label for="raci-lvl">Lọc theo cấp học</label>
+        <select id="raci-lvl">
+          <option value="">Tất cả 4 cấp học (16 ma trận)</option>
+          <option value="MN">Mầm non (4 ma trận)</option>
+          <option value="TH">Tiểu học (4 ma trận)</option>
+          <option value="THCS">THCS (4 ma trận)</option>
+          <option value="THPT">THPT (4 ma trận)</option>
+        </select>
+      </div>
+      <div class="field" style="max-width:20rem">
+        <label for="raci-dom">Lọc theo lĩnh vực hoạt động</label>
+        <select id="raci-dom">
+          <option value="">Tất cả lĩnh vực</option>
+          {domains.map((dom) => <option value={dom}>{dom}</option>)}
+        </select>
+      </div>
+      <div class="field" style="flex:1; min-width:14rem">
+        <label for="raci-q">Tìm nhanh theo tên quy trình</label>
+        <input id="raci-q" type="search" placeholder="Ví dụ: học bạ, coi thi, bán trú, thiết bị, tuyển sinh..." />
+      </div>
+    </div>
+    <p id="raci-count" class="hint" style="margin:.4rem 0 0">Đang hiển thị {RACI_MATRICES.length} / {RACI_MATRICES.length} ma trận RACI mẫu.</p>
+  </div>
+
+  <div id="raci-list" style="display:grid; gap:1.3rem">
+    {RACI_MATRICES.map((m) => (
+      <article
+        class="card raci-entry"
+        data-level={m.level}
+        data-domain={m.domain}
+        data-text={`${m.title} ${m.domain} ${m.legalRef} ${m.note}`.toLowerCase()}
+        style="border-left:4px solid var(--teal)"
+      >
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.4rem">
+          <div style="display:flex; flex-wrap:wrap; gap:.4rem">
+            <span class="badge goc">{LEVEL_META[m.level]}</span>
+            <span class="badge muted">{m.domain}</span>
+          </div>
+          <span class="hint" style="font-size:.84rem">Căn cứ: {m.legalRef}</span>
+        </div>
+        <h3 style="margin:.25rem 0 .7rem; font-size:1.15rem">{m.title}</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" style="min-width:15rem">Bước / Đầu việc</th>
+                {m.roles.map((r) => <th scope="col" style="text-align:center">{r}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {m.rows.map((row) => (
+                <tr>
+                  <td><strong>{row.step}</strong></td>
+                  {row.codes.map((c) => (
+                    <td style="text-align:center">
+                      <span class={`raci-pill raci-${c === '—' ? 'none' : c}`}>{c}</span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="hint" style="margin:.6rem 0 0"><strong>Lưu ý triển khai:</strong> {m.note}</p>
+      </article>
+    ))}
+  </div>
+
+  <nav class="toolbar no-print" style="margin-top:1.5rem">
+    <a class="btn secondary" href={u('/handbooks')}>← Bộ 3 Sổ tay</a>
+    <a class="btn" href={u('/handbooks/adkar')}>Tiếp theo: Sổ tay ADKAR →</a>
+    <a class="btn secondary" href={u('/handbooks/kotter')}>Sổ tay Kotter 8 bước →</a>
+  </nav>
+</BaseLayout>
+
+<style>
+  .raci-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 1.75rem;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: .86rem;
+  }
+  .raci-R { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+  .raci-A { background: #fee2e2; color: #b91c1c; border: 1.5px solid #f87171; }
+  .raci-C { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+  .raci-I { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+  .raci-none { color: #94a3b8; }
+</style>
+
+<script>
+  import { load } from '../../lib/storage';
+  const lvlSel = document.getElementById('raci-lvl') as HTMLSelectElement;
+  const domSel = document.getElementById('raci-dom') as HTMLSelectElement;
+  const qInp = document.getElementById('raci-q') as HTMLInputElement;
+  const countEl = document.getElementById('raci-count')!;
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.raci-entry'));
+
+  function applyFilter() {
+    const lv = lvlSel.value;
+    const dm = domSel.value;
+    const q = qInp.value.trim().toLowerCase();
+    let shown = 0;
+    items.forEach((el) => {
+      const ok =
+        (!lv || el.dataset.level === lv) &&
+        (!dm || el.dataset.domain === dm) &&
+        (!q || (el.dataset.text || '').includes(q));
+      el.hidden = !ok;
+      if (ok) shown++;
+    });
+    countEl.textContent = `Đang hiển thị ${shown} / ${items.length} ma trận RACI mẫu.`;
+  }
+
+  const savedLv = load().profile.level;
+  if (savedLv && ['MN', 'TH', 'THCS', 'THPT'].includes(savedLv)) {
+    lvlSel.value = savedLv;
+    applyFilter();
+  }
+  lvlSel.addEventListener('change', applyFilter);
+  domSel.addEventListener('change', applyFilter);
+  qInp.addEventListener('input', applyFilter);
+</script>

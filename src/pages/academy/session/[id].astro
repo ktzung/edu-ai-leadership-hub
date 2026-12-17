@@ -126,6 +126,19 @@ const sessionSamples = plain
     {/* 5. KHẢO SÁT & THỰC HÀNH 5 MỨC ĐỘ AI */}
     <SessionKit sessionId={d.id} sessionOrder={d.order} sessionTitle={d.title} />
 
+    {d.id === 'b2' && (
+      <section class="card" style="margin:1.3rem 0; border-top:4px solid var(--navy); background:var(--paper-soft)">
+        <span class="badge ok">CẨM NANG TRA CỨU TOÀN DIỆN (4 CẤP HỌC)</span>
+        <h2 style="margin:.45rem 0 .35rem; font-size:1.2rem">Bộ 3 Sổ tay độc lập: RACI · ADKAR · Kotter</h2>
+        <p style="margin:0 0 .8rem; font-size:.94rem">Mở trực tiếp bộ sổ tay đầy đủ 16 ma trận RACI mẫu cho mọi hoạt động nhà trường, phiếu chẩn đoán ADKAR tương tác và lộ trình Kotter 30–60–90 ngày theo từng cấp học:</p>
+        <div class="toolbar">
+          <a class="btn small" href={u('/handbooks/raci')}>Sổ tay RACI (16 ma trận) →</a>
+          <a class="btn small secondary" href={u('/handbooks/adkar')}>Sổ tay ADKAR (cá nhân) →</a>
+          <a class="btn small secondary" href={u('/handbooks/kotter')}>Sổ tay Kotter 8 bước (toàn trường) →</a>
+        </div>
+      </section>
+    )}
+
     {/* 6. TÀI LIỆU ĐỌC SÂU, MỤC TIÊU & PHÁP LÝ (GỌN GÀNG, KHÔNG RỐI MẮT) */}
     <details class="fold-card">
       <summary>Xem chi tiết mục tiêu &amp; bài học đọc sâu ({lessons.length} bài)</summary>

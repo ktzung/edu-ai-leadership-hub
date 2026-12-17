@@ -1,134 +1,576 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import TrainerGate from '../../../components/TrainerGate.astro';
-import Icon from '../../../components/DeckIcon.astro';
-import { PPTX_SLIDES } from '../../../lib/pptxSlides';
+import { PEDAGOGICAL_SLIDES } from '../../../lib/pedagogicalSlides';
+import type { TrainerSlide } from '../../../lib/sessionKits';
 import { u } from '../../../lib/url';
 import '../../../styles/global.css';
-import '../../../styles/presenter.css';
 
 export async function getStaticPaths() {
-  return (await getCollection('sessions')).map((s) => ({ params: { id: s.data.id }, props: { s } }));
+  const sessions = (await getCollection('sessions')).sort((a, b) => a.data.order - b.data.order);
+  return sessions.map((s) => ({ params: { id: s.data.id }, props: { s } }));
 }
 interface Props { s: CollectionEntry<'sessions'> }
-const d = Astro.props.s.data;
-const slides = PPTX_SLIDES[d.id];
-const pad = (n: number) => String(n).padStart(2, '0');
-const src = (page: number, small = false) => u(`/slides/day-${d.day}/${page}${small ? '-sm' : ''}.webp`);
-// Keep numbered concepts and their explanation together on narrow screens.
-function groups(lines: string[]) {
-  const marker = /^(?:[1-9]|[0-9]{2}|C[1-4]|[A-Z])$/;
-  const blocks: string[][] = [];
-  for (const line of lines) {
-    if (marker.test(line)) blocks.push([line]);
-    else if (blocks.length && blocks[blocks.length-1].length < 3 && marker.test(blocks[blocks.length-1][0])) blocks[blocks.length-1].push(line);
-    else blocks.push([line]);
+const { s } = Astro.props;
+const d = s.data;
+const slides = PEDAGOGICAL_SLIDES[d.id] ?? [];
+const pptxUrl = u(`/slides/ngay-${d.day}.pptx`);
+
+function classifySlide(sl: TrainerSlide, idx: number) {
+  if (sl.pedagogy) return 'pedagogy' as const;
+  const kUp = sl.kicker.toUpperCase();
+  if (!sl.table && (kUp.includes('MỞ ĐẦU') || kUp.includes('BẾ GIẢNG') || idx === 0)) {
+    return 'cover' as const;
   }
-  return blocks;
+  if (sl.table) return 'table' as const;
+  return 'bullets' as const;
 }
-const where = `Ngày ${d.day} · Buổi ${d.order}`;
+
+const prepared = slides.map((sl, i) => ({ sl, idx: i, kind: classifySlide(sl, i) }));
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <!doctype html>
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Trình chiếu · Buổi {d.order} · {d.title}</title>
+    <title>Slide Bài Giảng · Buổi {d.order}: {d.title}</title>
     <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background: #0b1220;
+        color: #f8fafc;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        overflow-x: hidden;
+      }
+      .deck-shell {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background: radial-gradient(circle at 18% 12%, #172540 0%, #0b1220 62%);
+      }
+      .deck-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        padding: .55rem 1.1rem;
+        background: rgba(11, 18, 32, .9);
+        border-bottom: 1px solid rgba(148, 163, 184, .18);
+        backdrop-filter: blur(8px);
+        flex-wrap: wrap;
+        z-index: 20;
+      }
+      .deck-brand { display: flex; align-items: center; gap: .65rem; min-width: 0; }
+      .deck-pill {
+        background: linear-gradient(135deg, #0d9488, #0f766e);
+        color: #fff;
+        font-size: .72rem;
+        font-weight: 800;
+        letter-spacing: .04em;
+        padding: .24rem .62rem;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .deck-title {
+        font-size: .92rem;
+        font-weight: 600;
+        color: #e2e8f0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 32vw;
+      }
+      .deck-actions { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+      .dk-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        padding: .36rem .72rem;
+        border-radius: 7px;
+        border: 1px solid rgba(148, 163, 184, .28);
+        background: rgba(30, 41, 59, .78);
+        color: #f1f5f9;
+        font-size: .82rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background .15s, border-color .15s;
+      }
+      .dk-btn:hover { background: rgba(51, 65, 85, .95); border-color: #38bdf8; color: #fff; }
+      .dk-btn.primary { background: #0f766e; border-color: #14b8a6; color: #fff; }
+      .dk-btn.primary:hover { background: #0d9488; }
+      .dk-btn.gold { background: rgba(217, 119, 6, .22); border-color: rgba(245, 158, 11, .55); color: #fde68a; }
+      .dk-btn.gold:hover { background: rgba(217, 119, 6, .38); }
+      .dk-select {
+        padding: .35rem .55rem;
+        border-radius: 7px;
+        border: 1px solid rgba(148, 163, 184, .3);
+        background: #1e293b;
+        color: #f1f5f9;
+        font-size: .82rem;
+        max-width: 220px;
+      }
+
+      /* Main 16:9 Stage */
+      .deck-main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.1rem 1.4rem;
+      }
+      .slide-frame {
+        width: min(94vw, 1240px);
+        min-height: min(70vh, 660px);
+        aspect-ratio: 16 / 9;
+        background: #ffffff;
+        color: #0f172a;
+        border-radius: 16px;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, .52), 0 0 0 1px rgba(255, 255, 255, .08);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        animation: slideIn .2s ease-out;
+      }
+      @keyframes slideIn {
+        from { opacity: .4; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .slide-accent-bar {
+        height: 6px;
+        width: 100%;
+        background: linear-gradient(90deg, #0f294a 0%, #0d9488 65%, #d97706 100%);
+        flex-shrink: 0;
+      }
+      .slide-body {
+        flex: 1;
+        padding: 1.85rem 2.5rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+      }
+      .slide-kicker {
+        font-size: .78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        color: #0f766e;
+        margin-bottom: .35rem;
+      }
+      .slide-h1 {
+        margin: 0 0 .65rem;
+        font-size: clamp(1.4rem, 2.35vw, 2.1rem);
+        line-height: 1.22;
+        color: #0f294a;
+        font-weight: 800;
+        letter-spacing: -.015em;
+      }
+      .slide-takeaway {
+        margin: 0 0 1.1rem;
+        padding: .62rem .95rem;
+        background: #f0fdfa;
+        border-left: 4px solid #0d9488;
+        border-radius: 0 8px 8px 0;
+        color: #134e4a;
+        font-size: clamp(.92rem, 1.2vw, 1.04rem);
+        font-weight: 500;
+        line-height: 1.45;
+      }
+
+      /* Cover layout */
+      .slide-frame.is-cover {
+        background: linear-gradient(135deg, #0b1f3a 0%, #0f3b5c 52%, #0f766e 100%);
+        color: #ffffff;
+      }
+      .slide-frame.is-cover .slide-body { justify-content: center; padding: 2.8rem 3.4rem; }
+      .slide-frame.is-cover .slide-kicker { color: #fbbf24; font-size: .88rem; letter-spacing: .12em; }
+      .slide-frame.is-cover .slide-h1 { color: #ffffff; font-size: clamp(1.8rem, 3.2vw, 2.8rem); max-width: 24ch; }
+      .slide-frame.is-cover .slide-takeaway {
+        background: rgba(255, 255, 255, .1);
+        border-left-color: #fbbf24;
+        color: #e2e8f0;
+        max-width: 64ch;
+      }
+      .cover-list { display: grid; gap: .6rem; margin-top: .8rem; max-width: 68ch; }
+      .cover-item {
+        padding: .62rem 1rem;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, .12);
+        border: 1px solid rgba(255, 255, 255, .2);
+        color: #f8fafc;
+        font-size: .98rem;
+        line-height: 1.45;
+      }
+      .slide-frame.is-cover .slide-foot {
+        background: rgba(0, 0, 0, .22);
+        border-top-color: rgba(255, 255, 255, .14);
+        color: rgba(255, 255, 255, .78);
+      }
+
+      /* 3-Step Pedagogy Cards: 1. Khái niệm -> 2. Ví dụ -> 3. Ý nghĩa lý thuyết */
+      .ped-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .95rem;
+        margin-bottom: .9rem;
+      }
+      .ped-card {
+        border-radius: 12px;
+        padding: 1rem 1.1rem;
+        display: flex;
+        flex-direction: column;
+        gap: .45rem;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, .04);
+      }
+      .ped-card.c-concept { border-top: 4px solid #0d9488; background: #f0fdfa; }
+      .ped-card.c-example { border-top: 4px solid #d97706; background: #fffbeb; }
+      .ped-card.c-theory { border-top: 4px solid #0f294a; background: #f1f5f9; }
+      .ped-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: .42rem;
+        font-size: .78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+      }
+      .c-concept .ped-tag { color: #0f766e; }
+      .c-example .ped-tag { color: #b45309; }
+      .c-theory .ped-tag { color: #0f294a; }
+      .ped-num {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: .74rem;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+      .c-concept .ped-num { background: #0d9488; }
+      .c-example .ped-num { background: #d97706; }
+      .c-theory .ped-num { background: #0f294a; }
+      .ped-text {
+        margin: 0;
+        font-size: clamp(.9rem, 1.12vw, 1.02rem);
+        line-height: 1.55;
+        color: #1e293b;
+      }
+
+      /* Bullet list */
+      .sl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
+      .sl-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: .7rem;
+        padding: .68rem .95rem;
+        background: #f8fafc;
+        border: 1px dashed #cbd5e1;
+        border-radius: 10px;
+        font-size: clamp(.94rem, 1.2vw, 1.05rem);
+        line-height: 1.5;
+        color: #1e293b;
+      }
+      .sl-dot {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #0f294a;
+        color: #fbbf24;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: .08rem;
+        font-size: .78rem;
+        font-weight: 800;
+      }
+
+      /* Table */
+      .sl-table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid #cbd5e1; margin-top: .25rem; }
+      .sl-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+      .sl-table th {
+        background: #0f294a;
+        color: #ffffff;
+        text-align: left;
+        padding: .58rem .8rem;
+        font-weight: 700;
+        border-right: 1px solid rgba(255, 255, 255, .14);
+      }
+      .sl-table td {
+        padding: .54rem .8rem;
+        border-top: 1px dashed #cbd5e1;
+        border-right: 1px dashed #e2e8f0;
+        color: #1e293b;
+        vertical-align: top;
+        line-height: 1.45;
+      }
+      .sl-table tbody tr:nth-child(even) { background: #f8fafc; }
+
+      .slide-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: .52rem 2.5rem;
+        border-top: 1px solid #e2e8f0;
+        background: #f8fafc;
+        font-size: .78rem;
+        color: #64748b;
+        flex-shrink: 0;
+      }
+      .slide-num-badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: #0f294a; }
+      .slide-frame.is-cover .slide-num-badge { color: #fbbf24; }
+
+      .deck-progress { height: 4px; background: rgba(148, 163, 184, .18); width: 100%; }
+      .deck-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #14b8a6, #f59e0b); transition: width .22s ease; }
+      .deck-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        padding: .58rem 1.2rem;
+        background: rgba(11, 18, 32, .92);
+        border-top: 1px solid rgba(148, 163, 184, .16);
+        flex-wrap: wrap;
+      }
+      .deck-nav { display: flex; align-items: center; gap: .55rem; }
+      .deck-counter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92rem; font-weight: 700; color: #e2e8f0; min-width: 68px; text-align: center; }
+      .deck-hint { font-size: .78rem; color: #94a3b8; }
+
+      .notes-drawer { background: #131c31; border-top: 2px solid #f59e0b; padding: .85rem 1.4rem; color: #e2e8f0; font-size: .92rem; line-height: 1.55; }
+      .notes-drawer strong { color: #fbbf24; }
+
+      .overview-modal { position: fixed; inset: 0; background: rgba(9, 14, 26, .94); backdrop-filter: blur(8px); z-index: 50; padding: 1.5rem 2rem; overflow-y: auto; }
+      .overview-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+      .overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .9rem; }
+      .ov-card { text-align: left; background: #ffffff; color: #0f172a; border: 2px solid transparent; border-radius: 10px; padding: .85rem .95rem; cursor: pointer; }
+      .ov-card:hover { border-color: #38bdf8; }
+      .ov-card.active { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, .28); }
+      .ov-num { font-size: .74rem; font-weight: 800; color: #0f766e; text-transform: uppercase; }
+      .ov-title { font-size: .9rem; font-weight: 700; color: #0f294a; margin-top: .25rem; line-height: 1.35; }
+      .trainer-lock-box { color: #0f172a; background: #ffffff; }
+
+      @media (max-width: 820px) {
+        .slide-frame { aspect-ratio: auto; min-height: 62vh; width: 96vw; }
+        .slide-body { padding: 1.2rem 1.2rem 1rem; }
+        .slide-foot { padding: .45rem 1.2rem; }
+        .ped-grid { grid-template-columns: 1fr; }
+        .deck-title, .deck-hint { display: none; }
+      }
+    </style>
   </head>
-  <body class="presenter">
-    <TrainerGate title={`Trình chiếu buổi ${d.order}`} minimal>
-      <div id="deck-root" class="deck-shell">
-        <header class="deck-top">
-          <a href={u('/trainer')} class="tool" aria-label="Về cổng giảng viên" title="Về cổng giảng viên"><Icon name="back"/></a>
-          <div class="session-title"><strong>{where}</strong><span>{d.title}</span></div>
-          <a class="tool" href={u(`/slides/ngay-${d.day}.pptx`)} download title={`Tải PowerPoint ngày ${d.day}`} aria-label={`Tải PowerPoint ngày ${d.day}`}><Icon name="download"/><span>PPTX</span></a>
-          <button class="tool" data-trainer-logout title="Khóa chế độ giảng viên" aria-label="Khóa chế độ giảng viên"><Icon name="lock"/></button>
-          <button id="btn-fs" class="tool action" title="Trình chiếu toàn màn hình (F)" aria-label="Trình chiếu toàn màn hình" aria-pressed="false"><Icon name="start"/><span>Trình chiếu</span></button>
+  <body>
+    <TrainerGate title={`Đăng nhập Giảng viên · Slide Buổi ${d.order}`} minimal={true}>
+      <div class="deck-shell" id="deck-root">
+        <header class="deck-top no-print">
+          <div class="deck-brand">
+            <a class="dk-btn" href={u('/trainer')}>← Cổng Giảng viên</a>
+            <span class="deck-pill">NGÀY {d.day} · BUỔI {d.order}</span>
+            <span class="deck-title">{d.title}</span>
+          </div>
+          <div class="deck-actions">
+            <select id="sl-jump" class="dk-select" aria-label="Chuyển nhanh đến slide">
+              {prepared.map(({ sl, idx }) => (
+                <option value={idx}>{pad(idx + 1)}. {sl.title.slice(0, 44)}</option>
+              ))}
+            </select>
+            <button type="button" class="dk-btn" id="btn-grid" title="Phím G">Tổng quan (G)</button>
+            <button type="button" class="dk-btn" id="btn-note" aria-pressed="false" title="Phím N">Ghi chú GV (N)</button>
+            <button type="button" class="dk-btn primary" id="btn-fs" title="Phím F">Toàn màn hình (F)</button>
+            <a class="dk-btn gold" href={pptxUrl} download>Tải PPTX Ngày {d.day}</a>
+            <button type="button" class="dk-btn" data-trainer-logout>Khóa</button>
+          </div>
         </header>
-        <div class="desk">
-          <nav class="rail" aria-label="Ảnh thu nhỏ" id="slide-rail">
-            {slides.map((s, i) => (
-              <button data-jump={i} aria-label={`Slide ${i+1}. ${s.title}`} title={s.title}>
-                <span>{pad(i+1)}</span><img src={src(s.page, true)} loading="lazy" alt="" width="448" height="252" />
-              </button>
-            ))}
-          </nav>
-          <main id="slide-stage" tabindex="-1" aria-label="Bài trình chiếu">
-            <div id="canvas">
-              <img id="slide-picture" width="2304" height="1296" src={src(slides[0].page)} alt={slides[0].title} draggable="false" fetchpriority="high" />
-            </div>
-            <div id="reader" hidden tabindex="0" role="region" aria-label="Nội dung dạng chữ">
-              {slides.map((s, i) => (
-                <article id={`slide-${i+1}`} data-slide-idx={i} data-page={s.page} data-src={src(s.page)} data-slide-note={s.note} hidden={i !== 0}>
-                  <small>{s.kicker}</small>
-                  <h1>{s.title}</h1>
-                  {s.takeaway && <p class="intro">{s.takeaway}</p>}
-                  {s.table && (
-                    <div class="table-wrap" tabindex="0" role="region" aria-label={`Bảng dữ liệu slide ${i+1}`}>
-                      <table>
-                        <thead><tr>{s.table.headers.map((h) => <th scope="col">{h}</th>)}</tr></thead>
-                        <tbody>{s.table.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+
+        <main class="deck-main" id="slide-stage">
+          {prepared.map(({ sl, idx, kind }) => (
+            <section
+              id={`slide-${idx + 1}`}
+              class={`slide-frame trainer-slide ${kind === 'cover' ? 'is-cover' : ''}`}
+              data-slide-idx={idx}
+              data-slide-note={sl.note}
+              hidden={idx !== 0}
+            >
+              <div class="slide-accent-bar"></div>
+              <div class="slide-body">
+                <div class="slide-kicker">{sl.kicker}</div>
+                <h1 class="slide-h1">{sl.title}</h1>
+                {sl.takeaway && sl.takeaway !== sl.title && (
+                  <div class="slide-takeaway">{sl.takeaway}</div>
+                )}
+
+                {kind === 'cover' && sl.bullets.length > 0 && (
+                  <div class="cover-list">
+                    {sl.bullets.map((b) => <div class="cover-item">{b}</div>)}
+                  </div>
+                )}
+
+                {kind === 'pedagogy' && sl.pedagogy && (
+                  <div>
+                    <div class="ped-grid">
+                      <div class="ped-card c-concept">
+                        <div class="ped-tag"><span class="ped-num">1</span> Khái niệm / Thuật ngữ là gì?</div>
+                        <p class="ped-text">{sl.pedagogy.concept}</p>
+                      </div>
+                      <div class="ped-card c-example">
+                        <div class="ped-tag"><span class="ped-num">2</span> Ví dụ thực tế tại trường</div>
+                        <p class="ped-text">{sl.pedagogy.example}</p>
+                      </div>
+                      <div class="ped-card c-theory">
+                        <div class="ped-tag"><span class="ped-num">3</span> Ý nghĩa lý thuyết &amp; Quy tắc</div>
+                        <p class="ped-text">{sl.pedagogy.theory}</p>
+                      </div>
+                    </div>
+                    {sl.table && (
+                      <div class="sl-table-wrap">
+                        <table class="sl-table">
+                          <thead><tr>{sl.table.headers.map((h) => <th>{h}</th>)}</tr></thead>
+                          <tbody>{sl.table.rows.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
+                        </table>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {kind === 'table' && sl.table && (
+                  <div>
+                    {sl.bullets.length > 0 && (
+                      <ul class="sl-list" style="margin-bottom:.75rem">
+                        {sl.bullets.map((b, bi) => <li><span class="sl-dot">{bi + 1}</span><span>{b}</span></li>)}
+                      </ul>
+                    )}
+                    <div class="sl-table-wrap">
+                      <table class="sl-table">
+                        <thead><tr>{sl.table.headers.map((h) => <th>{h}</th>)}</tr></thead>
+                        <tbody>{sl.table.rows.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
                       </table>
                     </div>
-                  )}
-                  {groups(s.bullets).map(([label, heading, body]) => heading
-                    ? <div class="concept"><b>{label}</b><div><strong>{heading}</strong>{body && <p>{body}</p>}</div></div>
-                    : <p>{label}</p>)}
-                </article>
-              ))}
-            </div>
-            <div class="show-tools">
-              <button class="tool" data-step="-1" aria-label="Slide trước"><Icon name="prev"/></button>
-              <span id="show-counter"></span>
-              <button class="tool" data-step="1" aria-label="Slide tiếp"><Icon name="next"/></button>
-              <button class="tool" id="end-show" title="Thoát trình chiếu (Esc)" aria-label="Thoát trình chiếu"><Icon name="close"/></button>
-            </div>
-          </main>
-          <aside id="notes-drawer" hidden>
-            <div class="notes-head"><strong>Ghi chú giảng viên</strong><button class="tool" id="close-notes" aria-label="Đóng ghi chú"><Icon name="close"/></button></div>
-            <p id="notes-text"></p>
-          </aside>
+                  </div>
+                )}
+
+                {kind === 'bullets' && sl.bullets.length > 0 && (
+                  <ul class="sl-list">
+                    {sl.bullets.map((b, bi) => <li><span class="sl-dot">{bi + 1}</span><span>{b}</span></li>)}
+                  </ul>
+                )}
+              </div>
+
+              <footer class="slide-foot">
+                <span>Học viện Quản lý giáo dục (NAEM) · Mạch sư phạm: Khái niệm → Ví dụ → Ý nghĩa · Buổi {d.order}</span>
+                <span class="slide-num-badge">{pad(idx + 1)} / {pad(slides.length)}</span>
+              </footer>
+            </section>
+          ))}
+        </main>
+
+        <aside id="notes-drawer" class="notes-drawer no-print" hidden>
+          <strong>Ghi chú điều phối cho Giảng viên:</strong> <span id="notes-text">{slides[0]?.note}</span>
+        </aside>
+
+        <div class="deck-progress no-print">
+          <div class="deck-progress-fill" id="deck-progress-fill"></div>
         </div>
-        <footer class="deck-bottom">
-          <button class="tool" id="btn-rail" aria-controls="slide-rail" aria-pressed="true" title="Dải ảnh thu nhỏ" aria-label="Dải ảnh thu nhỏ"><Icon name="rail"/></button>
-          <button class="tool" id="btn-grid" aria-haspopup="dialog" title="Tổng quan (G)" aria-label="Tổng quan"><Icon name="grid"/><span>Tổng quan</span></button>
-          <div class="steps">
-            <button class="tool" data-step="-1" id="btn-prev" aria-label="Slide trước" title="Slide trước (←)"><Icon name="prev"/></button>
-            <label class="counter">
-              <select id="sl-jump" aria-label="Chuyển nhanh đến slide">
-                {slides.map((s,i) => <option value={i}>{pad(i+1)}. {s.title}</option>)}
-              </select>
-              <span id="sl-counter"></span>
-            </label>
-            <button class="tool" data-step="1" id="btn-next" aria-label="Slide tiếp" title="Slide tiếp (→)"><Icon name="next"/></button>
+
+        <footer class="deck-bottom no-print">
+          <div class="deck-nav">
+            <button type="button" class="dk-btn" id="btn-prev">← Slide trước</button>
+            <span class="deck-counter" id="sl-counter">01 / {pad(slides.length)}</span>
+            <button type="button" class="dk-btn primary" id="btn-next">Slide tiếp →</button>
           </div>
-          <button class="tool" id="btn-zoom" aria-label="Phóng to" title="Phóng to (Z)" aria-pressed="false"><Icon name="zoom"/></button>
-          <button class="tool" id="btn-read" title="Bản chữ (R)" aria-label="Bản chữ" aria-pressed="false"><Icon name="read"/><span>Bản chữ</span></button>
-          <button class="tool" id="btn-note" title="Ghi chú giảng viên (N)" aria-label="Ghi chú giảng viên" aria-pressed="false" aria-controls="notes-drawer"><Icon name="notes"/><span>Ghi chú</span></button>
-          <div class="meter"><div id="deck-progress-fill"></div></div>
+          <div class="deck-hint">Phím tắt: ← / → hoặc Space chuyển slide · F toàn màn hình · G tổng quan · N ghi chú GV</div>
         </footer>
-        <div class="sr-only" role="status" id="announcement"></div>
-        <dialog id="overview-modal" aria-labelledby="overview-heading">
-          <header>
-            <h2 id="overview-heading">{where} · {slides.length} slide</h2>
-            <input type="search" autofocus placeholder="Tìm theo số hoặc nội dung" aria-label="Tìm slide" id="find-slide" />
-            <button class="tool" id="btn-grid-close" aria-label="Đóng tổng quan" title="Đóng (Esc)"><Icon name="close"/></button>
-          </header>
-          <div class="overview-grid">
-            {slides.map((s,i) => (
-              <button data-jump={i}><img src={src(s.page,true)} alt="" width="448" height="252" loading="lazy" />
-                <span>{pad(i+1)}</span>{s.title}</button>
-            ))}
-          </div>
-          <p id="empty-search" hidden>Không tìm thấy slide. Hãy thử từ khóa ngắn hơn.</p>
-          <p class="keys">← → Chuyển slide　 F Trình chiếu　 R Bản chữ　 N Ghi chú　 Esc Đóng</p>
-        </dialog>
+      </div>
+
+      <div id="overview-modal" class="overview-modal no-print" hidden>
+        <div class="overview-head">
+          <h2 style="margin:0; font-size:1.2rem; color:#fff">Tổng quan {slides.length} slide · Buổi {d.order}</h2>
+          <button type="button" class="dk-btn" id="btn-grid-close">Đóng (Esc)</button>
+        </div>
+        <div class="overview-grid">
+          {prepared.map(({ sl, idx }) => (
+            <button type="button" class={`ov-card ${idx === 0 ? 'active' : ''}`} data-jump={idx}>
+              <div class="ov-num">Slide {pad(idx + 1)} · {sl.kicker.split('·')[0]}</div>
+              <div class="ov-title">{sl.title}</div>
+            </button>
+          ))}
+        </div>
       </div>
     </TrainerGate>
+
     <script>
-      import { initPresenter } from '../../../lib/presenter';
-      initPresenter();
+      const slideEls = Array.from(document.querySelectorAll<HTMLElement>('.trainer-slide'));
+      const ovCards = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-jump]'));
+      const jumpSel = document.getElementById('sl-jump') as HTMLSelectElement | null;
+      const counter = document.getElementById('sl-counter');
+      const progressFill = document.getElementById('deck-progress-fill');
+      const notesDrawer = document.getElementById('notes-drawer');
+      const notesText = document.getElementById('notes-text');
+      const noteBtn = document.getElementById('btn-note');
+      const ovModal = document.getElementById('overview-modal');
+      let cur = 0;
+
+      const pad = (n: number) => String(n).padStart(2, '0');
+
+      function show(n: number) {
+        if (!slideEls.length) return;
+        cur = Math.max(0, Math.min(slideEls.length - 1, n));
+        slideEls.forEach((el, i) => { el.hidden = i !== cur; });
+        ovCards.forEach((c, i) => c.classList.toggle('active', i === cur));
+        if (jumpSel) jumpSel.value = String(cur);
+        if (counter) counter.textContent = `${pad(cur + 1)} / ${pad(slideEls.length)}`;
+        if (progressFill) progressFill.style.width = `${((cur + 1) / slideEls.length) * 100}%`;
+        if (notesText) notesText.textContent = slideEls[cur].dataset.slideNote || '';
+      }
+      show(0);
+
+      document.getElementById('btn-prev')?.addEventListener('click', () => show(cur - 1));
+      document.getElementById('btn-next')?.addEventListener('click', () => show(cur + 1));
+      jumpSel?.addEventListener('change', () => show(Number(jumpSel.value)));
+
+      ovCards.forEach((b) => {
+        b.addEventListener('click', () => {
+          show(Number(b.dataset.jump));
+          if (ovModal) ovModal.hidden = true;
+        });
+      });
+
+      const toggleNotes = () => {
+        if (!notesDrawer || !noteBtn) return;
+        const nextShow = notesDrawer.hidden;
+        notesDrawer.hidden = !nextShow;
+        noteBtn.setAttribute('aria-pressed', String(nextShow));
+        noteBtn.classList.toggle('primary', nextShow);
+      };
+      noteBtn?.addEventListener('click', toggleNotes);
+
+      const toggleGrid = () => { if (ovModal) ovModal.hidden = !ovModal.hidden; };
+      document.getElementById('btn-grid')?.addEventListener('click', toggleGrid);
+      document.getElementById('btn-grid-close')?.addEventListener('click', () => { if (ovModal) ovModal.hidden = true; });
+
+      const toggleFS = () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+        else document.exitFullscreen?.().catch(() => {});
+      };
+      document.getElementById('btn-fs')?.addEventListener('click', toggleFS);
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target as HTMLElement)?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(cur + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
+        else if (e.key === 'f' || e.key === 'F') { toggleFS(); }
+        else if (e.key === 'n' || e.key === 'N') { toggleNotes(); }
+        else if (e.key === 'g' || e.key === 'G') { toggleGrid(); }
+        else if (e.key === 'Escape' && ovModal && !ovModal.hidden) { ovModal.hidden = true; }
+      });
     </script>
   </body>
 </html>

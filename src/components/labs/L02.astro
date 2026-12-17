@@ -7,25 +7,37 @@ import { LEVELS } from '../../lib/labs/raci';
   <p class="note" role="note"><strong>Chế độ ngoại tuyến – dữ liệu giả lập.</strong> Lab chạy hoàn toàn trên trình duyệt, không gửi dữ liệu đi đâu, không dùng AI. Nhiệm vụ mẫu là của "Trường Minh Họa" hư cấu. Dữ liệu lưu trong trình duyệt để bạn quay lại làm tiếp.</p>
 
   <div class="card">
-    <h3 style="margin-top:0">Cách làm</h3>
-    <ol>
-      <li>Chọn cấp học, bấm "Nạp dữ liệu mẫu" (mẫu cố ý có 2 lỗi để bạn sửa) hoặc "Làm lại từ đầu" để có bảng trống.</li>
-      <li>Trong mỗi ô, chọn R, A, C, I hoặc để trống. Có thể sửa tên nhiệm vụ và tên vai trò.</li>
-      <li>Đọc phần "Kiểm tra" và sửa đến khi mỗi nhiệm vụ có đúng một A.</li>
-      <li>Thêm 1–3 việc "Quick win 30 ngày", rồi xuất CSV.</li>
-    </ol>
+    <h3 style="margin-top:0">Ma trận RACI là gì &amp; Cách áp dụng cho MỌI quy trình</h3>
+    <p style="margin:.25rem 0 .6rem"><strong>Ma trận RACI</strong> là bảng phân công rõ ràng cho bất kỳ quy trình nào của trường (không giới hạn ở bán trú — có thể áp dụng cho <em>Học bạ số, Coi thi, Tuyển sinh, Quản lý thiết bị, Ngoại khóa...</em>):</p>
     <dl class="kv">
-      <dt>R</dt><dd>Thực hiện – người trực tiếp làm (có thể nhiều người)</dd>
-      <dt>A</dt><dd>Chịu trách nhiệm cuối – người quyết định và trả lời về kết quả (đúng một người)</dd>
-      <dt>C</dt><dd>Tham vấn – được hỏi ý kiến trước khi làm</dd>
-      <dt>I</dt><dd>Được thông báo – được báo kết quả</dd>
+      <dt>R (Responsible)</dt><dd><strong>Người trực tiếp làm</strong> – thực hiện đầu việc (một việc có thể có nhiều R)</dd>
+      <dt>A (Accountable)</dt><dd><strong>Người chịu trách nhiệm cuối</strong> – quyết định và ký duyệt (<strong>mỗi việc đúng 1 chữ A</strong>)</dd>
+      <dt>C (Consulted)</dt><dd><strong>Người được tham vấn</strong> – góp ý chuyên môn <em>trước</em> khi chốt</dd>
+      <dt>I (Informed)</dt><dd><strong>Người được thông báo</strong> – nhận kết quả <em>sau</em> khi xong</dd>
     </dl>
+    <ol style="margin-top:.6rem">
+      <li>Chọn <strong>Khung quy trình bất kỳ</strong> bên dưới (hoặc chọn cấp học rồi bấm <em>Nạp dữ liệu mẫu</em> / <em>Khung trống tự nhập</em>).</li>
+      <li>Sửa trực tiếp tên 5 đầu việc (hàng) và 5 vai trò (cột) theo đúng thực tế trường bạn, rồi chọn R, A, C, I.</li>
+      <li>Xem mục <strong>Kiểm tra</strong> tự động để bảo đảm 3 quy tắc vàng: mỗi việc <strong>đúng 1 chữ A</strong>, <strong>ít nhất 1 chữ R</strong>, và A thuộc người có thẩm quyền.</li>
+      <li>Nếu muốn, thêm 1–3 việc <em>Thắng lợi nhanh 30 ngày</em> (độc lập) rồi xuất CSV.</li>
+    </ol>
   </div>
 
   <div class="field-row">
     <div class="field" style="max-width:18rem">
       <label for="l02-level">Cấp học của bộ nhiệm vụ mẫu</label>
       <select id="l02-level" data-level>{LEVELS.map((l) => <option value={l.id}>{l.label}</option>)}</select>
+    </div>
+    <div class="field" style="flex:1; min-width:16rem">
+      <label for="l02-preset">Hoặc nạp nhanh khung tổng quát cho quy trình bất kỳ</label>
+      <select id="l02-preset" data-preset>
+        <option value="">-- Chọn khung quy trình tổng quát --</option>
+        <option value="blank">Khung trống 5 bước chuẩn (Tự nhập tên quy trình của trường bạn)</option>
+        <option value="hoc-ba">Quy trình Học bạ số (Khởi tạo → Nhập → Rà soát → Ký số → Lưu trữ)</option>
+        <option value="coi-thi">Quy trình Kiểm tra định kỳ &amp; Coi thi</option>
+        <option value="tuyen-sinh">Quy trình Tuyển sinh đầu cấp</option>
+        <option value="thiet-bi">Quy trình Quản lý thiết bị &amp; tài sản dạy học</option>
+      </select>
     </div>
   </div>
   <div class="toolbar">
@@ -88,6 +100,74 @@ import { LEVELS } from '../../lib/labs/raci';
   const root = document.querySelector<HTMLElement>('#lab-l02')!;
   const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
   const levelSel = $<HTMLSelectElement>('[data-level]');
+  const presetSel = root.querySelector<HTMLSelectElement>('[data-preset]');
+
+  const GENERAL_PRESETS: Record<string, { tasks: string[]; roles: string[] }> = {
+    blank: {
+      tasks: [
+        'Bước 1: Chuẩn bị kế hoạch & nguồn lực',
+        'Bước 2: Triển khai thực hiện chính',
+        'Bước 3: Rà soát, đối chiếu & kiểm tra chất lượng',
+        'Bước 4: Phê duyệt / Ký ban hành kết quả',
+        'Bước 5: Lưu trữ hồ sơ & công bố / thông báo',
+      ],
+      roles: ['Hiệu trưởng (HT)', 'Phó hiệu trưởng (PHT)', 'Tổ trưởng CM (TTCM)', 'Giáo viên (GV)', 'Văn thư / Nhân viên'],
+    },
+    'hoc-ba': {
+      tasks: [
+        'Khởi tạo danh sách lớp & phân quyền tài khoản',
+        'Nhập điểm, nhận xét học sinh theo kỳ',
+        'Rà soát chéo sai sót & đối chiếu sổ gốc',
+        'Ký số ban hành Học bạ số cấp trường',
+        'Lưu trữ, đồng bộ CSDL ngành & thông báo phụ huynh',
+      ],
+      roles: ['Hiệu trưởng (HT)', 'Phó hiệu trưởng (PHT)', 'Tổ trưởng CM (TTCM)', 'GVCN / GVBM', 'Văn thư / CNTT'],
+    },
+    'coi-thi': {
+      tasks: [
+        'Lập ma trận, ra đề & duyệt ngân hàng câu hỏi',
+        'Phân công phòng thi, danh sách giám thị & in sao đề',
+        'Tổ chức coi thi & bàn giao bài thi niêm phong',
+        'Chấm thi, nhập điểm & đối soát thống kê phổ điểm',
+        'Công bố kết quả & lưu trữ hồ sơ khảo thí',
+      ],
+      roles: ['Hiệu trưởng (HT)', 'Phó hiệu trưởng (PHT)', 'Tổ trưởng CM (TTCM)', 'Giáo viên (GV)', 'Khảo thí / Văn thư'],
+    },
+    'tuyen-sinh': {
+      tasks: [
+        'Công bố kế hoạch, chỉ tiêu & hướng dẫn nộp trực tuyến',
+        'Tiếp nhận & kiểm tra tính hợp lệ hồ sơ tuyển sinh',
+        'Đối chiếu minh chứng, xét duyệt danh sách trúng tuyển',
+        'Ký duyệt & công khai kết quả tuyển sinh',
+        'Tiếp nhận nhập học, xếp lớp & lưu trữ hồ sơ',
+      ],
+      roles: ['Hiệu trưởng (HT)', 'Phó hiệu trưởng (PHT)', 'Tổ Tuyển sinh', 'GV hỗ trợ', 'Văn thư / CNTT'],
+    },
+    'thiet-bi': {
+      tasks: [
+        'Kiểm kê hiện trạng & đề xuất nhu cầu thiết bị năm học',
+        'Thẩm định dự toán, mua sắm & nghiệm thu bàn giao',
+        'Cập nhật sổ quản lý tài sản số & gắn mã theo dõi',
+        'Lập lịch mượn – trả & bảo trì thiết bị định kỳ',
+        'Thanh lý thiết bị hỏng & báo cáo công khai tài sản',
+      ],
+      roles: ['Hiệu trưởng (HT)', 'Phó hiệu trưởng (PHT)', 'Tổ trưởng CM (TTCM)', 'Giáo viên (GV)', 'Kế toán / Thiết bị'],
+    },
+  };
+
+  presetSel?.addEventListener('change', () => {
+    const k = presetSel.value;
+    if (!k || !GENERAL_PRESETS[k]) return;
+    const p = GENERAL_PRESETS[k];
+    m = {
+      ...emptyMatrix(m.level),
+      tasks: [...p.tasks],
+      roles: [...p.roles],
+    };
+    persist();
+    renderMatrix();
+    status.textContent = 'Đã nạp khung tổng quát mới. Bạn có thể sửa tên đầu việc, vai trò và điền R, A, C, I.';
+  });
   const thead = $<HTMLTableSectionElement>('[data-matrix] thead');
   const tbody = $<HTMLTableSectionElement>('[data-matrix] tbody');
   const issuesBox = $('[data-issues]');

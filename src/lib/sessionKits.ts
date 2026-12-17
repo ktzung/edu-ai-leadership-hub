@@ -1,4 +1,4 @@
-import { PPTX_SLIDES } from './pptxSlides';
+import { PEDAGOGICAL_SLIDES } from './pedagogicalSlides';
 
 export interface SurveyQuestion {
   id: string;
@@ -28,6 +28,11 @@ export interface TrainerSlide {
   kicker: string;
   title: string;
   takeaway: string;
+  pedagogy?: {
+    concept: string;
+    example: string;
+    theory: string;
+  };
   bullets: string[];
   table?: { headers: string[]; rows: string[][] };
   levels?: { MN: string; TH: string; THCS: string; THPT: string };
@@ -244,60 +249,76 @@ export const SESSION_KITS: Record<string, SessionKitData> = {
       { id: 'q2', label: '2. Tỷ lệ giáo viên trong trường có thể tự sử dụng thành thạo phần mềm quản lý?', options: ['Dưới 30%', '30% – 60%', 'Trên 60%', 'Chưa khảo sát'] },
     ],
     aiExercises: [
-      ex(1, 'Tổ trưởng chuyên môn cần gợi ý cách mở đầu cuộc họp thuyết phục giáo viên bỏ sổ điểm giấy.',
+      ex(1, 'Xây dựng Ma trận RACI tổng quát cho MỌI quy trình bất kỳ tại trường (Học bạ số, Coi thi, Tuyển sinh, Quản lý thiết bị, Bán trú...).',
         [
-          'Bước 1: Nhập Tên tổ chuyên môn và Cấp học vào ô tham số bên dưới.',
-          'Bước 2: Sao chép câu lệnh dán vào Gemini/ChatGPT.',
-          'Bước 3: Chọn 1 trong 3 kịch bản mở đầu tự nhiên nhất để áp dụng trong buổi họp tổ.',
+          'Bước 1: Nhập Tên quy trình bất kỳ mà trường bạn muốn phân vai rõ ràng (không bị bó hẹp ở bán trú).',
+          'Bước 2: Nhập danh sách 5 chức danh tham gia và Cấp học của trường.',
+          'Bước 3: Sao chép câu lệnh dán vào AI để tạo khung bảng RACI 5 bước chuẩn kèm kiểm tra quy tắc đúng 1 chữ A.',
         ],
-        [P_CAP(), { key: 'to', label: 'Tên tổ chuyên môn', defaultVal: 'Tổ Toán – Tin' }],
-        'Mẫu câu lệnh Mức 1 – Mở đầu cuộc họp tổ chuyên môn',
-        `Tôi là Tổ trưởng {{to}} (cấp {{cap}}). Trong cuộc họp tuần này, tôi cần thông báo chuyển sang sử dụng 100% Sổ điểm điện tử thay sổ giấy. Hãy gợi ý 3 cách mở đầu cuộc họp ngắn gọn (dưới 100 từ/cách) thể hiện sự lắng nghe, giải tỏa lo lắng thao tác nhầm của giáo viên lớn tuổi.`,
-        'Điều chỉnh lời nói cho phù hợp với không khí thực tế của tổ mình.'
-      ),
-      ex(2, 'Hiệu trưởng soạn kịch bản đối thoại 1-1 với giáo viên có thâm niên trên 25 năm đang lo ngại thao tác máy tính.',
         [
-          'Bước 1: Điền tham số Tên trường và Thời gian hỗ trợ thử nghiệm (Sandbox).',
-          'Bước 2: Dán khung câu lệnh vào AI để tạo kịch bản đối thoại theo mô hình ADKAR.',
-          'Bước 3: Rà soát lại cam kết bãi bỏ sổ giấy theo Điều 21 Thông tư 15/2026.',
+          P_CAP(),
+          { key: 'quytrinh', label: 'Tên quy trình bất kỳ cần lập RACI', defaultVal: 'Tổ chức kiểm tra định kỳ & nhập điểm' },
+          { key: 'vaitro', label: '5 vai trò tham gia', defaultVal: 'Hiệu trưởng, PHT, TTCM, Giáo viên, Văn thư' },
         ],
-        [P_TRUONG(), { key: 'tuan', label: 'Thời gian thử nghiệm', defaultVal: '2 tuần đầu' }],
-        'Khung soạn thảo Mức 2 – Đối thoại ADKAR với giáo viên',
-        `Soạn kịch bản đối thoại giữa Hiệu trưởng {{truong}} và một giáo viên có 25 năm kinh nghiệm đang ngại chuyển sang Sổ điểm điện tử.\nÁp dụng đúng 5 bước ADKAR:\n- A (Nhận thức): Nêu rõ mục tiêu giảm việc cuối kỳ.\n- D (Mong muốn): Cam kết cắt bỏ sổ giấy ngay khi đã nhập hệ thống (Điều 21 TT 15/2026).\n- K (Kiến thức): Cung cấp video hướng dẫn 2 phút.\n- A (Khả năng): Bố trí giáo viên trẻ kèm 1-1 trên bản nháp trong {{tuan}}.\n- R (Củng cố): Ghi nhận và biểu dương kịp thời.\nĐịnh dạng: Lời thoại ngắn gọn, tôn trọng, chân thành.`,
-        'Bảo đảm không dùng lời lẽ áp đặt mệnh lệnh hành chính.'
+        'Khung tổng quát Mức 1 – Lập Ma trận RACI cho quy trình bất kỳ',
+        `Tôi là cán bộ quản lý cấp {{cap}}. Hãy xây dựng Ma trận RACI chuẩn (5 bước theo trình tự: Chuẩn bị → Thực hiện → Rà soát → Phê duyệt → Lưu trữ/Công bố) cho quy trình: "{{quytrinh}}".\nCác cột vai trò gồm: {{vaitro}}.\nYêu cầu bắt buộc:\n1. Giải thích ngắn nghĩa R, A, C, I ở đầu bảng.\n2. Mỗi dòng đầu việc chỉ có DUY NHẤT 01 chữ A (người có thẩm quyền ký/quyết định cuối) và ít nhất 01 chữ R.\n3. Trình bày dạng bảng rõ ràng, dễ chỉnh sửa theo nhân sự thực tế của trường.`,
+        'Đối chiếu từng chữ A với quy chế phân quyền thực tế của trường trước khi ban hành.'
       ),
-      ex(3, 'Thiết lập biểu mẫu khảo sát và bảng tính tự động phân tầng 3 nhóm năng lực số đội ngũ theo Thông tư 18/2026.',
+      ex(2, 'Áp dụng ĐỘC LẬP mô hình ADKAR để hỗ trợ 1 giáo viên hoặc 1 nhóm nhỏ đang vướng mắc (không cần đi kèm Kotter).',
         [
-          'Bước 1: Tạo Google Forms gồm 6 câu tự đánh giá (thang 1–5 điểm) tương ứng 6 miền Thông tư 18/2026.',
-          'Bước 2: Liên kết câu trả lời sang Google Sheets (cột H là Tổng điểm tối đa 30).',
-          'Bước 3: Dán công thức phân tầng tự động bên dưới vào cột I của Sheets.',
+          'Bước 1: Nhập Tên trường, Tình huống thay đổi cụ thể và Bậc ADKAR mà giáo viên đang vướng.',
+          'Bước 2: Sao chép khung câu lệnh dán vào AI để tạo kịch bản đối thoại & kế hoạch hỗ trợ 7 ngày.',
+          'Bước 3: Rà soát giọng điệu chân thành, tôn trọng, tập trung gỡ đúng bậc đang nghẽn.',
         ],
-        [{ key: 'tong', label: 'Ô tổng điểm trên Sheets', defaultVal: 'H2' }],
-        'Khung phân tầng đội ngũ tự động (Mức 3) – Google Sheets',
-        `[CÔNG THỨC PHÂN TẦNG TỰ ĐỘNG TRÊN GOOGLE SHEETS]\n=IF({{tong}}>=24, "Nhóm 1: Tiên phong (Tổ nòng cốt)", IF({{tong}}>=15, "Nhóm 2: Đa số tích cực", "Nhóm 3: Cần hỗ trợ 1-1"))\n\n[NGUYÊN TẮC BỒI DƯỠNG THEO NHÓM]\n- Nhóm 1 (15–20%): Thử nghiệm công cụ mới, quay video Micro-learning 2–3 phút.\n- Nhóm 2 (60–70%): Cung cấp SOP và biểu mẫu chuẩn.\n- Nhóm 3 (10–15%): Kèm cặp trực tiếp 1-1 trong 15 phút sinh hoạt tổ hằng tuần.`,
-        'Tuyệt đối không công khai danh sách Nhóm 3 trước hội đồng để giữ tâm lý tích cực cho giáo viên.'
+        [
+          P_TRUONG(),
+          { key: 'tinhhuong', label: 'Tình huống vướng mắc cụ thể', defaultVal: 'Giáo viên ngại dùng Sổ điểm điện tử vì sợ bấm nhầm' },
+          { key: 'bac', label: 'Bậc ADKAR đang nghẽn', defaultVal: 'K (Kiến thức) và A (Khả năng thực hành)' },
+        ],
+        'Khung độc lập Mức 2 – Kịch bản hỗ trợ cá nhân theo ADKAR',
+        `Tôi là lãnh đạo {{truong}}. Hãy soạn kế hoạch hỗ trợ ĐỘC LẬP theo mô hình ADKAR (dành cho cá nhân, không lồng ghép Kotter) cho tình huống: "{{tinhhuong}}".\nĐiểm nghẽn hiện tại: {{bac}}.\nYêu cầu:\n1. Nêu 3 câu hỏi lắng nghe mở đầu để xác nhận đúng bậc ADKAR đang vướng.\n2. Đề xuất đúng 2 hành động hỗ trợ cụ thể trong 7 ngày tới tập trung vào {{bac}} (kèm video 2 phút hoặc thử nghiệm trên bản nháp).\n3. Giọng điệu tôn trọng, đồng hành, không áp đặt mệnh lệnh hành chính.`,
+        'Không gán nhãn năng lực theo độ tuổi; bảo đảm người được hỗ trợ thấy công việc thực sự nhẹ đi.'
       ),
-      ex(4, 'Đóng gói Trợ lý AI kiểm tra lỗi phân công trong Ma trận RACI của nhà trường.',
+      ex(3, 'Áp dụng ĐỘC LẬP mô hình 8 bước Kotter để lên lộ trình triển khai 1 chủ trương mới toàn trường (không bắt buộc kèm ADKAR).',
+        [
+          'Bước 1: Nhập Tên chủ trương/quy trình mới toàn trường và Thắng lợi nhanh muốn đạt trong 30 ngày đầu.',
+          'Bước 2: Sao chép khung câu lệnh vào AI để lập bảng lộ trình 3 giai đoạn / 8 bước Kotter.',
+          'Bước 3: Kiểm tra các mốc đo lường phải có con số cụ thể (không dùng khẩu hiệu chung chung).',
+        ],
+        [
+          P_TRUONG(),
+          { key: 'chutruong', label: 'Chủ trương / Quy trình triển khai toàn trường', defaultVal: 'Chuyển sang Học bạ số & bỏ hẳn bản in trùng' },
+          { key: 'quickwin', label: 'Thắng lợi nhanh 30 ngày đầu', defaultVal: '1 tổ chuyên môn hoàn thành 100% nhập thử & giảm 30% thời gian tổng hợp' },
+        ],
+        'Khung độc lập Mức 3 – Lộ trình toàn trường theo 8 bước Kotter',
+        `Hãy lập kế hoạch triển khai ĐỘC LẬP theo mô hình 8 bước Kotter (gom thành 3 giai đoạn: GĐ1 Tạo tâm thế · GĐ2 Gắn kết & Tạo đà · GĐ3 Nhân rộng & Duy trì) cho {{truong}} với chủ trương: "{{chutruong}}".\nThắng lợi nhanh 30 ngày đầu (Bước 6): {{quickwin}}.\nĐịnh dạng đầu ra: Bảng 4 cột (Giai đoạn & Bước Kotter | Việc cụ thể tại trường | Thước đo bằng con số | Người chịu trách nhiệm).`,
+        'Kiểm tra xem thắng lợi nhanh 30 ngày có thực sự giảm tải cho giáo viên bằng nguồn lực hiện có không.'
+      ),
+      ex(4, 'Đóng gói Trợ lý AI (AI Skill) kiểm toán lỗi Ma trận RACI cho BẤT KỲ quy trình nào của trường.',
         [
           'Bước 1: Tạo Gem mới trên Gemini với khung 4 thành phần bên dưới.',
-          'Bước 2: Dán bảng RACI dự thảo của trường bạn vào cuộc trò chuyện.',
-          'Bước 3: Xem danh sách các dòng bị thiếu chữ A hoặc có từ 2 chữ A trở lên để chỉnh sửa ngay.',
+          'Bước 2: Dán bảng RACI dự thảo của bất kỳ quy trình nào (Học bạ số, Coi thi, Tuyển sinh, Bán trú...) vào cuộc trò chuyện.',
+          'Bước 3: Xem báo cáo các dòng bị thiếu A, trùng A, thiếu R hoặc gán sai thẩm quyền để sửa ngay.',
         ],
         [P_TRUONG(), P_CAP()],
-        'Khung AI Skill (Mức 4) – Kiểm toán Ma trận RACI',
-        `# 1. TRIGGER\nKiểm tra tính hợp lệ của Ma trận phân công trách nhiệm (RACI) cho các quy trình số hóa tại {{truong}} (cấp {{cap}}).\n\n# 2. SOP KIỂM TRA 3 BƯỚC\n- Bước 1: Đọc từng dòng đầu việc và các cột chức danh.\n- Bước 2: Kiểm tra quy tắc bắt buộc: Mỗi dòng phải có DUY NHẤT 01 chữ A (Accountable) và ít nhất 01 chữ R (Responsible).\n- Bước 3: Xuất bảng tổng hợp các dòng bị lỗi (trống A, trùng A, hoặc thiếu R) và đề xuất phương án sửa.\n\n# 4. GUARDRAILS\nKhông tự ý gán trách nhiệm pháp lý cuối cùng (A) cho Văn thư hoặc Giáo viên đối với văn bản thuộc thẩm quyền Hiệu trưởng.`,
-        'Ban Giám hiệu kiểm tra lại thực tế nhân sự của trường trước khi ký ban hành Ma trận RACI.'
+        'Khung AI Skill (Mức 4) – Kiểm toán Ma trận RACI đa quy trình',
+        `# 1. TRIGGER\nKiểm tra tính hợp lệ của Ma trận phân công trách nhiệm (RACI) cho bất kỳ quy trình quản trị nào tại {{truong}} (cấp {{cap}}).\n\n# 2. SOP KIỂM TRA 3 BƯỚC\n- Bước 1: Đọc từng dòng đầu việc và các cột chức danh.\n- Bước 2: Kiểm tra 3 quy tắc vàng: (a) Mỗi dòng có DUY NHẤT 01 chữ A; (b) Mỗi dòng có ít nhất 01 chữ R; (c) Không có dòng nào toàn chữ I.\n- Bước 3: Xuất bảng tổng hợp lỗi (trống A, trùng A, thiếu R, sai thẩm quyền) và đề xuất phương án sửa cụ thể.\n\n# 4. GUARDRAILS\nKhông tự ý gán chữ A cho Văn thư hoặc Giáo viên đối với các quyết định thuộc thẩm quyền ký duyệt của Hiệu trưởng/PHT.`,
+        'Ban Giám hiệu rà soát lại thực tế nhân sự trước khi ký ban hành Ma trận RACI.'
       ),
-      ex(5, 'Phối hợp nhiều tác tử AI xây dựng trọn bộ tài liệu bồi dưỡng đồng đẳng và Bộ quy tắc văn hóa số.',
+      ex(5, 'Soạn Bộ Quy tắc Văn hóa số ĐỘC LẬP theo khung tổng quát 5 thành phần đo được (áp dụng cho mọi kênh giao tiếp của trường).',
         [
-          'Bước 1: Nhập Tên trường và 3 kỹ năng ưu tiên cần tập huấn trong tháng này.',
-          'Bước 2: Chạy Tác tử 1 để lập lịch sinh hoạt tổ 15 phút/tuần trong 4 tuần.',
-          'Bước 3: Chạy Tác tử 2 viết kịch bản video 2 phút; Tác tử 3 soạn Bộ quy tắc văn hóa số 5 điều.',
+          'Bước 1: Nhập Tên trường, Kênh giao tiếp chính và Khung giờ làm việc chuẩn của trường bạn.',
+          'Bước 2: Sao chép khung câu lệnh vào AI để soạn 5–7 điều Quy tắc Văn hóa số đo được (không viết khẩu hiệu chung chung).',
+          'Bước 3: Đưa ra hội đồng góp ý và thống nhất cam kết chung (không dùng làm công cụ xử phạt).',
         ],
-        [P_TRUONG(), { key: 'kynang', label: '3 kỹ năng ưu tiên', defaultVal: 'Nhập điểm SMAS, Ký số học bạ, Lưu trữ Drive chung' }],
-        'Quy trình 3 Tác tử AI (Mức 5) – Bộ tài liệu Bồi dưỡng & Văn hóa số',
-        `[TÁC TỬ 1 – LẬP LỊCH BỒI DƯỠNG ĐỒNG ĐẲNG]\nThiết kế lịch sinh hoạt tổ chuyên môn 15 phút/tuần trong 4 tuần cho {{truong}} tập trung vào: {{kynang}}. Mỗi tuần chỉ chọn 1 thao tác nhỏ theo phương châm cầm tay chỉ việc.\n\n[TÁC TỬ 2 – KỊCH BẢN VIDEO 2 PHÚT]\nViết kịch bản quay màn hình 2 phút (gồm: Lời thoại + Thao tác chuột từng bước) cho kỹ năng đầu tiên trong danh sách trên.\n\n[TÁC TỬ 3 – BỘ QUY TẮC VĂN HÓA SỐ]\nSoạn 05 quy tắc ứng xử văn hóa số ngắn gọn (dưới 200 từ) về: giờ giấc nhắn tin, chuẩn ngôn ngữ, chia sẻ tài nguyên và bảo mật hình ảnh học sinh.`,
-        'Tổ Công nghệ số nòng cốt thử làm theo đúng kịch bản 2 phút trước khi phổ biến toàn trường.'
+        [
+          P_TRUONG(),
+          { key: 'kenh', label: 'Các kênh giao tiếp của trường', defaultVal: 'Nhóm Zalo Công vụ, Nhóm Tổ chuyên môn, Nhóm Phụ huynh, Google Drive chung' },
+          { key: 'gio', label: 'Khung giờ nhắn tin công việc', defaultVal: '07:00 – 20:00 (Thứ 2 đến Thứ 6)' },
+        ],
+        'Khung tổng quát Mức 5 – Bộ Quy tắc Văn hóa số 5 thành phần đo được',
+        `Hãy soạn Bộ Quy tắc Văn hóa số (6 điều ngắn gọn, tổng dưới 250 từ) cho {{truong}} trên các kênh: {{kenh}}, khung giờ làm việc: {{gio}}.\nMỗi điều BẮT BUỘC đủ 5 thành phần đo được:\n1. Tình huống / Kênh áp dụng\n2. Khung giờ áp dụng\n3. Hành vi cụ thể nên làm (tránh từ chung chung như "văn minh", "hạn chế")\n4. Ngoại lệ khẩn cấp xử lý thế nào\n5. Người chịu trách nhiệm nhắc/duy trì\nLưu ý: Thể hiện tinh thần thỏa thuận đồng thuận giúp giảm tải và tôn trọng giờ nghỉ, không mang giọng điệu kỷ luật xử phạt.`,
+        'Lấy ý kiến góp ý của đại diện các tổ chuyên môn trước khi áp dụng thử 30 ngày.'
       ),
     ],
     trainerSlides: [
@@ -1203,7 +1224,7 @@ export const SESSION_KITS: Record<string, SessionKitData> = {
 };
 
 for (const id of ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8'] as const) {
-  if (SESSION_KITS[id] && PPTX_SLIDES[id]?.length) {
-    SESSION_KITS[id].trainerSlides = PPTX_SLIDES[id];
+  if (SESSION_KITS[id] && PEDAGOGICAL_SLIDES[id]?.length) {
+    SESSION_KITS[id].trainerSlides = [...PEDAGOGICAL_SLIDES[id]];
   }
 }

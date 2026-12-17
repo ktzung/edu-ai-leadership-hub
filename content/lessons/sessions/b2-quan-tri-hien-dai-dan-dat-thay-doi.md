@@ -150,27 +150,71 @@ Hệ quả nếu làm sai: GV lớn tuổi bị gán nhãn, mất tự trọng v
 
 Phản ví dụ chẩn đoán: "GV lớn tuổi nên ngại thay đổi". Ví dụ đúng: "GV phải nhập hai hệ thống nên mất thêm khoảng 40 phút mỗi đợt (số đo giả lập)".
 
-**ADKAR (Jeff Hiatt) – cho từng người.** Năm bậc phải đi theo thứ tự; hỗ trợ đúng bậc đang nghẽn:
+**1. Mô hình ADKAR (Jeff Hiatt) – Dùng ĐỘC LẬP cho từng cá nhân**
 
-| Bậc | Câu hỏi của GV | Hành động hỗ trợ |
+*ADKAR là gì?* Là thang đo 5 bước trả lời câu hỏi: **"Vì sao một giáo viên cụ thể chưa áp dụng cách làm mới, và họ đang vướng ở đúng khâu nào?"** 5 bước đi theo thứ tự; nếu người học đang vướng ở bậc thấp (chưa hiểu vì sao đổi) mà ta vội mở lớp dạy kỹ năng (bậc K) thì sẽ không hiệu quả.
+
+| Bậc | Nghĩa dễ hiểu | Câu hỏi của giáo viên | Cách hỗ trợ đúng chỗ |
+|---|---|---|---|
+| **A – Awareness** (Nhận thức) | Hiểu *vì sao* phải đổi | "Cách cũ đang ổn, sao phải đổi?" | Chỉ rõ con số thời gian/công sức đang bị lặp lại |
+| **D – Desire** (Mong muốn) | Thấy *lợi ích thật* nên muốn tham gia | "Đổi xong tôi có nhẹ việc hơn không?" | Bỏ ngay 1 biểu mẫu giấy trùng để GV thấy lợi ích ngay |
+| **K – Knowledge** (Kiến thức) | Biết *cách làm* từng bước | "Bấm vào đâu, làm theo bước nào?" | Hướng dẫn ngắn 2–3 phút, sổ tay ảnh chụp từng bước |
+| **A – Ability** (Khả năng) | *Tự làm được* trong thực tế | "Tôi sợ bấm nhầm mất dữ liệu!" | Cho thử trên bản nháp/dữ liệu mẫu, có người kèm 1-1 |
+| **R – Reinforcement** (Củng cố) | *Duy trì* không quay lại cách cũ | "Liệu tháng sau có bắt làm lại sổ giấy không?" | Ghi nhận kịp thời, kiên quyết không thu lại sổ giấy trùng |
+
+*Khung tổng quát dùng độc lập ADKAR cho mọi tình huống cá nhân:* (1) Chọn 1 cá nhân/nhóm nhỏ đang vướng → (2) Chấm điểm từng bậc A–D–K–A–R (1–5) → (3) Tìm **bậc đầu tiên dưới 3 điểm** → (4) Chọn đúng 1 hành động gỡ đúng bậc đó trong 7 ngày.
+
+**2. Mô hình 8 bước Kotter – Dùng ĐỘC LẬP cho toàn trường**
+
+*Kotter là gì?* Là lộ trình 8 bước (gom thành 3 giai đoạn) giúp Hiệu trưởng trả lời câu hỏi: **"Làm sao triển khai một chủ trương hoặc quy trình mới trên phạm vi toàn trường mà không bị đứt gãy giữa chừng?"**
+
+| Giai đoạn | 8 bước Kotter (dễ hiểu) | Khung áp dụng cho MỌI chủ trương tại trường |
 |---|---|---|
-| A – Awareness (nhận thức) | "Vì sao phải đổi?" | Cho xem việc trùng đang tốn bao nhiêu thời gian |
-| D – Desire (mong muốn) | "Tôi được gì?" | Bỏ ngay một bảng nhập trùng của chính GV đó |
-| K – Knowledge (kiến thức) | "Làm thế nào?" | Hướng dẫn 2–3 phút, sổ tay từng bước |
-| A – Ability (khả năng) | "Tôi tự làm được chưa?" | Thực hành trên dữ liệu giả, người kèm ngồi cạnh |
-| R – Reinforcement (củng cố) | "Có quay lại cách cũ không?" | Ghi nhận công khai theo tổ, bỏ hẳn bản giấy trùng khi quy định cho phép |
+| **GĐ 1 · Tạo tâm thế sẵn sàng** | 1. Tạo tính cấp bách · 2. Lập nhóm nòng cốt · 3. Nêu rõ tầm nhìn | Công bố vướng mắc thực tế (có số liệu) → Chọn 3–5 người làm mẫu → Nêu 1 câu mục tiêu rõ ràng (VD: "Bỏ hoàn toàn báo cáo trùng trong học kỳ này") |
+| **GĐ 2 · Gắn kết & tạo đà** | 4. Truyền thông đơn giản · 5. Tháo rào cản · 6. Tạo thắng lợi nhanh 30 ngày | Nhắc lại mục tiêu ở họp tổ → Sửa quy định gây làm 2 lần → Chọn 1 việc nhỏ làm xong trong 30 ngày có số đo trước/sau |
+| **GĐ 3 · Nhân rộng & giữ nếp** | 7. Mở rộng từ kết quả thật · 8. Đưa thành nếp làm việc chuẩn | Lấy kết quả tổ thí điểm nhân sang các tổ khác → Cập nhật vào quy chế nội bộ để không phụ thuộc cá nhân |
 
-**Tám bước Kotter – cho toàn trường**, gom 3 giai đoạn: (1) Tạo tâm thế: tạo tính cấp bách, lập liên minh dẫn dắt, xây tầm nhìn và chiến lược. (2) Gắn kết và trao quyền: truyền thông tầm nhìn, tháo rào cản để trao quyền hành động, tạo thắng lợi ngắn hạn. (3) Triển khai và duy trì: củng cố thành quả để thay đổi tiếp, thể chế hóa thành nếp làm việc.
+**3. ADKAR và Kotter có nhất quyết phải đi kèm với nhau không?**
 
-| Dễ nhầm | ADKAR | Kotter |
+**KHÔNG bắt buộc!** Đây là hai công cụ **độc lập**, có thể tách riêng hoàn toàn tùy bài toán thực tế của nhà trường:
+
+| Tình huống tại trường | Nên dùng mô hình nào? | Giải thích ngắn gọn |
 |---|---|---|
-| Đối tượng | Một người | Cả tổ chức |
-| Câu hỏi | Người này nghẽn ở đâu? | Trường đang ở bước nào? |
-| Sản phẩm | Kế hoạch hỗ trợ cá nhân | Lộ trình có mốc, thắng lợi ngắn hạn |
+| Chỉ cần hỗ trợ 1–3 giáo viên hoặc 1 tổ chuyên môn đang ngại thao tác phần mềm | **Chỉ dùng ADKAR (độc lập)** | Gỡ đúng điểm nghẽn cá nhân, không cần lập lộ trình 8 bước rườm rà |
+| Triển khai một quy trình mới toàn trường (Học bạ số, eOffice, Kho học liệu chung, Tuyển sinh số...) | **Chỉ dùng Kotter (độc lập)** | Dẫn dắt đồng bộ toàn trường theo 3 giai đoạn và thắng lợi nhanh 30 ngày |
+| Đề án chuyển đổi số quy mô lớn kéo dài cả năm học | **Mới cần kết hợp cả hai** | Kotter vẽ lộ trình toàn trường; khi gặp giáo viên vướng thì lấy ADKAR hỗ trợ riêng |
 
-**RACI.** R (Responsible) – người trực tiếp làm, có thể nhiều người. A (Accountable) – người chịu trách nhiệm cuối, quyết định và trả lời về kết quả, **mỗi nhiệm vụ đúng một A**. C (Consulted) – được hỏi ý kiến trước khi làm. I (Informed) – được thông báo kết quả. Phản ví dụ: hai A, hoặc A là người không có thẩm quyền (ví dụ GV là A của ký học bạ cấp trường).
+**4. Ma trận RACI là gì? & Khung tổng quát lập RACI cho MỌI quy trình bất kỳ**
 
-**Văn hóa số – ba tầng:** giá trị (minh bạch, chia sẻ, kỷ luật số, nhân văn); quy tắc hành vi (giờ nhắn tin, ngôn ngữ, bảo mật dữ liệu, hình ảnh học sinh); không gian và biểu trưng (biểu mẫu thống nhất, thư mục chung, kênh chính thức).
+*Ma trận RACI là gì?* Là bảng phân công trách nhiệm gồm **Hàng = các bước/đầu việc** và **Cột = các chức danh/vai trò trong trường**, mỗi ô điền 1 trong 4 chữ cái:
+- **R (Responsible – Người trực tiếp làm):** Người thực hiện công việc đó (một việc có thể có nhiều R).
+- **A (Accountable – Người chịu trách nhiệm cuối cùng):** Người quyết định, ký duyệt và chịu trách nhiệm cuối cùng về kết quả. **Quy tắc bắt buộc: mỗi đầu việc chỉ có ĐÚNG 1 chữ A.**
+- **C (Consulted – Người được hỏi ý kiến):** Người góp ý chuyên môn *trước* khi chốt (trao đổi 2 chiều).
+- **I (Informed – Người được thông báo):** Người nhận kết quả *sau* khi xong (thông tin 1 chiều).
+
+*Nếu không làm RACI bán trú mà làm RACI cho việc khác (Học bạ số, Coi thi, Tuyển sinh, Quản lý thiết bị, Ngoại khóa...) thì làm theo **Khung tổng quát 4 bước** sau:*
+1. **Bước 1 – Chọn 1 quy trình cụ thể** đang dễ chồng chéo hoặc đùn đẩy (VD: *Tổ chức kiểm tra định kỳ*, *Ký số học bạ*, *Tuyển sinh đầu cấp*, *Mua sắm & quản lý thiết bị*, *Tổ chức ngoại khóa*).
+2. **Bước 2 – Liệt kê 5–7 đầu việc theo trình tự thời gian** (từ *Chuẩn bị → Thực hiện → Rà soát/Duyệt → Lưu trữ/Công bố*) làm các **Hàng**.
+3. **Bước 3 – Liệt kê 4–6 vai trò tham gia** (VD: *Hiệu trưởng, PHT, TTCM, GVCN/GVBM, Văn thư/Kế toán/Thiết bị/Y tế*) làm các **Cột** — ghi theo **chức danh**, không ghi tên cá nhân.
+4. **Bước 4 – Điền R, A, C, I và kiểm tra 3 quy tắc vàng:**
+   - Mỗi hàng có **đúng 1 chữ A** (nếu 2 chữ A → dễ đùn đẩy; nếu 0 chữ A → không ai chịu trách nhiệm).
+   - Mỗi hàng có **ít nhất 1 chữ R** (nếu thiếu R → việc bị treo).
+   - Chữ A phải thuộc người có **thẩm quyền ký/quyết định** theo quy chế nhà trường.
+
+*Ví dụ khung áp dụng đa quy trình (chỉ cần thay tên đầu việc tương ứng):*
+- **Học bạ số:** Khởi tạo danh sách (Văn thư R, PHT A) → Nhập nhận xét/điểm (GV R, TTCM C, PHT A) → Ký số ban hành (HT A/R, Văn thư R, PH I).
+- **Kiểm tra định kỳ / Coi thi:** Lập ma trận & ra đề (GV R, TTCM C, PHT A) → Phân công coi thi (PHT A/R, GV I) → Nhập điểm & đối soát (GV R, TTCM C, PHT A).
+- **Tuyển sinh đầu cấp:** Tiếp nhận hồ sơ trực tuyến (Văn thư/Tổ TS R, PHT A) → Đối chiếu hồ sơ (Tổ TS R, HT A) → Công bố kết quả (HT A, Văn thư R, PH I).
+
+**5. Quy tắc Văn hóa số là gì? & Khung tổng quát 5 thành phần (dùng độc lập)**
+
+*Quy tắc Văn hóa số là gì?* Là **bản thỏa thuận ngắn gọn 5–7 điều** do tập thể nhà trường thống nhất về cách ứng xử, nhắn tin, chia sẻ tài liệu và bảo mật trên môi trường số. Đây **không phải nội quy xử phạt**, mà là cam kết chung giúp mọi người giảm căng thẳng, tránh nhiễu tin nhắn và tôn trọng thời gian nghỉ ngơi. Văn hóa số gồm 3 tầng: giá trị cốt lõi (minh bạch, chia sẻ, kỷ luật, nhân văn) → quy tắc hành vi đo được → không gian/kênh làm việc thống nhất.
+
+*Khung tổng quát tự soạn 1 điều Quy tắc Văn hóa số chuẩn (áp dụng cho mọi kênh của trường):*
+> **[1. Tình huống / Kênh]** + **[2. Khung giờ áp dụng]** + **[3. Hành vi cụ thể nên làm]** + **[4. Ngoại lệ khẩn cấp]** + **[5. Người chịu trách nhiệm nhắc/duy trì]**
+
+- *Cách viết sai (khẩu hiệu chung chung):* "Mọi người nhắn tin văn minh, hạn chế làm phiền nhau."
+- *Cách viết đúng theo khung 5 thành phần:* "Tin công việc chỉ gửi trong **nhóm Zalo Công vụ** từ **07:00–20:00**; văn bản cần lưu phải kèm **liên kết thư mục chung**; việc **khẩn cấp ngoài giờ gọi điện trực tiếp** cho trực ban; **Phó Hiệu trưởng** rà soát cuối tuần."
 
 **HIỆU CHỈNH về TT 18/2026.** TT 18/2026/TT-BGDĐT là khung năng lực số GV, CBQL: 6 miền, 20 năng lực thành phần, 3 cấp độ. Văn bản **không quy định tỷ lệ** 15–20% / 60–70% / 10–15%. Tỷ lệ đó chỉ là minh họa khi ước lượng nguồn lực kèm cặp. Nhóm hỗ trợ lập theo kết quả tự đánh giá và nhu cầu của từng người, **không theo tuổi**, không công bố tên người theo nhóm, không dùng để xếp hạng.
 

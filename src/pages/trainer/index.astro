@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TrainerGate from '../../components/TrainerGate.astro';
+import { PEDAGOGICAL_SLIDES } from '../../lib/pedagogicalSlides';
 import { PPTX_SLIDES } from '../../lib/pptxSlides';
 import Icon from '../../components/DeckIcon.astro';
 import { u } from '../../lib/url';
@@ -15,7 +16,7 @@ const KIND: Record<string, string> = {
   survey: 'Khởi động',
   presentation: 'Trình bày',
 };
-const totalSlides = sessions.reduce((sum, s) => sum + (PPTX_SLIDES[s.data.id]?.length ?? 0), 0);
+const totalSlides = sessions.reduce((sum, s) => sum + (PEDAGOGICAL_SLIDES[s.data.id]?.length ?? 0), 0);
 
 // Giữ tham chiếu gốc trong kịch bản DOCX. Cổng giảng viên mở đúng trang của bản Final.
 const finalPages: Record<string, [string, number, number]> = {
@@ -30,42 +31,43 @@ const finalPages: Record<string, [string, number, number]> = {
 function slideLink(material: string, sessionId: string) {
   const range = finalPages[material];
   if (!range) return;
-  const [id, first, last] = range;
-  const deck = PPTX_SLIDES[id];
-  const index = deck.findIndex(s => s.page === first);
-  if (index < 0 || !deck.some(s => s.page === last)) throw new Error(`Sai trang trình chiếu cho ${material}`);
+  const [id] = range;
   return {
-    href: u(`/academy/slides/${id}#slide-${index + 1}`),
-    label: `Ngày 4, slide ${first}–${last}` + (id === sessionId ? '' : ' (xem trước Buổi 8)'),
+    href: u(`/academy/slides/${id}#slide-1`),
+    label: `${material}` + (id === sessionId ? '' : ' (xem trước Buổi 8)'),
   };
 }
 ---
 <BaseLayout title="Cổng Giảng viên đứng lớp" breadcrumb={[{ label: 'Cổng Giảng viên' }]}>
   <TrainerGate title="Đăng nhập Cổng Giảng viên đứng lớp">
     <div class="no-print">
-      <h1>Trình chiếu bài giảng</h1>
-      <p class="lead">4 ngày học · {sessions.length} buổi · {totalSlides} slide</p>
+      <h1>Trình chiếu bài giảng (Mạch Khái niệm → Ví dụ → Ý nghĩa)</h1>
+      <p class="lead">4 ngày học · {sessions.length} buổi · {totalSlides} Web Slide sư phạm (viết lại dễ hiểu cho GV/CBQL) + 4 tệp PowerPoint tham khảo</p>
       <div class="day-library">
         {[1,2,3,4].map(day => {
           const pair = sessions.filter(s => s.data.day === day);
-          const count = pair.reduce((n,s) => n + PPTX_SLIDES[s.data.id].length, 0);
+          const pptxCount = pair.reduce((n,s) => n + (PPTX_SLIDES[s.data.id]?.length ?? 0), 0);
           return (
             <section class="day-group">
               <div class="day-heading">
                 <h2>Ngày {day}</h2>
-                <a href={u(`/slides/ngay-${day}.pptx`)} download aria-label={`Tải PowerPoint ngày ${day}, ${count} slide`}><Icon name="download"/> PPTX · {count} slide</a>
+                <a href={u(`/slides/ngay-${day}.pptx`)} download aria-label={`Tải PowerPoint tham khảo ngày ${day}, ${pptxCount} slide`}><Icon name="download"/> Tải PPTX tham khảo ({pptxCount} slide)</a>
               </div>
               {pair.map(({data:s}) => {
-                const deck = PPTX_SLIDES[s.id];
+                const deck = PEDAGOGICAL_SLIDES[s.id] ?? [];
                 const url = u(`/academy/slides/${s.id}`);
                 return (
                   <article class="library-entry">
-                    <a href={url} tabindex="-1" aria-hidden="true"><img src={u(`/slides/day-${day}/${deck[0].page}-sm.webp`)} alt="" width="448" height="252"/></a>
+                    <a href={url} style="display:flex; flex-direction:column; justify-content:center; padding:.9rem 1rem; border-radius:10px; background:linear-gradient(135deg,#0b1f3a,#0f766e); color:#fff; text-decoration:none; min-height:110px">
+                      <span style="font-size:.72rem; font-weight:800; color:#fbbf24; letter-spacing:.06em">BUỔI {s.order} · {deck.length} SLIDE MỚI</span>
+                      <strong style="font-size:.92rem; margin-top:.3rem; line-height:1.35">{deck[0]?.title ?? s.title}</strong>
+                      <span style="font-size:.75rem; color:rgba(255,255,255,.8); margin-top:.35rem">1. Khái niệm → 2. Ví dụ → 3. Ý nghĩa</span>
+                    </a>
                     <div>
-                      <small>Buổi {s.order} · {s.timeRange} · {deck.length} slide</small>
+                      <small>Buổi {s.order} · {s.timeRange} · {deck.length} slide sư phạm</small>
                       <h3><a href={url}>{s.title}</a></h3>
                       <div class="toolbar">
-                        <a class="btn small" href={url}><Icon name="play"/> Trình chiếu</a>
+                        <a class="btn small" href={url}><Icon name="play"/> Trình chiếu 16:9</a>
                         <a href={`#agenda-${s.id}`}>Tiến trình</a>
                       </div>
                     </div>

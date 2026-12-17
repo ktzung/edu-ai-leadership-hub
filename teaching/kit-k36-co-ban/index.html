@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="HS lớp 11 thuộc công thức (t²)' = 2t nhưng không giải thích được đạo hàm đo cái gì. Kit cho HS tính tốc độ trung bình của viên bi s(t) = t² trên các khoảng ngày càng hẹp, thấy dãy số tiến về 2 và cát tuyến xoay thành tiếp tuyến."><title>Đạo hàm là tốc độ tức thời – từ bảng tốc độ trung bình đến tiếp tuyến của s(t) = t² · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><span aria-current="page">Đạo hàm là tốc độ tức thời – từ bảng tốc độ trung bình đến tiếp tuyến của s(t) = t²</span></li></ol></nav><article class="lesson" data-lesson-id="kit-k36-co-ban"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">THPT</span><span class="badge muted">Cơ bản</span><span class="badge muted">45 phút</span><span class="badge muted">K36</span></p><h1>Đạo hàm là tốc độ tức thời – từ bảng tốc độ trung bình đến tiếp tuyến của s(t) = t²</h1><p class="lead">HS lớp 11 thuộc công thức (t²)&#39; = 2t nhưng không giải thích được đạo hàm đo cái gì. Kit cho HS tính tốc độ trung bình của viên bi s(t) = t² trên các khoảng ngày càng hẹp, thấy dãy số tiến về 2 và cát tuyến xoay thành tiếp tuyến.</p><dl class="kv"><dt>Dành cho</dt><dd>Giáo viên, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b6/">Buổi 6: AI sư phạm, khảo thí, dashboard và AI Skills</a></dd><dt>Cần có trước</dt><dd>HS đã học giới hạn của hàm số ở mức giới thiệu, biết dùng máy tính cầm tay</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>HS tính đúng tốc độ trung bình của s(t) = t² trên ít nhất 5 khoảng [1; 1 + h]</li><li>HS giải thích bằng bảng và hình vì sao tốc độ tức thời tại t = 1 là 2 m/s</li><li>HS viết được phương trình tiếp tuyến s = 2t − 1 và nêu hệ số góc chính là s&#39;(1)</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L13/">L13 Teaching Lab</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-k36-cb">p-k36-cb</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Lớp 11A <strong>Trường Minh Họa</strong> (giả lập), 42 HS, vừa học công thức đạo hàm. GV C hỏi: “Viên bi lăn theo s(t) = t² mét. Tại đúng t = 1 giây bi chạy nhanh bao nhiêu?”. Kết quả (dữ liệu giả lập): 17 em trả lời 1 m/s (lấy s(1)/1), 9 em trả lời 3 m/s (lấy quãng đường giây thứ hai), 11 em viết 2 m/s nhưng chỉ nói “vì (t²)’ = 2t”, 5 em bỏ trống.</p>
+<p>Nếu chỉ luyện công thức, HS tính đạo hàm nhanh nhưng không biết dùng cho bài tốc độ, tiếp tuyến, tối ưu, và sang Vật lý lại nhầm vận tốc trung bình với tức thời.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Tốc độ trung bình</strong> trên [t₀; t₀ + h] là quãng đường chia thời gian: [s(t₀ + h) − s(t₀)] : h. <strong>Tốc độ tức thời</strong> tại t₀ là giá trị mà tốc độ trung bình tiến tới khi khoảng thời gian h nhỏ dần về 0. Giá trị đó là <strong>đạo hàm</strong> s’(t₀).</p>
+<p>Ẩn dụ: camera bắn tốc độ đo xe đi qua hai vạch rất gần nhau. Hai vạch càng gần, con số càng sát “tốc độ lúc đó”.</p>
+<p>Mô hình và giả thiết: viên bi lăn trên máng nghiêng, s(t) = t² (m), t tính bằng giây, 0 ≤ t ≤ 3; bỏ qua ma sát. Đây là mô hình để học, không mô tả mọi chuyển động thật.</p>
+<p>Ví dụ đúng: trên [1; 1,01], tốc độ TB = (1,0201 − 1) : 0,01 = 2,01 m/s. Phản ví dụ: s(1) : 1 = 1 m/s là tốc độ trung bình trên [0; 1], không phải tốc độ tại t = 1.</p>
+<table>
+<thead>
+<tr>
+<th>Dễ nhầm</th>
+<th>Phân biệt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>s(t) và s’(t)</td>
+<td>Quãng đường đã đi và tốc độ tại thời điểm</td>
+</tr>
+<tr>
+<td>Tốc độ TB và tức thời</td>
+<td>Trên một khoảng và tại một thời điểm</td>
+</tr>
+<tr>
+<td>Cát tuyến và tiếp tuyến</td>
+<td>Qua hai điểm của đồ thị và “chạm” tại một điểm</td>
+</tr>
+<tr>
+<td>Thay h = 0</td>
+<td>Thương sai phân thành 0/0; phải rút gọn trước: (2h + h²) : h = 2 + h</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Yêu cầu cần đạt</strong> bài hướng tới (diễn đạt của nhóm biên soạn): nhận biết đạo hàm qua bài toán tốc độ tức thời và ý nghĩa hình học của đạo hàm. GV đối chiếu nguyên văn yêu cầu cần đạt môn Toán lớp 11 trong Chương trình GDPT 2018 (TT 32/2018/TT-BGDĐT, sửa đổi bởi TT 17/2025/TT-BGDĐT); bài không gán mã.</p>
+<p>Khung 4C: <strong>Context</strong> – viên bi lăn trên máng, có bảng quãng đường; <strong>Challenge</strong> – “Tại đúng t = 1 s bi chạy nhanh bao nhiêu?”; <strong>Concept</strong> – bảng tốc độ TB với h nhỏ dần từ hai phía, cát tuyến xoay thành tiếp tuyến; <strong>Conclusion</strong> – v(1) = s’(1) = 2 m/s = hệ số góc tiếp tuyến.</p>
+<h3 id="dành-cho-cbql-không-chuyên-môn-môn-này">Dành cho CBQL không chuyên môn môn này</h3>
+<p>Bản chất: đạo hàm trả lời câu hỏi “thay đổi nhanh đến mức nào ngay lúc này”. Dấu hiệu GV làm đúng: HS tự lập bảng, tự thấy dãy 3; 2,5; 2,1; 2,01 tiến về 2 trước khi GV nói công thức; HS chỉ được tiếp tuyến trên hình. Dấu hiệu chưa đúng: GV đọc công thức rồi cho làm 20 bài tương tự; HS không nói được đơn vị m/s.</p>
+<p>Ba câu hỏi trao đổi với GV:</p>
+<ol>
+<li>“Em nào lúc đầu trả lời 1 m/s, cuối giờ em giải thích thế nào?”</li>
+<li>“Vì sao không thay h = 0 ngay?”</li>
+<li>“Tiết sau dùng ý tưởng này cho bài toán nào?”</li>
+</ol>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát: đường nét đứt (cát tuyến PQ) và đường nét liền (tiếp tuyến tại P) khác nhau thế nào? Nếu Q trượt dần về P, cát tuyến xoay về đâu?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="k36cb-fig1-t k36cb-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="k36cb-fig1-t">Đồ thị s = t², cát tuyến PQ và tiếp tuyến tại P(1; 1)</title>
+  <desc id="k36cb-fig1-d">Trục ngang t từ 0 đến 3 giây, trục đứng s từ 0 đến 9 mét. Đường cong s = t² đi qua (0; 0), (1; 1), (2; 4), (3; 9). Cát tuyến nét đứt qua P(1; 1) và Q(2; 4) có hệ số góc 3. Tiếp tuyến nét liền đậm tại P là s = 2t − 1, hệ số góc 2, cắt trục t tại 0,5.</desc>
+  <style>.k36a{font:13px system-ui,sans-serif;fill:#10233f}.k36b{font:700 14px system-ui,sans-serif;fill:#10233f}</style>
+  <line x1="60" y1="260" x2="650" y2="260" stroke="#10233f" stroke-width="2"/><line x1="60" y1="260" x2="60" y2="20" stroke="#10233f" stroke-width="2"/>
+  <text x="655" y="264" class="k36b">t (s)</text><text x="40" y="18" class="k36b">s (m)</text>
+  <g class="k36a"><text x="56" y="278">0</text><text x="236" y="278">1</text><text x="416" y="278">2</text><text x="596" y="278">3</text><text x="44" y="239">1</text><text x="44" y="164">4</text><text x="44" y="39">9</text></g>
+  <g stroke="#999" stroke-dasharray="3 4"><line x1="240" y1="235" x2="240" y2="260"/><line x1="60" y1="235" x2="240" y2="235"/><line x1="420" y1="160" x2="420" y2="260"/><line x1="60" y1="160" x2="420" y2="160"/><line x1="600" y1="35" x2="600" y2="260"/><line x1="60" y1="35" x2="600" y2="35"/></g>
+  <path d="M60 260 Q330 260 600 35" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+  <line x1="180" y1="260" x2="510" y2="122.5" stroke="#a33" stroke-width="2" stroke-dasharray="8 5"/>
+  <line x1="150" y1="260" x2="510" y2="160" stroke="#10233f" stroke-width="3.5"/>
+  <circle cx="240" cy="235" r="6" fill="#10233f"/><circle cx="420" cy="160" r="6" fill="#fff" stroke="#a33" stroke-width="2"/>
+  <text x="246" y="228" class="k36b">P(1; 1)</text><text x="428" y="152" class="k36b">Q(2; 4)</text><text x="470" y="80" class="k36b">s = t²</text>
+  <text x="515" y="118" class="k36a">cát tuyến PQ (nét đứt): hệ số góc 3</text>
+  <text x="515" y="168" class="k36a">tiếp tuyến tại P (nét liền):</text><text x="515" y="184" class="k36a">s = 2t − 1, hệ số góc 2</text>
+</svg>
+<figcaption>Hình 1. s = t² với cát tuyến PQ (tốc độ TB trên [1; 2] = 3 m/s) và tiếp tuyến tại P (tốc độ tức thời 2 m/s); minh họa nguyên bản, tọa độ đúng tỉ lệ.</figcaption>
+</figure>
+<p>Hai đường phân biệt bằng kiểu nét, không chỉ màu. Thử kiểm: tiếp tuyến đi qua (0,5; 0) và (1; 1), nên hệ số góc = (1 − 0) : (1 − 0,5) = 2.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí, truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: máy tính cầm tay, giấy kẻ ô</td>
+<td>Lập bảng, vẽ parabol theo bảng giá trị</td>
+<td>Thấp, không mạng</td>
+<td>Vẽ tay kém chính xác</td>
+<td><strong>Mặc định</strong></td>
+</tr>
+<tr>
+<td>AI chat (cho GV)</td>
+<td>Prompt <code>p-k36-cb</code> gợi ý bối cảnh, câu hỏi phân hóa</td>
+<td>Kiểm tra trang chính thức</td>
+<td>Có thể tính sai số thập phân</td>
+<td>Cần thêm bối cảnh</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Sinh nhiều bảng cho các hàm khác nhau</td>
+<td>Cần môi trường được phép</td>
+<td>Phải tính kiểm từng ô</td>
+<td>Tổ làm ngân hàng phiếu</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có: Lab L13 phần Đồ thị</td>
+<td>Vẽ đường thẳng y = ax + b: a = 3, b = −2 (cát tuyến), a = 2, b = −1 (tiếp tuyến)</td>
+<td>Trình duyệt, không mạng</td>
+<td>Lab chỉ vẽ hàm bậc nhất, không vẽ parabol</td>
+<td>So hai đường thẳng trên máy chiếu</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Bước 1. Chuẩn bị.</strong> Phiếu (mục 6), giấy kẻ ô, máy tính cầm tay. Có thể làm máng nghiêng bằng thước nhựa và viên bi để tạo bối cảnh (chỉ minh họa, không đo số liệu). Lỗi thường gặp: dùng số liệu đo thật rồi so với t², số không khớp vì ma sát. Sửa: nói rõ đây là mô hình.</p>
+<p><strong>Bước 2. Mở Lab L13, phần Đồ thị hàm số bậc nhất.</strong> Nhập a = 3, b = −2: đường qua (1; 1) và (2; 4). Nhập a = 2, b = −1: lab báo cắt trục hoành tại (0,5; 0). Hai đường này là cát tuyến và tiếp tuyến của Hình 1. Bấm <strong>Làm lại phần đồ thị</strong> trước giờ dạy. (Chưa chụp màn hình trên lớp thật; nếu giao diện khác, tìm ô nhập hệ số a, b.)</p>
+<p><strong>Bước 3. Prompt <code>p-k36-cb</code> (tùy chọn).</strong> Điền hàm, điểm t₀, danh sách h. Tự tính lại mọi số trong đầu ra AI bằng máy tính cầm tay.</p>
+<p><strong>Bước 4. Dạy 45 phút.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>4C</th>
+<th>GV làm</th>
+<th>HS làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Context</td>
+<td>Thả bi trên máng; cho bảng s(t) tại t = 0; 1; 2; 3</td>
+<td>Đọc s = 0; 1; 4; 9</td>
+</tr>
+<tr>
+<td>5–9</td>
+<td>Challenge</td>
+<td>“Tại đúng t = 1 s, bi chạy nhanh bao nhiêu?”</td>
+<td>Ghi dự đoán, không xóa</td>
+</tr>
+<tr>
+<td>9–22</td>
+<td>Concept</td>
+<td>Giao bảng h = 1; 0,5; 0,1; 0,01; 0,001 và h âm</td>
+<td>Tính theo cặp, nêu xu hướng</td>
+</tr>
+<tr>
+<td>22–30</td>
+<td>Concept</td>
+<td>Chiếu Hình 1 và Lab L13; hỏi “Q về gần P thì sao?”</td>
+<td>Mô tả cát tuyến xoay</td>
+</tr>
+<tr>
+<td>30–38</td>
+<td>Concept</td>
+<td>Rút gọn (2h + h²) : h = 2 + h cùng lớp</td>
+<td>Giải thích vì sao không thay h = 0 ngay</td>
+</tr>
+<tr>
+<td>38–45</td>
+<td>Conclusion</td>
+<td>Chốt v(1) = s’(1) = 2 m/s; giao v(2), v(3)</td>
+<td>Phiếu ra cửa</td>
+</tr>
+</tbody>
+</table>
+<p>Lỗi khi dạy: GV nói “đạo hàm là 2t” ngay ở phút 9. Sửa: để HS tự thấy 2 từ bảng.</p>
+<p><strong>Bước 5. Storyboard video 60 giây</strong> (hoạt hình đồ thị, không quay HS): (1) bi lăn, bảng s = 0; 1; 4; 9 – “Bi lăn nhanh dần.”; (2) cát tuyến P–Q(2; 4) – “Tốc độ TB trên [1; 2] là 3 m/s.”; (3) Q trượt về t = 1,5 rồi 1,1 – “2,5… 2,1…”; (4) cát tuyến trùng tiếp tuyến – “Tiến về 2 m/s.”; (5) chữ s’(1) = 2 – “Đạo hàm là tốc độ ngay lúc đó.”</p>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>GV tự điền phiếu, so đáp án mục 7, rồi nhập hai đường thẳng vào Lab L13 và đối chiếu với Hình 1.</p>
+<p><strong>Phiếu học tập – Tốc độ của viên bi</strong> (bản in A4, dùng được khi không có màn hình). Mô hình: s(t) = t² (m).</p>
+<p>Bài 1. Điền bảng:</p>
+<table>
+<thead>
+<tr>
+<th>h</th>
+<th>1 + h</th>
+<th>s(1 + h)</th>
+<th>Tốc độ TB = [s(1 + h) − 1] : h</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>0,5</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>0,1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>0,01</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>0,001</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>−0,1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>−0,01</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Bài 2. Dãy tốc độ TB tiến về số nào? Viết một câu giải thích.
+Bài 3. Rút gọn [(1 + h)² − 1] : h với h ≠ 0. Vì sao không thay h = 0 ngay từ đầu?
+Bài 4. Vẽ s = t² trên giấy kẻ ô (0 ≤ t ≤ 3), vẽ cát tuyến qua P(1; 1), Q(2; 4) và tiếp tuyến tại P. Viết phương trình tiếp tuyến.
+Bài 5. Tính tốc độ tức thời tại t = 2 s và t = 3 s.
+Phiếu ra cửa: “Đạo hàm s’(1) = 2 nghĩa là …”</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<table>
+<thead>
+<tr>
+<th>h</th>
+<th>s(1 + h)</th>
+<th>Tốc độ TB (m/s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>0,5</td>
+<td>2,25</td>
+<td>2,5</td>
+</tr>
+<tr>
+<td>0,1</td>
+<td>1,21</td>
+<td>2,1</td>
+</tr>
+<tr>
+<td>0,01</td>
+<td>1,0201</td>
+<td>2,01</td>
+</tr>
+<tr>
+<td>0,001</td>
+<td>1,002001</td>
+<td>2,001</td>
+</tr>
+<tr>
+<td>−0,1</td>
+<td>0,81</td>
+<td>1,9</td>
+</tr>
+<tr>
+<td>−0,01</td>
+<td>0,9801</td>
+<td>1,99</td>
+</tr>
+</tbody>
+</table>
+<p>Bài 2: tiến về 2 từ cả hai phía. Bài 3: [(1 + h)² − 1] : h = (2h + h²) : h = 2 + h; thay h = 0 trước khi rút gọn được 0/0, không có nghĩa. Bài 4: s = 2t − 1. Bài 5: v(2) = 4 m/s, v(3) = 6 m/s.</p>
+<p>Lỗi thường gặp: ghi s(1 + h) vào cột tốc độ; quên trừ s(1) = 1; với h âm ra số âm vì chia sai dấu; vẽ tiếp tuyến “cắt ngang” đồ thị tại hai điểm; nói “tốc độ là 2” không có đơn vị.</p>
+<p>Checklist GV:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Mọi số trên phiếu và đáp án đã tính lại bằng máy tính cầm tay.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Hình dùng đúng tỉ lệ; tiếp tuyến qua (0,5; 0) và (1; 1).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Ghi rõ giả thiết mô hình s(t) = t², 0 ≤ t ≤ 3.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Cát tuyến và tiếp tuyến phân biệt bằng kiểu nét khi in đen trắng.</li>
+</ul>
+<p>Ca kiểm thử: Lab L13 với a = 2, b = −1 → cắt trục hoành tại (0,5; 0); a = 3, b = −2 → qua (1; 1) và (2; 4).</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Biến thể: thể tích nước trong bể V(t) = 3t² (lít), hỏi tốc độ chảy vào lúc t = 2 phút (đáp án 12 lít/phút). Lớp mạnh: so sánh tốc độ TB trên [1; 1 + h] với h &gt; 0 và h &lt; 0 cho s(t) = t³ (tiến về 3).</p>
+<p>Không máy chiếu: bỏ Lab, GV vẽ Hình 1 trên bảng bằng lưới; mọi bài làm trên bản in. HS cần hỗ trợ: phát bảng đã điền sẵn cột 1 + h và s(1 + h), em chỉ tính cột cuối.</p>
+<p>Đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026; bài không nêu thang điểm. AI không chấm phiếu. Trích dẫn chưa qua người duyệt pháp lý.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 30 phút TTCM tập huấn tổ Toán:</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Chiếu kết quả giả lập mục 1</td>
+<td>“17 em trả lời 1 m/s đã tính gì?”</td>
+</tr>
+<tr>
+<td>5–15</td>
+<td>GV tự điền bảng, rút gọn 2 + h</td>
+<td>“Vì sao cần cả h âm?”</td>
+</tr>
+<tr>
+<td>15–22</td>
+<td>Lab L13 hai đường thẳng, so Hình 1</td>
+<td>“Hệ số góc tiếp tuyến bằng gì?”</td>
+</tr>
+<tr>
+<td>22–28</td>
+<td>Mỗi GV soạn một bối cảnh mới (bể nước, nhiệt độ), đổi chéo kiểm số</td>
+<td>“Đơn vị tốc độ là gì?”</td>
+</tr>
+<tr>
+<td>28–30</td>
+<td>Thống nhất tiêu chí dự giờ</td>
+<td>“Quan sát HS nói gì, không đếm gì?”</td>
+</tr>
+</tbody>
+</table>
+<p>Bản 15 phút: phút 0–15. Bản 45 phút: thêm 15 phút thử prompt <code>p-k36-cb</code> và tìm số AI tính sai. Đồng đẳng: dự giờ chéo, ghi câu HS giải thích “tiến về 2”. Hỗ trợ 1:1: GV chưa dùng lab chỉ cần giấy kẻ ô.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>GV tự đánh giá theo rubric (mức 0–3), làm 2 câu hỏi có phản hồi. Minh chứng: <strong>P5</strong> – prompt <code>p-k36-cb</code> đã điền, ghi chú số GV tính lại; <strong>P7</strong> – ảnh phiếu bảng tốc độ và phiếu ra cửa đã che tên. Tiếp theo: dùng đạo hàm để tìm thời điểm tốc độ đạt một giá trị cho trước.</p>
+<section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="0"><legend>Câu 1. Với s(t) = t² (m), tốc độ trung bình trên đoạn [1; 1,1] là</legend><label class="opt"><input type="radio" name="q-kit-k36-co-ban-0" value="0"> <span>2,1 m/s</span></label><label class="opt"><input type="radio" name="q-kit-k36-co-ban-0" value="1"> <span>1,21 m/s</span></label><label class="opt"><input type="radio" name="q-kit-k36-co-ban-0" value="2"> <span>2 m/s</span></label><div class="feedback" aria-live="polite" hidden></div><template>(1,21 − 1) : 0,1 = 2,1. Số 1,21 là quãng đường s(1,1), không phải tốc độ.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Tốc độ tức thời tại t = 2 s là</legend><label class="opt"><input type="radio" name="q-kit-k36-co-ban-1" value="0"> <span>2 m/s, vì s(2)/2 = 2</span></label><label class="opt"><input type="radio" name="q-kit-k36-co-ban-1" value="1"> <span>4 m/s, vì s&#39;(t) = 2t</span></label><label class="opt"><input type="radio" name="q-kit-k36-co-ban-1" value="2"> <span>3 m/s</span></label><div class="feedback" aria-live="polite" hidden></div><template>s(2)/2 là tốc độ trung bình trên [0; 2]. Tốc độ tức thời là s&#39;(2) = 4.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Hiểu tốc độ tức thời</th><td><label class="opt"><input type="radio" name="r-kit-k36-co-ban-0" value="0" data-ri="0"> <span>Lấy s(1)/1 = 1 làm tốc độ tại t = 1</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k36-co-ban-0" value="1" data-ri="0"> <span>Tính đúng bảng nhưng không nêu được xu hướng</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k36-co-ban-0" value="2" data-ri="0"> <span>Nêu dãy tiến về 2 từ hai phía và kết luận v(1) = 2 m/s</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k36-co-ban-0" value="3" data-ri="0"> <span>Như mức 2, rút gọn được (2 + h) và giải thích vì sao không thay h = 0 ngay</span></label></td></tr><tr><th scope="row">Liên hệ hình học</th><td><label class="opt"><input type="radio" name="r-kit-k36-co-ban-1" value="0" data-ri="1"> <span>Không vẽ hoặc vẽ đường cắt đồ thị bất kỳ</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k36-co-ban-1" value="1" data-ri="1"> <span>Vẽ cát tuyến đúng nhưng không nối với bảng</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k36-co-ban-1" value="2" data-ri="1"> <span>Giải thích cát tuyến xoay thành tiếp tuyến khi h nhỏ dần</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k36-co-ban-1" value="3" data-ri="1"> <span>Như mức 2, viết đúng s = 2t − 1 và kiểm bằng điểm (1; 1)</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-kit-k36-co-ban">Ghi chú riêng cho bài này</label><textarea id="notes-kit-k36-co-ban" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt32-2018"><strong>32/2018/TT-BGDĐT</strong></a> – Chương trình giáo dục phổ thông<br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 17/2025/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt17-2025"><strong>17/2025/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số nội dung trong Chương trình giáo dục phổ thông ban hành kèm theo TT 32/2018/TT-BGDĐT<br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt22-2021"><strong>22/2021/TT-BGDĐT</strong></a> – Quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông · <em>Đánh giá học sinh THPT – đọc cùng TT 89/2026</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 89/2026/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt89-2026"><strong>89/2026/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số điều của Quy định đánh giá học sinh tiểu học (TT 27/2020) và Quy định đánh giá học sinh THCS, THPT (TT 22/2021)<br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

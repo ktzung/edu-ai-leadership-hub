@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Học sinh lớp 4–5 thực hiện dự án ba tuần trong phạm vi lớp học. Các em đếm rác nhựa bằng bảng gạch vạch cạnh thùng rác (không lục rác), chọn hành động nhóm, đo lại, vẽ biểu đồ cột, đọc số liệu trung thực và viết phiếu phản tư có bằng chứng. AI chỉ giúp GV soạn phiếu; số liệu do lớp tự đếm."><title>Dự án xanh &quot;Lớp em bớt rác nhựa&quot; – đo trước, hành động, đo lại và phiếu phản tư · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><span aria-current="page">Dự án xanh &quot;Lớp em bớt rác nhựa&quot; – đo trước, hành động, đo lại và phiếu phản tư</span></li></ol></nav><article class="lesson" data-lesson-id="kit-k18-nang-cao"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Tiểu học</span><span class="badge muted">Nâng cao</span><span class="badge muted">105 phút</span><span class="badge muted">K18</span></p><h1>Dự án xanh &quot;Lớp em bớt rác nhựa&quot; – đo trước, hành động, đo lại và phiếu phản tư</h1><p class="lead">Học sinh lớp 4–5 thực hiện dự án ba tuần trong phạm vi lớp học. Các em đếm rác nhựa bằng bảng gạch vạch cạnh thùng rác (không lục rác), chọn hành động nhóm, đo lại, vẽ biểu đồ cột, đọc số liệu trung thực và viết phiếu phản tư có bằng chứng. AI chỉ giúp GV soạn phiếu; số liệu do lớp tự đếm.</p><dl class="kv"><dt>Dành cho</dt><dd>Giáo viên, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b6/">Buổi 6: AI sư phạm, khảo thí, dashboard và AI Skills</a></dd><dt>Cần có trước</dt><dd>Học sinh biết lập bảng đếm bằng gạch vạch và đọc biểu đồ cột đơn giản; Lớp có thùng rác riêng và bảng đếm dán cạnh thùng; GV đã thống nhất với nhân viên vệ sinh của trường</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Học sinh ghi số liệu rác nhựa của lớp trong 5 ngày trước và 5 ngày sau hành động, tổng hợp đúng và vẽ biểu đồ cột hai tuần</li><li>Mỗi nhóm chọn một hành động trong phạm vi lớp, viết kế hoạch có phân công và thực hiện trong một tuần</li><li>Học sinh viết phiếu phản tư cá nhân có ít nhất một bằng chứng (con số hoặc việc cụ thể) và một hành động tiếp theo của bản thân</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-k18-nc">p-k18-nc</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Lớp 5A của <strong>Trường Minh Họa</strong> (trường giả lập) có thùng rác riêng; sau giờ ăn sáng, thùng thường đầy túi nilon, cốc nhựa và ống hút. Năm học trước, lớp đã làm “tuần lễ xanh”: vẽ tranh cổ động, hô khẩu hiệu, nhặt rác sân trường một buổi. Khi GV hỏi “lớp mình có bớt rác nhựa không?”, không ai trả lời được vì không có số liệu. Phiếu cảm nghĩ cuối tuần (dữ liệu giả lập) có 29/33 phiếu chỉ ghi “em thấy rất vui” hoặc “em sẽ bảo vệ môi trường”.</p>
+<p>Hệ quả khi dự án xanh không đo trước – đo sau:</p>
+<ul>
+<li>HS không biết hành động của mình có tác dụng hay không, nên động lực tắt sau một tuần.</li>
+<li>Khi có số liệu, các em dễ “làm đẹp” số liệu hoặc bỏ dòng không giảm.</li>
+<li>Phản tư chung chung không giúp HS hiểu bản thân; có khi thành chỗ trách bạn.</li>
+<li>Nếu cho HS lục thùng rác để đếm, nguy cơ đứt tay, mất vệ sinh.</li>
+</ul>
+<p>Bài này tổ chức <strong>dự án ba tuần trong phạm vi lớp</strong>: đếm bằng bảng gạch vạch cạnh thùng (không chạm rác), chọn hành động lớp tự làm được, đo lại, đọc số liệu trung thực, rồi viết <strong>phiếu phản tư có bằng chứng</strong>. Mọi tên và số liệu là hư cấu.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p>Một <strong>dự án</strong> là chuỗi việc có câu hỏi rõ, có kế hoạch, có sản phẩm và có lúc nhìn lại. Dự án xanh tốt không đo bằng số khẩu hiệu mà bằng <strong>thay đổi đo được</strong> trong phạm vi các em kiểm soát. <strong>Phản tư</strong> là nhìn lại mình đã làm gì, vì sao, học được gì, lần sau làm khác ra sao, dựa trên bằng chứng.</p>
+<p>Ẩn dụ đời thường: bác sĩ đo nhiệt độ trước khi cho thuốc và đo lại sau đó; nếu không đo, không biết thuốc có tác dụng. Lớp đếm rác tuần 1 là “đo nhiệt độ”, tuần 2 là “uống thuốc”, tuần 3 là “đo lại”.</p>
+<p>Chu trình dự án của bài: <strong>Hỏi → Đo trước → Chọn hành động → Làm → Đo lại → Trình bày → Phản tư</strong>.</p>
+<p><strong>Khung 4C:</strong></p>
+<ul>
+<li><strong>Context</strong>: thùng rác lớp 5A đầy túi nilon và cốc nhựa sau giờ ăn sáng.</li>
+<li><strong>Challenge</strong>: “Trong hai tuần, lớp mình có giảm được một nửa số vật nhựa bỏ vào thùng không?”</li>
+<li><strong>Concept</strong>: số liệu trước – sau, bảng đếm, biểu đồ cột, hành động trong phạm vi lớp, phản tư có bằng chứng.</li>
+<li><strong>Conclusion</strong>: lớp trình bày biểu đồ thật, nói rõ đạt hay chưa đạt, đề xuất việc cần người lớn hỗ trợ; mỗi em viết phiếu phản tư.</li>
+</ul>
+<p><strong>Yêu cầu cần đạt</strong> bài hướng tới (nhóm biên soạn diễn đạt lại): HS tham gia hoạt động bảo vệ môi trường ở trường lớp, biết lập và thực hiện kế hoạch hoạt động nhóm, đánh giá được kết quả và rút kinh nghiệm cho bản thân. GV đối chiếu nguyên văn tại Chương trình Hoạt động trải nghiệm cấp tiểu học (Chương trình GDPT 2018 – TT 32/2018, sửa đổi bởi TT 17/2025), phần hoạt động hướng đến tự nhiên và kỹ năng tự đánh giá của lớp 4 hoặc 5; bài không ghi mã yêu cầu.</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa trong bài</th>
+<th>Dễ nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đo trước (mốc ban đầu)</td>
+<td>Số liệu tuần 1, khi chưa hành động</td>
+<td>Đoán “chắc nhiều lắm”</td>
+</tr>
+<tr>
+<td>Hành động trong phạm vi lớp</td>
+<td>Việc HS tự làm được: mang bình nước, túi vải</td>
+<td>Cấm hàng quán, đổi quy định trường</td>
+</tr>
+<tr>
+<td>Trung thực số liệu</td>
+<td>Giữ cả dòng không giảm</td>
+<td>Bỏ dòng xấu cho biểu đồ đẹp</td>
+</tr>
+<tr>
+<td>Phản tư</td>
+<td>Nhìn lại có bằng chứng và hành động tiếp</td>
+<td>Cảm nghĩ “rất vui”</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ đúng: “Ống hút giảm từ 10 xuống 3 vì nhóm 3 nhắc cả lớp uống thẳng từ hộp sữa.” Phản ví dụ: “Lớp đã hết rác nhựa” khi biểu đồ vẫn còn 24 vật, hoặc xóa cột hộp xốp vì không giảm.</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Hình 1 là số liệu giả lập của lớp 5A. Ở tiết 3, GV che cột tuần 3, cho HS đọc tuần 1 trước, rồi mở ra. Câu hỏi quan sát: “Loại nào giảm nhiều nhất? Loại nào không đổi? Tổng giảm bao nhiêu? Lớp có đạt mục tiêu ‘giảm một nửa’ không?”</p>
+<figure class="visual">
+<svg viewBox="0 0 720 290" role="img" aria-labelledby="k18nc-fig1-t k18nc-fig1-d" xmlns="http://www.w3.org/2000/svg">
+<title id="k18nc-fig1-t">Biểu đồ cột số vật nhựa trong thùng rác lớp 5A, tuần 1 và tuần 3</title>
+<desc id="k18nc-fig1-d">Biểu đồ cột ghép, trục đứng từ 0 đến 20 vật. Túi nilon: tuần 1 là 18, tuần 3 là 9. Chai và cốc nhựa: 14 và 8. Ống hút nhựa: 10 và 3. Hộp xốp: 4 và 4, không đổi. Cột tuần 1 tô đặc, cột tuần 3 tô sọc. Tổng tuần 1 là 46, tuần 3 là 24. Dữ liệu giả lập.</desc>
+<style>.t{font:13px system-ui,sans-serif;fill:#10233f}.b{font:700 13px system-ui,sans-serif;fill:#10233f}.a{stroke:#10233f;stroke-width:1.5}.g{stroke:#c9d1dc;stroke-width:1}.d{fill:#1f3a5f}.s{fill:url(#k18nc-st);stroke:#0f766e;stroke-width:1.5}</style>
+<defs><pattern id="k18nc-st" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e6f4f1"/><line x1="0" y1="0" x2="0" y2="6" stroke="#0f766e" stroke-width="3"/></pattern></defs>
+<path class="g" d="M60,180 H620 M60,140 H620 M60,100 H620 M60,60 H620"/>
+<line class="a" x1="60" y1="50" x2="60" y2="220"/><line class="a" x1="60" y1="220" x2="620" y2="220"/>
+<text class="t" x="40" y="224">0</text><text class="t" x="40" y="184">5</text><text class="t" x="32" y="144">10</text><text class="t" x="32" y="104">15</text><text class="t" x="32" y="64">20</text>
+<rect class="d" x="90" y="76" width="36" height="144"/><rect class="s" x="134" y="148" width="36" height="72"/>
+<rect class="d" x="230" y="108" width="36" height="112"/><rect class="s" x="274" y="156" width="36" height="64"/>
+<rect class="d" x="370" y="140" width="36" height="80"/><rect class="s" x="414" y="196" width="36" height="24"/>
+<rect class="d" x="510" y="188" width="36" height="32"/><rect class="s" x="554" y="188" width="36" height="32"/>
+<text class="b" x="100" y="70">18</text><text class="b" x="148" y="142">9</text><text class="b" x="240" y="102">14</text><text class="b" x="288" y="150">8</text><text class="b" x="380" y="134">10</text><text class="b" x="428" y="190">3</text><text class="b" x="524" y="182">4</text><text class="b" x="568" y="182">4</text>
+<text class="t" x="96" y="240">Túi nilon</text><text class="t" x="222" y="240">Chai, cốc nhựa</text><text class="t" x="378" y="240">Ống hút</text><text class="t" x="520" y="240">Hộp xốp</text>
+<rect class="d" x="640" y="60" width="18" height="18"/><text class="t" x="640" y="96">Tuần 1</text>
+<rect class="s" x="640" y="110" width="18" height="18"/><text class="t" x="640" y="146">Tuần 3</text>
+<text class="b" x="60" y="268">Tổng: tuần 1 = 46 vật; tuần 3 = 24 vật. Một nửa của 46 là 23.</text>
+<text class="t" x="60" y="286">Đếm 5 ngày học mỗi tuần bằng bảng gạch vạch cạnh thùng rác (dữ liệu giả lập).</text>
+</svg>
+<figcaption>Hình 1. Số vật nhựa trong thùng rác lớp trước và sau hành động (minh họa nguyên bản, dữ liệu giả lập; cột sọc là tuần 3).</figcaption>
+</figure>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: bảng đếm giấy, biểu đồ vẽ tay, phiếu phản tư in</td>
+<td>HS tự đếm, cộng, vẽ, viết</td>
+<td>Giấy, bút, băng dính</td>
+<td>Cần GV nhắc ghi bảng đếm mỗi ngày</td>
+<td><strong>Mặc định</strong></td>
+</tr>
+<tr>
+<td>AI chat (GV dùng)</td>
+<td>Nháp phiếu phản tư theo lớp, câu hỏi gợi mở, thư đề xuất mẫu theo <code>p-k18-nc</code></td>
+<td>Tùy dịch vụ, kiểm tra trang chính thức</td>
+<td>Có thể đưa “số liệu môi trường” không có nguồn; GV xóa hoặc tự kiểm nguồn</td>
+<td>Khi soạn bộ phiếu cho cả khối</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Dựng bảng tính tổng hợp số liệu nhiều lớp</td>
+<td>Cần môi trường được phép</td>
+<td>Dễ biến thành thi đua giữa lớp</td>
+<td>Khi cả khối cùng làm, chỉ để tổng hợp</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có</td>
+<td>Bài về môi trường trong SGK Hoạt động trải nghiệm, phong trào của Đội</td>
+<td>Có sẵn</td>
+<td>Thường thiếu bước đo trước–sau</td>
+<td>Lồng vào: dùng chủ đề sẵn có, thêm đo lường</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ranh giới với AI:</strong> HS không dùng AI viết phiếu phản tư; phản tư là tiếng nói của từng em. Không đưa phiếu phản tư của HS vào AI để nhận xét. Số liệu trong dự án là số lớp tự đếm, không lấy số liệu do AI đưa ra.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Chuẩn bị:</strong> một bảng đếm khổ A3 dán cạnh thùng rác lớp, 4 dòng (túi nilon, chai/cốc nhựa, ống hút, hộp xốp) × 5 ngày; bút dây buộc cạnh bảng. Giấy kẻ ô vẽ biểu đồ. Phiếu kế hoạch nhóm và phiếu phản tư (mục 6). Thống nhất với nhân viên vệ sinh không đổ thùng giữa buổi trong thời gian đếm.</p>
+<p><strong>An toàn:</strong> HS <strong>không lục, không chạm vào rác</strong> để đếm. Mỗi em khi bỏ vật nhựa vào thùng tự gạch một vạch vào đúng dòng. Cuối buổi, nhóm trực nhật chỉ nhìn kiểm và cộng số; GV có mặt. Không nhặt mảnh vỡ, kim, vật sắc.</p>
+<p><strong>Tiết 1 – Khởi động dự án (35 phút)</strong></p>
+<p><strong>Bước 1. Context (phút 0–6).</strong> GV kể lại cảnh thùng rác sau giờ ăn sáng (không nêu tên ai). Hỏi: “Mỗi ngày lớp mình bỏ bao nhiêu vật nhựa?” HS đoán, GV ghi lại các dự đoán.</p>
+<p><strong>Bước 2. Challenge và câu hỏi dự án (phút 6–12).</strong> Lớp thống nhất câu hỏi: “Trong hai tuần, lớp mình có giảm được một nửa không?” Giải thích chu trình bảy bước.</p>
+<p><strong>Bước 3. Tập bảng đếm (phút 12–22).</strong> GV làm mẫu gạch vạch theo nhóm 5 (bốn vạch đứng, vạch thứ năm gạch chéo). HS tập trên phiếu nháp với 3 tình huống GV đọc.</p>
+<ul>
+<li>Lỗi thường gặp: ghi số thay vì gạch vạch, khó cộng thêm. Cách sửa: “Mỗi vật một vạch, đếm sau.”</li>
+</ul>
+<p><strong>Bước 4. Chia nhóm và giao việc (phút 22–35).</strong> 4 nhóm, mỗi nhóm phụ trách một dòng: nhắc bạn gạch vạch, cộng cuối ngày, giữ bảng sạch. Nhóm chọn người ghi chép, người nhắc, người báo cáo.</p>
+<p><strong>Tuần 1:</strong> đếm 5 ngày học. Mỗi cuối buổi, nhóm cộng số dòng mình, GV ký nhỏ dưới cột ngày.</p>
+<p><strong>Tiết 2 – Chọn hành động (35 phút)</strong></p>
+<p><strong>Bước 5. Đọc số liệu tuần 1 (phút 0–10).</strong> Mỗi nhóm báo tổng dòng mình; lớp cộng tổng (46 theo dữ liệu giả lập). So với dự đoán ở tiết 1.</p>
+<p><strong>Bước 6. Concept – hành động trong phạm vi lớp (phút 10–25).</strong> Mỗi nhóm đề xuất một hành động lớp tự làm được, ví dụ: mang bình nước cá nhân; dùng túi vải đựng đồ ăn sáng; uống sữa hộp không cần ống hút; một “góc cốc dùng chung” rửa được. Nhóm phát hiện hộp xốp đến từ đồ ăn mua ngoài viết <strong>thư đề xuất</strong> gửi Ban giám hiệu, không trách người bán hay bạn mua.</p>
+<ul>
+<li>Lỗi thường gặp: đề xuất “cấm mang đồ nhựa”. Cách sửa: hỏi “lớp mình có quyền cấm không? Việc nào chính mình làm được?”</li>
+</ul>
+<p><strong>Bước 7. Viết kế hoạch nhóm (phút 25–35).</strong> Điền phiếu kế hoạch: việc gì, ai làm, ngày nào, cách nhắc nhau.</p>
+<p><strong>Tuần 2:</strong> thực hiện hành động. <strong>Tuần 3:</strong> đếm lại 5 ngày, cùng cách đếm.</p>
+<p><strong>Tiết 3 – Đo lại, trình bày, phản tư (35 phút)</strong></p>
+<p><strong>Bước 8. Tổng hợp và biểu đồ (phút 0–12).</strong> Nhóm cộng số tuần 3, vẽ cột tuần 1 và tuần 3 trên giấy ô (mỗi ô là 1 vật). Lớp 5 tính thêm mức giảm theo phần trăm.</p>
+<ul>
+<li>Lỗi thường gặp: cột vẽ không cùng thang. Cách sửa: dùng chung một tờ giấy ô, một ô bằng 1 vật.</li>
+</ul>
+<p><strong>Bước 9. Conclusion – trình bày (phút 12–22).</strong> Mỗi nhóm nói 1 phút: dòng của nhóm thay đổi thế nào, vì sao. Lớp trả lời câu hỏi dự án bằng số thật: 24 &gt; 23 nên <strong>chưa đạt đúng một nửa, gần đạt</strong>.</p>
+<p><strong>Bước 10. Phản tư (phút 22–35).</strong> HS viết phiếu phản tư cá nhân (10 phút), rồi nhóm điền phiếu phản tư nhóm (3 phút). GV không chấm điểm câu chữ; GV đọc để nhận xét.</p>
+<p><strong>Hoạt động GV–HS theo phút (tóm tắt ba tiết):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tiết</th>
+<th>Phút</th>
+<th>GV</th>
+<th>HS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0–12</td>
+<td>Nêu tình huống, chốt câu hỏi dự án</td>
+<td>Đoán, thống nhất câu hỏi</td>
+</tr>
+<tr>
+<td>1</td>
+<td>12–35</td>
+<td>Làm mẫu bảng đếm, chia nhóm</td>
+<td>Tập gạch vạch, nhận việc</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0–10</td>
+<td>Hỏi về số liệu tuần 1</td>
+<td>Báo tổng, so với dự đoán</td>
+</tr>
+<tr>
+<td>2</td>
+<td>10–35</td>
+<td>Gợi mở hành động trong phạm vi lớp</td>
+<td>Chọn hành động, viết kế hoạch</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0–22</td>
+<td>Hướng dẫn vẽ cột cùng thang, điều phối trình bày</td>
+<td>Vẽ biểu đồ, trình bày</td>
+</tr>
+<tr>
+<td>3</td>
+<td>22–35</td>
+<td>Phát phiếu, giữ im lặng cho viết</td>
+<td>Viết phản tư cá nhân và nhóm</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Storyboard video</strong> (khoảng 90 giây; HS tự làm cùng GV để giới thiệu dự án ở buổi chào cờ; chỉ quay tay, bảng đếm và biểu đồ, không quay mặt, không đọc tên HS):</p>
+<table>
+<thead>
+<tr>
+<th>Khung</th>
+<th>Hình</th>
+<th>Lời thoại / phụ đề</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Thùng rác lớp đầy túi nilon (không có người)</td>
+<td>“Câu hỏi của lớp 5A: giảm được một nửa rác nhựa không?”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tay gạch vạch lên bảng đếm cạnh thùng</td>
+<td>“Bỏ một vật nhựa, gạch một vạch. Không ai phải lục rác.”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Bình nước, túi vải, hộp sữa không ống hút</td>
+<td>“Tuần 2: bốn nhóm, bốn việc nhỏ.”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Biểu đồ cột hai tuần</td>
+<td>“Từ 46 xuống 24. Gần đạt, chưa đạt đúng một nửa.”</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Cột hộp xốp, bên cạnh lá thư đề xuất</td>
+<td>“Hộp xốp không giảm. Lớp gửi đề xuất cho nhà trường.”</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p><strong>Phiếu 1 – Kế hoạch nhóm</strong> (in A4)</p>
+<p>Nhóm: ….. Dòng rác nhóm phụ trách: ……….</p>
+<table>
+<thead>
+<tr>
+<th>Việc nhóm sẽ làm</th>
+<th>Ai làm</th>
+<th>Ngày</th>
+<th>Cách nhắc nhau</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Việc này lớp tự làm được không? ☐ Có ☐ Cần người lớn giúp: ……….</p>
+<p><strong>Phiếu 2 – Phản tư cá nhân</strong> (in A4, HS giữ trong hồ sơ cá nhân)</p>
+<ol>
+<li>Việc em đã làm trong dự án: …………………………..</li>
+<li>Một con số em nhớ nhất và nó cho em biết điều gì: …………………………..</li>
+<li>Lúc khó nhất là: ………. Em (hoặc nhóm) đã làm thế này: ……….</li>
+<li>Em học được gì về chính mình? (ví dụ: em cần nhắc mới nhớ, em kiên trì, em thích ghi chép): ……….</li>
+<li>Từ tuần sau, em sẽ tiếp tục: ………. Em cần người lớn giúp: ……….</li>
+<li>Em tự đánh giá mức tham gia của mình: ☆ ☆ ☆ (tô 1–3 sao) vì ……….</li>
+</ol>
+<p><strong>Phiếu 3 – Phản tư nhóm</strong> (nửa trang)</p>
+<p>Điều nhóm làm tốt: ………. · Điều nhóm sẽ làm khác: ………. · Lời khuyên cho lớp khác muốn làm dự án này: ……….</p>
+<p><strong>Câu lệnh cho GV:</strong> <code>p-k18-nc</code>, biến <em>lớp</em>, <em>chủ đề dự án</em>, <em>hành động lớp đã chọn</em>. Tự làm: nháp phiếu phản tư phù hợp lớp; xóa mọi câu có “số liệu môi trường” không ghi nguồn; kiểm tra câu hỏi không dẫn HS đổ lỗi cho bạn hay gia đình.</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p><strong>Đáp án số liệu (dữ liệu giả lập):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Loại</th>
+<th style="text-align: right">Tuần 1</th>
+<th style="text-align: right">Tuần 3</th>
+<th style="text-align: right">Thay đổi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Túi nilon</td>
+<td style="text-align: right">18</td>
+<td style="text-align: right">9</td>
+<td style="text-align: right">giảm 9</td>
+</tr>
+<tr>
+<td>Chai, cốc nhựa</td>
+<td style="text-align: right">14</td>
+<td style="text-align: right">8</td>
+<td style="text-align: right">giảm 6</td>
+</tr>
+<tr>
+<td>Ống hút</td>
+<td style="text-align: right">10</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">giảm 7</td>
+</tr>
+<tr>
+<td>Hộp xốp</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">không đổi</td>
+</tr>
+<tr>
+<td><strong>Tổng</strong></td>
+<td style="text-align: right"><strong>46</strong></td>
+<td style="text-align: right"><strong>24</strong></td>
+<td style="text-align: right"><strong>giảm 22</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Lớp 5: 22 : 46 ≈ 0,478 → giảm khoảng 47,8%. Một nửa của 46 là 23; lớp còn 24 nên <strong>chưa đạt</strong> mục tiêu, thiếu 1 vật.</li>
+<li>Giảm nhiều nhất theo số vật: túi nilon (9). Giảm nhiều nhất theo tỉ lệ: ống hút (7/10).</li>
+</ul>
+<p><strong>Tiêu chí phiếu phản tư đạt:</strong> có ít nhất một bằng chứng (con số, số ngày, việc cụ thể); nói về bản thân, không đổ lỗi; có hành động tiếp theo cụ thể.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Không HS nào chạm vào rác khi đếm.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Biểu đồ giữ đủ 4 loại, kể cả loại không giảm.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Kết luận nói đúng “đạt” hay “chưa đạt” theo số thật.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không công bố tên HS dùng nhiều nhựa; số liệu chỉ theo lớp.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Phiếu phản tư do HS tự viết, không có bản AI.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Ca kiểm thử</th>
+<th>Hiện tượng</th>
+<th>Phản hồi của GV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Nhóm muốn bỏ cột hộp xốp</td>
+<td>“Nếu bỏ, người xem có biết điều gì chưa giải quyết không?”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Lớp kết luận “đã giảm một nửa”</td>
+<td>Cho HS tính một nửa của 46 rồi so với 24</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Phản tư “nhóm em kém vì bạn X”</td>
+<td>Gợi ý viết lại: “Lúc khó, em đã làm gì?”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Một ngày quên ghi bảng đếm</td>
+<td>Ghi “thiếu số liệu” cho ngày đó, không tự điền đoán</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Cột vẽ khác thang giữa hai tuần</td>
+<td>Vẽ lại trên cùng một tờ giấy ô</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p><strong>Lớp 4:</strong> đếm 2 loại (túi nilon, chai/cốc), so sánh bằng phép trừ, không tính phần trăm; phản tư 4 câu đầu.</p>
+<p><strong>Lớp 5:</strong> đủ 4 loại, tính phần trăm, thêm thư đề xuất gửi Ban giám hiệu về hộp xốp; một nhóm lập “hướng dẫn 1 trang” cho lớp 4.</p>
+<p><strong>Đổi chủ đề, giữ chu trình:</strong> giấy vụn trong lớp, điện (số lần quên tắt quạt khi ra chơi), nước (số lần quên khóa vòi ở bồn rửa gần lớp). Mỗi chủ đề vẫn đo trước – hành động – đo lại – phản tư.</p>
+<p><strong>Phương án ngoại tuyến/bản in:</strong> cả dự án dùng giấy: bảng đếm A3, biểu đồ vẽ tay trên giấy ô, phiếu in. Video storyboard là tùy chọn; không có thiết bị thì nhóm trình bày trực tiếp bằng biểu đồ giấy ở buổi chào cờ.</p>
+<p><strong>Công bằng:</strong> không yêu cầu gia đình mua bình nước, túi vải mới; lớp có thể dùng cốc chung rửa được, chai cũ tái sử dụng. Em quên mang bình không bị nhắc trước lớp. Khi đăng ảnh biểu đồ hay video dự án lên trang trường, không có mặt HS; nếu có tên hoặc hình ảnh HS, cần sự đồng ý của HS và cha mẹ.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<h3 id="dành-cho-cbql-không-chuyên-môn-môn-này">Dành cho CBQL không chuyên môn môn này</h3>
+<p>Bản chất: dự án xanh ở tiểu học có giá trị khi HS <strong>thấy được tác động của chính mình bằng số liệu thật</strong> và <strong>học cách nhìn lại bản thân</strong>, không phải khi lớp có nhiều tranh cổ động. Ví dụ gần gũi: như một gia đình muốn bớt tiền điện, phải xem hóa đơn tháng trước, thử tắt bớt đèn, rồi xem hóa đơn tháng sau. Dấu hiệu GV làm đúng: có số liệu tuần đầu và tuần cuối; hành động nằm trong khả năng của lớp; biểu đồ giữ cả dòng không giảm; kết luận nói thật “chưa đạt” nếu chưa đạt; phiếu phản tư có bằng chứng; HS không chạm rác. Dấu hiệu chưa đúng: chỉ có khẩu hiệu, tranh vẽ; số liệu được “làm tròn cho đẹp”; thi đua giữa các lớp bằng số rác; HS lục thùng rác; phiếu phản tư giống nhau từng chữ. Ba câu hỏi trao đổi với GV: (1) “Loại rác nào không giảm, và lớp đã làm gì với điều đó?” (2) “Một phiếu phản tư nào cho thấy HS hiểu thêm về bản thân?” (3) “Việc nào cần nhà trường hỗ trợ để dự án đi tiếp?”</p>
+<h3 id="kịch-bản-ttcm-tập-huấn-tổ-30-phút">Kịch bản TTCM tập huấn tổ (30 phút)</h3>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>TTCM chiếu Hình 1, tổ tính tổng và trả lời câu hỏi “giảm một nửa chưa?”</td>
+<td>“Vì sao 24 là chưa đạt?”</td>
+</tr>
+<tr>
+<td>5–12</td>
+<td>Tổ phân loại 6 hành động giả lập: lớp tự làm được / cần người lớn</td>
+<td>“Hành động nào ngoài phạm vi lớp?”</td>
+</tr>
+<tr>
+<td>12–20</td>
+<td>Tổ đọc 4 phiếu phản tư giả lập, xếp theo tiêu chí bằng chứng – bản thân – hành động tiếp</td>
+<td>“Phiếu nào đổ lỗi? Gợi ý viết lại thế nào?”</td>
+</tr>
+<tr>
+<td>20–26</td>
+<td>Từng GV dùng <code>p-k18-nc</code> nháp phiếu phản tư cho lớp mình, đổi cặp xóa câu có số liệu không nguồn</td>
+<td>“Câu nào AI tự đưa số liệu?”</td>
+</tr>
+<tr>
+<td>26–30</td>
+<td>Thống nhất quy tắc an toàn khi đếm, không thi đua giữa lớp, xin đồng ý trước khi đăng ảnh</td>
+<td>“Ai được biết số liệu của từng lớp?”</td>
+</tr>
+</tbody>
+</table>
+<p>Hoạt động đồng đẳng: hai lớp cùng khối đổi biểu đồ, kiểm tra cùng thang và đủ dòng, góp ý bằng câu hỏi. Hỗ trợ 1:1: GV lần đầu làm dự án cùng TTCM lập lịch ba tuần và chuẩn bị bảng đếm trước tiết 1.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>GV đánh giá theo rubric 4 tiêu chí (0–3) dựa trên bảng đếm, biểu đồ, phiếu kế hoạch và phiếu phản tư; nhận xét bằng lời, ghi nhận sự trung thực với số liệu và tiến bộ của từng em, không xếp hạng lớp hay cá nhân. Phiếu phản tư là của HS, chỉ dùng trong lớp; công bố hình ảnh hay tên HS cần sự đồng ý theo Điều 24 Luật 91/2025 (trích dẫn chưa qua người duyệt pháp lý).</p>
+<p>Minh chứng nộp vào <strong>P6</strong>: ảnh bảng đếm tuần 1 và tuần 3, biểu đồ của lớp, 3 phiếu phản tư (che tên) ở các mức khác nhau, bản thư đề xuất gửi Ban giám hiệu (nếu có). Hành động tiếp theo: lớp chọn giữ một hành động thành thói quen trong tháng tới và đếm lại một tuần vào cuối tháng để xem thói quen có giữ được không.</p>
+<section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="0"><legend>Câu 1. Tuần 1 lớp có 46 vật nhựa, tuần 3 có 24. Lớp đã giảm được một nửa chưa?</legend><label class="opt"><input type="radio" name="q-kit-k18-nang-cao-0" value="0"> <span>Chưa; một nửa của 46 là 23, lớp còn 24 nên gần đạt</span></label><label class="opt"><input type="radio" name="q-kit-k18-nang-cao-0" value="1"> <span>Rồi, vì đã giảm hơn một nửa</span></label><label class="opt"><input type="radio" name="q-kit-k18-nang-cao-0" value="2"> <span>Không tính được</span></label><div class="feedback" aria-live="polite" hidden></div><template>Một nửa của 46 là 23. Lớp còn 24, nhiều hơn 23 một vật, nên chưa đạt đúng mục tiêu dù đã giảm 22 vật. Nói đúng số liệu là một phần của dự án.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Hộp xốp không giảm (4 tuần 1, 4 tuần 3). Lớp nên làm gì?</legend><label class="opt"><input type="radio" name="q-kit-k18-nang-cao-1" value="0"> <span>Bỏ dòng hộp xốp khỏi biểu đồ cho đẹp</span></label><label class="opt"><input type="radio" name="q-kit-k18-nang-cao-1" value="1"> <span>Ghi đúng số, tìm nguyên nhân và viết đề xuất gửi người lớn có trách nhiệm</span></label><label class="opt"><input type="radio" name="q-kit-k18-nang-cao-1" value="2"> <span>Phê bình bạn mang hộp xốp đến lớp</span></label><div class="feedback" aria-live="polite" hidden></div><template>Số liệu không đẹp vẫn phải giữ. Hộp xốp đến từ đồ ăn mua ngoài, ngoài tầm tự quyết của HS, nên lớp đề xuất với nhà trường thay vì trách bạn.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Câu phản tư nào tốt hơn?</legend><label class="opt"><input type="radio" name="q-kit-k18-nang-cao-2" value="0"> <span>Dự án rất vui.</span></label><label class="opt"><input type="radio" name="q-kit-k18-nang-cao-2" value="1"> <span>Tuần 2 em mang bình nước 4/5 ngày. Hôm quên, em dùng cốc của lớp. Từ tuần sau em để bình cạnh cặp từ tối.</span></label><label class="opt"><input type="radio" name="q-kit-k18-nang-cao-2" value="2"> <span>Nhóm em làm kém vì một bạn không làm.</span></label><div class="feedback" aria-live="polite" hidden></div><template>Câu phản tư tốt có bằng chứng (4/5 ngày), nói về chính mình và có hành động tiếp theo cụ thể, không đổ lỗi.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Thu thập và đọc số liệu trung thực</th><td><label class="opt"><input type="radio" name="r-kit-k18-nang-cao-0" value="0" data-ri="0"> <span>Không ghi hoặc ghi đoán số liệu</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k18-nang-cao-0" value="1" data-ri="0"> <span>Ghi được nhưng tổng hợp sai hoặc bỏ dòng &quot;không đẹp&quot;</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k18-nang-cao-0" value="2" data-ri="0"> <span>Tổng hợp đúng hai tuần, vẽ biểu đồ đúng, giữ cả dòng không giảm</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k18-nang-cao-0" value="3" data-ri="0"> <span>Như mức 2, giải thích được vì sao một loại rác không giảm</span></label></td></tr><tr><th scope="row">Kế hoạch và hành động nhóm</th><td><label class="opt"><input type="radio" name="r-kit-k18-nang-cao-1" value="0" data-ri="1"> <span>Chưa có kế hoạch</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k18-nang-cao-1" value="1" data-ri="1"> <span>Có hành động nhưng ngoài khả năng của lớp hoặc chưa phân công</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k18-nang-cao-1" value="2" data-ri="1"> <span>Kế hoạch có việc, người làm, thời gian; thực hiện ít nhất 4/5 ngày</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k18-nang-cao-1" value="3" data-ri="1"> <span>Như mức 2, nhóm tự điều chỉnh khi gặp khó khăn giữa tuần</span></label></td></tr><tr><th scope="row">Phản tư có bằng chứng</th><td><label class="opt"><input type="radio" name="r-kit-k18-nang-cao-2" value="0" data-ri="2"> <span>Chỉ ghi &quot;vui&quot;, &quot;hay&quot;</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k18-nang-cao-2" value="1" data-ri="2"> <span>Kể việc đã làm nhưng không có bằng chứng</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k18-nang-cao-2" value="2" data-ri="2"> <span>Có ít nhất một bằng chứng và một hành động tiếp theo của bản thân</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k18-nang-cao-2" value="3" data-ri="2"> <span>Như mức 2, nói được điều học được về bản thân, không đổ lỗi cho bạn</span></label></td></tr><tr><th scope="row">Hợp tác</th><td><label class="opt"><input type="radio" name="r-kit-k18-nang-cao-3" value="0" data-ri="3"> <span>Không tham gia việc của nhóm</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k18-nang-cao-3" value="1" data-ri="3"> <span>Tham gia khi được nhắc</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k18-nang-cao-3" value="2" data-ri="3"> <span>Làm đủ phần việc được phân công</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k18-nang-cao-3" value="3" data-ri="3"> <span>Làm đủ phần mình và giúp bạn hoàn thành phần việc</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-kit-k18-nang-cao">Ghi chú riêng cho bài này</label><textarea id="notes-kit-k18-nang-cao" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt32-2018"><strong>32/2018/TT-BGDĐT</strong></a> – Chương trình giáo dục phổ thông · <em>Chương trình GDPT 2018, Chương trình Hoạt động trải nghiệm (cấp tiểu học)</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 17/2025/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt17-2025"><strong>17/2025/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số nội dung trong Chương trình giáo dục phổ thông ban hành kèm theo TT 32/2018/TT-BGDĐT · <em>Văn bản sửa đổi, bổ sung Chương trình GDPT 2018</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 24 – dữ liệu trẻ em; từ đủ 07 tuổi cần trẻ và người đại diện đồng ý khi công bố thông tin riêng tư</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

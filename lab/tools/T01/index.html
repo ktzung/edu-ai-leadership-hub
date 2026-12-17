@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Thư mục chung mỗi người tạo một kiểu, liên kết mở cho &quot;bất kỳ ai&quot;, báo cáo nằm trong Gmail cá nhân. Bài này dựng một cây thư mục công vụ, phân quyền xem/chỉnh theo vai trò, đặt lịch nhắc, nối biểu mẫu với bảng tính và chốt thành SOP báo cáo tuần."><title>Google Workspace và Microsoft 365 cho việc chung của trường · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/lab/">AI Lab</a></li><li><span aria-current="page">Google Workspace và Microsoft 365 cho việc chung của trường</span></li></ol></nav><article class="lesson" data-lesson-id="tool-t01-workspace-m365"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Tiểu học</span><span class="badge muted">THCS</span><span class="badge muted">THPT</span><span class="badge muted">Cơ bản</span><span class="badge muted">90 phút</span><span class="badge muted">T01</span></p><h1>Google Workspace và Microsoft 365 cho việc chung của trường</h1><p class="lead">Thư mục chung mỗi người tạo một kiểu, liên kết mở cho &quot;bất kỳ ai&quot;, báo cáo nằm trong Gmail cá nhân. Bài này dựng một cây thư mục công vụ, phân quyền xem/chỉnh theo vai trò, đặt lịch nhắc, nối biểu mẫu với bảng tính và chốt thành SOP báo cáo tuần.</p><dl class="kv"><dt>Dành cho</dt><dd>Hiệu trưởng, Phó hiệu trưởng, Tổ trưởng chuyên môn, Nhân viên (văn thư, kế toán, y tế, CNTT)</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b3/">Buổi 3: Điều hành số tinh gọn</a></dd><dt>Cần có trước</dt><dd>Tài khoản công vụ Google Workspace hoặc Microsoft 365 do trường/Phòng/Sở cấp (không dùng tài khoản cá nhân); Máy tính Windows, macOS hoặc ChromeOS; trình duyệt Chrome, Edge, Firefox hoặc Safari bản mới</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Dựng cây thư mục công vụ 3 cấp có quy tắc đặt tên và chủ sở hữu là tài khoản của trường</li><li>Lập ma trận quyền xem/nhận xét/chỉnh sửa cho 5 vai trò và kiểm thử bằng ít nhất 4 ca truy cập</li><li>Đặt lịch nhắc lặp hằng tuần, nối biểu mẫu với bảng tính, khóa vùng tổng hợp và ghi vào SOP báo cáo tuần</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L04/">L04 Biểu mẫu báo cáo tuần không nhập lại</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-r02">p-r02</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/datasets/bao-cao-tuan-truong-minh-hoa.csv" download>Dữ liệu báo cáo tuần – Trường Minh Họa (CSV)</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/sop-bao-cao-tuan.md" download>SOP báo cáo tuần không nhập lại (mẫu điền)</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/t01-cay-thu-muc-phan-quyen.md" download>Cây thư mục công vụ và ma trận phân quyền (mẫu điền)</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p><strong>Trường Minh Họa</strong> (trường giả lập) đã có tài khoản công vụ cho cán bộ, giáo viên. Nhưng sau một học kỳ, thư mục chung trông như thế này:</p>
+<ul>
+<li>Có ba thư mục cùng tên “Báo cáo”, do ba người tạo, không ai biết bản nào đúng.</li>
+<li>Tổ C để thư mục ở chế độ “bất kỳ ai có đường liên kết”, liên kết được dán vào nhóm tin nhắn có cả người ngoài trường.</li>
+<li>Tổ trưởng tổ B có quyền chỉnh sửa bảng tổng hợp và vô tình xóa cột công thức; Phó hiệu trưởng (PHT) mất một buổi dựng lại.</li>
+<li>Kế hoạch tổ A nằm trong Gmail cá nhân của GV A. GV A chuyển trường, kế hoạch đi theo.</li>
+<li>Hạn nộp báo cáo chỉ nhắc miệng, mỗi tuần có một tổ quên.</li>
+</ul>
+<p>Hệ quả: dữ liệu nội bộ có thể lộ ra ngoài, hồ sơ mất khi người đi, PHT làm lại việc đã làm. Phần mềm không có lỗi; lỗi nằm ở cách tổ chức thư mục, quyền và nhịp nhắc việc.</p>
+<p>Bài đi qua ba lớp: <strong>hiểu công nghệ</strong> (tài khoản, chủ sở hữu, quyền kế thừa), <strong>thao tác</strong> (tạo cây thư mục, chia sẻ, lịch, biểu mẫu, bảng tính) và <strong>tạo sản phẩm</strong> (SOP báo cáo tuần có đủ liên kết và ma trận quyền). Mọi tên người, tổ, số liệu trong bài là dữ liệu giả lập.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Lớp 1 – Hiểu công nghệ.</strong> Google Workspace và Microsoft 365 là hai “văn phòng trên mạng”. Mỗi bộ gồm thư điện tử, lưu trữ tệp, lịch, biểu mẫu, bảng tính, soạn thảo. Tài khoản <strong>công vụ</strong> do tổ chức quản lý: quản trị viên tạo, khóa, chuyển giao được. Tài khoản <strong>cá nhân</strong> do một người giữ, trường không can thiệp được.</p>
+<p>Ẩn dụ: cây thư mục chung là <strong>tủ hồ sơ của trường</strong>. Chủ sở hữu là người giữ chìa khóa tủ. Quyền chia sẻ là danh sách ai được mở ngăn nào, chỉ đọc hay được viết vào. Đặt quyền ở ngăn lớn thì mọi tập hồ sơ trong ngăn theo cùng quyền đó (gọi là <strong>kế thừa</strong>).</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa</th>
+<th>Hay nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chủ sở hữu (Owner)</td>
+<td>Tài khoản có quyền cao nhất, xóa hoặc chuyển được tệp</td>
+<td>Người tạo ra nội dung</td>
+</tr>
+<tr>
+<td>Người xem (Viewer) / Có thể xem</td>
+<td>Đọc, tải về (nếu không bị tắt)</td>
+<td>“Không ảnh hưởng gì”: xem vẫn là đọc được dữ liệu</td>
+</tr>
+<tr>
+<td>Người nhận xét (Commenter)</td>
+<td>Đọc và ghi nhận xét, không sửa nội dung</td>
+<td>Người chỉnh sửa</td>
+</tr>
+<tr>
+<td>Người chỉnh sửa (Editor) / Có thể chỉnh sửa</td>
+<td>Sửa, xóa, thường chia sẻ lại được</td>
+<td>Quyền “an toàn vì cùng trường”</td>
+</tr>
+<tr>
+<td>Drive dùng chung / Thư viện SharePoint, nhóm Teams</td>
+<td>Kho thuộc tổ chức, người rời đi thì tệp ở lại</td>
+<td>Thư mục “Được chia sẻ với tôi”</td>
+</tr>
+<tr>
+<td>Biểu mẫu → bảng tính</td>
+<td>Mỗi lần gửi biểu mẫu thành một dòng trong bảng</td>
+<td>Gửi tệp bảng tính cho mọi người cùng điền</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ đúng: thư mục “03_To_A” thuộc Drive dùng chung của trường, tổ A có quyền chỉnh sửa, BGH có quyền xem, quyền truy cập chung “Bị hạn chế”.</p>
+<p>Phản ví dụ: thư mục “Tổ A” trong Drive cá nhân của GV A, chia sẻ “bất kỳ ai có đường liên kết đều có thể chỉnh sửa”. Ai cầm liên kết cũng xóa được, và trường không thu hồi được khi GV A nghỉ.</p>
+<p>Nguyên tắc <strong>đặc quyền tối thiểu</strong>: mỗi người chỉ nhận quyền vừa đủ để làm việc. Đây cũng là tinh thần phân quyền, giới hạn truy cập dữ liệu (NĐ 356/2025, Điều 4 khoản 2) và nguyên tắc xử lý dữ liệu đúng mục đích (Luật 91/2025, Điều 3).</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát hình dưới và trả lời: (a) quyền đặt ở bước nào sẽ áp cho mọi tệp con? (b) ô nào phải đổi để người ngoài trường không mở được? (c) vai trò nào cho tổ trưởng khi chỉ cần đọc bản phát hành?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="t01-fig1-t t01-fig1-d" xmlns="http://www.w3.org/2000/svg">
+<title id="t01-fig1-t">Mockup kho tệp và hộp thoại chia sẻ, đánh số theo bước</title>
+<desc id="t01-fig1-d">Bên trái là kho tệp giản lược: nút Mới (số 1), cây thư mục 00_TruongMinhHoa gồm 01_BanGiamHieu, 02_BaoCaoTuan, 03_To_A đến 07_To_E, 08_VanThu (số 2). Thư mục 02_BaoCaoTuan được chọn, nút Chia sẻ ở trên (số 3). Bên phải là hộp thoại chia sẻ: ô thêm nhóm (số 4), danh sách người có quyền với vai trò Người chỉnh sửa cho PHT, Người xem cho BGH (số 5), phần Quyền truy cập chung đặt Bị hạn chế (số 6).</desc>
+<style>.f{fill:#fff;stroke:#1f3a5f;stroke-width:1.5}.g{fill:#eef3f8;stroke:#1f3a5f}.s{fill:#e6f4f1;stroke:#0f766e;stroke-width:1.5}.t{font:13px system-ui,sans-serif;fill:#10233f}.b{font:600 13px system-ui,sans-serif;fill:#10233f}.n{font:700 12px system-ui,sans-serif;fill:#fff}.c{fill:#b45309}</style>
+<rect x="5" y="5" width="710" height="290" rx="8" class="g"/>
+<rect x="15" y="15" width="300" height="270" rx="6" class="f"/>
+<rect x="25" y="25" width="70" height="26" rx="13" class="s"/><text x="40" y="43" class="b">+ Mới</text>
+<circle cx="105" cy="38" r="10" class="c"/><text x="101" y="42" class="n">1</text>
+<text x="25" y="75" class="b">00_TruongMinhHoa_2026-2027</text>
+<text x="40" y="97" class="t">01_BanGiamHieu</text>
+<rect x="35" y="104" width="190" height="22" rx="4" class="s"/><text x="40" y="120" class="b">02_BaoCaoTuan</text>
+<text x="40" y="145" class="t">03_To_A … 07_To_E</text>
+<text x="40" y="168" class="t">08_VanThu</text>
+<text x="40" y="191" class="t">09_ChiaSeToanTruong</text>
+<circle cx="250" cy="145" r="10" class="c"/><text x="246" y="149" class="n">2</text>
+<rect x="235" y="25" width="70" height="26" rx="4" class="f"/><text x="246" y="43" class="b">Chia sẻ</text>
+<circle cx="225" cy="38" r="10" class="c"/><text x="221" y="42" class="n">3</text>
+<text x="25" y="250" class="t">Tên tệp: 2027-03-12_BaoCao_T10_v1</text>
+<rect x="335" y="15" width="370" height="270" rx="6" class="f"/>
+<text x="350" y="40" class="b">Chia sẻ "02_BaoCaoTuan"</text>
+<rect x="350" y="52" width="300" height="28" rx="4" class="f"/><text x="358" y="71" class="t">Thêm người hoặc nhóm…</text>
+<circle cx="668" cy="66" r="10" class="c"/><text x="664" y="70" class="n">4</text>
+<text x="350" y="105" class="b">Người có quyền truy cập</text>
+<text x="350" y="128" class="t">Nhóm PHT (tài khoản trường)</text><text x="560" y="128" class="t">Người chỉnh sửa ▾</text>
+<text x="350" y="150" class="t">Nhóm BGH</text><text x="560" y="150" class="t">Người xem ▾</text>
+<circle cx="668" cy="139" r="10" class="c"/><text x="664" y="143" class="n">5</text>
+<text x="350" y="185" class="b">Quyền truy cập chung</text>
+<rect x="350" y="195" width="300" height="28" rx="4" class="s"/><text x="358" y="214" class="t">Bị hạn chế (chỉ người được thêm)</text>
+<circle cx="668" cy="209" r="10" class="c"/><text x="664" y="213" class="n">6</text>
+<text x="350" y="250" class="t">Tránh: "Bất kỳ ai có đường liên kết"</text>
+<text x="350" y="272" class="t">Vòng cam đánh số = thứ tự thao tác ở mục 5</text>
+</svg>
+<figcaption>Hình 1. Kho tệp và hộp thoại chia sẻ, đánh số theo bước 1–6 ở mục 5 (mockup minh họa, không phải ảnh chụp màn hình; dữ liệu giả lập).</figcaption>
+</figure>
+<p>Đáp án: (a) bước 3, chia sẻ ở thư mục cha thì tệp con kế thừa; (b) ô số 6; (c) Người xem. Microsoft 365 có cùng ý tưởng nhưng chọn quyền ở mục “Cài đặt liên kết” và hai mức “Có thể xem”/“Có thể chỉnh sửa”.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí</th>
+<th>Khả năng truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: thư mục, quyền, lịch, biểu mẫu thủ công</td>
+<td>Làm theo mục 5</td>
+<td>Tùy gói tài khoản của trường; kiểm tra trang chính thức tại thời điểm dùng</td>
+<td>Trình duyệt, ứng dụng di động</td>
+<td>Phải tự rà quyền định kỳ</td>
+<td><strong>Mặc định</strong>, làm một lần dùng cả năm</td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Gợi ý cây thư mục, quy tắc đặt tên từ danh sách tổ (không dán tên người, email)</td>
+<td>Miễn phí/trả phí tùy dịch vụ</td>
+<td>Cần mạng</td>
+<td>Không biết cấu hình thật của trường</td>
+<td>Khi cần bản nháp cấu trúc</td>
+</tr>
+<tr>
+<td>AI Agent / trợ lý tích hợp trong bộ ứng dụng</td>
+<td>Tóm tắt tệp, gợi ý công thức nếu trường được bật</td>
+<td>Tùy gói; kiểm tra trang chính thức</td>
+<td>Do quản trị viên bật/tắt</td>
+<td>Có thể đọc tệp trong phạm vi quyền của người dùng</td>
+<td>Chỉ khi quản trị viên đã đánh giá và cho phép</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có của ngành (phần mềm quản lý trường)</td>
+<td>Lưu hồ sơ theo chức năng có sẵn</td>
+<td>Theo hợp đồng</td>
+<td>Theo phân quyền hệ thống</td>
+<td>Không thay được thư mục làm việc chung</td>
+<td>Hồ sơ đã có chức năng chuyên biệt</td>
+</tr>
+</tbody>
+</table>
+<p>Chọn Google Workspace hay Microsoft 365 không phải việc của bài này: dùng bộ mà trường đã được cấp. Khác biệt chính cần biết:</p>
+<table>
+<thead>
+<tr>
+<th>Việc</th>
+<th>Google Workspace</th>
+<th>Microsoft 365</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kho tệp chung</td>
+<td>Drive dùng chung (nếu gói có)</td>
+<td>Nhóm Teams / thư viện SharePoint; OneDrive cho tệp cá nhân</td>
+</tr>
+<tr>
+<td>Mức quyền</td>
+<td>Người xem, Người nhận xét, Người chỉnh sửa</td>
+<td>Có thể xem, Có thể chỉnh sửa (thêm “Có thể xem xét” ở một số nơi)</td>
+</tr>
+<tr>
+<td>Biểu mẫu → bảng</td>
+<td>Google Biểu mẫu → Liên kết với Trang tính</td>
+<td>Microsoft Forms → Mở trong Excel</td>
+</tr>
+<tr>
+<td>Lịch</td>
+<td>Google Lịch</td>
+<td>Lịch Outlook / lịch nhóm Teams</td>
+</tr>
+<tr>
+<td>Khóa vùng</td>
+<td>Bảo vệ trang tính và dải ô</td>
+<td>Bảo vệ trang tính / Cho phép chỉnh sửa phạm vi</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Lớp 2 – Thao tác.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Thông tin công cụ</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hệ điều hành, trình duyệt</td>
+<td>Windows 10/11, macOS, ChromeOS; Chrome, Edge, Firefox, Safari bản mới. Điện thoại chỉ dùng để xem, không dựng quyền trên điện thoại</td>
+</tr>
+<tr>
+<td>Tài khoản cần có</td>
+<td>Tài khoản công vụ; một tài khoản thử (do quản trị viên cấp) để kiểm thử quyền</td>
+</tr>
+<tr>
+<td>Miễn phí/trả phí</td>
+<td>Tùy gói trường được cấp (ví dụ gói cho giáo dục); kiểm tra trang chính thức tại thời điểm dùng</td>
+</tr>
+<tr>
+<td>Ngày kiểm</td>
+<td>Ngày kiểm: chưa kiểm trên tài khoản thật (biên soạn 16/12/2026)</td>
+</tr>
+</tbody>
+</table>
+<p>Tên nút theo hiểu biết chung về giao diện tiếng Việt; chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng. Số trong ngoặc ứng với vòng cam ở Hình 1.</p>
+<p><strong>Bước 1. Tạo thư mục gốc (①).</strong> Mở Google Drive → <strong>Drive dùng chung</strong> → <strong>Mới</strong> → đặt tên <code>00_TruongMinhHoa_2026-2027</code>. Microsoft 365: trong Teams tạo nhóm “Trường Minh Họa – Điều hành”, mở thẻ <strong>Tệp</strong>.</p>
+<ul>
+<li>Kết quả: thư mục gốc hiện tên trường và năm học, chủ sở hữu là kho chung.</li>
+<li>Lỗi thường gặp: không thấy mục Drive dùng chung. Cách sửa: gói hoặc quyền chưa bật; hỏi quản trị viên, tạm tạo trong tài khoản công vụ của PHT (không phải Gmail cá nhân) và ghi vào SOP để chuyển sau.</li>
+</ul>
+<p><strong>Bước 2. Dựng cây 3 cấp (②).</strong> Trong thư mục gốc, tạo: <code>01_BanGiamHieu</code>, <code>02_BaoCaoTuan</code> (bên trong <code>BieuMau</code>, <code>DuLieu</code>, <code>PhatHanh</code>), <code>03_To_A</code> … <code>07_To_E</code>, <code>08_VanThu</code>, <code>09_ChiaSeToanTruong</code>. Quy tắc tên tệp: <code>NămThángNgày_Loại_NộiDung_vSố</code>, ví dụ <code>2027-03-12_BaoCao_T10_v1</code>.</p>
+<ul>
+<li>Kết quả: sắp xếp theo tên thì thư mục đúng thứ tự số.</li>
+<li>Lỗi thường gặp: dùng dấu “/” hoặc “:” trong tên, đồng bộ về máy bị lỗi. Cách sửa: chỉ dùng chữ, số, gạch dưới, gạch nối.</li>
+</ul>
+<p><strong>Bước 3. Chia sẻ thư mục theo nhóm (③ ④).</strong> Chọn <code>02_BaoCaoTuan</code> → <strong>Chia sẻ</strong> → ô <strong>Thêm người hoặc nhóm</strong> → nhập tên nhóm do quản trị viên tạo (ví dụ nhóm PHT, nhóm BGH). Thêm theo nhóm thay vì từng người để khi đổi nhân sự chỉ sửa nhóm.</p>
+<ul>
+<li>Microsoft 365: <strong>Chia sẻ</strong> → <strong>Cài đặt liên kết</strong> → “Những người cụ thể”, hoặc thêm vào nhóm Teams.</li>
+<li>Lỗi thường gặp: chia sẻ ở từng tệp lẻ, sau này không biết ai có quyền gì. Cách sửa: chia sẻ ở thư mục, tệp con kế thừa; ghi vào ma trận quyền.</li>
+</ul>
+<p><strong>Bước 4. Chọn vai trò (⑤) và tắt chia sẻ lại.</strong> Nhóm PHT: <strong>Người chỉnh sửa</strong>; nhóm BGH: <strong>Người xem</strong> ở <code>DuLieu</code>, <strong>Người chỉnh sửa</strong> ở <code>PhatHanh</code>; tổ trưởng: không có quyền ở <code>DuLieu</code>, <strong>Người xem</strong> ở <code>PhatHanh</code>. Mở biểu tượng bánh răng trong hộp thoại, bỏ chọn “Người chỉnh sửa có thể thay đổi quyền và chia sẻ” (nếu có).</p>
+<ul>
+<li>Kết quả: danh sách quyền khớp ma trận ở tài nguyên <code>tpl-t01-thu-muc-phan-quyen</code>.</li>
+<li>Lỗi thường gặp: cho tổ trưởng chỉnh sửa <code>DuLieu</code> “cho tiện”. Cách sửa: tổ trưởng chỉ gửi qua biểu mẫu (Bước 7).</li>
+</ul>
+<p><strong>Bước 5. Quyền truy cập chung (⑥).</strong> Ở phần <strong>Quyền truy cập chung</strong>, chọn <strong>Bị hạn chế</strong>. Với <code>09_ChiaSeToanTruong</code>, chọn “trong tổ chức” + <strong>Người xem</strong>. Microsoft 365: chọn “Những người trong [tổ chức] có liên kết”.</p>
+<ul>
+<li>Kết quả: tài khoản ngoài trường mở liên kết thì bị yêu cầu xin quyền.</li>
+<li>Lỗi thường gặp: để “Bất kỳ ai có đường liên kết”. Cách sửa: đổi ngay, rồi rà mục “Hoạt động” xem ai đã mở.</li>
+</ul>
+<p><strong>Bước 6. Lịch nhắc lặp.</strong> Google Lịch → <strong>Tạo</strong> → <strong>Sự kiện</strong> “Hạn nộp báo cáo tuần”, thứ Sáu 15:00–15:15 → chọn <strong>Hằng tuần vào thứ Sáu</strong> → thêm nhóm tổ trưởng làm khách → <strong>Thêm thông báo</strong> 60 phút trước → dán liên kết biểu mẫu vào mô tả. Outlook: <strong>Sự kiện mới</strong> → <strong>Lặp lại</strong> → Hằng tuần.</p>
+<ul>
+<li>Kết quả: mọi tổ trưởng thấy sự kiện lặp trên lịch của mình.</li>
+<li>Lỗi thường gặp: tạo sự kiện riêng mỗi tuần, tuần nghỉ lễ vẫn nhắc. Cách sửa: một chuỗi lặp, xóa riêng lần rơi vào ngày nghỉ.</li>
+</ul>
+<p><strong>Bước 7. Biểu mẫu nối bảng tính.</strong> Tạo biểu mẫu trong <code>02_BaoCaoTuan/BieuMau</code> theo bài M04 (Tuần, Tổ, Kế hoạch, Hoàn thành, Vướng mắc). <strong>Cài đặt</strong> → bật giới hạn người dùng trong tổ chức. Thẻ <strong>Câu trả lời</strong> → <strong>Liên kết với Trang tính</strong> → lưu bảng vào <code>DuLieu</code>. Microsoft Forms: <strong>Cài đặt</strong> → “Chỉ những người trong tổ chức của tôi mới có thể trả lời”; <strong>Câu trả lời</strong> → <strong>Mở trong Excel</strong> (tệp nằm cùng nơi lưu biểu mẫu nhóm).</p>
+<ul>
+<li>Lỗi thường gặp: biểu mẫu tạo trong tài khoản cá nhân, bảng phản hồi ở chỗ khác. Cách sửa: tạo biểu mẫu ngay trong thư mục chung.</li>
+</ul>
+<p><strong>Bước 8. Khóa vùng tổng hợp.</strong> Trong bảng tính: <strong>Dữ liệu</strong> → <strong>Bảo vệ trang tính và dải ô</strong> → chọn trang “TongHop” → <strong>Hạn chế người có thể chỉnh sửa</strong> → chỉ PHT. Excel: <strong>Xem lại</strong> → <strong>Bảo vệ trang tính</strong> (hoặc <strong>Quản lý bảo vệ</strong> trên bản web).</p>
+<ul>
+<li>Kết quả: người khác bấm vào ô công thức thì bị chặn hoặc cảnh báo.</li>
+</ul>
+<p><strong>Bước 9. Kiểm thử bằng tài khoản thử.</strong> Đăng nhập tài khoản thử ở cửa sổ ẩn danh, thử mở từng thư mục theo bảng ca kiểm thử ở mục 7. Ghi kết quả.</p>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p><strong>Lớp 3 – Tạo sản phẩm: SOP báo cáo tuần.</strong></p>
+<p>Đầu vào:</p>
+<ul>
+<li>Tài nguyên <code>tpl-t01-thu-muc-phan-quyen</code> (Markdown in được): cây thư mục mẫu, ma trận quyền để điền, checklist lịch/biểu mẫu/bảng tính.</li>
+<li>Tài nguyên <code>tpl-sop-bao-cao-tuan</code>: SOP 7 bước của bài M04, còn trống phần liên kết và quyền.</li>
+<li>Dữ liệu giả <code>ds-bao-cao-tuan</code> để thử bảng tính.</li>
+</ul>
+<p>Các bước tự làm:</p>
+<ol>
+<li>Điền cây thư mục của trường mình vào tài nguyên <code>tpl-t01-thu-muc-phan-quyen</code> (thay tổ A–E bằng tổ thật, không ghi tên người).</li>
+<li>Điền ma trận quyền: 5 vai trò (BGH, PHT, tổ trưởng, GV, văn thư) × các thư mục. Ô nào để trống nghĩa là không có quyền.</li>
+<li>Dựng trên tài khoản công vụ theo mục 5, hoặc nếu chưa có tài khoản, mở <strong>Lab L04</strong> để chạy thử phần biểu mẫu–tổng hợp với dữ liệu mẫu.</li>
+<li>Nhập dữ liệu giả <code>ds-bao-cao-tuan</code> qua biểu mẫu 5 lần (mỗi tổ một lần, tổ E bỏ qua), xem bảng tính.</li>
+<li>Dán vị trí (đường dẫn thư mục, không dán liên kết mở công khai) của biểu mẫu, bảng tính, thư mục phát hành và lịch nhắc vào SOP.</li>
+<li>(Tùy chọn) Dùng prompt <code>p-r02</code> để viết nháp nhận xét tuần từ bảng tổng hợp; biến cần điền là <em>tuần</em>, <em>trường</em>, <em>danh sách tổ</em>, <em>bảng dữ liệu</em>.</li>
+</ol>
+<p>Sản phẩm nộp: SOP báo cáo tuần đã có liên kết nội bộ, ma trận quyền, kết quả 6 ca kiểm thử.</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra đúng (rút gọn):</p>
+<table>
+<thead>
+<tr>
+<th>Thư mục</th>
+<th>BGH</th>
+<th>PHT</th>
+<th>Tổ trưởng</th>
+<th>GV</th>
+<th>Văn thư</th>
+<th>Truy cập chung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01_BanGiamHieu</td>
+<td>Chỉnh sửa</td>
+<td>Chỉnh sửa</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Bị hạn chế</td>
+</tr>
+<tr>
+<td>02_BaoCaoTuan/DuLieu</td>
+<td>Xem</td>
+<td>Chỉnh sửa</td>
+<td>— (gửi qua biểu mẫu)</td>
+<td>—</td>
+<td>—</td>
+<td>Bị hạn chế</td>
+</tr>
+<tr>
+<td>02_BaoCaoTuan/PhatHanh</td>
+<td>Chỉnh sửa</td>
+<td>Chỉnh sửa</td>
+<td>Xem</td>
+<td>Xem</td>
+<td>Xem</td>
+<td>Bị hạn chế</td>
+</tr>
+<tr>
+<td>03_To_A</td>
+<td>Xem</td>
+<td>Xem</td>
+<td>Chỉnh sửa (tổ A)</td>
+<td>Chỉnh sửa (tổ A)</td>
+<td>—</td>
+<td>Bị hạn chế</td>
+</tr>
+<tr>
+<td>08_VanThu</td>
+<td>Xem</td>
+<td>Xem</td>
+<td>—</td>
+<td>—</td>
+<td>Chỉnh sửa</td>
+<td>Bị hạn chế</td>
+</tr>
+<tr>
+<td>09_ChiaSeToanTruong</td>
+<td>Chỉnh sửa</td>
+<td>Chỉnh sửa</td>
+<td>Xem</td>
+<td>Xem</td>
+<td>Xem</td>
+<td>Trong tổ chức, xem</td>
+</tr>
+</tbody>
+</table>
+<p>Checklist:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Thư mục gốc thuộc kho chung hoặc tài khoản công vụ, không thuộc tài khoản cá nhân.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không thư mục nào ở chế độ “bất kỳ ai có đường liên kết”.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Chia sẻ theo nhóm, không theo từng người lẻ (trừ ngoại lệ có ghi lý do).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Tổ trưởng không có quyền chỉnh sửa bảng dữ liệu tổng hợp.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Lịch nhắc là chuỗi lặp, có liên kết biểu mẫu trong mô tả.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Trang tổng hợp đã khóa, chỉ PHT sửa.</li>
+<li class="task-list-item"><input type="checkbox" disabled> SOP ghi người dự phòng khi PHT vắng.</li>
+</ul>
+<p>Ca kiểm thử (dùng tài khoản thử):</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tài khoản GV tổ B mở <code>03_To_A</code></td>
+<td>Không mở được, hiện nút xin quyền</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tài khoản ngoài tổ chức mở biểu mẫu</td>
+<td>Bị yêu cầu đăng nhập tài khoản trường</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tổ trưởng sửa ô B8 trang TongHop</td>
+<td>Bị chặn hoặc cảnh báo</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Tổ trưởng mở <code>PhatHanh</code></td>
+<td>Xem được, không có nút chỉnh sửa</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Xem lịch tuần có ngày nghỉ lễ</td>
+<td>Lần nhắc đó đã xóa, chuỗi còn lại giữ nguyên</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Kiểm tra chủ sở hữu tệp bảng tính</td>
+<td>Tài khoản/kho của trường</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai: mở hộp thoại chia sẻ của thư mục con. Nếu thấy dòng “được kế thừa từ…” với quyền rộng hơn ma trận, lỗi nằm ở thư mục cha.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: giữa năm có PHT mới. Nếu chia sẻ theo nhóm, chỉ cần đổi thành viên nhóm PHT; nếu chia sẻ theo người, phải rà từng thư mục. Đây là phép thử chất lượng cây quyền.</p>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Cây thư mục theo nhóm/lớp độ tuổi (nhà trẻ, mẫu giáo bé, nhỡ, lớn), thêm nhánh bán trú và y tế. Ảnh hoạt động của trẻ, phiếu sức khỏe là dữ liệu cá nhân của trẻ em: đặt trong nhánh riêng, chỉ người phụ trách xem, không đặt ở nhánh chia sẻ toàn trường.</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>Nhánh theo khối 1–5. Lịch nhắc thêm mốc nhận xét giữa kỳ, cuối kỳ. Không lưu bảng nhận xét từng học sinh trong thư mục chia sẻ toàn trường; tệp đánh giá học sinh theo phân quyền của phần mềm quản lý (TT 27/2020 đã được TT 89/2026 sửa đổi).</p>
+<h3 id="thcs">THCS</h3>
+<p>Nhánh theo tổ chuyên môn; trong mỗi tổ có <code>KeHoach</code>, <code>ChuyenDe</code>, <code>DeKiemTra</code>. Thư mục đề kiểm tra chưa dùng: chỉ tổ trưởng và người ra đề có quyền, đặt hạn rà quyền sau mỗi kỳ.</p>
+<h3 id="thpt">THPT</h3>
+<p>Thêm nhánh hồ sơ tư vấn hướng nghiệp và ôn thi lớp 12 với quyền hẹp. Đề kiểm tra chung do Sở ra (nếu có) không lưu ở thư mục chia sẻ của trường trước thời điểm dùng.</p>
+<p><strong>Phương án ngoại tuyến và bản in:</strong> khi mất mạng, dùng bản in của tài nguyên <code>tpl-t01-thu-muc-phan-quyen</code> làm sổ quyền; tổ trưởng nộp mẫu giấy cùng cột với biểu mẫu, PHT nhập một lần khi có mạng. Bản sao lưu ngoại tuyến (nếu cần) lưu trên thiết bị của trường có mật khẩu, không trên máy cá nhân.</p>
+<p><strong>Cảnh báo pháp lý:</strong> hồ sơ quản lý dùng dạng điện tử là chủ yếu (TT 15/2026, Điều 21 khoản 4), nhưng từng loại hồ sơ cụ thể vẫn theo quy định hiện hành. Thư mục chứa dữ liệu cá nhân phải phân quyền, giới hạn truy cập (NĐ 356/2025, Điều 4 khoản 2) và chỉ dùng đúng mục đích (Luật 91/2025, Điều 3). Các trích dẫn này chưa qua người duyệt pháp lý của khóa.</p>
+<p><strong>Chỉ số hiệu quả</strong> (đo theo tổ/trường, không xếp hạng cá nhân): số thư mục có quyền “bất kỳ ai” (baseline đếm trước khi làm, mục tiêu 0); số lần phải dựng lại tệp do bị sửa nhầm mỗi tháng; tỷ lệ tổ nộp đúng hạn sau khi có lịch nhắc; thời gian bàn giao khi đổi nhân sự.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho PHT hoặc cán bộ phụ trách CNTT hướng dẫn tổ trưởng (người học tự bấm trên máy mình):</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Chiếu Hình 1, kể tình huống tổ C để liên kết “bất kỳ ai”</td>
+<td>“Quyền xem có làm lộ dữ liệu không?”</td>
+</tr>
+<tr>
+<td>5–15</td>
+<td>Demo Bước 1–2: tạo cây, đặt tên theo quy tắc</td>
+<td>“Tên tệp này cho biết những gì?”</td>
+</tr>
+<tr>
+<td>15–25</td>
+<td>Từng người chia sẻ thư mục tổ mình theo ma trận (Bước 3–5)</td>
+<td>“Tệp con nhận quyền từ đâu?”</td>
+</tr>
+<tr>
+<td>25–33</td>
+<td>Tạo lịch nhắc lặp, gắn liên kết biểu mẫu (Bước 6–7)</td>
+<td>“Tuần nghỉ lễ xử lý thế nào?”</td>
+</tr>
+<tr>
+<td>33–40</td>
+<td>Cặp đôi dùng tài khoản thử chạy ca 1–4 của mục 7</td>
+<td>“Ca nào sai? Sửa ở thư mục nào?”</td>
+</tr>
+<tr>
+<td>40–45</td>
+<td>Chốt: điền ma trận quyền của tổ vào SOP</td>
+<td>“Ai là người dự phòng?”</td>
+</tr>
+</tbody>
+</table>
+<p>Hoạt động đồng đẳng: hai tổ trưởng đổi vai, người này đóng vai “người ngoài trường” thử mở thư mục của người kia. Hỗ trợ 1:1: với người chưa quen, chỉ làm Bước 3–5 trên một thư mục, người hướng dẫn ngồi cạnh và chỉ hỏi “nút nào đổi quyền truy cập chung?”.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 3 tiêu chí (0 = chưa thấy, 1 = đang hình thành, 2 = đạt, 3 = tốt) và trả lời 3 câu hỏi có phản hồi. Minh chứng nộp vào <strong>P3</strong>: ảnh cây thư mục (che tên người), ma trận quyền đã điền, bảng 6 ca kiểm thử có kết quả, SOP báo cáo tuần có liên kết nội bộ.</p>
+<p>Hành động tiếp theo: trong 30 ngày, rà quyền toàn bộ thư mục chung hiện có, đếm số thư mục mở “bất kỳ ai” trước và sau, rồi áp cùng cấu trúc cho một hồ sơ lặp khác (lịch công tác, biên bản họp).</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t01-workspace-m365--mn/" data-level="MN"><span class="badge">Mầm non</span><strong style="display:block;margin:.35rem 0">Cây thư mục công vụ + ma trận quyền + nhịp báo ăn (P3)</strong><span class="hint">Trường Mầm non Hoa Sen, xã Hòa Bình (hư cấu), 2 điểm trường, 11 nhóm lớp, 320 trẻ, 26 giáo viên, 8 nhân viên</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t01-workspace-m365--th/" data-level="TH"><span class="badge">Tiểu học</span><strong style="display:block;margin:.35rem 0">Cây thư mục Teams/SharePoint + ma trận quyền + lịch mốc nhận xét (P3)</strong><span class="hint">Trường Tiểu học Minh Họa, xã Tân Lập (hư cấu), 20 lớp, 640 học sinh, 31 giáo viên</span><br><span class="hint">Mức 1 · Hỏi – đáp gợi ý</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t01-workspace-m365--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Cây thư mục tổ chuyên môn + ma trận quyền theo vòng đời đề + lịch mốc kiểm tra (P3)</strong><span class="hint">Trường THCS Hoa Sen, phường An Phú (hư cấu), 28 lớp, 1.120 học sinh, 60 giáo viên, 6 tổ chuyên môn</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t01-workspace-m365--thpt/" data-level="THPT"><span class="badge">THPT</span><strong style="display:block;margin:.35rem 0">Cây thư mục + ma trận quyền có tài khoản học sinh + biểu mẫu báo sự cố phòng máy (P3)</strong><span class="hint">Trường THPT Minh Họa, xã Hòa Bình (hư cấu), 33 lớp, 1.450 học sinh, 78 giáo viên, 3 phòng máy</span><br><span class="hint">Mức 1 · Hỏi – đáp gợi ý</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. Thư mục &quot;02_BaoCaoTuan&quot; đặt chế độ &quot;Bất kỳ ai có đường liên kết đều có thể xem&quot;. Rủi ro chính là gì?</legend><label class="opt"><input type="radio" name="q-tool-t01-workspace-m365-0" value="0"> <span>Không có rủi ro vì chỉ xem, không sửa được</span></label><label class="opt"><input type="radio" name="q-tool-t01-workspace-m365-0" value="1"> <span>Liên kết bị chuyển tiếp thì người ngoài trường đọc được, kể cả tệp thêm vào sau</span></label><label class="opt"><input type="radio" name="q-tool-t01-workspace-m365-0" value="2"> <span>Chỉ làm chậm tốc độ mở tệp</span></label><div class="feedback" aria-live="polite" hidden></div><template>Quyền xem vẫn là lộ thông tin. Quyền đặt ở thư mục được tệp con kế thừa, nên tệp thêm sau cũng lộ. Đặt &quot;Bị hạn chế&quot; hoặc &quot;trong tổ chức&quot;.</template></fieldset><fieldset data-answer="2"><legend>Câu 2. GV A tạo thư mục tổ bằng Gmail cá nhân rồi chia sẻ cho cả tổ. Khi GV A chuyển công tác, điều gì dễ xảy ra?</legend><label class="opt"><input type="radio" name="q-tool-t01-workspace-m365-1" value="0"> <span>Thư mục tự chuyển sang tài khoản trường</span></label><label class="opt"><input type="radio" name="q-tool-t01-workspace-m365-1" value="1"> <span>Không ảnh hưởng gì</span></label><label class="opt"><input type="radio" name="q-tool-t01-workspace-m365-1" value="2"> <span>Trường có thể mất quyền kiểm soát hoặc mất cả thư mục vì chủ sở hữu là cá nhân</span></label><div class="feedback" aria-live="polite" hidden></div><template>Chủ sở hữu quyết định xóa, chuyển, chia sẻ. Thư mục công vụ phải do tài khoản trường hoặc Drive dùng chung/nhóm Teams sở hữu.</template></fieldset><fieldset data-answer="0"><legend>Câu 3. Tổ trưởng cần gửi số liệu nhưng không được sửa bảng tổng hợp. Cách nào đúng?</legend><label class="opt"><input type="radio" name="q-tool-t01-workspace-m365-2" value="0"> <span>Tổ trưởng điền biểu mẫu; bảng tính chỉ PHT sửa, BGH xem</span></label><label class="opt"><input type="radio" name="q-tool-t01-workspace-m365-2" value="1"> <span>Cho tổ trưởng quyền Người chỉnh sửa bảng tính</span></label><label class="opt"><input type="radio" name="q-tool-t01-workspace-m365-2" value="2"> <span>Gửi bảng tính qua tin nhắn cho mọi người tự cập nhật</span></label><div class="feedback" aria-live="polite" hidden></div><template>Biểu mẫu là cửa vào dữ liệu; bảng tính là nơi tổng hợp. Tách hai việc thì không ai vô tình xóa công thức.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Cây thư mục và tên tệp</th><td><label class="opt"><input type="radio" name="r-tool-t01-workspace-m365-0" value="0" data-ri="0"> <span>Tệp rải rác, không có thư mục chung</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t01-workspace-m365-0" value="1" data-ri="0"> <span>Có thư mục chung nhưng đặt tên tùy người, chủ sở hữu là tài khoản cá nhân</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t01-workspace-m365-0" value="2" data-ri="0"> <span>Cây 3 cấp, quy tắc tên thống nhất, chủ sở hữu là tài khoản công vụ</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t01-workspace-m365-0" value="3" data-ri="0"> <span>Như mức 2, có người phụ trách từng nhánh và lịch rà soát cuối học kỳ</span></label></td></tr><tr><th scope="row">Phân quyền</th><td><label class="opt"><input type="radio" name="r-tool-t01-workspace-m365-1" value="0" data-ri="1"> <span>Liên kết mở cho bất kỳ ai</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t01-workspace-m365-1" value="1" data-ri="1"> <span>Giới hạn trong trường nhưng mọi người đều chỉnh sửa được</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t01-workspace-m365-1" value="2" data-ri="1"> <span>Quyền theo vai trò, tối thiểu cần thiết, có ma trận ghi lại</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t01-workspace-m365-1" value="3" data-ri="1"> <span>Như mức 2, đã kiểm thử bằng tài khoản thử và tắt quyền chia sẻ lại của người chỉnh sửa</span></label></td></tr><tr><th scope="row">Lịch, biểu mẫu, bảng tính</th><td><label class="opt"><input type="radio" name="r-tool-t01-workspace-m365-2" value="0" data-ri="2"> <span>Chưa dùng</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t01-workspace-m365-2" value="1" data-ri="2"> <span>Có biểu mẫu hoặc lịch nhưng rời rạc</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t01-workspace-m365-2" value="2" data-ri="2"> <span>Lịch nhắc lặp, biểu mẫu nối bảng tính, vùng tổng hợp được khóa</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t01-workspace-m365-2" value="3" data-ri="2"> <span>Như mức 2, các liên kết được ghi đủ vào SOP và có người dự phòng</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-tool-t01-workspace-m365">Ghi chú riêng cho bài này</label><textarea id="notes-tool-t01-workspace-m365" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt15-2026"><strong>15/2026/TT-BGDĐT</strong></a> – Ban hành Điều lệ trường tiểu học, trường trung học cơ sở, trường trung học phổ thông và trường phổ thông có nhiều cấp học · <em>Điều 21 khoản 4 – hồ sơ quản lý dùng dạng điện tử là chủ yếu</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 3 – nguyên tắc xử lý dữ liệu cá nhân</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#nd356-2025"><strong>356/2025/NĐ-CP</strong></a> – Quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân · <em>Điều 4 khoản 2 – phân quyền, giới hạn truy cập</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

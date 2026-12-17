@@ -1,0 +1,486 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Học sinh lớp 8 hay coi kết quả 50 lần thử của nhóm mình là &quot;xác suất đúng&quot;. Kit 45 phút cho 8 nhóm tung nắp chai thật, gộp dữ liệu cả lớp, vẽ đồ thị tần số tương đối cộng dồn và thấy kết quả ổn định dần quanh 0,39 khi số lần thử tăng."><title>Xác suất thực nghiệm qua tung nắp chai – đồ thị tần số tương đối cộng dồn · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><span aria-current="page">Xác suất thực nghiệm qua tung nắp chai – đồ thị tần số tương đối cộng dồn</span></li></ol></nav><article class="lesson" data-lesson-id="kit-k20-nang-cao"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">THCS</span><span class="badge muted">Nâng cao</span><span class="badge muted">45 phút</span><span class="badge muted">K20</span></p><h1>Xác suất thực nghiệm qua tung nắp chai – đồ thị tần số tương đối cộng dồn</h1><p class="lead">Học sinh lớp 8 hay coi kết quả 50 lần thử của nhóm mình là &quot;xác suất đúng&quot;. Kit 45 phút cho 8 nhóm tung nắp chai thật, gộp dữ liệu cả lớp, vẽ đồ thị tần số tương đối cộng dồn và thấy kết quả ổn định dần quanh 0,39 khi số lần thử tăng.</p><dl class="kv"><dt>Dành cho</dt><dd>Giáo viên, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b6/">Buổi 6: AI sư phạm, khảo thí, dashboard và AI Skills</a></dd><dt>Cần có trước</dt><dd>Học sinh biết tính tỉ số, làm tròn đến hàng phần nghìn và đọc biểu đồ đoạn thẳng; Mỗi nhóm có 1 nắp chai nhựa cùng loại; GV có bảng tính hoặc giấy kẻ ô</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Học sinh tính đúng tần số tương đối của từng nhóm và tần số tương đối cộng dồn sau 50, 100, …, 400 lần tung</li><li>Học sinh vẽ và đọc được đồ thị tần số tương đối cộng dồn, chỉ ra trục dọc bắt đầu từ đâu</li><li>Học sinh ước lượng xác suất nắp chai rơi ngửa và giải thích vì sao ước lượng từ 400 lần đáng tin hơn từ 50 lần</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-k20-nc">p-k20-nc</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Lớp 8D của <strong>Trường Minh Họa</strong> (trường giả lập) có 32 học sinh chia 8 nhóm A–H. GV A cho mỗi nhóm tung một nắp chai nhựa cùng loại 50 lần, đếm số lần nắp rơi <strong>ngửa</strong> (mặt trong hướng lên). Kết quả (dữ liệu giả lập, dùng khi lớp chưa có số liệu thật):</p>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th style="text-align: right">A</th>
+<th style="text-align: right">B</th>
+<th style="text-align: right">C</th>
+<th style="text-align: right">D</th>
+<th style="text-align: right">E</th>
+<th style="text-align: right">F</th>
+<th style="text-align: right">G</th>
+<th style="text-align: right">H</th>
+<th style="text-align: right">Tổng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Số lần ngửa / 50</td>
+<td style="text-align: right">18</td>
+<td style="text-align: right">22</td>
+<td style="text-align: right">15</td>
+<td style="text-align: right">20</td>
+<td style="text-align: right">19</td>
+<td style="text-align: right">23</td>
+<td style="text-align: right">17</td>
+<td style="text-align: right">21</td>
+<td style="text-align: right">155 / 400</td>
+</tr>
+</tbody>
+</table>
+<p>Sau khi tính, nhóm C nói “xác suất ngửa là 0,30”, nhóm F nói “là 0,46”, hai nhóm cãi nhau ai đúng. Ba em khác nói “phải là 0,5 vì chỉ có hai mặt”. Nếu GV chốt bằng một con số, học sinh không hiểu vì sao các nhóm khác nhau và sẽ tiếp tục tin kết quả nhỏ lẻ. Ra đời sống, đó là gốc của kết luận vội từ vài lần quan sát. Nếu GV dùng biểu đồ trên mạng, trục có thể bị cắt mà không ghi, làm chênh lệch trông lớn hơn thật.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Xác suất thực nghiệm</strong> của biến cố E sau n lần thử = (số lần E xảy ra) : n. Đó là <strong>tần số tương đối</strong>. Khi gộp dần các lần thử, ta có <strong>tần số tương đối cộng dồn</strong> = tổng số lần xảy ra đến lúc đó : tổng số lần thử đến lúc đó. Khi số lần thử lớn, tần số tương đối thường ổn định quanh một giá trị; ta dùng giá trị ấy để <strong>ước lượng</strong> xác suất.</p>
+<p>Ẩn dụ: hỏi một người qua đường “món nào ngon nhất chợ” thì câu trả lời may rủi. Hỏi 400 người thì ý kiến chung rõ hơn. Mỗi nhóm 50 lần như hỏi vài người; cả lớp 400 lần như hỏi cả xóm.</p>
+<p>Ví dụ đúng: sau 400 lần, 155 lần ngửa, ước lượng P(ngửa) ≈ 155 : 400 = 0,3875 ≈ 0,39. Phản ví dụ: “nắp chai có hai mặt nên P(ngửa) = 0,5”. Hai mặt không có khả năng như nhau, vì nắp có hình dạng không cân đối. Cũng sai khi nói “đã ngửa 3 lần liền thì lần sau chắc sấp”.</p>
+<table>
+<thead>
+<tr>
+<th>Dễ nhầm</th>
+<th>Thực ra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tần số (18 lần)</td>
+<td>Tần số tương đối (18 : 50 = 0,36)</td>
+</tr>
+<tr>
+<td>Xác suất thực nghiệm = xác suất chính xác</td>
+<td>Là ước lượng, thay đổi theo lần thử</td>
+</tr>
+<tr>
+<td>Cộng dồn = cộng các tỉ lệ</td>
+<td>Cộng số lần xảy ra, chia cho tổng số lần thử</td>
+</tr>
+<tr>
+<td>Xác suất lý thuyết (đồng xu cân đối: 0,5)</td>
+<td>Nắp chai không tính được bằng lý thuyết đơn giản</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Yêu cầu cần đạt</strong> bài hướng tới: tính xác suất thực nghiệm; nhận biết mối liên hệ giữa xác suất thực nghiệm và xác suất khi số lần thử lớn; đọc, vẽ biểu đồ từ dữ liệu. Đây là cách diễn đạt của nhóm biên soạn. GV đối chiếu nguyên văn yêu cầu cần đạt môn Toán lớp 8 (mạch Thống kê và Xác suất) trong Chương trình GDPT 2018 (TT 32/2018/TT-BGDĐT, sửa đổi bởi TT 17/2025/TT-BGDĐT); bài không gán mã yêu cầu cần đạt.</p>
+<p>Khung 4C:</p>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context – Bối cảnh</td>
+<td>Nắp chai rơi ngửa hay sấp? Mỗi nhóm tung 50 lần</td>
+</tr>
+<tr>
+<td>Challenge – Thử thách</td>
+<td>“Nhóm nào đúng, 0,30 hay 0,46? Có cách nào biết gần đúng hơn?”</td>
+</tr>
+<tr>
+<td>Concept – Khái niệm</td>
+<td>Tần số tương đối, cộng dồn, đồ thị ổn định dần</td>
+</tr>
+<tr>
+<td>Conclusion – Kết luận</td>
+<td>Ước lượng P(ngửa) ≈ 0,39 với loại nắp này; nêu giới hạn</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dành-cho-cbql-không-chuyên-môn-môn-này">Dành cho CBQL không chuyên môn môn này</h3>
+<p>Bản chất: bài dạy rằng kết luận từ ít lần quan sát thì dao động, gộp nhiều lần quan sát thì ổn định hơn. Đây cũng là nguyên tắc khi nhà trường đọc số liệu. Dấu hiệu GV làm đúng: học sinh tung thật, tự ghi số liệu; GV để các nhóm có kết quả khác nhau tranh luận; đồ thị ghi rõ trục bắt đầu từ đâu. Dấu hiệu chưa đúng: GV đọc “xác suất bằng 0,5”; số liệu lấy sẵn mà học sinh không làm thí nghiệm; chỉ tính, không vẽ, không giải thích.</p>
+<p>Ba câu hỏi trao đổi với GV:</p>
+<ol>
+<li>“Khi hai nhóm có kết quả khác nhau, thầy cô xử lý thế nào?”</li>
+<li>“Học sinh nói gì về trục dọc của đồ thị?”</li>
+<li>“Thầy cô có cho học sinh nêu giới hạn của ước lượng (loại nắp, cách tung) không?”</li>
+</ol>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát: ô vuông rỗng là kết quả riêng của từng nhóm, chấm tròn nối nhau là tần số tương đối cộng dồn. Ô vuông nằm trong khoảng nào? Đường chấm tròn nằm trong khoảng nào sau 150 lần? Trục dọc bắt đầu từ số mấy?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 330" role="img" aria-labelledby="k20nc-fig1-t k20nc-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="k20nc-fig1-t">Tần số tương đối nắp chai ngửa theo từng nhóm và cộng dồn</title>
+  <desc id="k20nc-fig1-d">Trục ngang là tổng số lần tung từ 50 đến 400, trục dọc là tần số tương đối từ 0,25 đến 0,50 (trục bị cắt, không bắt đầu từ 0). Ô vuông rỗng của 8 nhóm lần lượt 0,36; 0,44; 0,30; 0,40; 0,38; 0,46; 0,34; 0,42, dao động từ 0,30 đến 0,46. Đường cộng dồn qua 0,360; 0,400; 0,367; 0,375; 0,376; 0,390; 0,383; 0,388, nằm trong khoảng 0,36 đến 0,40 và ổn định quanh 0,39.</desc>
+  <style>.k20q{stroke:#c9d3df;stroke-width:1}.k20t{font:13px system-ui,sans-serif;fill:#10233f}.k20b{font:700 13px system-ui,sans-serif;fill:#10233f}</style>
+  <path class="k20q" d="M80 40H560M80 88H560M80 136H560M80 184H560M80 232H560"/>
+  <path d="M80 30V280H570" stroke="#10233f" stroke-width="2" fill="none"/>
+  <path d="M74 292L86 286M74 298L86 292" stroke="#10233f" stroke-width="2"/>
+  <text x="72" y="45" class="k20t" text-anchor="end">0,50</text><text x="72" y="93" class="k20t" text-anchor="end">0,45</text><text x="72" y="141" class="k20t" text-anchor="end">0,40</text><text x="72" y="189" class="k20t" text-anchor="end">0,35</text><text x="72" y="237" class="k20t" text-anchor="end">0,30</text><text x="72" y="285" class="k20t" text-anchor="end">0,25</text>
+  <text x="140" y="298" class="k20t" text-anchor="middle">50</text><text x="200" y="298" class="k20t" text-anchor="middle">100</text><text x="260" y="298" class="k20t" text-anchor="middle">150</text><text x="320" y="298" class="k20t" text-anchor="middle">200</text><text x="380" y="298" class="k20t" text-anchor="middle">250</text><text x="440" y="298" class="k20t" text-anchor="middle">300</text><text x="500" y="298" class="k20t" text-anchor="middle">350</text><text x="560" y="298" class="k20t" text-anchor="middle">400</text>
+  <text x="320" y="322" class="k20b" text-anchor="middle">Tổng số lần tung (cộng dồn qua nhóm A → H)</text>
+  <text x="10" y="20" class="k20b">Tần số tương đối "ngửa"</text>
+  <g fill="#fff" stroke="#6b4e16" stroke-width="2"><rect x="136" y="170.4" width="8" height="8"/><rect x="196" y="93.6" width="8" height="8"/><rect x="256" y="228" width="8" height="8"/><rect x="316" y="132" width="8" height="8"/><rect x="376" y="151.2" width="8" height="8"/><rect x="436" y="74.4" width="8" height="8"/><rect x="496" y="189.6" width="8" height="8"/><rect x="556" y="112.8" width="8" height="8"/></g>
+  <polyline points="140,174.4 200,136 260,168 320,160 380,159 440,145.6 500,152.5 560,148" fill="none" stroke="#10233f" stroke-width="3"/>
+  <g fill="#10233f"><circle cx="140" cy="174.4" r="4.5"/><circle cx="200" cy="136" r="4.5"/><circle cx="260" cy="168" r="4.5"/><circle cx="320" cy="160" r="4.5"/><circle cx="380" cy="159" r="4.5"/><circle cx="440" cy="145.6" r="4.5"/><circle cx="500" cy="152.5" r="4.5"/><circle cx="560" cy="148" r="4.5"/></g>
+  <text x="568" y="152" class="k20b">0,388</text>
+  <rect x="584" y="196" width="8" height="8" fill="#fff" stroke="#6b4e16" stroke-width="2"/><text x="600" y="205" class="k20t">từng nhóm</text>
+  <circle cx="588" cy="226" r="4.5" fill="#10233f"/><text x="600" y="231" class="k20t">cộng dồn</text>
+  <text x="584" y="258" class="k20t">Trục dọc bị cắt:</text><text x="584" y="276" class="k20t">bắt đầu từ 0,25</text>
+</svg>
+<figcaption>Hình 1. Kết quả từng nhóm dao động 0,30–0,46; đường cộng dồn ổn định gần 0,39 (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<p>Hai ký hiệu khác hình dạng (vuông rỗng, tròn đặc) nên in đen trắng vẫn phân biệt được. Ký hiệu gãy trục ở góc dưới trái nhắc rằng trục dọc không bắt đầu từ 0. GV hỏi: “Nếu trục bắt đầu từ 0, các ô vuông trông xa nhau hơn hay gần nhau hơn?”.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí, truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: nắp chai, bảng kiểm đếm, giấy kẻ ô</td>
+<td>Tung thật, ghi vạch, tính tay, vẽ tay</td>
+<td>Gần như không tốn, không cần mạng</td>
+<td>Tính tay dễ sai, mất thời gian</td>
+<td><strong>Mặc định</strong></td>
+</tr>
+<tr>
+<td>AI chat (cho GV)</td>
+<td>Prompt <code>p-k20-nc</code>: từ số liệu tổng hợp của lớp (không tên), lập bảng cộng dồn nháp và câu hỏi thảo luận</td>
+<td>Tùy dịch vụ, kiểm tra trang chính thức</td>
+<td>Có thể tính sai, làm tròn không nhất quán, nói “xác suất đúng là…”</td>
+<td>Khi cần câu hỏi thảo luận từ dữ liệu thật của lớp</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Đọc bảng tính số liệu, vẽ đồ thị, xuất phiếu</td>
+<td>Cần môi trường được phép</td>
+<td>Phải kiểm từng ô; không gửi ra ngoài</td>
+<td>Tổ dạy nhiều lớp cùng thí nghiệm</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có: bảng tính (Sheets/Excel)</td>
+<td>Nhập số lần ngửa, công thức cộng dồn, biểu đồ đường</td>
+<td>Theo tài khoản trường, kiểm tra trang chính thức</td>
+<td>Mặc định có thể tự cắt trục, cần chỉnh</td>
+<td>Lớp có máy chiếu</td>
+</tr>
+</tbody>
+</table>
+<p>Tên menu bảng tính chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm chức năng chèn biểu đồ đường và tùy chỉnh trục.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Bước 1. Chuẩn bị.</strong> 8 nắp chai cùng loại (rửa sạch), 8 khay hoặc hộp giấy để tung trong đó cho nắp không lăn đi. In bảng kiểm đếm và phiếu. Thống nhất cách tung: lắc trong lòng bàn tay, thả từ độ cao khoảng 20 cm xuống khay. Lỗi thường gặp: mỗi nhóm tung một kiểu, kết quả khó gộp. Cách sửa: GV làm mẫu một lần trước lớp.</p>
+<p><strong>Bước 2. Lập bảng tính (nếu có máy).</strong> Cột A: nhóm; cột B: số lần ngửa; cột C: tổng lần tung cộng dồn (50, 100, …); cột D: số ngửa cộng dồn (cộng dần cột B); cột E = D : C. Vẽ biểu đồ đường cột E theo cột C. Lỗi thường gặp: công thức E lấy B : 50 (từng nhóm) thay cho D : C (cộng dồn). Cách sửa: thử ô hàng 2, phải ra 40 : 100 = 0,400 với dữ liệu giả lập.</p>
+<p><strong>Bước 3. Dạy theo tiến trình 45 phút.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Bước 4C</th>
+<th>GV làm</th>
+<th>HS làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–4</td>
+<td>Context</td>
+<td>Giơ nắp chai, hỏi “ngửa hay sấp dễ xảy ra hơn?”</td>
+<td>Dự đoán, ghi một con số từ 0 đến 1</td>
+</tr>
+<tr>
+<td>4–12</td>
+<td>Context</td>
+<td>Làm mẫu cách tung; phát bảng kiểm</td>
+<td>Cặp đôi: một em tung, một em ghi vạch; đủ 50 lần</td>
+</tr>
+<tr>
+<td>12–16</td>
+<td>Challenge</td>
+<td>Ghi kết quả 8 nhóm lên bảng; hỏi “nhóm nào đúng?”</td>
+<td>Tính tần số tương đối nhóm mình</td>
+</tr>
+<tr>
+<td>16–28</td>
+<td>Concept</td>
+<td>Hướng dẫn cộng dồn, cho cả lớp điền bảng</td>
+<td>Điền bảng cộng dồn, vẽ hai loại điểm trên giấy kẻ ô</td>
+</tr>
+<tr>
+<td>28–36</td>
+<td>Concept</td>
+<td>Chiếu Hình 1 hoặc đồ thị bảng tính của lớp; hỏi về trục</td>
+<td>So độ dao động của ô vuông và đường cộng dồn</td>
+</tr>
+<tr>
+<td>36–42</td>
+<td>Conclusion</td>
+<td>Hỏi “ước lượng P(ngửa) bằng bao nhiêu, đúng với điều kiện gì?”</td>
+<td>Viết ước lượng và một giới hạn</td>
+</tr>
+<tr>
+<td>42–45</td>
+<td>Conclusion</td>
+<td>Thu phiếu ra cửa</td>
+<td>Một câu so sánh 50 lần và 400 lần</td>
+</tr>
+</tbody>
+</table>
+<p>Nếu số liệu thật của lớp khác dữ liệu giả lập, dùng số liệu thật; GV tính lại đáp án trên bảng tính trước khi chốt.</p>
+<p><strong>Bước 4. Prompt <code>p-k20-nc</code> (sau giờ, tùy chọn).</strong> Dán số lần ngửa của 8 nhóm (chỉ chữ cái nhóm, không tên học sinh). Tự kiểm mọi số trong bảng cộng dồn AI trả về; gạch câu nào nói “xác suất chính xác là…”.</p>
+<p><strong>Bước 5. Storyboard video (khoảng 50 giây).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Khung</th>
+<th>Hình</th>
+<th>Lời thoại / phụ đề</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tay thả nắp chai vào khay</td>
+<td>“Ngửa hay sấp? Ta không tính được bằng lý thuyết.”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Bảng kiểm đếm 50 lần của một nhóm</td>
+<td>“Nhóm C: 15 lần ngửa, 0,30. Nhóm F: 23 lần, 0,46.”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Bảng cộng dồn điền dần</td>
+<td>“Gộp cả lớp: cộng số lần ngửa, chia tổng số lần tung.”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Đồ thị Hình 1, đường cộng dồn sáng dần</td>
+<td>“Càng nhiều lần tung, đường càng ít dao động.”</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Chữ “P(ngửa) ≈ 0,39 – loại nắp này, cách tung này”</td>
+<td>“Đây là ước lượng, có điều kiện.”</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>GV tự làm trước:</p>
+<ol>
+<li>Tung một nắp chai 50 lần ở nhà, ghi kết quả, so với các nhóm giả lập.</li>
+<li>Lập bảng tính cộng dồn với dữ liệu giả lập, kiểm ra 0,388 ở hàng cuối.</li>
+<li>Chỉnh trục dọc bảng tính bắt đầu từ 0, so hình với Hình 1.</li>
+<li>Điền prompt <code>p-k20-nc</code>: <em>lop</em> = 8, <em>bien_co</em> = nắp chai rơi ngửa, <em>so_lan_moi_nhom</em> = 50, <em>ket_qua_cac_nhom</em> = A 18, B 22, … H 21. So bảng AI với mục 7.</li>
+</ol>
+<p><strong>Phiếu học tập – Xác suất thực nghiệm</strong> (in A4; bản giấy dùng được khi không có màn hình; dữ liệu giả lập)</p>
+<p>Mã học sinh: <code>HS_DEMO_…</code> – Nhóm: ……</p>
+<p>Bài 1. Bảng kiểm đếm nhóm em (50 lần): Ngửa: ……… Sấp: ……… Tần số tương đối “ngửa”: ………</p>
+<p>Bài 2. Hoàn thành bảng cộng dồn (làm tròn đến hàng phần nghìn):</p>
+<table>
+<thead>
+<tr>
+<th>Sau nhóm</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+<th>F</th>
+<th>G</th>
+<th>H</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tổng lần tung</td>
+<td>50</td>
+<td>100</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>400</td>
+</tr>
+<tr>
+<td>Tổng lần ngửa</td>
+<td>18</td>
+<td>40</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>155</td>
+</tr>
+<tr>
+<td>Tần số tương đối</td>
+<td>0,360</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+<p>Bài 3. Vẽ trên giấy kẻ ô: ô vuông cho từng nhóm, chấm tròn nối nhau cho cộng dồn. Ghi tên hai trục.</p>
+<p>Bài 4. a) Kết quả từng nhóm nằm trong khoảng nào? b) Sau 150 lần, đường cộng dồn nằm trong khoảng nào?</p>
+<p>Bài 5. Ước lượng P(ngửa). Nếu tung 1 000 lần với cùng loại nắp và cách tung, khoảng bao nhiêu lần ngửa?</p>
+<p>Bài 6. Bạn nói “nắp chai có hai mặt nên P(ngửa) = 0,5”. Em đồng ý không? Dùng số liệu để trả lời.</p>
+<p>Phiếu ra cửa: “Kết quả 400 lần đáng tin hơn 50 lần vì ……”</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Đáp án (với dữ liệu giả lập):</p>
+<table>
+<thead>
+<tr>
+<th>Sau nhóm</th>
+<th style="text-align: right">A</th>
+<th style="text-align: right">B</th>
+<th style="text-align: right">C</th>
+<th style="text-align: right">D</th>
+<th style="text-align: right">E</th>
+<th style="text-align: right">F</th>
+<th style="text-align: right">G</th>
+<th style="text-align: right">H</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tổng lần tung</td>
+<td style="text-align: right">50</td>
+<td style="text-align: right">100</td>
+<td style="text-align: right">150</td>
+<td style="text-align: right">200</td>
+<td style="text-align: right">250</td>
+<td style="text-align: right">300</td>
+<td style="text-align: right">350</td>
+<td style="text-align: right">400</td>
+</tr>
+<tr>
+<td>Tổng lần ngửa</td>
+<td style="text-align: right">18</td>
+<td style="text-align: right">40</td>
+<td style="text-align: right">55</td>
+<td style="text-align: right">75</td>
+<td style="text-align: right">94</td>
+<td style="text-align: right">117</td>
+<td style="text-align: right">134</td>
+<td style="text-align: right">155</td>
+</tr>
+<tr>
+<td>Tần số tương đối</td>
+<td style="text-align: right">0,360</td>
+<td style="text-align: right">0,400</td>
+<td style="text-align: right">0,367</td>
+<td style="text-align: right">0,375</td>
+<td style="text-align: right">0,376</td>
+<td style="text-align: right">0,390</td>
+<td style="text-align: right">0,383</td>
+<td style="text-align: right">0,388</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Bài 4: a) từ 0,30 (nhóm C) đến 0,46 (nhóm F); b) từ 0,367 đến 0,390.</li>
+<li>Bài 5: P(ngửa) ≈ 0,39; khoảng 0,39 × 1 000 ≈ 390 lần (chấp nhận 388). Đây là ước lượng, số thật có thể khác.</li>
+<li>Bài 6: Không đồng ý. 155/400 ≈ 0,39 khác xa 0,5; hai mặt nắp không có khả năng xảy ra như nhau.</li>
+</ul>
+<p>Lỗi thường gặp và cách hỗ trợ:</p>
+<ul>
+<li>Chia cho số lần sấp (15 : 35): hỏi “tổng cộng em tung bao nhiêu lần?”.</li>
+<li>Cộng các tỉ lệ (0,36 + 0,44 = 0,80): cho làm lại bằng số lần (18 + 22 = 40 trên 100 lần).</li>
+<li>Làm tròn lúc thì 2, lúc thì 3 chữ số: thống nhất hàng phần nghìn.</li>
+<li>Coi đường cộng dồn “đứng yên” ở 0,39: nhắc vẫn dao động, chỉ ít hơn.</li>
+<li>Không nhận ra trục bị cắt: cho vẽ lại trục từ 0.</li>
+</ul>
+<p>Checklist GV:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Tổng 8 nhóm bằng 155 lần ngửa trên 400 lần (hoặc tổng thật của lớp).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Bảng cộng dồn dùng số lần, không cộng tỉ lệ.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đồ thị ghi tên trục và ghi rõ trục dọc bắt đầu từ đâu.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Hai loại điểm khác hình dạng, không chỉ khác màu.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mọi câu “xác suất bằng…” đổi thành “ước lượng xác suất khoảng…”.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đầu ra AI (nếu có) đã tính lại từng ô.</li>
+</ul>
+<p>Ca kiểm thử bảng tính:</p>
+<table>
+<thead>
+<tr>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hàng nhóm B</td>
+<td>40 : 100 = 0,400</td>
+</tr>
+<tr>
+<td>Hàng nhóm D</td>
+<td>75 : 200 = 0,375</td>
+</tr>
+<tr>
+<td>Hàng nhóm H</td>
+<td>155 : 400 = 0,3875 ≈ 0,388</td>
+</tr>
+<tr>
+<td>Đổi nhóm C thành 25</td>
+<td>Cộng dồn sau C: 65 : 150 ≈ 0,433; các hàng sau đổi theo</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: lặp lại với đồng xu cân đối (xác suất lý thuyết 0,5) và so: đường cộng dồn của đồng xu ổn định gần 0,5, của nắp chai gần 0,39. Học sinh nêu khác biệt giữa “biết trước bằng lý thuyết” và “chỉ ước lượng được”. Nhóm khá thử nắp chai loại khác và kiểm xem ước lượng có thay đổi không.</p>
+<p>Không có điện, không máy chiếu: bỏ bảng tính, vẽ đồ thị trên giấy kẻ ô khổ lớn dán bảng; mỗi nhóm lên đánh dấu điểm của mình. Không đủ nắp chai: dùng kẹp giấy gập, hạt đậu dẹt hay bất kỳ vật nhỏ, an toàn, hai mặt không đối xứng.</p>
+<p>Nhận xét theo hướng giúp tiến bộ: “Nhóm <code>HS_DEMO_05</code>–<code>HS_DEMO_08</code> đã tính đúng bảng cộng dồn. Lần sau các em ghi thêm điều kiện thí nghiệm bên cạnh ước lượng.” Đánh giá học sinh THCS theo TT 22/2021/TT-BGDĐT đã được sửa đổi bởi TT 89/2026/TT-BGDĐT; bài không nêu mức hay ngưỡng. Trích dẫn văn bản trong bài chưa qua người duyệt pháp lý.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho TTCM tập huấn tổ Toán:</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Chiếu bảng 8 nhóm giả lập; hỏi “nhóm nào đúng?”</td>
+<td>“Vì sao 0,30 và 0,46 đều có thể xảy ra?”</td>
+</tr>
+<tr>
+<td>5–15</td>
+<td>Mỗi GV tung nắp chai 50 lần theo cặp, ghi kết quả</td>
+<td>“Cách tung có ảnh hưởng không?”</td>
+</tr>
+<tr>
+<td>15–27</td>
+<td>Gộp kết quả của tổ, lập bảng cộng dồn trên bảng tính</td>
+<td>“Công thức ô cộng dồn là gì?”</td>
+</tr>
+<tr>
+<td>27–35</td>
+<td>Vẽ đồ thị hai lần: trục từ 0 và trục cắt; so cảm nhận</td>
+<td>“Hình nào dễ gây hiểu nhầm hơn?”</td>
+</tr>
+<tr>
+<td>35–45</td>
+<td>Thử prompt <code>p-k20-nc</code> với số liệu tổ; soát đầu ra; thống nhất phiếu dự giờ</td>
+<td>“AI có câu nào gọi ước lượng là xác suất chính xác?”</td>
+</tr>
+</tbody>
+</table>
+<p>Bản 15 phút: dùng dữ liệu giả lập, làm phút 15–35 rút gọn. Hoạt động đồng đẳng: hai lớp cùng khối gộp dữ liệu thành 800 lần và so đường cộng dồn. Hỗ trợ 1:1: GV chưa quen bảng tính dùng bảng giấy; TTCM ngồi cạnh khi GV lập công thức cộng dồn lần đầu.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>GV tự đánh giá theo rubric 3 tiêu chí (mức 0–3) và làm 3 câu hỏi. Người dự giờ dùng tiêu chí “Lập luận về ước lượng”, không chấm theo nhóm nào ra gần 0,39 nhất.</p>
+<p>Minh chứng nộp: <strong>P5</strong> – prompt <code>p-k20-nc</code> đã điền với số liệu nhóm và bảng cộng dồn GV đã tính lại; <strong>P7</strong> – phiếu dự giờ và ảnh đồ thị giấy của lớp (không có mặt học sinh).</p>
+<p>Hành động tiếp theo: dùng lại số liệu lớp ở tiết thống kê sau để luyện đọc biểu đồ bị cắt trục; tổ so số học sinh còn nói “xác suất bằng 0,5” ở đầu và cuối chủ đề.</p>
+<section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="0"><legend>Câu 1. Nhóm C tung 50 lần, nắp ngửa 15 lần. Tần số tương đối của biến cố &quot;ngửa&quot; là</legend><label class="opt"><input type="radio" name="q-kit-k20-nang-cao-0" value="0"> <span>0,30</span></label><label class="opt"><input type="radio" name="q-kit-k20-nang-cao-0" value="1"> <span>0,15</span></label><label class="opt"><input type="radio" name="q-kit-k20-nang-cao-0" value="2"> <span>0,35</span></label><div class="feedback" aria-live="polite" hidden></div><template>15 chia 50 bằng 0,30. Mẫu số là tổng số lần tung, không phải số lần sấp (35).</template></fieldset><fieldset data-answer="0"><legend>Câu 2. Sau 4 nhóm (200 lần), tổng số lần ngửa là 75. Tần số tương đối cộng dồn là</legend><label class="opt"><input type="radio" name="q-kit-k20-nang-cao-1" value="0"> <span>0,375</span></label><label class="opt"><input type="radio" name="q-kit-k20-nang-cao-1" value="1"> <span>1,50</span></label><label class="opt"><input type="radio" name="q-kit-k20-nang-cao-1" value="2"> <span>0,40</span></label><div class="feedback" aria-live="polite" hidden></div><template>75 chia 200 bằng 0,375. Cộng 4 tỉ lệ 0,36 + 0,44 + 0,30 + 0,40 = 1,50 là cách làm sai.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Vì sao ước lượng 0,39 từ 400 lần tung đáng tin hơn 0,46 của nhóm F?</legend><label class="opt"><input type="radio" name="q-kit-k20-nang-cao-2" value="0"> <span>Vì nhóm F làm sai</span></label><label class="opt"><input type="radio" name="q-kit-k20-nang-cao-2" value="1"> <span>Vì với nhiều lần thử hơn, tần số tương đối thường dao động ít hơn quanh một giá trị</span></label><label class="opt"><input type="radio" name="q-kit-k20-nang-cao-2" value="2"> <span>Vì 0,39 gần 0,5 hơn</span></label><div class="feedback" aria-live="polite" hidden></div><template>Nhóm F không nhất thiết sai; 50 lần là ít nên kết quả dao động mạnh. Cộng dồn 400 lần cho đường ổn định hơn. Nắp chai không có xác suất lý thuyết 0,5.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Tính toán số liệu</th><td><label class="opt"><input type="radio" name="r-kit-k20-nang-cao-0" value="0" data-ri="0"> <span>Chia sai mẫu số hoặc cộng các tỉ lệ với nhau</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k20-nang-cao-0" value="1" data-ri="0"> <span>Tính đúng tần số tương đối từng nhóm, sai phần cộng dồn</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k20-nang-cao-0" value="2" data-ri="0"> <span>Tính đúng cả bảng cộng dồn, làm tròn nhất quán</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k20-nang-cao-0" value="3" data-ri="0"> <span>Như mức 2, tự kiểm tổng số lần và giải thích cách cộng dồn</span></label></td></tr><tr><th scope="row">Vẽ và đọc đồ thị</th><td><label class="opt"><input type="radio" name="r-kit-k20-nang-cao-1" value="0" data-ri="1"> <span>Không vẽ được hoặc trục chia không đều</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k20-nang-cao-1" value="1" data-ri="1"> <span>Vẽ đúng điểm nhưng không ghi tên trục, đơn vị</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k20-nang-cao-1" value="2" data-ri="1"> <span>Đồ thị đúng, có tên trục, nhận ra đường ổn định dần</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k20-nang-cao-1" value="3" data-ri="1"> <span>Như mức 2, chỉ ra trục dọc bắt đầu từ 0,25 và tác động của việc cắt trục</span></label></td></tr><tr><th scope="row">Lập luận về ước lượng</th><td><label class="opt"><input type="radio" name="r-kit-k20-nang-cao-2" value="0" data-ri="2"> <span>Coi kết quả một nhóm là xác suất chính xác</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k20-nang-cao-2" value="1" data-ri="2"> <span>Nói &quot;tung nhiều thì đúng hơn&quot; nhưng không dùng số liệu</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k20-nang-cao-2" value="2" data-ri="2"> <span>Dùng số liệu so độ dao động của nhóm và của cộng dồn</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k20-nang-cao-2" value="3" data-ri="2"> <span>Phân biệt ước lượng thực nghiệm với xác suất lý thuyết, nêu giới hạn (cùng loại nắp, cùng cách tung)</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-kit-k20-nang-cao">Ghi chú riêng cho bài này</label><textarea id="notes-kit-k20-nang-cao" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt32-2018"><strong>32/2018/TT-BGDĐT</strong></a> – Chương trình giáo dục phổ thông<br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 17/2025/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt17-2025"><strong>17/2025/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số nội dung trong Chương trình giáo dục phổ thông ban hành kèm theo TT 32/2018/TT-BGDĐT<br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt22-2021"><strong>22/2021/TT-BGDĐT</strong></a> – Quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông · <em>Đánh giá học sinh THCS – đọc cùng TT 89/2026</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 89/2026/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt89-2026"><strong>89/2026/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số điều của Quy định đánh giá học sinh tiểu học (TT 27/2020) và Quy định đánh giá học sinh THCS, THPT (TT 22/2021)<br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

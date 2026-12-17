@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Dashboard đầu tiên của PHT báo Ngữ văn tuần T15 chỉ đạt 63,5% vì lớp chưa báo cáo bị tính như 0, và ai có đường liên kết cũng xem được. Bài này hướng dẫn kết nối Google Sheets dữ liệu giả, định nghĩa chỉ số có mẫu số, thêm bộ lọc, xử lý dữ liệu thiếu và đặt quyền chia sẻ trước khi gửi dashboard."><title>Looker Studio và công cụ web – dashboard có mẫu số, đúng quyền xem · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/lab/">AI Lab</a></li><li><span aria-current="page">Looker Studio và công cụ web – dashboard có mẫu số, đúng quyền xem</span></li></ol></nav><article class="lesson" data-lesson-id="tool-t08-looker-studio"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Tiểu học</span><span class="badge muted">THCS</span><span class="badge muted">THPT</span><span class="badge muted">Thành thạo</span><span class="badge muted">90 phút</span><span class="badge muted">T08</span></p><h1>Looker Studio và công cụ web – dashboard có mẫu số, đúng quyền xem</h1><p class="lead">Dashboard đầu tiên của PHT báo Ngữ văn tuần T15 chỉ đạt 63,5% vì lớp chưa báo cáo bị tính như 0, và ai có đường liên kết cũng xem được. Bài này hướng dẫn kết nối Google Sheets dữ liệu giả, định nghĩa chỉ số có mẫu số, thêm bộ lọc, xử lý dữ liệu thiếu và đặt quyền chia sẻ trước khi gửi dashboard.</p><dl class="kv"><dt>Dành cho</dt><dd>Phó hiệu trưởng, Hiệu trưởng, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b6/">Buổi 6: AI sư phạm, khảo thí, dashboard và AI Skills</a></dd><dt>Cần có trước</dt><dd>Tài khoản Google (công vụ nếu có) đã dùng được Google Trang tính; Đã học bài T02 Excel/Sheets hoặc làm Lab L05</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Kết nối bảng tính dữ liệu giả với Looker Studio và kiểm kiểu dữ liệu từng trường</li><li>Tạo chỉ số tính toán SUM/SUM có ghi mẫu số, phân biệt với trung bình của tỷ lệ, không biến dữ liệu thiếu thành 0</li><li>Thêm bộ lọc tuần, khối, môn và đạt đủ 7 ca kiểm thử với kết quả đúng cho trước</li><li>Đặt thông tin đăng nhập nguồn dữ liệu và quyền chia sẻ chỉ trong tổ chức, quyền xem</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L09/">L09 Dashboard chất lượng</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/datasets/t08-nop-bai-truc-tuyen-demo.csv" download>Lượt nộp bài trực tuyến theo lớp-môn, tuần T14–T15 – Trường Minh Họa (CSV)</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/t08-phieu-thiet-ke-dashboard.md" download>Phiếu thiết kế dashboard có mẫu số và 7 ca kiểm thử</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>PHT <strong>Trường Minh Họa</strong> (trường giả lập, cấp THCS) theo dõi lượt nộp bài tập trực tuyến của 4 lớp 6A, 6B, 7A, 7B ở hai môn Toán, Ngữ văn. Mỗi tuần, giáo viên ghi số lượt được giao và số lượt đã nộp vào một bảng tính chung (tài nguyên <code>ds-t08-nop-bai-truc-tuyen</code>, dữ liệu giả lập, không có tên học sinh). PHT dựng thử một dashboard và gửi đường liên kết vào nhóm trao đổi của trường.</p>
+<p>Hiệu trưởng đọc và hỏi:</p>
+<ul>
+<li>“Ngữ văn tuần T15 chỉ 63,5%? Tuần trước 81,7% mà.” Thực ra lớp 7B chưa báo cáo, ô số lượt nộp để trống nhưng 30 lượt được giao vẫn nằm trong mẫu số.</li>
+<li>“Toán 81,3% hay 79,4%? Bảng tính của tổ ghi 79,4%.” Dashboard lấy trung bình cột tỷ lệ tính sẵn, lớp 20 lượt bị tính nặng như lớp 40 lượt.</li>
+<li>“Sao phụ huynh lớp 6A cũng mở được?” Báo cáo đặt “bất kỳ ai có đường liên kết” và nguồn dữ liệu dùng quyền của chủ sở hữu.</li>
+</ul>
+<p>Nếu dashboard sai mẫu số được dùng để họp, tổ Ngữ văn bị hiểu là “kém đi” trong khi chỉ thiếu một báo cáo. Nếu dùng để so sánh, xếp hạng giáo viên, hệ quả còn nặng hơn.</p>
+<p>Bài đi qua ba lớp: <strong>hiểu công nghệ</strong> (dashboard đọc dữ liệu thế nào, chỉ số, phương diện, bộ lọc, quyền), <strong>thao tác</strong> trên Looker Studio và lựa chọn thay thế, <strong>tạo sản phẩm</strong>: “Dashboard” lượt nộp bài có mẫu số, lọc tuần/khối/môn, đúng quyền xem.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Lớp 1 – Hiểu công nghệ.</strong> Dashboard không chứa dữ liệu; nó là <strong>cửa sổ</strong> nhìn vào một bảng dữ liệu (nguồn dữ liệu). Mỗi lần mở, công cụ đọc bảng, cộng, chia theo công thức đã đặt rồi vẽ biểu đồ. Sai công thức thì cửa sổ đẹp đến mấy cũng cho thấy cảnh sai.</p>
+<p>Ẩn dụ: bảng tính là kho hàng, dashboard là bảng điện tử ở cổng kho. Bảng điện tử ghi “còn 80%” thì phải ghi rõ 80% của cái gì, và nếu một gian kho chưa kiểm kê, phải ghi “chưa kiểm kê” chứ không ghi “trống”.</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa trong bài</th>
+<th>Hay nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nguồn dữ liệu (data source)</td>
+<td>Kết nối tới bảng tính, có danh sách trường và quyền đọc</td>
+<td>Bản sao dữ liệu nằm trong dashboard</td>
+</tr>
+<tr>
+<td>Phương diện (dimension)</td>
+<td>Trường để chia nhóm: tuần, khối, lớp, môn</td>
+<td>Con số</td>
+</tr>
+<tr>
+<td>Chỉ số (metric)</td>
+<td>Con số được tính: tổng, đếm, tỷ lệ</td>
+<td>Cột số bất kỳ trong bảng</td>
+</tr>
+<tr>
+<td>Trường tính toán</td>
+<td>Công thức mới, ví dụ SUM(so_luot_da_nop) / SUM(so_luot_duoc_giao)</td>
+<td>Cột tỷ lệ gõ sẵn trong bảng</td>
+</tr>
+<tr>
+<td>Mẫu số</td>
+<td>Phần đem chia, phải ghi trên dashboard</td>
+<td>“Tổng số lớp” cố định</td>
+</tr>
+<tr>
+<td>Dữ liệu thiếu</td>
+<td>Lớp-môn chưa báo cáo</td>
+<td>Số 0</td>
+</tr>
+<tr>
+<td>Thông tin đăng nhập nguồn dữ liệu</td>
+<td>Dashboard đọc bảng bằng quyền của ai (chủ sở hữu hay người xem)</td>
+<td>Quyền chia sẻ báo cáo</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ đúng: “Tỷ lệ lượt nộp T15: 81,1% (180/222 lượt, tính trên 7/8 lớp-môn đã báo cáo; chưa báo cáo: 7B Ngữ văn)”.</p>
+<p>Phản ví dụ: “Tỷ lệ nộp trung bình 81,9%” (trung bình 7 tỷ lệ của các lớp-môn đã báo cáo) hoặc “71,4%” (180/252, coi 7B Ngữ văn nộp 0), không ghi mẫu số.</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát hình và trả lời: (a) con số lớn tính trên bao nhiêu lớp-môn? (b) bộ lọc nào loại dòng chưa báo cáo ra khỏi mẫu số? (c) cột lớp 6B cao hơn vì sao, và có nên kết luận “6B tốt nhất” không?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="t08-fig1-t t08-fig1-d" xmlns="http://www.w3.org/2000/svg">
+<title id="t08-fig1-t">Mockup trình chỉnh sửa dashboard, đánh số theo bước</title>
+<desc id="t08-fig1-d">Thanh trên: số 1 Thêm dữ liệu, số 3 Thêm biểu đồ, số 5 Thêm chế độ kiểm soát, số 7 Chia sẻ. Hai hộp thả xuống: Tuần T15, Môn Tất cả. Thẻ điểm: 81,1 phần trăm, 180 trên 222 lượt, 7 trên 8 lớp-môn đã báo cáo. Thẻ thứ hai: chưa báo cáo 1, 7B Ngữ văn. Biểu đồ cột tỷ lệ lượt nộp T15 theo lớp: 6A 80,0 phần trăm, 6B 87,5 phần trăm, 7A 79,2 phần trăm, 7B 80,0 phần trăm chỉ có Toán. Bảng bên phải: số 4 Phương diện lop, Chỉ số ty_le_nop_dung; số 2 công thức SUM so_luot_da_nop chia SUM so_luot_duoc_giao; số 6 Bộ lọc trang_thai bằng da_bao_cao.</desc>
+<style>.p{fill:#eef3f8;stroke:#1f3a5f}.c{fill:#fff;stroke:#1f3a5f}.g{fill:#e6f4f1;stroke:#0f766e}.w{fill:#fdecea;stroke:#a33}.t{font:12px system-ui,sans-serif;fill:#10233f}.b{font:600 12px system-ui,sans-serif;fill:#10233f}.k{font:700 26px system-ui,sans-serif;fill:#10233f}.n{font:700 12px system-ui,sans-serif;fill:#fff}.o{fill:#b45309}.bar{fill:#1f3a5f}</style>
+<rect x="5" y="5" width="710" height="290" rx="8" class="p"/>
+<rect x="15" y="12" width="96" height="24" rx="5" class="c"/><text x="23" y="29" class="b">+ Thêm dữ liệu</text><circle cx="121" cy="24" r="10" class="o"/><text x="117" y="28" class="n">1</text>
+<rect x="138" y="12" width="104" height="24" rx="5" class="c"/><text x="146" y="29" class="b">Thêm biểu đồ ▾</text><circle cx="252" cy="24" r="10" class="o"/><text x="248" y="28" class="n">3</text>
+<rect x="268" y="12" width="140" height="24" rx="5" class="c"/><text x="276" y="29" class="b">Thêm chế độ kiểm soát</text><circle cx="418" cy="24" r="10" class="o"/><text x="414" y="28" class="n">5</text>
+<rect x="626" y="12" width="64" height="24" rx="5" class="g"/><text x="638" y="29" class="b">Chia sẻ</text><circle cx="700" cy="24" r="10" class="o"/><text x="696" y="28" class="n">7</text>
+<rect x="15" y="46" width="110" height="22" rx="4" class="c"/><text x="22" y="61" class="t">Tuần: T15 ▾</text>
+<rect x="132" y="46" width="120" height="22" rx="4" class="c"/><text x="139" y="61" class="t">Môn: Tất cả ▾</text>
+<rect x="15" y="76" width="200" height="80" rx="6" class="c"/><text x="25" y="94" class="t">Tỷ lệ lượt nộp</text><text x="25" y="124" class="k">81,1%</text><text x="25" y="146" class="t">180/222 lượt · 7/8 lớp-môn</text>
+<rect x="225" y="76" width="200" height="80" rx="6" class="w"/><text x="235" y="94" class="t">Chưa báo cáo</text><text x="235" y="124" class="k">1</text><text x="235" y="146" class="t">7B Ngữ văn (không tính là 0)</text>
+<rect x="15" y="164" width="410" height="122" rx="6" class="c"/>
+<text x="25" y="180" class="b">Tỷ lệ lượt nộp T15 theo lớp (đã báo cáo)</text>
+<line x1="40" y1="272" x2="410" y2="272" stroke="#334"/>
+<rect x="60" y="192" width="50" height="80" class="bar"/><text x="62" y="188" class="t">80,0%</text><text x="76" y="284" class="t">6A</text>
+<rect x="150" y="184.5" width="50" height="87.5" class="bar"/><text x="152" y="181" class="t">87,5%</text><text x="166" y="284" class="t">6B</text>
+<rect x="240" y="192.8" width="50" height="79.2" class="bar"/><text x="242" y="189" class="t">79,2%</text><text x="256" y="284" class="t">7A</text>
+<rect x="330" y="192" width="50" height="80" fill="#fff" stroke="#1f3a5f" stroke-width="2" stroke-dasharray="5 3"/><text x="332" y="188" class="t">80,0%*</text><text x="346" y="284" class="t">7B</text>
+<rect x="438" y="46" width="266" height="240" rx="6" class="g"/>
+<text x="448" y="66" class="b">Thiết lập biểu đồ</text><circle cx="690" cy="62" r="10" class="o"/><text x="686" y="66" class="n">4</text>
+<text x="448" y="90" class="t">Phương diện: lop</text>
+<text x="448" y="110" class="t">Chỉ số: ty_le_nop_dung (%)</text>
+<rect x="446" y="122" width="250" height="44" rx="4" class="c"/>
+<text x="452" y="140" class="t">SUM(so_luot_da_nop) /</text><text x="452" y="158" class="t">SUM(so_luot_duoc_giao)</text>
+<circle cx="680" cy="144" r="10" class="o"/><text x="676" y="148" class="n">2</text>
+<text x="448" y="190" class="b">Bộ lọc</text>
+<rect x="446" y="198" width="250" height="26" rx="4" class="c"/><text x="452" y="215" class="t">Bao gồm trang_thai = da_bao_cao</text>
+<circle cx="680" cy="211" r="10" class="o"/><text x="676" y="215" class="n">6</text>
+<text x="448" y="248" class="t">* 7B: chỉ có Toán (24/30);</text>
+<text x="448" y="266" class="t">Ngữ văn chưa báo cáo</text>
+</svg>
+<figcaption>Hình 1. Trình chỉnh sửa dashboard giản lược với chỉ số có mẫu số, bộ lọc dữ liệu thiếu và quyền chia sẻ; số 1–7 khớp với các bước ở mục 5 (mockup minh họa, không phải ảnh chụp màn hình; dữ liệu giả lập).</figcaption>
+</figure>
+<p>Đáp án: (a) 7/8 lớp-môn, 222 lượt được giao; (b) bộ lọc ⑥ “trang_thai = da_bao_cao”; (c) 6B có ít lượt hơn (40 lượt cả hai môn); chênh vài phần trăm với nhóm nhỏ chưa đủ để kết luận, và dashboard này không dùng để xếp hạng lớp hay giáo viên.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí</th>
+<th>Khả năng truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: bảng tính</td>
+<td>Bảng tổng hợp (pivot), biểu đồ, bộ lọc trong Sheets/Excel</td>
+<td>Có sẵn trong tài khoản công vụ</td>
+<td>Có bản cài Excel dùng không mạng</td>
+<td>Khó cho nhiều người xem cùng bộ lọc</td>
+<td>Ít chỉ số, một người dùng</td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Giải thích chỉ số, viết nhận xét từ bảng tổng hợp đã kiểm (không dán dữ liệu cá nhân)</td>
+<td>Kiểm tra trang chính thức</td>
+<td>Cần mạng</td>
+<td>Có thể tính sai, bịa xu hướng</td>
+<td>Cần lời văn cho báo cáo</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Đọc CSV giả, dựng trang HTML dashboard chạy ngoại tuyến (cách làm ở bài T10)</td>
+<td>Môi trường được phép</td>
+<td>Cần cài đặt</td>
+<td>Phải xem diff, kiểm từng con số</td>
+<td>Cần dashboard không phụ thuộc tài khoản</td>
+</tr>
+<tr>
+<td>Nền tảng: Looker Studio</td>
+<td>Kết nối Sheets, chỉ số tính toán, bộ lọc, chia sẻ</td>
+<td>Kiểm tra trang chính thức tại thời điểm dùng</td>
+<td>Trình duyệt, tài khoản Google</td>
+<td>Cần mạng; quyền chia sẻ dễ đặt sai</td>
+<td>Trường dùng Google Workspace</td>
+</tr>
+<tr>
+<td>Nền tảng: Power BI</td>
+<td>Tương tự, hệ Microsoft</td>
+<td>Kiểm tra trang chính thức (chia sẻ có thể cần giấy phép)</td>
+<td>Bản máy tính chạy trên Windows; dịch vụ web</td>
+<td>Cài đặt, giấy phép</td>
+<td>Trường dùng Microsoft 365</td>
+</tr>
+<tr>
+<td>Lab L09 trong website</td>
+<td>Lọc cấp/khối/lớp/môn, chỉ số có mẫu số, bảng hành động</td>
+<td>Miễn phí</td>
+<td>Mọi trình duyệt, dữ liệu giả</td>
+<td>Không nối dữ liệu thật</td>
+<td>Tập huấn, luyện đọc dashboard</td>
+</tr>
+</tbody>
+</table>
+<p>Khác biệt giao diện chính giữa Looker Studio và Power BI: Looker Studio làm toàn bộ trên web, tạo chỉ số bằng “trường được tính toán”; Power BI thường dựng trên ứng dụng máy tính rồi xuất bản lên dịch vụ web, chỉ số viết bằng biểu thức riêng (DAX). Cả hai đều có khái niệm phương diện/chỉ số và bộ lọc; tên nút khác nhau.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Lớp 2 – Thao tác.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Thông tin công cụ</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hệ điều hành, trình duyệt</td>
+<td>Mọi hệ điều hành có Chrome, Edge, Firefox, Safari bản mới; nên dùng máy tính, màn hình rộng khi dựng</td>
+</tr>
+<tr>
+<td>Tài khoản cần có</td>
+<td>Tài khoản Google (công vụ nếu trường dùng Google Workspace; quản trị viên có thể tắt Looker Studio). Người xem cần tài khoản trong tổ chức nếu giới hạn chia sẻ</td>
+</tr>
+<tr>
+<td>Miễn phí/trả phí</td>
+<td>Kiểm tra trang chính thức tại thời điểm dùng (có bản trả phí khác bản thường)</td>
+</tr>
+<tr>
+<td>Ngày kiểm</td>
+<td>Ngày kiểm: chưa kiểm trên tài khoản thật (biên soạn 16/12/2026)</td>
+</tr>
+</tbody>
+</table>
+<p>Tên nút dưới đây theo hiểu biết chung về giao diện tiếng Việt; chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng.</p>
+<p><strong>Bước 0. Chuẩn bị bảng tính.</strong> Tạo Google Trang tính mới → <strong>Tệp → Nhập → Tải lên</strong> tệp CSV <code>t08-nop-bai-truc-tuyen-demo.csv</code> → <strong>Thay thế trang tính</strong>. Kiểm: 16 dòng dữ liệu, dòng 1 là tiêu đề, ô <code>so_luot_da_nop</code> của 7B Ngữ văn T15 <strong>để trống</strong> (không gõ 0).</p>
+<ul>
+<li>Lỗi thường gặp: cột <code>ty_le_nop_tinh_san</code> căn trái (dấu chấm thập phân bị hiểu là chữ khi bảng tính đặt ngôn ngữ Việt Nam). Bài này không dùng cột đó; để nguyên, không sửa tay.</li>
+</ul>
+<p><strong>Bước 1. Thêm dữ liệu (①).</strong> Mở Looker Studio → <strong>Tạo → Báo cáo</strong> → chọn trình kết nối <strong>Google Trang tính</strong> → chọn bảng tính, trang tính → giữ <strong>Sử dụng hàng đầu tiên làm tiêu đề</strong> → <strong>Thêm</strong>.</p>
+<ul>
+<li>Kết quả: bảng mẫu tự hiện trên trang với vài trường.</li>
+<li>Lỗi thường gặp: chọn nhầm bảng tính thật của trường. Cách sửa: đặt tên bảng tập huấn bắt đầu bằng “DEMO_”.</li>
+</ul>
+<p><strong>Bước 2. Kiểm trường và tạo chỉ số tính toán (②).</strong> Mở <strong>Tài nguyên → Quản lý nguồn dữ liệu đã thêm → Chỉnh sửa</strong>. Đặt <code>so_luot_duoc_giao</code>, <code>so_luot_da_nop</code> là <strong>Số</strong>, tổng hợp <strong>Tổng</strong>. Bấm <strong>Thêm trường</strong>, đặt tên <code>ty_le_nop_dung</code>, công thức:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>SUM(so_luot_da_nop) / SUM(so_luot_duoc_giao)</span></span></code></pre>
+<p>Định dạng <strong>Phần trăm</strong>. Không dùng <code>AVG(ty_le_nop_tinh_san)</code>.</p>
+<ul>
+<li>Kết quả: trường mới có biểu tượng chỉ số.</li>
+<li>Lỗi thường gặp: công thức báo lỗi vì tên trường có dấu cách hoặc dấu tiếng Việt. Cách sửa: dùng đúng tên cột không dấu như trong CSV.</li>
+</ul>
+<p><strong>Bước 3. Thêm biểu đồ (③).</strong> <strong>Thêm biểu đồ → Thẻ điểm</strong>: chỉ số <code>ty_le_nop_dung</code>. Thêm Thẻ điểm thứ hai: chỉ số <strong>Số bản ghi</strong> (Record Count). Thêm <strong>Biểu đồ cột</strong>: phương diện <code>lop</code>. Thêm <strong>Bảng</strong>: phương diện <code>lop</code>, <code>mon</code>; chỉ số <code>so_luot_da_nop</code>, <code>so_luot_duoc_giao</code>, <code>ty_le_nop_dung</code>.</p>
+<p><strong>Bước 4. Chọn phương diện, chỉ số (④).</strong> Bấm từng biểu đồ, xem bảng <strong>Thiết lập</strong> bên phải. Kiểm: biểu đồ cột có phương diện <code>lop</code>, chỉ số <code>ty_le_nop_dung</code>.</p>
+<ul>
+<li>Lỗi thường gặp: kéo <code>so_luot_da_nop</code> vào làm chỉ số chính, cột chỉ là số lượt, lớp đông luôn cao hơn. Cách sửa: dùng chỉ số tỷ lệ.</li>
+</ul>
+<p><strong>Bước 5. Thêm bộ lọc cho người xem (⑤).</strong> <strong>Thêm chế độ kiểm soát → Danh sách thả xuống</strong>, trường <code>tuan</code>; lặp lại cho <code>khoi</code>, <code>mon</code>. Đặt giá trị mặc định tuần T15.</p>
+<ul>
+<li>Kết quả: chọn Môn = Toán, cả thẻ điểm và biểu đồ đổi theo.</li>
+</ul>
+<p><strong>Bước 6. Xử lý dữ liệu thiếu (⑥).</strong> Với thẻ điểm tỷ lệ, biểu đồ cột, bảng: trong <strong>Thiết lập → Bộ lọc → Thêm bộ lọc</strong>: <strong>Bao gồm</strong> <code>trang_thai</code> <strong>Bằng</strong> <code>da_bao_cao</code>. Với thẻ điểm “Số bản ghi” và một bảng nhỏ liệt kê <code>lop</code>, <code>mon</code>: bộ lọc <strong>Bao gồm</strong> <code>trang_thai</code> <strong>Bằng</strong> <code>chua_bao_cao</code>, đặt tên “Chưa báo cáo”. Thêm hộp văn bản: “Tỷ lệ = tổng lượt đã nộp / tổng lượt được giao, chỉ tính lớp-môn đã báo cáo. Dữ liệu giả lập.”</p>
+<ul>
+<li>Kết quả: Ngữ văn T15 hiện 83,3%; thẻ “Chưa báo cáo” hiện 1.</li>
+<li>Lỗi thường gặp: chỉ lọc ở thẻ điểm, quên biểu đồ cột. Cách sửa: kiểm lại ca 3 ở mục 7 trên từng biểu đồ.</li>
+</ul>
+<p><strong>Bước 7. Đặt quyền (⑦).</strong> Trong trình chỉnh sửa nguồn dữ liệu, xem <strong>Thông tin đăng nhập</strong>: chế độ chủ sở hữu cho phép người được chia sẻ báo cáo thấy dữ liệu qua quyền của chủ sở hữu; chế độ người xem buộc mỗi người phải có quyền mở bảng tính. Bấm <strong>Chia sẻ</strong>: chỉ thêm người hoặc nhóm trong tổ chức, quyền <strong>Người xem</strong>; không chọn “bất kỳ ai có đường liên kết”, không dùng tính năng công khai trên web.</p>
+<ul>
+<li>Kiểm: mở đường liên kết bằng trình duyệt ẩn danh hoặc tài khoản ngoài tổ chức, phải bị từ chối.</li>
+<li>Lỗi thường gặp: cho TTCM quyền <strong>Người chỉnh sửa</strong> báo cáo. Cách sửa: chỉ người dựng sửa; người khác xem.</li>
+</ul>
+<p><strong>Bước 8. Kiểm thử và duyệt.</strong> Chạy 7 ca ở mục 7, ghi vào phiếu <code>tpl-t08-phieu-thiet-ke-dashboard</code>. PHT phụ trách duyệt rồi mới gửi đường liên kết qua kênh nội bộ.</p>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p><strong>Lớp 3 – Tạo sản phẩm: Dashboard.</strong></p>
+<p>Đầu vào: <code>ds-t08-nop-bai-truc-tuyen</code> (CSV UTF-8, 16 dòng giả lập), phiếu <code>tpl-t08-phieu-thiet-ke-dashboard</code>, Lab L09.</p>
+<ol>
+<li>Khởi động bằng <strong>Lab L09</strong>: bấm <strong>Nạp dữ liệu mẫu</strong>, chọn cấp, khối, lớp, môn; đọc chỉ số có mẫu số và bấm <strong>Đặt lại bộ lọc</strong>. Ghi một câu “mẫu số của chỉ số này là gì”.</li>
+<li>Điền mục 1–3 của phiếu thiết kế trước khi mở Looker Studio: câu hỏi quản trị, định nghĩa chỉ số, bộ lọc.</li>
+<li>Làm Bước 0–7 với tệp CSV giả.</li>
+<li>Thử lỗi có chủ đích: tạm xóa bộ lọc ở Bước 6, ghi con số Ngữ văn T15 (63,5%), rồi đặt lại (83,3%).</li>
+<li>Thử lỗi thứ hai: tạo tạm chỉ số <code>AVG(ty_le_nop_tinh_san)</code>, so với <code>ty_le_nop_dung</code> khi lọc Toán T15 (81,3% so với 79,4%), rồi xóa chỉ số tạm.</li>
+<li>Điền ca kiểm thử vào phiếu; nhờ một đồng nghiệp mở bằng tài khoản ngoài để thử quyền.</li>
+</ol>
+<p>Không có tài khoản Google: làm toàn bộ phần đọc chỉ số trên Lab L09 và dựng biểu đồ bằng bảng tính (bài T02).</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra đúng: thẻ điểm “81,1% (180/222 lượt · 7/8 lớp-môn)”, thẻ “Chưa báo cáo: 1 – 7B Ngữ văn”, biểu đồ cột theo lớp, ba bộ lọc, hộp ghi công thức và “dữ liệu giả lập”, chia sẻ trong tổ chức với quyền xem.</p>
+<p>Checklist:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Chỉ số tỷ lệ là SUM/SUM, không phải trung bình cột tỷ lệ.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Dòng chưa báo cáo không nằm trong mẫu số; có thẻ liệt kê lớp-môn thiếu.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mọi tỷ lệ trên dashboard có ghi “x/y”.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có tên học sinh, mã định danh, số điện thoại trong nguồn dữ liệu.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đã xem thông tin đăng nhập nguồn dữ liệu; chia sẻ trong tổ chức, quyền xem.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đã thử mở bằng tài khoản ngoài: bị từ chối.</li>
+</ul>
+<p>Ca kiểm thử (đọc trên dashboard, so với kết quả đúng):</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Bộ lọc</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>T15, tất cả</td>
+<td>180/222 = 81,1%; chưa báo cáo 1 (7B Ngữ văn)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>T15, Toán</td>
+<td>100/126 = 79,4% (sai nếu thấy 81,3%)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>T15, Ngữ văn</td>
+<td>80/96 = 83,3% (sai nếu thấy 63,5%)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>T15, khối 6, Toán</td>
+<td>49/60 = 81,7%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>T14, Toán</td>
+<td>97/126 = 77,0%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>T14, Ngữ văn</td>
+<td>103/126 = 81,7%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>T15, biểu đồ cột theo lớp</td>
+<td>6A 80,0%; 6B 87,5%; 7A 79,2%; 7B 80,0% (chỉ Toán)</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai nhanh: chọn tuần T15 rồi bỏ chọn môn; nếu tỷ lệ chung là 71,4% thì dòng chưa báo cáo đang bị tính như 0; nếu là 81,9% thì đang lấy trung bình tỷ lệ.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: tổ muốn thêm chỉ số “tỷ lệ bài được phản hồi trong 3 ngày”. Trước khi thêm, điền một dòng mới ở mục 2 của phiếu: công thức, mẫu số, loại trừ. Không có mạng trong buổi họp: xuất dashboard thành PDF trước (menu tải xuống của báo cáo) và in; hoặc dùng bảng tính có biểu đồ trên máy.</p>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Dashboard nội bộ cho ban giám hiệu: tỷ lệ nhóm/lớp đã cập nhật kế hoạch tuần, tỷ lệ suất ăn đã chốt đúng hạn. Không đưa thông tin sức khỏe, cân nặng của từng trẻ lên dashboard chia sẻ.</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>Theo dõi tiến độ theo khối 1–5 (ví dụ tỷ lệ lớp đã cập nhật nhận xét định kỳ). Đánh giá học sinh theo TT 27/2020 đã được TT 89/2026 sửa đổi; dashboard chỉ theo dõi tiến độ công việc, không hiển thị nhận xét từng học sinh.</p>
+<h3 id="thcs">THCS</h3>
+<p>Như ví dụ của bài. Thêm bộ lọc môn; luôn kèm thẻ “chưa báo cáo”. Không dùng dashboard để xếp hạng giáo viên.</p>
+<h3 id="thpt">THPT</h3>
+<p>Có thể theo dõi tiến độ tổ chức ôn tập theo khối. Đánh giá theo TT 22/2021 đã được TT 89/2026 sửa đổi; không đưa ngưỡng xếp loại lên dashboard, không dùng tỷ lệ riêng lẻ để khen thưởng.</p>
+<p><strong>Phương án ngoại tuyến và bản in:</strong> Lab L09 chạy trong trình duyệt với dữ liệu giả; phiếu thiết kế dashboard in A4; bảng tính có biểu đồ lưu trên máy; bản PDF của dashboard để họp không cần mạng.</p>
+<p><strong>Cảnh báo pháp lý:</strong> chỉ đưa vào nguồn dữ liệu những trường cần cho mục đích theo dõi (nguyên tắc xử lý dữ liệu, Luật 91/2025, Điều 3); phân quyền, giới hạn truy cập (NĐ 356/2025, Điều 4 khoản 2). Chỉ thị 37/CT-TTg yêu cầu không lấy riêng tỷ lệ khá giỏi, tốt nghiệp để khen thưởng; dashboard là công cụ rà soát, không phải bảng thi đua. Trích dẫn chưa qua người duyệt pháp lý.</p>
+<p><strong>Chỉ số hiệu quả</strong> (đo theo tổ, không xếp hạng cá nhân): số chỉ số trên dashboard có ghi mẫu số / tổng số chỉ số; số ca kiểm thử đạt trước khi chia sẻ; thời gian chuẩn bị số liệu họp giao ban (baseline: 2 tuần trước khi dùng dashboard); số lần phải đính chính số liệu sau họp.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho PHT hướng dẫn TTCM:</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Chiếu hai con số 63,5% và 83,3% cho cùng một tuần</td>
+<td>“Con số nào đúng? Thiếu thông tin gì để biết?”</td>
+</tr>
+<tr>
+<td>5–12</td>
+<td>Lab L09: nạp mẫu, lọc, đọc mẫu số</td>
+<td>“Mẫu số của chỉ số này là gì?”</td>
+</tr>
+<tr>
+<td>12–20</td>
+<td>Tính tay ca 2: trung bình tỷ lệ và tổng/tổng</td>
+<td>“Vì sao lớp 20 lượt làm lệch trung bình?”</td>
+</tr>
+<tr>
+<td>20–35</td>
+<td>Theo cặp: Bước 1–6 trên Looker Studio với CSV giả</td>
+<td>“Bộ lọc nào đưa 7B ra khỏi mẫu số?”</td>
+</tr>
+<tr>
+<td>35–42</td>
+<td>Bước 7: xem thông tin đăng nhập, chia sẻ, thử mở bằng tài khoản ngoài</td>
+<td>“Chế độ chủ sở hữu nghĩa là gì?”</td>
+</tr>
+<tr>
+<td>42–45</td>
+<td>Chốt: dashboard không dùng để xếp hạng</td>
+<td>“Câu hỏi quản trị dashboard này trả lời là gì?”</td>
+</tr>
+</tbody>
+</table>
+<p>Hoạt động đồng đẳng: hai người đổi dashboard, mỗi người chạy 7 ca kiểm thử trên dashboard của bạn. Hỗ trợ 1:1: với người chưa dùng Looker Studio, làm trước toàn bộ trên Lab L09 và bảng tính, chỉ chuyển sang công cụ khi đã nói được “mẫu số là gì”.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 3 tiêu chí (0–3) và trả lời 3 câu hỏi có phản hồi. Minh chứng nộp vào <strong>P6</strong>: phiếu thiết kế dashboard đã điền 7 ca kiểm thử, ảnh chụp dashboard với dữ liệu giả, ảnh cài đặt chia sẻ (che địa chỉ email).</p>
+<p>Hành động tiếp theo: trong 30 ngày, chọn một báo cáo tuần đang cộng tay và chuyển thành dashboard có mẫu số; giữ thẻ “chưa báo cáo” ở mọi trang.</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t08-looker-studio--mn/" data-level="MN"><span class="badge">Mầm non</span><strong style="display:block;margin:.35rem 0">Phiếu thiết kế dashboard bán trú (nguồn, trường, chỉ số có mẫu số, biểu đồ, bộ lọc, quyền, ca kiểm thử, hành động rà soát) (P6)</strong><span class="hint">Trường Mầm non Bình An, xã Tân Hòa (hư cấu), 2 điểm trường, 8 nhóm lớp, 247 trẻ bán trú, 21 giáo viên</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t08-looker-studio--th/" data-level="TH"><span class="badge">Tiểu học</span><strong style="display:block;margin:.35rem 0">Phiếu thiết kế dashboard tiến độ nhận xét theo khối, lớp, môn (nguồn, trường, chỉ số có mẫu số, biểu đồ, bộ lọc, quyền, ca kiểm thử, hành động rà soát) (P6)</strong><span class="hint">Trường Tiểu học Thanh Bình, xã Phú Thành (hư cấu), 10 lớp, 330 học sinh, 18 giáo viên (10 GVCN, 8 giáo viên bộ môn)</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t08-looker-studio--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Phiếu thiết kế dashboard chuyên cần (nguồn tổng hợp, trường, chỉ số có mẫu số, quy tắc mẫu số nhỏ, biểu đồ, bộ lọc, quyền, ca kiểm thử, hành động rà soát) (P6)</strong><span class="hint">Trường THCS Lam Sơn, phường Đông Hưng (hư cấu), 24 lớp, 960 học sinh, khối 8 có 6 lớp, 240 học sinh</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t08-looker-studio--thpt/" data-level="THPT"><span class="badge">THPT</span><strong style="display:block;margin:.35rem 0">Phiếu thiết kế dashboard hướng nghiệp (nguồn tổng hợp, trường, chỉ số có mẫu số, quy tắc ô nhỏ, biểu đồ, bộ lọc, quyền, ca kiểm thử, hành động rà soát) (P6)</strong><span class="hint">Trường THPT Minh Họa số 2, phường Hưng Lộc (hư cấu), 30 lớp, 1.260 học sinh, khối 12 có 8 lớp, 320 học sinh</span><br><span class="hint">Mức 1 · Hỏi – đáp gợi ý</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. Bốn lớp có tỷ lệ nộp 75%, 95%, 75%, 80% với số lượt được giao 40, 20, 36, 30. Tỷ lệ chung đúng là bao nhiêu?</legend><label class="opt"><input type="radio" name="q-tool-t08-looker-studio-0" value="0"> <span>81,3% = trung bình bốn tỷ lệ</span></label><label class="opt"><input type="radio" name="q-tool-t08-looker-studio-0" value="1"> <span>79,4% = 100/126 (tổng lượt nộp chia tổng lượt được giao)</span></label><label class="opt"><input type="radio" name="q-tool-t08-looker-studio-0" value="2"> <span>95% = lớp cao nhất</span></label><div class="feedback" aria-live="polite" hidden></div><template>Lớp 6B chỉ 20 lượt nhưng bị tính nặng như lớp 40 lượt khi lấy trung bình tỷ lệ. Tỷ lệ chung phải là tổng tử số chia tổng mẫu số.</template></fieldset><fieldset data-answer="0"><legend>Câu 2. Lớp 7B chưa báo cáo Ngữ văn tuần T15 (ô số lượt nộp để trống). Dashboard báo 63,5%. Lỗi ở đâu?</legend><label class="opt"><input type="radio" name="q-tool-t08-looker-studio-1" value="0"> <span>Dòng 7B vẫn góp 30 lượt vào mẫu số nên bị tính như nộp 0</span></label><label class="opt"><input type="radio" name="q-tool-t08-looker-studio-1" value="1"> <span>Looker Studio cộng sai</span></label><label class="opt"><input type="radio" name="q-tool-t08-looker-studio-1" value="2"> <span>Không có lỗi, 7B phải chịu 0</span></label><div class="feedback" aria-live="polite" hidden></div><template>SUM bỏ qua ô trống ở tử số nhưng mẫu số vẫn cộng 30. Lọc chỉ lấy dòng đã báo cáo (80/96 = 83,3%) và liệt kê 7B là chưa báo cáo.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Nguồn dữ liệu đặt thông tin đăng nhập của chủ sở hữu. Điều đó có nghĩa gì khi chia sẻ báo cáo?</legend><label class="opt"><input type="radio" name="q-tool-t08-looker-studio-2" value="0"> <span>Người xem chỉ thấy dữ liệu nếu chính họ có quyền mở bảng tính</span></label><label class="opt"><input type="radio" name="q-tool-t08-looker-studio-2" value="1"> <span>Người được chia sẻ báo cáo xem được dữ liệu qua quyền của chủ sở hữu, dù không có quyền mở bảng tính</span></label><label class="opt"><input type="radio" name="q-tool-t08-looker-studio-2" value="2"> <span>Không ai ngoài chủ sở hữu mở được báo cáo</span></label><div class="feedback" aria-live="polite" hidden></div><template>Vì vậy quyền chia sẻ báo cáo phải chặt như quyền của chính bảng dữ liệu; chế độ người xem buộc mỗi người dùng quyền của mình.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Chỉ số có mẫu số</th><td><label class="opt"><input type="radio" name="r-tool-t08-looker-studio-0" value="0" data-ri="0"> <span>Dùng trung bình cột tỷ lệ hoặc không ghi mẫu số</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t08-looker-studio-0" value="1" data-ri="0"> <span>Dùng SUM/SUM nhưng dòng chưa báo cáo vẫn nằm trong mẫu số</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t08-looker-studio-0" value="2" data-ri="0"> <span>SUM/SUM chỉ trên lớp-môn đã báo cáo, ghi &quot;x/y&quot; trên dashboard, liệt kê lớp-môn thiếu</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t08-looker-studio-0" value="3" data-ri="0"> <span>Như mức 2, giải thích được cho đồng nghiệp vì sao 79,4% khác 81,3%</span></label></td></tr><tr><th scope="row">Bộ lọc và kiểm thử</th><td><label class="opt"><input type="radio" name="r-tool-t08-looker-studio-1" value="0" data-ri="1"> <span>Không có bộ lọc</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t08-looker-studio-1" value="1" data-ri="1"> <span>Có bộ lọc nhưng chưa kiểm kết quả</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t08-looker-studio-1" value="2" data-ri="1"> <span>Đủ bộ lọc tuần, khối, môn; đạt 7/7 ca kiểm thử</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t08-looker-studio-1" value="3" data-ri="1"> <span>Như mức 2, có ô ghi nguồn, ngày cập nhật, &quot;dữ liệu giả lập&quot;</span></label></td></tr><tr><th scope="row">Quyền chia sẻ</th><td><label class="opt"><input type="radio" name="r-tool-t08-looker-studio-2" value="0" data-ri="2"> <span>Bất kỳ ai có đường liên kết đều xem được</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t08-looker-studio-2" value="1" data-ri="2"> <span>Giới hạn trong tổ chức nhưng chưa xem thông tin đăng nhập nguồn dữ liệu</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t08-looker-studio-2" value="2" data-ri="2"> <span>Chia sẻ trong tổ chức, quyền xem; hiểu và chọn đúng chế độ thông tin đăng nhập</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t08-looker-studio-2" value="3" data-ri="2"> <span>Như mức 2, đã thử mở bằng tài khoản ngoài và ghi kết quả vào phiếu</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-tool-t08-looker-studio">Ghi chú riêng cho bài này</label><textarea id="notes-tool-t08-looker-studio" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 3 – nguyên tắc xử lý dữ liệu cá nhân</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#nd356-2025"><strong>356/2025/NĐ-CP</strong></a> – Quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân · <em>Điều 4 khoản 2 – phân quyền, giới hạn truy cập</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#ct37-2026"><strong>37/CT-TTg</strong></a> – Về tăng cường phòng, chống gian lận thi cử, kiểm tra, đánh giá trong giáo dục và đào tạo · <em>Không lấy riêng tỷ lệ khá giỏi, tốt nghiệp để khen thưởng</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

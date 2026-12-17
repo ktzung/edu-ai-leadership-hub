@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Hệ sinh thái bồi dưỡng chuyển đổi số và AI cho cán bộ quản lý, giáo viên các cấp học."><title>Bộ bảng tính dự toán bếp ăn, đối soát tiền ăn bán trú theo ngày ăn và tách quyền – Trường Mầm non Hoa Sen · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/resources/">Tài nguyên &amp; Văn bản</a></li><li><a href="/edu-ai-leadership-hub/resources/samples/">Kho sản phẩm mẫu</a></li><li><span aria-current="page">Mầm non</span></li></ol></nav><article class="sample" data-sample-id="smp-pb-m11-du-toan-doi-soat--mn"><p class="badges"><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Bảng dự toán – thực chi + Bảng đối soát bán trú + Bảng tách quyền + SOP</span><span class="badge muted">Làm không dùng AI</span><span class="badge muted">Sản phẩm P2</span></p><h1>Bộ bảng tính dự toán bếp ăn, đối soát tiền ăn bán trú theo ngày ăn và tách quyền – Trường Mầm non Hoa Sen</h1><p class="lead">Sản phẩm P2 hoàn chỉnh của một trường mầm non hư cấu cho đợt thu tiền ăn bán trú tháng 11/2026, gắn cột số ngày ăn thực tế từ sổ điểm danh bán trú, tách quyền lập – kiểm – duyệt – chi và vận hành hoàn toàn không cần AI.</p><dl class="kv"><dt>Bài học</dt><dd><a href="/edu-ai-leadership-hub/management/M11/">M11 – Thu chi minh bạch – dự toán, đối soát giả lập và tách quyền lập, duyệt, chi</a> <span class="hint">(Playbook nghiệp vụ)</span></dd><dt>Buổi học</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b2/">Buổi 2</a></dd><dt>Đơn vị (hư cấu)</dt><dd>Trường Mầm non Hoa Sen, xã Tân An (hư cấu), 10 nhóm lớp, 265 trẻ, 24 giáo viên và nhân viên</dd><dt>Người làm</dt><dd>Hiệu trưởng, Phó hiệu trưởng, Nhân viên (văn thư, kế toán, y tế, CNTT)</dd></dl><p class="note" role="note"><strong>Mẫu minh họa.</strong> Mẫu minh họa do nhóm biên soạn viết tay hoàn toàn bằng dữ liệu giả lập, không sử dụng công cụ AI. Không sao chép nguyên văn vào hồ sơ thật; thay bằng dữ liệu, căn cứ và người chịu trách nhiệm của đơn vị bạn.</p><nav class="toolbar no-print" aria-label="Mẫu cùng bài theo cấp học"><span class="btn small" aria-current="page">Mầm non</span><a class="btn small secondary" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m11-du-toan-doi-soat--th/">Tiểu học</a><a class="btn small secondary" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m11-du-toan-doi-soat--thcs/">THCS</a><a class="btn small secondary" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m11-du-toan-doi-soat--thpt/">THPT</a><button class="btn small secondary" type="button" onclick="window.print()">In mẫu (A4)</button></nav><div class="prose"><h2 id="1-bối-cảnh">1. Bối cảnh</h2>
+<p>Trường Mầm non Hoa Sen (hư cấu) tại xã Tân An có 10 nhóm lớp với 265 trẻ ăn bán trú hằng ngày và 24 cán bộ, giáo viên, nhân viên. Nhà trường tổ chức thu tiền ăn bán trú tháng 11/2026 qua tài khoản ngân hàng của đơn vị theo quy định tài chính hiện hành, mức thu giả lập 25.000 đồng/trẻ/ngày ăn, tháng có 22 ngày ăn chuẩn (550.000 đồng/trẻ). Theo quy chế thu chi nội bộ giả lập của trường, trẻ nghỉ học có báo trước đầu giờ sáng được trừ tiền ăn theo ngày thực tế.</p>
+<p>Tháng trước, kế toán báo tổng sao kê cao hơn sổ thu 150.000 đồng nhưng không giải trình được khoản thừa thuộc gia đình nào, đồng thời một số phụ huynh phản ánh con nghỉ 3 ngày nhưng chưa được đối trừ. Hiệu trưởng giao Kế toán (NV A) lập dự toán và sổ thu, Phó hiệu trưởng phụ trách bán trú (PHT B) làm người đối soát độc lập trên bộ dữ liệu giả lập của 12 trẻ đầu danh sách lớp Mẫu giáo Lớn A1 trước khi áp dụng cho cả 10 lớp, hạn nộp ngày 17/12/2026. Toàn bộ số liệu dưới đây là hư cấu phục vụ luyện tập kỹ thuật bảng tính, không thay thế quy định tài chính hiện hành.</p>
+<h2 id="2-sản-phẩm-mẫu">2. Sản phẩm mẫu</h2>
+<p><strong>BỘ HỒ SƠ P2 – DỰ TOÁN BẾP ĂN, ĐỐI SOÁT TIỀN ĂN BÁN TRÚ VÀ TÁCH QUYỀN</strong>
+Trường Mầm non Hoa Sen (hư cấu) · Kỳ: Tháng 11/2026 · Người lập dự toán/sổ: Kế toán (NV A) · Người đối soát: PHT phụ trách bán trú (PHT B) · Người duyệt: Hiệu trưởng (HT C) · Hạn xử lý chênh lệch: 19/12/2026</p>
+<p><strong>Phần A. Dự toán và thực chi bếp ăn bán trú khối Mẫu giáo Lớn (80 trẻ dự kiến, 1.720 suất ăn thực tế)</strong></p>
+<table>
+<thead>
+<tr>
+<th>STT</th>
+<th>Hạng mục chi</th>
+<th style="text-align: right">SL dự toán</th>
+<th style="text-align: right">Đơn giá (đ)</th>
+<th style="text-align: right">Dự toán (đ)</th>
+<th style="text-align: right">SL thực tế</th>
+<th style="text-align: right">Thực chi (đ)</th>
+<th style="text-align: right">Chênh lệch (đ)</th>
+<th>Kiểm công thức</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Gạo tẻ và ngũ cốc</td>
+<td style="text-align: right">1.760 suất</td>
+<td style="text-align: right">4.000</td>
+<td style="text-align: right">7.040.000</td>
+<td style="text-align: right">1.720</td>
+<td style="text-align: right">6.880.000</td>
+<td style="text-align: right">160.000</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Thực phẩm tươi sống (thịt, cá, rau)</td>
+<td style="text-align: right">1.760 suất</td>
+<td style="text-align: right">14.000</td>
+<td style="text-align: right">24.640.000</td>
+<td style="text-align: right">1.720</td>
+<td style="text-align: right">24.080.000</td>
+<td style="text-align: right">560.000</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sữa và bữa phụ chiều</td>
+<td style="text-align: right">1.760 suất</td>
+<td style="text-align: right">5.000</td>
+<td style="text-align: right">8.800.000</td>
+<td style="text-align: right">1.720</td>
+<td style="text-align: right">8.600.000</td>
+<td style="text-align: right">200.000</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Chất đốt và gia vị bếp ăn</td>
+<td style="text-align: right">1.760 suất</td>
+<td style="text-align: right">1.500</td>
+<td style="text-align: right">2.640.000</td>
+<td style="text-align: right">1.760</td>
+<td style="text-align: right">2.640.000</td>
+<td style="text-align: right">0</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Dự phòng biến động giá chợ</td>
+<td style="text-align: right">1 gói</td>
+<td style="text-align: right">880.000</td>
+<td style="text-align: right">880.000</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">880.000</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Cộng</strong></td>
+<td style="text-align: right"></td>
+<td style="text-align: right"></td>
+<td style="text-align: right"><strong>44.000.000</strong></td>
+<td style="text-align: right"></td>
+<td style="text-align: right"><strong>42.200.000</strong></td>
+<td style="text-align: right"><strong>1.800.000</strong></td>
+<td><strong>95,9%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Công thức áp dụng trên trang <code>DuToan</code>:</p>
+<ul>
+<li>Cột Kiểm dự toán: <code>=IF(C2*D2&lt;&gt;E2;"LỖI thành tiền";"Đạt")</code></li>
+<li>Cột Chênh lệch: <code>=E2-G2</code></li>
+<li>Tỷ lệ thực hiện: <code>=G7/E7</code> cho kết quả 42.200.000 / 44.000.000 = 95,9%.</li>
+</ul>
+<p>Giải thích chênh lệch 1.800.000 đồng: gồm 880.000 đồng khoản dự phòng chưa sử dụng và 920.000 đồng từ 40 suất ăn giảm do trẻ nghỉ có báo trước (40 suất × 23.000 đồng cho gạo, thực phẩm tươi và sữa; chi phí chất đốt và gia vị nấu chung theo nồi không đổi). Khoản dư bếp ăn được xử lý, kết chuyển hoặc quyết toán công khai theo quy định tài chính hiện hành của đơn vị.</p>
+<p><strong>Phần B. Bảng đối soát sổ thu – sao kê giả lập lớp Mẫu giáo Lớn A1 (12 trẻ đầu danh sách)</strong></p>
+<p>Mẫu nội dung chuyển khoản chuẩn của trường: <code>MA_TRE_AN11</code>. Đơn giá: 25.000 đồng/ngày. Cột “Số ngày ăn” lấy từ sổ điểm danh bán trú đã chốt cuối tháng; bảng tuyệt đối không ghi tình trạng sức khỏe hay chế độ kiêng ăn của từng trẻ.</p>
+<table>
+<thead>
+<tr>
+<th>Mã trẻ</th>
+<th style="text-align: right">Số ngày ăn</th>
+<th style="text-align: right">Phải thu (đ)</th>
+<th style="text-align: right">Sổ ghi thu (đ)</th>
+<th style="text-align: right">Sao kê có mã (đ)</th>
+<th style="text-align: right">Chênh (SK − Sổ)</th>
+<th>Trạng thái</th>
+<th style="text-align: right">Còn phải thu</th>
+<th style="text-align: right">Thừa</th>
+<th>Xử lý và người xác minh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MN_DEMO_01</td>
+<td style="text-align: right">22</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">0</td>
+<td>KHỚP</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td>Hoàn tất</td>
+</tr>
+<tr>
+<td>MN_DEMO_02</td>
+<td style="text-align: right">22</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">0</td>
+<td>KHỚP</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td>Hoàn tất</td>
+</tr>
+<tr>
+<td>MN_DEMO_03</td>
+<td style="text-align: right">20</td>
+<td style="text-align: right">500.000</td>
+<td style="text-align: right">500.000</td>
+<td style="text-align: right">500.000</td>
+<td style="text-align: right">0</td>
+<td>KHỚP</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td>Hoàn tất (nghỉ 2 ngày có báo)</td>
+</tr>
+<tr>
+<td>MN_DEMO_04</td>
+<td style="text-align: right">19</td>
+<td style="text-align: right">475.000</td>
+<td style="text-align: right">475.000</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">+75.000</td>
+<td>THỪA/TRÙNG</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">75.000</td>
+<td>Phụ huynh nộp đủ 22 ngày trước khi chốt nghỉ 3 ngày; Kế toán + PHT B xác nhận riêng để khấu trừ hoặc hoàn theo quy chế</td>
+</tr>
+<tr>
+<td>MN_DEMO_05</td>
+<td style="text-align: right">22</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">0</td>
+<td>KHỚP</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td>Hoàn tất</td>
+</tr>
+<tr>
+<td>MN_DEMO_06</td>
+<td style="text-align: right">21</td>
+<td style="text-align: right">525.000</td>
+<td style="text-align: right">525.000</td>
+<td style="text-align: right">500.000</td>
+<td style="text-align: right">−25.000</td>
+<td>SỔ GHI &gt; SAO KÊ</td>
+<td style="text-align: right">25.000</td>
+<td style="text-align: right">0</td>
+<td>Kế toán đối chiếu phiếu chuyển khoản; lập bút toán điều chỉnh sổ, nhắc riêng phụ huynh nộp bổ sung 25.000 đ</td>
+</tr>
+<tr>
+<td>MN_DEMO_07</td>
+<td style="text-align: right">22</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">0</td>
+<td>KHỚP</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td>Hoàn tất</td>
+</tr>
+<tr>
+<td>MN_DEMO_08</td>
+<td style="text-align: right">22</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">−550.000</td>
+<td>SỔ GHI &gt; SAO KÊ</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">0</td>
+<td>Chưa thấy giao dịch trên sao kê; PHT B kiểm tra chứng từ cùng Kế toán, báo HT C; không tự xóa dòng sổ</td>
+</tr>
+<tr>
+<td>MN_DEMO_09</td>
+<td style="text-align: right">20</td>
+<td style="text-align: right">500.000</td>
+<td style="text-align: right">500.000</td>
+<td style="text-align: right">500.000</td>
+<td style="text-align: right">0</td>
+<td>KHỚP</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td>Hoàn tất</td>
+</tr>
+<tr>
+<td>MN_DEMO_10</td>
+<td style="text-align: right">22</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td>CÒN PHẢI THU</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">0</td>
+<td>Đối chiếu giao dịch chưa rõ mã CK_MN11; GVCN nhắn riêng gia đình xác nhận</td>
+</tr>
+<tr>
+<td>MN_DEMO_11</td>
+<td style="text-align: right">22</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">550.000</td>
+<td style="text-align: right">0</td>
+<td>KHỚP</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td>Hoàn tất</td>
+</tr>
+<tr>
+<td>MN_DEMO_12</td>
+<td style="text-align: right">18</td>
+<td style="text-align: right">450.000</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td>CÒN PHẢI THU</td>
+<td style="text-align: right">450.000</td>
+<td style="text-align: right">0</td>
+<td>GVCN lớp A1 trao đổi trực tiếp giờ đón trẻ, không nhắn lên nhóm lớp</td>
+</tr>
+<tr>
+<td><strong>Cộng có mã</strong></td>
+<td style="text-align: right"><strong>252</strong></td>
+<td style="text-align: right"><strong>6.300.000</strong></td>
+<td style="text-align: right"><strong>5.300.000</strong></td>
+<td style="text-align: right"><strong>4.800.000</strong></td>
+<td style="text-align: right"><strong>−500.000</strong></td>
+<td><strong>7 khớp / 5 lệch</strong></td>
+<td style="text-align: right"><strong>1.575.000</strong></td>
+<td style="text-align: right"><strong>75.000</strong></td>
+<td><strong>Hạn xác minh: 19/12/2026</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Giao dịch chưa xác định mã trên trang <code>SaoKe</code>:</p>
+<ul>
+<li>Mã giao dịch <code>CK_MN11</code>, ngày 28/11/2026, số tiền 550.000 đồng, nội dung “Nop tien an be Bi”. Công thức cột E tách mã <code>MN_DEMO_</code> trả về rỗng, cột F tự đánh dấu <code>CHƯA XÁC ĐỊNH MÃ</code>. Chưa gán cho <code>MN_DEMO_10</code> khi chưa có xác nhận ảnh giao dịch từ phụ huynh.</li>
+</ul>
+<p>Kiểm tra chéo số liệu:</p>
+<ul>
+<li>Tổng sao kê toàn bộ = 4.800.000 (có mã) + 550.000 (chưa rõ mã) = 5.350.000 đồng.</li>
+<li>Hiệu tổng sao kê − tổng sổ ghi = 5.350.000 − 5.300.000 = +50.000 đồng, nhưng bên trong chứa 4 khoản lệch ngược chiều (+75.000 thừa, −25.000 thiếu, −550.000 sổ ghi chưa có sao kê, +550.000 chưa rõ mã).</li>
+<li>Kiểm tra chéo phải thu: 6.300.000 − 4.800.000 = 1.500.000 = 1.575.000 (còn phải thu) − 75.000 (thừa). Khớp tuyệt đối.</li>
+</ul>
+<p><strong>Phần C. Bảng tách quyền và kiểm tra xung đột</strong></p>
+<table>
+<thead>
+<tr>
+<th>Bước công việc</th>
+<th>Người phụ trách chính</th>
+<th>Người thay thế khi vắng</th>
+<th>Ô kiểm tra xung đột</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Chốt số ngày ăn thực tế</td>
+<td>Cô nuôi và GVCN lớp</td>
+<td>Tổ trưởng tổ mẫu giáo</td>
+<td>Độc lập với kế toán</td>
+</tr>
+<tr>
+<td>2. Lập dự toán và ghi sổ thu</td>
+<td>Kế toán (NV A)</td>
+<td>Nhân viên văn phòng (NV D)</td>
+<td>Không trùng người kiểm/duyệt</td>
+</tr>
+<tr>
+<td>3. Kiểm dự toán và đối soát sao kê</td>
+<td>PHT phụ trách bán trú (PHT B)</td>
+<td>PHT phụ trách chuyên môn (PHT E)</td>
+<td><code>=IF(B3=B2;"XUNG ĐỘT";"Hợp lệ")</code> → Hợp lệ</td>
+</tr>
+<tr>
+<td>4. Duyệt dự toán và kết quả đối soát</td>
+<td>Hiệu trưởng (HT C)</td>
+<td>Người được ủy quyền bằng văn bản</td>
+<td><code>=IF(OR(B4=B2;B4=B3);"XUNG ĐỘT";"Hợp lệ")</code> → Hợp lệ</td>
+</tr>
+<tr>
+<td>5. Thực hiện chi/hoàn trên hệ thống ngân hàng</td>
+<td>Người được HT giao theo quy định đơn vị</td>
+<td>Theo phân quyền tài khoản đơn vị</td>
+<td>AI không giao dịch</td>
+</tr>
+<tr>
+<td>6. Công khai tài chính bếp ăn</td>
+<td>Hiệu trưởng (HT C)</td>
+<td>PHT phụ trách bán trú (PHT B)</td>
+<td>Theo quy chế công khai</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phần D. SOP đối soát tiền ăn bán trú hằng tháng (không dùng AI)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Nội dung thực hiện</th>
+<th>Người làm (R)</th>
+<th>Người chịu trách nhiệm (A)</th>
+<th>Hạn hoàn thành</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Chốt sổ điểm danh bán trú theo lớp, khóa số ngày ăn thực tế</td>
+<td>GVCN và Tổ nuôi dưỡng</td>
+<td>PHT B</td>
+<td>Ngày làm việc cuối tháng</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cập nhật số ngày ăn vào bảng phải thu, ghi sổ thu theo chứng từ</td>
+<td>Kế toán (NV A)</td>
+<td>Kế toán (NV A)</td>
+<td>Ngày 02 tháng sau</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Xuất tệp sao kê ngân hàng, chạy công thức đối soát từng mã trẻ</td>
+<td>PHT B (người thứ hai)</td>
+<td>HT C</td>
+<td>Ngày 04 tháng sau</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Lập danh sách dòng lệch và giao dịch chưa rõ mã, không sửa số gốc</td>
+<td>PHT B</td>
+<td>HT C</td>
+<td>Ngày 04 tháng sau</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Xác minh chứng từ và trao đổi riêng phụ huynh khi đón trả trẻ</td>
+<td>Kế toán, GVCN</td>
+<td>HT C</td>
+<td>Ngày 07 tháng sau</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Duyệt biên bản đối soát và phương án xử lý thừa/thiếu theo quy chế</td>
+<td>Hiệu trưởng (HT C)</td>
+<td>HT C</td>
+<td>Ngày 08 tháng sau</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Lưu tệp trong thư mục phân quyền hạn chế, bật lịch sử chỉnh sửa</td>
+<td>Kế toán (NV A)</td>
+<td>HT C</td>
+<td>Ngày 09 tháng sau</td>
+</tr>
+</tbody>
+</table>
+<p>Quy tắc bảo vệ dữ liệu: sao kê thật có tên người chuyển và số tài khoản là dữ liệu cá nhân (Điều 3 Luật 91/2025), tệp đối soát chỉ cấp quyền xem cho HT, PHT B và Kế toán theo nguyên tắc phân quyền giới hạn truy cập (Điều 4 NĐ 356/2025). Tuyệt đối không tải tệp sao kê thật lên bất kỳ công cụ AI nào và không cấp quyền truy cập tài khoản ngân hàng cho công cụ tự động. Trường mầm non áp dụng điều lệ riêng của bậc mầm non và quy định tài chính hiện hành của đơn vị.</p>
+<h2 id="3-vì-sao-mẫu-này-đạt">3. Vì sao mẫu này đạt</h2>
+<p>Mẫu đáp ứng đủ bốn tiêu chí ở mức tốt trong rubric bài M11. Về dự toán, bảng bếp ăn có đủ số lượng suất ăn, đơn giá, thành tiền, dự phòng, kiểm tra công thức tự động và giải thích rõ khoản chênh 1.800.000 đồng bằng 40 suất trẻ nghỉ có báo trước cùng khoản dự phòng chưa dùng. Về đối soát, mẫu giải quyết đúng đặc thù mầm non khi nối cột số ngày ăn từ sổ điểm danh bán trú, tách rạch ròi bốn trạng thái từng mã trẻ và giữ nguyên giao dịch <code>CK_MN11</code> ở trạng thái chưa xác định mã thay vì đoán gán. Về tách quyền, người chốt ngày ăn, người ghi sổ, người đối soát và người duyệt đều là các nhân sự khác nhau, có thêm cột người thay thế khi vắng mà vẫn không phát sinh xung đột. Về an toàn dữ liệu, mẫu vận hành hoàn toàn bằng công thức bảng tính (không cần AI), không đưa thông tin sức khỏe trẻ vào sổ thu và không nhắc nợ trên nhóm lớp. Để vượt yêu cầu hơn nữa, trường có thể bổ sung bảng đo baseline thời gian đối soát và số giao dịch thiếu mã qua ba tháng liên tiếp.</p>
+<h2 id="4-điều-chỉnh-cho-trường-của-bạn">4. Điều chỉnh cho trường của bạn</h2>
+<p>Nếu trường mầm non có nhiều điểm trường lẻ ở các thôn bản, thêm cột <code>Điểm trường</code> vào bảng đối soát để tổ trưởng từng điểm trường kiểm tra sổ điểm danh bán trú trước khi gửi về điểm chính. Với trường quy mô nhỏ chỉ có một kế toán và một hiệu trưởng, giao Hiệu trưởng hoặc Phó hiệu trưởng trực tiếp làm bước đối soát sao kê, tuyệt đối không để kế toán vừa ghi sổ vừa tự đối soát. Trường chưa ổn định internet hoặc phụ huynh quen nộp trực tiếp tại phòng tài vụ thì in song song bảng chốt ngày ăn và sổ thu, hai người dùng hai màu bút khác nhau dò từng mã trẻ, ghi rõ trạng thái và cùng ký xác nhận vào cuối tuần. Thay mức thu 25.000 đồng/ngày và quy tắc trừ ngày nghỉ đúng theo quy chế thu chi nội bộ đã được phê duyệt của đơn vị.</p>
+</div><section class="card" aria-labelledby="chk-h"><h2 id="chk-h" style="margin-top:0">Tự kiểm tra sản phẩm của bạn theo mẫu</h2><ul class="checklist"><li><label class="opt"><input type="checkbox" data-chk="0"> <span>Dự toán bếp ăn có đủ số lượng, đơn giá, thành tiền, dự phòng và giải thích được từng khoản chênh so với thực chi.</span></label></li><li><label class="opt"><input type="checkbox" data-chk="1"> <span>Bảng đối soát tính phải thu theo số ngày ăn thực tế từ sổ điểm danh bán trú, không đưa thông tin sức khỏe hay dị ứng của trẻ vào sổ thu.</span></label></li><li><label class="opt"><input type="checkbox" data-chk="2"> <span>Phân loại đủ bốn trạng thái từng mã trẻ và tách riêng giao dịch chưa xác định mã, không tự sửa số gốc.</span></label></li><li><label class="opt"><input type="checkbox" data-chk="3"> <span>Bảng tách quyền không có ô XUNG ĐỘT và có phương án thay thế khi nhân sự nghỉ phép.</span></label></li><li><label class="opt"><input type="checkbox" data-chk="4"> <span>SOP nêu rõ không tải sao kê thật lên công cụ AI và không để công cụ tự động thực hiện giao dịch.</span></label></li></ul><h3>Lỗi thường gặp</h3><ul><li>Thu đồng loạt 22 ngày cho mọi trẻ rồi quên đối chiếu sổ điểm danh bán trú nên không trừ ngày nghỉ có báo trước theo quy chế nội bộ.</li><li>Ghi chú tình trạng dị ứng sữa hoặc bệnh lý của trẻ ngay trong bảng đối soát tài chính gửi qua nhiều người xem.</li><li>Để một nhân viên kế toán kiêm luôn việc đối soát sao kê ngân hàng và tự điều chỉnh sổ thu.</li></ul></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Đ3 nguyên tắc</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#nd356-2025"><strong>356/2025/NĐ-CP</strong></a> – Quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân · <em>Đ4 danh mục dữ liệu nhạy cảm; k2 phân quyền giới hạn truy cập</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></article></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Học sinh lớp 8 hay nghĩ dòng điện bị đèn &quot;dùng bớt&quot; nên sau đèn sẽ nhỏ hơn, và dễ mắc ampe kế song song. Kit 2 tiết cho học sinh lắp mạch pin an toàn, đo cường độ ở hai phía đèn và hiệu điện thế hai đầu đèn, rồi thử các cách mắc sai trên phần mềm mô phỏng thay vì trên mạch thật."><title>Mạch điện và đo – ampe kế, vôn kế, lab ảo và an toàn điện · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><span aria-current="page">Mạch điện và đo – ampe kế, vôn kế, lab ảo và an toàn điện</span></li></ol></nav><article class="lesson" data-lesson-id="kit-k21-nang-cao"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">THCS</span><span class="badge muted">Nâng cao</span><span class="badge muted">90 phút</span><span class="badge muted">K21</span></p><h1>Mạch điện và đo – ampe kế, vôn kế, lab ảo và an toàn điện</h1><p class="lead">Học sinh lớp 8 hay nghĩ dòng điện bị đèn &quot;dùng bớt&quot; nên sau đèn sẽ nhỏ hơn, và dễ mắc ampe kế song song. Kit 2 tiết cho học sinh lắp mạch pin an toàn, đo cường độ ở hai phía đèn và hiệu điện thế hai đầu đèn, rồi thử các cách mắc sai trên phần mềm mô phỏng thay vì trên mạch thật.</p><dl class="kv"><dt>Dành cho</dt><dd>Giáo viên, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b6/">Buổi 6: AI sư phạm, khảo thí, dashboard và AI Skills</a></dd><dt>Cần có trước</dt><dd>Học sinh biết nguồn điện, mạch kín, mạch hở và ký hiệu sơ đồ mạch điện cơ bản; Phòng học có bộ thí nghiệm điện (pin, đèn, công tắc, dây nối, ampe kế, vôn kế) hoặc máy tính có phần mềm mô phỏng mạch điện</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Học sinh lắp đúng mạch một đèn có ampe kế nối tiếp và vôn kế song song với đèn, ngắt công tắc khi lắp và tháo</li><li>Học sinh đọc đúng số chỉ trên thang đo (độ chia nhỏ nhất 0,02 A và 0,1 V) và ghi đơn vị</li><li>Học sinh dùng số liệu giải thích cường độ dòng điện như nhau ở hai phía đèn trong mạch không phân nhánh</li><li>Học sinh nêu được ít nhất 3 quy tắc an toàn điện và giải thích vì sao thử mắc sai chỉ làm trên phần mềm mô phỏng</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-k21-nc">p-k21-nc</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Tổ KHTN <strong>Trường Minh Họa</strong> (trường giả lập) kiểm tra nhanh 36 học sinh lớp 8B trước bài đo điện (dữ liệu giả lập):</p>
+<table>
+<thead>
+<tr>
+<th>Câu hỏi</th>
+<th style="text-align: right">Trả lời sai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Sau khi qua đèn, dòng điện nhỏ đi hay giữ nguyên?” – chọn “nhỏ đi”</td>
+<td style="text-align: right">23</td>
+</tr>
+<tr>
+<td>Chọn cách mắc ampe kế song song với đèn trên sơ đồ</td>
+<td style="text-align: right">15</td>
+</tr>
+<tr>
+<td>Đọc sai số chỉ trên hình mặt đồng hồ đo</td>
+<td style="text-align: right">19</td>
+</tr>
+<tr>
+<td>Không nêu được quy tắc an toàn nào khi lắp mạch</td>
+<td style="text-align: right">12</td>
+</tr>
+</tbody>
+</table>
+<p>Năm trước, một nhóm mắc ampe kế song song với đèn trên mạch thật: kim vọt quá thang, pin nóng lên, phải thay cầu chì ampe kế. Nếu GV chỉ cho học sinh lắp theo hình, các em làm đúng mà không hiểu, gặp mạch khác sẽ mắc sai. Nếu GV để học sinh tự “thử xem sao” trên mạch thật, có thể hỏng thiết bị và mất an toàn. Lỗi nguy hiểm nhất là học sinh nghĩ điện ổ cắm trong nhà cũng “thử được” như pin.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Cường độ dòng điện I</strong> (đơn vị ampe, A) cho biết dòng điện mạnh hay yếu. <strong>Ampe kế</strong> đo I, phải nằm trên đường đi của dòng điện: mắc <strong>nối tiếp</strong>. <strong>Hiệu điện thế U</strong> (đơn vị vôn, V) giữa hai điểm, ví dụ hai đầu đèn. <strong>Vôn kế</strong> đo U giữa hai điểm: mắc <strong>song song</strong> với đoạn mạch cần đo. Trong mạch <strong>không phân nhánh</strong>, I như nhau ở mọi điểm.</p>
+<p>Ẩn dụ: dòng điện như dòng người đi qua một hành lang một lối duy nhất. Người đếm ở đầu hành lang hay cuối hành lang đều đếm được cùng số người mỗi phút. Phòng triển lãm giữa hành lang (bóng đèn) không “giữ” người lại; người đi qua chỉ mỏi chân hơn (năng lượng đã chuyển thành ánh sáng, nhiệt). Ẩn dụ chỉ để dễ hình dung, không phải mô tả chính xác.</p>
+<p>Ví dụ đúng: A1 trước đèn 0,28 A, A2 sau đèn 0,28 A. Phản ví dụ: “A2 chỉ 0,22 A vì đèn dùng bớt” – thường do tiếp xúc lỏng hoặc đọc sai vạch; cần đo lại, không kết luận vội.</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa</th>
+<th>Dễ nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cường độ dòng điện I (A)</td>
+<td>Dòng điện mạnh hay yếu</td>
+<td>Năng lượng đèn nhận được</td>
+</tr>
+<tr>
+<td>Hiệu điện thế U (V)</td>
+<td>Giữa hai điểm của mạch</td>
+<td>Một điểm duy nhất</td>
+</tr>
+<tr>
+<td>Mắc nối tiếp</td>
+<td>Cùng một đường dòng điện</td>
+<td>Đặt cạnh nhau trên bàn</td>
+</tr>
+<tr>
+<td>Mắc song song</td>
+<td>Hai đầu nối vào hai điểm của đoạn mạch</td>
+<td>Dây chạy song song trên hình</td>
+</tr>
+<tr>
+<td>Độ chia nhỏ nhất</td>
+<td>Giá trị một vạch nhỏ</td>
+<td>Số vạch</td>
+</tr>
+</tbody>
+</table>
+<p><strong>An toàn điện bắt buộc:</strong> chỉ dùng pin hoặc nguồn điện thí nghiệm do GV cấp, hiệu điện thế thấp; <strong>tuyệt đối không dùng điện lưới (ổ cắm), không cắm dây nối vào ổ điện</strong>; ngắt công tắc khi lắp, sửa, tháo; chọn thang đo lớn nhất trước; không nối ampe kế thẳng vào hai cực nguồn; pin hay dây nóng lên thì ngắt ngay và báo GV; tay khô, bàn khô.</p>
+<p><strong>Yêu cầu cần đạt</strong> bài hướng tới: lắp mạch điện đơn giản theo sơ đồ; đo cường độ dòng điện và hiệu điện thế bằng dụng cụ; thực hiện an toàn điện. Đây là cách diễn đạt của nhóm biên soạn. GV đối chiếu nguyên văn yêu cầu cần đạt môn Khoa học tự nhiên lớp 8 (chủ đề Điện) trong Chương trình GDPT 2018 (TT 32/2018/TT-BGDĐT, sửa đổi bởi TT 17/2025/TT-BGDĐT); bài không gán mã yêu cầu cần đạt.</p>
+<p>Khung 4C:</p>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context – Bối cảnh</td>
+<td>Đèn pin của lớp sáng yếu; tổ cần kiểm pin và đèn bằng dụng cụ đo</td>
+</tr>
+<tr>
+<td>Challenge – Thử thách</td>
+<td>“Dòng điện sau đèn có nhỏ hơn trước đèn không?” – dự đoán, ghi lý do</td>
+</tr>
+<tr>
+<td>Concept – Khái niệm</td>
+<td>Ampe kế nối tiếp, vôn kế song song; đo A1, A2, U đèn; thử mắc sai trên mô phỏng</td>
+</tr>
+<tr>
+<td>Conclusion – Kết luận</td>
+<td>I như nhau trong mạch không phân nhánh; quy tắc an toàn có lý do</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dành-cho-cbql-không-chuyên-môn-môn-này">Dành cho CBQL không chuyên môn môn này</h3>
+<p>Bản chất: bài dạy học sinh đo đúng và làm việc an toàn với điện, dùng số đo để sửa một quan niệm sai phổ biến. Dấu hiệu GV làm đúng: kiểm an toàn trước khi phát pin; học sinh đọc độ chia nhỏ nhất to lên; cách mắc sai chỉ thử trên phần mềm; nhóm có số đo lạ được đo lại. Dấu hiệu chưa đúng: học sinh đóng công tắc khi đang lắp; GV cho thử mắc sai trên mạch thật “cho biết”; chỉ chiếu mô phỏng mà không đo thật; bất kỳ dây nào gần ổ cắm điện.</p>
+<p>Ba câu hỏi trao đổi với GV:</p>
+<ol>
+<li>“Nhóm nào có số A2 khác A1, thầy cô xử lý thế nào?”</li>
+<li>“Trước khi phát pin, thầy cô kiểm những gì?”</li>
+<li>“Những cách mắc sai nào chỉ được thử trên phần mềm, vì sao?”</li>
+</ol>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát: sơ đồ có hai ampe kế A1, A2 ở hai phía đèn và một vôn kế V nối vào hai đầu đèn. Ampe kế nằm trên đường dòng điện hay bắc cầu qua đèn? So số chỉ A1 và A2.</p>
+<figure class="visual">
+<svg viewBox="0 0 720 320" role="img" aria-labelledby="k21nc-fig1-t k21nc-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="k21nc-fig1-t">Sơ đồ mạch một đèn với hai ampe kế nối tiếp và vôn kế song song</title>
+  <desc id="k21nc-fig1-d">Mạch kín hình chữ nhật. Cạnh dưới là nguồn gồm hai pin 1,5 V mắc nối tiếp, cực dương bên phải. Cạnh trái có công tắc K đang đóng. Cạnh trên lần lượt từ trái sang: ampe kế A1 chỉ 0,28 A, bóng đèn, ampe kế A2 chỉ 0,28 A, cả ba mắc nối tiếp. Vôn kế V nối vào hai đầu bóng đèn, mắc song song, chỉ 2,7 V. Chú thích: ampe kế mắc nối tiếp, vôn kế mắc song song, A1 bằng A2.</desc>
+  <style>.k21w{stroke:#10233f;stroke-width:2.5;fill:none}.k21m{fill:#fff;stroke:#10233f;stroke-width:2.5}.k21t{font:13px system-ui,sans-serif;fill:#10233f}.k21b{font:700 15px system-ui,sans-serif;fill:#10233f}</style>
+  <path class="k21w" d="M80 110H172M208 110H282M318 110H392M428 110H520V250H316M290 250H80V195M80 165V110M270 110V50H285M315 50H330V110"/>
+  <path d="M80 165V195" stroke="#10233f" stroke-width="2.5"/><circle cx="80" cy="165" r="4" fill="#10233f"/><circle cx="80" cy="195" r="4" fill="#10233f"/>
+  <text x="92" y="185" class="k21t">K (đóng)</text>
+  <path d="M316 232V268M298 232V268" stroke="#10233f" stroke-width="2"/><path d="M308 241V259M290 241V259" stroke="#10233f" stroke-width="5"/>
+  <text x="322" y="232" class="k21b">+</text><text x="272" y="232" class="k21b">−</text>
+  <text x="190" y="290" class="k21t">Nguồn: 2 pin 1,5 V nối tiếp</text>
+  <circle cx="190" cy="110" r="18" class="k21m"/><text x="184" y="115" class="k21b">A</text>
+  <circle cx="300" cy="110" r="18" class="k21m"/><path d="M287 97L313 123M313 97L287 123" stroke="#10233f" stroke-width="2"/>
+  <circle cx="410" cy="110" r="18" class="k21m"/><text x="404" y="115" class="k21b">A</text>
+  <circle cx="300" cy="50" r="15" class="k21m"/><text x="294" y="55" class="k21b">V</text>
+  <circle cx="270" cy="110" r="3.5" fill="#10233f"/><circle cx="330" cy="110" r="3.5" fill="#10233f"/>
+  <text x="160" y="148" class="k21t">A1: 0,28 A</text><text x="286" y="148" class="k21t">Đèn</text><text x="380" y="148" class="k21t">A2: 0,28 A</text>
+  <text x="340" y="45" class="k21t">V: 2,7 V</text>
+  <text x="545" y="90" class="k21b">Chú thích</text>
+  <text x="545" y="115" class="k21t">Ampe kế (A): nối tiếp,</text><text x="545" y="132" class="k21t">nằm trên đường dòng điện</text>
+  <text x="545" y="160" class="k21t">Vôn kế (V): song song,</text><text x="545" y="177" class="k21t">nối vào hai đầu đèn</text>
+  <text x="545" y="205" class="k21t">A1 = A2 = 0,28 A:</text><text x="545" y="222" class="k21t">dòng điện không giảm</text><text x="545" y="239" class="k21t">sau khi qua đèn</text>
+  <text x="545" y="275" class="k21t">Số liệu giả lập</text>
+</svg>
+<figcaption>Hình 1. Mạch một đèn: ampe kế nối tiếp ở hai phía đèn, vôn kế song song với đèn (minh họa nguyên bản, số liệu giả lập).</figcaption>
+</figure>
+<p>Chấm đen ở hai đầu đèn là điểm nối của vôn kế. Che hai số A1, A2 rồi hỏi lớp dự đoán trước. Sau đó hỏi: “Nếu chuyển A2 bắc cầu qua hai chấm đen, dòng điện sẽ đi đường nào?” – đường gần như không cản trở qua ampe kế, đèn tắt và dòng rất lớn. Ca này chỉ thử trên phần mềm.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí, truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: bộ thí nghiệm điện của trường</td>
+<td>Lắp mạch pin, đo thật</td>
+<td>Có sẵn ở phòng bộ môn</td>
+<td>Thiết bị có thể thiếu, hỏng; cần kiểm trước</td>
+<td><strong>Bắt buộc có</strong> phần đo thật</td>
+</tr>
+<tr>
+<td>Lab ảo: phần mềm mô phỏng mạch điện một chiều</td>
+<td>Lắp lại mạch, đổi số pin, thử cách mắc sai an toàn</td>
+<td>Một số bản mô phỏng miễn phí trên trình duyệt (ví dụ bộ mô phỏng PhET về lắp mạch); kiểm tra trang chính thức và điều khoản sử dụng</td>
+<td>Cần máy tính, mạng hoặc bản cài; mô hình đơn giản hóa</td>
+<td>Thử lỗi nguy hiểm, lớp thiếu thiết bị</td>
+</tr>
+<tr>
+<td>AI chat (cho GV)</td>
+<td>Prompt <code>p-k21-nc</code> soát phiếu thí nghiệm về an toàn, cách mắc, số liệu</td>
+<td>Tùy dịch vụ, kiểm tra trang chính thức</td>
+<td>Có thể bỏ sót quy tắc an toàn, đọc sai thang đo</td>
+<td>Trước khi in phiếu</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Tạo nhiều sơ đồ, phiếu biến thể</td>
+<td>Cần môi trường được phép</td>
+<td>Phải kiểm từng sơ đồ</td>
+<td>Tổ làm ngân hàng phiếu</td>
+</tr>
+</tbody>
+</table>
+<p>Phần mềm mô phỏng chưa được nhóm biên soạn chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm chức năng có cùng tác dụng (thêm pin, dây, bóng đèn, ampe kế, vôn kế). Lab L13 hiện không có phần mạch điện nên kit không gắn lab của khóa.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Bước 1. Kiểm thiết bị (trước 1 ngày).</strong> Mỗi nhóm: 2 pin 1,5 V và đế pin, 1 bóng đèn 2,5 V, 1 công tắc, 6 dây nối, 1–2 ampe kế (thang 0,6 A và 3 A), 1 vôn kế (thang 3 V và 6 V). GV tự lắp mạch Hình 1, ghi số đo thật. Loại bỏ dây hở lõi, kẹp gãy. Lỗi thường gặp: pin cũ làm đèn sáng yếu, số đo thấp. Cách sửa: thử pin trước, ghi U pin lên băng dính.</p>
+<p><strong>Bước 2. Quy trình an toàn 5 bước (dán trên mỗi bàn).</strong> (1) Công tắc mở. (2) Lắp theo sơ đồ, nối pin sau cùng. (3) Chọn thang lớn nhất. (4) GV hoặc nhóm trưởng kiểm mạch. (5) Đóng công tắc vài giây, đọc số, mở công tắc. Nếu kim vọt quá thang, pin nóng hoặc có mùi khét: mở công tắc ngay, báo GV.</p>
+<p><strong>Bước 3. Dạy tiết 1 – đo thật (45 phút).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Bước 4C</th>
+<th>GV làm</th>
+<th>HS làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–8</td>
+<td>Context</td>
+<td>Giơ đèn pin sáng yếu; đọc 5 bước an toàn, nhấn mạnh không dùng ổ cắm</td>
+<td>Nhắc lại quy tắc, ký tên nhóm vào bảng an toàn</td>
+</tr>
+<tr>
+<td>8–13</td>
+<td>Challenge</td>
+<td>Chiếu Hình 1 đã che số; hỏi “A2 so với A1?”</td>
+<td>Ghi dự đoán và lý do</td>
+</tr>
+<tr>
+<td>13–22</td>
+<td>Concept</td>
+<td>Làm mẫu đọc độ chia nhỏ nhất: 0,6 A : 30 = 0,02 A; 3 V : 30 = 0,1 V</td>
+<td>Đọc 3 mặt đồng hồ in trên phiếu</td>
+</tr>
+<tr>
+<td>22–40</td>
+<td>Concept</td>
+<td>Đi kiểm từng nhóm trước khi cho đóng công tắc</td>
+<td>Lắp mạch, đo A1; mở công tắc, chuyển ampe kế sang vị trí A2 (nếu chỉ có 1 cái), đo; đo U đèn</td>
+</tr>
+<tr>
+<td>40–45</td>
+<td>Concept</td>
+<td>Ghi số của các nhóm lên bảng</td>
+<td>Tháo mạch theo thứ tự: mở công tắc, tháo pin trước</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bước 4. Dạy tiết 2 – lab ảo và kết luận (45 phút).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Bước 4C</th>
+<th>GV làm</th>
+<th>HS làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>45–55</td>
+<td>Concept</td>
+<td>Hỏi về nhóm có A2 khác A1</td>
+<td>Tìm nguyên nhân: tiếp xúc lỏng, đọc sai vạch</td>
+</tr>
+<tr>
+<td>55–72</td>
+<td>Concept</td>
+<td>Mở phần mềm mô phỏng, giao 3 nhiệm vụ</td>
+<td>Lắp lại mạch; đổi 1 pin / 2 pin; thử ampe kế song song với đèn và vôn kế nối tiếp, ghi hiện tượng</td>
+</tr>
+<tr>
+<td>72–82</td>
+<td>Conclusion</td>
+<td>Chốt: I như nhau trong mạch không phân nhánh; vì sao mắc sai nguy hiểm</td>
+<td>Viết kết luận bằng số liệu</td>
+</tr>
+<tr>
+<td>82–90</td>
+<td>Conclusion</td>
+<td>Phát câu hỏi kiểm tra</td>
+<td>Làm bài 6, phiếu ra cửa</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bước 5. Prompt <code>p-k21-nc</code>.</strong> Dán bản nháp phiếu thí nghiệm (không tên học sinh), ghi nguồn điện và dụng cụ đo. Đọc danh sách lỗi AI gợi ý, tự kiểm lại từng số chỉ, từng quy tắc an toàn với hướng dẫn của thiết bị. AI không thay GV kiểm mạch thật.</p>
+<p><strong>Bước 6. Storyboard video (khoảng 60 giây)</strong> để học sinh xem lại quy trình an toàn trước tiết.</p>
+<table>
+<thead>
+<tr>
+<th>Khung</th>
+<th>Hình</th>
+<th>Lời thoại / phụ đề</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Bàn tay đặt công tắc ở vị trí mở</td>
+<td>“Bước 1: công tắc mở trước khi lắp.”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Nối ampe kế trên đường dây, mũi tên dòng điện</td>
+<td>“Ampe kế nằm trên đường dòng điện: nối tiếp.”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Hai dây vôn kế kẹp vào hai đầu đèn</td>
+<td>“Vôn kế nối vào hai đầu đèn: song song.”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ngón tay chỉ thang đo lớn nhất</td>
+<td>“Chọn thang lớn nhất trước.”</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Biểu tượng ổ cắm có dấu ✗ lớn</td>
+<td>“Không bao giờ dùng điện ổ cắm cho thí nghiệm.”</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Hai ampe kế cùng chỉ 0,28 A</td>
+<td>“Trước đèn hay sau đèn, dòng điện như nhau.”</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>GV tự làm trước:</p>
+<ol>
+<li>Lắp mạch Hình 1 bằng thiết bị thật, ghi A1, A2, U đèn; đổi sang 1 pin, ghi lại.</li>
+<li>Trên phần mềm mô phỏng, lắp cùng mạch và thử 2 cách mắc sai ở bảng mục 7; ghi hiện tượng phần mềm hiển thị.</li>
+<li>Điền prompt <code>p-k21-nc</code>: <em>lop</em> = 8, <em>nguon_dien</em> = 2 pin 1,5 V, <em>dung_cu_do</em> = ampe kế 0,6 A/3 A, vôn kế 3 V/6 V, <em>ban_nhap_phieu</em> = phiếu dưới đây. Sửa phiếu theo các điểm hợp lý.</li>
+</ol>
+<p><strong>Phiếu học tập – Đo điện an toàn</strong> (in A4; bản giấy dùng được khi không có màn hình; số liệu giả lập)</p>
+<p>Mã học sinh: <code>HS_DEMO_…</code> – Nhóm: ……</p>
+<p>Bài 1. Đánh dấu các bước an toàn nhóm đã làm: □ công tắc mở khi lắp □ nối pin sau cùng □ chọn thang lớn nhất □ GV kiểm trước khi đóng □ mở công tắc sau khi đọc.</p>
+<p>Bài 2. Đọc số chỉ: a) Ampe kế thang 0,6 A, 30 vạch, kim ở vạch 14. b) Vôn kế thang 3 V, 30 vạch, kim ở vạch 27. c) Ampe kế thang 0,6 A, kim ở vạch 11.</p>
+<p>Bài 3. Dự đoán A2 so với A1: ……… Lý do: ………</p>
+<p>Bài 4. Bảng đo của nhóm:</p>
+<table>
+<thead>
+<tr>
+<th>Mạch</th>
+<th>A1 (A)</th>
+<th>A2 (A)</th>
+<th>U đèn (V)</th>
+<th>Độ sáng đèn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 pin</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1 pin</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Bài 5. Bảng của 5 nhóm (giả lập). Nhóm nào có số liệu cần đo lại? Vì sao?</p>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 (A)</td>
+<td>0,28</td>
+<td>0,26</td>
+<td>0,30</td>
+<td>0,28</td>
+<td>0,24</td>
+</tr>
+<tr>
+<td>A2 (A)</td>
+<td>0,28</td>
+<td>0,26</td>
+<td>0,30</td>
+<td>0,28</td>
+<td>0,22</td>
+</tr>
+<tr>
+<td>U đèn (V)</td>
+<td>2,7</td>
+<td>2,6</td>
+<td>2,8</td>
+<td>2,7</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table>
+<p>Bài 6. Bạn định thử “mắc ampe kế song song với đèn xem sao” trên mạch thật. Em khuyên bạn thế nào?</p>
+<p>Phiếu ra cửa: “Quy tắc an toàn em nhớ nhất là … vì …”</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Đáp án:</p>
+<table>
+<thead>
+<tr>
+<th>Bài</th>
+<th>Đáp án</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>a) 14 × 0,02 = 0,28 A; b) 27 × 0,1 = 2,7 V; c) 11 × 0,02 = 0,22 A</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Dự đoán nào cũng được, miễn ghi trước khi đo</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Tham khảo (giả lập): 2 pin – 0,28 A; 0,28 A; 2,7 V; sáng. 1 pin – 0,19 A; 0,19 A; 1,4 V; sáng yếu. Số thật phụ thuộc pin, đèn</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Nhóm E: A2 khác A1 (0,22 so với 0,24) – kiểm kẹp nối, đọc lại vạch, đo lại. Các nhóm khác: A1 = A2, khác nhau giữa các nhóm do pin, đèn khác nhau</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Không thử trên mạch thật: dòng điện rất lớn qua ampe kế, có thể hỏng ampe kế, nóng pin. Thử trên phần mềm mô phỏng</td>
+</tr>
+</tbody>
+</table>
+<p>Ca thử trên phần mềm mô phỏng (hiện tượng cần thấy):</p>
+<table>
+<thead>
+<tr>
+<th>Cách mắc</th>
+<th>Hiện tượng đúng</th>
+<th>Vì sao nguy hiểm trên mạch thật</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ampe kế song song với đèn</td>
+<td>Đèn tắt hoặc rất mờ, ampe kế chỉ rất lớn</td>
+<td>Gần như đoản mạch, hỏng ampe kế, nóng pin</td>
+</tr>
+<tr>
+<td>Vôn kế nối tiếp thay ampe kế</td>
+<td>Đèn không sáng, vôn kế chỉ gần U nguồn</td>
+<td>Không nguy hiểm, nhưng mạch không hoạt động</td>
+</tr>
+<tr>
+<td>Đổi 2 pin thành 1 pin</td>
+<td>I và U đèn đều nhỏ hơn, đèn sáng yếu</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Lỗi thường gặp và cách hỗ trợ:</p>
+<ul>
+<li>Đọc số vạch thay cho giá trị (ghi “14 A”): yêu cầu nói độ chia nhỏ nhất trước.</li>
+<li>Đọc sai thang (dùng thang 3 A mà đọc theo 0,6 A): dán nhãn thang đang dùng lên dây.</li>
+<li>Nối ngược cực, kim lệch về bên trái số 0: mở công tắc, đảo dây ở ampe kế.</li>
+<li>Kết luận “dòng điện giảm” từ một lần đo lệch: đo lại, so với các nhóm.</li>
+</ul>
+<p>Checklist GV:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Chỉ có pin hoặc nguồn thí nghiệm hiệu điện thế thấp; không có ổ cắm điện trong vùng thí nghiệm.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mỗi mạch được kiểm trước khi đóng công tắc.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Cách mắc sai chỉ thử trên phần mềm.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Số chỉ trên phiếu khớp độ chia nhỏ nhất của thiết bị trường.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Phiếu ghi rõ số liệu giả lập; số thật của lớp được dùng khi có.</li>
+</ul>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: nhóm khá lắp mạch hai đèn nối tiếp trên phần mềm mô phỏng, dự đoán rồi đo I ở ba vị trí và U trên từng đèn; so tổng U hai đèn với U nguồn. Phần này chuẩn bị cho lớp 9; GV đối chiếu chương trình trước khi đánh giá.</p>
+<p>Không có máy tính hoặc mạng: phần lab ảo thay bằng thẻ sơ đồ in. Mỗi thẻ là một cách mắc (đúng hoặc sai); nhóm xếp vào hai cột “an toàn – đo đúng” và “không được lắp”, ghi lý do; GV mô tả hiện tượng mô phỏng bằng lời. Thiếu ampe kế: dùng một ampe kế chuyển vị trí, luôn mở công tắc khi chuyển.</p>
+<p>Nhận xét theo hướng giúp tiến bộ: “Nhóm <code>HS_DEMO_21</code>–<code>HS_DEMO_24</code> đã mở công tắc mỗi lần chuyển ampe kế. Lần sau các em nói độ chia nhỏ nhất trước khi đọc số.” Đánh giá học sinh THCS theo TT 22/2021/TT-BGDĐT đã được sửa đổi bởi TT 89/2026/TT-BGDĐT; bài không nêu mức hay ngưỡng. Trích dẫn văn bản trong bài chưa qua người duyệt pháp lý.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho TTCM tập huấn tổ KHTN:</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Chiếu bảng kiểm tra giả lập mục 1 và sự cố năm trước</td>
+<td>“Vì sao học sinh nghĩ dòng điện bị dùng bớt?”</td>
+</tr>
+<tr>
+<td>5–15</td>
+<td>TTCM làm mẫu 5 bước an toàn với một mạch thật</td>
+<td>“Bước nào hay bị bỏ qua nhất?”</td>
+</tr>
+<tr>
+<td>15–27</td>
+<td>Từng cặp GV lắp mạch Hình 1, đo A1, A2, U đèn</td>
+<td>“Độ chia nhỏ nhất của ampe kế trường mình là bao nhiêu?”</td>
+</tr>
+<tr>
+<td>27–37</td>
+<td>Mở phần mềm mô phỏng, thử 3 ca ở mục 7</td>
+<td>“Ca nào không bao giờ cho làm trên mạch thật?”</td>
+</tr>
+<tr>
+<td>37–45</td>
+<td>Soát phiếu bằng prompt <code>p-k21-nc</code>, đối chiếu checklist; thống nhất phiếu dự giờ</td>
+<td>“AI bỏ sót quy tắc an toàn nào?”</td>
+</tr>
+</tbody>
+</table>
+<p>Bản 15 phút: phút 5–15 và 37–45 rút gọn. Hoạt động đồng đẳng: hai GV dự giờ chéo, ghi lại số nhóm làm đủ 5 bước an toàn. Hỗ trợ 1:1: GV chưa quen phần mềm dùng thẻ sơ đồ in; TTCM cùng GV kiểm thiết bị trước tiết.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>GV tự đánh giá theo rubric 3 tiêu chí (mức 0–3) và làm 3 câu hỏi. Người dự giờ quan sát tiêu chí “Lắp mạch và an toàn” đầu tiên, không đo bằng tốc độ nhóm lắp xong.</p>
+<p>Minh chứng nộp: <strong>P5</strong> – prompt <code>p-k21-nc</code> đã điền, phiếu trước và sau khi sửa; <strong>P7</strong> – phiếu dự giờ, bảng số liệu của lớp, ảnh mạch đã lắp (không có mặt học sinh).</p>
+<p>Hành động tiếp theo: dùng cùng quy trình an toàn 5 bước cho mọi bài điện trong năm; tổ ghi số học sinh còn chọn “dòng điện nhỏ đi” ở đầu và cuối chủ đề.</p>
+<section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="0"><legend>Câu 1. Ampe kế phải mắc thế nào trong mạch?</legend><label class="opt"><input type="radio" name="q-kit-k21-nang-cao-0" value="0"> <span>Nối tiếp với đèn</span></label><label class="opt"><input type="radio" name="q-kit-k21-nang-cao-0" value="1"> <span>Song song với đèn</span></label><label class="opt"><input type="radio" name="q-kit-k21-nang-cao-0" value="2"> <span>Trực tiếp vào hai cực nguồn</span></label><div class="feedback" aria-live="polite" hidden></div><template>Ampe kế đo dòng điện chạy qua nó nên phải nằm trên đường dòng điện, tức mắc nối tiếp. Mắc song song hoặc vào thẳng hai cực nguồn có thể gây dòng rất lớn, hỏng ampe kế, nóng pin.</template></fieldset><fieldset data-answer="0"><legend>Câu 2. Ampe kế thang 0,6 A có 30 vạch chia. Kim chỉ vạch thứ 14. Số chỉ là</legend><label class="opt"><input type="radio" name="q-kit-k21-nang-cao-1" value="0"> <span>0,28 A</span></label><label class="opt"><input type="radio" name="q-kit-k21-nang-cao-1" value="1"> <span>0,14 A</span></label><label class="opt"><input type="radio" name="q-kit-k21-nang-cao-1" value="2"> <span>2,8 A</span></label><div class="feedback" aria-live="polite" hidden></div><template>Độ chia nhỏ nhất 0,6 chia 30 bằng 0,02 A; 14 vạch nhân 0,02 bằng 0,28 A.</template></fieldset><fieldset data-answer="0"><legend>Câu 3. Trong mạch một đèn nối tiếp, A1 trước đèn chỉ 0,28 A. A2 sau đèn sẽ chỉ khoảng</legend><label class="opt"><input type="radio" name="q-kit-k21-nang-cao-2" value="0"> <span>0,28 A</span></label><label class="opt"><input type="radio" name="q-kit-k21-nang-cao-2" value="1"> <span>Nhỏ hơn 0,28 A vì đèn dùng bớt dòng điện</span></label><label class="opt"><input type="radio" name="q-kit-k21-nang-cao-2" value="2"> <span>0 A vì dòng điện đã hết ở đèn</span></label><div class="feedback" aria-live="polite" hidden></div><template>Trong mạch không phân nhánh, cường độ dòng điện như nhau ở mọi điểm. Đèn nhận năng lượng điện để sáng, không &quot;giữ lại&quot; dòng điện.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Lắp mạch và an toàn</th><td><label class="opt"><input type="radio" name="r-kit-k21-nang-cao-0" value="0" data-ri="0"> <span>Lắp khi công tắc đóng, mắc ampe kế song song hoặc dùng nguồn không được phép</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k21-nang-cao-0" value="1" data-ri="0"> <span>Lắp đúng nhưng quên ngắt công tắc hoặc chọn thang đo nhỏ ngay từ đầu</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k21-nang-cao-0" value="2" data-ri="0"> <span>Lắp đúng, ngắt công tắc khi lắp/tháo, chọn thang lớn trước</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k21-nang-cao-0" value="3" data-ri="0"> <span>Như mức 2, tự kiểm mạch trước khi đóng và nhắc bạn trong nhóm</span></label></td></tr><tr><th scope="row">Đọc và ghi số liệu</th><td><label class="opt"><input type="radio" name="r-kit-k21-nang-cao-1" value="0" data-ri="1"> <span>Đọc sai vạch hoặc không ghi đơn vị</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k21-nang-cao-1" value="1" data-ri="1"> <span>Đọc đúng nhưng không biết độ chia nhỏ nhất</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k21-nang-cao-1" value="2" data-ri="1"> <span>Đọc đúng, ghi đơn vị, nêu độ chia nhỏ nhất</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k21-nang-cao-1" value="3" data-ri="1"> <span>Như mức 2, phát hiện số liệu bất thường và đo lại</span></label></td></tr><tr><th scope="row">Giải thích bằng số liệu</th><td><label class="opt"><input type="radio" name="r-kit-k21-nang-cao-2" value="0" data-ri="2"> <span>Giải thích &quot;dòng điện bị đèn dùng bớt&quot;</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k21-nang-cao-2" value="1" data-ri="2"> <span>Nêu I như nhau nhưng không dẫn số liệu</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k21-nang-cao-2" value="2" data-ri="2"> <span>Dẫn số đo A1 và A2 để kết luận I như nhau trong mạch không phân nhánh</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k21-nang-cao-2" value="3" data-ri="2"> <span>Như mức 2, phân biệt dòng điện với năng lượng đèn nhận được và so mạch 1 pin, 2 pin</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-kit-k21-nang-cao">Ghi chú riêng cho bài này</label><textarea id="notes-kit-k21-nang-cao" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt32-2018"><strong>32/2018/TT-BGDĐT</strong></a> – Chương trình giáo dục phổ thông<br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 17/2025/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt17-2025"><strong>17/2025/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số nội dung trong Chương trình giáo dục phổ thông ban hành kèm theo TT 32/2018/TT-BGDĐT<br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt22-2021"><strong>22/2021/TT-BGDĐT</strong></a> – Quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông · <em>Đánh giá học sinh THCS – đọc cùng TT 89/2026</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 89/2026/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt89-2026"><strong>89/2026/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số điều của Quy định đánh giá học sinh tiểu học (TT 27/2020) và Quy định đánh giá học sinh THCS, THPT (TT 22/2021)<br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

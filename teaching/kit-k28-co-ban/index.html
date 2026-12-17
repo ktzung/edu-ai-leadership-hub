@@ -1,0 +1,477 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Học sinh lớp 7 hay tin &quot;nhị phân lúc nào cũng nhanh hơn&quot; và dùng nhị phân cả cho dãy chưa sắp xếp. Kit hướng dẫn GV tổ chức tiết 45 phút với 16 thẻ số úp, Lab L13 phần Thuật toán và phiếu in để học sinh tự đếm bước so sánh và nêu điều kiện dùng mỗi thuật toán."><title>Tìm kiếm tuần tự và nhị phân – đếm đúng số bước so sánh trên dãy 16 số · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><span aria-current="page">Tìm kiếm tuần tự và nhị phân – đếm đúng số bước so sánh trên dãy 16 số</span></li></ol></nav><article class="lesson" data-lesson-id="kit-k28-co-ban"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">THCS</span><span class="badge muted">Cơ bản</span><span class="badge muted">45 phút</span><span class="badge muted">K28</span></p><h1>Tìm kiếm tuần tự và nhị phân – đếm đúng số bước so sánh trên dãy 16 số</h1><p class="lead">Học sinh lớp 7 hay tin &quot;nhị phân lúc nào cũng nhanh hơn&quot; và dùng nhị phân cả cho dãy chưa sắp xếp. Kit hướng dẫn GV tổ chức tiết 45 phút với 16 thẻ số úp, Lab L13 phần Thuật toán và phiếu in để học sinh tự đếm bước so sánh và nêu điều kiện dùng mỗi thuật toán.</p><dl class="kv"><dt>Dành cho</dt><dd>Giáo viên, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b6/">Buổi 6: AI sư phạm, khảo thí, dashboard và AI Skills</a></dd><dt>Cần có trước</dt><dd>Học sinh đã biết khái niệm thuật toán, đầu vào, đầu ra; GV mở được Lab L13 trên trình duyệt hoặc chuẩn bị bộ 16 thẻ số nếu không có máy chiếu</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Học sinh mô phỏng đúng từng bước tìm tuần tự và tìm nhị phân trên dãy 16 số tăng dần, ghi đúng ô được xét ở mỗi bước</li><li>Học sinh đếm đúng số bước so sánh, nêu được với 16 phần tử tìm tuần tự tối đa 16 bước, tìm nhị phân tối đa 5 bước</li><li>Học sinh chỉ ra một ví dụ tìm nhị phân cho kết luận sai khi dãy chưa sắp xếp</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L13/">L13 Teaching Lab</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-k28-cb">p-k28-cb</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Lớp 7A của <strong>Trường Minh Họa</strong> (trường giả lập) có 32 học sinh, mã <code>HS_DEMO_01</code> đến <code>HS_DEMO_32</code>. Đầu tiết, GV A dán lên bảng 16 thẻ úp, sau mỗi thẻ là một số, các số đã xếp tăng dần. GV hỏi: “Cần lật nhiều nhất bao nhiêu thẻ để chắc chắn tìm được số 51 hoặc biết chắc không có?”.</p>
+<p>Câu trả lời trên bảng con (dữ liệu giả lập):</p>
+<table>
+<thead>
+<tr>
+<th>Câu trả lời</th>
+<th style="text-align: right">Số học sinh</th>
+<th>Lý do học sinh nói</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16 thẻ</td>
+<td style="text-align: right">11</td>
+<td>“Phải lật hết mới chắc”</td>
+</tr>
+<tr>
+<td>8 thẻ</td>
+<td style="text-align: right">9</td>
+<td>“Chia đôi thì còn một nửa”</td>
+</tr>
+<tr>
+<td>4 hoặc 5 thẻ</td>
+<td style="text-align: right">5</td>
+<td>2 em giải thích được bằng cách chia đôi nhiều lần</td>
+</tr>
+<tr>
+<td>1 thẻ</td>
+<td style="text-align: right">3</td>
+<td>“Đoán trúng là xong”</td>
+</tr>
+<tr>
+<td>Không trả lời</td>
+<td style="text-align: right">4</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Chỉ 2/32 em giải thích được. Hỏi thêm “nếu thẻ không xếp theo thứ tự thì sao?”, gần hết lớp vẫn nói “cứ lật thẻ giữa”. Nếu GV chỉ đọc định nghĩa cho chép, học sinh làm được trắc nghiệm nhưng không đếm đúng bước và dùng nhị phân cho cả dãy chưa sắp xếp.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Tìm kiếm tuần tự</strong>: xét lần lượt từng phần tử từ đầu dãy; gặp giá trị cần tìm thì dừng; xét hết mà không gặp thì kết luận “không có”. <strong>Tìm kiếm nhị phân</strong>: chỉ dùng khi dãy <strong>đã sắp xếp</strong>; mỗi bước xét phần tử ở giữa khoảng còn lại, so với giá trị cần tìm rồi bỏ đi nửa không thể chứa nó. Mỗi lần xét một phần tử là <strong>một bước so sánh</strong>.</p>
+<p>Ẩn dụ đời thường: tìm trang 120 trong cuốn sách 200 trang. Lật từng trang từ đầu là tuần tự. Mở giữa sách, thấy trang 100 thì bỏ nửa đầu, mở giữa phần còn lại là nhị phân. Cách mở giữa chỉ dùng được vì số trang đã đánh theo thứ tự.</p>
+<p>Với dãy 16 số trong Lab L13: 3, 8, 12, 15, 20, 24, 27, 32, 36, 39, 44, 48, 51, 56, 60, 63 (ô 0 đến ô 15). Ô giữa lấy theo quy tắc (đầu + cuối) chia 2, làm tròn xuống.</p>
+<p>Ví dụ đúng: tìm 51. Nhị phân xét ô 7 (32), ô 11 (48), ô 13 (56), ô 12 (51): 4 bước. Tuần tự xét ô 0 đến ô 12: 13 bước.</p>
+<p>Phản ví dụ: dãy chưa sắp xếp 27, 3, 56, 12, 44, 8, 63, 20, tìm 44. Nhị phân xét ô 3 (12 &lt; 44, bỏ ô 0–3), ô 5 (8 &lt; 44, bỏ ô 4–5), ô 6 (63 &gt; 44), khoảng rỗng, kết luận “không có”. Sai, vì 44 nằm ở ô 4. Phản ví dụ thứ hai: tìm 3 trong dãy 16 số; tuần tự 1 bước, nhị phân 4 bước. Nhị phân không phải lần nào cũng ít bước hơn.</p>
+<p>Vì sao tối đa 5 bước với 16 phần tử: sau mỗi bước, khoảng còn lại không quá một nửa (16 → 8 → 4 → 2 → 1); bước thứ 5 xét phần tử cuối cùng. Ca 63 và ca 70 (không có) cần đúng 5 bước.</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa trong bài</th>
+<th>Dễ nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bước so sánh</td>
+<td>Một lần xét một phần tử với giá trị cần tìm</td>
+<td>Một lần chia đôi dãy hoặc một dòng lệnh</td>
+</tr>
+<tr>
+<td>Khoảng còn lại</td>
+<td>Các ô có thể còn chứa giá trị cần tìm</td>
+<td>Các ô chưa nhìn tới</td>
+</tr>
+<tr>
+<td>Trường hợp xấu nhất</td>
+<td>Số bước nhiều nhất có thể xảy ra</td>
+<td>Số bước của một lần thử cụ thể</td>
+</tr>
+<tr>
+<td>Dãy đã sắp xếp</td>
+<td>Mỗi số không nhỏ hơn số đứng trước</td>
+<td>Dãy “trông có vẻ đều”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Yêu cầu cần đạt</strong> bài hướng tới: mô tả và mô phỏng được thuật toán tìm kiếm tuần tự và tìm kiếm nhị phân, giải thích được điều kiện và hiệu quả của từng thuật toán qua ví dụ. Đây là cách diễn đạt của nhóm biên soạn. GV đối chiếu nguyên văn yêu cầu cần đạt môn Tin học lớp 7 trong Chương trình GDPT 2018 (TT 32/2018/TT-BGDĐT, sửa đổi bởi TT 17/2025/TT-BGDĐT) và sách giáo khoa trường đang dùng; bài không gán mã yêu cầu cần đạt.</p>
+<p>Khung 4C của tiết học:</p>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Nội dung</th>
+<th>Minh chứng học sinh hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context – Bối cảnh</td>
+<td>16 thẻ úp đã xếp tăng dần, cần tìm số 51</td>
+<td>Học sinh nhắc lại “thẻ đã xếp tăng dần”</td>
+</tr>
+<tr>
+<td>Challenge – Thử thách</td>
+<td>“Lật nhiều nhất bao nhiêu thẻ?” Dự đoán, rồi hai nhóm thi lật theo hai cách</td>
+<td>Bảng con ghi dự đoán và số thẻ đã lật thật</td>
+</tr>
+<tr>
+<td>Concept – Khái niệm</td>
+<td>Ghi bảng vết: ô giữa, so sánh, khoảng còn lại; kiểm bằng Lab L13</td>
+<td>Bảng vết đúng cho ca 51 và ca 40</td>
+</tr>
+<tr>
+<td>Conclusion – Kết luận</td>
+<td>Tuần tự tối đa 16, nhị phân tối đa 5; nhị phân cần dãy sắp xếp</td>
+<td>Phiếu ra cửa nêu một ca tuần tự nhanh hơn</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dành-cho-cbql-không-chuyên-môn-môn-này">Dành cho CBQL không chuyên môn môn này</h3>
+<p>Bản chất: bài không dạy thuộc lòng tên thuật toán. Bài giúp học sinh thấy “biết thứ tự thì bỏ được nửa việc”, và biết khi nào mẹo đó không dùng được. Dấu hiệu GV làm đúng: học sinh được dự đoán trước, tự lật thẻ, ghi bảng vết từng bước và đếm bước; GV đưa cả ca nhị phân thua (tìm 3) và ca dãy chưa sắp xếp. Dấu hiệu chưa đúng: GV chỉ chiếu lab cho cả lớp xem, kết luận “nhị phân luôn tốt hơn”, chấm theo việc chép định nghĩa, hoặc dùng số lượt bấm máy làm thước đo.</p>
+<p>Ba câu hỏi trao đổi với GV sau giờ dự:</p>
+<ol>
+<li>“Em nào đổi dự đoán sau khi tự lật thẻ, và em ấy giải thích gì?”</li>
+<li>“Lớp đã gặp ca nào tìm tuần tự ít bước hơn chưa?”</li>
+<li>“Những em ghi sai ô giữa sẽ được hỗ trợ thế nào ở tiết sau?”</li>
+</ol>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát: thanh xanh (khoảng còn lại) ngắn đi thế nào sau mỗi bước? Ô gạch chéo (ô giữa) nằm ở đâu trong thanh? Đếm số thanh để có số bước so sánh.</p>
+<figure class="visual">
+<svg viewBox="0 0 720 360" role="img" aria-labelledby="k28cb-fig1-t k28cb-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="k28cb-fig1-t">Bốn bước tìm nhị phân giá trị 51 trong dãy 16 số tăng dần</title>
+  <desc id="k28cb-fig1-d">Dãy 16 ô đánh số từ 0 đến 15 chứa các số 3, 8, 12, 15, 20, 24, 27, 32, 36, 39, 44, 48, 51, 56, 60, 63. Bên dưới là bốn thanh khoảng còn lại. Bước 1: khoảng ô 0 đến 15, ô giữa là ô 7 giá trị 32, nhỏ hơn 51 nên loại ô 0 đến 7. Bước 2: khoảng ô 8 đến 15, ô giữa ô 11 giá trị 48, nhỏ hơn 51 nên loại ô 8 đến 11. Bước 3: khoảng ô 12 đến 15, ô giữa ô 13 giá trị 56, lớn hơn 51 nên loại ô 13 đến 15. Bước 4: khoảng chỉ còn ô 12, giá trị 51, tìm thấy. Tìm tuần tự cùng giá trị cần 13 bước.</desc>
+  <defs><pattern id="k28cb-fig1-h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fde7c8"/><line x1="0" y1="0" x2="0" y2="6" stroke="#7a3e00" stroke-width="2"/></pattern></defs>
+  <style>.k28cb-fig1-c{fill:#fff;stroke:#10233f;stroke-width:1.5}.k28cb-fig1-v{font:700 14px system-ui,sans-serif;fill:#10233f;text-anchor:middle}.k28cb-fig1-i{font:12px system-ui,sans-serif;fill:#445;text-anchor:middle}.k28cb-fig1-r{fill:#dbe9f6;stroke:#1f3a5f;stroke-width:1.5}.k28cb-fig1-m{fill:url(#k28cb-fig1-h);stroke:#7a3e00;stroke-width:2}.k28cb-fig1-n{font:13px system-ui,sans-serif;fill:#10233f}.k28cb-fig1-b{font:700 14px system-ui,sans-serif;fill:#10233f}</style>
+  <text x="79" y="36" class="k28cb-fig1-i">0</text><rect x="60" y="45" width="38" height="40" class="k28cb-fig1-c"/><text x="79" y="70" class="k28cb-fig1-v">3</text>
+  <text x="117" y="36" class="k28cb-fig1-i">1</text><rect x="98" y="45" width="38" height="40" class="k28cb-fig1-c"/><text x="117" y="70" class="k28cb-fig1-v">8</text>
+  <text x="155" y="36" class="k28cb-fig1-i">2</text><rect x="136" y="45" width="38" height="40" class="k28cb-fig1-c"/><text x="155" y="70" class="k28cb-fig1-v">12</text>
+  <text x="193" y="36" class="k28cb-fig1-i">3</text><rect x="174" y="45" width="38" height="40" class="k28cb-fig1-c"/><text x="193" y="70" class="k28cb-fig1-v">15</text>
+  <text x="231" y="36" class="k28cb-fig1-i">4</text><rect x="212" y="45" width="38" height="40" class="k28cb-fig1-c"/><text x="231" y="70" class="k28cb-fig1-v">20</text>
+  <text x="269" y="36" class="k28cb-fig1-i">5</text><rect x="250" y="45" width="38" height="40" class="k28cb-fig1-c"/><text x="269" y="70" class="k28cb-fig1-v">24</text>
+  <text x="307" y="36" class="k28cb-fig1-i">6</text><rect x="288" y="45" width="38" height="40" class="k28cb-fig1-c"/><text x="307" y="70" class="k28cb-fig1-v">27</text>
+  <text x="345" y="36" class="k28cb-fig1-i">7</text><rect x="326" y="45" width="38" height="40" class="k28cb-fig1-c"/><text x="345" y="70" class="k28cb-fig1-v">32</text>
+  <text x="383" y="36" class="k28cb-fig1-i">8</text><rect x="364" y="45" width="38" height="40" class="k28cb-fig1-c"/><text x="383" y="70" class="k28cb-fig1-v">36</text>
+  <text x="421" y="36" class="k28cb-fig1-i">9</text><rect x="402" y="45" width="38" height="40" class="k28cb-fig1-c"/><text x="421" y="70" class="k28cb-fig1-v">39</text>
+  <text x="459" y="36" class="k28cb-fig1-i">10</text><rect x="440" y="45" width="38" height="40" class="k28cb-fig1-c"/><text x="459" y="70" class="k28cb-fig1-v">44</text>
+  <text x="497" y="36" class="k28cb-fig1-i">11</text><rect x="478" y="45" width="38" height="40" class="k28cb-fig1-c"/><text x="497" y="70" class="k28cb-fig1-v">48</text>
+  <text x="535" y="36" class="k28cb-fig1-i">12</text><rect x="516" y="45" width="38" height="40" class="k28cb-fig1-c"/><text x="535" y="70" class="k28cb-fig1-v">51</text>
+  <text x="573" y="36" class="k28cb-fig1-i">13</text><rect x="554" y="45" width="38" height="40" class="k28cb-fig1-c"/><text x="573" y="70" class="k28cb-fig1-v">56</text>
+  <text x="611" y="36" class="k28cb-fig1-i">14</text><rect x="592" y="45" width="38" height="40" class="k28cb-fig1-c"/><text x="611" y="70" class="k28cb-fig1-v">60</text>
+  <text x="649" y="36" class="k28cb-fig1-i">15</text><rect x="630" y="45" width="38" height="40" class="k28cb-fig1-c"/><text x="649" y="70" class="k28cb-fig1-v">63</text>
+  <text x="8" y="36" class="k28cb-fig1-i" style="text-anchor:start">ô</text><text x="8" y="70" class="k28cb-fig1-n">giá trị</text>
+  <text x="8" y="122" class="k28cb-fig1-b">B1</text><rect x="60" y="105" width="608" height="24" class="k28cb-fig1-r"/><rect x="326" y="105" width="38" height="24" class="k28cb-fig1-m"/><text x="60" y="145" class="k28cb-fig1-n">B1: khoảng ô 0–15, ô giữa 7 = 32 &lt; 51 → loại ô 0–7</text>
+  <text x="8" y="177" class="k28cb-fig1-b">B2</text><rect x="364" y="160" width="304" height="24" class="k28cb-fig1-r"/><rect x="478" y="160" width="38" height="24" class="k28cb-fig1-m"/><text x="60" y="200" class="k28cb-fig1-n">B2: khoảng ô 8–15, ô giữa 11 = 48 &lt; 51 → loại ô 8–11</text>
+  <text x="8" y="232" class="k28cb-fig1-b">B3</text><rect x="516" y="215" width="152" height="24" class="k28cb-fig1-r"/><rect x="554" y="215" width="38" height="24" class="k28cb-fig1-m"/><text x="60" y="255" class="k28cb-fig1-n">B3: khoảng ô 12–15, ô giữa 13 = 56 &gt; 51 → loại ô 13–15</text>
+  <text x="8" y="287" class="k28cb-fig1-b">B4</text><rect x="516" y="270" width="38" height="24" class="k28cb-fig1-r"/><rect x="516" y="270" width="38" height="24" class="k28cb-fig1-m"/><text x="60" y="310" class="k28cb-fig1-n">B4: khoảng chỉ còn ô 12 = 51 → tìm thấy sau 4 bước so sánh</text>
+  <text x="60" y="350" class="k28cb-fig1-n">Thanh xanh: khoảng còn lại. Ô gạch chéo: ô giữa đang so. Tìm tuần tự giá trị 51 cần 13 bước (ô 0 đến ô 12).</text>
+</svg>
+<figcaption>Hình 1. Bảng vết tìm nhị phân giá trị 51 trên dãy 16 số của Lab L13 (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<p>Hình dùng thanh và gạch chéo kèm chữ, không chỉ dựa vào màu, nên in đen trắng vẫn đọc được. GV hỏi thêm: “Sau bước 1 còn mấy ô? Sau bước 2 còn mấy ô?” (8, rồi 4). Đây là chỗ học sinh tự thấy vì sao số bước ít.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí, truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: 16 thẻ số úp</td>
+<td>Nhóm lật thẻ theo hai cách, ghi bảng vết</td>
+<td>Bìa cứng, bút; không cần điện</td>
+<td>Dễ lộ số nếu thẻ mỏng</td>
+<td><strong>Mặc định</strong>, mọi lớp</td>
+</tr>
+<tr>
+<td>AI chat (cho GV)</td>
+<td>Gợi ý thêm dãy số, câu hỏi phân hóa bằng prompt <code>p-k28-cb</code></td>
+<td>Tùy dịch vụ, kiểm tra trang chính thức</td>
+<td>Hay đếm sai bước, chọn ô giữa không theo một quy tắc</td>
+<td>Khi GV cần thêm bài luyện</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Sinh nhiều phiếu bảng vết khác dãy</td>
+<td>Cần môi trường Agent được phép</td>
+<td>Phải chạy lại từng ca để kiểm</td>
+<td>Tổ cần đề luyện nhiều phiên bản</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có: Lab L13</td>
+<td>Phần Thuật toán: chọn 8–16 phần tử, nhập giá trị, chạy hai thuật toán song song</td>
+<td>Chạy trên trình duyệt, không gửi dữ liệu</td>
+<td>Chỉ dãy tăng dần cố định; cần máy chiếu</td>
+<td>Để kiểm chứng sau khi học sinh làm tay</td>
+</tr>
+</tbody>
+</table>
+<p>Học sinh không cần dùng AI trong tiết. AI chỉ hỗ trợ GV chuẩn bị; mọi số bước phải kiểm lại bằng tay hoặc bằng lab.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Bước 1. Chuẩn bị đồ dùng (trước tiết 1 ngày).</strong></p>
+<ul>
+<li>Mỗi nhóm 4 học sinh: 16 thẻ bìa cỡ 6 cm × 8 cm, mặt trong ghi số của dãy Lab L13, mặt ngoài ghi số ô 0–15. Thêm 8 thẻ cho dãy chưa sắp xếp 27, 3, 56, 12, 44, 8, 63, 20.</li>
+<li>Lỗi thường gặp: thẻ mỏng nhìn xuyên thấy số. Cách sửa: dán hai lớp bìa hoặc dùng phong bì.</li>
+</ul>
+<p><strong>Bước 2. Mở Lab L13, phần Thuật toán.</strong></p>
+<ul>
+<li>Chọn <strong>Số phần tử (8–16)</strong> là 16, nhập <strong>Giá trị cần tìm</strong> 51, bấm <strong>Bắt đầu</strong>, rồi bấm <strong>Bước tiếp</strong> nhiều lần. Ô đang xét có dấu ▼, ô tìm thấy có ✓, ô đã loại có ✗. Khi xong, dòng kết quả báo tuần tự 13 bước, nhị phân 4 bước, tối đa với 16 phần tử là 5.</li>
+<li>Thử thêm: 63 (tuần tự 16, nhị phân 5), 3 (tuần tự 1, nhị phân 4), 40 (không có; tuần tự 16, nhị phân 4).</li>
+<li>Nhập chữ hoặc số 5 chữ số: lab báo lỗi “Giá trị cần tìm phải là số nguyên”. Bấm <strong>Làm lại phần thuật toán</strong> trước khi vào tiết.</li>
+<li>Lỗi thường gặp: bấm <strong>Chạy đến hết</strong> ngay; học sinh không kịp thấy từng bước. Dùng <strong>Bước tiếp</strong> và dừng hỏi sau mỗi bước.</li>
+</ul>
+<p><strong>Bước 3. Dùng prompt <code>p-k28-cb</code> (tùy chọn).</strong> Điền lớp, thời lượng, dãy số, các giá trị cần tìm. Đọc lại đầu ra: chạy tay từng bảng vết AI đưa ra; AI hay chọn ô giữa làm tròn lên ở bước này và làm tròn xuống ở bước khác. Bỏ mọi câu “nhị phân luôn nhanh hơn”.</p>
+<p><strong>Bước 4. In phiếu học tập ở mục 6.</strong> Tự làm trước, đối chiếu đáp án mục 7.</p>
+<p><strong>Bước 5. Dạy theo tiến trình 45 phút.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Bước 4C</th>
+<th>GV làm</th>
+<th>HS làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Context</td>
+<td>Dán 16 thẻ úp, nói “các số đã xếp tăng dần”, cần tìm 51</td>
+<td>Nghe, nhắc lại điều kiện</td>
+</tr>
+<tr>
+<td>5–10</td>
+<td>Challenge</td>
+<td>Hỏi “lật nhiều nhất bao nhiêu thẻ?”; không nhận xét đúng sai</td>
+<td>Ghi dự đoán lên bảng con</td>
+</tr>
+<tr>
+<td>10–20</td>
+<td>Concept</td>
+<td>Nhóm chẵn lật từ đầu, nhóm lẻ lật thẻ giữa; phát mẫu bảng vết</td>
+<td>Lật thẻ, ghi ô, giá trị, so sánh, khoảng còn lại</td>
+</tr>
+<tr>
+<td>20–27</td>
+<td>Concept</td>
+<td>Chiếu Lab L13 ca 51 và 63, bấm <strong>Bước tiếp</strong>, hỏi trước mỗi bước “ô giữa tiếp theo là ô nào?”</td>
+<td>Đối chiếu bảng vết của nhóm, sửa chỗ sai</td>
+</tr>
+<tr>
+<td>27–32</td>
+<td>Concept</td>
+<td>Đưa ca 3 và ca dãy chưa sắp xếp tìm 44</td>
+<td>Chạy tay, phát hiện nhị phân thua và nhị phân sai</td>
+</tr>
+<tr>
+<td>32–40</td>
+<td>Luyện tập</td>
+<td>Đi quanh lớp, ghi câu nói của học sinh, không chấm điểm</td>
+<td>Làm phiếu bài 1–4</td>
+</tr>
+<tr>
+<td>40–45</td>
+<td>Conclusion</td>
+<td>Mời hai nhóm có dự đoán khác nhau trình bày; chốt 16 và 5 bước, điều kiện sắp xếp</td>
+<td>Viết phiếu ra cửa</td>
+</tr>
+</tbody>
+</table>
+<p>Lỗi thường gặp khi dạy: GV chọn ô giữa theo cảm tính (ô 8 thay vì ô 7). Cách sửa: viết quy tắc “(đầu + cuối) : 2, làm tròn xuống” lên góc bảng và dùng suốt tiết.</p>
+<p><strong>Bước 6. Storyboard video ngắn (khoảng 60 giây)</strong> để chiếu lại hoặc gửi học sinh vắng. Quay tay GV và thẻ, không quay mặt học sinh.</p>
+<table>
+<thead>
+<tr>
+<th>Khung</th>
+<th>Hình</th>
+<th>Lời thoại / phụ đề</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>16 thẻ úp xếp hàng, ghi số ô 0–15</td>
+<td>“Các số đã xếp tăng dần. Tìm 51.”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Lật thẻ ô 7: 32</td>
+<td>“Bước 1: ô giữa là 32, nhỏ hơn 51. Bỏ ô 0 đến 7.”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Gạt 8 thẻ sang bên, lật ô 11: 48</td>
+<td>“Bước 2: 48 nhỏ hơn 51. Còn ô 12 đến 15.”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Lật ô 13: 56, rồi ô 12: 51</td>
+<td>“Bước 3: 56 lớn hơn. Bước 4: tìm thấy 51.”</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Xáo 8 thẻ khác, lật giữa</td>
+<td>“Thẻ chưa xếp thì cách lật giữa có thể bỏ sót.”</td>
+</tr>
+</tbody>
+</table>
+<p>Phụ đề chữ to, tắt tiếng vẫn hiểu.</p>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>GV tự làm trước khi dùng với lớp:</p>
+<ol>
+<li>Mở Lab L13, phần Thuật toán, chạy bốn ca ở Bước 2; ghi số bước vào bảng ca kiểm thử mục 7.</li>
+<li>Đổi <strong>Số phần tử</strong> thành 8, tìm 63 ở dãy mới (dãy 8 số đầu không có 63). Dự đoán trước: nhị phân tối đa 4 bước.</li>
+<li>Điền prompt <code>p-k28-cb</code> với <em>lop</em> = 7, <em>thoi_luong</em> = 45 phút, <em>day_so</em> = dãy 16 số, <em>gia_tri_can_tim</em> = 24, 60, 40. Chạy tay lại mọi bảng vết AI đưa ra.</li>
+<li>In phiếu dưới đây, tự làm, so đáp án.</li>
+</ol>
+<p><strong>Phiếu học tập – Tìm tuần tự và tìm nhị phân</strong> (in A4, dùng được khi không có màn hình; dữ liệu giả lập)</p>
+<p>Mã học sinh: <code>HS_DEMO_…</code> – Nhóm: ……</p>
+<p>Dãy A (đã sắp xếp tăng dần):</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>ô     0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15</span></span>
+<span class="line"><span>số    3  8 12 15 20 24 27 32 36 39 44 48 51 56 60 63</span></span></code></pre>
+<p>Quy tắc ô giữa: (đầu + cuối) : 2, làm tròn xuống.</p>
+<p>Bài 1. Tìm 24 trong dãy A. Tuần tự cần mấy bước? Ghi bảng vết nhị phân (ô giữa – giá trị – so sánh – khoảng còn lại).</p>
+<p>Bài 2. Tìm 60 trong dãy A bằng hai cách. Cách nào ít bước hơn, ít hơn mấy bước?</p>
+<p>Bài 3. Tìm 40 trong dãy A. Mỗi cách cần mấy bước để kết luận “không có”?</p>
+<p>Bài 4. Bạn <code>HS_DEMO_09</code> dùng nhị phân tìm 44 trong dãy B: 27, 3, 56, 12, 44, 8, 63, 20 (ô 0–7). Ghi bảng vết. Kết luận của bạn đúng hay sai? Vì sao?</p>
+<p>Bài 5 (thử thách). Dãy 16 phần tử: nhị phân tối đa mấy bước? Dãy 32 phần tử thì sao? Giải thích bằng cách chia đôi.</p>
+<p>Phiếu ra cửa: “Một lần tìm tuần tự ít bước hơn nhị phân là khi ……”</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Đáp án phiếu (đã chạy lại bằng tay và đối chiếu Lab L13):</p>
+<table>
+<thead>
+<tr>
+<th>Bài</th>
+<th>Đáp án</th>
+<th>Bảng vết nhị phân</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tuần tự 6 bước; nhị phân 3 bước</td>
+<td>ô 7 = 32 &gt; 24 → ô 0–6; ô 3 = 15 &lt; 24 → ô 4–6; ô 5 = 24, tìm thấy</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tuần tự 15, nhị phân 4; nhị phân ít hơn 11 bước</td>
+<td>ô 7 = 32; ô 11 = 48; ô 13 = 56; ô 14 = 60</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tuần tự 16, nhị phân 4</td>
+<td>ô 7 = 32; ô 11 = 48 &gt; 40 → ô 8–10; ô 9 = 39 &lt; 40 → ô 10; ô 10 = 44 &gt; 40 → rỗng</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sai; 3 bước rồi kết luận “không có”</td>
+<td>ô 3 = 12 &lt; 44 → ô 4–7; ô 5 = 8 &lt; 44 → ô 6–7; ô 6 = 63 &gt; 44 → rỗng. Dãy B chưa sắp xếp nên bỏ sót ô 4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>5 bước; 6 bước</td>
+<td>16 → 8 → 4 → 2 → 1; 32 → 16 → 8 → 4 → 2 → 1</td>
+</tr>
+</tbody>
+</table>
+<p>Lỗi thường gặp của học sinh và cách hỗ trợ:</p>
+<ul>
+<li>Đếm “số lần chia đôi” thay vì số ô đã xét (ghi 3 thay vì 4 ở ca 51): cho em đặt bút lên từng thẻ đã lật và đếm thẻ.</li>
+<li>Chọn ô giữa làm tròn lên (ô 8 ở bước 1): chỉ lại quy tắc ở đầu phiếu, chạy lại bằng thẻ.</li>
+<li>Quên bỏ ô giữa khỏi khoảng mới (ghi “ô 7–15” sau khi 32 &lt; 51): hỏi “ô 7 còn có thể là 51 không?”.</li>
+<li>Dùng nhị phân cho dãy B rồi tin kết luận: cho em lật hết 8 thẻ để thấy 44.</li>
+</ul>
+<p>Checklist GV trước khi dùng:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Mọi dãy dùng cho nhị phân đã sắp xếp tăng dần; dãy chưa sắp xếp ghi rõ “dãy chưa sắp xếp”.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Cả lớp dùng một quy tắc ô giữa duy nhất.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đáp án số bước đã chạy lại bằng tay hoặc Lab L13.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Bảng vết và hình đọc được khi in đen trắng.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đầu ra AI (nếu có) đã kiểm từng bước, bỏ câu khẳng định “luôn nhanh hơn”.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Phiếu dùng làm minh chứng đã che tên thật.</li>
+</ul>
+<p>Ca kiểm thử trên Lab L13 (16 phần tử):</p>
+<table>
+<thead>
+<tr>
+<th>Giá trị cần tìm</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>51</td>
+<td>Ô 12; tuần tự 13, nhị phân 4</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Ô 7; tuần tự 8, nhị phân 1</td>
+</tr>
+<tr>
+<td>63</td>
+<td>Ô 15; tuần tự 16, nhị phân 5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ô 0; tuần tự 1, nhị phân 4</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Không có; tuần tự 16, nhị phân 4</td>
+</tr>
+<tr>
+<td>70</td>
+<td>Không có; tuần tự 16, nhị phân 5</td>
+</tr>
+<tr>
+<td>“abc”</td>
+<td>Báo lỗi, không chạy</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: thủ thư giả lập cần tìm mã sách trong danh sách 16 mã đã xếp tăng dần, và trong một hộp phiếu mượn chưa sắp xếp. Học sinh chọn thuật toán cho từng trường hợp và giải thích. Nhóm khá tự lập dãy 12 phần tử, tính số bước tối đa (4) rồi kiểm bằng lab.</p>
+<p>Không có máy chiếu hoặc mất điện: bỏ lab, dùng thẻ và bảng vết to trên bảng lớp; bản in phiếu đủ cho cả tiết. Nhóm cần hỗ trợ làm bài 1 và 4 với thẻ thật; nhóm nhanh làm bài 5 và tự ra một ca nhị phân thua cho bạn.</p>
+<p>Nhận xét nói rõ điều em làm được và bước tiếp theo, ví dụ: “<code>HS_DEMO_15</code> ghi đúng ô giữa ở cả ba bước; lần sau ghi thêm khoảng còn lại”. Đánh giá học sinh THCS thực hiện theo TT 22/2021/TT-BGDĐT đã được sửa đổi bởi TT 89/2026/TT-BGDĐT; bài không nêu thang điểm hay ngưỡng, GV đọc văn bản hiện hành. AI không chấm bài và không xếp loại học sinh. Trích dẫn văn bản trong bài chưa qua người duyệt pháp lý.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho TTCM tập huấn tổ Tin học (mỗi GV tự thao tác, TTCM không làm thay):</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Chiếu bảng dự đoán giả lập ở mục 1; tổ chia sẻ lớp mình có lỗi tương tự không</td>
+<td>“Vì sao 9 em trả lời 8 thẻ?”</td>
+</tr>
+<tr>
+<td>5–15</td>
+<td>TTCM làm mẫu Context, Challenge với 16 thẻ; GV đóng vai học sinh lật thẻ</td>
+<td>“Lúc này có nên nói đáp án không?”</td>
+</tr>
+<tr>
+<td>15–25</td>
+<td>Từng GV ghi bảng vết ca 51 và ca 40, rồi kiểm trên Lab L13</td>
+<td>“Ô giữa bước 2 của ca 40 là ô nào?”</td>
+</tr>
+<tr>
+<td>25–33</td>
+<td>GV chạy tay dãy B tìm 44, thảo luận cách đưa phản ví dụ vào lớp</td>
+<td>“Học sinh cần thấy điều gì ở ca này?”</td>
+</tr>
+<tr>
+<td>33–40</td>
+<td>Hai GV đổi phiếu, kiểm theo checklist mục 7, góp ý một điểm</td>
+<td>“Phiếu có ghi quy tắc ô giữa chưa?”</td>
+</tr>
+<tr>
+<td>40–45</td>
+<td>Thống nhất lịch dự giờ chéo, chọn minh chứng là phiếu ra cửa đã che tên</td>
+<td>“Dự giờ quan sát điều gì, không đếm điều gì?”</td>
+</tr>
+</tbody>
+</table>
+<p>Bản 15 phút: giữ phút 0–5, 15–25 (rút còn 7 phút) và 40–45; GV về tự chạy dãy B và gửi lại bảng vết. Hoạt động đồng đẳng: người dự ghi lại ba câu học sinh nói có chữ “loại”, “còn lại” hoặc “đã sắp xếp”. Hỗ trợ 1:1: GV chưa quen lab dùng thẻ là chính; TTCM ngồi cạnh khi GV bấm <strong>Bước tiếp</strong> lần đầu, để GV tự bấm.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>GV tự đánh giá theo rubric 3 tiêu chí (mức 0–3) và làm 3 câu hỏi có phản hồi. Người dự giờ dùng tiêu chí “Hiểu điều kiện và số bước” để quan sát học sinh, không chấm theo tốc độ hoàn thành phiếu.</p>
+<p>Minh chứng nộp: <strong>P5</strong> – prompt <code>p-k28-cb</code> đã điền và một bảng vết AI đưa ra mà GV đã sửa; <strong>P7</strong> – phiếu dự giờ có ghi câu nói học sinh, ảnh phiếu ra cửa đã che tên.</p>
+<p>Hành động tiếp theo: tiết sau cho học sinh sắp xếp dãy B rồi tìm nhị phân lại; tổ ghi số học sinh nêu đúng điều kiện “dãy đã sắp xếp” ở đầu và cuối chủ đề.</p>
+<section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. Dãy 16 số đã sắp xếp tăng dần. Tìm nhị phân cần tối đa bao nhiêu bước so sánh?</legend><label class="opt"><input type="radio" name="q-kit-k28-co-ban-0" value="0"> <span>4 bước</span></label><label class="opt"><input type="radio" name="q-kit-k28-co-ban-0" value="1"> <span>5 bước</span></label><label class="opt"><input type="radio" name="q-kit-k28-co-ban-0" value="2"> <span>8 bước</span></label><label class="opt"><input type="radio" name="q-kit-k28-co-ban-0" value="3"> <span>16 bước</span></label><div class="feedback" aria-live="polite" hidden></div><template>Mỗi bước loại ít nhất một nửa khoảng còn lại, 16 → 8 → 4 → 2 → 1 nên bước thứ 5 xét ô cuối cùng. Tuần tự mới cần tối đa 16 bước.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Tìm số 3 (ở ô 0) trong dãy 3, 8, 12, …, 63 gồm 16 số. Kết luận nào đúng?</legend><label class="opt"><input type="radio" name="q-kit-k28-co-ban-1" value="0"> <span>Nhị phân 1 bước, tuần tự 4 bước</span></label><label class="opt"><input type="radio" name="q-kit-k28-co-ban-1" value="1"> <span>Tuần tự 1 bước, nhị phân 4 bước</span></label><label class="opt"><input type="radio" name="q-kit-k28-co-ban-1" value="2"> <span>Cả hai đều 1 bước</span></label><div class="feedback" aria-live="polite" hidden></div><template>Tuần tự xét ô 0 ngay bước đầu. Nhị phân xét lần lượt ô 7, 3, 1, 0 nên cần 4 bước. Nhị phân ít bước hơn trong trường hợp xấu nhất, không phải mọi lần.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Vì sao không dùng tìm nhị phân cho dãy 27, 3, 56, 12, 44, 8, 63, 20?</legend><label class="opt"><input type="radio" name="q-kit-k28-co-ban-2" value="0"> <span>Vì dãy có ít hơn 16 phần tử</span></label><label class="opt"><input type="radio" name="q-kit-k28-co-ban-2" value="1"> <span>Vì dãy chưa sắp xếp nên việc loại nửa dãy có thể bỏ sót giá trị cần tìm</span></label><label class="opt"><input type="radio" name="q-kit-k28-co-ban-2" value="2"> <span>Vì nhị phân chỉ dùng cho số chẵn</span></label><div class="feedback" aria-live="polite" hidden></div><template>Nhị phân dựa vào thứ tự tăng dần để loại nửa dãy. Dãy chưa sắp xếp thì loại sai, ví dụ tìm 44 sẽ kết luận &quot;không có&quot; dù 44 ở ô 4.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Mô phỏng thuật toán từng bước</th><td><label class="opt"><input type="radio" name="r-kit-k28-co-ban-0" value="0" data-ri="0"> <span>Chỉ ghi đáp án tìm thấy hay không, không ghi bước</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k28-co-ban-0" value="1" data-ri="0"> <span>Ghi được các ô đã xét nhưng chọn sai ô giữa hoặc sai khoảng còn lại</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k28-co-ban-0" value="2" data-ri="0"> <span>Ghi đúng ô giữa, phép so sánh và khoảng còn lại ở mọi bước</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k28-co-ban-0" value="3" data-ri="0"> <span>Như mức 2 và tự kiểm lại bằng Lab L13 hoặc bằng thẻ, sửa được lỗi của bạn</span></label></td></tr><tr><th scope="row">Hiểu điều kiện và số bước</th><td><label class="opt"><input type="radio" name="r-kit-k28-co-ban-1" value="0" data-ri="1"> <span>Cho rằng nhị phân luôn nhanh hơn và dùng được với mọi dãy</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k28-co-ban-1" value="1" data-ri="1"> <span>Biết nhị phân cần dãy sắp xếp nhưng đếm sai số bước tối đa</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k28-co-ban-1" value="2" data-ri="1"> <span>Nêu đúng 16 và 5 bước tối đa và điều kiện dãy tăng dần</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k28-co-ban-1" value="3" data-ri="1"> <span>Như mức 2, nêu được ca tuần tự ít bước hơn (tìm 3) và giải thích vì sao</span></label></td></tr><tr><th scope="row">Tổ chức tiết học theo 4C</th><td><label class="opt"><input type="radio" name="r-kit-k28-co-ban-2" value="0" data-ri="2"> <span>GV giảng định nghĩa rồi cho chép</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k28-co-ban-2" value="1" data-ri="2"> <span>Có tình huống nhưng GV tự trả lời Challenge</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k28-co-ban-2" value="2" data-ri="2"> <span>Học sinh dự đoán số bước, kiểm chứng bằng thẻ rồi bằng lab</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k28-co-ban-2" value="3" data-ri="2"> <span>Như mức 2, GV dùng phiếu ra cửa để chia nhóm hỗ trợ tiết sau</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-kit-k28-co-ban">Ghi chú riêng cho bài này</label><textarea id="notes-kit-k28-co-ban" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt32-2018"><strong>32/2018/TT-BGDĐT</strong></a> – Chương trình giáo dục phổ thông · <em>Chương trình GDPT 2018, Chương trình môn Tin học (cấp THCS)</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 17/2025/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt17-2025"><strong>17/2025/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số nội dung trong Chương trình giáo dục phổ thông ban hành kèm theo TT 32/2018/TT-BGDĐT · <em>Văn bản sửa đổi, bổ sung Chương trình GDPT 2018</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt22-2021"><strong>22/2021/TT-BGDĐT</strong></a> – Quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông · <em>Đánh giá học sinh THCS, đọc cùng TT 89/2026</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 89/2026/TT-BGDĐT (văn bản sửa đổi).</div></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

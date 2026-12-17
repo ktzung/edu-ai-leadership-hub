@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="HS lớp 10 hay cho rằng 11 tổng điểm của hai xúc xắc đều có khả năng như nhau, hoặc thấy nhóm mình tung lệch lý thuyết thì cho là lý thuyết sai. Kit cho cả lớp tung 360 lần, gộp dữ liệu, mô phỏng thêm bằng bảng tính và so tần suất với xác suất 6/36."><title>Xác suất và tần suất qua mô phỏng tung hai xúc xắc – vì sao tổng 7 hay gặp nhất · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><span aria-current="page">Xác suất và tần suất qua mô phỏng tung hai xúc xắc – vì sao tổng 7 hay gặp nhất</span></li></ol></nav><article class="lesson" data-lesson-id="kit-k36-nang-cao"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">THPT</span><span class="badge muted">Nâng cao</span><span class="badge muted">90 phút</span><span class="badge muted">K36</span></p><h1>Xác suất và tần suất qua mô phỏng tung hai xúc xắc – vì sao tổng 7 hay gặp nhất</h1><p class="lead">HS lớp 10 hay cho rằng 11 tổng điểm của hai xúc xắc đều có khả năng như nhau, hoặc thấy nhóm mình tung lệch lý thuyết thì cho là lý thuyết sai. Kit cho cả lớp tung 360 lần, gộp dữ liệu, mô phỏng thêm bằng bảng tính và so tần suất với xác suất 6/36.</p><dl class="kv"><dt>Dành cho</dt><dd>Giáo viên, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b6/">Buổi 6: AI sư phạm, khảo thí, dashboard và AI Skills</a></dd><dt>Cần có trước</dt><dd>HS biết quy tắc nhân, đã học khái niệm biến cố; GV có 20 xúc xắc (2 con mỗi nhóm) hoặc thẻ số 1–6 thay thế</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>HS lập bảng 36 kết quả đồng khả năng và tính đúng P(tổng 7) = 6/36 = 1/6, P(tổng 2) = 1/36</li><li>HS tính tần suất từ dữ liệu lớp (360 lần) và so với xác suất, giải thích chênh lệch bằng cỡ mẫu</li><li>HS nhận ra và bác bỏ được ngụy biện con bạc bằng một câu có lý do</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-k36-nc">p-k36-nc</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Lớp 10D <strong>Trường Minh Họa</strong> (giả lập) chơi “đoán tổng hai xúc xắc”. GV D hỏi: “Nên chọn tổng nào?”. Kết quả bỏ phiếu (dữ liệu giả lập, 40 HS): 18 em nói “tổng nào cũng như nhau”, 12 em chọn 12 “vì lớn nhất”, 10 em chọn 7. Một em nói thêm: “Vừa ra 7 ba lần liền thì lần sau khó ra 7.”</p>
+<p>Nếu chỉ đọc công thức, HS thuộc P = n(A)/n(Ω) nhưng đếm sai n(Ω) và vẫn tin ngụy biện khi gặp trò may rủi ngoài đời.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Xác suất cổ điển</strong>: khi các kết quả đồng khả năng, P(A) = số kết quả thuận lợi : số kết quả có thể. <strong>Tần suất</strong> là tỉ lệ số lần A xảy ra trong n lần thử thật. Khi n lớn, tần suất thường dao động quanh xác suất; với n nhỏ, chênh lệch lớn là bình thường.</p>
+<p>Ẩn dụ: hai cửa, mỗi cửa 6 lối, đi qua cả hai có 6 × 6 = 36 con đường; “tổng 7” có 6 đường dẫn tới, “tổng 2” chỉ có 1.</p>
+<p>Giả thiết mô hình: xúc xắc cân đối, hai con độc lập.</p>
+<table>
+<thead>
+<tr>
+<th>Dễ nhầm</th>
+<th>Phân biệt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(3; 4) và (4; 3)</td>
+<td>Hai kết quả khác nhau (con đỏ, con xanh)</td>
+</tr>
+<tr>
+<td>11 tổng</td>
+<td>Không đồng khả năng; phải đếm trên 36 cặp</td>
+</tr>
+<tr>
+<td>Tần suất và xác suất</td>
+<td>Đo từ dữ liệu và tính từ mô hình</td>
+</tr>
+<tr>
+<td>“Lâu chưa ra thì sắp ra”</td>
+<td>Ngụy biện con bạc: các lần tung độc lập</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ đúng: P(tổng ≥ 10) = (3 + 2 + 1) : 36 = 1/6. Phản ví dụ: “P(tổng 12) = 1/11 vì có 11 tổng.”</p>
+<p><strong>Yêu cầu cần đạt</strong> bài hướng tới (diễn đạt của nhóm biên soạn): tính xác suất cổ điển bằng cách lập không gian mẫu, nhận biết mối liên hệ giữa tần suất thực nghiệm và xác suất. GV đối chiếu nguyên văn yêu cầu cần đạt môn Toán lớp 10 trong Chương trình GDPT 2018 (TT 32/2018/TT-BGDĐT, sửa đổi bởi TT 17/2025/TT-BGDĐT); bài không gán mã.</p>
+<p>Khung 4C: <strong>Context</strong> – trò đoán tổng hai xúc xắc; <strong>Challenge</strong> – “Nên đặt vào tổng nào? Kiểm chứng thế nào?”; <strong>Concept</strong> – tung thật, gộp dữ liệu lớp, lập bảng 36 ô, mô phỏng bảng tính; <strong>Conclusion</strong> – P(7) = 1/6, tần suất lớp 0,175, cỡ mẫu lớn thì gần xác suất hơn.</p>
+<h3 id="dành-cho-cbql-không-chuyên-môn-môn-này">Dành cho CBQL không chuyên môn môn này</h3>
+<p>Bản chất: HS phân biệt “điều mô hình dự đoán” với “điều dữ liệu cho thấy”, hiểu vì sao mẫu nhỏ dễ đánh lừa. GV làm đúng: HS tung thật, ghi dữ liệu trước khi học công thức; lớp gộp dữ liệu; GV hỏi “vì sao nhóm em lệch?”. Chưa đúng: chỉ giải trên giấy; bỏ dữ liệu nhóm lệch; khuyến khích áp dụng vào cá cược.</p>
+<p>Ba câu hỏi trao đổi với GV:</p>
+<ol>
+<li>“Nhóm nào lệch nhiều nhất, lớp giải thích thế nào?”</li>
+<li>“Cuối giờ còn bao nhiêu em nói 11 tổng như nhau?”</li>
+<li>“Mô phỏng bảng tính có thay được tung thật không?”</li>
+</ol>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát: cột nét đứt (kỳ vọng) và cột đặc (dữ liệu lớp) cao nhất ở tổng nào? Tổng nào lệch nhiều nhất?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="k36nc-fig1-t k36nc-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="k36nc-fig1-t">Tần số tổng hai xúc xắc: kỳ vọng và dữ liệu lớp 360 lần</title>
+  <desc id="k36nc-fig1-d">Cột ghép cho tổng 2 đến 12. Cột nét đứt, kỳ vọng trong 360 lần: 10, 20, 30, 40, 50, 60, 50, 40, 30, 20, 10. Cột đặc, dữ liệu lớp giả lập: 9, 22, 28, 41, 47, 63, 52, 37, 33, 18, 10. Cả hai cao nhất ở tổng 7.</desc>
+  <style>.k36t{font:12px system-ui,sans-serif;fill:#10233f}.k36e{fill:#fff;stroke:#10233f;stroke-width:1.5;stroke-dasharray:4 3}.k36s{fill:#1f5fa8}</style>
+  <line x1="60" y1="250" x2="670" y2="250" stroke="#10233f" stroke-width="2"/><line x1="60" y1="250" x2="60" y2="50" stroke="#10233f" stroke-width="2"/>
+  <g class="k36t"><text x="36" y="254">0</text><text x="30" y="194">20</text><text x="30" y="134">40</text><text x="30" y="74">60</text></g>
+  <g stroke="#ccc"><line x1="60" y1="190" x2="670" y2="190"/><line x1="60" y1="130" x2="670" y2="130"/><line x1="60" y1="70" x2="670" y2="70"/></g>
+  <g class="k36e"><rect x="70" y="220" width="20" height="30"/><rect x="125" y="190" width="20" height="60"/><rect x="180" y="160" width="20" height="90"/><rect x="235" y="130" width="20" height="120"/><rect x="290" y="100" width="20" height="150"/><rect x="345" y="70" width="20" height="180"/><rect x="400" y="100" width="20" height="150"/><rect x="455" y="130" width="20" height="120"/><rect x="510" y="160" width="20" height="90"/><rect x="565" y="190" width="20" height="60"/><rect x="620" y="220" width="20" height="30"/></g>
+  <g class="k36s"><rect x="90" y="223" width="20" height="27"/><rect x="145" y="184" width="20" height="66"/><rect x="200" y="166" width="20" height="84"/><rect x="255" y="127" width="20" height="123"/><rect x="310" y="109" width="20" height="141"/><rect x="365" y="61" width="20" height="189"/><rect x="420" y="94" width="20" height="156"/><rect x="475" y="139" width="20" height="111"/><rect x="530" y="151" width="20" height="99"/><rect x="585" y="196" width="20" height="54"/><rect x="640" y="220" width="20" height="30"/></g>
+  <g class="k36t" text-anchor="middle"><text x="90" y="268">2</text><text x="145" y="268">3</text><text x="200" y="268">4</text><text x="255" y="268">5</text><text x="310" y="268">6</text><text x="365" y="268">7</text><text x="420" y="268">8</text><text x="475" y="268">9</text><text x="530" y="268">10</text><text x="585" y="268">11</text><text x="640" y="268">12</text><text x="365" y="288">Tổng hai xúc xắc</text><text x="375" y="55">63</text></g>
+  <rect x="440" y="18" width="16" height="12" class="k36e"/><text x="462" y="29" class="k36t">Kỳ vọng = 360 × xác suất</text>
+  <rect x="440" y="36" width="16" height="12" class="k36s"/><text x="462" y="47" class="k36t">Dữ liệu lớp (giả lập)</text>
+</svg>
+<figcaption>Hình 1. Kỳ vọng và tần số thực nghiệm của tổng hai xúc xắc, 10 nhóm × 36 lần = 360 lần (dữ liệu giả lập, tỉ lệ cột đúng).</figcaption>
+</figure>
+<p>Hai loại cột khác nhau bằng kiểu viền và tô, không chỉ màu. Lệch lớn nhất là 3 lần (tổng 6, 7, 9, 10) – bình thường với 360 lần.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí, truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: xúc xắc thật hoặc thẻ 1–6</td>
+<td>Mỗi nhóm tung 36 lần, ghi bảng kiểm</td>
+<td>Thấp, không mạng</td>
+<td>Tốn 10–12 phút</td>
+<td><strong>Mặc định</strong>, luôn làm trước</td>
+</tr>
+<tr>
+<td>AI chat (cho GV)</td>
+<td>Prompt <code>p-k36-nc</code> soạn tình huống ngụy biện, câu phân hóa</td>
+<td>Kiểm tra trang chính thức</td>
+<td>Có thể đếm sai số cặp</td>
+<td>Cần thêm bài luyện</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Gộp bảng kiểm thành bảng lớp</td>
+<td>Cần môi trường được phép</td>
+<td>Phải kiểm tổng = 360</td>
+<td>Nhiều lớp</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có: bảng tính</td>
+<td>Hàm RANDBETWEEN mô phỏng 3600 lần, COUNTIF đếm</td>
+<td>Có sẵn trên máy trường</td>
+<td>Số giả ngẫu nhiên, đổi mỗi lần tính lại</td>
+<td>Sau khi đã tung thật</td>
+</tr>
+</tbody>
+</table>
+<p>Trò chơi chỉ để học xác suất, không khuyến khích cá cược.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Bước 1. Chuẩn bị.</strong> 10 nhóm, mỗi nhóm 2 xúc xắc khác màu (đỏ, xanh) để phân biệt (3; 4) với (4; 3); thiếu xúc xắc thì bốc thẻ 1–6 có hoàn lại. Lỗi thường gặp: hai con cùng màu, HS ghi gộp. Sửa: dán chấm màu lên một con.</p>
+<p><strong>Bước 2. Bảng tính mô phỏng.</strong> Cột A, B: =RANDBETWEEN(1;6); cột C: =A2+B2; kéo xuống 3600 dòng; ô đếm: =COUNTIF(C2:C3601;7)/3600 (một số máy dùng dấu phẩy). Mỗi lần tính lại kết quả đổi, thường quanh 0,167. (Chưa chụp màn hình; tên hàm có thể khác theo phần mềm, tìm hàm “số ngẫu nhiên giữa”.)</p>
+<p><strong>Bước 3. Prompt <code>p-k36-nc</code> (tùy chọn).</strong> Đếm lại số cặp AI nêu bằng bảng 6 × 6.</p>
+<p><strong>Bước 4. Tiến trình 2 tiết.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>4C</th>
+<th>GV làm</th>
+<th>HS làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–8</td>
+<td>Context</td>
+<td>Kể trò đoán tổng; bỏ phiếu</td>
+<td>Chọn tổng</td>
+</tr>
+<tr>
+<td>8–12</td>
+<td>Challenge</td>
+<td>“Kiểm chứng thế nào?”</td>
+<td>Đề xuất</td>
+</tr>
+<tr>
+<td>12–27</td>
+<td>Concept</td>
+<td>Phát xúc xắc, nhắc ghi đỏ trước xanh sau</td>
+<td>Tung 36 lần, ghi bảng kiểm</td>
+</tr>
+<tr>
+<td>27–37</td>
+<td>Concept</td>
+<td>Gộp dữ liệu 10 nhóm lên bảng</td>
+<td>Tính tần suất tổng 7 của nhóm và lớp</td>
+</tr>
+<tr>
+<td>37–55</td>
+<td>Concept</td>
+<td>Giao bảng 6 × 6</td>
+<td>Tính P(7), P(2), P(≥ 10)</td>
+</tr>
+<tr>
+<td>55–65</td>
+<td>Concept</td>
+<td>Chiếu Hình 1</td>
+<td>So kỳ vọng với dữ liệu</td>
+</tr>
+<tr>
+<td>65–78</td>
+<td>Concept</td>
+<td>Chạy bảng tính vài lần</td>
+<td>Ghi tần suất, nhận xét</td>
+</tr>
+<tr>
+<td>78–90</td>
+<td>Conclusion</td>
+<td>Chốt; tình huống “ra 7 ba lần liền”</td>
+<td>Phiếu ra cửa</td>
+</tr>
+</tbody>
+</table>
+<p>Lỗi khi dạy: bỏ dữ liệu nhóm lệch. Sửa: giữ hết, hỏi “vì sao lệch?”.</p>
+<p><strong>Bước 5. Storyboard video 60 giây</strong> (quay tay và xúc xắc): (1) con đỏ, con xanh – “Đỏ 3 xanh 4 khác đỏ 4 xanh 3.”; (2) bảng 6 × 6, đường chéo tổng 7 – “6 trên 36 ô.”; (3) bảng kiểm một nhóm – “36 lần: 4 lần ra 7.”; (4) dữ liệu lớp – “360 lần: 63, gần 60.”; (5) “Xúc xắc không nhớ.”</p>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>GV tự tung 36 lần trước giờ, so với mục 7.</p>
+<p><strong>Phiếu học tập – Tổng hai xúc xắc</strong> (bản in A4, dùng được khi không có máy tính)</p>
+<p>Bài 1. Bảng kiểm 36 lần: ghi gạch cho từng tổng 2…12. Tổng số gạch phải là 36.
+Bài 2. Lập bảng 6 × 6 (hàng: con đỏ, cột: con xanh), ghi tổng vào ô. Tính P(tổng 7), P(tổng 2), P(tổng ≥ 10).
+Bài 3. Dữ liệu lớp (giả lập): tổng 2…12 lần lượt 9, 22, 28, 41, 47, 63, 52, 37, 33, 18, 10. Tính tần suất tổng 7 và so với xác suất. Tính số trung bình của tổng.
+Bài 4. Số lần ra tổng 7 của 10 nhóm (36 lần/nhóm): 4, 9, 6, 7, 5, 8, 6, 7, 4, 7. Nhóm nào lệch nhiều nhất so với kỳ vọng 6? Vì sao dữ liệu lớp tin hơn?
+Bài 5. Bạn A nói: “Vừa ra 7 ba lần liền, lần sau khó ra 7.” Đúng hay sai? Giải thích.
+Phiếu ra cửa: “Xác suất khác tần suất ở …”</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<table>
+<thead>
+<tr>
+<th>Tổng</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Số cặp (trên 36)</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Kỳ vọng / 360</td>
+<td>10</td>
+<td>20</td>
+<td>30</td>
+<td>40</td>
+<td>50</td>
+<td>60</td>
+<td>50</td>
+<td>40</td>
+<td>30</td>
+<td>20</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Dữ liệu lớp</td>
+<td>9</td>
+<td>22</td>
+<td>28</td>
+<td>41</td>
+<td>47</td>
+<td>63</td>
+<td>52</td>
+<td>37</td>
+<td>33</td>
+<td>18</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>Bài 2: P(7) = 6/36 = 1/6 ≈ 0,167; P(2) = 1/36 ≈ 0,028; P(≥ 10) = 6/36 = 1/6. Bài 3: 63/360 = 0,175; trung bình = 2521 : 360 ≈ 7,00 (lý thuyết 7). Bài 4: nhóm 2 (9 lần, lệch 3); 10 nhóm cộng lại 63 trên 360, mẫu lớn nên gần xác suất hơn. Bài 5: sai, các lần tung độc lập, lần sau vẫn có xác suất 1/6.</p>
+<p>Lỗi thường gặp: P(7) = 1/11; bảng 21 ô; tần suất 63/36; bảng kiểm khác 36; “tần suất phải đúng bằng 1/6”.</p>
+<p>Checklist GV:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Tổng dữ liệu lớp = 360, mỗi nhóm = 36.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đáp án xác suất kiểm lại bằng bảng 6 × 6.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Biểu đồ đúng tỉ lệ, phân biệt hai loại cột không chỉ bằng màu.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Số liệu bảng tính ghi “mỗi lần chạy khác nhau”.</li>
+</ul>
+<p>Ca kiểm thử bảng tính: đếm 11 tổng cộng lại = 3600; cột C không có giá trị ngoài 2–12.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Biến thể: mỗi HS tung đồng xu 10 lần, gộp cả lớp 400 lần; vẽ tần suất mặt ngửa sau 10, 50, 100, 400 lần để thấy dao động hẹp dần. Lớp mạnh: P(tích hai xúc xắc chẵn) = 27/36 = 3/4, kiểm bằng bảng tính.</p>
+<p>Không máy tính, không điện: bỏ bảng tính, gộp dữ liệu tung thật của nhiều lớp để có mẫu lớn hơn; mọi bài làm trên bản in. HS cần hỗ trợ: phát bảng 6 × 6 kẻ sẵn.</p>
+<p>Đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026; bài không nêu thang điểm. AI không chấm phiếu.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút TTCM tập huấn tổ Toán:</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Chiếu kết quả bỏ phiếu giả lập</td>
+<td>“Vì sao 18 em nói tổng nào cũng như nhau?”</td>
+</tr>
+<tr>
+<td>5–15</td>
+<td>Mỗi cặp GV tung 36 lần</td>
+<td>“Lệch có sao không?”</td>
+</tr>
+<tr>
+<td>15–25</td>
+<td>Gộp dữ liệu tổ, so Hình 1</td>
+<td>“Mẫu lớn thì sao?”</td>
+</tr>
+<tr>
+<td>25–35</td>
+<td>Cùng chạy bảng tính 3600 lần vài lần</td>
+<td>“Vì sao mỗi lần một khác?”</td>
+</tr>
+<tr>
+<td>35–45</td>
+<td>Mỗi GV soạn một tình huống ngụy biện, đổi chéo</td>
+<td>“Đã nhắc tính độc lập chưa?”</td>
+</tr>
+</tbody>
+</table>
+<p>Bản 15 phút: phút 0–15. Đồng đẳng: dự giờ chéo, ghi câu HS giải thích chênh lệch bằng cỡ mẫu. Hỗ trợ 1:1: GV chưa dùng bảng tính chỉ làm phần tung thật.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>GV tự đánh giá theo rubric (mức 0–3), làm 2 câu hỏi. Minh chứng: <strong>P5</strong> – prompt <code>p-k36-nc</code> đã điền, chỗ GV đếm lại; <strong>P7</strong> – ảnh bảng dữ liệu lớp, phiếu ra cửa đã che tên. Tiếp theo: mô phỏng tương tự cho biến cố hợp, giao.</p>
+<section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. Xác suất tổng hai xúc xắc bằng 7 là</legend><label class="opt"><input type="radio" name="q-kit-k36-nang-cao-0" value="0"> <span>1/11</span></label><label class="opt"><input type="radio" name="q-kit-k36-nang-cao-0" value="1"> <span>6/36 = 1/6</span></label><label class="opt"><input type="radio" name="q-kit-k36-nang-cao-0" value="2"> <span>7/36</span></label><div class="feedback" aria-live="polite" hidden></div><template>36 kết quả đồng khả năng; tổng 7 có 6 cặp (1;6), (2;5), (3;4), (4;3), (5;2), (6;1).</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Nhóm tung 36 lần chỉ được 4 lần tổng 7. Kết luận đúng là</legend><label class="opt"><input type="radio" name="q-kit-k36-nang-cao-1" value="0"> <span>Xác suất 1/6 sai</span></label><label class="opt"><input type="radio" name="q-kit-k36-nang-cao-1" value="1"> <span>Mẫu 36 lần nhỏ nên tần suất dao động; gộp nhiều lần hơn mới so được</span></label><label class="opt"><input type="radio" name="q-kit-k36-nang-cao-1" value="2"> <span>Xúc xắc của nhóm chắc chắn hỏng</span></label><div class="feedback" aria-live="polite" hidden></div><template>Kỳ vọng khoảng 6 lần; 4 lần vẫn có thể xảy ra. Dữ liệu cả lớp 360 lần cho 63/360 = 0,175, gần 1/6 ≈ 0,167.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Không gian mẫu và xác suất</th><td><label class="opt"><input type="radio" name="r-kit-k36-nang-cao-0" value="0" data-ri="0"> <span>Coi 11 tổng đồng khả năng, P(7) = 1/11</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k36-nang-cao-0" value="1" data-ri="0"> <span>Lập bảng nhưng thiếu cặp đảo (21 kết quả)</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k36-nang-cao-0" value="2" data-ri="0"> <span>Đủ 36 kết quả, tính đúng P(7), P(2), P(tổng ≥ 10)</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k36-nang-cao-0" value="3" data-ri="0"> <span>Như mức 2, giải thích vì sao bảng phải phân biệt hai con</span></label></td></tr><tr><th scope="row">Diễn giải tần suất</th><td><label class="opt"><input type="radio" name="r-kit-k36-nang-cao-1" value="0" data-ri="1"> <span>Kết luận lý thuyết sai vì nhóm lệch</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k36-nang-cao-1" value="1" data-ri="1"> <span>So số nhưng không nói đến cỡ mẫu</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k36-nang-cao-1" value="2" data-ri="1"> <span>Nêu dữ liệu lớp gần xác suất hơn dữ liệu nhóm vì mẫu lớn hơn</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k36-nang-cao-1" value="3" data-ri="1"> <span>Như mức 2, bác bỏ được ngụy biện con bạc</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-kit-k36-nang-cao">Ghi chú riêng cho bài này</label><textarea id="notes-kit-k36-nang-cao" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt32-2018"><strong>32/2018/TT-BGDĐT</strong></a> – Chương trình giáo dục phổ thông<br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 17/2025/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt17-2025"><strong>17/2025/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số nội dung trong Chương trình giáo dục phổ thông ban hành kèm theo TT 32/2018/TT-BGDĐT<br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

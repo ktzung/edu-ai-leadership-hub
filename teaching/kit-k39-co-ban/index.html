@@ -1,0 +1,459 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="HS lớp 12 thuộc 'F2 phân li 3 : 1' nhưng tin rằng 4 cây con chắc chắn có đúng 3 trội 1 lặn và nhầm tỉ lệ kiểu gen với kiểu hình. Kit cho HS mô phỏng thụ tinh bằng hai túi hạt đậu, gộp số liệu cả lớp, đối chiếu khung Punnett và tính xác suất bằng quy tắc nhân, cộng."><title>Bốc hạt đậu từ hai túi giao tử – xác suất phía sau tỉ lệ 3 : 1 và 1 : 2 : 1 · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><span aria-current="page">Bốc hạt đậu từ hai túi giao tử – xác suất phía sau tỉ lệ 3 : 1 và 1 : 2 : 1</span></li></ol></nav><article class="lesson" data-lesson-id="kit-k39-co-ban"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">THPT</span><span class="badge muted">Cơ bản</span><span class="badge muted">45 phút</span><span class="badge muted">K39</span></p><h1>Bốc hạt đậu từ hai túi giao tử – xác suất phía sau tỉ lệ 3 : 1 và 1 : 2 : 1</h1><p class="lead">HS lớp 12 thuộc &#39;F2 phân li 3 : 1&#39; nhưng tin rằng 4 cây con chắc chắn có đúng 3 trội 1 lặn và nhầm tỉ lệ kiểu gen với kiểu hình. Kit cho HS mô phỏng thụ tinh bằng hai túi hạt đậu, gộp số liệu cả lớp, đối chiếu khung Punnett và tính xác suất bằng quy tắc nhân, cộng.</p><dl class="kv"><dt>Dành cho</dt><dd>Giáo viên, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b6/">Buổi 6: AI sư phạm, khảo thí, dashboard và AI Skills</a></dd><dt>Cần có trước</dt><dd>HS đã học khái niệm gen, alen, giảm phân tạo giao tử; GV chuẩn bị hai loại hạt khác màu và khác cỡ, túi vải hoặc cốc giấy không nhìn xuyên</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>HS lập đúng khung Punnett cho phép lai Aa × Aa và đọc được tỉ lệ kiểu gen 1 : 2 : 1, kiểu hình 3 : 1</li><li>HS mô phỏng 40 lần thụ tinh bằng hai túi hạt, so số liệu nhóm và cả lớp với tỉ lệ lý thuyết, giải thích vì sao mẫu nhỏ lệch nhiều hơn</li><li>HS tính xác suất bằng quy tắc nhân và cộng, trong đó có xác suất cây hạt vàng F2 là thuần chủng (1/3)</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-k39-cb">p-k39-cb</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Lớp 12A4 của <strong>Trường Minh Họa</strong> (giả lập), 40 HS. Câu hỏi khởi động của GV K: “Nhà em trồng 4 cây đậu từ hạt của một cây F1 hạt vàng (Aa). Có bao nhiêu cây cho hạt xanh?”. Kết quả (dữ liệu giả lập):</p>
+<table>
+<thead>
+<tr>
+<th>Trả lời</th>
+<th style="text-align: right">Số HS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Đúng 1 cây, vì tỉ lệ 3 : 1”</td>
+<td style="text-align: right">26</td>
+</tr>
+<tr>
+<td>“Không chắc, có thể 0 đến 4 cây”</td>
+<td style="text-align: right">6</td>
+</tr>
+<tr>
+<td>“2 cây, vì 1 : 2 : 1”</td>
+<td style="text-align: right">5</td>
+</tr>
+<tr>
+<td>Bỏ trống</td>
+<td style="text-align: right">3</td>
+</tr>
+</tbody>
+</table>
+<p>Trong bài tập viết sơ đồ lai, 12 em viết giao tử của F1 là “Aa”, 9 em ghi F2 “1 vàng : 2 vàng nhạt : 1 xanh”. Hệ quả: lên bài tập phả hệ, di truyền người, HS khẳng định chắc chắn “con thứ tư sẽ mắc bệnh” và không làm được bài xác suất nhiều cá thể. Đây cũng là hiểu sai nguy hiểm khi HS nói về di truyền trong đời sống.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Quy luật phân li</strong> (mô hình Mendel): mỗi tính trạng do một cặp alen quy định; khi giảm phân tạo giao tử, hai alen của cặp phân li đồng đều về các giao tử, <strong>mỗi giao tử chỉ mang một alen</strong>. Khi thụ tinh, giao tử kết hợp ngẫu nhiên. Ví dụ đậu Hà Lan: A – hạt vàng, trội hoàn toàn so với a – hạt xanh.</p>
+<ul>
+<li>P thuần chủng: AA (vàng) × aa (xanh) → F1: 100% Aa (vàng).</li>
+<li>F1 × F1: Aa × Aa. Mỗi bên cho 1/2 A và 1/2 a. F2: 1/4 AA, 2/4 Aa, 1/4 aa → kiểu gen <strong>1 : 2 : 1</strong>; kiểu hình <strong>3 vàng : 1 xanh</strong>.</li>
+</ul>
+<p><strong>Tỉ lệ là xác suất</strong>: mỗi hạt F2 là một lần “bốc” ngẫu nhiên một giao tử từ mỗi bên. Quy tắc nhân (sự kiện độc lập cùng xảy ra): P(aa) = 1/2 × 1/2 = 1/4. Quy tắc cộng (các trường hợp loại trừ nhau): P(Aa) = P(A từ mẹ, a từ bố) + P(a từ mẹ, A từ bố) = 1/4 + 1/4 = 1/2. Với số lượng nhỏ, kết quả có thể lệch xa; số lượng càng lớn, tỉ lệ thu được càng gần lý thuyết. Số liệu Mendel công bố cho màu hạt thường được trích là 6022 vàng : 2001 xanh (khoảng 3,01 : 1) – GV kiểm tra trong SGK.</p>
+<p>Ẩn dụ: tung đồng xu. Xác suất mặt sấp là 1/2, nhưng tung 4 lần có thể ra 4 lần sấp; tung 400 lần thì gần 200.</p>
+<p>Giả thiết mô hình: trội hoàn toàn; giao tử các loại tạo ra với tỉ lệ bằng nhau, sức sống như nhau; thụ tinh ngẫu nhiên; mọi hợp tử phát triển; số lượng cá thể đủ lớn.</p>
+<p><strong>Ví dụ đúng</strong>: viết giao tử F1 là A và a, mỗi loại 1/2. <strong>Phản ví dụ</strong>: “4 cây thì đúng 1 cây xanh”; viết giao tử “Aa”; coi Aa là kiểu hình trung gian khi tính trạng trội hoàn toàn.</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa</th>
+<th>Dễ nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alen</td>
+<td>Một phiên bản của gen (A hoặc a)</td>
+<td>Gen, tính trạng</td>
+</tr>
+<tr>
+<td>Kiểu gen</td>
+<td>Tổ hợp alen: AA, Aa, aa</td>
+<td>Kiểu hình</td>
+</tr>
+<tr>
+<td>Kiểu hình</td>
+<td>Tính trạng biểu hiện: vàng, xanh</td>
+<td>Kiểu gen</td>
+</tr>
+<tr>
+<td>Giao tử</td>
+<td>Mang 1 alen của mỗi cặp</td>
+<td>Mang cả cặp alen</td>
+</tr>
+<tr>
+<td>Tỉ lệ 3 : 1</td>
+<td>Xác suất 3/4 và 1/4</td>
+<td>Số đếm chắc chắn</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Yêu cầu cần đạt</strong> bài hướng tới (nhóm biên soạn diễn đạt): trình bày được thí nghiệm và nội dung quy luật phân li; giải thích bằng sơ đồ lai, khung Punnett; vận dụng xác suất để giải bài tập di truyền. GV đối chiếu nguyên văn yêu cầu cần đạt môn Sinh học lớp 12 (phần Di truyền học – quy luật di truyền Mendel) trong Chương trình GDPT 2018 (TT 32/2018/TT-BGDĐT, sửa đổi bởi TT 17/2025/TT-BGDĐT); bài không gán mã.</p>
+<p>Khung 4C:</p>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context – Bối cảnh</td>
+<td>Bốn cây đậu trồng từ hạt của một cây F1 hạt vàng</td>
+</tr>
+<tr>
+<td>Challenge – Thử thách</td>
+<td>“Có chắc đúng 1 cây hạt xanh không?”</td>
+</tr>
+<tr>
+<td>Concept – Khái niệm</td>
+<td>Hai túi giao tử, 40 lần bốc mỗi nhóm; khung Punnett; quy tắc nhân, cộng</td>
+</tr>
+<tr>
+<td>Conclusion – Kết luận</td>
+<td>3 : 1 và 1 : 2 : 1 là xác suất; mẫu càng lớn càng gần lý thuyết</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dành-cho-cbql-không-chuyên-môn-môn-này">Dành cho CBQL không chuyên môn môn này</h3>
+<p>Bản chất: HS hiểu tỉ lệ di truyền là xác suất, không phải lời tiên đoán chắc chắn cho từng cá thể. Dấu hiệu GV làm đúng: mỗi nhóm bốc hạt, ghi 40 lần, rồi cả lớp gộp số; GV hỏi “vì sao nhóm em lệch mà cả lớp lại gần 3 : 1?”. Dấu hiệu chưa đúng: chỉ giải bài theo mẫu; nhóm nào lệch tỉ lệ thì GV bảo “làm lại cho đúng”; HS nói “con thứ tư chắc chắn bị bệnh”.</p>
+<p>Ba câu hỏi trao đổi với GV:</p>
+<ol>
+<li>“Sau tiết, bao nhiêu em còn tin 4 cây thì đúng 1 cây xanh?”</li>
+<li>“Số gộp của lớp lệch lý thuyết bao nhiêu, HS giải thích ra sao?”</li>
+<li>“Khi nói về di truyền người, thầy cô nhắc HS tránh kỳ thị, phán đoán chắc chắn thế nào?”</li>
+</ol>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát: ô nào có ít nhất một alen A (nền sọc)? Đếm số ô nền sọc và ô viền đứt. Vì sao kiểu gen có 3 loại nhưng kiểu hình chỉ 2 loại? Mỗi ô có xác suất bao nhiêu?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="k39cb-fig1-t k39cb-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="k39cb-fig1-t">Khung Punnett phép lai Aa × Aa và tỉ lệ ở F2</title>
+  <desc id="k39cb-fig1-d">Bên trái: khung Punnett 2 hàng 2 cột. Giao tử của cây F1 thứ nhất ở cột trái: A và a, mỗi loại 1/2. Giao tử của cây F1 thứ hai ở hàng trên: A và a, mỗi loại 1/2. Bốn ô: AA, Aa, Aa, aa, mỗi ô xác suất 1/4. Ba ô có alen A tô nền kẻ sọc và ghi Vàng, ô aa để trắng viền đứt ghi Xanh. Bên phải: thanh tỉ lệ kiểu gen 1 AA : 2 Aa : 1 aa và thanh tỉ lệ kiểu hình 3 vàng : 1 xanh, chia đúng theo phần tư.</desc>
+  <style>.k39at{font:13px system-ui,sans-serif;fill:#10233f}.k39ab{font:700 13px system-ui,sans-serif;fill:#10233f}.k39ad{stroke:#10233f;stroke-width:1.5;stroke-dasharray:5 4;fill:none}</style>
+  <defs><pattern id="k39cb-hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e6edf5"/><path d="M0 0V8" stroke="#9aa7b8" stroke-width="3"/></pattern></defs>
+  <text x="210" y="30" class="k39ab" text-anchor="middle">Giao tử cây bố F1 (Aa)</text>
+  <text x="22" y="170" class="k39ab" transform="rotate(-90 22 170)" text-anchor="middle">Giao tử cây mẹ F1 (Aa)</text>
+  <text x="160.0" y="60" class="k39ab" text-anchor="middle">A (1/2)</text><text x="98" y="125.0" class="k39ab" text-anchor="end">A (1/2)</text>
+  <text x="260.0" y="60" class="k39ab" text-anchor="middle">a (1/2)</text><text x="98" y="225.0" class="k39ab" text-anchor="end">a (1/2)</text>
+  <rect x="113" y="73" width="94" height="94" fill="url(#k39cb-hat)" stroke="#10233f" stroke-width="2"/><text x="160.0" y="115" class="k39ab" text-anchor="middle" style="font-size:20px">AA</text><text x="160.0" y="138" class="k39at" text-anchor="middle">Vàng · 1/4</text>
+  <rect x="213" y="73" width="94" height="94" fill="url(#k39cb-hat)" stroke="#10233f" stroke-width="2"/><text x="260.0" y="115" class="k39ab" text-anchor="middle" style="font-size:20px">Aa</text><text x="260.0" y="138" class="k39at" text-anchor="middle">Vàng · 1/4</text>
+  <rect x="113" y="173" width="94" height="94" fill="url(#k39cb-hat)" stroke="#10233f" stroke-width="2"/><text x="160.0" y="215" class="k39ab" text-anchor="middle" style="font-size:20px">Aa</text><text x="160.0" y="238" class="k39at" text-anchor="middle">Vàng · 1/4</text>
+  <rect x="213" y="173" width="94" height="94" fill="#fff" stroke="#10233f" stroke-width="2" stroke-dasharray="6 4"/><text x="260.0" y="215" class="k39ab" text-anchor="middle" style="font-size:20px">aa</text><text x="260.0" y="238" class="k39at" text-anchor="middle">Xanh · 1/4</text>
+  <text x="380" y="88" class="k39ab">Kiểu gen F2: 1 AA : 2 Aa : 1 aa</text>
+  <rect x="380" y="100" width="75" height="40" fill="url(#k39cb-hat)" stroke="#10233f" stroke-width="2"/><text x="417.5" y="125" class="k39ab" text-anchor="middle">AA 1/4</text>
+  <rect x="455" y="100" width="150" height="40" fill="url(#k39cb-hat)" stroke="#10233f" stroke-width="2"/><text x="530" y="125" class="k39ab" text-anchor="middle">Aa 2/4</text>
+  <rect x="605" y="100" width="75" height="40" fill="#fff" stroke="#10233f" stroke-width="2"/><text x="642.5" y="125" class="k39ab" text-anchor="middle">aa 1/4</text>
+  <text x="380" y="178" class="k39ab">Kiểu hình F2: 3 vàng : 1 xanh</text>
+  <rect x="380" y="190" width="225.0" height="40" fill="url(#k39cb-hat)" stroke="#10233f" stroke-width="2"/><text x="492.5" y="215" class="k39ab" text-anchor="middle">Vàng 3/4</text>
+  <rect x="605.0" y="190" width="75.0" height="40" fill="#fff" stroke="#10233f" stroke-width="2" stroke-dasharray="6 4"/><text x="642.5" y="215" class="k39ab" text-anchor="middle">Xanh 1/4</text>
+  <text x="20" y="292" class="k39at">A: hạt vàng (trội hoàn toàn), a: hạt xanh. Nền sọc: có ít nhất một A. Viền đứt: aa.</text>
+</svg>
+<figcaption>Hình 1. Khung Punnett phép lai Aa × Aa; mỗi ô xác suất 1/4; tỉ lệ kiểu gen 1 : 2 : 1, kiểu hình 3 : 1 (minh họa nguyên bản).</figcaption>
+</figure>
+<p>Hai ô Aa nằm ở hai vị trí khác nhau: A từ cây mẹ – a từ cây bố, và ngược lại. Đó là lý do có hệ số 2 (quy tắc cộng). Kiểu hình phân biệt bằng nền sọc và viền đứt, không chỉ bằng màu.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí, truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: hai túi hạt đậu</td>
+<td>Bốc ngẫu nhiên mô phỏng thụ tinh, ghi bảng</td>
+<td>Rất rẻ, có ở nhà bếp</td>
+<td>Phải trả hạt lại túi sau mỗi lần bốc</td>
+<td><strong>Bắt buộc có</strong> – HS cảm nhận được tính ngẫu nhiên</td>
+</tr>
+<tr>
+<td>Đồng xu (hai đồng/nhóm)</td>
+<td>Sấp = A, ngửa = a</td>
+<td>Không tốn tiền</td>
+<td>Dễ nhầm quy ước</td>
+<td>Khi thiếu hạt</td>
+</tr>
+<tr>
+<td>AI chat (cho GV)</td>
+<td>Prompt <code>p-k39-cb</code> soạn bài tập xác suất, đáp án, lỗi thường gặp</td>
+<td>Tùy dịch vụ, kiểm tra trang chính thức</td>
+<td>Có thể tính sai xác suất có điều kiện, bịa số liệu thí nghiệm</td>
+<td>Khi cần bài tập phân hóa</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có: bảng tính có hàm ngẫu nhiên</td>
+<td>Mô phỏng 1000 lần thụ tinh</td>
+<td>Có sẵn trên máy tính</td>
+<td>HS chỉ nhìn số, mất cảm nhận</td>
+<td>Sau khi đã bốc hạt thật, để thấy mẫu lớn</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Bước 1. Chuẩn bị (10 nhóm × 4 HS).</strong> Mỗi nhóm hai túi vải hoặc cốc giấy dán nhãn “giao tử cây mẹ F1” và “giao tử cây bố F1”. Mỗi túi: 10 hạt đậu đen (alen A) và 10 hạt đậu trắng (alen a). Nên chọn hai loại hạt khác cả màu và cỡ (ví dụ đậu đen và hạt ngô) để HS khó phân biệt màu vẫn làm được. Lỗi thường gặp: túi có số hạt hai loại không bằng nhau. Cách sửa: đếm lại trước khi bốc, ghi “10 + 10” lên nhãn.</p>
+<p><strong>Bước 2. Quy tắc bốc.</strong> Một HS nhắm mắt bốc 1 hạt từ mỗi túi, đọc to tổ hợp (AA, Aa, aa), một HS ghi vạch, rồi <strong>trả hai hạt về đúng túi</strong>, lắc đều. Mỗi nhóm 40 lần, đổi vai sau 10 lần. Lỗi thường gặp: không trả hạt, các lần sau không còn xác suất 1/2. Cách sửa: hỏi “nếu không trả lại, sau 10 lần bốc túi còn bao nhiêu hạt A?”.</p>
+<p><strong>Bước 3. An toàn và vệ sinh.</strong> Không cho hạt vào miệng, mũi; dùng hạt khô sạch; thu hồi hạt sau tiết. Lớp có HS dị ứng loại hạt nào thì thay bằng cúc áo hai cỡ.</p>
+<p><strong>Bước 4. Gộp số liệu.</strong> Bảng lớp có 10 hàng (nhóm) và cột AA, Aa, aa, vàng, xanh. Mỗi nhóm lên ghi số, cả lớp tính tổng và tỉ lệ.</p>
+<p><strong>Bước 5. Dạy theo tiến trình 45 phút.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Bước 4C</th>
+<th>GV làm</th>
+<th>HS làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Context</td>
+<td>Nêu câu chuyện 4 cây đậu</td>
+<td>Trả lời phiếu khởi động</td>
+</tr>
+<tr>
+<td>5–8</td>
+<td>Challenge</td>
+<td>Hỏi “có chắc 1 cây xanh?”</td>
+<td>Ghi dự đoán</td>
+</tr>
+<tr>
+<td>8–13</td>
+<td>Concept</td>
+<td>Ôn: giao tử mang 1 alen</td>
+<td>Viết giao tử của P, F1</td>
+</tr>
+<tr>
+<td>13–27</td>
+<td>Concept</td>
+<td>Đi quanh nhóm, kiểm việc trả hạt</td>
+<td>Bốc 40 lần, ghi bảng, tính tỉ lệ nhóm</td>
+</tr>
+<tr>
+<td>27–33</td>
+<td>Concept</td>
+<td>Ghi bảng gộp cả lớp</td>
+<td>So nhóm và lớp với 3 : 1, 1 : 2 : 1</td>
+</tr>
+<tr>
+<td>33–40</td>
+<td>Concept</td>
+<td>Chiếu hình 1 hoặc phát bản in</td>
+<td>Lập khung Punnett, tính 1/4, 1/2, 1/3</td>
+</tr>
+<tr>
+<td>40–45</td>
+<td>Conclusion</td>
+<td>Chốt: tỉ lệ là xác suất</td>
+<td>Sửa dự đoán, phiếu ra cửa</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bước 6. Prompt <code>p-k39-cb</code> (cho GV).</strong> Điền tính trạng, phép lai, số lần bốc mỗi nhóm. Tự tính lại mọi xác suất; gạch số liệu AI trình bày như kết quả thí nghiệm thật.</p>
+<p><strong>Bước 7. Storyboard video (khoảng 60 giây)</strong> dùng khi lớp không làm được hoạt động bốc hạt.</p>
+<table>
+<thead>
+<tr>
+<th>Khung</th>
+<th>Hình</th>
+<th>Lời thoại / phụ đề</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Cây đậu hạt vàng và hạt xanh (vẽ tay)</td>
+<td>“Bốn cây con: chắc chắn một cây hạt xanh?”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Hai túi, mỗi túi 10 đen 10 trắng</td>
+<td>“Mỗi túi là giao tử của một cây F1 Aa.”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tay bốc hai hạt, trả lại túi</td>
+<td>“Bốc một hạt mỗi túi là một lần thụ tinh.”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Bảng nhóm lệch, bảng lớp gần 3 : 1</td>
+<td>“Bốn mươi lần còn lệch, bốn trăm lần gần 3 : 1 hơn.”</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Khung Punnett</td>
+<td>“Mỗi ô một phần tư. Tỉ lệ là xác suất.”</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>GV tự làm trước: bốc thử 40 lần, ghi kết quả của mình; điền prompt <code>p-k39-cb</code> với <em>lop</em> = 12, <em>tinh_trang</em> = màu hạt đậu Hà Lan, A vàng trội hoàn toàn so với a xanh, <em>phep_lai</em> = Aa × Aa, <em>so_lan_boc</em> = 40. So đáp án AI với mục 7.</p>
+<p><strong>Phiếu học tập – Hai túi giao tử</strong> (in A4; bản giấy dùng được khi không có màn hình)</p>
+<p>Mã HS: <code>HS_DEMO_…</code> – Nhóm: ……</p>
+<p>Bài 1. Giao tử của cây AA: …… Giao tử của cây Aa: …… (mỗi loại xác suất ……).</p>
+<p>Bài 2. Bảng bốc của nhóm (40 lần):</p>
+<table>
+<thead>
+<tr>
+<th>AA</th>
+<th>Aa</th>
+<th>aa</th>
+<th>Vàng (AA + Aa)</th>
+<th>Xanh (aa)</th>
+<th>Tỉ lệ vàng : xanh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Bài 3. Bảng gộp cả lớp: AA …… Aa …… aa …… Vàng …… Xanh …… Tỉ lệ ……</p>
+<p>Bài 4. Lập khung Punnett cho Aa × Aa. Ghi xác suất mỗi ô.</p>
+<p>Bài 5. Tính: P(aa) = …… ; P(Aa) = …… ; trong số hạt vàng, P(AA) = …… .</p>
+<p>Bài 6. Muốn biết một cây hạt vàng F2 là AA hay Aa, em lai với cây nào? Kết quả mỗi trường hợp?</p>
+<p>Phiếu ra cửa: “Bốn cây con có thể không đúng 3 vàng 1 xanh vì ……”</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Số liệu tham khảo (dữ liệu giả lập):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right">AA</th>
+<th style="text-align: right">Aa</th>
+<th style="text-align: right">aa</th>
+<th style="text-align: right">Vàng</th>
+<th style="text-align: right">Xanh</th>
+<th>Vàng : xanh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Một nhóm (40 lần)</td>
+<td style="text-align: right">8</td>
+<td style="text-align: right">23</td>
+<td style="text-align: right">9</td>
+<td style="text-align: right">31</td>
+<td style="text-align: right">9</td>
+<td>khoảng 3,44 : 1</td>
+</tr>
+<tr>
+<td>Cả lớp (400 lần)</td>
+<td style="text-align: right">96</td>
+<td style="text-align: right">205</td>
+<td style="text-align: right">99</td>
+<td style="text-align: right">301</td>
+<td style="text-align: right">99</td>
+<td>khoảng 3,04 : 1</td>
+</tr>
+<tr>
+<td>Lý thuyết (400 lần)</td>
+<td style="text-align: right">100</td>
+<td style="text-align: right">200</td>
+<td style="text-align: right">100</td>
+<td style="text-align: right">300</td>
+<td style="text-align: right">100</td>
+<td>3 : 1</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Bài 1: cây AA chỉ cho A; cây Aa cho A và a, mỗi loại 1/2.</li>
+<li>Bài 3: kiểu gen cả lớp khoảng 0,97 : 2,07 : 1, gần 1 : 2 : 1.</li>
+<li>Bài 4: AA, Aa, Aa, aa; mỗi ô 1/4.</li>
+<li>Bài 5: 1/4; 1/2; 1/3.</li>
+<li>Bài 6: lai phân tích với cây hạt xanh aa: AA × aa → 100% vàng; Aa × aa → 1 vàng : 1 xanh.</li>
+<li>Phiếu ra cửa: mỗi hạt là một sự kiện ngẫu nhiên; xác suất cả 4 hạt đều vàng là (3/4)⁴ ≈ 0,32.</li>
+</ul>
+<p>Lỗi thường gặp và cách hỗ trợ:</p>
+<ul>
+<li>Viết giao tử “Aa”: hỏi “giảm phân chia đôi bộ nhiễm sắc thể, giao tử nhận mấy alen của một cặp?”.</li>
+<li>Nhóm lệch xa 3 : 1, cho là “làm sai”: chỉ vào bảng gộp lớp.</li>
+<li>Tính P(AA trong hạt vàng) = 1/4: hỏi “ta chỉ xét những hạt nào?”.</li>
+<li>Quên hệ số 2 của Aa: chỉ hai ô Aa trên khung.</li>
+</ul>
+<p>Checklist GV:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Hai loại hạt trong mỗi túi bằng nhau; hạt được trả lại sau mỗi lần bốc.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Bảng số ghi “dữ liệu giả lập”, không trình bày như thí nghiệm của Mendel.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Giả thiết trội hoàn toàn, giao tử sức sống như nhau được nói rõ.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Khi liên hệ di truyền người, không dùng ví dụ về người thật, không kỳ thị.</li>
+</ul>
+<p>Ca kiểm thử (kiểm đầu ra AI):</p>
+<table>
+<thead>
+<tr>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aa × Aa, P(aa)</td>
+<td>1/4</td>
+</tr>
+<tr>
+<td>Aa × Aa, P(AA trong số trội)</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>Aa × aa</td>
+<td>1 trội : 1 lặn</td>
+</tr>
+<tr>
+<td>4 con của Aa × Aa, P(cả 4 trội)</td>
+<td>(3/4)⁴ ≈ 0,32</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: tính trạng trội không hoàn toàn (hoa đỏ AA, hồng Aa, trắng aa) – kiểu hình F2 thành 1 : 2 : 1. HS sửa quy ước và đọc lại khung Punnett. Nhóm khá tính xác suất 2 trong 4 hạt là xanh: 6 × (1/4)² × (3/4)² = 54/256 ≈ 0,21.</p>
+<p>Phương án ngoại tuyến, bản in: toàn bộ hoạt động không cần điện; không có hạt thì dùng đồng xu hoặc thẻ giấy A/a cắt sẵn (in khác cả chữ và hình). Không máy chiếu: phát hình 1 in đen trắng. Phân hóa: nhóm cần hỗ trợ dừng ở Bài 1–5; nhóm khá làm Bài 6 và tình huống trội không hoàn toàn.</p>
+<p>Nhận xét theo hướng tiến bộ: “Nhóm <code>HS_DEMO_09</code>–<code>HS_DEMO_12</code> đã trả hạt sau mỗi lần bốc và giải thích được vì sao số nhóm lệch. Lần sau nhóm tính thêm tỉ lệ kiểu gen.” Đánh giá HS THPT theo TT 22/2021/TT-BGDĐT đã được sửa đổi bởi TT 89/2026/TT-BGDĐT; bài không nêu mức hay ngưỡng. Trích dẫn văn bản trong bài chưa qua người duyệt pháp lý.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 30 phút cho TTCM tập huấn tổ Sinh:</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–4</td>
+<td>Chiếu bảng khởi động giả lập (mục 1)</td>
+<td>“Vì sao 26/40 em trả lời ‘đúng 1 cây’?”</td>
+</tr>
+<tr>
+<td>4–14</td>
+<td>Mỗi cặp GV bốc 20 lần, gộp số cả tổ</td>
+<td>“Vì sao phải trả hạt về túi?”</td>
+</tr>
+<tr>
+<td>14–20</td>
+<td>So số cặp, số tổ với lý thuyết</td>
+<td>“Mẫu bao nhiêu thì ‘đủ lớn’?”</td>
+</tr>
+<tr>
+<td>20–26</td>
+<td>TTCM đóng vai HS tính P(AA trong hạt vàng) = 1/4; GV khác hỗ trợ</td>
+<td>“Câu hỏi nào dẫn HS tới 1/3?”</td>
+</tr>
+<tr>
+<td>26–30</td>
+<td>Thống nhất phiếu dự giờ: HS có nói “tỉ lệ là xác suất” kèm số liệu không</td>
+<td>“Không đánh giá nhóm qua việc số liệu ‘đẹp’. Vậy qua gì?”</td>
+</tr>
+</tbody>
+</table>
+<p>Bản 15 phút: phút 0–4, 4–14 (bốc 10 lần), 26–30. Bản 45 phút: thêm 15 phút dùng prompt <code>p-k39-cb</code> và kiểm bằng ca kiểm thử mục 7. Hoạt động đồng đẳng: dự giờ chéo, ghi một câu HS giải thích độ lệch. Hỗ trợ 1:1: TTCM cùng GV chuẩn bị túi hạt và thử bảng gộp trước tiết.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>GV tự đánh giá theo rubric 2 tiêu chí (mức 0–3) và làm 3 câu hỏi. Người dự giờ dùng tiêu chí “Hiểu tỉ lệ là xác suất”.</p>
+<p>Minh chứng nộp: <strong>P5</strong> – prompt <code>p-k39-cb</code> đã điền, ghi chú phần xác suất đã sửa; <strong>P7</strong> – phiếu dự giờ, ảnh bảng gộp của lớp (không có mặt HS).</p>
+<p>Hành động tiếp theo: dùng cùng hai túi (thêm cặp alen B, b) cho lai hai cặp tính trạng 9 : 3 : 3 : 1; tổ so tỉ lệ HS trả lời đúng câu “4 cây con” ở đầu và cuối chủ đề.</p>
+<section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="0"><legend>Câu 1. Cây F1 Aa tự thụ phấn. Xác suất một hạt F2 có kiểu gen aa là</legend><label class="opt"><input type="radio" name="q-kit-k39-co-ban-0" value="0"> <span>1/4</span></label><label class="opt"><input type="radio" name="q-kit-k39-co-ban-0" value="1"> <span>1/2</span></label><label class="opt"><input type="radio" name="q-kit-k39-co-ban-0" value="2"> <span>1/3</span></label><div class="feedback" aria-live="polite" hidden></div><template>Mỗi bên cho giao tử a với xác suất 1/2; hai sự kiện độc lập nên nhân: 1/2 × 1/2 = 1/4.</template></fieldset><fieldset data-answer="0"><legend>Câu 2. Chọn ngẫu nhiên một hạt vàng ở F2. Xác suất hạt đó thuần chủng (AA) là</legend><label class="opt"><input type="radio" name="q-kit-k39-co-ban-1" value="0"> <span>1/3</span></label><label class="opt"><input type="radio" name="q-kit-k39-co-ban-1" value="1"> <span>1/4</span></label><label class="opt"><input type="radio" name="q-kit-k39-co-ban-1" value="2"> <span>3/4</span></label><div class="feedback" aria-live="polite" hidden></div><template>Trong 3 phần hạt vàng có 1 AA và 2 Aa, nên xác suất AA trong số hạt vàng là 1/3. 1/4 là xác suất AA trong toàn bộ F2.</template></fieldset><fieldset data-answer="0"><legend>Câu 3. Một cặp Aa × Aa cho đúng 4 hạt. Nhận định đúng là</legend><label class="opt"><input type="radio" name="q-kit-k39-co-ban-2" value="0"> <span>Có thể không đúng 3 vàng 1 xanh; tỉ lệ 3 : 1 chỉ là xác suất, thể hiện rõ khi số lượng lớn</span></label><label class="opt"><input type="radio" name="q-kit-k39-co-ban-2" value="1"> <span>Chắc chắn 3 vàng 1 xanh</span></label><label class="opt"><input type="radio" name="q-kit-k39-co-ban-2" value="2"> <span>Chắc chắn có ít nhất 1 hạt xanh</span></label><div class="feedback" aria-live="polite" hidden></div><template>Mỗi hạt là một lần thụ tinh ngẫu nhiên. Xác suất cả 4 hạt đều vàng là (3/4)⁴ ≈ 0,32, không nhỏ.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Lập luận di truyền bằng khung Punnett</th><td><label class="opt"><input type="radio" name="r-kit-k39-co-ban-0" value="0" data-ri="0"> <span>Viết giao tử Aa, khung sai</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k39-co-ban-0" value="1" data-ri="0"> <span>Khung đúng nhưng đọc nhầm kiểu gen với kiểu hình</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k39-co-ban-0" value="2" data-ri="0"> <span>Khung đúng, đọc đúng 1 : 2 : 1 và 3 : 1</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k39-co-ban-0" value="3" data-ri="0"> <span>Như mức 2, dùng khung giải thích kết quả lai phân tích 1 : 1</span></label></td></tr><tr><th scope="row">Hiểu tỉ lệ là xác suất</th><td><label class="opt"><input type="radio" name="r-kit-k39-co-ban-1" value="0" data-ri="1"> <span>Cho rằng 4 cây con luôn là 3 trội : 1 lặn</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k39-co-ban-1" value="1" data-ri="1"> <span>Thấy số liệu lệch nhưng gọi là &#39;làm sai&#39;</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k39-co-ban-1" value="2" data-ri="1"> <span>Giải thích mẫu nhỏ lệch nhiều, mẫu lớn gần lý thuyết; tính được 1/4, 1/2</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k39-co-ban-1" value="3" data-ri="1"> <span>Như mức 2, tính được xác suất có điều kiện 1/3 và xác suất nhiều cá thể</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-kit-k39-co-ban">Ghi chú riêng cho bài này</label><textarea id="notes-kit-k39-co-ban" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt32-2018"><strong>32/2018/TT-BGDĐT</strong></a> – Chương trình giáo dục phổ thông<br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 17/2025/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt17-2025"><strong>17/2025/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số nội dung trong Chương trình giáo dục phổ thông ban hành kèm theo TT 32/2018/TT-BGDĐT<br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt22-2021"><strong>22/2021/TT-BGDĐT</strong></a> – Quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông · <em>Đánh giá học sinh THPT – đọc cùng TT 89/2026</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 89/2026/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt89-2026"><strong>89/2026/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số điều của Quy định đánh giá học sinh tiểu học (TT 27/2020) và Quy định đánh giá học sinh THCS, THPT (TT 22/2021)<br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

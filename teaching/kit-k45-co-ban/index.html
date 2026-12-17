@@ -1,0 +1,500 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="HS lớp 10 hay nhảy ngay vào làm sản phẩm, viết tiêu chí &quot;chắc, đẹp, tiện&quot;, chọn phương án theo cảm tính và vẽ thiếu kích thước. Kit dùng bài toán giá đỡ sách bằng bìa tái sử dụng để HS viết tiêu chí đo được, chấm ma trận có trọng số, đọc bản vẽ hai hình chiếu và kiểm thử một nguyên mẫu GV làm sẵn."><title>Thiết kế kỹ thuật giá đỡ sách – tiêu chí đo được, ma trận quyết định và bản vẽ có kích thước · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><span aria-current="page">Thiết kế kỹ thuật giá đỡ sách – tiêu chí đo được, ma trận quyết định và bản vẽ có kích thước</span></li></ol></nav><article class="lesson" data-lesson-id="kit-k45-co-ban"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">THPT</span><span class="badge muted">Cơ bản</span><span class="badge muted">45 phút</span><span class="badge muted">K45</span></p><h1>Thiết kế kỹ thuật giá đỡ sách – tiêu chí đo được, ma trận quyết định và bản vẽ có kích thước</h1><p class="lead">HS lớp 10 hay nhảy ngay vào làm sản phẩm, viết tiêu chí &quot;chắc, đẹp, tiện&quot;, chọn phương án theo cảm tính và vẽ thiếu kích thước. Kit dùng bài toán giá đỡ sách bằng bìa tái sử dụng để HS viết tiêu chí đo được, chấm ma trận có trọng số, đọc bản vẽ hai hình chiếu và kiểm thử một nguyên mẫu GV làm sẵn.</p><dl class="kv"><dt>Dành cho</dt><dd>Giáo viên, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b6/">Buổi 6: AI sư phạm, khảo thí, dashboard và AI Skills</a></dd><dt>Cần có trước</dt><dd>HS biết dùng thước kẻ, thước đo độ; đã làm quen hình chiếu ở cấp THCS; GV làm sẵn 1 nguyên mẫu giá đỡ theo số đo ở mục 5 và chuẩn bị cân nhà bếp hoặc 2 quyển sách đã cân</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>HS viết lại 3 tiêu chí mơ hồ thành tiêu chí đo được, mỗi tiêu chí có đại lượng, ngưỡng và cách đo</li><li>HS tính đúng điểm có trọng số của 3 phương án, loại phương án không đạt tiêu chí bắt buộc và giải thích lựa chọn</li><li>HS đọc bản vẽ hai hình chiếu, ghi đúng kích thước, đo nguyên mẫu và kết luận đạt hoặc không đạt từng tiêu chí</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-k45-cb">p-k45-cb</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Lớp 10D của <strong>Trường Minh Họa</strong> (trường giả lập) nhận đề bài: thiết kế giá đỡ sách để bàn bằng bìa carton tái sử dụng, giúp HS đọc sách không cúi đầu. GV C cho các nhóm 15 phút “lên ý tưởng”. Kết quả (dữ liệu giả lập, 9 nhóm):</p>
+<table>
+<thead>
+<tr>
+<th>Điều GV thấy</th>
+<th style="text-align: right">Số nhóm</th>
+<th>Hậu quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cắt bìa ngay, không viết tiêu chí</td>
+<td style="text-align: right">6</td>
+<td>Làm xong mới biết sách trượt</td>
+</tr>
+<tr>
+<td>Tiêu chí “chắc, đẹp, tiện”</td>
+<td style="text-align: right">7</td>
+<td>Không ai kiểm được đạt hay chưa</td>
+</tr>
+<tr>
+<td>Chọn phương án “trông đẹp nhất”</td>
+<td style="text-align: right">5</td>
+<td>Mẫu đẹp nhưng đổ khi đặt 2 quyển sách</td>
+</tr>
+<tr>
+<td>Bản vẽ không có kích thước</td>
+<td style="text-align: right">8</td>
+<td>Cắt lần hai lệch lần một</td>
+</tr>
+<tr>
+<td>Dùng dao rọc giấy không có tấm lót</td>
+<td style="text-align: right">3</td>
+<td>Rạch mặt bàn, nguy cơ đứt tay</td>
+</tr>
+</tbody>
+</table>
+<p>Nếu GV chỉ giảng các bước của quy trình thiết kế rồi cho chép, HS thuộc tên bước nhưng vẫn làm theo kiểu “thử và sai”, tốn vật liệu và không có căn cứ để cải tiến.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Thiết kế kỹ thuật</strong> là đi từ một nhu cầu đến một sản phẩm đạt <strong>tiêu chí</strong> đã đặt trước, qua các bước có thể quay lại. Nhóm biên soạn dùng 5 bước (GV đối chiếu tên bước trong SGK đang dùng):</p>
+<ol>
+<li>Xác định vấn đề, đặt tiêu chí.</li>
+<li>Tìm hiểu, đề xuất các phương án, chọn phương án.</li>
+<li>Lập bản vẽ, làm nguyên mẫu.</li>
+<li>Thử nghiệm, đánh giá theo tiêu chí, điều chỉnh (có thể quay lại bước 2 hoặc 3).</li>
+<li>Lập hồ sơ, trình bày.</li>
+</ol>
+<p><strong>Tiêu chí đo được</strong> có ba phần: đại lượng, ngưỡng, cách đo. <strong>Tiêu chí bắt buộc</strong> không đạt thì loại; <strong>tiêu chí so sánh</strong> dùng để chấm điểm các phương án còn lại. <strong>Ma trận quyết định có trọng số</strong>: chấm mỗi phương án từ 1 đến 5 theo từng tiêu chí, nhân với trọng số (tổng trọng số 100%), cộng lại.</p>
+<p>Ẩn dụ: chọn xe đạp đi học. “Phải chở được cặp sách” là bắt buộc. “Nhẹ, rẻ, màu đẹp” là so sánh, và với người nhà xa trường thì “nhẹ” quan trọng hơn “màu đẹp”.</p>
+<p>Ví dụ đúng: “Góc nghiêng mặt đỡ 60°–70°, đo bằng thước đo độ.” Phản ví dụ 1: “Giá đỡ chắc chắn”: không có đại lượng, không ngưỡng. Phản ví dụ 2: cộng điểm không trọng số, phương án C (khung que kem) được 17 điểm cao nhất, nhưng C chỉ đỡ được khoảng 300 g, không đạt tiêu chí bắt buộc.</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa trong bài</th>
+<th>Dễ nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tiêu chí</td>
+<td>Điều kiện sản phẩm phải đạt, đo được</td>
+<td>Mong muốn chung chung</td>
+</tr>
+<tr>
+<td>Nguyên mẫu</td>
+<td>Bản làm thử để đo, sửa</td>
+<td>Sản phẩm hoàn thiện</td>
+</tr>
+<tr>
+<td>Hình chiếu</td>
+<td>Hình vẽ vật nhìn theo một hướng, đúng kích thước</td>
+<td>Tranh phối cảnh</td>
+</tr>
+<tr>
+<td>Trọng số</td>
+<td>Mức quan trọng của tiêu chí, tổng 100%</td>
+<td>Điểm của phương án</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Yêu cầu cần đạt</strong> bài hướng tới: HS trình bày được quy trình thiết kế kỹ thuật, xác định được tiêu chí, lựa chọn giải pháp có căn cứ, đọc và lập được bản vẽ kỹ thuật đơn giản, thử nghiệm và đánh giá sản phẩm (cách diễn đạt của nhóm biên soạn). GV đối chiếu nguyên văn yêu cầu cần đạt môn Công nghệ lớp 10 (định hướng tương ứng) trong Chương trình GDPT 2018 (TT 32/2018/TT-BGDĐT, sửa đổi bởi TT 17/2025/TT-BGDĐT); bài không gán mã yêu cầu cần đạt.</p>
+<table>
+<thead>
+<tr>
+<th>Bước 4C</th>
+<th>Nội dung</th>
+<th>Minh chứng HS hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context – Bối cảnh</td>
+<td>HS cúi đầu đọc sách; cần giá đỡ bằng bìa tái sử dụng</td>
+<td>Nêu người dùng, nơi dùng, vật liệu</td>
+</tr>
+<tr>
+<td>Challenge – Thử thách</td>
+<td>“Làm sao biết thiết kế của nhóm tốt hơn nhóm khác, trước khi cắt bìa?”</td>
+<td>Dự đoán cách so sánh</td>
+</tr>
+<tr>
+<td>Concept – Khái niệm</td>
+<td>Tiêu chí đo được, bắt buộc – so sánh, ma trận trọng số, hình chiếu</td>
+<td>Bài 1–3 đúng</td>
+</tr>
+<tr>
+<td>Conclusion – Kết luận</td>
+<td>Đặt tiêu chí trước, chọn có căn cứ, đo nguyên mẫu, sửa có tính toán</td>
+<td>Bài 4 và đề xuất sửa</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dành-cho-cbql-không-chuyên-môn-môn-này">Dành cho CBQL không chuyên môn môn này</h3>
+<p>Bản chất: bài không dạy làm đồ thủ công. Bài dạy HS cách nghĩ của người kỹ sư: nói trước thế nào là đạt, chọn giải pháp có lý do, vẽ để người khác làm lại được, đo để biết đạt hay chưa. Dấu hiệu GV làm đúng: HS viết tiêu chí trước khi cầm kéo; có thước đo độ, cân hoặc sách đã cân; phiếu ghi số đo thật; GV chấp nhận nguyên mẫu “không đạt” nếu HS chỉ ra được vì sao và sửa thế nào. Dấu hiệu chưa đúng: chấm theo sản phẩm đẹp, HS dùng dao không lót, không có số đo, hoặc dùng AI vẽ “ảnh sản phẩm” thay bản vẽ có kích thước.</p>
+<p>Ba câu hỏi trao đổi với GV sau giờ dự:</p>
+<ol>
+<li>“Nhóm nào sửa tiêu chí sau khi thử nguyên mẫu, sửa thế nào?”</li>
+<li>“Có nhóm nào chọn khác kết quả ma trận không, lý do là gì?”</li>
+<li>“Quy tắc an toàn dụng cụ cắt được nhắc và kiểm ra sao?”</li>
+</ol>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát: hình chiếu nào cho biết góc nghiêng? Đọc ba kích thước 80, 160, 150. Cạnh nghiêng 179 mm có cần đo không hay tính được?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="k45cb-fig1-t k45cb-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="k45cb-fig1-t">Bản vẽ phác giá đỡ sách: hình chiếu cạnh và hình chiếu đứng</title>
+  <desc id="k45cb-fig1-d">Bên trái hình chiếu cạnh là tam giác vuông: đáy 80 mm, cạnh đứng phía sau cao 160 mm, cạnh nghiêng phía trước dài khoảng 179 mm, góc giữa đáy và cạnh nghiêng khoảng 63 độ. Bên phải hình chiếu đứng là hình chữ nhật rộng 150 mm, cao 160 mm. Ô ghi chú: đơn vị mm, vật liệu bìa carton 3 lớp tái sử dụng, kích thước thật.</desc>
+  <defs><marker id="k45cb-fig1-a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#10233f"/></marker></defs>
+  <style>.k45cb-fig1-o{fill:none;stroke:#10233f;stroke-width:3}.k45cb-fig1-d{stroke:#10233f;stroke-width:1}.k45cb-fig1-n{font:13px system-ui,sans-serif;fill:#10233f}.k45cb-fig1-b{font:700 13px system-ui,sans-serif;fill:#10233f}</style>
+  <text x="70" y="36" class="k45cb-fig1-b">Hình chiếu cạnh</text><text x="330" y="36" class="k45cb-fig1-b">Hình chiếu đứng</text>
+  <polygon points="90,230 178,230 178,54" class="k45cb-fig1-o"/>
+  <line x1="90" y1="252" x2="178" y2="252" class="k45cb-fig1-d" marker-start="url(#k45cb-fig1-a)" marker-end="url(#k45cb-fig1-a)"/><text x="124" y="270" class="k45cb-fig1-n">80</text>
+  <line x1="202" y1="54" x2="202" y2="230" class="k45cb-fig1-d" marker-start="url(#k45cb-fig1-a)" marker-end="url(#k45cb-fig1-a)"/><text x="208" y="146" class="k45cb-fig1-n">160</text>
+  <text x="96" y="140" class="k45cb-fig1-n">≈179</text>
+  <path d="M120 230 A30 30 0 0 0 103.4 203.2" class="k45cb-fig1-d" fill="none"/><text x="124" y="218" class="k45cb-fig1-n">≈63°</text>
+  <rect x="330" y="54" width="165" height="176" class="k45cb-fig1-o"/>
+  <line x1="330" y1="252" x2="495" y2="252" class="k45cb-fig1-d" marker-start="url(#k45cb-fig1-a)" marker-end="url(#k45cb-fig1-a)"/><text x="402" y="270" class="k45cb-fig1-n">150</text>
+  <line x1="515" y1="54" x2="515" y2="230" class="k45cb-fig1-d" marker-start="url(#k45cb-fig1-a)" marker-end="url(#k45cb-fig1-a)"/><text x="521" y="146" class="k45cb-fig1-n">160</text>
+  <rect x="560" y="200" width="150" height="80" fill="#fff" stroke="#10233f"/>
+  <text x="568" y="220" class="k45cb-fig1-n">Giá đỡ sách – nhóm …</text><text x="568" y="238" class="k45cb-fig1-n">Đơn vị: mm</text><text x="568" y="256" class="k45cb-fig1-n">Bìa carton 3 lớp</text><text x="568" y="274" class="k45cb-fig1-n">Ghi kích thước thật</text>
+</svg>
+<figcaption>Hình 1. Bản vẽ phác giá đỡ sách, nét đậm là đường bao thấy, nét mảnh có mũi tên là đường kích thước (minh họa nguyên bản; GV đối chiếu quy ước bản vẽ trong SGK).</figcaption>
+</figure>
+<p>Hình không dùng màu để phân biệt; nét đậm và nét mảnh in đen trắng vẫn rõ. Cạnh nghiêng tính bằng Py-ta-go: √(80² + 160²) = √32 000 ≈ 178,9 mm. Góc: tan = 160 : 80 = 2, góc ≈ 63,4°.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí, truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: phiếu, bìa, thước</td>
+<td>Viết tiêu chí, chấm ma trận, vẽ tay, đo nguyên mẫu</td>
+<td>Bìa tái sử dụng, thước, keo sữa</td>
+<td>Tốn thời gian vẽ</td>
+<td><strong>Mặc định</strong></td>
+</tr>
+<tr>
+<td>AI chat (cho GV)</td>
+<td>Prompt <code>p-k45-cb</code> tạo đề thiết kế khác, tiêu chí mẫu, ma trận</td>
+<td>Tùy dịch vụ, kiểm tra trang chính thức</td>
+<td>Hay viết tiêu chí mơ hồ, cộng sai điểm</td>
+<td>Cần thêm đề cho nhóm</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Tạo bảng tính ma trận cho nhiều đề</td>
+<td>Cần môi trường trường cho phép</td>
+<td>Phải kiểm công thức</td>
+<td>Tổ làm ngân hàng đề</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có: bảng tính, phần mềm vẽ 2D</td>
+<td>Tự tính điểm có trọng số; vẽ hình chiếu</td>
+<td>Có trên máy trường</td>
+<td>Cần phòng máy, cần học thao tác</td>
+<td>Nhóm khá, tiết sau</td>
+</tr>
+</tbody>
+</table>
+<p>HS không dùng AI tạo “ảnh sản phẩm” thay bản vẽ. Ảnh đẹp không có kích thước thì không làm lại được.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Bước 1. Làm nguyên mẫu của GV (trước tiết).</strong> Cắt một tấm bìa gấp thành giá tam giác: cạnh đứng 160 mm, đáy <strong>50 mm</strong> (cố ý sai để lớp phát hiện), rộng 150 mm. Đo lại: góc khoảng 73°. Chuẩn bị 2 quyển sách tổng khoảng 500 g (cân trước, ghi khối lượng lên bìa), thước đo độ, thước kẻ.</p>
+<ul>
+<li>Lỗi thường gặp: gấp bìa ngược chiều sóng, giá mềm. Cách sửa: gấp vuông góc với sóng bìa.</li>
+</ul>
+<p><strong>Bước 2. An toàn.</strong> Ưu tiên kéo. Dao rọc giấy chỉ dùng khi có tấm lót cắt và thước kim loại, cắt hướng ra ngoài người, thu lưỡi dao sau mỗi lần cắt, GV giám sát. Không dùng súng keo nhiệt trong tiết này; dùng keo sữa, băng dính giấy.</p>
+<p><strong>Bước 3. Viết tiêu chí (HS, bài 1).</strong> Mẫu: “Đại lượng – ngưỡng – cách đo”. Năm tiêu chí của lớp:</p>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Loại</th>
+<th>Ngưỡng</th>
+<th>Cách đo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Góc mặt đỡ</td>
+<td>Bắt buộc</td>
+<td>60°–70°</td>
+<td>Thước đo độ</td>
+</tr>
+<tr>
+<td>Chịu tải</td>
+<td>Bắt buộc</td>
+<td>500 g trong 5 phút, lún ≤ 5 mm</td>
+<td>Sách đã cân, thước</td>
+</tr>
+<tr>
+<td>Đáy</td>
+<td>So sánh</td>
+<td>Không quá 160 × 100 mm</td>
+<td>Thước</td>
+</tr>
+<tr>
+<td>Chi phí</td>
+<td>So sánh</td>
+<td>≤ 10.000 đ</td>
+<td>Cộng tiền keo, băng dính</td>
+</tr>
+<tr>
+<td>Thời gian làm</td>
+<td>So sánh</td>
+<td>≤ 30 phút</td>
+<td>Đồng hồ</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bước 4. Chấm ma trận (HS, bài 2).</strong> Trọng số: chắc chắn 40%, dễ làm 25%, chi phí 20%, gọn 15%. Ví dụ A: 4 × 0,4 + 4 × 0,25 + 5 × 0,2 + 3 × 0,15 = 4,05.</p>
+<ul>
+<li>Lỗi thường gặp: nhân trọng số 40 thay vì 0,4, ra điểm 405. Cách sửa: kiểm tổng trọng số bằng 1.</li>
+</ul>
+<p><strong>Bước 5. Đọc bản vẽ, đo nguyên mẫu GV (bài 3, 4).</strong> Đặt sách, bấm giờ 5 phút, đo độ lún tại mép trên. Ghi Đạt/Không đạt từng tiêu chí.</p>
+<p><strong>Bước 6. Dùng prompt <code>p-k45-cb</code> (tùy chọn, cho GV).</strong> Điền sản phẩm, người dùng, vật liệu. Kiểm: mỗi tiêu chí có ngưỡng và cách đo; cộng lại điểm ma trận; bỏ mọi gợi ý dụng cụ nguy hiểm.</p>
+<p><strong>Bước 7. Tiến trình 45 phút.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Bước 4C</th>
+<th>GV làm</th>
+<th>HS làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–4</td>
+<td>Context</td>
+<td>Đưa tình huống cúi đầu đọc sách</td>
+<td>Nêu người dùng, vật liệu</td>
+</tr>
+<tr>
+<td>4–8</td>
+<td>Challenge</td>
+<td>“So sánh thiết kế trước khi cắt bìa bằng cách nào?”</td>
+<td>Ghi dự đoán</td>
+</tr>
+<tr>
+<td>8–16</td>
+<td>Concept</td>
+<td>Đưa 3 tiêu chí mơ hồ</td>
+<td>Bài 1: viết lại</td>
+</tr>
+<tr>
+<td>16–26</td>
+<td>Concept</td>
+<td>Phát ma trận 3 phương án</td>
+<td>Bài 2: tính, loại C</td>
+</tr>
+<tr>
+<td>26–38</td>
+<td>Concept</td>
+<td>Đặt nguyên mẫu GV lên bàn, chiếu Hình 1</td>
+<td>Bài 3, 4: đọc, đo, kết luận</td>
+</tr>
+<tr>
+<td>38–45</td>
+<td>Conclusion</td>
+<td>Chốt: tiêu chí trước, chọn có căn cứ, đo rồi sửa</td>
+<td>Phiếu ra cửa</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Storyboard video (khoảng 60 giây, 4 khung)</strong>; quay tay và dụng cụ, phụ đề chữ to.</p>
+<table>
+<thead>
+<tr>
+<th>Khung</th>
+<th>Hình</th>
+<th>Lời thoại / phụ đề</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Viết “chắc chắn” rồi gạch, viết “500 g, 5 phút, lún ≤ 5 mm”</td>
+<td>“Tiêu chí phải đo được.”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ma trận, khoanh C bị loại</td>
+<td>“Không đạt tiêu chí bắt buộc thì loại trước.”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Thước đo độ đặt vào nguyên mẫu: 73°</td>
+<td>“Vượt ngưỡng 70°. Không đạt.”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Cắt đáy mới 80 mm, đo lại 63°</td>
+<td>“Sửa có tính toán, đo lại.”</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>GV tự làm trước: làm nguyên mẫu Bước 1 và đo; tính lại ma trận; điền prompt <code>p-k45-cb</code> với <em>lop</em> = 10, <em>san_pham</em> = “hộp đựng bút có 3 ngăn”, <em>nguoi_dung</em> = “HS dùng trên bàn học”, <em>vat_lieu</em> = “bìa carton tái sử dụng, keo sữa”; kiểm tiêu chí AI đưa ra.</p>
+<p><strong>Phiếu học tập – Giá đỡ sách</strong> (in A4, dùng được khi không có màn hình; dữ liệu giả lập)</p>
+<p>Nhóm: …… – Thành viên: <code>HS_DEMO_…</code></p>
+<p>Bài 1. Viết lại thành tiêu chí đo được (đại lượng – ngưỡng – cách đo): (a) “chắc chắn”; (b) “dễ đọc sách”; (c) “không chiếm chỗ”.</p>
+<p>Bài 2. Ma trận quyết định (điểm 1–5). Tính điểm có trọng số. Phương án nào bị loại? Chọn phương án nào?</p>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th style="text-align: right">Chắc chắn 40%</th>
+<th style="text-align: right">Dễ làm 25%</th>
+<th style="text-align: right">Chi phí 20%</th>
+<th style="text-align: right">Gọn 15%</th>
+<th>Đỡ được 500 g?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Tam giác gấp 1 tấm</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">3</td>
+<td>Có</td>
+</tr>
+<tr>
+<td>B. Hai tấm cài chữ X</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">4</td>
+<td>Có</td>
+</tr>
+<tr>
+<td>C. Khung que kem</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">5</td>
+<td>Không (≈ 300 g)</td>
+</tr>
+</tbody>
+</table>
+<p>Bài 3. Đọc Hình 1: đáy, chiều cao, chiều rộng là bao nhiêu? Đơn vị? Hình chiếu nào cho biết góc nghiêng?</p>
+<p>Bài 4. Số đo nguyên mẫu của GV (giả lập): đáy 150 × 50 mm, cao 160 mm, góc đo 73°, đỡ 500 g trong 5 phút, lún 3 mm, chi phí 4.000 đ, làm trong 20 phút. Ghi Đạt/Không đạt từng tiêu chí ở Bước 3. Đề xuất sửa một kích thước.</p>
+<p>Bài 5 (thử thách). Giữ cao 160 mm, đáy nằm trong khoảng nào để góc từ 60° đến 70°? (Gợi ý: tan 60° ≈ 1,73; tan 70° ≈ 2,75.)</p>
+<p>Phiếu ra cửa: “Tiêu chí bắt buộc khác tiêu chí so sánh ở chỗ ……”</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Đáp án:</p>
+<table>
+<thead>
+<tr>
+<th>Bài</th>
+<th>Đáp án</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>(a) Đỡ 500 g trong 5 phút, không đổ, lún ≤ 5 mm, đo bằng sách đã cân và thước; (b) góc mặt đỡ 60°–70°, đo bằng thước đo độ; (c) đáy không quá 160 × 100 mm, đo bằng thước</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A = 1,6 + 1,0 + 1,0 + 0,45 = 4,05; B = 2,0 + 0,75 + 0,6 + 0,6 = 3,95; C = 0,8 + 1,25 + 1,0 + 0,75 = 3,80 nhưng bị loại vì không đỡ được 500 g. Chọn A</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Đáy 80, cao 160, rộng 150, đơn vị mm; hình chiếu cạnh cho biết góc</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Góc 73°: không đạt. Chịu tải: đạt. Đáy 150 × 50: đạt. Chi phí: đạt. Thời gian: đạt. Sửa: tăng đáy lên khoảng 80 mm (góc ≈ 63°)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>160 : 2,75 ≈ 58 mm đến 160 : 1,73 ≈ 92 mm; đáy khoảng 59–92 mm</td>
+</tr>
+</tbody>
+</table>
+<p>Không trọng số: A 16, B 15, C 17. Đây là chỗ HS thấy cộng thẳng dẫn đến chọn sai.</p>
+<p>Lỗi thường gặp và cách hỗ trợ:</p>
+<ul>
+<li>Coi tiêu chí là “mục tiêu đẹp”: hỏi “dùng dụng cụ gì để đo?”.</li>
+<li>Quên loại C trước khi chấm: đọc lại cột “Đỡ được 500 g?”.</li>
+<li>Đọc nhầm kích thước giữa hai hình chiếu: tô cùng một cạnh trên hai hình bằng bút chì.</li>
+<li>Sửa nguyên mẫu bằng cách dán thêm băng dính: hỏi “băng dính làm thay đổi góc không?”.</li>
+</ul>
+<p>Checklist sản phẩm của nhóm:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> 5 tiêu chí đều có đại lượng, ngưỡng, cách đo; ghi rõ bắt buộc hay so sánh.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Ma trận có trọng số tổng 100%, có phép tính.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Bản vẽ có hai hình chiếu, đủ kích thước, đơn vị mm, khung tên.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Phiếu đo có số đo thật, kết luận từng tiêu chí.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đã thực hiện quy tắc an toàn dụng cụ cắt.</li>
+</ul>
+<p>Ca kiểm thử nguyên mẫu (số đo → kết luận đúng):</p>
+<table>
+<thead>
+<tr>
+<th>Số đo</th>
+<th>Kết luận</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đáy 50 mm, cao 160 mm</td>
+<td>Góc ≈ 73°, không đạt</td>
+</tr>
+<tr>
+<td>Đáy 80 mm, cao 160 mm</td>
+<td>Góc ≈ 63°, đạt</td>
+</tr>
+<tr>
+<td>Đáy 100 mm, cao 160 mm</td>
+<td>Góc ≈ 58°, không đạt</td>
+</tr>
+<tr>
+<td>Lún 7 mm sau 5 phút</td>
+<td>Không đạt chịu tải</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: bạn <code>HS_DEMO_20</code> đọc sách khổ lớn 1 kg. HS sửa tiêu chí chịu tải, chấm lại ma trận với trọng số chắc chắn 50%, xem lựa chọn có đổi không (trọng số 50/20/16/14: A = 2,0 + 0,8 + 0,8 + 0,42 = 4,02; B = 2,5 + 0,6 + 0,48 + 0,56 = 4,14; B được chọn). Nhóm khá vẽ bản vẽ trên phần mềm 2D; nhóm cần hỗ trợ làm bài 1, 4 với nguyên mẫu thật.</p>
+<p>Thiếu dụng cụ hoặc không có máy chiếu: dùng bản in Hình 1 và nguyên mẫu GV; nếu không có cân, dùng 2 quyển sách giáo khoa đã ghi khối lượng giả định trên bìa. Đánh giá HS THPT thực hiện theo TT 22/2021/TT-BGDĐT đã được sửa đổi bởi TT 89/2026/TT-BGDĐT; bài không nêu thang điểm. AI không chấm sản phẩm. Trích dẫn văn bản trong bài chưa qua người duyệt pháp lý.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 30 phút cho TTCM tập huấn tổ Công nghệ (GV tự làm, TTCM không làm thay):</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–4</td>
+<td>Chiếu bảng giả lập mục 1</td>
+<td>“Vì sao 7 nhóm viết ‘chắc, đẹp, tiện’?”</td>
+</tr>
+<tr>
+<td>4–10</td>
+<td>Từng GV viết lại 3 tiêu chí mơ hồ</td>
+<td>“Tiêu chí này đo bằng gì?”</td>
+</tr>
+<tr>
+<td>10–17</td>
+<td>Cặp GV tính ma trận, có và không trọng số</td>
+<td>“Vì sao C bị loại trước?”</td>
+</tr>
+<tr>
+<td>17–25</td>
+<td>Đo nguyên mẫu của TTCM bằng thước đo độ</td>
+<td>“Góc 73° sửa bằng cách nào?”</td>
+</tr>
+<tr>
+<td>25–30</td>
+<td>Thống nhất dự giờ: quan sát số đo thật trên phiếu, quy tắc an toàn</td>
+<td>“Không chấm theo điều gì?”</td>
+</tr>
+</tbody>
+</table>
+<p>Bản 15 phút: phút 0–4, bài 2 trong 6 phút, đo nguyên mẫu 5 phút. Đồng đẳng: người dự ghi câu HS nói có chữ “đo”, “ngưỡng”, “bắt buộc”. Hỗ trợ 1:1: GV ít dạy vẽ kỹ thuật dùng Hình 1 in sẵn; TTCM ngồi cạnh khi GV hướng dẫn đọc hình chiếu lần đầu.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>GV tự đánh giá theo rubric 3 tiêu chí (mức 0–3) và làm 3 câu hỏi có phản hồi. Người dự giờ dùng tiêu chí “Chọn giải pháp có căn cứ”, không chấm theo độ đẹp của sản phẩm.</p>
+<p>Minh chứng nộp: <strong>P5</strong> – prompt <code>p-k45-cb</code> đã điền và tiêu chí AI đưa ra mà GV đã sửa cho đo được; <strong>P7</strong> – phiếu dự giờ, ảnh phiếu đo và bản vẽ của nhóm (không có mặt HS).</p>
+<p>Hành động tiếp theo: tiết sau các nhóm làm nguyên mẫu A với đáy đã tính, đo lại và lập hồ sơ một trang; tổ ghi số nhóm có tiêu chí đo được ở đầu và cuối chủ đề.</p>
+<section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. Tiêu chí nào đo được?</legend><label class="opt"><input type="radio" name="q-kit-k45-co-ban-0" value="0"> <span>Giá đỡ phải chắc chắn</span></label><label class="opt"><input type="radio" name="q-kit-k45-co-ban-0" value="1"> <span>Đỡ 500 g trong 5 phút, không đổ, lún không quá 5 mm</span></label><label class="opt"><input type="radio" name="q-kit-k45-co-ban-0" value="2"> <span>Giá đỡ đẹp và tiện</span></label><div class="feedback" aria-live="polite" hidden></div><template>Tiêu chí đo được có đại lượng (khối lượng, thời gian, độ lún), ngưỡng và cách đo. Các câu còn lại chỉ là mong muốn.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Phương án C có tổng điểm không trọng số cao nhất (17) nhưng không đỡ được 500 g. Kết luận đúng?</legend><label class="opt"><input type="radio" name="q-kit-k45-co-ban-1" value="0"> <span>Chọn C vì tổng điểm cao nhất</span></label><label class="opt"><input type="radio" name="q-kit-k45-co-ban-1" value="1"> <span>Loại C vì không đạt tiêu chí bắt buộc; so A và B theo điểm có trọng số</span></label><label class="opt"><input type="radio" name="q-kit-k45-co-ban-1" value="2"> <span>Chọn C rồi trang trí thêm</span></label><div class="feedback" aria-live="polite" hidden></div><template>Tiêu chí bắt buộc là điều kiện loại trước khi so điểm. Trong A và B, A có điểm có trọng số 4,05 cao hơn B 3,95.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Nguyên mẫu cao 160 mm, đáy 50 mm cho góc khoảng 73°, vượt ngưỡng 60°–70°. Sửa thế nào?</legend><label class="opt"><input type="radio" name="q-kit-k45-co-ban-2" value="0"> <span>Giảm đáy còn 40 mm</span></label><label class="opt"><input type="radio" name="q-kit-k45-co-ban-2" value="1"> <span>Tăng đáy lên khoảng 80 mm</span></label><label class="opt"><input type="radio" name="q-kit-k45-co-ban-2" value="2"> <span>Giữ nguyên, chỉ dán thêm băng dính</span></label><div class="feedback" aria-live="polite" hidden></div><template>Góc nghiêng giảm khi đáy dài ra. Với cao 160 mm, đáy 80 mm cho góc khoảng 63°, nằm trong ngưỡng.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Tiêu chí đo được</th><td><label class="opt"><input type="radio" name="r-kit-k45-co-ban-0" value="0" data-ri="0"> <span>Tiêu chí kiểu chắc, đẹp, tiện</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k45-co-ban-0" value="1" data-ri="0"> <span>Có đại lượng nhưng thiếu ngưỡng hoặc cách đo</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k45-co-ban-0" value="2" data-ri="0"> <span>Mỗi tiêu chí có đại lượng, ngưỡng, dụng cụ đo</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k45-co-ban-0" value="3" data-ri="0"> <span>Như mức 2, phân biệt tiêu chí bắt buộc và tiêu chí so sánh</span></label></td></tr><tr><th scope="row">Chọn giải pháp có căn cứ</th><td><label class="opt"><input type="radio" name="r-kit-k45-co-ban-1" value="0" data-ri="1"> <span>Chọn theo cảm tính hoặc theo bạn</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k45-co-ban-1" value="1" data-ri="1"> <span>Có ma trận nhưng cộng không trọng số</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k45-co-ban-1" value="2" data-ri="1"> <span>Tính đúng điểm có trọng số, loại phương án không đạt tiêu chí bắt buộc</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k45-co-ban-1" value="3" data-ri="1"> <span>Như mức 2, nói được trọng số thay đổi thì lựa chọn đổi thế nào</span></label></td></tr><tr><th scope="row">Bản vẽ và thử nghiệm</th><td><label class="opt"><input type="radio" name="r-kit-k45-co-ban-2" value="0" data-ri="2"> <span>Bản vẽ thiếu kích thước, thử nghiệm chỉ nhìn</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k45-co-ban-2" value="1" data-ri="2"> <span>Có kích thước nhưng thiếu đơn vị hoặc sai hình chiếu</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k45-co-ban-2" value="2" data-ri="2"> <span>Bản vẽ đủ kích thước, đơn vị; đo nguyên mẫu, ghi đạt hoặc không đạt từng tiêu chí</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k45-co-ban-2" value="3" data-ri="2"> <span>Như mức 2, đề xuất sửa kích thước có tính toán và đo lại</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-kit-k45-co-ban">Ghi chú riêng cho bài này</label><textarea id="notes-kit-k45-co-ban" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt32-2018"><strong>32/2018/TT-BGDĐT</strong></a> – Chương trình giáo dục phổ thông · <em>Chương trình GDPT 2018, Chương trình môn Công nghệ (cấp THPT)</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 17/2025/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt17-2025"><strong>17/2025/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số nội dung trong Chương trình giáo dục phổ thông ban hành kèm theo TT 32/2018/TT-BGDĐT · <em>Văn bản sửa đổi, bổ sung Chương trình GDPT 2018</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt22-2021"><strong>22/2021/TT-BGDĐT</strong></a> – Quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông · <em>Đánh giá học sinh THPT, đọc cùng TT 89/2026</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 89/2026/TT-BGDĐT (văn bản sửa đổi).</div></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

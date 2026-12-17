@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Văn bản đến bị chuyển qua tin nhắn, dự thảo dán ảnh chữ ký scan rồi gửi đi. Bài này tập luồng tiếp nhận, phân công, xử lý, duyệt, ký số đúng thẩm quyền, phát hành và lưu hồ sơ trên bộ văn bản giả, và phân biệt chữ ký ảnh với chữ ký số kiểm tra được."><title>eOffice và chữ ký số – luồng văn bản đúng thẩm quyền · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/lab/">AI Lab</a></li><li><span aria-current="page">eOffice và chữ ký số – luồng văn bản đúng thẩm quyền</span></li></ol></nav><article class="lesson" data-lesson-id="tool-t04-eoffice-chu-ky-so"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Tiểu học</span><span class="badge muted">THCS</span><span class="badge muted">THPT</span><span class="badge muted">Thành thạo</span><span class="badge muted">90 phút</span><span class="badge muted">T04</span></p><h1>eOffice và chữ ký số – luồng văn bản đúng thẩm quyền</h1><p class="lead">Văn bản đến bị chuyển qua tin nhắn, dự thảo dán ảnh chữ ký scan rồi gửi đi. Bài này tập luồng tiếp nhận, phân công, xử lý, duyệt, ký số đúng thẩm quyền, phát hành và lưu hồ sơ trên bộ văn bản giả, và phân biệt chữ ký ảnh với chữ ký số kiểm tra được.</p><dl class="kv"><dt>Dành cho</dt><dd>Hiệu trưởng, Phó hiệu trưởng, Nhân viên (văn thư, kế toán, y tế, CNTT), Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b3/">Buổi 3: Điều hành số tinh gọn</a></dd><dt>Cần có trước</dt><dd>Tài khoản trên hệ thống quản lý văn bản và điều hành (eOffice) do địa phương cấp, nếu có; không bắt buộc khi tập bằng bản in; Biết mở tệp PDF và Word trên máy tính</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Đi hết 7 bước luồng văn bản trên bộ hồ sơ giả, mỗi bước ghi đúng người làm và người có thẩm quyền</li><li>Phân biệt chữ ký ảnh và chữ ký số hợp lệ bằng 4 điểm kiểm tra trên bảng chữ ký của tệp PDF</li><li>Lập &quot;hồ sơ giả đã duyệt&quot; gồm văn bản đến, phiếu xử lý, dự thảo có lịch sử phiên bản và nhãn duyệt mô phỏng</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L02/">L02 Ma trận RACI</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/datasets/t02-cau-lac-bo-hs-demo.csv" download>Dữ liệu tham gia câu lạc bộ HS_DEMO có lỗi (CSV UTF-8)</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/t04-ho-so-van-ban-gia.md" download>Bộ hồ sơ văn bản giả: văn bản đến, phiếu luồng xử lý, dự thảo đi, checklist kiểm tra chữ ký số</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p><strong>Trường Minh Họa</strong> (trường giả lập) nhận văn bản giả số 15/GIẢ-TH ngày 02/3/2027, đề nghị báo cáo số liệu câu lạc bộ học kỳ I, hạn trước 20/3/2027. Chuyện đã xảy ra ở một năm trước, khi trường chưa làm theo luồng:</p>
+<ul>
+<li>Văn thư chụp màn hình văn bản gửi vào nhóm tin nhắn. Không ai được giao chủ trì, đến hạn mới nhớ.</li>
+<li>PHT soạn báo cáo, dán ảnh scan chữ ký của Hiệu trưởng (HT) vào cuối trang, xuất PDF gửi đi khi HT chưa đọc.</li>
+<li>Bản gửi đi có số liệu khác bản HT duyệt miệng; không còn dấu vết bản nào là bản cuối.</li>
+<li>Văn bản đến và văn bản đi nằm ở hai máy, không có hồ sơ công việc.</li>
+</ul>
+<p>Hệ quả: văn bản không có giá trị như văn bản được ký hợp lệ, người không có thẩm quyền “ký” thay, số liệu sai không truy được, hồ sơ thất lạc.</p>
+<p>Bài đi qua ba lớp: <strong>hiểu công nghệ</strong> (eOffice là gì, chữ ký số khác chữ ký ảnh thế nào), <strong>thao tác</strong> (7 bước trên hệ thống, kiểm tra chữ ký số trên PDF) và <strong>tạo sản phẩm</strong> (hồ sơ giả đã duyệt). Bộ hồ sơ trong bài là <strong>văn bản giả</strong>, có nhãn “VĂN BẢN GIẢ – DÙNG TẬP HUẤN”. <strong>Không ký số thật</strong> lên văn bản giả; ký số thật chỉ làm trên hệ thống được cấp phép, với văn bản thật, đúng thẩm quyền.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Lớp 1 – Hiểu công nghệ.</strong> Nhóm công cụ này gồm hai thứ khác nhau:</p>
+<ul>
+<li><strong>eOffice</strong> – hệ thống quản lý văn bản và điều hành: con đường văn bản đi qua (vào sổ, chuyển, giao việc, trình, phát hành, lưu). Mỗi địa phương có thể dùng một sản phẩm khác nhau, tên nút khác nhau.</li>
+<li><strong>Chữ ký số</strong>: cách xác nhận “ai đã đồng ý với đúng nội dung này”. Người ký dùng <strong>khóa bí mật</strong> (trong USB token, SIM ký số hoặc dịch vụ ký số từ xa, mở bằng mã PIN) gắn với <strong>chứng thư số</strong> do tổ chức cung cấp dịch vụ chứng thực cấp. Ai cũng kiểm tra được bằng phần mềm.</li>
+</ul>
+<p>Ẩn dụ: eOffice là <strong>đường ống</strong> nối các phòng; chữ ký số là <strong>niêm phong có số seri</strong>. Ảnh chữ ký scan giống một tờ giấy in hình niêm phong: trông giống, nhưng ai cũng in được và bóc ra dán lại không ai biết.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Chữ ký ảnh (ảnh scan dán vào)</th>
+<th>Chữ ký số hợp lệ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Là gì</td>
+<td>Tệp ảnh chữ ký tay</td>
+<td>Dữ liệu mật mã gắn với văn bản và chứng thư số</td>
+</tr>
+<tr>
+<td>Ai tạo được</td>
+<td>Bất kỳ ai có tệp ảnh</td>
+<td>Chỉ người giữ khóa bí mật và mã PIN</td>
+</tr>
+<tr>
+<td>Sửa văn bản sau khi ký</td>
+<td>Không phát hiện được</td>
+<td>Công cụ kiểm tra báo không còn toàn vẹn</td>
+</tr>
+<tr>
+<td>Kiểm tra</td>
+<td>Nhìn bằng mắt</td>
+<td>Kiểm tra được người ký, thời điểm, toàn vẹn, hiệu lực chứng thư</td>
+</tr>
+<tr>
+<td>Hình chữ ký hiện trên trang</td>
+<td>Có</td>
+<td>Có thể có (chỉ là phần hiển thị), giá trị nằm ở dữ liệu ký</td>
+</tr>
+</tbody>
+</table>
+<p>Thuật ngữ hay nhầm:</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa</th>
+<th>Không phải là</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duyệt</td>
+<td>Người có thẩm quyền đồng ý nội dung</td>
+<td>Ký số (duyệt có thể diễn ra trước khi ký)</td>
+</tr>
+<tr>
+<td>Thẩm quyền ký</td>
+<td>Người được quy định hoặc được giao ký loại văn bản đó</td>
+<td>Người soạn văn bản</td>
+</tr>
+<tr>
+<td>Chứng thư số</td>
+<td>“Giấy tờ” điện tử gắn khóa với một người/tổ chức, có thời hạn</td>
+<td>Tài khoản đăng nhập eOffice</td>
+</tr>
+<tr>
+<td>Văn bản đến/đi</td>
+<td>Văn bản nhận vào/phát hành ra, có số trong sổ</td>
+<td>Tệp gửi qua tin nhắn</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ đúng: HT đọc dự thảo v2 trên eOffice, bấm <strong>Ký số</strong>, nhập mã PIN thiết bị của mình; văn thư cấp số và phát hành; PDF nhận được mở bảng chữ ký thấy tên HT, thời điểm, “tài liệu chưa bị sửa”.</p>
+<p>Phản ví dụ: PHT dán ảnh chữ ký HT; hoặc văn thư cầm USB ký số của HT “ký hộ” khi HT đi vắng.</p>
+<p>Căn cứ: NĐ 30/2020/NĐ-CP là văn bản về công tác văn thư. Quy định về giao dịch điện tử và chữ ký số: theo quy định hiện hành (cần kiểm tra văn bản). Với <strong>học bạ số</strong>, ký số theo Điều 9 TT 70/2026; nhà trường ban hành quy chế nội bộ phân quyền theo Điều 22 khoản 6. Ai ký, ký khi nào: đọc trực tiếp Điều 9, không suy ra từ bài này.</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát hình và trả lời: (a) ở bước nào người có thẩm quyền quyết định nội dung? (b) tệp nào chỉ có hình chữ ký? (c) bảng chữ ký cần cho thấy những gì?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="t04-fig1-t t04-fig1-d" xmlns="http://www.w3.org/2000/svg">
+<title id="t04-fig1-t">Mockup luồng văn bản trên eOffice và so sánh hai tệp PDF</title>
+<desc id="t04-fig1-d">Hàng trên là thanh luồng của eOffice giản lược với 5 nút đánh số: 1 Vào sổ văn bản đến, 2 Phân công, 3 Xử lý dự thảo, 4 Trình duyệt, 5 Ký số và phát hành. Hàng dưới bên trái là tệp A có hình chữ ký dán vào, bảng chữ ký ghi Không có chữ ký số. Bên phải là tệp B, số 6 chỉ bảng chữ ký: người ký Hiệu trưởng giả lập, thời điểm ký, tài liệu chưa bị sửa, chứng thư còn hiệu lực. Góc dưới ghi văn bản giả dùng tập huấn.</desc>
+<style>.p{fill:#eef3f8;stroke:#1f3a5f}.c{fill:#fff;stroke:#1f3a5f}.w{fill:#fdecea;stroke:#a33;stroke-width:2}.d{fill:#e6f4f1;stroke:#0f766e;stroke-width:2}.t{font:12px system-ui,sans-serif;fill:#10233f}.b{font:600 12px system-ui,sans-serif;fill:#10233f}.n{font:700 12px system-ui,sans-serif;fill:#fff}.o{fill:#b45309}.a{stroke:#334;stroke-width:2;marker-end:url(#t04-arr)}</style>
+<defs><marker id="t04-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334"/></marker></defs>
+<rect x="5" y="5" width="710" height="290" rx="8" class="p"/>
+<text x="15" y="26" class="b">eOffice (giản lược) · Văn bản đến số 045 · 15/GIẢ-TH</text>
+<rect x="15" y="40" width="120" height="44" rx="6" class="c"/><text x="25" y="60" class="b">Vào sổ</text><text x="25" y="76" class="t">Văn thư</text>
+<rect x="157" y="40" width="120" height="44" rx="6" class="c"/><text x="167" y="60" class="b">Phân công</text><text x="167" y="76" class="t">HT · hạn 15/3</text>
+<rect x="299" y="40" width="120" height="44" rx="6" class="c"/><text x="309" y="60" class="b">Xử lý dự thảo</text><text x="309" y="76" class="t">PHT · v1 → v2</text>
+<rect x="441" y="40" width="120" height="44" rx="6" class="c"/><text x="451" y="60" class="b">Trình duyệt</text><text x="451" y="76" class="t">HT duyệt/trả lại</text>
+<rect x="583" y="40" width="122" height="44" rx="6" class="d"/><text x="593" y="60" class="b">Ký số, phát hành</text><text x="593" y="76" class="t">đúng thẩm quyền</text>
+<line x1="135" y1="62" x2="155" y2="62" class="a"/><line x1="277" y1="62" x2="297" y2="62" class="a"/><line x1="419" y1="62" x2="439" y2="62" class="a"/><line x1="561" y1="62" x2="581" y2="62" class="a"/>
+<circle cx="130" cy="44" r="10" class="o"/><text x="126" y="48" class="n">1</text>
+<circle cx="272" cy="44" r="10" class="o"/><text x="268" y="48" class="n">2</text>
+<circle cx="414" cy="44" r="10" class="o"/><text x="410" y="48" class="n">3</text>
+<circle cx="556" cy="44" r="10" class="o"/><text x="552" y="48" class="n">4</text>
+<circle cx="700" cy="44" r="10" class="o"/><text x="696" y="48" class="n">5</text>
+<rect x="15" y="104" width="335" height="160" rx="6" class="w"/>
+<text x="27" y="126" class="b">Tệp A – có hình chữ ký dán vào</text>
+<text x="27" y="150" class="t">HIỆU TRƯỞNG</text>
+<path d="M30 175 q20 -20 40 0 t40 0 t40 -5" fill="none" stroke="#10233f" stroke-width="2"/>
+<text x="27" y="206" class="b">Bảng chữ ký: Không có chữ ký số</text>
+<text x="27" y="226" class="t">Ai cũng chép được ảnh; sửa nội dung không ai biết</text>
+<text x="27" y="246" class="t">→ không dùng làm văn bản đã ký</text>
+<rect x="370" y="104" width="335" height="160" rx="6" class="d"/>
+<text x="382" y="126" class="b">Tệp B – có chữ ký số</text>
+<circle cx="690" cy="122" r="10" class="o"/><text x="686" y="126" class="n">6</text>
+<text x="382" y="150" class="t">Bảng chữ ký:</text>
+<text x="382" y="170" class="t">✓ Người ký: Hiệu trưởng (giả lập)</text>
+<text x="382" y="190" class="t">✓ Thời điểm ký: 17/03/2027 09:12</text>
+<text x="382" y="210" class="t">✓ Tài liệu chưa bị sửa sau khi ký</text>
+<text x="382" y="230" class="t">✓ Chứng thư còn hiệu lực khi ký</text>
+<text x="382" y="250" class="t">Hình chữ ký chỉ là phần hiển thị</text>
+<text x="15" y="284" class="b">VĂN BẢN GIẢ – DÙNG TẬP HUẤN · khung đỏ = không đạt, khung xanh = kiểm tra được</text>
+</svg>
+<figcaption>Hình 1. Luồng 5 nút trên eOffice và hai tệp PDF so sánh chữ ký, đánh số theo bước ở mục 5 (mockup minh họa, không phải ảnh chụp màn hình; văn bản và người ký giả lập).</figcaption>
+</figure>
+<p>Đáp án: (a) bước 4, trình duyệt; (b) tệp A; (c) người ký, thời điểm, toàn vẹn, hiệu lực chứng thư.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí</th>
+<th>Khả năng truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: eOffice + ký số được cấp</td>
+<td>Đi đủ 7 bước trên hệ thống</td>
+<td>Do địa phương/cơ quan cấp; chứng thư số theo gói của nhà cung cấp, kiểm tra trang chính thức</td>
+<td>Trình duyệt, ứng dụng di động (tùy sản phẩm)</td>
+<td>Phụ thuộc mạng và tài khoản được cấp</td>
+<td><strong>Mặc định</strong> cho văn bản thật</td>
+</tr>
+<tr>
+<td>Bản in + sổ văn thư</td>
+<td>Luồng giấy, chữ ký tay, đóng dấu</td>
+<td>Thấp</td>
+<td>Không cần mạng</td>
+<td>Chậm, khó tìm lại</td>
+<td>Khi hệ thống gặp sự cố, theo quy định hiện hành</td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Gợi ý dàn ý dự thảo từ yêu cầu của văn bản đến (không dán văn bản có dữ liệu cá nhân)</td>
+<td>Miễn phí/trả phí tùy dịch vụ</td>
+<td>Cần mạng</td>
+<td>Có thể bịa số hiệu, căn cứ</td>
+<td>Chỉ để có bản nháp lời văn; người soạn kiểm từng số</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Sắp tệp, đối chiếu số liệu với bảng</td>
+<td>Môi trường được phép</td>
+<td>Do quản trị viên cấp</td>
+<td><strong>Không được</strong> trình, ký, phát hành thay người</td>
+<td>Chỉ với tệp giả hoặc tệp đã được phép</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có khác (học bạ số, phần mềm quản lý trường)</td>
+<td>Ký số trong chức năng chuyên biệt</td>
+<td>Theo hợp đồng</td>
+<td>Theo phân quyền</td>
+<td>Quy trình riêng từng hệ thống</td>
+<td>Học bạ số: theo Điều 9 TT 70/2026 và quy chế nội bộ</td>
+</tr>
+</tbody>
+</table>
+<p>Khác biệt giữa hai “sản phẩm” trong nhóm: eOffice quản <strong>đường đi và trạng thái</strong> của văn bản; chữ ký số quản <strong>ai đồng ý với nội dung nào</strong>. Có eOffice mà dán ảnh chữ ký thì luồng vẫn sai; có chữ ký số mà gửi qua tin nhắn thì không có sổ, không có hồ sơ. Các hình thức ký số (USB token, SIM, ký số từ xa) khác nhau ở thiết bị giữ khóa; thao tác cụ thể theo hướng dẫn của nhà cung cấp.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Lớp 2 – Thao tác.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Thông tin công cụ</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hệ điều hành, trình duyệt</td>
+<td>USB token thường dùng trên Windows 10/11; hỗ trợ macOS và di động tùy nhà cung cấp (kiểm tra trang chính thức); trình duyệt theo yêu cầu của eOffice địa phương. Có thể cần cài phần mềm ký (plugin) do nhà cung cấp phát hành</td>
+</tr>
+<tr>
+<td>Tài khoản cần có</td>
+<td>Tài khoản eOffice do địa phương cấp; chứng thư số cá nhân (người có thẩm quyền ký) và của cơ quan (văn thư) theo quy chế</td>
+</tr>
+<tr>
+<td>Miễn phí/trả phí</td>
+<td>Kiểm tra trang chính thức của nhà cung cấp chứng thư và đơn vị quản lý hệ thống</td>
+</tr>
+<tr>
+<td>Ngày kiểm</td>
+<td>Ngày kiểm: chưa kiểm trên tài khoản thật (biên soạn 16/12/2026)</td>
+</tr>
+</tbody>
+</table>
+<p>Mỗi địa phương dùng sản phẩm eOffice khác nhau; tên nút dưới đây là tên chức năng phổ biến. Chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng. Khi tập, dùng tài khoản thử hoặc bản in <code>tpl-t04-ho-so-van-ban-gia</code>.</p>
+<p><strong>Bước 1. Tiếp nhận, vào sổ (①).</strong> Văn thư mở <strong>Văn bản đến</strong> → văn bản 15/GIẢ-TH → kiểm tra nơi gửi, số, ngày, trích yếu → <strong>Vào sổ</strong> (số đến 045) → <strong>Chuyển</strong> cho HT.</p>
+<ul>
+<li>Kết quả: văn bản có số đến, trạng thái “chờ phân công”.</li>
+<li>Lỗi thường gặp: vào sổ trùng do văn bản đến cả qua hệ thống và thư điện tử. Cách sửa: tra số, ngày, nơi gửi trước khi vào sổ; nếu trùng, ghi chú “bản trùng”.</li>
+</ul>
+<p><strong>Bước 2. Phân công (②).</strong> HT mở văn bản → <strong>Chuyển xử lý</strong> / <strong>Bút phê</strong>: ghi “Giao PHT chủ trì, tổ C phối hợp, trình trước 15/3”.</p>
+<ul>
+<li>Kết quả: PHT thấy văn bản trong mục “cần xử lý” với hạn.</li>
+<li>Lỗi thường gặp: giao “các bộ phận liên quan”. Cách sửa: một người chủ trì (A), người phối hợp ghi rõ; tập trước bằng <strong>Lab L02</strong> (mỗi nhiệm vụ đúng một A).</li>
+</ul>
+<p><strong>Bước 3. Xử lý, soạn dự thảo (③).</strong> PHT lấy số liệu sạch từ bài T02 (66/80 buổi, 8 dòng hợp lệ, 3 chưa đủ dữ liệu), soạn dự thảo v1 theo mục C của tài nguyên, <strong>Đính kèm dự thảo</strong> vào văn bản.</p>
+<ul>
+<li>Lỗi thường gặp: dùng số liệu chưa làm sạch, hoặc đặt tên tệp “baocao_final_final”. Cách sửa: tên theo quy tắc T01 (<code>2027-03-15_BaoCao_CLB_v1</code>).</li>
+</ul>
+<p><strong>Bước 4. Trình duyệt (④).</strong> PHT bấm <strong>Trình ký</strong> / <strong>Trình duyệt</strong> cho HT. HT đọc, nếu cần sửa thì <strong>Trả lại</strong> kèm ý kiến (“ghi rõ 3 trường hợp đang xác minh”). PHT sửa thành v2, trình lại.</p>
+<ul>
+<li>Kết quả: lịch sử có v1 (trả lại, lý do) và v2.</li>
+<li>Lỗi thường gặp: sửa thẳng lên v1, mất bản cũ. Cách sửa: luôn tải lên phiên bản mới.</li>
+</ul>
+<p><strong>Bước 5. Ký số đúng thẩm quyền, phát hành (⑤).</strong> Với văn bản thật: HT (hoặc người được giao ký theo quy chế, ký đúng thể thức theo quy định hiện hành về văn thư) bấm <strong>Ký số</strong>, cắm thiết bị hoặc xác nhận trên ứng dụng ký từ xa, nhập mã PIN của chính mình. Văn thư <strong>Cấp số</strong> văn bản đi, thực hiện bước ký số của cơ quan nếu quy trình yêu cầu, <strong>Phát hành</strong>.</p>
+<ul>
+<li>Khi tập với văn bản giả: <strong>không ký số</strong>; dán nhãn “ĐÃ DUYỆT (mô phỏng) – không phải chữ ký số”, ghi vai trò người duyệt và ngày.</li>
+<li>Lỗi thường gặp: báo lỗi không nhận thiết bị. Cách sửa: kiểm tra phần mềm ký/plugin của nhà cung cấp đã cài và đang chạy; không mượn thiết bị người khác.</li>
+</ul>
+<p><strong>Bước 6. Kiểm tra chữ ký số trên PDF (⑥).</strong> Mở tệp bằng trình đọc PDF hỗ trợ chữ ký số hoặc công cụ kiểm tra chữ ký số chính thức (kiểm tra trang chính thức của cơ quan/nhà cung cấp) → mở <strong>Bảng chữ ký</strong> (Signature panel). Đọc 4 điểm: người ký, thời điểm, tài liệu chưa bị sửa, chứng thư còn hiệu lực.</p>
+<ul>
+<li>Lỗi thường gặp: trình đọc báo “không xác định được hiệu lực” vì máy chưa tin cậy chứng thư gốc. Cách sửa: chưa kết luận là giả; kiểm tra lại bằng công cụ chính thức, hỏi văn thư.</li>
+</ul>
+<p><strong>Bước 7. Lập hồ sơ công việc.</strong> <strong>Hồ sơ</strong> → tạo hồ sơ “Báo cáo CLB HK I” → thêm văn bản đến, dự thảo v1, v2, văn bản đi đã phát hành, phiếu xử lý.</p>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p><strong>Lớp 3 – Tạo sản phẩm: hồ sơ giả đã duyệt.</strong></p>
+<p>Đầu vào: tài nguyên <code>tpl-t04-ho-so-van-ban-gia</code> (văn bản đến giả, phiếu luồng 7 bước, dự thảo v1, checklist chữ ký số); số liệu từ <code>ds-t02-cau-lac-bo</code>.</p>
+<p>Làm theo nhóm 4 người, mỗi người một vai: văn thư, HT, PHT, TT tổ C.</p>
+<ol>
+<li>Mở <strong>Lab L02</strong>, gán R/A cho 5 nhiệm vụ: tiếp nhận, phân công, soạn dự thảo, duyệt, phát hành. Sửa đến khi mỗi nhiệm vụ có đúng một A.</li>
+<li>Văn thư điền số đến, chuyển phiếu cho HT. HT ghi ý kiến phân công và hạn.</li>
+<li>PHT và TT tổ C điền số liệu vào dự thảo v1. HT trả lại với một yêu cầu sửa; PHT làm v2, ghi lý do.</li>
+<li>HT dán nhãn “ĐÃ DUYỆT (mô phỏng)”. Văn thư ghi số đi giả, đánh dấu phiếu.</li>
+<li>Cả nhóm dùng checklist mục D kiểm tra hai tệp PDF giảng viên chuẩn bị (một tệp có ảnh chữ ký, một tệp có chữ ký số hợp lệ của văn bản công khai). Ghi kết quả 4 điểm.</li>
+<li>Gom thành hồ sơ: văn bản đến, phiếu, v1, v2, bản duyệt mô phỏng, kết quả kiểm tra.</li>
+</ol>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra đúng: “Hồ sơ Báo cáo CLB HK I (giả lập): văn bản đến số 045, phân công PHT chủ trì hạn 15/3; dự thảo v1 trả lại ngày 16/3 vì thiếu ghi chú 3 trường hợp xác minh; v2 duyệt mô phỏng ngày 17/3; số liệu 66/80 buổi (82,5%) trên 8 dòng hợp lệ. Tệp A: chỉ có hình chữ ký, không đạt. Tệp B: đủ 4 điểm kiểm tra.”</p>
+<p>Checklist:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Có số đến và ngày vào sổ.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Phân công có một người chủ trì và hạn.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Có cả v1 và v2, lý do trả lại được ghi.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có ảnh chữ ký scan ở bất kỳ phiên bản nào.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Nhãn duyệt ghi rõ “mô phỏng – không phải chữ ký số”.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Kết quả kiểm tra tệp B ghi đủ 4 điểm.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có dữ liệu cá nhân học sinh trong văn bản.</li>
+</ul>
+<p>Ca kiểm thử:</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tệp PDF chỉ có ảnh chữ ký</td>
+<td>Bảng chữ ký: không có chữ ký số → không đạt</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tệp có chữ ký số, mở bằng trình sửa PDF, sửa một chữ, lưu lại</td>
+<td>Kiểm tra lại báo tài liệu đã bị thay đổi sau khi ký</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Phân công ghi “các bộ phận liên quan”</td>
+<td>Trả lại, yêu cầu một người chủ trì</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Người ký trong chứng thư khác người ghi ở phần ký</td>
+<td>Không dùng, báo văn thư</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Trình đọc báo “không xác định được”</td>
+<td>Chưa kết luận giả; kiểm tra bằng công cụ chính thức</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Văn thư được nhờ cầm thiết bị ký của HT</td>
+<td>Từ chối; theo quy chế giao ký</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai nhanh: nếu tệp PDF không có bảng chữ ký hoặc bảng trống mà vẫn “trông như đã ký”, đó là chữ ký ảnh.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: HT đi công tác đúng ngày hạn. Không “ký hộ”; người được giao ký theo quy chế nội bộ ký đúng thẩm quyền, hoặc HT ký từ xa nếu hình thức ký số của mình cho phép.</p>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Văn bản thường gặp: kế hoạch bán trú, thông báo thu chi theo quy định. Hồ sơ có thông tin sức khỏe trẻ không đính kèm vào văn bản phát hành rộng; chỉ gửi số liệu tổng hợp.</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>Ngoài văn bản hành chính, chú ý học bạ số: ký số theo Điều 9 TT 70/2026, phân quyền theo quy chế nội bộ (Điều 22 khoản 6). Đánh giá học sinh theo TT 27/2020 đã được TT 89/2026 sửa đổi; bài này không hướng dẫn nội dung đánh giá.</p>
+<h3 id="thcs">THCS</h3>
+<p>Báo cáo số liệu cho cấp trên đi qua eOffice; số liệu lấy từ bảng đã làm sạch (T02) và ghi mẫu số. Học bạ số: như Tiểu học, đối chiếu Điều 9 TT 70/2026.</p>
+<h3 id="thpt">THPT</h3>
+<p>Văn bản liên quan thi, tuyển sinh có hạn chặt: đặt hạn nội bộ sớm hơn hạn cấp trên ít nhất 2 ngày làm việc. Học bạ số: đối chiếu Điều 9 TT 70/2026.</p>
+<p><strong>Phương án ngoại tuyến và bản in:</strong> khi eOffice hoặc mạng gặp sự cố, xử lý theo phương án dự phòng trong quy chế của trường và quy định hiện hành về văn thư; ghi lại để cập nhật lên hệ thống khi khôi phục. Tập huấn không cần mạng: in <code>tpl-t04-ho-so-van-ban-gia</code>, đóng vai theo nhóm, dùng nhãn duyệt mô phỏng.</p>
+<p><strong>Cảnh báo pháp lý:</strong> NĐ 30/2020/NĐ-CP là văn bản về công tác văn thư; bài không trích điều cụ thể của nghị định này. Giá trị pháp lý của chữ ký số theo quy định hiện hành về giao dịch điện tử và chữ ký số (cần kiểm tra văn bản). Học bạ số ký số theo Điều 9 TT 70/2026; sai sót trên học bạ số sửa theo Điều 22 khoản 8 TT 70/2026, phân quyền theo quy chế nội bộ (Điều 22 khoản 6). Hồ sơ quản lý dùng dạng điện tử là chủ yếu (TT 15/2026, Điều 21 khoản 4). Các trích dẫn này chưa qua người duyệt pháp lý của khóa.</p>
+<p><strong>Chỉ số hiệu quả</strong> (đo theo trường, không xếp hạng cá nhân): số văn bản đến xử lý quá hạn mỗi tháng (baseline: tháng trước khi áp dụng); số văn bản bị trả lại vì sai thể thức; thời gian từ vào sổ đến phát hành; số văn bản còn chuyển qua tin nhắn thay cho hệ thống.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho HT hoặc văn thư hướng dẫn tổ văn phòng và PHT:</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Kể tình huống ảnh chữ ký scan, chiếu Hình 1</td>
+<td>“Tệp A sai ở đâu?”</td>
+</tr>
+<tr>
+<td>5–15</td>
+<td>Đóng vai 4 người với bản in: bước 1–2</td>
+<td>“Ai là người chủ trì? Hạn nào?”</td>
+</tr>
+<tr>
+<td>15–25</td>
+<td>Bước 3–4: soạn v1, trả lại, sửa v2</td>
+<td>“Vì sao phải giữ v1?”</td>
+</tr>
+<tr>
+<td>25–35</td>
+<td>Kiểm tra hai PDF bằng checklist mục D</td>
+<td>“Bốn điểm cần đọc trên bảng chữ ký là gì?”</td>
+</tr>
+<tr>
+<td>35–42</td>
+<td>Thảo luận ca 5, ca 6 của mục 7</td>
+<td>“Báo ‘không xác định được’ có phải giả không?”</td>
+</tr>
+<tr>
+<td>42–45</td>
+<td>Chốt quy chế giao ký của trường, người dự phòng</td>
+<td>“Khi HT vắng, ai ký?”</td>
+</tr>
+</tbody>
+</table>
+<p>Hoạt động đồng đẳng: các nhóm đổi hồ sơ, chấm bằng checklist mục 7. Hỗ trợ 1:1: với người lần đầu dùng chữ ký số, ngồi cạnh khi họ ký văn bản thật đầu tiên trên hệ thống; người hướng dẫn không cầm thiết bị và không nhìn mã PIN.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 3 tiêu chí (0–3) và trả lời 3 câu hỏi có phản hồi. Minh chứng nộp vào <strong>P3</strong>: hồ sơ giả đã duyệt (phiếu luồng, v1, v2, nhãn duyệt mô phỏng), kết quả kiểm tra hai PDF, ma trận R/A từ Lab L02.</p>
+<p>Hành động tiếp theo: rà quy chế nội bộ về giao ký và quản lý thiết bị ký số của trường; trong 30 ngày đếm số văn bản còn đi qua tin nhắn và đưa về hệ thống.</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t04-eoffice-chu-ky-so--mn/" data-level="MN"><span class="badge">Mầm non</span><strong style="display:block;margin:.35rem 0">Phiếu luồng 7 bước + sổ đăng ký + phân công ký + nhật ký kiểm tra chữ ký số (P3)</strong><span class="hint">Trường Mầm non Sơn Ca, xã Minh Họa (hư cấu), 11 nhóm lớp, 318 trẻ, 29 giáo viên và nhân viên</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t04-eoffice-chu-ky-so--th/" data-level="TH"><span class="badge">Tiểu học</span><strong style="display:block;margin:.35rem 0">Kế hoạch ký số học bạ số + bảng luồng 7 bước + phân công ký + nhật ký kiểm tra chữ ký số (P3)</strong><span class="hint">Trường Tiểu học Hòa Bình, xã Minh Họa (hư cấu), 17 lớp, 586 học sinh, 26 giáo viên</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t04-eoffice-chu-ky-so--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Phiếu luồng 7 bước + sổ đăng ký + phân công ký + nhật ký kiểm tra chữ ký số + quy định phát hành hạn chế (P3)</strong><span class="hint">Trường THCS Bình Minh, xã Minh Họa (hư cấu), 22 lớp, 870 học sinh, 48 giáo viên, 5 tổ chuyên môn (tổ A–E)</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t04-eoffice-chu-ky-so--thpt/" data-level="THPT"><span class="badge">THPT</span><strong style="display:block;margin:.35rem 0">Quy trình 7 bước cấp giấy xác nhận + sổ đăng ký + giao ký thay + nhật ký kiểm tra chữ ký số + quy định dữ liệu (P3)</strong><span class="hint">Trường THPT Ngọc Lan, phường Minh Họa (hư cấu), 30 lớp, 1.280 học sinh, 72 giáo viên</span><br><span class="hint">Làm không dùng AI</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="2"><legend>Câu 1. Dự thảo báo cáo có hình chữ ký của Hiệu trưởng được dán vào từ ảnh scan, xuất PDF rồi gửi đi. Văn bản này đã được ký số chưa?</legend><label class="opt"><input type="radio" name="q-tool-t04-eoffice-chu-ky-so-0" value="0"> <span>Rồi, vì có hình chữ ký và con dấu</span></label><label class="opt"><input type="radio" name="q-tool-t04-eoffice-chu-ky-so-0" value="1"> <span>Rồi, nếu ảnh có độ phân giải cao</span></label><label class="opt"><input type="radio" name="q-tool-t04-eoffice-chu-ky-so-0" value="2"> <span>Chưa; hình ảnh không phải chữ ký số, không kiểm tra được người ký và toàn vẹn</span></label><div class="feedback" aria-live="polite" hidden></div><template>Chữ ký số là dữ liệu mật mã gắn với chứng thư số, tạo bằng khóa bí mật của người ký. Ảnh chữ ký ai cũng chép được và văn bản sửa sau đó không ai biết.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Mở PDF nhận được, bảng chữ ký báo &quot;tài liệu đã bị thay đổi sau khi ký&quot;. Nên làm gì?</legend><label class="opt"><input type="radio" name="q-tool-t04-eoffice-chu-ky-so-1" value="0"> <span>Vẫn dùng vì tên người ký đúng</span></label><label class="opt"><input type="radio" name="q-tool-t04-eoffice-chu-ky-so-1" value="1"> <span>Không dùng bản này làm căn cứ, báo văn thư và đề nghị nơi gửi cung cấp lại</span></label><label class="opt"><input type="radio" name="q-tool-t04-eoffice-chu-ky-so-1" value="2"> <span>Tự sửa lại nội dung cho khớp</span></label><div class="feedback" aria-live="polite" hidden></div><template>Báo toàn vẹn bị phá nghĩa là nội dung hiện tại không còn là nội dung đã ký. Văn thư xác minh với nơi gửi.</template></fieldset><fieldset data-answer="0"><legend>Câu 3. PHT muốn nhờ văn thư cầm USB ký số của mình để &quot;ký hộ&quot; khi đi công tác. Đúng hay sai?</legend><label class="opt"><input type="radio" name="q-tool-t04-eoffice-chu-ky-so-2" value="0"> <span>Sai; khóa ký và mã PIN do người được cấp giữ riêng; khi vắng, giao người có thẩm quyền khác ký theo quy chế</span></label><label class="opt"><input type="radio" name="q-tool-t04-eoffice-chu-ky-so-2" value="1"> <span>Đúng, nếu PHT nhắn tin đồng ý</span></label><label class="opt"><input type="radio" name="q-tool-t04-eoffice-chu-ky-so-2" value="2"> <span>Đúng với văn bản không quan trọng</span></label><div class="feedback" aria-live="polite" hidden></div><template>Chữ ký số gắn với một người. Đưa thiết bị và mã PIN cho người khác là người khác ký dưới tên mình.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Luồng xử lý</th><td><label class="opt"><input type="radio" name="r-tool-t04-eoffice-chu-ky-so-0" value="0" data-ri="0"> <span>Không theo luồng, chuyển văn bản qua tin nhắn</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t04-eoffice-chu-ky-so-0" value="1" data-ri="0"> <span>Có vài bước nhưng thiếu vào sổ hoặc thiếu phân công có hạn</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t04-eoffice-chu-ky-so-0" value="2" data-ri="0"> <span>Đủ 7 bước, mỗi bước có người làm, thẩm quyền, hạn</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t04-eoffice-chu-ky-so-0" value="3" data-ri="0"> <span>Như mức 2, có xử lý trường hợp trả lại và lịch sử phiên bản v1 → v2</span></label></td></tr><tr><th scope="row">Chữ ký</th><td><label class="opt"><input type="radio" name="r-tool-t04-eoffice-chu-ky-so-1" value="0" data-ri="1"> <span>Dán ảnh chữ ký và coi là đã ký</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t04-eoffice-chu-ky-so-1" value="1" data-ri="1"> <span>Biết chữ ký ảnh không thay chữ ký số nhưng không kiểm tra được</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t04-eoffice-chu-ky-so-1" value="2" data-ri="1"> <span>Kiểm tra được người ký, thời điểm, toàn vẹn, hiệu lực chứng thư trên PDF mẫu</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t04-eoffice-chu-ky-so-1" value="3" data-ri="1"> <span>Như mức 2, xử lý đúng trường hợp &quot;không xác định được&quot; và báo văn thư</span></label></td></tr><tr><th scope="row">Thẩm quyền và an toàn</th><td><label class="opt"><input type="radio" name="r-tool-t04-eoffice-chu-ky-so-2" value="0" data-ri="2"> <span>Người không có thẩm quyền ký hoặc dùng chung thiết bị ký, mã PIN</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t04-eoffice-chu-ky-so-2" value="1" data-ri="2"> <span>Đúng người ký nhưng không có quy chế giao ký thay</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t04-eoffice-chu-ky-so-2" value="2" data-ri="2"> <span>Đúng thẩm quyền, khóa ký do người được cấp giữ riêng</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t04-eoffice-chu-ky-so-2" value="3" data-ri="2"> <span>Như mức 2, quy chế nội bộ ghi rõ ai ký loại văn bản nào, có người dự phòng</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-tool-t04-eoffice-chu-ky-so">Ghi chú riêng cho bài này</label><textarea id="notes-tool-t04-eoffice-chu-ky-so" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#nd30-2020"><strong>30/2020/NĐ-CP</strong></a> – Về công tác văn thư<br><span class="badge">Cần kiểm tra hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Cần kiểm tra tình trạng hiệu lực và văn bản sửa đổi trước khi trích dẫn.</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt70-2026"><strong>70/2026/TT-BGDĐT</strong></a> – Quy định về học bạ số · <em>Điều 9 – ký số học bạ số; Điều 22 khoản 6 – quy chế nội bộ phân quyền</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt15-2026"><strong>15/2026/TT-BGDĐT</strong></a> – Ban hành Điều lệ trường tiểu học, trường trung học cơ sở, trường trung học phổ thông và trường phổ thông có nhiều cấp học · <em>Điều 21 khoản 4 – hồ sơ quản lý dùng dạng điện tử là chủ yếu</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

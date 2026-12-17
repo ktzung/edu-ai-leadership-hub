@@ -1,0 +1,466 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="HS lớp 11 viết được vòng lặp sắp xếp nhưng không đếm đúng số phép so sánh, sắp một cột làm lệch dữ liệu và vẽ biểu đồ cột có trục không bắt đầu từ 0. Kit dùng dãy 6 số lượt mượn sách giả lập, thẻ số, mã Python ngắn và phiếu in để HS vết từng lượt, kiểm bằng ca biên và đọc biểu đồ trung thực."><title>Sắp xếp nổi bọt và biểu đồ cột – đếm phép so sánh, sắp đúng cả dòng, vẽ trục từ 0 · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><span aria-current="page">Sắp xếp nổi bọt và biểu đồ cột – đếm phép so sánh, sắp đúng cả dòng, vẽ trục từ 0</span></li></ol></nav><article class="lesson" data-lesson-id="kit-k44-co-ban"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">THPT</span><span class="badge muted">Cơ bản</span><span class="badge muted">45 phút</span><span class="badge muted">K44</span></p><h1>Sắp xếp nổi bọt và biểu đồ cột – đếm phép so sánh, sắp đúng cả dòng, vẽ trục từ 0</h1><p class="lead">HS lớp 11 viết được vòng lặp sắp xếp nhưng không đếm đúng số phép so sánh, sắp một cột làm lệch dữ liệu và vẽ biểu đồ cột có trục không bắt đầu từ 0. Kit dùng dãy 6 số lượt mượn sách giả lập, thẻ số, mã Python ngắn và phiếu in để HS vết từng lượt, kiểm bằng ca biên và đọc biểu đồ trung thực.</p><dl class="kv"><dt>Dành cho</dt><dd>Giáo viên, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b6/">Buổi 6: AI sư phạm, khảo thí, dashboard và AI Skills</a></dd><dt>Cần có trước</dt><dd>HS biết vòng lặp for, câu lệnh if, danh sách trong Python; GV có phòng máy chạy Python hoặc dùng thẻ số và phiếu in khi không có máy</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>HS vết đúng trạng thái dãy sau mỗi lượt nổi bọt trên dãy 6 số và đếm đúng 14 phép so sánh, 8 lần đổi chỗ</li><li>HS dự đoán và kiểm bằng mã số phép so sánh của ca dãy đã sắp xếp, dãy ngược và dãy có giá trị bằng nhau</li><li>HS vẽ biểu đồ cột đã sắp xếp, trục bắt đầu từ 0, và chỉ ra lỗi ở biểu đồ sắp một cột hoặc trục bắt đầu từ 5</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L13/">L13 Teaching Lab</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-k44-cb">p-k44-cb</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Thư viện <strong>Trường Minh Họa</strong> (trường giả lập) muốn một biểu đồ “CLB nào mượn sách nhiều nhất tháng 10”. Dữ liệu giả lập: CLB A 42 lượt, B 17, C 35, D 8, E 51, F 23. GV B giao lớp 11A hai việc: viết hàm sắp xếp nổi bọt có đếm bước, rồi vẽ biểu đồ cột.</p>
+<p>Kết quả lần nộp đầu (dữ liệu giả lập, 38 HS):</p>
+<table>
+<thead>
+<tr>
+<th>Lỗi</th>
+<th style="text-align: right">Số HS</th>
+<th>Hậu quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ghi “15 phép so sánh” cho mọi dãy</td>
+<td style="text-align: right">17</td>
+<td>Không thấy tác dụng của dừng sớm</td>
+</tr>
+<tr>
+<td>Đếm số đổi chỗ thay cho số so sánh</td>
+<td style="text-align: right">8</td>
+<td>Nhầm hai đại lượng</td>
+</tr>
+<tr>
+<td>Sắp riêng cột số trong bảng tính</td>
+<td style="text-align: right">6</td>
+<td>CLB F hiện 51 lượt, sai sự thật</td>
+</tr>
+<tr>
+<td>Trục tung bắt đầu từ 5</td>
+<td style="text-align: right">9</td>
+<td>CLB D trông như không mượn gì</td>
+</tr>
+<tr>
+<td>Không thử dãy rỗng, dãy đã sắp</td>
+<td style="text-align: right">30</td>
+<td>Không biết mã có chạy đúng ca biên</td>
+</tr>
+</tbody>
+</table>
+<p>Biểu đồ sai được dán lên bảng tin sẽ khiến CLB D bị nhắc nhở oan. Nếu GV chỉ cho chép mã mẫu, HS chạy ra đúng dãy cuối nhưng không hiểu thuật toán đi qua những trạng thái nào và không biết kiểm.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Sắp xếp nổi bọt</strong>: duyệt dãy từ trái sang phải, so sánh từng cặp kề nhau, nếu số trước lớn hơn số sau thì đổi chỗ. Sau mỗi <strong>lượt</strong>, số lớn nhất còn lại “nổi” về cuối và đứng cố định. Nếu một lượt không đổi chỗ lần nào thì dãy đã sắp xong, dừng sớm. <strong>Phép so sánh</strong> là một lần xét cặp <code>a[j] &gt; a[j+1]</code>; <strong>đổi chỗ</strong> chỉ xảy ra khi phép so sánh đúng.</p>
+<p>Ẩn dụ: xếp hàng theo chiều cao, mỗi lần chỉ được đổi chỗ hai bạn đứng cạnh nhau. Bạn cao nhất sẽ dần dồn về cuối hàng.</p>
+<p>Ví dụ đúng với dãy 42, 17, 35, 8, 51, 23: lượt 1 so sánh 5 cặp, đổi 4 lần; lượt 2 so sánh 4, đổi 2; lượt 3 so sánh 3, đổi 2; lượt 4 so sánh 2, không đổi, dừng. Tổng 14 so sánh, 8 đổi chỗ. Số đổi chỗ đúng bằng số cặp đứng sai thứ tự ban đầu (8 cặp), dùng để tự kiểm.</p>
+<p>Phản ví dụ 1: viết <code>if a[j] &gt;= a[j+1]</code>. Với dãy 3, 3, 1, hai số 3 bị đổi chỗ thừa; dãy vẫn tăng dần nhưng mất tính ổn định (hai bản ghi bằng nhau đổi thứ tự), và sai lệch số đổi chỗ khi đếm. Phản ví dụ 2: trong bảng tính, chọn riêng cột “Lượt” rồi sắp xếp. Cột tên CLB đứng yên nên dòng CLB F nhận số 51 của CLB E. Dữ liệu một dòng phải đi cùng nhau.</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa trong bài</th>
+<th>Dễ nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lượt</td>
+<td>Một lần duyệt từ đầu đến phần chưa cố định</td>
+<td>Một phép so sánh</td>
+</tr>
+<tr>
+<td>Phép so sánh</td>
+<td>Một lần xét cặp kề nhau</td>
+<td>Một lần đổi chỗ</td>
+</tr>
+<tr>
+<td>Ca biên</td>
+<td>Dãy rỗng, 1 phần tử, đã sắp, ngược, có số bằng nhau</td>
+<td>Dãy “khó” bất kỳ</td>
+</tr>
+<tr>
+<td>Trục từ 0</td>
+<td>Chiều cao cột tỉ lệ với giá trị</td>
+<td>Trục “cho đẹp”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Yêu cầu cần đạt</strong> bài hướng tới: HS mô tả và cài đặt được một thuật toán sắp xếp đơn giản, đánh giá được số bước trên ví dụ, biết kiểm thử chương trình, trình bày được dữ liệu bằng biểu đồ phù hợp (cách diễn đạt của nhóm biên soạn). GV đối chiếu nguyên văn yêu cầu cần đạt môn Tin học lớp 11 (định hướng tương ứng) trong Chương trình GDPT 2018 (TT 32/2018/TT-BGDĐT, sửa đổi bởi TT 17/2025/TT-BGDĐT); bài không gán mã yêu cầu cần đạt.</p>
+<table>
+<thead>
+<tr>
+<th>Bước 4C</th>
+<th>Nội dung</th>
+<th>Minh chứng HS hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context – Bối cảnh</td>
+<td>Thư viện cần biểu đồ 6 CLB, dữ liệu chưa sắp</td>
+<td>Nêu được vì sao cần sắp trước khi vẽ</td>
+</tr>
+<tr>
+<td>Challenge – Thử thách</td>
+<td>“Bao nhiêu phép so sánh? Dãy đã sắp thì sao?”</td>
+<td>Dự đoán ghi trên bảng con</td>
+</tr>
+<tr>
+<td>Concept – Khái niệm</td>
+<td>Lượt, so sánh, đổi chỗ, dừng sớm, ca biên, trục từ 0</td>
+<td>Bảng vết đúng, mã in đúng 14 và 8</td>
+</tr>
+<tr>
+<td>Conclusion – Kết luận</td>
+<td>Số bước phụ thuộc dữ liệu; kiểm bằng ca biên; biểu đồ trung thực</td>
+<td>Biểu đồ đạt checklist, phiếu ra cửa</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dành-cho-cbql-không-chuyên-môn-môn-này">Dành cho CBQL không chuyên môn môn này</h3>
+<p>Bản chất: bài không dạy thuộc mã. Bài dạy HS nhìn thấy máy làm từng bước, đếm được công việc, tự kiểm bằng ca đặc biệt, và trình bày số liệu không đánh lừa người xem. Dấu hiệu GV làm đúng: HS dự đoán trước khi chạy, vết bằng thẻ số, chạy mã với ca biên; GV đưa biểu đồ sai để HS tìm lỗi. Dấu hiệu chưa đúng: GV chiếu mã cho chép, chấm theo “chạy ra kết quả”, hoặc cho AI viết mã rồi nộp.</p>
+<p>Ba câu hỏi trao đổi với GV sau giờ dự:</p>
+<ol>
+<li>“Em nào dự đoán 15 rồi tự sửa thành 14, em giải thích thế nào?”</li>
+<li>“Lớp đã thử ca dãy rỗng và dãy có số bằng nhau chưa?”</li>
+<li>“HS phát hiện biểu đồ trục từ 5 sai bằng cách nào?”</li>
+</ol>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát Hình 1: sau mỗi lượt, ô nào được tô đậm viền (đã cố định)? Lượt nào không đổi chỗ? Cộng cột “so sánh” và “đổi chỗ”.</p>
+<figure class="visual">
+<svg viewBox="0 0 720 270" role="img" aria-labelledby="k44cb-fig1-t k44cb-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="k44cb-fig1-t">Trạng thái dãy sau từng lượt nổi bọt</title>
+  <desc id="k44cb-fig1-d">Dãy ban đầu 42, 17, 35, 8, 51, 23. Sau lượt 1: 17, 35, 8, 42, 23, 51, so sánh 5, đổi 4, số 51 cố định. Sau lượt 2: 17, 8, 35, 23, 42, 51, so sánh 4, đổi 2. Sau lượt 3: 8, 17, 23, 35, 42, 51, so sánh 3, đổi 2. Lượt 4: so sánh 2, đổi 0, dừng. Tổng 14 so sánh, 8 đổi chỗ. Ô cố định có viền đậm và gạch chéo.</desc>
+  <defs><pattern id="k44cb-fig1-h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e3f4e8"/><line x1="0" y1="0" x2="0" y2="6" stroke="#1d6b3a" stroke-width="1.5"/></pattern></defs>
+  <style>.k44cb-fig1-c{fill:#fff;stroke:#10233f;stroke-width:1.2}.k44cb-fig1-f{fill:url(#k44cb-fig1-h);stroke:#1d6b3a;stroke-width:3}.k44cb-fig1-v{font:700 15px system-ui,sans-serif;fill:#10233f;text-anchor:middle}.k44cb-fig1-n{font:13px system-ui,sans-serif;fill:#10233f}</style>
+  <text x="530" y="24" class="k44cb-fig1-n">so sánh / đổi chỗ</text>
+  <text x="10" y="55" class="k44cb-fig1-n">Ban đầu</text>
+  <g><rect x="180" y="35" width="50" height="32" class="k44cb-fig1-c"/><rect x="230" y="35" width="50" height="32" class="k44cb-fig1-c"/><rect x="280" y="35" width="50" height="32" class="k44cb-fig1-c"/><rect x="330" y="35" width="50" height="32" class="k44cb-fig1-c"/><rect x="380" y="35" width="50" height="32" class="k44cb-fig1-c"/><rect x="430" y="35" width="50" height="32" class="k44cb-fig1-c"/></g>
+  <g class="k44cb-fig1-v"><text x="205" y="57">42</text><text x="255" y="57">17</text><text x="305" y="57">35</text><text x="355" y="57">8</text><text x="405" y="57">51</text><text x="455" y="57">23</text></g>
+  <text x="10" y="105" class="k44cb-fig1-n">Sau lượt 1</text>
+  <g><rect x="180" y="85" width="50" height="32" class="k44cb-fig1-c"/><rect x="230" y="85" width="50" height="32" class="k44cb-fig1-c"/><rect x="280" y="85" width="50" height="32" class="k44cb-fig1-c"/><rect x="330" y="85" width="50" height="32" class="k44cb-fig1-c"/><rect x="380" y="85" width="50" height="32" class="k44cb-fig1-c"/><rect x="430" y="85" width="50" height="32" class="k44cb-fig1-f"/></g>
+  <g class="k44cb-fig1-v"><text x="205" y="107">17</text><text x="255" y="107">35</text><text x="305" y="107">8</text><text x="355" y="107">42</text><text x="405" y="107">23</text><text x="455" y="107">51</text></g>
+  <text x="560" y="107" class="k44cb-fig1-n">5 / 4</text>
+  <text x="10" y="155" class="k44cb-fig1-n">Sau lượt 2</text>
+  <g><rect x="180" y="135" width="50" height="32" class="k44cb-fig1-c"/><rect x="230" y="135" width="50" height="32" class="k44cb-fig1-c"/><rect x="280" y="135" width="50" height="32" class="k44cb-fig1-c"/><rect x="330" y="135" width="50" height="32" class="k44cb-fig1-c"/><rect x="380" y="135" width="50" height="32" class="k44cb-fig1-f"/><rect x="430" y="135" width="50" height="32" class="k44cb-fig1-f"/></g>
+  <g class="k44cb-fig1-v"><text x="205" y="157">17</text><text x="255" y="157">8</text><text x="305" y="157">35</text><text x="355" y="157">23</text><text x="405" y="157">42</text><text x="455" y="157">51</text></g>
+  <text x="560" y="157" class="k44cb-fig1-n">4 / 2</text>
+  <text x="10" y="205" class="k44cb-fig1-n">Sau lượt 3</text>
+  <g><rect x="180" y="185" width="50" height="32" class="k44cb-fig1-c"/><rect x="230" y="185" width="50" height="32" class="k44cb-fig1-c"/><rect x="280" y="185" width="50" height="32" class="k44cb-fig1-c"/><rect x="330" y="185" width="50" height="32" class="k44cb-fig1-f"/><rect x="380" y="185" width="50" height="32" class="k44cb-fig1-f"/><rect x="430" y="185" width="50" height="32" class="k44cb-fig1-f"/></g>
+  <g class="k44cb-fig1-v"><text x="205" y="207">8</text><text x="255" y="207">17</text><text x="305" y="207">23</text><text x="355" y="207">35</text><text x="405" y="207">42</text><text x="455" y="207">51</text></g>
+  <text x="560" y="207" class="k44cb-fig1-n">3 / 2</text>
+  <text x="10" y="250" class="k44cb-fig1-n">Lượt 4: so sánh 8–17, 17–23, không đổi chỗ → dừng sớm</text>
+  <text x="560" y="250" class="k44cb-fig1-n">2 / 0</text>
+  <text x="640" y="250" class="k44cb-fig1-n">= 14 / 8</text>
+</svg>
+<figcaption>Hình 1. Bảng vết sắp xếp nổi bọt có dừng sớm trên dãy lượt mượn sách (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<p>Quan sát Hình 2: hai biểu đồ cùng số liệu. Cột CLB D bên phải trông cao bằng mấy phần cột CLB E?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 280" role="img" aria-labelledby="k44cb-fig2-t k44cb-fig2-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="k44cb-fig2-t">Cùng số liệu, trục từ 0 và trục từ 5</title>
+  <desc id="k44cb-fig2-d">Hai biểu đồ cột sắp giảm dần: E 51, A 42, C 35, F 23, B 17, D 8 lượt mượn. Bên trái trục tung từ 0 đến 60, cột E cao khoảng 6,4 lần cột D, đúng tỉ số. Bên phải trục từ 5 đến 60, cột D chỉ còn rất thấp, cột E trông cao khoảng 15 lần cột D, gây hiểu nhầm.</desc>
+  <style>.k44cb-fig2-a{stroke:#10233f;stroke-width:1.5}.k44cb-fig2-b{fill:#1f3a5f}.k44cb-fig2-t{font:12px system-ui,sans-serif;fill:#10233f;text-anchor:middle}.k44cb-fig2-h{font:700 13px system-ui,sans-serif;fill:#10233f}</style>
+  <text x="40" y="22" class="k44cb-fig2-h">Đúng: trục từ 0</text><text x="400" y="22" class="k44cb-fig2-h">Gây hiểu nhầm: trục từ 5</text>
+  <line x1="40" y1="240" x2="320" y2="240" class="k44cb-fig2-a"/><line x1="40" y1="40" x2="40" y2="240" class="k44cb-fig2-a"/>
+  <g class="k44cb-fig2-t" style="text-anchor:end"><text x="34" y="244">0</text><text x="34" y="144">30</text><text x="34" y="44">60</text></g>
+  <rect x="55" y="70" width="30" height="170" class="k44cb-fig2-b"/><rect x="100" y="100" width="30" height="140" class="k44cb-fig2-b"/><rect x="145" y="123.3" width="30" height="116.7" class="k44cb-fig2-b"/><rect x="190" y="163.3" width="30" height="76.7" class="k44cb-fig2-b"/><rect x="235" y="183.3" width="30" height="56.7" class="k44cb-fig2-b"/><rect x="280" y="213.3" width="30" height="26.7" class="k44cb-fig2-b"/>
+  <g class="k44cb-fig2-t"><text x="70" y="256">E 51</text><text x="115" y="256">A 42</text><text x="160" y="256">C 35</text><text x="205" y="256">F 23</text><text x="250" y="256">B 17</text><text x="295" y="256">D 8</text></g>
+  <line x1="400" y1="240" x2="680" y2="240" class="k44cb-fig2-a"/><line x1="400" y1="40" x2="400" y2="240" class="k44cb-fig2-a"/>
+  <g class="k44cb-fig2-t" style="text-anchor:end"><text x="394" y="244">5</text><text x="394" y="44">60</text></g>
+  <rect x="415" y="72.7" width="30" height="167.3" class="k44cb-fig2-b"/><rect x="460" y="105.5" width="30" height="134.5" class="k44cb-fig2-b"/><rect x="505" y="130.9" width="30" height="109.1" class="k44cb-fig2-b"/><rect x="550" y="174.5" width="30" height="65.5" class="k44cb-fig2-b"/><rect x="595" y="196.4" width="30" height="43.6" class="k44cb-fig2-b"/><rect x="640" y="229.1" width="30" height="10.9" class="k44cb-fig2-b"/>
+  <g class="k44cb-fig2-t"><text x="430" y="256">E 51</text><text x="475" y="256">A 42</text><text x="520" y="256">C 35</text><text x="565" y="256">F 23</text><text x="610" y="256">B 17</text><text x="655" y="256">D 8</text></g>
+  <text x="40" y="276" class="k44cb-fig2-t" style="text-anchor:start">Đơn vị: lượt mượn sách tháng 10, dữ liệu giả lập.</text>
+</svg>
+<figcaption>Hình 2. Cùng dữ liệu, trục tung bắt đầu từ 0 (trái) và từ 5 (phải) (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<p>Hình 2 phân biệt bằng tiêu đề và mốc trục, không dựa vào màu. Đo bằng thước trên bản in: bên trái cột E cao 170, cột D 26,7 (tỉ số 6,4); bên phải 167,3 và 10,9 (tỉ số khoảng 15).</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí, truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: 6 thẻ số và giấy kẻ ô</td>
+<td>Nhóm đổi chỗ thẻ, ghi bảng vết, vẽ biểu đồ tay</td>
+<td>Bìa, bút</td>
+<td>Chậm với dãy dài</td>
+<td><strong>Mặc định</strong> cho phần vết</td>
+</tr>
+<tr>
+<td>AI chat (cho GV)</td>
+<td>Prompt <code>p-k44-cb</code> tạo dãy mới kèm bảng vết, ca biên</td>
+<td>Tùy dịch vụ, kiểm tra trang chính thức</td>
+<td>Hay đếm sai số so sánh, bỏ dừng sớm</td>
+<td>Cần thêm đề luyện</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Sinh bộ tệp bài tập và mã kiểm</td>
+<td>Cần môi trường trường cho phép</td>
+<td>Phải chạy lại mọi mã</td>
+<td>Tổ làm ngân hàng bài</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có: Python, bảng tính, Lab L13</td>
+<td>Chạy mã đếm bước; vẽ biểu đồ; Lab L13 phần Thuật toán nhắc vì sao cần dãy đã sắp</td>
+<td>Có sẵn trên máy trường; lab chạy trên trình duyệt</td>
+<td>Lab L13 minh họa tìm kiếm, không minh họa sắp xếp</td>
+<td>Kiểm chứng sau khi vết tay</td>
+</tr>
+</tbody>
+</table>
+<p>HS không dùng AI viết mã trong tiết. Mọi bảng vết do AI tạo, GV chạy lại bằng mã.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Bước 1. Chuẩn bị.</strong> Mỗi nhóm 4 HS: 6 thẻ ghi 42, 17, 35, 8, 51, 23 và 3 thẻ 3, 3, 1 (hai thẻ 3 ghi thêm chữ a, b để thấy thứ tự). In phiếu mục 6. Kiểm phòng máy chạy được Python.</p>
+<p><strong>Bước 2. Khởi động bằng Lab L13 (3 phút).</strong> Mở Lab L13, phần Thuật toán, chạy một lần tìm nhị phân. Hỏi: “Tìm nhị phân cần dãy thế nào?” (đã sắp xếp). Đây là lý do cần học sắp xếp.</p>
+<p><strong>Bước 3. Chạy mã có đếm bước.</strong> Gõ hoặc phát tệp:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> noi_bot</span><span style="color:#E1E4E8">(a):</span></span>
+<span class="line"><span style="color:#E1E4E8">    a </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> a[:]                      </span><span style="color:#6A737D"># sao chép, không sửa dữ liệu gốc</span></span>
+<span class="line"><span style="color:#E1E4E8">    so_sanh </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> doi_cho </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span></span>
+<span class="line"><span style="color:#E1E4E8">    n </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> len</span><span style="color:#E1E4E8">(a)</span></span>
+<span class="line"><span style="color:#F97583">    for</span><span style="color:#E1E4E8"> i </span><span style="color:#F97583">in</span><span style="color:#79B8FF"> range</span><span style="color:#E1E4E8">(n </span><span style="color:#F97583">-</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8">):</span></span>
+<span class="line"><span style="color:#E1E4E8">        da_doi </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> False</span></span>
+<span class="line"><span style="color:#F97583">        for</span><span style="color:#E1E4E8"> j </span><span style="color:#F97583">in</span><span style="color:#79B8FF"> range</span><span style="color:#E1E4E8">(n </span><span style="color:#F97583">-</span><span style="color:#79B8FF"> 1</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8"> i):</span></span>
+<span class="line"><span style="color:#E1E4E8">            so_sanh </span><span style="color:#F97583">+=</span><span style="color:#79B8FF"> 1</span></span>
+<span class="line"><span style="color:#F97583">            if</span><span style="color:#E1E4E8"> a[j] </span><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> a[j </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8">]:</span></span>
+<span class="line"><span style="color:#E1E4E8">                a[j], a[j </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8">] </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> a[j </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8">], a[j]</span></span>
+<span class="line"><span style="color:#E1E4E8">                doi_cho </span><span style="color:#F97583">+=</span><span style="color:#79B8FF"> 1</span></span>
+<span class="line"><span style="color:#E1E4E8">                da_doi </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> True</span></span>
+<span class="line"><span style="color:#F97583">        if</span><span style="color:#F97583"> not</span><span style="color:#E1E4E8"> da_doi:            </span><span style="color:#6A737D"># lượt không đổi chỗ: đã sắp xong</span></span>
+<span class="line"><span style="color:#F97583">            break</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#E1E4E8"> a, so_sanh, doi_cho</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF">print</span><span style="color:#E1E4E8">(noi_bot([</span><span style="color:#79B8FF">42</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">17</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">35</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">8</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">51</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">23</span><span style="color:#E1E4E8">]))</span></span></code></pre>
+<p>Kết quả nhìn thấy: <code>([8, 17, 23, 35, 42, 51], 14, 8)</code>.</p>
+<ul>
+<li>Lỗi thường gặp: thụt lề <code>if not da_doi</code> vào trong vòng <code>for j</code>, chương trình dừng sau phép so sánh đầu tiên không đổi chỗ. Cách sửa: <code>if not da_doi</code> thẳng hàng với <code>for j</code>.</li>
+<li>Lỗi khác: quên <code>a = a[:]</code>, danh sách gốc bị sắp theo, biểu đồ sau đó mất thứ tự ban đầu.</li>
+</ul>
+<p><strong>Bước 4. Vẽ biểu đồ trong bảng tính.</strong> Nhập cột A “CLB”, cột B “Lượt”. Chọn <strong>cả vùng A1:B7</strong>, dùng chức năng sắp xếp theo cột B giảm dần (có dòng tiêu đề). Chèn biểu đồ cột, mở định dạng trục tung, đặt giá trị nhỏ nhất là 0. Thêm tiêu đề, đơn vị, dòng “dữ liệu giả lập”. (Chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng.)</p>
+<ul>
+<li>Lỗi thường gặp: chỉ chọn cột B rồi sắp; phần mềm có thể hỏi “mở rộng vùng chọn”, HS bấm bỏ qua. Cách sửa: hoàn tác, chọn cả hai cột.</li>
+</ul>
+<p><strong>Bước 5. Dạy theo tiến trình 45 phút.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Bước 4C</th>
+<th>GV làm</th>
+<th>HS làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Context</td>
+<td>Nêu yêu cầu của thư viện, chạy Lab L13</td>
+<td>Nêu vì sao cần sắp trước</td>
+</tr>
+<tr>
+<td>5–8</td>
+<td>Challenge</td>
+<td>“Bao nhiêu phép so sánh? Dãy đã sắp thì sao?”</td>
+<td>Ghi dự đoán</td>
+</tr>
+<tr>
+<td>8–18</td>
+<td>Concept</td>
+<td>Phát thẻ, làm mẫu lượt 1</td>
+<td>Vết lượt 2–4, đếm (bài 1)</td>
+</tr>
+<tr>
+<td>18–28</td>
+<td>Concept</td>
+<td>Chiếu mã, cho chạy ca biên</td>
+<td>Dự đoán rồi chạy bài 2</td>
+</tr>
+<tr>
+<td>28–38</td>
+<td>Concept</td>
+<td>Chiếu Hình 2, phát bảng sắp sai</td>
+<td>Làm bài 3, 4</td>
+</tr>
+<tr>
+<td>38–45</td>
+<td>Conclusion</td>
+<td>Chốt: số bước phụ thuộc dữ liệu, kiểm ca biên, trục từ 0</td>
+<td>Phiếu ra cửa</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bước 6. Storyboard video (khoảng 60 giây).</strong> Quay tay và thẻ số, phụ đề chữ to.</p>
+<table>
+<thead>
+<tr>
+<th>Khung</th>
+<th>Hình</th>
+<th>Lời thoại / phụ đề</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>6 thẻ chưa sắp</td>
+<td>“Đổi chỗ hai thẻ cạnh nhau nếu thẻ trước lớn hơn.”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>51 trượt về cuối</td>
+<td>“Hết lượt 1, số lớn nhất về cuối: 5 so sánh, 4 đổi chỗ.”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Lượt 4 không đổi chỗ</td>
+<td>“Không đổi lần nào: dừng. Tổng 14 so sánh.”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Hai biểu đồ cạnh nhau</td>
+<td>“Trục từ 5 làm cột nhỏ trông nhỏ hơn thật.”</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>GV tự làm trước: chạy mã với 5 ca ở mục 7; điền prompt <code>p-k44-cb</code> với <em>lop</em> = 11, <em>day_so</em> = “60, 12, 45, 12, 30, 7, 51”, <em>chu_de_du_lieu</em> = “số phút đọc sách mỗi tuần của 7 nhóm (giả lập)”; chạy lại mọi bảng vết AI đưa ra.</p>
+<p><strong>Phiếu học tập – Nổi bọt và biểu đồ</strong> (in A4, dùng được khi không có màn hình; dữ liệu giả lập)</p>
+<p>Mã HS: <code>HS_DEMO_…</code> – Nhóm: ……</p>
+<p>Dữ liệu: A 42, B 17, C 35, D 8, E 51, F 23 (lượt mượn sách tháng 10).</p>
+<p>Bài 1. Vết nổi bọt tăng dần trên dãy 42, 17, 35, 8, 51, 23. Ghi dãy sau mỗi lượt, số so sánh, số đổi chỗ từng lượt.</p>
+<p>Bài 2. Dự đoán số so sánh và đổi chỗ, rồi kiểm bằng mã: (a) 8, 17, 23, 35, 42, 51; (b) 51, 42, 35, 23, 17, 8; (c) dãy rỗng; (d) 3a, 3b, 1. Với (d), thứ tự 3a, 3b sau khi sắp là gì?</p>
+<p>Bài 3. Bạn <code>HS_DEMO_14</code> sắp riêng cột “Lượt” tăng dần, được bảng: A 8, B 17, C 23, D 35, E 42, F 51. Chỉ ra hai dòng sai so với dữ liệu gốc. Vì sao sai?</p>
+<p>Bài 4. Vẽ biểu đồ cột giảm dần trên giấy kẻ ô (1 ô = 5 lượt), trục từ 0. Với biểu đồ trục từ 5 ở Hình 2, cột E trông gấp bao nhiêu lần cột D? Tỉ số thật?</p>
+<p>Bài 5 (thử thách). Sắp xếp chọn trên dãy bài 1 cần bao nhiêu phép so sánh? Có phụ thuộc dữ liệu không?</p>
+<p>Phiếu ra cửa: “Số phép so sánh của nổi bọt có dừng sớm phụ thuộc vào ……”</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Đáp án (đã chạy lại bằng mã ở Bước 3):</p>
+<table>
+<thead>
+<tr>
+<th>Bài</th>
+<th>Đáp án</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lượt 1: 17, 35, 8, 42, 23, 51 (5/4). Lượt 2: 17, 8, 35, 23, 42, 51 (4/2). Lượt 3: 8, 17, 23, 35, 42, 51 (3/2). Lượt 4: 2/0, dừng. Tổng 14/8</td>
+</tr>
+<tr>
+<td>2</td>
+<td>(a) 5 so sánh, 0 đổi; (b) 15 so sánh, 15 đổi; (c) 0, 0; (d) 3 so sánh, 2 đổi, kết quả 1, 3a, 3b (giữ thứ tự)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sai dòng A (thật 42, ghi 8) và các dòng khác; ví dụ D thật 8 nhưng ghi 35, F thật 23 nhưng ghi 51. Do tên CLB không di chuyển cùng số</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Trục từ 5: (51 − 5) : (8 − 5) ≈ 15 lần; tỉ số thật 51 : 8 ≈ 6,4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>5 + 4 + 3 + 2 + 1 = 15, không phụ thuộc dữ liệu</td>
+</tr>
+</tbody>
+</table>
+<p>Bài 3 chỉ B 17 là trùng ngẫu nhiên với dữ liệu gốc; 5 dòng còn lại đều sai. Chấp nhận khi HS chỉ ra ít nhất hai dòng sai và nêu đúng nguyên nhân.</p>
+<p>Lỗi thường gặp và cách hỗ trợ:</p>
+<ul>
+<li>Đếm đổi chỗ thay so sánh: cho em đặt một viên phấn mỗi lần “nhìn” một cặp, một viên khác mỗi lần đổi.</li>
+<li>Quên dừng sớm: hỏi “lượt 4 có đổi lần nào không?”.</li>
+<li>Ca (d) dùng <code>&gt;=</code>: chạy lại với thẻ 3a, 3b để thấy chúng đổi chỗ.</li>
+<li>Biểu đồ thiếu đơn vị: đối chiếu checklist.</li>
+</ul>
+<p>Checklist sản phẩm:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Hàm không sửa danh sách gốc; in đúng <code>([8, 17, 23, 35, 42, 51], 14, 8)</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đã chạy đủ ca biên (rỗng, đã sắp, ngược, bằng nhau).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Biểu đồ sắp giảm dần, trục từ 0, có tiêu đề, đơn vị, “dữ liệu giả lập”.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Tên CLB đi cùng số khi sắp.</li>
+</ul>
+<p>Ca kiểm thử (đầu vào → kết quả đúng):</p>
+<table>
+<thead>
+<tr>
+<th>Đầu vào</th>
+<th>Kết quả đúng (dãy, so sánh, đổi chỗ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[42, 17, 35, 8, 51, 23]</td>
+<td>[8, 17, 23, 35, 42, 51], 14, 8</td>
+</tr>
+<tr>
+<td>[8, 17, 23, 35, 42, 51]</td>
+<td>không đổi, 5, 0</td>
+</tr>
+<tr>
+<td>[51, 42, 35, 23, 17, 8]</td>
+<td>tăng dần, 15, 15</td>
+</tr>
+<tr>
+<td>[]</td>
+<td>[], 0, 0</td>
+</tr>
+<tr>
+<td>[5]</td>
+<td>[5], 0, 0</td>
+</tr>
+<tr>
+<td>[3, 3, 1]</td>
+<td>[1, 3, 3], 3, 2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: thư viện có 30 CLB. HS dự đoán số so sánh tối đa (30 × 29 : 2 = 435) và tối thiểu (29), rồi chạy mã với dãy ngẫu nhiên giả lập để thấy số thật nằm giữa. Nhóm khá sửa hàm để sắp giảm dần và in trạng thái sau mỗi lượt; nhóm cần hỗ trợ làm lại bài 1 với thẻ.</p>
+<p>Không có phòng máy: phần vết dùng thẻ, phần mã thay bằng “chạy tay” theo bảng biến <code>i, j, so_sanh, doi_cho</code> trên bản in; biểu đồ vẽ trên giấy kẻ ô. Đánh giá HS THPT thực hiện theo TT 22/2021/TT-BGDĐT đã được sửa đổi bởi TT 89/2026/TT-BGDĐT; bài không nêu thang điểm. AI không chấm bài. Trích dẫn văn bản trong bài chưa qua người duyệt pháp lý.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 30 phút cho TTCM tập huấn tổ Tin học (GV tự làm, TTCM không làm thay):</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–4</td>
+<td>Chiếu bảng lỗi giả lập mục 1</td>
+<td>“Vì sao 17 em ghi 15?”</td>
+</tr>
+<tr>
+<td>4–12</td>
+<td>Cặp GV vết bài 1 bằng thẻ</td>
+<td>“Lượt nào không đổi chỗ?”</td>
+</tr>
+<tr>
+<td>12–20</td>
+<td>Chạy mã với 6 ca ở mục 7, thử đổi <code>&gt;</code> thành <code>&gt;=</code></td>
+<td>“Ca nào lộ lỗi <code>&gt;=</code>?”</td>
+</tr>
+<tr>
+<td>20–26</td>
+<td>Mỗi GV tìm lỗi trong Hình 2 và bài 3</td>
+<td>“Đo tỉ số trên bản in thế nào?”</td>
+</tr>
+<tr>
+<td>26–30</td>
+<td>Thống nhất dự giờ: quan sát HS dự đoán trước khi chạy</td>
+<td>“Không chấm theo điều gì?”</td>
+</tr>
+</tbody>
+</table>
+<p>Bản 15 phút: phút 0–4, chạy 3 ca (mẫu, đã sắp, bằng nhau) trong 7 phút, chốt 4 phút. Đồng đẳng: người dự ghi câu HS nói có chữ “lượt”, “dừng”, “trục”. Hỗ trợ 1:1: GV ít dạy Python dùng phần thẻ và bảng biến; TTCM ngồi cạnh khi GV chạy mã lần đầu.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>GV tự đánh giá theo rubric 3 tiêu chí (mức 0–3) và làm 3 câu hỏi có phản hồi. Người dự giờ dùng tiêu chí “Kiểm thử bằng ca biên”, không chấm theo tốc độ gõ mã.</p>
+<p>Minh chứng nộp: <strong>P5</strong> – prompt <code>p-k44-cb</code> đã điền và một bảng vết AI đưa ra mà GV đã sửa; <strong>P7</strong> – phiếu dự giờ, ảnh biểu đồ HS đạt checklist đã che mã.</p>
+<p>Hành động tiếp theo: tiết sau so sánh nổi bọt với sắp xếp chọn trên cùng ca biên; tổ ghi số HS dự đoán đúng ca dãy đã sắp ở đầu và cuối chủ đề.</p>
+<section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. Nổi bọt có dừng sớm trên dãy 42, 17, 35, 8, 51, 23 cần bao nhiêu phép so sánh?</legend><label class="opt"><input type="radio" name="q-kit-k44-co-ban-0" value="0"> <span>5</span></label><label class="opt"><input type="radio" name="q-kit-k44-co-ban-0" value="1"> <span>14</span></label><label class="opt"><input type="radio" name="q-kit-k44-co-ban-0" value="2"> <span>15</span></label><label class="opt"><input type="radio" name="q-kit-k44-co-ban-0" value="3"> <span>8</span></label><div class="feedback" aria-live="polite" hidden></div><template>Các lượt so sánh 5, 4, 3, 2 lần; lượt thứ 4 không đổi chỗ nên dừng. Tổng 14. Con số 8 là số lần đổi chỗ, 15 là khi không dừng sớm.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Dãy đã sắp xếp tăng dần 6 phần tử, nổi bọt có dừng sớm cần bao nhiêu phép so sánh?</legend><label class="opt"><input type="radio" name="q-kit-k44-co-ban-1" value="0"> <span>0</span></label><label class="opt"><input type="radio" name="q-kit-k44-co-ban-1" value="1"> <span>5</span></label><label class="opt"><input type="radio" name="q-kit-k44-co-ban-1" value="2"> <span>15</span></label><div class="feedback" aria-live="polite" hidden></div><template>Lượt đầu so sánh 5 cặp, không đổi chỗ lần nào nên dừng ngay. Đây là ca tốt nhất.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Biểu đồ cột có trục tung bắt đầu từ 5. Cột 51 trông cao gấp khoảng 15 lần cột 8. Tỉ số thật là bao nhiêu?</legend><label class="opt"><input type="radio" name="q-kit-k44-co-ban-2" value="0"> <span>Khoảng 15 lần</span></label><label class="opt"><input type="radio" name="q-kit-k44-co-ban-2" value="1"> <span>Khoảng 6,4 lần</span></label><label class="opt"><input type="radio" name="q-kit-k44-co-ban-2" value="2"> <span>Bằng nhau</span></label><div class="feedback" aria-live="polite" hidden></div><template>51 : 8 ≈ 6,4. Trục bắt đầu từ 5 cắt mất phần đáy của mọi cột nên cột nhỏ trông nhỏ hơn thật nhiều: (51 − 5) : (8 − 5) ≈ 15.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Vết thuật toán</th><td><label class="opt"><input type="radio" name="r-kit-k44-co-ban-0" value="0" data-ri="0"> <span>Chỉ ghi dãy kết quả cuối</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k44-co-ban-0" value="1" data-ri="0"> <span>Ghi được các lượt nhưng sai thứ tự sau lượt 1 hoặc 2</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k44-co-ban-0" value="2" data-ri="0"> <span>Ghi đúng dãy sau mỗi lượt, đếm đúng 14 so sánh, 8 đổi chỗ</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k44-co-ban-0" value="3" data-ri="0"> <span>Như mức 2, giải thích vì sao lượt 4 không đổi chỗ thì dừng</span></label></td></tr><tr><th scope="row">Kiểm thử bằng ca biên</th><td><label class="opt"><input type="radio" name="r-kit-k44-co-ban-1" value="0" data-ri="1"> <span>Chỉ chạy một dãy mẫu</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k44-co-ban-1" value="1" data-ri="1"> <span>Chạy thêm ca nhưng không dự đoán trước</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k44-co-ban-1" value="2" data-ri="1"> <span>Dự đoán đúng số so sánh cho dãy đã sắp, dãy ngược, dãy rỗng rồi kiểm bằng mã</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k44-co-ban-1" value="3" data-ri="1"> <span>Như mức 2, phát hiện dùng &gt;= làm đổi chỗ thừa với giá trị bằng nhau</span></label></td></tr><tr><th scope="row">Biểu đồ trung thực</th><td><label class="opt"><input type="radio" name="r-kit-k44-co-ban-2" value="0" data-ri="2"> <span>Biểu đồ sai nhãn hoặc sai số liệu</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k44-co-ban-2" value="1" data-ri="2"> <span>Đúng số liệu nhưng trục bắt đầu khác 0</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k44-co-ban-2" value="2" data-ri="2"> <span>Sắp giảm dần, trục từ 0, có tiêu đề, đơn vị, ghi dữ liệu giả lập</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k44-co-ban-2" value="3" data-ri="2"> <span>Như mức 2, giải thích được vì sao biểu đồ trục từ 5 gây hiểu nhầm</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-kit-k44-co-ban">Ghi chú riêng cho bài này</label><textarea id="notes-kit-k44-co-ban" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt32-2018"><strong>32/2018/TT-BGDĐT</strong></a> – Chương trình giáo dục phổ thông · <em>Chương trình GDPT 2018, Chương trình môn Tin học (cấp THPT)</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 17/2025/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt17-2025"><strong>17/2025/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số nội dung trong Chương trình giáo dục phổ thông ban hành kèm theo TT 32/2018/TT-BGDĐT · <em>Văn bản sửa đổi, bổ sung Chương trình GDPT 2018</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt22-2021"><strong>22/2021/TT-BGDĐT</strong></a> – Quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông · <em>Đánh giá học sinh THPT, đọc cùng TT 89/2026</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 89/2026/TT-BGDĐT (văn bản sửa đổi).</div></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

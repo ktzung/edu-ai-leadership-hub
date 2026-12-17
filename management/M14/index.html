@@ -1,0 +1,596 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Một liên kết danh sách lớp kèm ngày sinh và tên cha mẹ được gửi vào nhóm chat ở chế độ &quot;bất kỳ ai có liên kết – chỉnh sửa&quot;. Bài này dựng ma trận quyền theo loại dữ liệu, rà 10 tệp giả bằng công thức, thu hồi liên kết theo mức ưu tiên, kiểm MFA, thử phục hồi sao lưu 3-2-1 và diễn tập xử lý sự cố đúng 6 bước."><title>M14 Chia sẻ sai quyền – ma trận quyền, MFA, sao lưu 3-2-1 và diễn tập sự cố 6 bước · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/management/">Nghiệp vụ</a></li><li><span aria-current="page">M14 Chia sẻ sai quyền – ma trận quyền, MFA, sao lưu 3-2-1 và diễn tập sự cố 6 bước</span></li></ol></nav><article class="lesson" data-lesson-id="pb-m14-an-ninh-phan-quyen"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Tiểu học</span><span class="badge muted">THCS</span><span class="badge muted">THPT</span><span class="badge muted">Thành thạo</span><span class="badge muted">90 phút</span><span class="badge muted">M14</span></p><h1>Chia sẻ sai quyền – ma trận quyền, MFA, sao lưu 3-2-1 và diễn tập sự cố 6 bước</h1><p class="lead">Một liên kết danh sách lớp kèm ngày sinh và tên cha mẹ được gửi vào nhóm chat ở chế độ &quot;bất kỳ ai có liên kết – chỉnh sửa&quot;. Bài này dựng ma trận quyền theo loại dữ liệu, rà 10 tệp giả bằng công thức, thu hồi liên kết theo mức ưu tiên, kiểm MFA, thử phục hồi sao lưu 3-2-1 và diễn tập xử lý sự cố đúng 6 bước.</p><dl class="kv"><dt>Dành cho</dt><dd>Hiệu trưởng, Phó hiệu trưởng, Nhân viên (văn thư, kế toán, y tế, CNTT), Giáo viên</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b4/">Buổi 4: Quản trị dữ liệu và an toàn</a></dd><dt>Cần có trước</dt><dd>Có tài khoản công vụ trên bộ công cụ văn phòng trực tuyến (hoặc chỉ dùng lab và tệp giả); Đã học phần quyền riêng tư của Buổi 4</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Phân loại tệp theo 4 loại dữ liệu và chấm đúng phạm vi, quyền chia sẻ của 10 tệp giả theo đặc quyền tối thiểu</li><li>Thu hồi liên kết theo 3 mức ưu tiên, lập checklist MFA và nhật ký thử phục hồi sao lưu 3-2-1</li><li>Diễn tập xử lý sự cố đúng thứ tự 6 bước, ghi giờ và bằng chứng từng bước, nêu đúng nghĩa vụ thông báo theo Luật 91/2025</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L06/">L06 Quyền riêng tư và nhận diện lừa đảo</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-m14">p-m14</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/datasets/ra-soat-chia-se-truong-minh-hoa.csv" download>Bảng rà soát quyền chia sẻ 10 tệp – Trường Minh Họa (CSV)</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/checklist-an-ninh-phan-quyen.md" download>Checklist an ninh: ma trận quyền, MFA, sao lưu 3-2-1, thu hồi liên kết, diễn tập sự cố 6 bước</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p><strong>Trường Minh Họa</strong> (trường giả lập). 08:15 sáng thứ Hai, một phụ huynh nhắn cho giáo viên chủ nhiệm 6A: “Cô ơi, tôi bấm vào liên kết cô gửi trong nhóm lớp, thấy cả danh sách lớp có ngày sinh và tên bố mẹ các cháu, mà tôi còn sửa được.” Tệp <code>TEP_03</code> được chia sẻ ở chế độ <strong>Bất kỳ ai có liên kết – Người chỉnh sửa</strong> từ đầu năm học, khi cô cần các phụ huynh tự điền số liên lạc.</p>
+<p>Đầu mối bảo vệ dữ liệu của trường rà nhanh thư mục chung và thấy thêm: ảnh hoạt động ngoại khóa có mặt học sinh mở công khai; ghi chú tư vấn học sinh mở cho mọi tài khoản trong trường; sổ theo dõi thiết bị tổ C lại khóa quá chặt, khiến người cập nhật phải tạo bản sao riêng. Phần lớn email công vụ chưa bật xác minh 2 bước. Ổ cứng sao lưu có, nhưng chưa ai thử khôi phục.</p>
+<p>Hệ quả khi làm sai:</p>
+<ul>
+<li>Xóa ngay tệp <code>TEP_03</code> cho “an toàn”: mất lịch sử phiên bản, không biết dữ liệu có bị sửa không, không còn bằng chứng.</li>
+<li>Nhắn vào nhóm “ai đã mở tệp thì xóa đi”: liên kết lan thêm, nhiều người biết hơn.</li>
+<li>Báo cáo theo một văn bản đã hết hiệu lực, hoặc tự đặt thời hạn không có căn cứ.</li>
+<li>Một tài khoản bị chiếm (không có MFA) mở được toàn bộ tệp chia sẻ “trong tổ chức”.</li>
+</ul>
+<p>Mục tiêu của bài: mỗi tệp chia sẻ đúng người, đúng quyền; tài khoản có lớp bảo vệ thứ hai; bản sao lưu đã thử phục hồi; và khi có sự cố, cả trường làm theo cùng 6 bước. Mọi tệp, giờ giấc, vai trò trong bài là giả lập.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Đặc quyền tối thiểu</strong> là cấp cho mỗi người đúng phần họ cần để làm việc, không hơn. Quyền gồm hai chiều: <strong>phạm vi</strong> (ai mở được: người cụ thể, mọi tài khoản trong tổ chức, bất kỳ ai có liên kết) và <strong>mức quyền</strong> (xem, nhận xét, chỉnh sửa). Phạm vi tối đa phụ thuộc <strong>loại dữ liệu</strong>; mức quyền phụ thuộc <strong>việc người nhận cần làm</strong>.</p>
+<p>Ẩn dụ: chùm chìa khóa của trường. Bảo vệ có chìa cổng, kế toán có chìa két, y tế có chìa tủ thuốc. Không ai cần cả chùm. Liên kết “bất kỳ ai có liên kết” giống như treo chìa khóa ở cổng: ai nhặt được cũng mở được, và không biết ai đã nhặt.</p>
+<p>Ba lớp bảo vệ đi cùng nhau:</p>
+<ul>
+<li><strong>MFA/2FA – xác thực nhiều lớp</strong>: ngoài mật khẩu còn cần mã từ ứng dụng hoặc khóa bảo mật. Mật khẩu lộ, kẻ xấu vẫn chưa vào được.</li>
+<li><strong>Sao lưu 3-2-1</strong>: 3 bản, trên 2 loại phương tiện, 1 bản ở nơi khác hoặc ngoại tuyến. Chỉ đạt khi <strong>đã thử phục hồi</strong>.</li>
+<li><strong>Quy trình sự cố 6 bước</strong>: phát hiện → ngăn chặn trong phạm vi quyền → báo đầu mối → đánh giá ảnh hưởng và nghĩa vụ pháp lý → khắc phục/khôi phục → ghi nhận và rút kinh nghiệm.</li>
+</ul>
+<p>Thuật ngữ dễ nhầm:</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa</th>
+<th>Không phải là</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trong tổ chức</td>
+<td>Mọi tài khoản thuộc trường mở được</td>
+<td>An toàn cho dữ liệu nhạy cảm</td>
+</tr>
+<tr>
+<td>Thu hồi liên kết</td>
+<td>Đổi quyền truy cập chung về “bị hạn chế”, liên kết cũ hết tác dụng với người ngoài danh sách</td>
+<td>Xóa tệp</td>
+</tr>
+<tr>
+<td>QUÁ CHẶT</td>
+<td>Người cần sửa không sửa được</td>
+<td>An toàn hơn (họ sẽ tạo bản sao riêng, sinh dữ liệu trùng ngoài kiểm soát)</td>
+</tr>
+<tr>
+<td>Sao lưu</td>
+<td>Bản sao độc lập có thể phục hồi</td>
+<td>Đồng bộ (xóa ở máy thì bản đồng bộ cũng mất)</td>
+</tr>
+<tr>
+<td>Ngăn chặn trong phạm vi quyền</td>
+<td>Làm những gì quyền của mình cho phép: thu hồi liên kết, hạ quyền, gỡ tin</td>
+<td>Tự “điều tra” tài khoản người khác</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ đúng: “Ảnh ngoại khóa có mặt học sinh – Người cụ thể – Người xem; ảnh chọn lọc để đăng trang trường phải có sự đồng ý theo Điều 24 Luật 91/2025.” Phản ví dụ: “Ảnh hoạt động của trường là công khai nên mở bất kỳ ai có liên kết.”</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát ma trận: mỗi tệp nằm ở ô giao giữa loại dữ liệu (hàng) và phạm vi đang chia sẻ (cột). Ô gạch chéo là vùng cấm. Đếm xem có bao nhiêu tệp đang nằm trong vùng cấm, và tệp nào nằm ở ô cho phép nhưng vẫn có vấn đề.</p>
+<figure class="visual">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="m14-fig1-t m14-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="m14-fig1-t">Ma trận loại dữ liệu và phạm vi chia sẻ với vị trí 10 tệp</title>
+  <desc id="m14-fig1-d">Bốn hàng loại dữ liệu: Công khai, Nội bộ, Cá nhân, Nhạy cảm. Ba cột phạm vi: Người cụ thể, Trong tổ chức, Bất kỳ ai có liên kết. Ô được phép ghi chữ được phép; ô cấm ghi chữ cấm và có gạch chéo. Công khai được phép ở cả ba cột, chứa TEP_01 và TEP_10 ở cột Bất kỳ ai. Nội bộ cấm ở cột Bất kỳ ai, nơi có TEP_02; TEP_06 ở Trong tổ chức đúng; TEP_08 ở Người cụ thể, phạm vi đúng nhưng quyền quá chặt. Cá nhân chỉ được phép ở Người cụ thể; TEP_04 ở Trong tổ chức bị cấm; TEP_03 và TEP_09 ở Bất kỳ ai bị cấm. Nhạy cảm chỉ được phép ở Người cụ thể, nơi có TEP_05 đúng; TEP_07 ở Trong tổ chức bị cấm. Tổng: 5 tệp quá rộng, 1 quá chặt, 4 đúng.</desc>
+  <defs><pattern id="m14-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#d9a3a3" stroke-width="3"/></pattern></defs>
+  <style>.h{font:700 13px system-ui,sans-serif;fill:#10233f}.t{font:12px system-ui,sans-serif;fill:#10233f}.f{font:700 12px system-ui,sans-serif;fill:#10233f}.c{stroke:#334;stroke-width:1}</style>
+  <text x="200" y="24" class="h">Người cụ thể</text><text x="380" y="24" class="h">Trong tổ chức</text><text x="545" y="24" class="h">Bất kỳ ai có liên kết</text>
+  <text x="10" y="64" class="h">Công khai</text><text x="10" y="124" class="h">Nội bộ</text><text x="10" y="184" class="h">Cá nhân</text><text x="10" y="244" class="h">Nhạy cảm</text>
+  <rect x="180" y="34" width="170" height="60" fill="#e6f4f1" class="c"/><rect x="355" y="34" width="170" height="60" fill="#e6f4f1" class="c"/><rect x="530" y="34" width="180" height="60" fill="#e6f4f1" class="c"/>
+  <rect x="180" y="94" width="170" height="60" fill="#e6f4f1" class="c"/><rect x="355" y="94" width="170" height="60" fill="#e6f4f1" class="c"/><rect x="530" y="94" width="180" height="60" fill="url(#m14-hatch)" class="c"/>
+  <rect x="180" y="154" width="170" height="60" fill="#e6f4f1" class="c"/><rect x="355" y="154" width="170" height="60" fill="url(#m14-hatch)" class="c"/><rect x="530" y="154" width="180" height="60" fill="url(#m14-hatch)" class="c"/>
+  <rect x="180" y="214" width="170" height="60" fill="#e6f4f1" class="c"/><rect x="355" y="214" width="170" height="60" fill="url(#m14-hatch)" class="c"/><rect x="530" y="214" width="180" height="60" fill="url(#m14-hatch)" class="c"/>
+  <text x="188" y="52" class="t">được phép</text><text x="363" y="52" class="t">được phép</text><text x="538" y="52" class="t">được phép (chỉ xem)</text>
+  <text x="538" y="76" class="f">✓ TEP_01 ✓ TEP_10</text>
+  <text x="188" y="112" class="t">được phép</text><text x="363" y="112" class="t">được phép</text><text x="538" y="112" class="f">CẤM</text>
+  <text x="188" y="136" class="f">△ TEP_08 (quyền chặt)</text><text x="363" y="136" class="f">✓ TEP_06</text><text x="538" y="136" class="f">✗ TEP_02</text>
+  <text x="188" y="172" class="t">được phép</text><text x="363" y="172" class="f">CẤM</text><text x="538" y="172" class="f">CẤM</text>
+  <text x="363" y="196" class="f">✗ TEP_04</text><text x="538" y="196" class="f">✗ TEP_03 ✗ TEP_09</text>
+  <text x="188" y="232" class="t">được phép, tối thiểu người</text><text x="363" y="232" class="f">CẤM</text><text x="538" y="232" class="f">CẤM</text>
+  <text x="188" y="256" class="f">✓ TEP_05</text><text x="363" y="256" class="f">✗ TEP_07</text>
+  <text x="10" y="292" class="t">✓ đúng (4) · ✗ quá rộng (5) · △ quá chặt (1). Ô cấm có gạch chéo và chữ CẤM, không chỉ dựa vào màu.</text>
+</svg>
+<figcaption>Hình 1. Ma trận phạm vi chia sẻ tối đa theo loại dữ liệu và vị trí 10 tệp đang chia sẻ (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<p>Bảng 10 tệp (tệp tải về <code>ds-ra-soat-chia-se</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Tệp</th>
+<th>Loại</th>
+<th>Phạm vi hiện tại</th>
+<th>Quyền hiện tại</th>
+<th>Quyền cần</th>
+<th>Kết luận</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TEP_01</td>
+<td>Thông báo lịch họp phụ huynh</td>
+<td>Công khai</td>
+<td>Bất kỳ ai</td>
+<td>Xem</td>
+<td>Xem</td>
+<td>ĐÚNG</td>
+</tr>
+<tr>
+<td>TEP_02</td>
+<td>Dự thảo kế hoạch năm học</td>
+<td>Nội bộ</td>
+<td>Bất kỳ ai</td>
+<td>Chỉnh sửa</td>
+<td>Nhận xét</td>
+<td>QUÁ RỘNG</td>
+</tr>
+<tr>
+<td>TEP_03</td>
+<td>Danh sách lớp 6A kèm ngày sinh, tên cha mẹ</td>
+<td>Cá nhân</td>
+<td>Bất kỳ ai</td>
+<td>Chỉnh sửa</td>
+<td>Xem</td>
+<td>QUÁ RỘNG</td>
+</tr>
+<tr>
+<td>TEP_04</td>
+<td>Bảng điểm lớp 7B</td>
+<td>Cá nhân</td>
+<td>Trong tổ chức</td>
+<td>Xem</td>
+<td>Xem</td>
+<td>QUÁ RỘNG</td>
+</tr>
+<tr>
+<td>TEP_05</td>
+<td>Sổ theo dõi sức khỏe</td>
+<td>Nhạy cảm</td>
+<td>Người cụ thể</td>
+<td>Chỉnh sửa</td>
+<td>Chỉnh sửa</td>
+<td>ĐÚNG</td>
+</tr>
+<tr>
+<td>TEP_06</td>
+<td>Biên bản họp tổ B</td>
+<td>Nội bộ</td>
+<td>Trong tổ chức</td>
+<td>Xem</td>
+<td>Xem</td>
+<td>ĐÚNG</td>
+</tr>
+<tr>
+<td>TEP_07</td>
+<td>Ghi chú tư vấn học sinh</td>
+<td>Nhạy cảm</td>
+<td>Trong tổ chức</td>
+<td>Nhận xét</td>
+<td>Xem</td>
+<td>QUÁ RỘNG</td>
+</tr>
+<tr>
+<td>TEP_08</td>
+<td>Sổ theo dõi thiết bị tổ C</td>
+<td>Nội bộ</td>
+<td>Người cụ thể</td>
+<td>Xem</td>
+<td>Chỉnh sửa</td>
+<td>QUÁ CHẶT</td>
+</tr>
+<tr>
+<td>TEP_09</td>
+<td>Ảnh ngoại khóa có mặt học sinh</td>
+<td>Cá nhân</td>
+<td>Bất kỳ ai</td>
+<td>Xem</td>
+<td>Xem</td>
+<td>QUÁ RỘNG</td>
+</tr>
+<tr>
+<td>TEP_10</td>
+<td>Mẫu đơn xin nghỉ học (trống)</td>
+<td>Công khai</td>
+<td>Bất kỳ ai</td>
+<td>Xem</td>
+<td>Xem</td>
+<td>ĐÚNG</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí</th>
+<th>Khả năng truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: bảng rà soát + thao tác chia sẻ</td>
+<td>Lập bảng siêu dữ liệu tệp, công thức chấm, thu hồi liên kết bằng tay, checklist MFA, thử phục hồi</td>
+<td>Không phát sinh với tài khoản công vụ</td>
+<td>Mọi giáo viên làm được với tệp của mình</td>
+<td>Rà bằng tay mất thời gian khi tệp nhiều</td>
+<td><strong>Mặc định</strong>; mỗi chủ sở hữu tự rà tệp của mình</td>
+</tr>
+<tr>
+<td>Công cụ quản trị của nền tảng</td>
+<td>Báo cáo chia sẻ toàn miền, chặn chia sẻ ra ngoài, bắt buộc 2 bước (nếu nền tảng có và trường được cấp quyền quản trị)</td>
+<td>Theo gói dịch vụ, kiểm tra trang chính thức</td>
+<td>Chỉ quản trị viên</td>
+<td>Tên chức năng khác nhau giữa các nền tảng; cần người có kỹ năng</td>
+<td>Khi trường có quản trị viên CNTT</td>
+</tr>
+<tr>
+<td>Lab L06 của website</td>
+<td>Luyện phân loại 10 loại dữ liệu, chọn quyền chia sẻ, nhận diện lừa đảo</td>
+<td>Không</td>
+<td>Trình duyệt, ngoại tuyến</td>
+<td>Không thao tác trên tệp thật</td>
+<td>Tập huấn trước khi rà thật</td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Dán bảng siêu dữ liệu (không nội dung tệp) để chấm nháp và viết kịch bản diễn tập</td>
+<td>Tùy dịch vụ</td>
+<td>Tài khoản được phép</td>
+<td>Có thể tự thêm thời hạn, mức phạt; phải kiểm từng câu</td>
+<td>Khi cần nháp kịch bản diễn tập</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Đọc tệp CSV giả, tạo báo cáo rà soát</td>
+<td>Môi trường Agent được phép</td>
+<td>Người có kỹ năng</td>
+<td>Tuyệt đối không cấp cho Agent quyền đổi chia sẻ hay đọc tệp thật</td>
+<td>Khi rà soát định kỳ trên bản xuất siêu dữ liệu</td>
+</tr>
+</tbody>
+</table>
+<p>Phần cốt lõi <strong>không cần AI</strong>: thu hồi liên kết, bật MFA và thử phục hồi đều là thao tác của con người trên tài khoản của mình.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p>Tên nút theo giao diện tiếng Việt phổ biến của Google Drive và Google Trang tính. Đợt này chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng. OneDrive/SharePoint ghi khác biệt ở cuối mục.</p>
+<p><strong>Bước 1. Lập bảng rà soát.</strong> Với dữ liệu thật: mở Drive → <strong>Được chia sẻ</strong> hoặc thư mục của mình, ghi từng tệp có dữ liệu học sinh vào bảng gồm cột mã, tên chung, phân loại, phạm vi, quyền, quyền cần. <strong>Không chép nội dung tệp.</strong> Khi luyện tập: nhập tệp <code>ds-ra-soat-chia-se</code> vào Trang tính (<strong>Tệp → Nhập → Tải lên</strong>).</p>
+<ul>
+<li>Kết quả: 10 dòng, cột A <code>ma_tep</code> đến G <code>chu_so_huu</code>.</li>
+<li>Lỗi thường gặp: phân loại “Nội bộ” cho danh sách lớp có ngày sinh. Có dữ liệu cá nhân của học sinh thì là “Cá nhân”.</li>
+</ul>
+<p><strong>Bước 2. Công thức chấm.</strong> Thêm 4 cột hạng (H–K) rồi cột kết luận L. Dòng 2:</p>
+<table>
+<thead>
+<tr>
+<th>Cột</th>
+<th>Ý nghĩa</th>
+<th>Công thức</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H</td>
+<td>Hạng phạm vi hiện tại</td>
+<td><code>=IF(D2="Người cụ thể";0;IF(D2="Trong tổ chức";1;2))</code></td>
+</tr>
+<tr>
+<td>I</td>
+<td>Phạm vi tối đa theo loại</td>
+<td><code>=IF(C2="Công khai";2;IF(C2="Nội bộ";1;0))</code></td>
+</tr>
+<tr>
+<td>J</td>
+<td>Hạng quyền hiện tại</td>
+<td><code>=IF(E2="Người xem";0;IF(E2="Người nhận xét";1;2))</code></td>
+</tr>
+<tr>
+<td>K</td>
+<td>Hạng quyền cần</td>
+<td><code>=IF(F2="Người xem";0;IF(F2="Người nhận xét";1;2))</code></td>
+</tr>
+<tr>
+<td>L</td>
+<td>Kết luận</td>
+<td><code>=IF(OR(H2&gt;I2;J2&gt;K2);"QUÁ RỘNG";IF(J2&lt;K2;"QUÁ CHẶT";"ĐÚNG"))</code></td>
+</tr>
+</tbody>
+</table>
+<p>Gõ sai chữ ở cột D sẽ được tính là phạm vi rộng nhất (hạng 2): công thức chủ động nghi ngờ thay vì bỏ qua.</p>
+<ul>
+<li>Kết quả: <code>=COUNTIF(L2:L11;"QUÁ RỘNG")</code> = 5; “QUÁ CHẶT” = 1; “ĐÚNG” = 4.</li>
+</ul>
+<p><strong>Bước 3. Mức ưu tiên.</strong> M2:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>=IF(L2&lt;&gt;"QUÁ RỘNG";IF(L2="QUÁ CHẶT";"3";"");IF(AND(H2=2;OR(C2="Cá nhân";C2="Nhạy cảm"));"1";IF(OR(C2="Cá nhân";C2="Nhạy cảm");"2";"3")))</span></span></code></pre>
+<ul>
+<li>Kết quả: ưu tiên 1 = TEP_03, TEP_09 (thu hồi ngay); ưu tiên 2 = TEP_04, TEP_07 (trong ngày); ưu tiên 3 = TEP_02, TEP_08 (trong tuần).</li>
+</ul>
+<p><strong>Bước 4. Thu hồi liên kết, sửa quyền.</strong> Chủ sở hữu mở tệp → <strong>Chia sẻ</strong> → mục <strong>Quyền truy cập chung</strong> chọn <strong>Bị hạn chế</strong> → thêm đúng người cần (email công vụ) với quyền <strong>Người xem</strong>/<strong>Người nhận xét</strong>/<strong>Người chỉnh sửa</strong> theo cột “quyền cần” → <strong>Xong</strong>. Với TEP_08: cấp <strong>Người chỉnh sửa</strong> cho người cập nhật, rồi gom các bản sao riêng về một tệp.</p>
+<ul>
+<li>Kết quả: mở liên kết cũ bằng trình duyệt ẩn danh (không đăng nhập) thấy yêu cầu xin quyền truy cập.</li>
+<li>Lỗi thường gặp: xóa tệp thay vì thu hồi. Cách sửa: khôi phục từ <strong>Thùng rác</strong> trong thời gian nền tảng còn lưu, rồi làm lại đúng cách.</li>
+</ul>
+<p><strong>Bước 5. Checklist MFA.</strong> Mỗi người vào trang quản lý tài khoản → <strong>Bảo mật</strong> → <strong>Xác minh 2 bước</strong> → bật, ưu tiên ứng dụng xác thực hoặc khóa bảo mật. In <strong>mã dự phòng</strong>, cất tủ có khóa. Đầu mối ghi tỷ lệ theo nhóm tài khoản (không ghi mật khẩu): ví dụ giả lập email công vụ 30/42 = 71,4%, tài khoản quản trị 3/3 = 100%.</p>
+<ul>
+<li>Lỗi thường gặp: chụp mã dự phòng gửi qua tin nhắn cho “khỏi mất”. Cách sửa: tạo lại mã mới, hủy bộ cũ.</li>
+</ul>
+<p><strong>Bước 6. Sao lưu 3-2-1 và thử phục hồi.</strong> Xác định 3 bản của thư mục quan trọng (ví dụ hồ sơ kế toán, dữ liệu khảo thí): bản làm việc trên đám mây, bản sao trên ổ cứng ngoài, bản thứ ba cất ngoài trường hoặc ngắt kết nối. Mỗi tháng chọn ngẫu nhiên một tệp, khôi phục vào thư mục “THU_PHUC_HOI” (không ghi đè bản đang dùng), so số dòng và 3 ô ngẫu nhiên, ghi thời gian.</p>
+<ul>
+<li>Ví dụ giả lập: “Sổ điểm giả lập” 245 dòng; bản phục hồi 245 dòng, 3 ô khớp, mất 12 phút → <strong>Đạt</strong>. Nếu bản phục hồi chỉ 240 dòng → <strong>Không đạt</strong>, báo đầu mối kiểm tra lịch sao lưu.</li>
+</ul>
+<p><strong>Bước 7. Diễn tập sự cố trên bàn (30 phút).</strong> Dùng tình huống <code>TEP_03</code>. Mỗi người giữ một vai, đọc tình huống, ghi giờ từng bước vào bảng diễn tập trong tài nguyên <code>tpl-checklist-an-ninh</code>.</p>
+<figure class="visual">
+<svg viewBox="0 0 720 200" role="img" aria-labelledby="m14-fig2-t m14-fig2-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="m14-fig2-t">Sáu bước xử lý sự cố chia sẻ sai quyền</title>
+  <desc id="m14-fig2-d">Sáu ô nối bằng mũi tên theo thứ tự: 1 phát hiện, ghi giờ và không xóa tệp; 2 ngăn chặn trong phạm vi quyền, thu hồi liên kết; 3 báo đầu mối và hiệu trưởng; 4 đánh giá ảnh hưởng và nghĩa vụ pháp lý, hiệu trưởng quyết định; 5 khắc phục, khôi phục phiên bản, rà tệp khác; 6 ghi nhận và rút kinh nghiệm.</desc>
+  <style>.b{fill:#fff;stroke:#1f3a5f;stroke-width:2}.n{font:700 14px system-ui,sans-serif;fill:#10233f}.s{font:12px system-ui,sans-serif;fill:#334}.a{stroke:#334;stroke-width:2;marker-end:url(#m14-arr)}</style>
+  <defs><marker id="m14-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334"/></marker></defs>
+  <rect x="8" y="20" width="105" height="120" rx="8" class="b"/><text x="16" y="42" class="n">1 Phát hiện</text><text x="16" y="64" class="s">ghi giờ, nguồn</text><text x="16" y="82" class="s">chụp phần</text><text x="16" y="100" class="s">cài đặt chia sẻ</text><text x="16" y="118" class="s">không xóa tệp</text>
+  <rect x="128" y="20" width="105" height="120" rx="8" class="b"/><text x="136" y="42" class="n">2 Ngăn chặn</text><text x="136" y="64" class="s">trong phạm vi</text><text x="136" y="82" class="s">quyền: thu hồi</text><text x="136" y="100" class="s">liên kết, hạ</text><text x="136" y="118" class="s">quyền, gỡ tin</text>
+  <rect x="248" y="20" width="105" height="120" rx="8" class="b"/><text x="256" y="42" class="n">3 Báo đầu mối</text><text x="256" y="64" class="s">đầu mối bảo vệ</text><text x="256" y="82" class="s">dữ liệu và HT</text>
+  <rect x="368" y="20" width="105" height="120" rx="8" class="b"/><text x="376" y="42" class="n">4 Đánh giá</text><text x="376" y="64" class="s">loại dữ liệu,</text><text x="376" y="82" class="s">số người, bị sửa?</text><text x="376" y="100" class="s">nghĩa vụ pháp lý</text><text x="376" y="118" class="s">HT quyết định</text>
+  <rect x="488" y="20" width="105" height="120" rx="8" class="b"/><text x="496" y="42" class="n">5 Khắc phục</text><text x="496" y="64" class="s">khôi phục phiên</text><text x="496" y="82" class="s">bản, rà tệp khác</text><text x="496" y="100" class="s">cùng chủ sở hữu</text>
+  <rect x="608" y="20" width="105" height="120" rx="8" class="b"/><text x="616" y="42" class="n">6 Rút kinh</text><text x="616" y="60" class="n">nghiệm</text><text x="616" y="82" class="s">phiếu sự cố,</text><text x="616" y="100" class="s">nguyên nhân gốc,</text><text x="616" y="118" class="s">giao việc</text>
+  <line x1="113" y1="80" x2="126" y2="80" class="a"/><line x1="233" y1="80" x2="246" y2="80" class="a"/><line x1="353" y1="80" x2="366" y2="80" class="a"/><line x1="473" y1="80" x2="486" y2="80" class="a"/><line x1="593" y1="80" x2="606" y2="80" class="a"/>
+  <text x="8" y="172" class="s">Không đảo thứ tự: chưa ngăn chặn thì chưa đánh giá; chưa đánh giá thì chưa thông báo ra ngoài.</text>
+</svg>
+<figcaption>Hình 2. Quy trình sự cố 6 bước áp vào tình huống TEP_03 (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Bước</th>
+<th>Ai</th>
+<th>Việc làm trong tình huống TEP_03</th>
+<th>Bằng chứng lưu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Phát hiện</td>
+<td>GVCN 6A</td>
+<td>Ghi 08:15, nguồn tin (phụ huynh báo), tên tệp</td>
+<td>Ảnh chụp phần cài đặt chia sẻ</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ngăn chặn trong phạm vi quyền</td>
+<td>GVCN 6A</td>
+<td>Chuyển “Bị hạn chế”, bỏ quyền chỉnh sửa; quản trị nhóm lớp gỡ tin chứa liên kết</td>
+<td>Giờ thao tác</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Báo đầu mối</td>
+<td>GVCN 6A</td>
+<td>Báo đầu mối bảo vệ dữ liệu và HT qua kênh nội bộ, không qua nhóm lớp</td>
+<td>Tin báo có giờ</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Đánh giá ảnh hưởng và nghĩa vụ pháp lý</td>
+<td>Đầu mối + HT</td>
+<td>Loại dữ liệu (ngày sinh, tên cha mẹ của học sinh), số học sinh trong danh sách, xem <strong>Lịch sử phiên bản</strong> để biết có bị sửa không; HT kết luận vi phạm có thể gây tổn hại hay không</td>
+<td>Biên bản đánh giá</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Khắc phục/khôi phục</td>
+<td>Đầu mối</td>
+<td>Khôi phục phiên bản trước nếu bị sửa; rà mọi tệp khác của GVCN 6A bằng bảng rà soát; thông báo gia đình liên quan theo quyết định HT</td>
+<td>Bảng rà soát sau xử lý</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Ghi nhận, rút kinh nghiệm</td>
+<td>Đầu mối</td>
+<td>Phiếu sự cố; nguyên nhân gốc: dùng liên kết chỉnh sửa công khai để thu thông tin; biện pháp: thu thông tin bằng biểu mẫu chỉ ghi vào bảng nội bộ</td>
+<td>Phiếu sự cố đã duyệt</td>
+</tr>
+</tbody>
+</table>
+<p>Ở bước 4, nghĩa vụ thông báo: chậm nhất 72 giờ khi vi phạm có thể gây tổn hại, gửi cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an (Điều 23 Luật 91/2025; nội dung theo Điều 28, Mẫu 08 NĐ 356/2025). HT quyết định sau khi đánh giá; trong diễn tập, ghi chính xác giờ phát hiện và giờ từng bước để có căn cứ.</p>
+<p><strong>Bước 8. Nháp kịch bản bằng AI (tùy chọn).</strong> Dán bảng siêu dữ liệu (không có nội dung tệp, không đường liên kết thật) vào công cụ AI được phép với câu lệnh <code>p-m14</code>. Kiểm: bước 4 chỉ có đúng câu nghĩa vụ trên, không có thời hạn hay mức phạt nào khác.</p>
+<p><strong>Bước 9. Duyệt và ban hành.</strong> Đầu mối tổng hợp bảng rà soát sau xử lý, tỷ lệ MFA, nhật ký thử phục hồi, phiếu diễn tập; HT duyệt và đưa vào quy chế bảo vệ dữ liệu nội bộ. Chỉ định bộ phận, nhân sự bảo vệ dữ liệu theo Luật 91/2025 (Điều 33 khoản 2).</p>
+<p>Khác biệt OneDrive/SharePoint: chọn tệp → <strong>Quản lý quyền truy cập</strong> → ở mục liên kết, chọn <strong>Dừng chia sẻ</strong> hoặc xóa liên kết “Bất kỳ ai”; thêm người cụ thể ở mục <strong>Người</strong>. Xác minh 2 bước bật trong trang bảo mật tài khoản Microsoft. Kiểm tra lại tên nút trên tài khoản của trường.</p>
+<p><strong>SOP an ninh hằng học kỳ:</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Việc</th>
+<th>Người làm (R)</th>
+<th>Chịu trách nhiệm (A)</th>
+<th>Hạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Mỗi chủ sở hữu rà tệp có dữ liệu học sinh</td>
+<td>GV, NV</td>
+<td>Tổ trưởng</td>
+<td>Tuần 2 mỗi học kỳ</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tổng hợp bảng rà soát, chấm, xếp ưu tiên</td>
+<td>Đầu mối</td>
+<td>PHT</td>
+<td>Tuần 3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Thu hồi ưu tiên 1 ngay, ưu tiên 2 trong ngày, ưu tiên 3 trong tuần</td>
+<td>Chủ sở hữu</td>
+<td>Đầu mối</td>
+<td>Theo mức</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Kiểm tỷ lệ MFA theo nhóm tài khoản</td>
+<td>Đầu mối</td>
+<td>HT</td>
+<td>Tuần 3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Thử phục hồi sao lưu</td>
+<td>Kế toán/quản trị hệ thống</td>
+<td>Đầu mối</td>
+<td>Hằng tháng</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Diễn tập sự cố trên bàn</td>
+<td>Toàn bộ vai trò liên quan</td>
+<td>HT</td>
+<td>Mỗi học kỳ một lần</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Duyệt báo cáo, cập nhật quy chế</td>
+<td>Đầu mối</td>
+<td>HT</td>
+<td>Cuối học kỳ</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>Phần A – Lab L06 (20 phút). Mở Lab L06, bấm <strong>Nạp dữ liệu mẫu</strong>. Lab điền sẵn một bài làm có câu sai cố ý:</p>
+<ol>
+<li>Bấm <strong>Kiểm tra phân loại</strong>: kết quả “Đúng 5/10 (đã xếp 7/10)”. Đọc phản hồi: “Danh sách lớp kèm ngày sinh và tên cha mẹ” bị xếp Công khai; “Ghi chú của GVCN về hoàn cảnh gia đình” bị xếp Nội bộ, đúng ra là Riêng tư – nhạy cảm. Sửa đến 10/10.</li>
+<li>Bấm <strong>Chấm quyền chia sẻ</strong>: 2/4 đúng. “Dự thảo kế hoạch giáo dục nhà trường” báo Quá rộng; “Sổ theo dõi sức khỏe học sinh” báo Quá chặt vì nhân viên y tế cần chỉnh sửa. Sửa đến 4/4.</li>
+<li>Bấm <strong>Chấm các tin</strong>: 1/5 đạt. Chọn đúng 3 tin lừa đảo (Tin 1, 2, 3), mỗi tin ít nhất 2 dấu hiệu; Tin 4, 5 là hợp lệ. Bấm <strong>Mở liên kết trong thư (mô phỏng an toàn)</strong> ở Tin 1 để thấy trang đăng nhập giả; không gõ mật khẩu thật.</li>
+<li>Ở phần <strong>Bốn nguyên tắc vàng</strong>, đánh dấu những gì trường bạn đã thực hiện và kiểm chứng được. Bấm <strong>Tải kết quả Markdown</strong>.</li>
+</ol>
+<p>Phần B – Rà 10 tệp giả (25 phút). Làm Bước 1–3 mục 5 với tệp <code>ds-ra-soat-chia-se</code>. Đối chiếu Hình 1. Sau đó tự sửa cột D, E, F theo hướng xử lý và chấm lại đến khi 10/10 ĐÚNG.</p>
+<p>Phần C – Diễn tập (25 phút). Chia vai: GVCN 6A, quản trị nhóm lớp, đầu mối bảo vệ dữ liệu, HT. Chạy Bước 7. Dùng câu lệnh <code>p-m14</code> nếu muốn có bản nháp kịch bản; biến cần điền: <em>trường</em>, <em>nền tảng</em>, <em>tình huống</em>, <em>bảng tệp</em>.</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra đúng (đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình):</p>
+<blockquote>
+<p>Rà soát chia sẻ 10 tệp giả lập: ĐÚNG 4/10, QUÁ RỘNG 5/10, QUÁ CHẶT 1/10. Ưu tiên 1 (đã thu hồi lúc 08:20): TEP_03, TEP_09. Ưu tiên 2 (trong ngày): TEP_04, TEP_07 chuyển về người cụ thể, quyền xem. Ưu tiên 3: TEP_02 chuyển trong tổ chức, quyền nhận xét; TEP_08 cấp chỉnh sửa cho người cập nhật. MFA email công vụ 30/42 = 71,4%. Thử phục hồi “Sổ điểm giả lập”: 245/245 dòng, đạt. Diễn tập 6 bước hoàn thành; HT kết luận ở bước 4. Người duyệt: HT.</p>
+</blockquote>
+<p>Checklist:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Mọi tệp có dữ liệu cá nhân hoặc nhạy cảm chỉ chia sẻ người cụ thể.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không còn liên kết “Bất kỳ ai có liên kết” cho tệp không phải công khai.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Tệp QUÁ CHẶT đã được cấp đúng quyền, bản sao riêng đã gom về.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Tỷ lệ MFA ghi theo nhóm tài khoản, có mẫu số; không ghi mật khẩu, mã dự phòng.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Có ít nhất một lần thử phục hồi đạt, ghi ngày và thời gian.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Diễn tập đủ 6 bước đúng thứ tự, có giờ và bằng chứng.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Câu về nghĩa vụ thông báo đúng nguyên văn căn cứ Luật 91/2025, NĐ 356/2025; không có thời hạn tự thêm.</li>
+</ul>
+<p>Ca kiểm thử:</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tệp mẫu 10 dòng</td>
+<td>ĐÚNG 4, QUÁ RỘNG 5, QUÁ CHẶT 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>TEP_03</td>
+<td>QUÁ RỘNG, ưu tiên 1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>TEP_07 (nhạy cảm, trong tổ chức)</td>
+<td>QUÁ RỘNG, ưu tiên 2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>TEP_08 (quyền xem, cần chỉnh sửa)</td>
+<td>QUÁ CHẶT, ưu tiên 3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sửa TEP_03 thành Người cụ thể – Người xem</td>
+<td>ĐÚNG; QUÁ RỘNG còn 4; ưu tiên 1 còn TEP_09</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Gõ nhầm phạm vi “Trong to chuc” ở TEP_06</td>
+<td>Hạng 2 → QUÁ RỘNG (công thức nghi ngờ khi chữ lạ)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Bản phục hồi 240/245 dòng</td>
+<td>Không đạt, báo đầu mối</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Lab L06: nạp mẫu, chấm phân loại</td>
+<td>“Đúng 5/10 (đã xếp 7/10)”</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Bản nháp kịch bản có câu “phải báo Sở trong 24 giờ”</td>
+<td>Loại bỏ: không có căn cứ trong kho văn bản</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai nhanh: đếm số tệp có chữ “Bất kỳ ai” ở cột D và phân loại khác “Công khai”; con số này phải bằng 0 sau xử lý. Nếu thử phục hồi mà không so số dòng, bạn chưa biết bản sao có đủ.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Dữ liệu nhạy cảm nhất là sức khỏe, dị ứng, tiêm chủng và ảnh trẻ. Ma trận quyền tách rõ: nhân viên y tế sửa sổ sức khỏe; giáo viên lớp chỉ xem danh sách “trẻ cần lưu ý khi ăn” (không chi tiết bệnh); kế toán không xem. Ảnh trẻ trong thư mục chung để chế độ người cụ thể; ảnh chọn đăng trang trường cần sự đồng ý của cha mẹ theo Điều 24 Luật 91/2025. Diễn tập: ảnh lớp bị gửi nhầm vào nhóm công khai.</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>Rủi ro lớn là danh sách liên lạc phụ huynh bị lộ, kéo theo lừa đảo giả mạo “con cấp cứu” hay “nộp học phí gấp”. Ngoài thu hồi liên kết, nhà trường thông báo trước cho phụ huynh kênh liên lạc chính thức và câu “nhà trường không yêu cầu chuyển tiền qua tin nhắn”. Luyện Tin 3 của Lab L06 với tổ trưởng các khối.</p>
+<h3 id="thcs">THCS</h3>
+<p>Học sinh bắt đầu tự tạo và chia sẻ tệp trong học tập. Giáo viên chủ nhiệm hướng dẫn học sinh không chia sẻ “chỉnh sửa công khai” bài nhóm có ảnh bạn bè. Khi học sinh chuyển trường: thu hồi quyền vào thư mục lớp, khóa tài khoản theo quy chế. Diễn tập: ảnh chụp màn hình nhóm lớp có nội dung bắt nạt bị lan ra; quy trình 6 bước kết hợp phối hợp GVCN – tư vấn – gia đình (xem bài M16).</p>
+<h3 id="thpt">THPT</h3>
+<p>Ma trận quyền mở rộng cho hệ thống quản lý học sinh, LMS, văn phòng điện tử: tài khoản quản trị tách khỏi tài khoản dùng hằng ngày; ngân hàng câu hỏi, dữ liệu khảo thí và hồ sơ kế toán sao lưu 3-2-1, thử phục hồi trước mỗi đợt kiểm tra. Học bạ số phân quyền theo quy chế nội bộ (TT 70/2026, Điều 22 khoản 6).</p>
+<p>Điều kiện khó khăn: không có quản trị viên CNTT thì mỗi chủ sở hữu tự rà tệp của mình theo bảng in, tổ trưởng kiểm ngẫu nhiên 3 tệp mỗi người. Không có ổ cứng ngoài thì tối thiểu có hai nơi lưu khác nhau và một bản xuất định kỳ cất ngoài phòng máy; ghi rõ là chưa đạt đủ 3-2-1. Không có mạng khi diễn tập: dùng thẻ giấy ghi 6 bước, các nhóm xếp thứ tự và đóng vai.</p>
+<p><strong>Cảnh báo pháp lý:</strong> nghĩa vụ thông báo: chậm nhất 72 giờ khi vi phạm có thể gây tổn hại, gửi cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an (Điều 23 Luật 91/2025; nội dung theo Điều 28, Mẫu 08 NĐ 356/2025). NĐ 13/2023 đã hết hiệu lực từ 01/01/2026, không dùng làm căn cứ. Danh mục dữ liệu nhạy cảm và yêu cầu phân quyền, giới hạn truy cập theo NĐ 356/2025 (Điều 4); dữ liệu trẻ em theo Luật 91/2025 (Điều 24); trường chỉ định bộ phận, nhân sự bảo vệ dữ liệu (Điều 33 khoản 2). Luật An ninh mạng 116/2025/QH15 có hiệu lực từ 01/7/2026; đọc văn bản khi cập nhật quy chế. Bài chỉ mô phỏng nhận diện lừa đảo, không thực hành tấn công. Các trích dẫn chưa qua người duyệt pháp lý.</p>
+<p><strong>Chỉ số hiệu quả</strong> (đo theo tổ/nhóm tài khoản, không xếp hạng cá nhân; lần rà đầu tiên là baseline): số tệp không công khai còn mở “Bất kỳ ai có liên kết”; tỷ lệ tệp ĐÚNG trên tổng tệp đã rà; tỷ lệ bật MFA theo nhóm tài khoản; số lần thử phục hồi đạt/tổng lần thử; thời gian từ phát hiện đến ngăn chặn trong diễn tập. Mục tiêu ví dụ: sau một học kỳ, không còn tệp cá nhân/nhạy cảm mở công khai và tài khoản quản trị bật MFA đầy đủ. Không hứa trước kết quả.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho đầu mối bảo vệ dữ liệu hướng dẫn tổ trưởng và nhân viên (mỗi người thao tác trên tài khoản của mình, người hướng dẫn không cầm máy):</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Mục tiêu: kể tình huống TEP_03</td>
+<td>“Nếu là GVCN, việc đầu tiên bạn làm là gì?”</td>
+</tr>
+<tr>
+<td>5–13</td>
+<td>Bản chất: phạm vi × quyền, ma trận Hình 1</td>
+<td>“Vì sao ‘trong tổ chức’ vẫn chưa đủ an toàn cho ghi chú tư vấn?”</td>
+</tr>
+<tr>
+<td>13–23</td>
+<td>Demo: thu hồi liên kết một tệp giả, mở bằng trình duyệt ẩn danh để kiểm</td>
+<td>“Thu hồi khác xóa ở chỗ nào?”</td>
+</tr>
+<tr>
+<td>23–38</td>
+<td>Thực hành: mỗi người rà 5 tệp của mình theo bảng; bật xác minh 2 bước; xếp thẻ 6 bước</td>
+<td>“Tệp nào của bạn là ưu tiên 1?”</td>
+</tr>
+<tr>
+<td>38–45</td>
+<td>Phản hồi: chốt hạn thu hồi, lịch thử phục hồi; đọc đúng câu nghĩa vụ thông báo</td>
+<td>“Ai quyết định có phải thông báo? Căn cứ ở đâu?”</td>
+</tr>
+</tbody>
+</table>
+<p>Hoạt động đồng đẳng: hai người đổi máy, người này mở thử liên kết của người kia bằng trình duyệt ẩn danh; nếu mở được tệp không công khai thì cùng sửa. Hỗ trợ 1:1 cho người chưa từng bật xác minh 2 bước: ngồi cạnh, để họ tự bấm từng bước trên điện thoại của mình, người hỗ trợ không cầm điện thoại và không nhìn mã.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 4 tiêu chí (0 = chưa thấy, 1 = đang hình thành, 2 = đạt, 3 = tốt) và trả lời 4 câu hỏi có phản hồi. Minh chứng nộp vào <strong>P4</strong>: bảng rà soát trước/sau (dữ liệu giả), ma trận quyền theo vai trò, tỷ lệ MFA theo nhóm, một dòng nhật ký thử phục hồi, phiếu diễn tập 6 bước có giờ, tệp kết quả Lab L06.</p>
+<p>Hành động tiếp theo: trong 7 ngày, mỗi tổ rà xong tệp ưu tiên 1 của mình; trong 30 ngày, đầu mối tổ chức một lần thử phục hồi thật và một buổi diễn tập trên bàn, báo cáo HT.</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m14-an-ninh-phan-quyen--mn/" data-level="MN"><span class="badge">Mầm non</span><strong style="display:block;margin:.35rem 0">Bảng rà soát 8 tệp + ma trận quyền + MFA + sao lưu 3-2-1 + biên bản diễn tập 6 bước</strong><span class="hint">Trường Mầm non Minh Họa, xã Hòa Bình (hư cấu), 12 nhóm lớp, 340 trẻ, 2 điểm trường</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m14-an-ninh-phan-quyen--th/" data-level="TH"><span class="badge">Tiểu học</span><strong style="display:block;margin:.35rem 0">Bảng rà soát 9 tệp + ma trận quyền + MFA + thử phục hồi + biên bản sự cố 6 bước + thông báo phụ huynh</strong><span class="hint">Trường Tiểu học Hoa Sen, xã Tân Lập (hư cấu), 30 lớp, 1.050 học sinh, 52 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m14-an-ninh-phan-quyen--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Biên bản sự cố 6 bước + bảng rà soát 10 tệp + quy tắc chia sẻ cho học sinh + MFA + thử phục hồi</strong><span class="hint">Trường THCS Minh Họa, xã Hòa Bình (hư cấu), 24 lớp, 940 học sinh, 58 giáo viên</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m14-an-ninh-phan-quyen--thpt/" data-level="THPT"><span class="badge">THPT</span><strong style="display:block;margin:.35rem 0">Phiếu sự cố 6 bước + ma trận quyền theo hệ thống + rà soát 8 thư mục + MFA + sao lưu 3-2-1 trước kỳ kiểm tra</strong><span class="hint">Trường THPT Hoa Sen, phường Bình Minh (hư cấu), 42 lớp, 1.760 học sinh, 96 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. Tệp &quot;Ghi chú tư vấn học sinh&quot; (nhạy cảm) đang chia sẻ &quot;Trong tổ chức – Người nhận xét&quot;, GVCN chỉ cần người cụ thể xem. Kết luận?</legend><label class="opt"><input type="radio" name="q-pb-m14-an-ninh-phan-quyen-0" value="0"> <span>ĐÚNG, vì không mở cho người ngoài trường</span></label><label class="opt"><input type="radio" name="q-pb-m14-an-ninh-phan-quyen-0" value="1"> <span>QUÁ RỘNG cả phạm vi và quyền; ưu tiên 2, xử lý trong ngày</span></label><label class="opt"><input type="radio" name="q-pb-m14-an-ninh-phan-quyen-0" value="2"> <span>QUÁ CHẶT</span></label><div class="feedback" aria-live="polite" hidden></div><template>Dữ liệu nhạy cảm chỉ chia sẻ cho người cụ thể. &quot;Trong tổ chức&quot; cho mọi tài khoản của trường mở được, và quyền nhận xét cao hơn quyền xem cần thiết.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Phát hiện liên kết danh sách lớp bị mở công khai. Việc làm đầu tiên sau khi ghi giờ phát hiện là gì?</legend><label class="opt"><input type="radio" name="q-pb-m14-an-ninh-phan-quyen-1" value="0"> <span>Xóa tệp để không ai thấy nữa</span></label><label class="opt"><input type="radio" name="q-pb-m14-an-ninh-phan-quyen-1" value="1"> <span>Chủ sở hữu thu hồi liên kết, hạ quyền trong phạm vi quyền của mình, rồi báo đầu mối</span></label><label class="opt"><input type="radio" name="q-pb-m14-an-ninh-phan-quyen-1" value="2"> <span>Nhắn vào nhóm hỏi ai đã mở tệp</span></label><div class="feedback" aria-live="polite" hidden></div><template>Xóa tệp làm mất bằng chứng và lịch sử phiên bản. Hỏi trong nhóm làm lan rộng thêm. Ngăn chặn trong phạm vi quyền rồi báo đầu mối.</template></fieldset><fieldset data-answer="0"><legend>Câu 3. Câu nào nêu đúng nghĩa vụ thông báo khi vi phạm dữ liệu cá nhân?</legend><label class="opt"><input type="radio" name="q-pb-m14-an-ninh-phan-quyen-2" value="0"> <span>Chậm nhất 72 giờ khi vi phạm có thể gây tổn hại, gửi cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an (Điều 23 Luật 91/2025; nội dung theo Điều 28, Mẫu 08 NĐ 356/2025)</span></label><label class="opt"><input type="radio" name="q-pb-m14-an-ninh-phan-quyen-2" value="1"> <span>Trong 24 giờ, gửi Sở GD&amp;ĐT theo NĐ 13/2023</span></label><label class="opt"><input type="radio" name="q-pb-m14-an-ninh-phan-quyen-2" value="2"> <span>Không cần thông báo nếu đã thu hồi liên kết</span></label><div class="feedback" aria-live="polite" hidden></div><template>NĐ 13/2023 đã hết hiệu lực từ 01/01/2026. Căn cứ hiện hành là Luật 91/2025 và NĐ 356/2025; việc có thuộc trường hợp phải thông báo hay không do HT quyết định sau đánh giá.</template></fieldset><fieldset data-answer="1"><legend>Câu 4. Sao lưu 3-2-1 chỉ được coi là đạt khi nào?</legend><label class="opt"><input type="radio" name="q-pb-m14-an-ninh-phan-quyen-3" value="0"> <span>Khi có 3 bản sao trên cùng một ổ cứng</span></label><label class="opt"><input type="radio" name="q-pb-m14-an-ninh-phan-quyen-3" value="1"> <span>Khi có 3 bản, trên 2 loại phương tiện, 1 bản ở nơi khác hoặc ngoại tuyến, và đã thử phục hồi thành công</span></label><label class="opt"><input type="radio" name="q-pb-m14-an-ninh-phan-quyen-3" value="2"> <span>Khi phần mềm báo sao lưu xong</span></label><div class="feedback" aria-live="polite" hidden></div><template>Bản sao chưa từng phục hồi thử thì chưa biết có dùng được không. Thử phục hồi là phần bắt buộc của quy tắc.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Ma trận quyền và rà soát</th><td><label class="opt"><input type="radio" name="r-pb-m14-an-ninh-phan-quyen-0" value="0" data-ri="0"> <span>Chưa phân loại dữ liệu, chia sẻ theo thói quen</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m14-an-ninh-phan-quyen-0" value="1" data-ri="0"> <span>Phân loại được nhưng chấm sai tệp nhạy cảm mở trong tổ chức</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m14-an-ninh-phan-quyen-0" value="2" data-ri="0"> <span>Chấm đúng 10 tệp (4 ĐÚNG, 5 QUÁ RỘNG, 1 QUÁ CHẶT) và có ma trận vai trò</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m14-an-ninh-phan-quyen-0" value="3" data-ri="0"> <span>Như mức 2, giải thích được vì sao QUÁ CHẶT cũng là rủi ro và có lịch rà soát định kỳ</span></label></td></tr><tr><th scope="row">MFA và sao lưu</th><td><label class="opt"><input type="radio" name="r-pb-m14-an-ninh-phan-quyen-1" value="0" data-ri="1"> <span>Chưa bật MFA, chưa có bản sao lưu</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m14-an-ninh-phan-quyen-1" value="1" data-ri="1"> <span>Có sao lưu nhưng chưa từng thử phục hồi, hoặc MFA chỉ cho một vài người</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m14-an-ninh-phan-quyen-1" value="2" data-ri="1"> <span>Checklist MFA theo nhóm tài khoản có tỷ lệ; sao lưu 3-2-1 có một lần thử phục hồi đạt</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m14-an-ninh-phan-quyen-1" value="3" data-ri="1"> <span>Như mức 2, thử phục hồi định kỳ có ghi thời gian, mã dự phòng cất đúng nơi</span></label></td></tr><tr><th scope="row">Diễn tập sự cố</th><td><label class="opt"><input type="radio" name="r-pb-m14-an-ninh-phan-quyen-2" value="0" data-ri="2"> <span>Không có quy trình, xóa tệp ngay khi phát hiện</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m14-an-ninh-phan-quyen-2" value="1" data-ri="2"> <span>Có bước nhưng sai thứ tự hoặc bỏ bước đánh giá nghĩa vụ</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m14-an-ninh-phan-quyen-2" value="2" data-ri="2"> <span>Đủ 6 bước đúng thứ tự, có người làm, giờ, bằng chứng</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m14-an-ninh-phan-quyen-2" value="3" data-ri="2"> <span>Như mức 2, có phiếu sự cố, nguyên nhân gốc và biện pháp phòng ngừa đã giao việc</span></label></td></tr><tr><th scope="row">Đúng luật, không bịa</th><td><label class="opt"><input type="radio" name="r-pb-m14-an-ninh-phan-quyen-3" value="0" data-ri="3"> <span>Đưa thời hạn, mức phạt không có căn cứ hoặc trích NĐ 13/2023 đã hết hiệu lực làm căn cứ</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m14-an-ninh-phan-quyen-3" value="1" data-ri="3"> <span>Trích đúng văn bản nhưng tự thêm chi tiết</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m14-an-ninh-phan-quyen-3" value="2" data-ri="3"> <span>Nêu đúng nghĩa vụ thông báo theo Điều 23 Luật 91/2025, nội dung theo Điều 28, Mẫu 08 NĐ 356/2025; HT quyết định</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m14-an-ninh-phan-quyen-3" value="3" data-ri="3"> <span>Như mức 2, có đầu mối bảo vệ dữ liệu được chỉ định và quy chế nội bộ dự thảo</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-pb-m14-an-ninh-phan-quyen">Ghi chú riêng cho bài này</label><textarea id="notes-pb-m14-an-ninh-phan-quyen" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 23 khoản 1 – thông báo cơ quan chuyên trách chậm nhất 72 giờ khi vi phạm có thể gây tổn hại</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#nd356-2025"><strong>356/2025/NĐ-CP</strong></a> – Quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân · <em>Điều 28 và Mẫu 08 – nội dung thông báo vi phạm</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#nd356-2025"><strong>356/2025/NĐ-CP</strong></a> – Quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân · <em>Điều 4 – danh mục dữ liệu nhạy cảm; khoản 2 phân quyền, giới hạn truy cập</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 33 khoản 2 – chỉ định bộ phận, nhân sự bảo vệ dữ liệu</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 24 – dữ liệu trẻ em</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt70-2026"><strong>70/2026/TT-BGDĐT</strong></a> – Quy định về học bạ số · <em>Điều 22 khoản 6 – quy chế nội bộ phân quyền</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#luat116-2025"><strong>116/2025/QH15</strong></a> – Luật An ninh mạng<br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (26/11/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

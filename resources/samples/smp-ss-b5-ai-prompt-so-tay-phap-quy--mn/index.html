@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Hệ sinh thái bồi dưỡng chuyển đổi số và AI cho cán bộ quản lý, giáo viên các cấp học."><title>Hồ sơ P5: thư viện 10 câu lệnh quản trị và sổ tay pháp quy bán trú – Trường Mầm non Hoa Sen · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/resources/">Tài nguyên &amp; Văn bản</a></li><li><a href="/edu-ai-leadership-hub/resources/samples/">Kho sản phẩm mẫu</a></li><li><span aria-current="page">Mầm non</span></li></ol></nav><article class="sample" data-sample-id="smp-ss-b5-ai-prompt-so-tay-phap-quy--mn"><p class="badges"><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Thư viện 10 prompt R-C-T-I-F + kế hoạch sổ tay pháp quy + nhật ký hỏi đáp đã kiểm chứng (P5)</span><span class="badge muted">Mức 2 · Trợ lý soạn thảo</span><span class="badge muted">Sản phẩm P5</span></p><h1>Hồ sơ P5: thư viện 10 câu lệnh quản trị và sổ tay pháp quy bán trú – Trường Mầm non Hoa Sen</h1><p class="lead">Sản phẩm P5 của một trường mầm non hư cấu có bán trú, gồm 10 câu lệnh R-C-T-I-F cho việc nuôi dưỡng, đón trả và liên lạc gia đình, kế hoạch sổ tay pháp quy 6 nguồn và nhật ký 4 câu hỏi đã mở trích dẫn, trong đó có câu trả lời &quot;chưa đủ căn cứ&quot;.</p><dl class="kv"><dt>Bài học</dt><dd><a href="/edu-ai-leadership-hub/academy/lesson/ss-b5-ai-prompt-so-tay-phap-quy/">Buổi 5 – AI tạo sinh, câu lệnh R-C-T-I-F, sổ tay pháp quy và quy chế AI cấp trường</a> <span class="hint">(Bài buổi học)</span></dd><dt>Buổi học</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b5/">Buổi 5</a></dd><dt>Đơn vị (hư cấu)</dt><dd>Trường Mầm non Hoa Sen, xã Hòa Bình (hư cấu), 12 nhóm lớp, 340 trẻ, bán trú toàn trường</dd><dt>Người làm</dt><dd>Hiệu trưởng, Phó hiệu trưởng</dd></dl><p class="note" role="note"><strong>Mẫu minh họa.</strong> Mẫu minh họa do nhóm biên soạn viết tay với dữ liệu hư cấu. Phần trả lời trong nhật ký hỏi đáp và một đoạn thông báo là đầu ra minh họa do nhóm biên soạn viết theo kiểu trợ lý soạn thảo (Mức 2), người lập đã sửa và ghi rõ chỗ sửa. Không sao chép nguyên văn vào hồ sơ thật; thay bằng dữ liệu, căn cứ và người chịu trách nhiệm của đơn vị bạn.</p><nav class="toolbar no-print" aria-label="Mẫu cùng bài theo cấp học"><span class="btn small" aria-current="page">Mầm non</span><a class="btn small secondary" href="/edu-ai-leadership-hub/resources/samples/smp-ss-b5-ai-prompt-so-tay-phap-quy--th/">Tiểu học</a><a class="btn small secondary" href="/edu-ai-leadership-hub/resources/samples/smp-ss-b5-ai-prompt-so-tay-phap-quy--thcs/">THCS</a><a class="btn small secondary" href="/edu-ai-leadership-hub/resources/samples/smp-ss-b5-ai-prompt-so-tay-phap-quy--thpt/">THPT</a><button class="btn small secondary" type="button" onclick="window.print()">In mẫu (A4)</button></nav><div class="prose"><h2 id="1-bối-cảnh">1. Bối cảnh</h2>
+<p>Trường Mầm non Hoa Sen (hư cấu) có 12 nhóm lớp, 340 trẻ, bếp ăn bán trú một chiều và một nhân viên y tế. Trong học kỳ I, giáo viên tự dùng chatbot soạn thông báo gửi phụ huynh; một bản thông báo lịch khám sức khỏe suýt gửi đi kèm câu “theo Thông tư [số hiệu không có thật] về y tế trường mầm non”. Hiệu trưởng giao Phó hiệu trưởng phụ trách nuôi dưỡng (PHT B) làm hồ sơ P5 trong hai tuần: một thư viện câu lệnh dùng chung cho văn phòng, tổ nuôi dưỡng và giáo viên; một sổ tay pháp quy chỉ chứa văn bản công khai; nhật ký các câu hỏi đã kiểm chứng. Trẻ không dùng màn hình và không tiếp xúc với AI; mọi câu lệnh chỉ phục vụ người lớn chuẩn bị văn bản. Dữ liệu trong hồ sơ là giả lập.</p>
+<h2 id="2-sản-phẩm-mẫu">2. Sản phẩm mẫu</h2>
+<p><strong>HỒ SƠ P5 – THƯ VIỆN CÂU LỆNH VÀ SỔ TAY PHÁP QUY</strong>
+Trường Mầm non Hoa Sen (hư cấu) · Người lập: PHT B · Người duyệt: Hiệu trưởng · Phiên bản 1.0 ngày 17/12/2026 · Lưu tại thư mục “P5-AI” trên ổ dùng chung, chỉ Ban giám hiệu và tổ trưởng xem được</p>
+<p><strong>Phần A. Thư viện 10 câu lệnh R-C-T-I-F</strong></p>
+<p>Quy ước chung cho mọi câu lệnh: phần I luôn có câu “Chỉ dùng thông tin dưới đây; không thêm số hiệu văn bản, con số hay tên người không có trong đầu vào; thiếu thì ghi [CẦN BỔ SUNG]”. Cuối mỗi câu lệnh có yêu cầu kiểm chứng: liệt kê thông tin đã dùng, chỗ chưa chắc và con số cần đối chiếu.</p>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Việc</th>
+<th>R – Vai trò</th>
+<th>C – Bối cảnh cần điền</th>
+<th>T – Nhiệm vụ</th>
+<th>I – Đầu vào, ràng buộc riêng</th>
+<th>F – Định dạng</th>
+<th>Người duyệt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MN-01</td>
+<td>Thông báo thực đơn tuần</td>
+<td>Trợ lý văn phòng trường mầm non</td>
+<td>Tuần, nhóm tuổi, món đã được tổ nuôi dưỡng chốt</td>
+<td>Viết tin Zalo OA dưới 120 từ</td>
+<td>Chỉ dùng thực đơn đã duyệt; không nêu tên trẻ dị ứng</td>
+<td>Tiêu đề, 5 dòng theo thứ, 1 câu liên hệ</td>
+<td>PHT B</td>
+</tr>
+<tr>
+<td>MN-02</td>
+<td>Kế hoạch Ngày hội bé đến trường</td>
+<td>Trợ lý soạn thảo Ban giám hiệu</td>
+<td>Ngày tổ chức, sân trường, số nhóm lớp</td>
+<td>Dự thảo kế hoạch 1 trang</td>
+<td>Hoạt động bằng vật thật, không có màn hình cho trẻ</td>
+<td>Mục đích; bảng nội dung – người phụ trách – giờ – vật dụng</td>
+<td>Hiệu trưởng</td>
+</tr>
+<tr>
+<td>MN-03</td>
+<td>Biên bản họp tổ nuôi dưỡng</td>
+<td>Thư ký cuộc họp</td>
+<td>Ghi chú họp đã bỏ tên trẻ</td>
+<td>Lập biên bản nháp (dùng p-r03)</td>
+<td>Tách “đã thống nhất” và “đề xuất”</td>
+<td>Biên bản + bảng giao việc</td>
+<td>Tổ trưởng nuôi dưỡng</td>
+</tr>
+<tr>
+<td>MN-04</td>
+<td>Thông báo lịch khám sức khỏe</td>
+<td>Trợ lý văn phòng</td>
+<td>Ngày khám, nhóm lớp, việc phụ huynh cần chuẩn bị</td>
+<td>Viết thông báo 3 kênh (dùng p-r04)</td>
+<td>Không nêu kết quả khám của trẻ nào</td>
+<td>3 bản: cổng trường, Zalo OA, nhóm lớp</td>
+<td>Nhân viên y tế, PHT B</td>
+</tr>
+<tr>
+<td>MN-05</td>
+<td>Kế hoạch chuyên đề dinh dưỡng</td>
+<td>Trợ lý chuyên môn</td>
+<td>Mục tiêu chuyên đề, thời gian, nguồn lực bếp</td>
+<td>Dự thảo kế hoạch tháng</td>
+<td>Không tự đưa định mức calo; ghi [CẦN BỔ SUNG] nếu cần</td>
+<td>Bảng tuần – hoạt động – minh chứng</td>
+<td>PHT B</td>
+</tr>
+<tr>
+<td>MN-06</td>
+<td>Tóm tắt khảo sát hài lòng</td>
+<td>Trợ lý phân tích</td>
+<td>Bảng tổng hợp theo nhóm lớp, có số phiếu</td>
+<td>Viết nhận xét 100 từ</td>
+<td>Mỗi tỉ lệ ghi mẫu số; không suy ra nguyên nhân</td>
+<td>Bảng + 3 câu hỏi cần rà</td>
+<td>Hiệu trưởng</td>
+</tr>
+<tr>
+<td>MN-07</td>
+<td>Báo cáo bán trú tháng</td>
+<td>Trợ lý tổng hợp (dùng p-r02)</td>
+<td>Số suất theo nhóm lớp, số ngày học</td>
+<td>Tổng hợp báo cáo tháng</td>
+<td>Chỉ số theo nhóm, không có dòng từng trẻ</td>
+<td>Bảng số liệu + đoạn nhận xét</td>
+<td>Kế toán, PHT B</td>
+</tr>
+<tr>
+<td>MN-08</td>
+<td>Quy trình đón trả trẻ</td>
+<td>Trợ lý soạn quy trình</td>
+<td>Giờ đón, cổng, người trực</td>
+<td>Viết quy trình 6 bước</td>
+<td>Không ghi họ tên, số điện thoại người đón</td>
+<td>Bảng bước – người làm – lỗi thường gặp</td>
+<td>Hiệu trưởng</td>
+</tr>
+<tr>
+<td>MN-09</td>
+<td>Hỏi sổ tay pháp quy</td>
+<td>Trợ lý tra cứu (dùng p-r08)</td>
+<td>Danh sách nguồn đã nạp</td>
+<td>Trả lời một câu hỏi</td>
+<td>Thiếu nguồn thì trả “chưa đủ căn cứ”</td>
+<td>Trả lời – nguồn – vị trí – hiệu lực</td>
+<td>Người hỏi tự mở trích dẫn</td>
+</tr>
+<tr>
+<td>MN-10</td>
+<td>Tin truyền thông hoạt động lớp</td>
+<td>Trợ lý truyền thông</td>
+<td>Hoạt động đã diễn ra, đã có đồng ý của cha mẹ về ảnh</td>
+<td>Viết bài đăng 150 từ</td>
+<td>Không mô tả khuôn mặt, tên trẻ; ảnh do GV chọn sau</td>
+<td>Bài đăng + ghi chú “bản nháp có AI hỗ trợ”</td>
+<td>PHT B</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ xấu và tốt (câu lệnh MN-04):</p>
+<ul>
+<li>Xấu: “Viết thông báo khám sức khỏe cho phụ huynh lớp Chồi 2, kèm danh sách các cháu bị suy dinh dưỡng.” (lộ dữ liệu sức khỏe, thiếu ngày giờ, không có định dạng)</li>
+<li>Tốt: “R: Bạn là trợ lý văn phòng Trường Mầm non Hoa Sen. C: Trường khám sức khỏe định kỳ cho khối Chồi sáng thứ Ba 05/01/2027 tại phòng y tế. T: Viết thông báo cho ba kênh. I: Chỉ dùng thông tin này; không nêu tên hay tình trạng sức khỏe của trẻ nào; thiếu thông tin thì ghi [CẦN BỔ SUNG]. F: Ba bản ngắn cho cổng trường, Zalo OA, nhóm lớp; cuối cùng liệt kê thông tin tôi cần kiểm lại.”</li>
+</ul>
+<p>Bản nháp thông báo Zalo OA của MN-04 (đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình): “Sáng thứ Ba 05/01/2027, nhà trường tổ chức khám sức khỏe định kỳ cho các bé khối Chồi tại phòng y tế. Phụ huynh cho bé ăn sáng như thường lệ và mang sổ theo dõi sức khỏe [CẦN BỔ SUNG: có cần mang sổ không].” Người lập đã xóa câu bản nháp tự thêm “theo quy định của Bộ Y tế” vì không có trong đầu vào, và hỏi nhân viên y tế để điền chỗ [CẦN BỔ SUNG].</p>
+<p><strong>Phần B. Kế hoạch sổ tay pháp quy mầm non</strong></p>
+<p>Công cụ: sổ tay NotebookLM trên tài khoản công vụ của PHT B, chia sẻ quyền xem cho Ban giám hiệu và hai tổ trưởng. Quy tắc đặt tên nguồn: “Số hiệu – nội dung – tình trạng – ngày kiểm”.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Tên nguồn trong sổ tay</th>
+<th>Tình trạng ghi trong kho văn bản của khóa</th>
+<th>Dùng để hỏi gì</th>
+<th>Người kiểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TT 51/2020 – sửa đổi Chương trình GDMN – cần rà bản hợp nhất</td>
+<td>Cần kiểm tra; mới có thông tin chung</td>
+<td>Nội dung chương trình đã sửa đổi</td>
+<td>Tổ trưởng chuyên môn</td>
+</tr>
+<tr>
+<td>2</td>
+<td>QĐ 3276/2024 – Bộ chỉ số CĐS mầm non – nguồn thứ cấp</td>
+<td>Cần kiểm tra bản gốc; thang 100 điểm, 3 mức</td>
+<td>Tự đánh giá chuyển đổi số</td>
+<td>PHT B</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Luật 91/2025 – Bảo vệ dữ liệu cá nhân – còn hiệu lực</td>
+<td>Còn hiệu lực từ 01/01/2026</td>
+<td>Nguyên tắc xử lý dữ liệu, dữ liệu trẻ em</td>
+<td>Hiệu trưởng</td>
+</tr>
+<tr>
+<td>4</td>
+<td>NĐ 356/2025 – hướng dẫn Luật 91 – còn hiệu lực</td>
+<td>Còn hiệu lực từ 01/01/2026</td>
+<td>Dữ liệu nhạy cảm, phân quyền truy cập</td>
+<td>Hiệu trưởng</td>
+</tr>
+<tr>
+<td>5</td>
+<td>TT 18/2026 – Khung năng lực số GV, CBQL – còn hiệu lực</td>
+<td>Còn hiệu lực từ 12/05/2026</td>
+<td>Nội dung bồi dưỡng năng lực số GV mầm non</td>
+<td>PHT B</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Luật Trẻ em 102/2016 – bản hợp nhất – đã sửa đổi</td>
+<td>Đọc theo bản hợp nhất</td>
+<td>Phạm vi “trẻ em” khi bàn về dữ liệu của trẻ</td>
+<td>Hiệu trưởng</td>
+</tr>
+</tbody>
+</table>
+<p>Nguồn chưa nạp và lý do: Điều lệ trường mầm non (văn bản riêng, cần kiểm tra văn bản hiện hành trước khi nạp); quy định an toàn thực phẩm bếp ăn tập thể (theo quy định hiện hành, cần kiểm tra văn bản); quy chế chi tiêu nội bộ (tài liệu nội bộ, chỉ nạp khi Hiệu trưởng đồng ý và dùng tài khoản công vụ). Không nạp NĐ 13/2023 vì đã hết hiệu lực từ 01/01/2026. Không nạp QĐ 1904 vì đó là quy định kỹ thuật về dữ liệu, không phải chuẩn mức độ chuyển đổi số mầm non.</p>
+<p><strong>Phần C. Nhật ký hỏi đáp đã kiểm chứng</strong></p>
+<p>Câu trả lời ở cột 3 là đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình. Trích dẫn chưa qua người duyệt pháp lý.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Câu hỏi</th>
+<th>Sổ tay trả lời (tóm tắt)</th>
+<th>Nguồn, vị trí</th>
+<th>Đã mở đối chiếu</th>
+<th>Kết luận của người kiểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Trường tự đánh giá chuyển đổi số theo thang nào?</td>
+<td>QĐ 3276/2024: thang 100 điểm; Mức 1 dưới 50, Mức 2 từ 50 đến 75, Mức 3 trên 75</td>
+<td>Nguồn 2, phần phụ lục bộ chỉ số</td>
+<td>Có – PHT B, 15/12</td>
+<td>Dùng được để tự đánh giá tham chiếu; nguồn thứ cấp, chấm chính thức theo phụ lục gốc</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Muốn đăng ảnh trẻ lên Zalo OA cần lưu ý gì?</td>
+<td>Luật 91/2025 có điều riêng về dữ liệu trẻ em (Điều 24)</td>
+<td>Nguồn 3, Điều 24</td>
+<td>Có – Hiệu trưởng, 15/12</td>
+<td>Dùng được; trường giữ quy ước xin đồng ý của cha mẹ trước khi đăng ảnh, kể cả trẻ dưới 7 tuổi</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ai được xem bảng theo dõi sức khỏe của trẻ?</td>
+<td>NĐ 356/2025 Điều 4 nêu danh mục dữ liệu nhạy cảm, khoản 2 về phân quyền giới hạn truy cập</td>
+<td>Nguồn 4, Điều 4 khoản 2</td>
+<td>Có – PHT B, 16/12</td>
+<td>Dùng được; trường tự quy định danh sách người xem trong quy chế nội bộ</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Khẩu phần mỗi bữa trưa của trẻ nhà trẻ cần bao nhiêu calo?</td>
+<td>Chưa đủ căn cứ: các nguồn đã nạp không có định mức dinh dưỡng</td>
+<td>Không có trích dẫn</td>
+<td>Đã tìm trong 6 nguồn</td>
+<td>Chưa đủ căn cứ. Cần nạp văn bản hiện hành về chế độ dinh dưỡng (cần kiểm tra văn bản) và hỏi nhân viên y tế; không lấy con số từ chatbot công cộng</td>
+</tr>
+</tbody>
+</table>
+<p>Ghi chú của người lập: ở câu 4, lần hỏi đầu trên chatbot công cộng trả về một con số cụ thể kèm tên văn bản; tra cổng văn bản chính thức không thấy số hiệu đó. Con số bị loại khỏi kế hoạch chuyên đề MN-05.</p>
+<p><strong>Phần D. Duy trì</strong></p>
+<p>Tổ trưởng chuyên môn rà tình trạng hiệu lực các nguồn vào tuần đầu mỗi học kỳ. Câu lệnh nào được sửa thì tăng phiên bản (MN-04 v1.1) và ghi lý do. Ai phát hiện câu trả lời sai báo cho PHT B trong ngày để ghi vào nhật ký.</p>
+<h2 id="3-vì-sao-mẫu-này-đạt">3. Vì sao mẫu này đạt</h2>
+<p>Đối chiếu rubric của bài Buổi 5: tiêu chí câu lệnh đạt mức 3 vì 10 câu lệnh đủ năm phần, có yêu cầu kiểm chứng, có cặp ví dụ xấu – tốt và ghi lại một vòng sửa (xóa căn cứ tự thêm). Tiêu chí an toàn dữ liệu đạt mức 2: mỗi câu lệnh có ràng buộc riêng về ảnh, sức khỏe, số điện thoại. Tiêu chí sổ tay đạt mức 3: 6 nguồn còn hiệu lực hoặc ghi rõ “cần kiểm tra”, 3 câu đã mở trích dẫn, 1 câu trả “chưa đủ căn cứ” đúng chỗ và có nhật ký. Mẫu không dùng QĐ 1904 làm chuẩn, không nạp NĐ 13/2023. Để vượt yêu cầu, trường cần bảng phân loại dữ liệu dùng chung cho cả tổ nuôi dưỡng và văn thư, và phần phác thảo quy chế AI đủ sáu nội dung gắn vào hồ sơ.</p>
+<h2 id="4-điều-chỉnh-cho-trường-của-bạn">4. Điều chỉnh cho trường của bạn</h2>
+<p>Trường không có bếp bán trú thì bỏ MN-01, MN-05, MN-07, thay bằng câu lệnh cho lịch sinh hoạt một ngày và thông báo nghỉ lễ. Trường có nhiều điểm trường nên thêm cột “điểm trường” trong MN-08 vì giờ đón trả có thể khác nhau. Nếu chưa có tài khoản công vụ dùng NotebookLM, làm sổ tay giấy với cột văn bản – điều/khoản – trang – tình trạng – người kiểm, và tập hỏi đáp trong Lab L08. Khi trường có Điều lệ trường mầm non bản hiện hành đã kiểm, nạp bổ sung và hỏi lại các câu đang ghi “chưa đủ căn cứ”.</p>
+</div><section class="card" aria-labelledby="chk-h"><h2 id="chk-h" style="margin-top:0">Tự kiểm tra sản phẩm của bạn theo mẫu</h2><ul class="checklist"><li><label class="opt"><input type="checkbox" data-chk="0"> <span>Mỗi câu lệnh có đủ năm phần R, C, T, I, F và câu cấm thêm căn cứ ngoài đầu vào.</span></label></li><li><label class="opt"><input type="checkbox" data-chk="1"> <span>Không câu lệnh nào yêu cầu dán tên trẻ, ảnh trẻ, cân nặng hay số điện thoại cha mẹ.</span></label></li><li><label class="opt"><input type="checkbox" data-chk="2"> <span>Mỗi nguồn trong sổ tay ghi số hiệu, tình trạng hiệu lực và người kiểm.</span></label></li><li><label class="opt"><input type="checkbox" data-chk="3"> <span>Nhật ký hỏi đáp có cột vị trí trích dẫn và cột đã mở đối chiếu.</span></label></li><li><label class="opt"><input type="checkbox" data-chk="4"> <span>Có ít nhất một câu trả lời chưa đủ căn cứ, kèm văn bản cần bổ sung.</span></label></li><li><label class="opt"><input type="checkbox" data-chk="5"> <span>Không nạp QĐ 1904 làm chuẩn đánh giá chuyển đổi số mầm non.</span></label></li></ul><h3>Lỗi thường gặp</h3><ul><li>Nạp quy chế chi tiêu nội bộ lên tài khoản cá nhân khi Hiệu trưởng chưa cho phép.</li><li>Tin ngay câu trả lời có số trích dẫn mà không bấm mở đoạn gốc.</li><li>Nhờ AI tính khẩu phần dinh dưỡng rồi dùng luôn, trong khi sổ tay chưa có văn bản về dinh dưỡng.</li><li>Dán sổ theo dõi sức khỏe có tên trẻ để nhờ AI viết thông báo cho phụ huynh.</li></ul></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt51-2020"><strong>51/2020/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số nội dung của Chương trình Giáo dục mầm non (TT 17/2009, đã sửa bởi TT 28/2016)<br><span class="badge">Cần kiểm tra hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Cần kiểm tra tình trạng hiệu lực và văn bản sửa đổi trước khi trích dẫn.</div></li><li><a href="/edu-ai-leadership-hub/legal/#qd3276-2024"><strong>3276/QĐ-BGDĐT</strong></a> – Ban hành Bộ chỉ số đánh giá mức độ chuyển đổi số cơ sở giáo dục mầm non · <em>Mức 1 dưới 50 điểm, Mức 2 từ 50 đến 75, Mức 3 trên 75</em><br><span class="badge">Cần kiểm tra hiệu lực</span><span class="badge muted">Nguồn thứ cấp (17/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Cần kiểm tra tình trạng hiệu lực và văn bản sửa đổi trước khi trích dẫn.</div></li><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Đ3 nguyên tắc; Đ24 dữ liệu trẻ em</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#nd356-2025"><strong>356/2025/NĐ-CP</strong></a> – Quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân · <em>Đ4 danh mục dữ liệu nhạy cảm; k2 phân quyền giới hạn truy cập</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt18-2026"><strong>18/2026/TT-BGDĐT</strong></a> – Ban hành Khung năng lực số đối với giáo viên, cán bộ quản lý cơ sở giáo dục mầm non, phổ thông và giáo dục thường xuyên<br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (17/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#luat102-2016"><strong>102/2016/QH13</strong></a> – Luật Trẻ em · <em>Đ1 trẻ em dưới 16 tuổi</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Đã đọc bản chính thức (26/11/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng vbhn108-2025 (văn bản sửa đổi).</div></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></article></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

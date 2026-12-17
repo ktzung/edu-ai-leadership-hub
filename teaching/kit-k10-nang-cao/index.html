@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="HS lớp 5 lắp mạch điện đơn giản trên thẻ giấy và phần mềm mô phỏng để tìm vì sao đèn không sáng, phân biệt vật dẫn điện và cách điện, rồi tự viết quy tắc an toàn điện ở nhà. Không có thao tác nào với ổ cắm hay điện lưới."><title>Thám tử mạch hở: lắp mạch điện bằng thẻ giấy và mô phỏng, không chạm điện lưới · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><span aria-current="page">Thám tử mạch hở: lắp mạch điện bằng thẻ giấy và mô phỏng, không chạm điện lưới</span></li></ol></nav><article class="lesson" data-lesson-id="kit-k10-nang-cao"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Tiểu học</span><span class="badge muted">Nâng cao</span><span class="badge muted">35 phút</span><span class="badge muted">K10</span></p><h1>Thám tử mạch hở: lắp mạch điện bằng thẻ giấy và mô phỏng, không chạm điện lưới</h1><p class="lead">HS lớp 5 lắp mạch điện đơn giản trên thẻ giấy và phần mềm mô phỏng để tìm vì sao đèn không sáng, phân biệt vật dẫn điện và cách điện, rồi tự viết quy tắc an toàn điện ở nhà. Không có thao tác nào với ổ cắm hay điện lưới.</p><dl class="kv"><dt>Dành cho</dt><dd>Giáo viên, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b7/">Buổi 7: Trường học thông minh và lãnh đạo chuyên môn</a></dd><dt>Cần có trước</dt><dd>HS biết đọc kí hiệu cực dương (+), cực âm (−) trên pin; GV đã in và cắt bộ thẻ mạch giấy; nếu dùng phần mềm, đã thử trên máy của lớp</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>HS dự đoán đúng đèn sáng hay tắt ở ít nhất 5/6 mạch trên phiếu và giải thích bằng khái niệm mạch kín, mạch hở</li><li>HS phân loại đúng 6 vật liệu thành vật dẫn điện và vật cách điện, nêu lý do dây điện có lõi kim loại và vỏ nhựa</li><li>HS chỉ ra ít nhất 3 chỗ có thể làm đèn pin không sáng và viết 3 quy tắc an toàn điện ở nhà</li><li>GV tổ chức được mô phỏng bằng thẻ giấy khi không có máy, và dò được lỗi an toàn trong bản nháp AI</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-k10-nc">p-k10-nc</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Lớp 5B <strong>Trường Minh Họa</strong> (trường giả lập, 30 HS, mã <code>HS_DEMO_01</code> đến <code>HS_DEMO_30</code>) làm phiếu khảo sát đầu chủ đề Năng lượng điện. Kết quả (dữ liệu giả lập):</p>
+<table>
+<thead>
+<tr>
+<th>Câu hỏi khảo sát</th>
+<th style="text-align: right">Số HS chọn sai</th>
+<th style="text-align: right">Tổng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Một dây từ cực + của pin chạm vào đèn thì đèn sáng</td>
+<td style="text-align: right">17</td>
+<td style="text-align: right">30</td>
+</tr>
+<tr>
+<td>Công tắc “mở” thì đèn sáng</td>
+<td style="text-align: right">21</td>
+<td style="text-align: right">30</td>
+</tr>
+<tr>
+<td>Có thể cắm thử bóng đèn nhỏ vào ổ điện để xem sáng không</td>
+<td style="text-align: right">11</td>
+<td style="text-align: right">30</td>
+</tr>
+</tbody>
+</table>
+<p>Cùng tuần, bác bảo vệ báo đèn pin của phòng trực không sáng. Một HS nói “để em mang về cắm điện thử”. Đây là lúc dạy bài mạch điện, nhưng trường không có đủ bộ thiết bị cho 8 nhóm.</p>
+<p>Hệ quả nếu làm sai:</p>
+<ul>
+<li>Dạy chay bằng lời, HS thuộc “mạch kín là mạch kín” mà không biết tìm chỗ hở.</li>
+<li>Cho HS thử với nguồn điện không an toàn là rủi ro điện giật, không thể khắc phục.</li>
+<li>Không gỡ nhầm lẫn “công tắc mở”, HS mang lỗi này lên THCS khi học vẽ sơ đồ mạch.</li>
+</ul>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Mạch điện đơn giản</strong> gồm nguồn điện (pin), dây dẫn, vật dùng điện (bóng đèn) và có thể có công tắc. Đèn chỉ sáng khi dòng điện đi được <strong>một vòng liền</strong>: từ một cực của pin, qua dây, qua đèn, về cực còn lại. Vòng liền là <strong>mạch kín</strong>. Đứt ở bất kỳ chỗ nào là <strong>mạch hở</strong>, đèn tắt.</p>
+<p>Ẩn dụ: đường ray tàu đồ chơi khép thành vòng. Thiếu một đoạn ray, tàu không chạy hết vòng. Công tắc giống chiếc cầu bắc qua chỗ đứt: hạ cầu (đóng) thì tàu qua được; nhấc cầu (mở) thì tàu dừng.</p>
+<p>Ví dụ đúng: pin – dây – đèn – dây – về pin, đèn sáng. Phản ví dụ: chỉ một dây từ cực + đến đèn, đèn không sáng vì không có đường về cực −.</p>
+<table>
+<thead>
+<tr>
+<th>Dễ nhầm</th>
+<th>Nghĩa trong mạch</th>
+<th>Lời nói hằng ngày</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Công tắc <strong>đóng</strong></td>
+<td>Thanh nối chạm hai đầu, mạch kín, đèn sáng</td>
+<td>“Bật đèn”</td>
+</tr>
+<tr>
+<td>Công tắc <strong>mở</strong></td>
+<td>Có khe hở, mạch hở, đèn tắt</td>
+<td>Dễ nhầm với “mở đèn”</td>
+</tr>
+<tr>
+<td>Vật dẫn điện</td>
+<td>Cho dòng điện đi qua: kim loại (đồng, nhôm, sắt)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Vật cách điện</td>
+<td>Không cho dòng điện đi qua: nhựa, cao su, gỗ khô, giấy khô, thủy tinh</td>
+<td>Gỗ ướt, tay ướt không còn an toàn với điện lưới</td>
+</tr>
+<tr>
+<td>Nối tắt (đoản mạch)</td>
+<td>Dây nối thẳng hai cực pin, không qua đèn: đèn không sáng, pin nóng, hao nhanh</td>
+<td>Không phải “mạch mạnh hơn”</td>
+</tr>
+</tbody>
+</table>
+<p>Dây điện trong nhà có lõi kim loại (dẫn điện) bọc vỏ nhựa (cách điện) để dòng điện đi trong lõi và người dùng không chạm vào lõi.</p>
+<p><strong>Giả thiết mô hình:</strong> thẻ giấy và phần mềm chỉ mô tả mạch pin nhỏ (pin 1,5 V). Mô hình không áp dụng cho điện lưới trong nhà (220 V), nơi dòng điện có thể gây nguy hiểm đến tính mạng.</p>
+<p><strong>Khung 4C:</strong></p>
+<ul>
+<li><strong>Context:</strong> đèn pin phòng trực không sáng (GV đã tháo pin ra trước tiết, cầm lên lớp).</li>
+<li><strong>Challenge:</strong> “Đèn cần những gì, nối thế nào thì sáng? Vì sao đèn pin này không sáng?”</li>
+<li><strong>Concept:</strong> nhóm lắp 6 mạch bằng thẻ giấy, dùng phép thử “ngón tay đi một vòng”, thử 6 vật liệu chèn vào chỗ hở, đối chiếu phần mềm mô phỏng nếu có máy.</li>
+<li><strong>Conclusion:</strong> nhóm chỉ ra 3 chỗ có thể làm đèn pin hở mạch và viết 3 quy tắc an toàn điện ở nhà.</li>
+</ul>
+<p><strong>Yêu cầu cần đạt</strong> bài hướng tới (diễn đạt của nhóm biên soạn): HS lắp hoặc mô tả được mạch điện đơn giản, phân biệt vật dẫn điện và vật cách điện, nêu được cách sử dụng điện an toàn. GV đối chiếu nguyên văn yêu cầu cần đạt môn Khoa học lớp 5 trong Chương trình GDPT 2018 (TT 32/2018/TT-BGDĐT, sửa đổi bởi TT 17/2025/TT-BGDĐT) và SGK lớp đang dùng; không tự đặt mã. Trích dẫn chưa qua người duyệt pháp lý.</p>
+<p><strong>Dành cho CBQL không chuyên môn môn này</strong></p>
+<ul>
+<li>Bản chất: bài dạy một ý duy nhất là “vòng liền”. Mọi hoạt động đều để HS tự tìm chỗ đứt. An toàn điện là nội dung học, không phải lời dặn cuối giờ.</li>
+<li>Dấu hiệu GV làm đúng: mỗi nhóm tự lắp mạch giấy; GV hỏi “chỗ nào đứt?” thay vì nói đáp án; có câu hỏi riêng về “công tắc mở”; nói rõ mô hình chỉ đúng với pin nhỏ.</li>
+<li>Dấu hiệu chưa đúng: chỉ GV bấm trên máy chiếu; dùng ắc quy, pin sạc tháo từ thiết bị, ổ cắm, hoặc cho HS mang đồ điện từ nhà; nói “nhựa không bao giờ dẫn điện” mà không nhắc tay ướt.</li>
+<li>Ba câu hỏi để trao đổi với GV: (1) “Em nào còn nhầm công tắc mở, thầy cô phát hiện bằng câu nào?” (2) “Mô phỏng này không đúng với trường hợp nào ngoài đời?” (3) “Nếu mất điện, không có máy chiếu, tiết học còn những gì?”</li>
+</ul>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Cho HS đặt ngón tay lên cực + của pin ở từng mạch, đi theo dây. Hỏi: tay có đi qua đèn và về được cực − mà không nhấc lên không? Ở mạch nào tay phải dừng lại, dừng ở đâu?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 250" role="img" aria-labelledby="k10nc-fig1-t k10nc-fig1-d" xmlns="http://www.w3.org/2000/svg">
+<title id="k10nc-fig1-t">Bốn mạch pin – đèn: một mạch kín và ba mạch hở</title>
+<desc id="k10nc-fig1-d">Mạch A: pin, dây, đèn, công tắc đóng, vòng liền, đèn sáng. Mạch B: giống A nhưng công tắc mở, có khe hở, đèn tắt. Mạch C: chỉ một dây từ cực dương đến đèn, không có dây về cực âm, đèn tắt. Mạch D: chỗ hở được nối bằng thước nhựa, nhựa cách điện nên đèn tắt.</desc>
+<defs>
+<g id="k10nc-bat"><rect x="15" y="85" width="30" height="60" rx="4" fill="#fff" stroke="#334" stroke-width="2"/><rect x="24" y="79" width="12" height="6" fill="#334"/><text x="24" y="104" font-size="16">+</text><text x="25" y="138" font-size="16">−</text></g>
+<g id="k10nc-top"><path d="M30,79 V45 H76 M104,45 H150 V150 H110" fill="none" stroke="#334" stroke-width="3"/><path d="M70,150 H30 V145" fill="none" stroke="#334" stroke-width="3"/></g>
+</defs>
+<g font-family="system-ui,sans-serif" fill="#10233f" font-size="12">
+<g><use href="#k10nc-bat"/><use href="#k10nc-top"/><circle cx="90" cy="45" r="14" fill="#fff59d" stroke="#334" stroke-width="2"/><path d="M90,22 V14 M108,30 l6,-6 M72,30 l-6,-6" stroke="#a67c00" stroke-width="2"/><line x1="70" y1="150" x2="110" y2="150" stroke="#334" stroke-width="4"/><circle cx="70" cy="150" r="3"/><circle cx="110" cy="150" r="3"/><text x="60" y="170">công tắc đóng</text><text x="10" y="200" font-size="14" font-weight="700">A. SÁNG ✓</text><text x="10" y="218">vòng liền</text></g>
+<g transform="translate(180 0)"><use href="#k10nc-bat"/><use href="#k10nc-top"/><circle cx="90" cy="45" r="14" fill="#fff" stroke="#334" stroke-width="2"/><line x1="70" y1="150" x2="104" y2="130" stroke="#334" stroke-width="4"/><circle cx="70" cy="150" r="3"/><circle cx="110" cy="150" r="3"/><text x="60" y="170">công tắc mở</text><text x="10" y="200" font-size="14" font-weight="700">B. TẮT ✗</text><text x="10" y="218">hở ở công tắc</text></g>
+<g transform="translate(360 0)"><use href="#k10nc-bat"/><path d="M30,79 V45 H76" fill="none" stroke="#334" stroke-width="3"/><circle cx="90" cy="45" r="14" fill="#fff" stroke="#334" stroke-width="2"/><text x="60" y="110">không có dây</text><text x="60" y="125">về cực −</text><text x="10" y="200" font-size="14" font-weight="700">C. TẮT ✗</text><text x="10" y="218">chỉ một dây</text></g>
+<g transform="translate(540 0)"><use href="#k10nc-bat"/><use href="#k10nc-top"/><circle cx="90" cy="45" r="14" fill="#fff" stroke="#334" stroke-width="2"/><rect x="68" y="143" width="44" height="14" fill="#d7ccc8" stroke="#5d4037"/><text x="48" y="175">thước nhựa nối</text><text x="10" y="200" font-size="14" font-weight="700">D. TẮT ✗</text><text x="10" y="218">nhựa cách điện</text></g>
+<text x="10" y="244">Chữ SÁNG/TẮT và dấu ✓/✗ mang thông tin, không chỉ dựa vào màu. Mạch pin nhỏ, mô phỏng; không áp dụng cho điện lưới.</text>
+</g>
+</svg>
+<figcaption>Hình 1. Bốn mạch pin – đèn để luyện phép thử "ngón tay đi một vòng" (minh họa nguyên bản, mô phỏng).</figcaption>
+</figure>
+<p>Kết luận HS cần nói được: A là mạch kín; B hở ở công tắc; C thiếu đường về; D có vật nối nhưng là vật cách điện. Ba mạch tắt vì ba lý do khác nhau.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí</th>
+<th>Khả năng truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: thẻ mạch giấy</td>
+<td>In, cắt thẻ pin, đèn, công tắc, dây, vật liệu; HS ghép trên bàn</td>
+<td>Giấy in</td>
+<td>Mọi lớp, không điện, không mạng</td>
+<td>Không thấy đèn sáng thật; GV phải có đáp án</td>
+<td><strong>Mặc định</strong>, mỗi nhóm một bộ</td>
+</tr>
+<tr>
+<td>Phần mềm mô phỏng mạch (ví dụ PhET “Circuit Construction Kit: DC”)</td>
+<td>Kéo pin, dây, đèn, công tắc; thấy đèn sáng</td>
+<td>Kiểm tra trang chính thức về điều kiện sử dụng</td>
+<td>Cần máy tính/máy chiếu; có thể cần tải bản ngoại tuyến trước</td>
+<td>Giao diện tiếng Anh hoặc bản dịch chưa đầy đủ; chưa kiểm thử trên máy của trường</td>
+<td>Đối chiếu sau khi nhóm lắp thẻ giấy</td>
+</tr>
+<tr>
+<td>AI chat (GV dùng)</td>
+<td>Soạn thêm thẻ tình huống “thám tử mạch hở”, câu hỏi an toàn</td>
+<td>Miễn phí/trả phí, kiểm tra trang chính thức</td>
+<td>Cần tài khoản</td>
+<td>Có thể gợi ý thí nghiệm không an toàn, nhầm công tắc mở</td>
+<td>Khi cần thêm tình huống theo đời sống địa phương</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Đóng gói thẻ in, đáp án, slide</td>
+<td>Môi trường được trường cho phép</td>
+<td>Hạn chế</td>
+<td>Không cần cho một tiết</td>
+<td>Khi tổ làm cả chủ đề Năng lượng điện</td>
+</tr>
+<tr>
+<td>Bộ thiết bị dạy học có pin (nếu trường có)</td>
+<td>GV trình diễn một mạch pin 1,5 V</td>
+<td>Có sẵn</td>
+<td>Thường ít bộ</td>
+<td>Chỉ GV thao tác; không thay mô phỏng của nhóm</td>
+<td>Trình diễn 2 phút cuối, khi đã kiểm tra thiết bị</td>
+</tr>
+</tbody>
+</table>
+<p>Không dùng ổ cắm, dây điện nhà, ắc quy, pin sạc tháo từ điện thoại hay thiết bị khác trong bất kỳ phương án nào.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Bước 1. In và cắt bộ thẻ mạch giấy (8 bộ cho 8 nhóm).</strong> Mỗi bộ: 1 thẻ pin (vẽ chấm tiếp xúc ở cực + và −), 1 thẻ bóng đèn (2 chấm: đáy và vỏ ren), 1 thẻ công tắc hai mặt (“ĐÓNG” có thanh nối, “MỞ” có khe hở), 4 dải dây có chấm ở hai đầu, 6 thẻ vật liệu (kẹp giấy kim loại, thước nhựa, giấy bạc nhôm, tẩy cao su, đũa gỗ khô, chìa khóa kim loại), 1 thẻ “tia sáng” màu vàng có chữ SÁNG.</p>
+<ul>
+<li>Quy tắc ghép: chỉ nối chấm với chấm. Dòng điện đi vào đèn ở chấm này, ra ở chấm kia.</li>
+<li>Lỗi thường gặp: thẻ đèn chỉ vẽ một chấm, HS không thấy mạch M4. Cách sửa: vẽ rõ hai chấm có chữ “đáy” và “vỏ”.</li>
+</ul>
+<p><strong>Bước 2. Chuẩn bị mô phỏng trên máy (nếu có).</strong> Mở phần mềm mô phỏng mạch trên máy của lớp một ngày trước. Thử lắp mạch A và B ở Hình 1. Đợt này chưa chụp màn hình trên tài khoản thật; tên nút có thể khác, tìm khu vực chứa linh kiện pin, dây, bóng đèn, công tắc. Nếu phần mềm cần mạng, tải bản ngoại tuyến (nếu nhà cung cấp cho phép) hoặc bỏ qua, dùng thẻ giấy.</p>
+<p><strong>Bước 3. Soạn thẻ tình huống bằng prompt <code>p-k10-nc</code>.</strong> Điền lớp 5, yêu cầu cần đạt (chép nguyên văn), số thẻ tình huống, vật liệu có sẵn, hình thức mô phỏng. Ví dụ đầu vào: “đèn pin của bác bảo vệ”, “đèn trang trí bàn học dùng pin”.</p>
+<ul>
+<li>Kết quả: bản nháp các thẻ “Thám tử mạch hở” có đáp án.</li>
+</ul>
+<p><strong>Bước 4. Dò lỗi an toàn và kiến thức trong bản nháp.</strong> Loại ngay bất kỳ câu nào: gợi ý thử với ổ cắm, dây điện nhà, ắc quy; nói “công tắc mở thì đèn sáng”; nói “gỗ, nước luôn cách điện”; khuyên HS tự tháo pin từ đồ điện tử. Thêm câu nhắc: “mô phỏng chỉ đúng với pin nhỏ”.</p>
+<p><strong>Bước 5. Viết đáp án cho 6 mạch trước khi in phiếu</strong> (xem mục 7). Tự ghép từng mạch bằng thẻ để chắc đáp án đúng với bộ thẻ đã in.</p>
+<p><strong>Bước 6. Tổ chức tiết học theo phút.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>GV</th>
+<th>HS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3</td>
+<td>Context: cầm đèn pin không sáng, hỏi “vì sao?”</td>
+<td>Nêu dự đoán (hết pin, hỏng bóng, công tắc…)</td>
+</tr>
+<tr>
+<td>3–5</td>
+<td>Nêu luật an toàn của tiết: chỉ làm trên giấy và trên máy, không chạm ổ cắm</td>
+<td>Nhắc lại luật</td>
+</tr>
+<tr>
+<td>5–13</td>
+<td>Challenge → Concept: phát thẻ, giao mạch M1–M3; hỏi “tay dừng ở đâu?”</td>
+<td>Ghép mạch, làm phép thử ngón tay, ghi phiếu phần 1</td>
+</tr>
+<tr>
+<td>13–19</td>
+<td>Giao M4 (hai dây cùng chạm đáy đèn), M2 với công tắc lật mặt</td>
+<td>Tranh luận nhóm, ghi lý do</td>
+</tr>
+<tr>
+<td>19–25</td>
+<td>Thẻ vật liệu: chèn từng vật vào chỗ hở</td>
+<td>Phân loại dẫn/cách điện, ghi phần 2</td>
+</tr>
+<tr>
+<td>25–28</td>
+<td>Chiếu mô phỏng (nếu có): đối chiếu M1, M2, M5</td>
+<td>So với kết quả thẻ giấy</td>
+</tr>
+<tr>
+<td>28–32</td>
+<td>Conclusion: nhóm làm phần 3, phần 4</td>
+<td>Chỉ 3 chỗ hở của đèn pin, viết 3 quy tắc an toàn</td>
+</tr>
+<tr>
+<td>32–35</td>
+<td>Đánh giá nhanh 3 câu bằng thẻ A/B/C</td>
+<td>Giơ thẻ, nghe nhận xét</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p><strong>Phiếu học tập (in A4) – THÁM TỬ MẠCH HỞ</strong></p>
+<p>Nhóm: ……… Lớp: 5B</p>
+<p><em>Phần 1. Đèn sáng hay tắt? Dự đoán trước, ghép thẻ để kiểm tra.</em></p>
+<table>
+<thead>
+<tr>
+<th>Mạch</th>
+<th>Mô tả</th>
+<th>Dự đoán</th>
+<th>Kết quả</th>
+<th>Tay dừng ở đâu / lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>Pin → dây → đèn → dây → về pin</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Như M1, thêm công tắc đang MỞ</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Chỉ một dây từ cực + đến đèn</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>M4</td>
+<td>Hai dây từ hai cực pin cùng chạm vào đáy đèn</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>M5</td>
+<td>Mạch kín, nhưng chỗ nối là thước nhựa</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>M6</td>
+<td>Mạch kín, chỗ nối là kẹp giấy kim loại</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><em>Phần 2. Vật dẫn điện hay cách điện?</em> Kẹp giấy kim loại · thước nhựa · giấy bạc nhôm · tẩy cao su · đũa gỗ khô · chìa khóa kim loại. Ghi D (dẫn) hoặc C (cách) dưới mỗi vật.</p>
+<p><em>Phần 3.</em> Đèn pin phòng trực không sáng. Ghi 3 chỗ có thể làm mạch hở.</p>
+<p><em>Phần 4.</em> Viết 3 quy tắc an toàn điện ở nhà.</p>
+<p>GV tự làm phiếu trước. Prompt <code>p-k10-nc</code> có biến <em>lớp</em>, <em>yêu cầu cần đạt</em>, <em>số thẻ tình huống</em>, <em>vật liệu có sẵn</em>, <em>hình thức mô phỏng</em>; thử đổi hình thức “chỉ thẻ giấy” để xem bản nháp có bỏ phần máy chiếu không.</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p><strong>Đáp án.</strong> M1 sáng (vòng liền). M2 tắt (hở ở công tắc mở). M3 tắt (không có đường về cực −). M4 tắt: dòng điện không đi qua bên trong đèn; đây còn là nối tắt, pin nóng và hao nhanh. M5 tắt (nhựa cách điện). M6 sáng (kim loại dẫn điện). Phần 2: dẫn điện – kẹp giấy, giấy bạc nhôm, chìa khóa; cách điện – thước nhựa, tẩy cao su, đũa gỗ khô. Phần 3 (chấp nhận 3 ý): pin hết hoặc chưa lắp pin; công tắc hỏng không chạm; bóng đèn hỏng (dây tóc đứt); chỗ tiếp xúc bị gỉ, lỏng. Phần 4 (chấp nhận 3 ý đúng): không chạm ổ cắm, dây điện hở; không dùng tay ướt chạm đồ điện; không chọc vật kim loại vào ổ cắm; thấy dây điện đứt thì tránh xa, báo người lớn; rút phích cắm bằng cách cầm phích, không kéo dây.</p>
+<p>Checklist:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Không phương án nào dùng ổ cắm, ắc quy, pin sạc tháo từ thiết bị.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Phiếu có câu riêng về công tắc mở (M2).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Thẻ đèn có hai chấm tiếp xúc rõ.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đã nói giả thiết mô hình: chỉ đúng với pin nhỏ.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đáp án do GV tự ghép thẻ kiểm tra, không chép từ AI.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Câu trả lời của HS</th>
+<th>Nhận định</th>
+<th>GV hỏi tiếp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“M2 sáng vì công tắc mở rồi”</td>
+<td>Nhầm nghĩa “mở”</td>
+<td>“Nhìn thẻ công tắc: có khe hở không? Tay đi qua được không?”</td>
+</tr>
+<tr>
+<td>“M4 sáng vì có đủ hai dây”</td>
+<td>Chưa thấy đường qua đèn</td>
+<td>“Hai dây chạm cùng một chấm thì dòng điện có đi qua đèn không?”</td>
+</tr>
+<tr>
+<td>“Gỗ cách điện nên cầm dây điện bằng que gỗ là an toàn”</td>
+<td>Nguy hiểm</td>
+<td>“Gỗ ướt thì sao? Với điện trong nhà, em chỉ làm gì?” (báo người lớn)</td>
+</tr>
+<tr>
+<td>“M6 sáng vì kẹp giấy bằng kim loại”</td>
+<td>Đúng</td>
+<td>“Tìm thêm một vật dẫn điện trong hộp bút.”</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: nhóm khá được thêm một thẻ pin thứ hai và câu hỏi mở “nối thế nào để vẫn là vòng liền?” (GV không yêu cầu kết luận về độ sáng). Lớp có HS khiếm thị: dùng dây len dán keo trên bìa, HS sờ theo vòng để tìm chỗ hở. Liên môn Tiếng Việt: viết đoạn 3 câu “Thư gửi em nhỏ về an toàn điện”.</p>
+<p><strong>Phương án ngoại tuyến, bản in:</strong> toàn bộ phần lõi là thẻ giấy và phiếu in; không cần điện, không cần mạng. Phần mềm chỉ là bước đối chiếu, có thể bỏ.</p>
+<p><strong>Storyboard video (5 khung, làm bằng hình vẽ và thẻ giấy, không quay thao tác điện thật):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Khung</th>
+<th>Hình</th>
+<th>Phụ đề</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Đèn pin không sáng trên bàn trực</td>
+<td>“Vì sao đèn không sáng?”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Bàn tay ghép thẻ pin, dây, đèn</td>
+<td>“Đèn cần một vòng liền.”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ngón tay đi theo dây, dừng ở công tắc mở</td>
+<td>“Công tắc mở: vòng bị đứt.”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Thẻ thước nhựa và thẻ kẹp giấy đặt vào chỗ hở</td>
+<td>“Kim loại dẫn điện, nhựa cách điện.”</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Hình ổ cắm có dấu cấm và người lớn đang được gọi</td>
+<td>“Điện trong nhà: không thử. Báo người lớn.”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cảnh báo an toàn:</strong> điện lưới có thể gây chết người. Kit không có bất kỳ thao tác nào với điện lưới; HS không mang đồ điện từ nhà đến lớp.</p>
+<p><strong>Chỉ số hiệu quả</strong> (theo lớp, không xếp hạng): tỷ lệ HS chọn sai câu “công tắc mở” trước tiết (21/30 trong dữ liệu giả lập) và sau tiết; số nhóm tự tìm được chỗ hở ở M4.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho TTCM tập huấn tổ khối 5:</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Sản phẩm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>TTCM nêu ba số khảo sát giả lập (17, 21, 11 trên 30) và hỏi tổ: con số nào đáng lo nhất?</td>
+<td>Thống nhất ưu tiên an toàn</td>
+</tr>
+<tr>
+<td>5–15</td>
+<td>Trình diễn: TTCM đóng vai HS nhầm “công tắc mở”, tổ đặt câu hỏi gợi mở</td>
+<td>3 câu hỏi gợi mở hay nhất</td>
+</tr>
+<tr>
+<td>15–27</td>
+<td>GV tự tạo: từng cặp dùng <code>p-k10-nc</code> soạn 4 thẻ tình huống, dò lỗi an toàn</td>
+<td>Thẻ đã sửa, danh sách lỗi đã loại</td>
+</tr>
+<tr>
+<td>27–35</td>
+<td>Phản hồi đồng đẳng: hai cặp đổi thẻ, ghép thử bằng bộ thẻ giấy</td>
+<td>Đáp án được kiểm chứng</td>
+</tr>
+<tr>
+<td>35–41</td>
+<td>Điều chỉnh: thống nhất phiếu chung, phương án không máy</td>
+<td>Phiếu in chung của khối</td>
+</tr>
+<tr>
+<td>41–45</td>
+<td>Lên lịch dự giờ, chọn minh chứng HS hiểu (phần 3 của phiếu)</td>
+<td>Lịch dự giờ</td>
+</tr>
+</tbody>
+</table>
+<p>Câu hỏi kiểm tra hiểu: “Vì sao M4 là câu khó nhất?” “Mô phỏng này không dùng để trả lời câu hỏi nào?” (mọi câu về điện lưới). Hoạt động đồng đẳng: GV đã dạy cho GV khác mượn bộ thẻ đã cắt. Hỗ trợ 1:1: GV ngại phần mềm chỉ cần dùng thẻ giấy; TTCM ngồi cùng ghép 6 mạch một lần.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 4 mức (0–3). Ba tiêu chí đầu quan sát qua phiếu của HS, tiêu chí thứ tư GV tự soi. Trả lời 3 câu hỏi có phản hồi bên dưới.</p>
+<p>Minh chứng nộp vào <strong>P7</strong>: bộ thẻ in (tệp hoặc ảnh), phiếu HS đã ẩn tên (dữ liệu giả lập khi luyện tập), danh sách câu AI đã loại vì không an toàn. Prompt đã chỉnh nộp vào <strong>P5</strong>.</p>
+<p>Hành động tiếp theo: dạy thử, so tỷ lệ nhầm “công tắc mở” trước và sau, gửi bộ thẻ cho tổ dùng chung.</p>
+<section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. Mạch có pin, dây, bóng đèn và một công tắc đang ở trạng thái mở. Đèn thế nào?</legend><label class="opt"><input type="radio" name="q-kit-k10-nang-cao-0" value="0"> <span>Đèn sáng, vì công tắc đã mở</span></label><label class="opt"><input type="radio" name="q-kit-k10-nang-cao-0" value="1"> <span>Đèn tắt, vì công tắc mở làm mạch hở</span></label><label class="opt"><input type="radio" name="q-kit-k10-nang-cao-0" value="2"> <span>Đèn sáng yếu</span></label><div class="feedback" aria-live="polite" hidden></div><template>Công tắc mở nghĩa là có khe hở trong mạch, dòng điện không chạy hết vòng. Trong đời sống ta nói &quot;mở đèn&quot;, nhưng với công tắc trong mạch, &quot;mở&quot; là ngắt.</template></fieldset><fieldset data-answer="2"><legend>Câu 2. Chỗ hở trong mạch được nối bằng vật nào thì đèn sáng?</legend><label class="opt"><input type="radio" name="q-kit-k10-nang-cao-1" value="0"> <span>Thước nhựa</span></label><label class="opt"><input type="radio" name="q-kit-k10-nang-cao-1" value="1"> <span>Tẩy cao su</span></label><label class="opt"><input type="radio" name="q-kit-k10-nang-cao-1" value="2"> <span>Kẹp giấy kim loại</span></label><div class="feedback" aria-live="polite" hidden></div><template>Kim loại là vật dẫn điện. Nhựa, cao su là vật cách điện nên mạch vẫn hở.</template></fieldset><fieldset data-answer="0"><legend>Câu 3. Bạn Bin muốn biết bóng đèn nhỏ có sáng với ổ cắm trong nhà không. Bạn nên làm gì?</legend><label class="opt"><input type="radio" name="q-kit-k10-nang-cao-2" value="0"> <span>Không thử; điện lưới trong nhà có thể gây điện giật nguy hiểm, hỏi thầy cô hoặc người lớn</span></label><label class="opt"><input type="radio" name="q-kit-k10-nang-cao-2" value="1"> <span>Thử nhanh bằng dây có vỏ nhựa</span></label><label class="opt"><input type="radio" name="q-kit-k10-nang-cao-2" value="2"> <span>Đeo găng tay vải rồi thử</span></label><div class="feedback" aria-live="polite" hidden></div><template>Điện lưới khác hẳn pin nhỏ. HS không tự cắm thử dưới bất kỳ hình thức nào; câu hỏi tò mò được trả lời bằng mô phỏng và lời giải thích.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Giải thích mạch kín – mạch hở</th><td><label class="opt"><input type="radio" name="r-kit-k10-nang-cao-0" value="0" data-ri="0"> <span>Đoán sáng/tắt ngẫu nhiên, không nêu lý do</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k10-nang-cao-0" value="1" data-ri="0"> <span>Đoán đúng phần lớn nhưng giải thích bằng &quot;có dây là sáng&quot;</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k10-nang-cao-0" value="2" data-ri="0"> <span>Chỉ được chỗ hở trong mạch, dùng từ mạch kín/mạch hở đúng</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k10-nang-cao-0" value="3" data-ri="0"> <span>Như mức 2, giải thích được mạch hai dây cùng chạm một điểm của đèn</span></label></td></tr><tr><th scope="row">Vật dẫn và cách điện</th><td><label class="opt"><input type="radio" name="r-kit-k10-nang-cao-1" value="0" data-ri="1"> <span>Chưa phân loại được</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k10-nang-cao-1" value="1" data-ri="1"> <span>Phân loại đúng dưới 4/6 vật</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k10-nang-cao-1" value="2" data-ri="1"> <span>Đúng 6/6, nêu vật kim loại dẫn điện</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k10-nang-cao-1" value="3" data-ri="1"> <span>Như mức 2, giải thích cấu tạo dây điện lõi đồng vỏ nhựa</span></label></td></tr><tr><th scope="row">An toàn điện</th><td><label class="opt"><input type="radio" name="r-kit-k10-nang-cao-2" value="0" data-ri="2"> <span>Quy tắc sai hoặc khuyến khích thử với ổ cắm</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k10-nang-cao-2" value="1" data-ri="2"> <span>Có 1–2 quy tắc đúng, còn chung chung</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k10-nang-cao-2" value="2" data-ri="2"> <span>Ba quy tắc đúng, cụ thể (tay ướt, ổ cắm, dây đứt)</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k10-nang-cao-2" value="3" data-ri="2"> <span>Như mức 2, biết báo người lớn và tránh xa khi thấy dây đứt</span></label></td></tr><tr><th scope="row">Tổ chức mô phỏng (dành cho GV)</th><td><label class="opt"><input type="radio" name="r-kit-k10-nang-cao-3" value="0" data-ri="3"> <span>Dạy chay bằng lời, không có mô phỏng</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k10-nang-cao-3" value="1" data-ri="3"> <span>Chỉ GV thao tác trên máy, HS xem</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k10-nang-cao-3" value="2" data-ri="3"> <span>Mỗi nhóm lắp mạch bằng thẻ giấy và tự kiểm tra</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k10-nang-cao-3" value="3" data-ri="3"> <span>Như mức 2, đối chiếu thêm phần mềm mô phỏng và có đáp án ghi sẵn</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-kit-k10-nang-cao">Ghi chú riêng cho bài này</label><textarea id="notes-kit-k10-nang-cao" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt32-2018"><strong>32/2018/TT-BGDĐT</strong></a> – Chương trình giáo dục phổ thông · <em>Chương trình GDPT 2018 – môn Khoa học lớp 5 (GV đối chiếu yêu cầu cần đạt; đọc cùng văn bản sửa đổi)</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 17/2025/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt17-2025"><strong>17/2025/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số nội dung trong Chương trình giáo dục phổ thông ban hành kèm theo TT 32/2018/TT-BGDĐT · <em>Sửa đổi, bổ sung một số nội dung trong Chương trình GDPT ban hành kèm TT 32/2018</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

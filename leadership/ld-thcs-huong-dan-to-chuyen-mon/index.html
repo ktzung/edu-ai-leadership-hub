@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="TTCM THCS dẫn tổ dùng lab ảo, thí nghiệm số để kiểm kiến thức trước khi dạy, ra đề kiểm tra từ ma trận có tổng khớp và đáp án đã duyệt, nhận ra giáo án chép nguyên bản nháp AI và chạy PLC trong tổ theo chu kỳ 4 tuần. Ví dụ ở tổ KHTN và tổ Ngữ văn."><title>Tổ trưởng chuyên môn THCS dẫn tổ dùng lab ảo, ra đề có ma trận và giữ giáo án là của mình · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Leadership Academy</a></li><li><span aria-current="page">Tổ trưởng chuyên môn THCS dẫn tổ dùng lab ảo, ra đề có ma trận và giữ giáo án là của mình</span></li></ol></nav><article class="lesson" data-lesson-id="ld-thcs-huong-dan-to-chuyen-mon"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">THCS</span><span class="badge muted">Thành thạo</span><span class="badge muted">90 phút</span></p><h1>Tổ trưởng chuyên môn THCS dẫn tổ dùng lab ảo, ra đề có ma trận và giữ giáo án là của mình</h1><p class="lead">TTCM THCS dẫn tổ dùng lab ảo, thí nghiệm số để kiểm kiến thức trước khi dạy, ra đề kiểm tra từ ma trận có tổng khớp và đáp án đã duyệt, nhận ra giáo án chép nguyên bản nháp AI và chạy PLC trong tổ theo chu kỳ 4 tuần. Ví dụ ở tổ KHTN và tổ Ngữ văn.</p><dl class="kv"><dt>Dành cho</dt><dd>Tổ trưởng chuyên môn, Phó hiệu trưởng, Giáo viên</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b7/">Buổi 7: Trường học thông minh và lãnh đạo chuyên môn</a></dd><dt>Cần có trước</dt><dd>GV biết mở trình duyệt, nhập số vào ô, xuất tệp Markdown; Tổ đã có kế hoạch dạy học môn và yêu cầu cần đạt của các bài trong tháng (đối chiếu Chương trình GDPT 2018)</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Dẫn một buổi sinh hoạt tổ trong đó mỗi GV tự kiểm ít nhất 2 nhận định của bản nháp KHBD bằng Lab L13 hoặc Lab L14 và ghi số liệu đã kiểm vào KHBD</li><li>Lập ma trận đề cho một bài kiểm tra trong Lab L10, mọi mục tiêu có câu, tổng số câu và tổng điểm khớp, mọi đáp án qua người duyệt</li><li>Dùng phiếu &quot;3 dấu ấn của lớp&quot; để nhận ra KHBD chép nguyên bản nháp AI và hướng dẫn GV bổ sung, không dựa vào công cụ phát hiện AI để kết luận</li><li>Vận hành một chu kỳ PLC 4 tuần (chọn vấn đề, dạy thử, dự giờ theo minh chứng, rút kinh nghiệm) có sổ ghi theo tổ, không xếp hạng GV</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L10/">L10 Exam Studio</a></li><li><a href="/edu-ai-leadership-hub/lab/L13/">L13 Teaching Lab</a></li><li><a href="/edu-ai-leadership-hub/lab/L14/">L14 Teaching Gallery</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-ld-thcs-huong-dan-to-chuyen-mon">p-ld-thcs-huong-dan-to-chuyen-mon</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/templates/ld-thcs-sinh-hoat-to-lab-ma-tran.md" download>Phiếu sinh hoạt tổ THCS: kiểm bằng lab, 3 dấu ấn của lớp, ma trận đề, duyệt đáp án, sổ PLC (Markdown)</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p><strong>Trường THCS Minh Họa</strong> (trường giả lập) có tổ KHTN 7 người và tổ Ngữ văn 6 người. Cuối tháng, TTCM hai tổ xem hồ sơ và gặp các việc sau:</p>
+<ul>
+<li>Tổ KHTN: GV A và GV B nộp KHBD bài con lắc gần giống nhau từng câu. Cả hai có câu “chiều dài dây tăng gấp đôi thì chu kỳ tăng gấp đôi”. Không bản nào nói lớp nào, học sinh vướng ở đâu.</li>
+<li>Tổ KHTN: GV C chiếu mô phỏng 20 phút, học sinh chỉ xem. Phòng thí nghiệm có dây, quả nặng, đồng hồ bấm giây nhưng không ai dùng.</li>
+<li>Tổ Ngữ văn: đề kiểm tra giữa kỳ do GV D nhờ AI soạn có 6 câu, nhưng không có ma trận. Không câu nào đo yêu cầu “dùng bằng chứng trong văn bản để nói về nhân vật”. Đáp án câu 4 trích một câu văn không có trong SGK.</li>
+<li>Cả hai tổ: sinh hoạt chuyên môn 90 phút mỗi tháng chủ yếu đọc công văn. Cách làm tốt của GV E không ai biết.</li>
+</ul>
+<p>Hệ quả nếu làm sai: học sinh học quy luật sai từ chính KHBD của tổ; giờ học có công nghệ nhưng học sinh không làm gì; đề không đo điều đã dạy, đáp án dựa vào ngữ liệu bịa; giáo án thành thủ tục. Mọi tên, số liệu, tình huống là dữ liệu giả lập.</p>
+<p>Mục tiêu: TTCM <strong>không làm thay</strong> mà dẫn tổ qua bốn việc: kiểm kiến thức bằng lab, ra đề từ ma trận, giữ giáo án là của GV, học lẫn nhau qua PLC.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p>Hãy nghĩ tổ chuyên môn như <strong>một bếp ăn tập thể</strong>. AI đưa công thức. Lab là cái cân để thử trước khi nấu. Ma trận đề là thực đơn ghi món nào, bao nhiêu suất. TTCM là bếp trưởng: không nấu hộ, nhưng hỏi “món này đã cân chưa?”.</p>
+<p>Bốn ý cốt lõi:</p>
+<ol>
+<li><strong>Lab ảo, thí nghiệm số</strong> dùng để <strong>dự đoán rồi kiểm</strong>, không để xem thay làm. Có dụng cụ thật thì học sinh đo thật rồi so với mô phỏng. Mô phỏng luôn có giả thiết (con lắc đơn, dao động nhỏ, bỏ qua ma sát).</li>
+<li><strong>Ma trận đề</strong> có trước câu hỏi. Mỗi mục tiêu có câu, tổng số câu và tổng điểm khớp kế hoạch. Đáp án có người duyệt khác người soạn.</li>
+<li><strong>Giáo án của GV</strong> là bản đã đi qua đầu GV: có khó khăn dự kiến của lớp, số liệu GV đã tự kiểm, câu hỏi GV tự viết. Bản nháp AI là nguyên liệu, không phải sản phẩm nộp.</li>
+<li><strong>PLC – cộng đồng học tập chuyên môn</strong> là nhóm GV cùng chọn một vấn đề của học sinh, thử cách dạy, dự giờ ghi minh chứng, rồi sửa. Không phải buổi chấm GV.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa trong bài</th>
+<th>Dễ nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lab ảo, thí nghiệm số</td>
+<td>Mô phỏng hoặc đo bằng cảm biến để kiểm dự đoán</td>
+<td>Video chiếu cho học sinh xem</td>
+</tr>
+<tr>
+<td>Ma trận đề</td>
+<td>Bảng mục tiêu × mức độ, ghi số câu và điểm</td>
+<td>Danh sách câu hỏi đã có sẵn</td>
+</tr>
+<tr>
+<td>Dấu ấn của lớp</td>
+<td>Thông tin chỉ GV dạy lớp đó mới có</td>
+<td>Thông tin cá nhân học sinh</td>
+</tr>
+<tr>
+<td>PLC</td>
+<td>Chu kỳ chọn vấn đề – thử – quan sát – sửa</td>
+<td>Dự giờ để xếp loại</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ đúng: “KHBD lớp B (giả lập): dự kiến học sinh nghĩ quả nặng hơn thì dao động chậm hơn (từ phiếu ra về tuần trước). Đã kiểm Lab L13: L = 1 m cho T ≈ 2,01 s; chu kỳ con lắc đơn không phụ thuộc khối lượng, cho nhóm đo thật với hai quả nặng.” Phản ví dụ: KHBD chép bản nháp, có câu sai về chu kỳ, không có tên lớp, không có số liệu nào GV đã kiểm.</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát hình: đọc tổng từng hàng và từng cột; tìm hàng mục tiêu không có câu; đọc trạng thái đáp án. Đây là ma trận ở trạng thái <strong>chưa đạt</strong>, đúng như Lab L10 sẽ báo.</p>
+<figure class="visual">
+<svg viewBox="0 0 760 300" role="img" aria-labelledby="ldthcs-fig1-t ldthcs-fig1-d" xmlns="http://www.w3.org/2000/svg">
+<title id="ldthcs-fig1-t">Ma trận đề KHTN chủ đề con lắc ở trạng thái chưa đạt</title>
+<desc id="ldthcs-fig1-d">Bảng ma trận ba mục tiêu nhân ba mức Biết, Hiểu, Vận dụng. MT1 nhận biết dao động và chu kỳ: 3, 1, 0, tổng 4. MT2 chu kỳ theo chiều dài đọc từ bảng số liệu: 1, 2, 2, tổng 5. MT3 đề xuất cách đo chu kỳ chính xác hơn: 0, 0, 0, tổng 0, viền nét đứt, ghi chưa có câu. Hàng tổng: 4, 3, 2, tổng 9 trên 10 câu dự kiến. Khung bên phải ghi Lab L10 báo: tổng 9 khác 10 câu dự kiến, MT3 chưa có câu, 9 đáp án chờ người duyệt. Dòng dưới ghi cách sửa: thêm 1 câu vận dụng cho MT3 để được 10 trên 10, rồi duyệt từng đáp án.</desc>
+<style>.c{fill:#fff;stroke:#1f3a5f;stroke-width:1.5}.h{fill:#e8eef6;stroke:#1f3a5f;stroke-width:1.5}.w{fill:#fff4e5;stroke:#a33;stroke-width:2;stroke-dasharray:6 4}.t{font:600 13px system-ui,sans-serif;fill:#10233f}.s{font:12px system-ui,sans-serif;fill:#334}.n{font:600 14px system-ui,sans-serif;fill:#10233f;text-anchor:middle}</style>
+<rect x="10" y="20" width="280" height="36" class="h"/><text x="20" y="43" class="t">Mục tiêu (dữ liệu giả lập)</text>
+<rect x="290" y="20" width="65" height="36" class="h"/><text x="322" y="43" class="n">Biết</text>
+<rect x="355" y="20" width="65" height="36" class="h"/><text x="387" y="43" class="n">Hiểu</text>
+<rect x="420" y="20" width="80" height="36" class="h"/><text x="460" y="43" class="n">Vận dụng</text>
+<rect x="500" y="20" width="70" height="36" class="h"/><text x="535" y="43" class="n">Tổng</text>
+<rect x="10" y="56" width="280" height="40" class="c"/><text x="20" y="81" class="s">MT1 Nhận biết dao động, chu kỳ</text>
+<rect x="290" y="56" width="65" height="40" class="c"/><text x="322" y="81" class="n">3</text><rect x="355" y="56" width="65" height="40" class="c"/><text x="387" y="81" class="n">1</text><rect x="420" y="56" width="80" height="40" class="c"/><text x="460" y="81" class="n">0</text><rect x="500" y="56" width="70" height="40" class="c"/><text x="535" y="81" class="n">4</text>
+<rect x="10" y="96" width="280" height="40" class="c"/><text x="20" y="121" class="s">MT2 Chu kỳ theo chiều dài (bảng số liệu)</text>
+<rect x="290" y="96" width="65" height="40" class="c"/><text x="322" y="121" class="n">1</text><rect x="355" y="96" width="65" height="40" class="c"/><text x="387" y="121" class="n">2</text><rect x="420" y="96" width="80" height="40" class="c"/><text x="460" y="121" class="n">2</text><rect x="500" y="96" width="70" height="40" class="c"/><text x="535" y="121" class="n">5</text>
+<rect x="10" y="136" width="560" height="40" class="w"/><text x="20" y="161" class="s">MT3 Đề xuất cách đo chính xác hơn ⚠ chưa có câu</text><text x="322" y="161" class="n">0</text><text x="387" y="161" class="n">0</text><text x="460" y="161" class="n">0</text><text x="535" y="161" class="n">0</text>
+<rect x="10" y="176" width="280" height="40" class="h"/><text x="20" y="201" class="t">Tổng</text>
+<rect x="290" y="176" width="65" height="40" class="h"/><text x="322" y="201" class="n">4</text><rect x="355" y="176" width="65" height="40" class="h"/><text x="387" y="201" class="n">3</text><rect x="420" y="176" width="80" height="40" class="h"/><text x="460" y="201" class="n">2</text><rect x="500" y="176" width="70" height="40" class="h"/><text x="535" y="201" class="n">9/10</text>
+<rect x="590" y="20" width="160" height="196" rx="8" class="c"/><text x="602" y="44" class="t">Lab L10 báo:</text><text x="602" y="72" class="s">• Tổng 9 ≠ 10 câu</text><text x="612" y="88" class="s">dự kiến</text><text x="602" y="114" class="s">• MT3 chưa có câu</text><text x="602" y="140" class="s">• 9 đáp án:</text><text x="612" y="156" class="s">"Chờ người duyệt"</text><text x="602" y="186" class="s">→ chưa xuất được đề</text>
+<text x="10" y="250" class="s">Cách sửa: thêm 1 câu Vận dụng cho MT3 → tổng 10/10; duyệt từng đáp án (người duyệt khác người soạn).</text>
+<text x="10" y="272" class="s">Hàng nét đứt có ký hiệu ⚠ là hàng lỗi, không chỉ dựa vào màu.</text>
+</svg>
+<figcaption>Hình 1. Ma trận đề trước khi sửa: một mục tiêu không có câu, tổng lệch kế hoạch (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<p>Số liệu tổ KHTN đã kiểm bằng Lab L13 (con lắc đơn, dao động nhỏ, bỏ qua ma sát, g ≈ 9,8 m/s²):</p>
+<table>
+<thead>
+<tr>
+<th>Chiều dài L</th>
+<th>Chu kỳ T trong lab</th>
+<th>Nhận định của bản nháp AI</th>
+<th>Kết luận của tổ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,25 m</td>
+<td>≈ 1,00 s</td>
+<td>—</td>
+<td>Giữ làm số liệu tham chiếu</td>
+</tr>
+<tr>
+<td>1 m</td>
+<td>≈ 2,01 s</td>
+<td>“Gấp đôi L thì gấp đôi T”</td>
+<td>Sai: L gấp 4 thì T gấp 2</td>
+</tr>
+<tr>
+<td>1 m, hai quả nặng khác nhau</td>
+<td>Đo thật: gần như không đổi</td>
+<td>“Quả nặng hơn dao động chậm hơn”</td>
+<td>Sai với mô hình con lắc đơn; dùng làm câu hỏi dự đoán</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Dùng để làm gì</th>
+<th>Chi phí</th>
+<th>Khả năng truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: SGK, thí nghiệm thật, ma trận kẻ tay, dự giờ chéo</td>
+<td>Cả bốn việc</td>
+<td>Giấy, dụng cụ sẵn có</td>
+<td>Mọi trường</td>
+<td>Tốn thời gian cộng ma trận</td>
+<td><strong>Luôn là nền</strong>; khi mất mạng, bài quen</td>
+</tr>
+<tr>
+<td>AI chat (tài khoản công vụ)</td>
+<td>Nháp KHBD, gợi ý câu hỏi theo ô ma trận, gợi ý câu hỏi thảo luận PLC</td>
+<td>Miễn phí hoặc trả phí, kiểm tra trang chính thức</td>
+<td>Cần máy, mạng</td>
+<td>Sai kiến thức, bịa trích dẫn, nhiều GV nhận bản gần giống nhau</td>
+<td>Khi cần thêm ý tưởng, sau đó GV kiểm và viết lại</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Gom KHBD, đề của tổ thành bộ hồ sơ</td>
+<td>Cần môi trường được phép</td>
+<td>Ít trường có</td>
+<td>Dễ tạo nhiều tệp chưa duyệt</td>
+<td>Chưa cần ở tổ; cân nhắc sau pilot</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có: Lab L13, L14, L10</td>
+<td>Kiểm số liệu, kiến thức sinh học, tổng ma trận, trạng thái duyệt</td>
+<td>Không</td>
+<td>Trình duyệt</td>
+<td>Ít chủ đề; không thay thí nghiệm thật</td>
+<td>Khi KHBD có số liệu, quy luật hoặc đề cần ma trận</td>
+</tr>
+</tbody>
+</table>
+<p>AI chỉ rút ngắn khâu nháp; lab và người duyệt giữ chất lượng.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p>GV tự thao tác, TTCM ngồi cạnh và hỏi. Tên nút trong công cụ AI chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng.</p>
+<p><strong>Bước 1. Chọn một bài sắp dạy và một vấn đề của học sinh.</strong></p>
+<ul>
+<li>Thao tác: tổ KHTN chọn bài con lắc; tổ Ngữ văn chọn “nhân vật và bằng chứng văn bản”. Mỗi GV ghi một khó khăn của lớp mình từ phiếu ra về tuần trước, bằng lời, không tên học sinh.</li>
+<li>Kết quả nhìn thấy: dòng “Lớp B (giả lập): nhiều em nghĩ quả nặng dao động chậm hơn”.</li>
+<li>Lỗi thường gặp: vấn đề chung như “học sinh lười”. Cách sửa: TTCM hỏi “học sinh viết hay nói gì cụ thể?”.</li>
+</ul>
+<p><strong>Bước 2. Đánh dấu nhận định cần kiểm trong bản nháp KHBD.</strong></p>
+<ul>
+<li>Thao tác: với bản nháp do AI viết (hoặc đầu ra minh họa trong thư viện Prompt), gạch chân mọi câu có số liệu, quy luật, trích dẫn.</li>
+<li>Kết quả nhìn thấy: 3–6 chỗ gạch chân.</li>
+<li>Lỗi thường gặp: đọc lướt. Cách sửa: TTCM chỉ một đoạn, hỏi “câu này dựa vào đâu?”.</li>
+</ul>
+<p><strong>Bước 3. Kiểm bằng lab và ghi lại.</strong></p>
+<ul>
+<li>Tổ KHTN: mở Lab L13, phần con lắc; đặt L = 0,25 m đọc T ≈ 1,00 s, đặt L = 1 m đọc T ≈ 2,01 s. Mở Lab L14, phần chuỗi thức ăn, xếp lại chuỗi của bản nháp; nấm ghi là sinh vật sản xuất thì sửa thành sinh vật phân giải.</li>
+<li>Tổ Ngữ văn: tìm từng câu trích trong SGK. Không thấy thì bỏ; ngữ liệu ngoài SGK dùng đoạn GV tự viết, ghi rõ.</li>
+<li>Kết quả nhìn thấy: mỗi chỗ gạch chân có ✓ (đúng, ghi số liệu) hoặc ✗ (đã sửa).</li>
+<li>Lỗi thường gặp: bấm Làm lại rồi quên giá trị. Cách sửa: ghi ngay vào mục A của phiếu.</li>
+</ul>
+<p><strong>Bước 4. Biến lab thành việc học sinh làm.</strong></p>
+<ul>
+<li>Thao tác: viết hoạt động “dự đoán → đo thật → so mô phỏng”: học sinh dự đoán T khi L = 0,25 m, đo 10 dao động, chia cho 10, rồi so với lab.</li>
+<li>Lỗi thường gặp: chiếu mô phỏng cả tiết. Cách sửa: mô phỏng 5–7 phút, sau phần đo thật.</li>
+</ul>
+<p><strong>Bước 5. Thêm 3 dấu ấn của lớp vào KHBD.</strong></p>
+<ul>
+<li>Thao tác: (1) khó khăn dự kiến (Bước 1); (2) số liệu đã tự kiểm (Bước 3); (3) ít nhất 2 câu hỏi GV tự viết. Cuối KHBD ghi: “Phần gợi ý từ AI: …; phần GV sửa: …”.</li>
+<li>Kết quả nhìn thấy: KHBD của GV A và GV B khác nhau ở đúng những chỗ quan trọng.</li>
+<li>Lỗi thường gặp: ghi tên học sinh. Cách sửa: chỉ mô tả hiện tượng của nhóm.</li>
+</ul>
+<p><strong>Bước 6. Lập ma trận đề trong Lab L10.</strong></p>
+<ul>
+<li>Thao tác: nhập mục tiêu, mức độ, số câu, điểm từng ô. Tổ Ngữ văn nhập tay mục tiêu (nhận biết chi tiết về nhân vật; giải thích ý nghĩa chi tiết; viết đoạn nhận xét có hai bằng chứng).</li>
+<li>Kết quả nhìn thấy: như Hình 1, lab báo tổng lệch, mục tiêu không có câu. Sửa đến khi hết báo.</li>
+<li>Lỗi thường gặp: xóa mục tiêu cho hết báo. Cách sửa: thêm câu đo mục tiêu đó.</li>
+</ul>
+<p><strong>Bước 7. Duyệt đáp án và khép chu kỳ PLC.</strong></p>
+<ul>
+<li>Thao tác: một GV khác người soạn duyệt từng đáp án trong Lab L10 (mặc định “Chờ người duyệt”; sửa đáp án thì duyệt lại; chỉ xuất đề khi đã duyệt hết). TTCM xem ma trận. Sau giờ dạy thử, tổ dự giờ bằng phiếu dự giờ theo minh chứng (7 tiêu chí, mức 0–3), ghi việc thử tiếp vào sổ PLC.</li>
+<li>Lỗi thường gặp: người soạn tự duyệt. Cách sửa: phân công duyệt chéo ngay khi giao đề.</li>
+</ul>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>Đầu vào: tải phiếu <code>tpl-ld-thcs-sinh-hoat-to-lab-ma-tran</code> (Markdown, in A4). Câu lệnh có biến: <code>p-ld-thcs-huong-dan-to-chuyen-mon</code> trong thư viện Prompt; biến <em>môn học</em>, <em>lớp</em>, <em>yêu cầu cần đạt</em>, <em>tóm tắt KHBD</em>, <em>ma trận đề</em>. Câu lệnh này chỉ nhờ AI <strong>rà soát và đặt câu hỏi</strong>, không chấm GV.</p>
+<ol>
+<li>Chọn tổ KHTN (bài con lắc hoặc chuỗi thức ăn) hoặc tổ Ngữ văn (nhân vật và bằng chứng văn bản).</li>
+<li>Ghi một khó khăn của lớp bằng lời vào mục B của phiếu.</li>
+<li>Gạch chân nhận định trong bản nháp KHBD, kiểm bằng Lab L13, Lab L14 hoặc SGK, ghi vào mục A.</li>
+<li>Thêm 3 dấu ấn của lớp.</li>
+<li>Lập ma trận trong Lab L10, sửa đến khi hết báo; nhờ người bên cạnh duyệt đáp án.</li>
+<li>Nếu có AI được phép, dán câu lệnh kèm tóm tắt KHBD và ma trận (không tên GV, không tên học sinh) để nhận câu hỏi rà soát; nếu không, dùng đầu ra minh họa.</li>
+<li>Ghi một dòng vào sổ PLC: vấn đề, cách thử, ngày dạy thử, người dự.</li>
+</ol>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra đúng (tổ KHTN): KHBD ghi “Đã kiểm Lab L13: L = 0,25 m → T ≈ 1,00 s; L = 1 m → T ≈ 2,01 s; con lắc đơn, dao động nhỏ”; hoạt động dự đoán – đo thật – so mô phỏng; ma trận 10 câu, MT3 có 1 câu; 10 đáp án do GV khác người soạn duyệt. Tổ Ngữ văn: mỗi câu trích có trang SGK; câu viết đoạn có hướng dẫn chấm “nêu nhận xét + hai bằng chứng + giải thích”.</p>
+<p>Checklist:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Mọi nhận định có số liệu, quy luật, trích dẫn đã kiểm và ghi nguồn kiểm.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mô phỏng không chiếm cả tiết; học sinh dự đoán và làm trước khi xem.</li>
+<li class="task-list-item"><input type="checkbox" disabled> KHBD có đủ 3 dấu ấn của lớp và dòng ghi phần AI gợi ý.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Ma trận: mọi mục tiêu có câu, tổng câu và tổng điểm khớp.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mọi đáp án đã duyệt; người duyệt khác người soạn.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Câu lệnh gửi AI không có tên GV, tên, điểm học sinh; sổ PLC không có cột xếp hạng GV.</li>
+</ul>
+<p>Ca kiểm thử:</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Bản nháp ghi “gấp đôi L thì gấp đôi T”</td>
+<td>Lab L13 cho 1,00 s và 2,01 s; sửa thành L gấp 4 thì T gấp 2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Bản nháp xếp nấm là sinh vật sản xuất</td>
+<td>Lab L14 chuỗi thức ăn; sửa thành sinh vật phân giải</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Đáp án trích câu văn không có trong SGK</td>
+<td>Bỏ câu trích; dùng câu có trang SGK hoặc đoạn GV tự viết</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ma trận tổng 9/10, MT3 trống</td>
+<td>Thêm câu cho MT3; không xóa mục tiêu</td>
+</tr>
+<tr>
+<td>5</td>
+<td>GV sửa đáp án đã duyệt</td>
+<td>Đáp án về “Chờ người duyệt”, duyệt lại</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Hai KHBD gần trùng nguyên văn</td>
+<td>Gặp từng GV, bổ sung 3 dấu ấn; không lập biên bản dựa vào công cụ phát hiện AI</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Mất mạng hôm sinh hoạt</td>
+<td>Dùng ma trận kẻ tay và số liệu đã kiểm trên phiếu in</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai nhanh: che tên GV trên KHBD rồi hỏi “giáo án này của lớp nào?”. Không trả lời được nghĩa là thiếu dấu ấn của lớp.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: tổ ghép KHTN – Công nghệ; một ma trận chung, mỗi phân môn phụ trách một hàng mục tiêu. Điều kiện khó khăn: không đủ máy cho học sinh. GV mở Lab L13 trên một máy chiếu sau phần đo thật; học sinh ghi vào phiếu giấy. Không có máy chiếu thì GV đọc số liệu đã kiểm để nhóm so với số đo của mình.</p>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Không áp dụng trực tiếp. Tổ mầm non dùng cách “kiểm trước khi dùng” cho thẻ in và storyboard; không có đề kiểm tra.</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>PLC rút gọn thành đồng đẳng 15 phút mỗi tuần. GV kiểm 1/2 = 2/4 bằng Lab L13 phần phân số trước khi soạn phiếu.</p>
+<h3 id="thcs">THCS</h3>
+<p>Tổ Toán dùng Lab L13 phần đồ thị (y = 1,5x + 1 cắt trục hoành tại (−2/3; 0)). Tổ Lịch sử và Địa lý dùng Lab L14 timeline, bản đồ, ghi “GV kiểm tra nguồn trong SGK”. Kiểm tra trên máy tính thì chuẩn bị phương án dự phòng (Điều 15 TT 89/2026).</p>
+<h3 id="thpt">THPT</h3>
+<p>Thêm lớp người ký: người soạn, người duyệt, người ký (xem bài Leadership dành cho THPT). Dự án của học sinh cần trích nguồn và khai báo dùng AI.</p>
+<p><strong>Cảnh báo pháp lý:</strong> đánh giá học sinh theo TT 22/2021 đã được sửa đổi bởi TT 89/2026; bài không nêu ngưỡng điểm hay xét lên lớp. Điều 21 TT 89/2026 ghi nhà trường coi, chấm và chịu trách nhiệm, nên đề và đáp án phải có người duyệt, không giao cho AI. CT 37/CT-TTg yêu cầu phòng, chống gian lận bằng AI, thiết bị công nghệ cao; tổ giữ đề chưa dùng ở thư mục phân quyền, không dán đề chưa thi vào công cụ AI công cộng. Điều lệ trường (TT 15/2026, Điều 17 khoản 5) yêu cầu ứng dụng AI an toàn, hiệu quả, có kiểm soát. Yêu cầu cần đạt đối chiếu Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025). Trích dẫn chưa qua người duyệt pháp lý.</p>
+<p><strong>Chỉ số hiệu quả</strong> (theo tổ, không xếp hạng cá nhân; baseline 2 tuần trước pilot): số nhận định đã kiểm bằng lab hoặc SGK trên tổng nhận định có số liệu trong KHBD của tổ; số đề có ma trận khớp và đáp án đã duyệt trên tổng số đề; số KHBD đủ 3 dấu ấn trên tổng KHBD; số chu kỳ PLC hoàn thành. Pilot 30 ngày ở một tổ, 60 ngày sửa quy trình, 90 ngày so với baseline rồi mới nhân rộng. Không hứa trước mức tăng điểm học sinh.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Nguyên tắc: <strong>GV tự làm, TTCM đặt câu hỏi, không cầm chuột, không sửa hộ KHBD.</strong> Khi GV bí, TTCM hỏi “câu này em kiểm bằng gì?” thay vì đưa đáp án.</p>
+<p>Dàn slide gợi ý (5 trang): bốn việc lệch ở mục 1; ẩn dụ bếp ăn tập thể; Hình 1 ma trận chưa đạt; bảng số liệu con lắc; chu kỳ PLC 4 tuần.</p>
+<p>Kịch bản 15 phút (họp tổ, kỹ năng: kiểm một nhận định bằng lab):</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>TTCM hỏi</th>
+<th>GV làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3</td>
+<td>Vấn đề: đọc câu “gấp đôi L thì gấp đôi T” trong hai KHBD giống nhau</td>
+<td>“Hai bản này của lớp nào?”</td>
+<td>Nhận ra thiếu dấu ấn lớp</td>
+</tr>
+<tr>
+<td>3–7</td>
+<td>Demo: một GV đã quen mở Lab L13, đọc T ở 0,25 m và 1 m</td>
+<td>“Chiều dài gấp mấy lần thì T gấp 2?”</td>
+<td>Ghi hai số liệu</td>
+</tr>
+<tr>
+<td>7–12</td>
+<td>Mỗi GV tự kiểm một nhận định khác trong KHBD của mình</td>
+<td>“Em ghi số liệu vào chỗ nào?”</td>
+<td>Sửa và ghi nguồn kiểm</td>
+</tr>
+<tr>
+<td>12–15</td>
+<td>Kiểm tra: trả lời bốn câu kiểm chứng</td>
+<td>“Ai duyệt trước khi dạy?”</td>
+<td>Trả lời, đổi phiếu</td>
+</tr>
+</tbody>
+</table>
+<p>Kịch bản 45 phút (sinh hoạt chuyên môn, quy trình: ma trận đến đề đã duyệt):</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Mục tiêu: một ma trận khớp, đề có đáp án đã duyệt</td>
+<td>“Cuối buổi tổ có gì để dùng ngay?”</td>
+</tr>
+<tr>
+<td>5–13</td>
+<td>Bản chất: ma trận trước câu hỏi, Hình 1</td>
+<td>“Hàng nào lỗi? Tổng cột Vận dụng là mấy?”</td>
+</tr>
+<tr>
+<td>13–23</td>
+<td>Demo: GV tổ Ngữ văn nhập ma trận vào Lab L10, TTCM chỉ hỏi</td>
+<td>“Lab báo gì? Sửa thế nào mà không xóa mục tiêu?”</td>
+</tr>
+<tr>
+<td>23–38</td>
+<td>Thực hành theo cặp: một người soạn, một người duyệt</td>
+<td>“Đáp án này dựa vào câu nào trong văn bản?”</td>
+</tr>
+<tr>
+<td>38–45</td>
+<td>Phản hồi: đổi đề giữa các cặp, đối chiếu checklist mục 7</td>
+<td>“Khi nào không dùng AI cho đề?”</td>
+</tr>
+</tbody>
+</table>
+<p>Kịch bản 90 phút (workshop đầu học kỳ, có sản phẩm nộp):</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Sản phẩm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Mục tiêu và bốn tình huống ở mục 1</td>
+<td>Mỗi GV đánh dấu tình huống tổ mình từng gặp</td>
+</tr>
+<tr>
+<td>10–25</td>
+<td>Bản chất: bốn ý cốt lõi, bảng thuật ngữ, ví dụ và phản ví dụ</td>
+<td>Bảng thuật ngữ có ví dụ của tổ</td>
+</tr>
+<tr>
+<td>25–45</td>
+<td>Demo đầy đủ Bước 1–7 do GV E làm, TTCM chỉ hỏi</td>
+<td>Một KHBD mẫu đủ 3 dấu ấn, một ma trận khớp</td>
+</tr>
+<tr>
+<td>45–80</td>
+<td>Thực hành theo cặp cùng môn; đổi vai soạn – duyệt ở phút 63</td>
+<td>Mỗi cặp: KHBD đã kiểm lab, ma trận, đề đã duyệt</td>
+</tr>
+<tr>
+<td>80–90</td>
+<td>Kiểm theo ca kiểm thử mục 7; chốt lịch chu kỳ PLC và hỗ trợ 1:1</td>
+<td>Sổ PLC tuần 1, phiếu tự đánh giá</td>
+</tr>
+</tbody>
+</table>
+<p>Câu hỏi kiểm chứng và đáp án:</p>
+<ul>
+<li><em>Tại sao dùng?</em> Để có nháp nhanh và ý tưởng câu hỏi; lab giúp kiểm số liệu trước khi đến học sinh.</li>
+<li><em>Khi nào không dùng?</em> Khi dán đề chưa thi hoặc dữ liệu học sinh; khi bài quen và GV soạn nhanh hơn; khi trường có dụng cụ thật thì không thay thí nghiệm bằng mô phỏng.</li>
+<li><em>Sai ở đâu?</em> Quy luật sai, trích dẫn bịa, ma trận lệch, đáp án chưa duyệt, KHBD không có lớp thật.</li>
+<li><em>Ai duyệt?</em> GV khác người soạn duyệt đáp án; TTCM duyệt ma trận và KHBD; AI không duyệt gì.</li>
+</ul>
+<p>Lời dẫn giảng viên mẫu: “Hôm nay tôi không chấm giáo án của ai. Tôi chỉ hỏi một câu cho mỗi chỗ gạch chân: em kiểm bằng gì? Nếu chưa trả lời được, mình cùng mở lab.”</p>
+<p>Phiếu nhiệm vụ (bản đầy đủ trong tài nguyên): (A) bảng nhận định – cách kiểm – kết quả; (B) 3 dấu ấn của lớp; (C) ma trận kẻ sẵn có ô tổng; (D) phiếu duyệt đáp án; (E) sổ PLC 4 tuần; (F) bốn câu kiểm chứng.</p>
+<p>Sản phẩm mẫu: bảng con lắc ở mục 3, ma trận sau khi sửa (MT3 có 1 câu, tổng 10/10). Đáp án phiếu: hai nhận định con lắc trong bản nháp đều sai; nấm là sinh vật phân giải; câu trích không có trong SGK phải bỏ.</p>
+<p>Hoạt động đồng đẳng: GV KHTN và GV Ngữ văn đổi KHBD, mỗi người tìm một chỗ “chưa thấy lớp thật”.</p>
+<p>Kế hoạch hỗ trợ 1:1:</p>
+<table>
+<thead>
+<tr>
+<th>Tuần</th>
+<th>GV tự làm</th>
+<th>TTCM hỏi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Kiểm 2 nhận định bằng Lab L13 hoặc L14</td>
+<td>“Số liệu em ghi ở đâu trong KHBD?”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Thêm 3 dấu ấn của lớp</td>
+<td>“Khó khăn này em thấy từ bài làm nào?”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Lập ma trận một bài kiểm tra trong Lab L10</td>
+<td>“Mục tiêu nào chưa có câu?”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Duyệt đáp án cho đồng nghiệp</td>
+<td>“Em đã đổi đáp án nào? Vì sao?”</td>
+</tr>
+</tbody>
+</table>
+<p>Câu hỏi phản tư: Nhận định nào trong KHBD của tôi tôi chưa từng tự kiểm? Học sinh làm gì trong lúc mô phỏng chạy? Đề gần nhất của tổ có đo đúng điều đã dạy không, tôi biết nhờ đâu?</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 4 tiêu chí (0 = chưa thấy, 1 = đang hình thành, 2 = đạt, 3 = tốt) và 3 câu hỏi có giải thích. Rubric dùng để trao đổi trong tổ, không cộng điểm xếp loại GV.</p>
+<p>Minh chứng nộp vào <strong>P7</strong> (lộ trình và hướng dẫn lại của Buổi 7): phiếu nhiệm vụ đã điền với dữ liệu giả lập, sổ PLC 4 tuần của tổ, kịch bản đã dùng. Ma trận và đề đã duyệt (không phải đề sắp thi) có thể đưa vào <strong>P6</strong>; câu lệnh đã sửa đưa vào <strong>P5</strong>.</p>
+<p>Hành động tiếp theo: trong 30 ngày, pilot ở tổ KHTN với hai bài có lab; ngày 60, tổ Ngữ văn áp dụng quy trình ma trận – duyệt; ngày 90, hai tổ so chỉ số với baseline và đề xuất với PHT việc giữ, sửa hay dừng.</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-ld-thcs-huong-dan-to-chuyen-mon--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Phiếu kiểm nhận định bằng lab + Phiếu 3 dấu ấn lớp + Ma trận đề &amp; phiếu duyệt chéo + Sổ PLC 4 tuần (P7)</strong><span class="hint">Trường THCS Minh Họa, xã Hòa Bình (hư cấu), 20 lớp, 780 học sinh, 44 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. Bản nháp KHBD do AI viết ghi &quot;chiều dài dây tăng gấp đôi thì chu kỳ con lắc tăng gấp đôi&quot;. TTCM hướng dẫn GV làm gì?</legend><label class="opt"><input type="radio" name="q-ld-thcs-huong-dan-to-chuyen-mon-0" value="0"> <span>Giữ lại vì AI thường đúng với kiến thức phổ thông</span></label><label class="opt"><input type="radio" name="q-ld-thcs-huong-dan-to-chuyen-mon-0" value="1"> <span>Mở Lab L13 phần con lắc, so L = 0,25 m và L = 1 m, sửa thành chiều dài gấp 4 thì chu kỳ gấp 2 và ghi giả thiết mô hình</span></label><label class="opt"><input type="radio" name="q-ld-thcs-huong-dan-to-chuyen-mon-0" value="2"> <span>Xóa cả phần con lắc khỏi bài</span></label><div class="feedback" aria-live="polite" hidden></div><template>Với con lắc đơn dao động nhỏ, chu kỳ tỉ lệ với căn bậc hai của chiều dài. Lab cho khoảng 1,00 s và 2,01 s, nên chiều dài gấp 4 thì chu kỳ gấp 2.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Hai GV trong tổ nộp KHBD gần giống nhau từng câu, không có thông tin về lớp. TTCM nên làm gì trước?</legend><label class="opt"><input type="radio" name="q-ld-thcs-huong-dan-to-chuyen-mon-1" value="0"> <span>Chạy công cụ phát hiện AI rồi lập biên bản</span></label><label class="opt"><input type="radio" name="q-ld-thcs-huong-dan-to-chuyen-mon-1" value="1"> <span>Gặp từng GV, dùng phiếu 3 dấu ấn của lớp để GV bổ sung khó khăn dự kiến, số liệu đã kiểm, câu hỏi tự viết</span></label><label class="opt"><input type="radio" name="q-ld-thcs-huong-dan-to-chuyen-mon-1" value="2"> <span>Bỏ qua vì giáo án chỉ là thủ tục</span></label><div class="feedback" aria-live="polite" hidden></div><template>Mục tiêu là KHBD dùng được cho lớp thật. Kết quả công cụ phát hiện AI không đủ tin cậy để kết luận; phiếu dấu ấn cho thấy GV đã nghĩ về lớp mình.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Lab L10 báo &quot;mục tiêu không có câu&quot; ở MT3. Cách sửa đúng là gì?</legend><label class="opt"><input type="radio" name="q-ld-thcs-huong-dan-to-chuyen-mon-2" value="0"> <span>Xóa MT3 khỏi ma trận cho hết báo</span></label><label class="opt"><input type="radio" name="q-ld-thcs-huong-dan-to-chuyen-mon-2" value="1"> <span>Thêm câu đo MT3, chỉnh số câu để tổng khớp kế hoạch, rồi duyệt lại đáp án mới</span></label><label class="opt"><input type="radio" name="q-ld-thcs-huong-dan-to-chuyen-mon-2" value="2"> <span>Bỏ qua cảnh báo vì chỉ là cảnh báo</span></label><div class="feedback" aria-live="polite" hidden></div><template>Ma trận phải đo đủ yêu cầu đã dạy. Xóa mục tiêu làm đề lệch kế hoạch; câu mới cần người duyệt như mọi câu khác.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Kiểm kiến thức bằng lab trước khi dạy</th><td><label class="opt"><input type="radio" name="r-ld-thcs-huong-dan-to-chuyen-mon-0" value="0" data-ri="0"> <span>KHBD giữ nguyên nhận định của bản nháp, không kiểm</span></label></td><td><label class="opt"><input type="radio" name="r-ld-thcs-huong-dan-to-chuyen-mon-0" value="1" data-ri="0"> <span>Có mở lab nhưng không ghi số liệu đã kiểm vào KHBD</span></label></td><td><label class="opt"><input type="radio" name="r-ld-thcs-huong-dan-to-chuyen-mon-0" value="2" data-ri="0"> <span>Ít nhất 2 nhận định đã kiểm, ghi số liệu và giả thiết mô hình</span></label></td><td><label class="opt"><input type="radio" name="r-ld-thcs-huong-dan-to-chuyen-mon-0" value="3" data-ri="0"> <span>Như mức 2, có hoạt động học sinh dự đoán rồi so mô phỏng với thí nghiệm thật</span></label></td></tr><tr><th scope="row">Ma trận và đáp án</th><td><label class="opt"><input type="radio" name="r-ld-thcs-huong-dan-to-chuyen-mon-1" value="0" data-ri="1"> <span>Đề không có ma trận hoặc ma trận làm sau khi ra đề</span></label></td><td><label class="opt"><input type="radio" name="r-ld-thcs-huong-dan-to-chuyen-mon-1" value="1" data-ri="1"> <span>Có ma trận nhưng tổng lệch hoặc có mục tiêu không có câu</span></label></td><td><label class="opt"><input type="radio" name="r-ld-thcs-huong-dan-to-chuyen-mon-1" value="2" data-ri="1"> <span>Tổng số câu, tổng điểm khớp; mọi mục tiêu có câu; mọi đáp án đã duyệt</span></label></td><td><label class="opt"><input type="radio" name="r-ld-thcs-huong-dan-to-chuyen-mon-1" value="3" data-ri="1"> <span>Như mức 2, người duyệt là GV khác người soạn và có ghi chú sửa</span></label></td></tr><tr><th scope="row">Giáo án là của GV</th><td><label class="opt"><input type="radio" name="r-ld-thcs-huong-dan-to-chuyen-mon-2" value="0" data-ri="2"> <span>KHBD trùng gần nguyên văn bản nháp AI hoặc của đồng nghiệp</span></label></td><td><label class="opt"><input type="radio" name="r-ld-thcs-huong-dan-to-chuyen-mon-2" value="1" data-ri="2"> <span>Có sửa câu chữ nhưng không có thông tin riêng của lớp</span></label></td><td><label class="opt"><input type="radio" name="r-ld-thcs-huong-dan-to-chuyen-mon-2" value="2" data-ri="2"> <span>Đủ 3 dấu ấn của lớp, ghi rõ phần nào AI gợi ý</span></label></td><td><label class="opt"><input type="radio" name="r-ld-thcs-huong-dan-to-chuyen-mon-2" value="3" data-ri="2"> <span>Như mức 2, có ghi chú điều chỉnh sau giờ dạy thật</span></label></td></tr><tr><th scope="row">PLC trong tổ</th><td><label class="opt"><input type="radio" name="r-ld-thcs-huong-dan-to-chuyen-mon-3" value="0" data-ri="3"> <span>Sinh hoạt tổ chỉ phổ biến công văn</span></label></td><td><label class="opt"><input type="radio" name="r-ld-thcs-huong-dan-to-chuyen-mon-3" value="1" data-ri="3"> <span>Có dự giờ nhưng nhận xét chung, không có minh chứng</span></label></td><td><label class="opt"><input type="radio" name="r-ld-thcs-huong-dan-to-chuyen-mon-3" value="2" data-ri="3"> <span>Đủ chu kỳ 4 tuần, phiếu dự giờ ghi minh chứng, có việc thử tiếp</span></label></td><td><label class="opt"><input type="radio" name="r-ld-thcs-huong-dan-to-chuyen-mon-3" value="3" data-ri="3"> <span>Như mức 2, có baseline và tổ quyết định giữ, sửa hay dừng sau 90 ngày</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-ld-thcs-huong-dan-to-chuyen-mon">Ghi chú riêng cho bài này</label><textarea id="notes-ld-thcs-huong-dan-to-chuyen-mon" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt22-2021"><strong>22/2021/TT-BGDĐT</strong></a> – Quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông · <em>Quy định đánh giá học sinh THCS, THPT – đã được sửa đổi bởi TT 89/2026</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 89/2026/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt89-2026"><strong>89/2026/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số điều của Quy định đánh giá học sinh tiểu học (TT 27/2020) và Quy định đánh giá học sinh THCS, THPT (TT 22/2021) · <em>Điều 21 – nhà trường coi, chấm, chịu trách nhiệm; Điều 15 – kiểm tra trên máy tính, phương án dự phòng</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#ct37-2026"><strong>37/CT-TTg</strong></a> – Về tăng cường phòng, chống gian lận thi cử, kiểm tra, đánh giá trong giáo dục và đào tạo · <em>Phòng, chống gian lận bằng AI, thiết bị công nghệ cao</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt15-2026"><strong>15/2026/TT-BGDĐT</strong></a> – Ban hành Điều lệ trường tiểu học, trường trung học cơ sở, trường trung học phổ thông và trường phổ thông có nhiều cấp học · <em>Điều 17 khoản 5 – ứng dụng công nghệ số và AI an toàn, hiệu quả, có kiểm soát</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt32-2018"><strong>32/2018/TT-BGDĐT</strong></a> – Chương trình giáo dục phổ thông · <em>Chương trình GDPT 2018 – đã được sửa đổi bởi TT 17/2025</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 17/2025/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt18-2026"><strong>18/2026/TT-BGDĐT</strong></a> – Ban hành Khung năng lực số đối với giáo viên, cán bộ quản lý cơ sở giáo dục mầm non, phổ thông và giáo dục thường xuyên · <em>Khung năng lực số GV, CBQL – 6 miền, miền 6 trí tuệ nhân tạo</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (17/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

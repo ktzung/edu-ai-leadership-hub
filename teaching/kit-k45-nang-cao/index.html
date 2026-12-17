@@ -1,0 +1,476 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="HS lớp 11 làm mô hình tưới nhỏ giọt bằng chai nhựa nhưng chỉ nhìn &quot;có nước nhỏ ra&quot; là coi như xong, không đo lưu lượng từng chậu, không thấy chậu gần nguồn bị úng, chậu xa bị thiếu. Kit hướng dẫn GV tổ chức dự án 90 phút: đo, tính độ đồng đều, thời gian tưới, cải tiến rồi đo lại, có quy tắc an toàn nước và điện."><title>Dự án tưới nhỏ giọt mô hình cho vườn rau trường – đo lưu lượng, độ đồng đều và cải tiến an toàn · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><span aria-current="page">Dự án tưới nhỏ giọt mô hình cho vườn rau trường – đo lưu lượng, độ đồng đều và cải tiến an toàn</span></li></ol></nav><article class="lesson" data-lesson-id="kit-k45-nang-cao"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">THPT</span><span class="badge muted">Nâng cao</span><span class="badge muted">90 phút</span><span class="badge muted">K45</span></p><h1>Dự án tưới nhỏ giọt mô hình cho vườn rau trường – đo lưu lượng, độ đồng đều và cải tiến an toàn</h1><p class="lead">HS lớp 11 làm mô hình tưới nhỏ giọt bằng chai nhựa nhưng chỉ nhìn &quot;có nước nhỏ ra&quot; là coi như xong, không đo lưu lượng từng chậu, không thấy chậu gần nguồn bị úng, chậu xa bị thiếu. Kit hướng dẫn GV tổ chức dự án 90 phút: đo, tính độ đồng đều, thời gian tưới, cải tiến rồi đo lại, có quy tắc an toàn nước và điện.</p><dl class="kv"><dt>Dành cho</dt><dd>Giáo viên, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b6/">Buổi 6: AI sư phạm, khảo thí, dashboard và AI Skills</a></dd><dt>Cần có trước</dt><dd>HS đã làm quen quy trình thiết kế kỹ thuật (ví dụ kit K45 cơ bản); GV lắp sẵn một mô hình mẫu và kiểm không rò nước; có cốc đong hoặc xi lanh nhựa không kim chia vạch 5 mL</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>HS đo lưu lượng 4 đầu nhỏ giọt trong 10 phút, tính đúng lưu lượng trung bình và độ đồng đều (nhỏ nhất chia trung bình)</li><li>HS tính thời gian để chậu xa nhất đủ 250 mL, lượng nước chậu gần nguồn nhận được và tổng nước dùng, nêu giả thiết lưu lượng không đổi</li><li>HS đề xuất ít nhất 2 cải tiến, đo lại, so sánh độ đồng đều và tổng nước trước – sau, tuân thủ đủ quy tắc an toàn</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-k45-nc">p-k45-nc</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Vườn rau của <strong>Trường Minh Họa</strong> (trường giả lập) có 4 chậu cải trồng thử ở hành lang. Kỳ nghỉ 5 ngày không ai tưới. Nhóm lớp 11B làm mô hình tưới nhỏ giọt: chai nhựa 1,5 L treo cao 60 cm, một ống mềm chạy qua 4 chậu, mỗi chậu một đầu nhỏ giọt. Nhóm thấy “nước nhỏ đều” và báo xong.</p>
+<p>GV D cho đo bằng cốc đong trong 10 phút (dữ liệu giả lập):</p>
+<table>
+<thead>
+<tr>
+<th>Chậu</th>
+<th>Khoảng cách tới nguồn</th>
+<th style="text-align: right">Nước nhận trong 10 phút</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>Gần nhất</td>
+<td style="text-align: right">62 mL</td>
+</tr>
+<tr>
+<td>C2</td>
+<td></td>
+<td style="text-align: right">55 mL</td>
+</tr>
+<tr>
+<td>C3</td>
+<td></td>
+<td style="text-align: right">48 mL</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Xa nhất</td>
+<td style="text-align: right">35 mL</td>
+</tr>
+</tbody>
+</table>
+<p>Mỗi chậu cần khoảng 250 mL/ngày (giả định của bài). Nếu tưới đủ cho C4, C1 nhận gần gấp đôi, dễ úng rễ; nếu tưới theo C1, C4 thiếu nước. Lần trước một nhóm khác còn định dùng bơm cắm điện lưới đặt cạnh chậu nước. Nếu GV chỉ cho làm theo video hướng dẫn, HS có mô hình “chạy được” nhưng không biết nó chạy tốt đến đâu và không an toàn.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Tưới nhỏ giọt</strong> đưa nước chậm, trực tiếp vào gốc cây qua đầu nhỏ giọt, ít thất thoát hơn tưới phun. Trong mô hình trọng lực, nước chảy nhờ <strong>chênh cao</strong> giữa mặt nước trong bình và đầu nhỏ giọt. <strong>Lưu lượng</strong> là lượng nước chảy ra trong một đơn vị thời gian (mL/phút). <strong>Độ đồng đều</strong> trong bài này tính đơn giản bằng lưu lượng nhỏ nhất chia lưu lượng trung bình; đây là chỉ số của bài học, không phải tiêu chuẩn kỹ thuật.</p>
+<p>Ẩn dụ: một vòi nước chia cho 4 cốc đặt dọc bàn dài. Cốc gần vòi đầy trước, cốc cuối bàn nhận ít hơn vì nước phải đi xa, mất áp dọc đường.</p>
+<p>Ví dụ đúng: trung bình (62 + 55 + 48 + 35) : 4 = 50 mL/10 phút = 5 mL/phút; độ đồng đều 35 : 50 = 70%.</p>
+<p>Phản ví dụ 1: lấy 35 : 62 ≈ 56% làm độ đồng đều. Phép chia đúng nhưng sai định nghĩa của bài (chia cho giá trị lớn nhất). Phản ví dụ 2: “tưới 50 phút là đủ vì trung bình 5 mL/phút”. Trung bình che mất C4: trong 50 phút C4 chỉ nhận 175 mL.</p>
+<p><strong>Giả thiết mô hình:</strong> bài coi lưu lượng không đổi trong lần tưới. Thực tế, khi mực nước trong bình hạ xuống, chênh cao giảm và lưu lượng giảm dần. Kết quả tính là ước lượng; nhóm khá đo lại khi bình còn nửa để thấy chênh lệch.</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa trong bài</th>
+<th>Dễ nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lưu lượng</td>
+<td>mL nước chảy ra mỗi phút</td>
+<td>Tổng lượng nước</td>
+</tr>
+<tr>
+<td>Độ đồng đều</td>
+<td>Nhỏ nhất : trung bình</td>
+<td>Lớn nhất : nhỏ nhất</td>
+</tr>
+<tr>
+<td>Chênh cao</td>
+<td>Độ cao mặt nước trong bình so với đầu nhỏ giọt</td>
+<td>Chiều cao chai</td>
+</tr>
+<tr>
+<td>Giả thiết</td>
+<td>Điều mô hình coi là đúng để tính</td>
+<td>Kết quả đo</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Yêu cầu cần đạt</strong> bài hướng tới: HS vận dụng quy trình thiết kế kỹ thuật vào một dự án công nghệ gắn với sản xuất nông nghiệp, đo đạc và đánh giá được sản phẩm, đề xuất cải tiến, thực hiện an toàn lao động và tìm hiểu nghề liên quan (cách diễn đạt của nhóm biên soạn). GV đối chiếu nguyên văn yêu cầu cần đạt môn Công nghệ lớp 11 theo định hướng trường đang dạy trong Chương trình GDPT 2018 (TT 32/2018/TT-BGDĐT, sửa đổi bởi TT 17/2025/TT-BGDĐT); bài không gán mã yêu cầu cần đạt.</p>
+<table>
+<thead>
+<tr>
+<th>Bước 4C</th>
+<th>Nội dung</th>
+<th>Minh chứng HS hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context – Bối cảnh</td>
+<td>4 chậu rau, nghỉ 5 ngày, không điện lưới ở hành lang</td>
+<td>Nêu nhu cầu 250 mL/chậu/ngày, ràng buộc</td>
+</tr>
+<tr>
+<td>Challenge – Thử thách</td>
+<td>“Mỗi chậu đủ nước, không úng, ít tốn nước, không dùng điện lưới”</td>
+<td>Dự đoán chậu nào thiếu</td>
+</tr>
+<tr>
+<td>Concept – Khái niệm</td>
+<td>Lưu lượng, độ đồng đều, chênh cao, giả thiết, an toàn</td>
+<td>Bảng đo và phép tính đúng</td>
+</tr>
+<tr>
+<td>Conclusion – Kết luận</td>
+<td>Đo – tính – cải tiến – đo lại; hồ sơ kỹ thuật</td>
+<td>So sánh trước – sau bằng số</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dành-cho-cbql-không-chuyên-môn-môn-này">Dành cho CBQL không chuyên môn môn này</h3>
+<p>Bản chất: bài không dạy làm đồ chơi tưới cây. Bài dạy HS làm một hệ thống kỹ thuật thật nhỏ: đặt yêu cầu bằng số, đo, phát hiện chỗ chưa đều, cải tiến có căn cứ và làm việc an toàn; đồng thời giới thiệu công việc của kỹ thuật viên nông nghiệp, thủy lợi. Dấu hiệu GV làm đúng: mỗi nhóm có cốc đong và bảng đo; HS tính và so sánh trước – sau; không có ổ điện gần nước; nước đọng được đổ sau buổi. Dấu hiệu chưa đúng: chấm theo mô hình đẹp, không có số đo, dùng điện lưới, dùng kim tiêm hoặc vật sắc không giám sát, hoặc dùng phân bón, thuốc bảo vệ thực vật trong mô hình.</p>
+<p>Ba câu hỏi trao đổi với GV sau giờ dự:</p>
+<ol>
+<li>“Độ đồng đều của nhóm tăng từ bao nhiêu lên bao nhiêu, nhờ thay đổi gì?”</li>
+<li>“Nhóm nào nêu được giả thiết của phép tính thời gian tưới?”</li>
+<li>“Quy tắc an toàn điện, nước, vật sắc được kiểm ra sao?”</li>
+</ol>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát: chậu nào gần bình nhất? Cột gạch chéo (trước cải tiến) và cột đặc (sau cải tiến) của C4 chênh nhau bao nhiêu? Đường đứt là trung bình trước cải tiến.</p>
+<figure class="visual">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="k45nc-fig1-t k45nc-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="k45nc-fig1-t">Sơ đồ mô hình tưới nhỏ giọt và lưu lượng 4 chậu trước, sau cải tiến</title>
+  <desc id="k45nc-fig1-d">Bên trái: bình nước treo cao 60 cm, ống chính chạy ngang qua 4 nhánh xuống chậu C1 đến C4, C1 gần bình nhất. Bên phải: biểu đồ cột, mỗi chậu hai cột. Trước cải tiến, gạch chéo: C1 62, C2 55, C3 48, C4 35 mL trong 10 phút, trung bình 50. Sau cải tiến, tô đặc: C1 52, C2 50, C3 49, C4 47 mL.</desc>
+  <defs><pattern id="k45nc-fig1-h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fde7c8"/><line x1="0" y1="0" x2="0" y2="6" stroke="#7a3e00" stroke-width="2"/></pattern></defs>
+  <style>.k45nc-fig1-l{stroke:#1f3a5f;stroke-width:4;fill:none}.k45nc-fig1-n{font:12px system-ui,sans-serif;fill:#10233f;text-anchor:middle}.k45nc-fig1-b{font:700 13px system-ui,sans-serif;fill:#10233f}</style>
+  <rect x="40" y="40" width="50" height="80" fill="#dbe9f6" stroke="#10233f" stroke-width="2"/><text x="65" y="34" class="k45nc-fig1-n">Bình 1,5 L</text>
+  <line x1="20" y1="120" x2="20" y2="215" stroke="#10233f" stroke-dasharray="4 3"/><text x="24" y="170" class="k45nc-fig1-b">60 cm</text>
+  <path d="M65 120 V200 H340" class="k45nc-fig1-l"/>
+  <path d="M120 200 V218 M190 200 V218 M260 200 V218 M330 200 V218" class="k45nc-fig1-l"/>
+  <g fill="#fff" stroke="#10233f" stroke-width="2"><rect x="98" y="228" width="44" height="34"/><rect x="168" y="228" width="44" height="34"/><rect x="238" y="228" width="44" height="34"/><rect x="308" y="228" width="44" height="34"/></g>
+  <g class="k45nc-fig1-n"><text x="120" y="250">C1</text><text x="190" y="250">C2</text><text x="260" y="250">C3</text><text x="330" y="250">C4</text><text x="225" y="284">gần bình → xa bình</text></g>
+  <line x1="410" y1="260" x2="710" y2="260" stroke="#10233f"/>
+  <line x1="410" y1="160" x2="710" y2="160" stroke="#10233f" stroke-dasharray="6 4"/><text x="690" y="154" class="k45nc-fig1-n">TB 50</text>
+  <rect x="430" y="136" width="22" height="124" fill="url(#k45nc-fig1-h)" stroke="#7a3e00"/><rect x="454" y="156" width="22" height="104" fill="#1f3a5f"/>
+  <rect x="500" y="150" width="22" height="110" fill="url(#k45nc-fig1-h)" stroke="#7a3e00"/><rect x="524" y="160" width="22" height="100" fill="#1f3a5f"/>
+  <rect x="570" y="164" width="22" height="96" fill="url(#k45nc-fig1-h)" stroke="#7a3e00"/><rect x="594" y="162" width="22" height="98" fill="#1f3a5f"/>
+  <rect x="640" y="190" width="22" height="70" fill="url(#k45nc-fig1-h)" stroke="#7a3e00"/><rect x="664" y="166" width="22" height="94" fill="#1f3a5f"/>
+  <g class="k45nc-fig1-n"><text x="441" y="130">62</text><text x="465" y="150">52</text><text x="511" y="144">55</text><text x="535" y="154">50</text><text x="581" y="158">48</text><text x="605" y="156">49</text><text x="651" y="184">35</text><text x="675" y="160">47</text><text x="453" y="276">C1</text><text x="523" y="276">C2</text><text x="593" y="276">C3</text><text x="663" y="276">C4</text></g>
+  <rect x="420" y="20" width="16" height="12" fill="url(#k45nc-fig1-h)" stroke="#7a3e00"/><text x="442" y="31" class="k45nc-fig1-b">Trước</text><rect x="500" y="20" width="16" height="12" fill="#1f3a5f"/><text x="522" y="31" class="k45nc-fig1-b">Sau (mL/10 phút)</text>
+</svg>
+<figcaption>Hình 1. Sơ đồ mô hình và lưu lượng đo trong 10 phút trước, sau cải tiến (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<p>Cột trước và sau khác nhau bằng gạch chéo và tô đặc, in đen trắng vẫn phân biệt. Hỏi: “Vì sao C4 thấp nhất trước cải tiến?” và “Sau cải tiến, cột nào còn dưới đường trung bình cũ?”</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí, truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: mô hình trọng lực, cốc đong</td>
+<td>Lắp, đo, tính tay, vẽ biểu đồ trên giấy</td>
+<td>Chai, ống tái sử dụng; không cần điện</td>
+<td>Đo mất thời gian</td>
+<td><strong>Mặc định</strong></td>
+</tr>
+<tr>
+<td>AI chat (cho GV)</td>
+<td>Prompt <code>p-k45-nc</code> tạo bộ số đo luyện tập, câu hỏi</td>
+<td>Tùy dịch vụ, kiểm tra trang chính thức</td>
+<td>Hay tính sai, gợi ý bơm điện lưới</td>
+<td>Cần thêm dữ liệu luyện</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Không cần cho bài này</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có: bảng tính, bộ tưới nhỏ giọt mini bán sẵn</td>
+<td>Tính trung bình, độ đồng đều, biểu đồ; dùng đầu nhỏ giọt có kẹp chỉnh</td>
+<td>Bảng tính có sẵn; giá bộ tưới kiểm tra tại thời điểm mua</td>
+<td>Bộ bán sẵn tốn tiền</td>
+<td>Trường muốn dùng lâu dài ở vườn</td>
+</tr>
+</tbody>
+</table>
+<p>HS không cần AI trong tiết. Bài đo bằng dụng cụ thật, AI không thay số đo.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Bước 1. Chuẩn bị (GV, trước 2 ngày).</strong> Mỗi nhóm: chai nhựa 1,5 L, 2 m ống mềm, 4 đầu nhỏ giọt (hoặc lỗ dùi sẵn trên ống, có tăm để chỉnh), 4 cốc nhựa đặt dưới đầu nhỏ giọt thay chậu khi đo, cốc đong hoặc xi lanh nhựa không kim chia vạch 5 mL, đồng hồ, giá treo cao 60 cm và 90 cm. GV tự đục lỗ chai và ống; HS không dùng dùi, kim, dao.</p>
+<ul>
+<li>Lỗi thường gặp: chỗ nối ống rò nước, số đo thấp giả. Cách sửa: quấn băng tan hoặc thít dây, thử 2 phút trước khi đo.</li>
+</ul>
+<p><strong>Bước 2. Quy tắc an toàn (đọc to, dán lên bàn).</strong></p>
+<ul>
+<li>Không dùng thiết bị cắm điện lưới gần nước. Nếu thử bơm, chỉ dùng bơm điện áp thấp từ pin, đặt xa nước, GV kiểm trước.</li>
+<li>Lau sàn ướt ngay, chống trượt ngã. Không đứng lên ghế để treo bình; GV treo.</li>
+<li>Không dùng phân bón, thuốc bảo vệ thực vật trong mô hình. Rửa tay sau khi chạm đất.</li>
+<li>Cuối buổi đổ hết nước đọng trong chai, cốc để tránh muỗi.</li>
+</ul>
+<p><strong>Bước 3. Đo lần 1.</strong> Đổ đầy bình, mở nước, chờ 1 phút cho ổn định, đặt cốc, bấm giờ 10 phút, đọc vạch từng cốc. Ghi vào phiếu.</p>
+<ul>
+<li>Lỗi thường gặp: đọc vạch nghiêng mắt, sai 5–10 mL. Cách sửa: đặt cốc trên mặt phẳng, mắt ngang vạch.</li>
+</ul>
+<p><strong>Bước 4. Tính.</strong> Trung bình, độ đồng đều, thời gian để chậu thấp nhất đủ 250 mL, lượng nước chậu cao nhất nhận khi đó, tổng nước dùng. Dùng bảng tính nếu có: <code>=AVERAGE(B2:B5)</code>, <code>=MIN(B2:B5)/AVERAGE(B2:B5)</code>.</p>
+<p><strong>Bước 5. Cải tiến và đo lần 2.</strong> Gợi ý: nâng bình lên 90 cm; nối thêm ống từ bình tới đầu cuối để cấp nước hai đầu; chỉnh tăm ở đầu C1. Mỗi nhóm thay <strong>một hoặc hai</strong> yếu tố, ghi lại, đo như Bước 3.</p>
+<ul>
+<li>Lỗi thường gặp: thay nhiều thứ một lúc, không biết thay đổi nào có tác dụng. Cách sửa: ghi bảng “thay gì – dự đoán – kết quả”.</li>
+</ul>
+<p><strong>Bước 6. Dùng prompt <code>p-k45-nc</code> (tùy chọn, cho GV).</strong> Tạo bộ số đo luyện tập khác. Tính lại mọi phép tính; xóa mọi gợi ý dùng điện lưới, kim tiêm, hóa chất.</p>
+<p><strong>Bước 7. Tiến trình 90 phút (2 tiết).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Bước 4C</th>
+<th>GV làm</th>
+<th>HS làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–8</td>
+<td>Context</td>
+<td>Nêu tình huống vườn, nhu cầu 250 mL/chậu/ngày</td>
+<td>Ghi ràng buộc</td>
+</tr>
+<tr>
+<td>8–14</td>
+<td>Challenge</td>
+<td>“Chậu nào sẽ thiếu? Vì sao?”</td>
+<td>Dự đoán, giải thích</td>
+</tr>
+<tr>
+<td>14–20</td>
+<td>Concept</td>
+<td>Đọc quy tắc an toàn, kiểm bàn</td>
+<td>Ký nhận quy tắc</td>
+</tr>
+<tr>
+<td>20–35</td>
+<td>Concept</td>
+<td>Hướng dẫn đo lần 1</td>
+<td>Đo 10 phút, ghi số</td>
+</tr>
+<tr>
+<td>35–48</td>
+<td>Concept</td>
+<td>Hướng dẫn tính, chiếu Hình 1</td>
+<td>Bài 1–2</td>
+</tr>
+<tr>
+<td>48–68</td>
+<td>Luyện tập</td>
+<td>Duyệt đề xuất cải tiến từng nhóm</td>
+<td>Cải tiến, đo lần 2</td>
+</tr>
+<tr>
+<td>68–80</td>
+<td>Luyện tập</td>
+<td>Hỏi “thay đổi nào có tác dụng?”</td>
+<td>Bài 3, vẽ biểu đồ trước – sau</td>
+</tr>
+<tr>
+<td>80–90</td>
+<td>Conclusion</td>
+<td>Hai nhóm trình bày; dọn nước đọng</td>
+<td>Hồ sơ 1 trang, phiếu ra cửa</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Storyboard video (khoảng 75 giây, 5 khung)</strong>; quay tay và mô hình, không quay mặt HS, phụ đề chữ to.</p>
+<table>
+<thead>
+<tr>
+<th>Khung</th>
+<th>Hình</th>
+<th>Lời thoại / phụ đề</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Bình treo 60 cm, 4 cốc</td>
+<td>“Mỗi chậu cần 250 mL mỗi ngày.”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Đọc vạch 4 cốc</td>
+<td>“Đo 10 phút: 62, 55, 48, 35 mL.”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Viết 35 : 50 = 70%</td>
+<td>“Độ đồng đều 70%. Chậu cuối thiếu nước.”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Nâng bình 90 cm, nối ống hai đầu</td>
+<td>“Thay một yếu tố, đo lại.”</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Biểu đồ trước – sau, đổ nước đọng</td>
+<td>“95%. Dọn nước đọng sau buổi.”</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>GV tự làm trước: lắp mô hình mẫu, đo 2 lần; điền prompt <code>p-k45-nc</code> với <em>lop</em> = 11, <em>so_chau</em> = 4, <em>nhu_cau_nuoc</em> = “250 mL/chậu/ngày”, <em>rang_buoc</em> = “không điện lưới, vật liệu tái sử dụng”; tính lại bộ số AI đưa ra.</p>
+<p><strong>Phiếu học tập – Dự án tưới nhỏ giọt</strong> (in A4, dùng được khi không có màn hình; dữ liệu giả lập)</p>
+<p>Nhóm: …… – Thành viên: <code>HS_DEMO_…</code></p>
+<p>Tiêu chí của dự án: mỗi chậu 250 ± 25 mL/ngày; độ đồng đều ≥ 90%; không dùng điện lưới; chi phí ≤ 50.000 đ; tổng nước một lần tưới ≤ 1,2 L.</p>
+<table>
+<thead>
+<tr>
+<th>Chậu</th>
+<th style="text-align: right">Lần 1 (mL/10 phút)</th>
+<th style="text-align: right">Lần 2 (mL/10 phút)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td style="text-align: right">62</td>
+<td style="text-align: right">52</td>
+</tr>
+<tr>
+<td>C2</td>
+<td style="text-align: right">55</td>
+<td style="text-align: right">50</td>
+</tr>
+<tr>
+<td>C3</td>
+<td style="text-align: right">48</td>
+<td style="text-align: right">49</td>
+</tr>
+<tr>
+<td>C4</td>
+<td style="text-align: right">35</td>
+<td style="text-align: right">47</td>
+</tr>
+</tbody>
+</table>
+<p>Bài 1. Lần 1: tính lưu lượng trung bình (mL/10 phút và mL/phút) và độ đồng đều.</p>
+<p>Bài 2. Lần 1: cần tưới bao lâu để C4 đủ 250 mL? Khi đó C1 nhận bao nhiêu mL? Tổng nước dùng bao nhiêu? Giả thiết của phép tính là gì?</p>
+<p>Bài 3. Lần 2 (sau khi nâng bình 90 cm và cấp nước hai đầu): tính lại như bài 1, 2. Dự án đạt những tiêu chí nào? Tiết kiệm được bao nhiêu nước so với lần 1?</p>
+<p>Bài 4. Tình huống: nhóm bạn đặt ổ cắm kéo dài cạnh chậu nước để cắm bơm. Nêu nguy cơ và cách làm đúng.</p>
+<p>Bài 5. Vẽ sơ đồ hệ thống của nhóm, ghi chênh cao, vị trí chậu, chỗ đã cải tiến.</p>
+<p>Phiếu ra cửa: “Nếu chỉ nhìn ‘nước có nhỏ ra’, em sẽ bỏ sót ……”</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Đáp án (đã tính lại bằng tay):</p>
+<table>
+<thead>
+<tr>
+<th>Bài</th>
+<th>Đáp án</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TB 200 : 4 = 50 mL/10 phút = 5 mL/phút; đồng đều 35 : 50 = 70%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>250 : 3,5 ≈ 71,4 → 72 phút; C1: 6,2 × 72 ≈ 446 mL; tổng 20 mL/phút × 72 = 1.440 mL. Giả thiết: lưu lượng không đổi khi mực nước hạ</td>
+</tr>
+<tr>
+<td>3</td>
+<td>TB 198 : 4 = 49,5 mL/10 phút; đồng đều 47 : 49,5 ≈ 95%; 250 : 4,7 ≈ 53,2 → 54 phút; C1: 5,2 × 54 ≈ 281 mL; tổng 19,8 × 54 ≈ 1.069 mL. Đạt đồng đều ≥ 90% và tổng nước ≤ 1,2 L; C1 vượt 275 mL nên chưa đạt 250 ± 25 – cần chỉnh tăm ở C1. Tiết kiệm 1.440 − 1.069 = 371 mL (≈ 26%)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Nguy cơ điện giật khi nước bắn vào ổ cắm. Dùng trọng lực; nếu cần bơm thì điện áp thấp từ pin, đặt xa nước, GV kiểm</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sơ đồ có bình, chênh cao, ống chính, 4 nhánh, ghi rõ ống cấp hai đầu</td>
+</tr>
+</tbody>
+</table>
+<p>Bài 3 cho thấy cải tiến chưa xong: còn một tiêu chí chưa đạt. Đây là chỗ HS thấy vòng lặp “đo – sửa – đo”.</p>
+<p>Lỗi thường gặp và cách hỗ trợ:</p>
+<ul>
+<li>Chia cho giá trị lớn nhất: đọc lại định nghĩa trong phiếu.</li>
+<li>Tính thời gian theo trung bình: hỏi “trong 50 phút C4 nhận bao nhiêu?” (175 mL).</li>
+<li>Làm tròn 71,4 xuống 71 phút: hỏi “71 phút C4 đã đủ 250 mL chưa?” (248,5 mL).</li>
+<li>Quên giả thiết: hỏi “khi bình còn nửa, nước chảy nhanh hơn hay chậm hơn?”.</li>
+</ul>
+<p>Checklist sản phẩm:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Bảng đo 2 lần, mỗi lần 10 phút, đọc vạch đúng cách.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Phép tính trung bình, đồng đều, thời gian, tổng nước có ghi phép tính và giả thiết.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Cải tiến ghi “thay gì – dự đoán – kết quả”.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không điện lưới, không vật sắc trong tay HS, nước đọng đã đổ.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Hồ sơ 1 trang: sơ đồ, tiêu chí, bảng đo, kết luận đạt hoặc chưa đạt.</li>
+</ul>
+<p>Ca kiểm thử nhanh (số đo → kết luận):</p>
+<table>
+<thead>
+<tr>
+<th>Số đo 10 phút</th>
+<th>Kết luận</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50, 50, 50, 50</td>
+<td>Đồng đều 100%; 50 phút cho 250 mL</td>
+</tr>
+<tr>
+<td>62, 55, 48, 35</td>
+<td>70%, không đạt</td>
+</tr>
+<tr>
+<td>52, 50, 49, 47</td>
+<td>≈ 95%, đạt đồng đều</td>
+</tr>
+<tr>
+<td>0 ở một chậu</td>
+<td>Tắc đầu nhỏ giọt, kiểm tra trước khi tính</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: vườn trường mở rộng 8 chậu xếp hai hàng. HS dự đoán độ đồng đều thay đổi thế nào nếu giữ một ống chính, đề xuất bố trí ống vòng hoặc hai nhánh, đo và so sánh. Phương án định hướng công nghiệp: nhóm thích kỹ thuật cơ khí làm mô hình băng chuyền phân loại vật theo kích thước bằng bìa và con lăn, cùng quy trình đặt tiêu chí – đo – cải tiến. Giới thiệu nghề: kỹ thuật viên nông nghiệp, thủy lợi; HS tự tìm hiểu từ nguồn hướng nghiệp nhà trường cung cấp.</p>
+<p>Thiếu dụng cụ hoặc không có máy chiếu: dùng bản in Hình 1 và bộ số đo giả lập trong phiếu; nếu thiếu cốc đong, dùng chai nhỏ đã đánh dấu vạch 50 mL bằng xi lanh không kim. Đánh giá HS THPT thực hiện theo TT 22/2021/TT-BGDĐT đã được sửa đổi bởi TT 89/2026/TT-BGDĐT; bài không nêu thang điểm. AI không chấm sản phẩm. Trích dẫn văn bản trong bài chưa qua người duyệt pháp lý.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho TTCM tập huấn tổ Công nghệ (GV tự lắp, tự đo, TTCM không làm thay):</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Chiếu bảng đo giả lập mục 1, đọc quy tắc an toàn</td>
+<td>“Vì sao ‘nước có nhỏ ra’ chưa đủ?”</td>
+</tr>
+<tr>
+<td>5–17</td>
+<td>Cặp GV lắp mô hình mẫu, đo 5 phút (rút gọn)</td>
+<td>“Đọc vạch thế nào cho đúng?”</td>
+</tr>
+<tr>
+<td>17–27</td>
+<td>Từng GV làm bài 1–2 với số liệu phiếu</td>
+<td>“Vì sao làm tròn lên 72 phút?”</td>
+</tr>
+<tr>
+<td>27–37</td>
+<td>Nâng bình, đo lại, làm bài 3</td>
+<td>“Tiêu chí nào vẫn chưa đạt?”</td>
+</tr>
+<tr>
+<td>37–41</td>
+<td>Đọc đầu ra minh họa của <code>p-k45-nc</code>, gạch gợi ý không an toàn</td>
+<td>“Gợi ý nào phải xóa?”</td>
+</tr>
+<tr>
+<td>41–45</td>
+<td>Thống nhất dự giờ: quan sát bảng đo, an toàn, dọn nước đọng</td>
+<td>“Không chấm theo điều gì?”</td>
+</tr>
+</tbody>
+</table>
+<p>Bản 15 phút: phút 0–5, làm bài 1–2 với số liệu phiếu trong 7 phút, chốt 3 phút; GV về tự lắp và đo. Đồng đẳng: người dự ghi câu HS nói có chữ “đo”, “đồng đều”, “giả thiết”. Hỗ trợ 1:1: GV chưa tự tin lắp ống làm cùng TTCM mô hình mẫu; GV tự cầm cốc đọc vạch lần đầu.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>GV tự đánh giá theo rubric 3 tiêu chí (mức 0–3) và làm 3 câu hỏi có phản hồi. Người dự giờ dùng tiêu chí “Cải tiến có căn cứ”, không chấm theo độ đẹp của mô hình.</p>
+<p>Minh chứng nộp: <strong>P5</strong> – prompt <code>p-k45-nc</code> đã điền và bộ số AI tạo mà GV đã tính lại; <strong>P7</strong> – phiếu dự giờ, ảnh bảng đo và hồ sơ 1 trang của nhóm (không có mặt HS).</p>
+<p>Hành động tiếp theo: nhóm chỉnh C1, đo lại lần 3; nếu đạt đủ tiêu chí, nhà trường cân nhắc thử ở vườn thật dưới sự giám sát của GV; tổ ghi số nhóm có số đo và phép tính đúng ở đầu và cuối dự án.</p>
+<section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. Đo trong 10 phút: 62, 55, 48, 35 mL. Độ đồng đều (nhỏ nhất chia trung bình) là bao nhiêu?</legend><label class="opt"><input type="radio" name="q-kit-k45-nang-cao-0" value="0"> <span>56%</span></label><label class="opt"><input type="radio" name="q-kit-k45-nang-cao-0" value="1"> <span>70%</span></label><label class="opt"><input type="radio" name="q-kit-k45-nang-cao-0" value="2"> <span>35%</span></label><label class="opt"><input type="radio" name="q-kit-k45-nang-cao-0" value="3"> <span>100%</span></label><div class="feedback" aria-live="polite" hidden></div><template>Trung bình (62 + 55 + 48 + 35) : 4 = 50 mL. Độ đồng đều 35 : 50 = 70%. Con số 56% là 35 : 62, chia cho giá trị lớn nhất.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Chậu xa nhất nhận 3,5 mL/phút, cần 250 mL. Cần tưới khoảng bao lâu (coi lưu lượng không đổi)?</legend><label class="opt"><input type="radio" name="q-kit-k45-nang-cao-1" value="0"> <span>50 phút</span></label><label class="opt"><input type="radio" name="q-kit-k45-nang-cao-1" value="1"> <span>Khoảng 72 phút</span></label><label class="opt"><input type="radio" name="q-kit-k45-nang-cao-1" value="2"> <span>250 phút</span></label><div class="feedback" aria-live="polite" hidden></div><template>250 : 3,5 ≈ 71,4 phút, làm tròn lên 72 phút. Khi đó chậu gần nguồn (6,2 mL/phút) nhận khoảng 446 mL, gần gấp đôi nhu cầu.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Cách nào an toàn khi muốn thêm bơm nhỏ cho mô hình?</legend><label class="opt"><input type="radio" name="q-kit-k45-nang-cao-2" value="0"> <span>Cắm bơm 220 V vào ổ điện cạnh chậu nước</span></label><label class="opt"><input type="radio" name="q-kit-k45-nang-cao-2" value="1"> <span>Ưu tiên trọng lực; nếu cần bơm, dùng loại điện áp thấp từ pin, đặt xa nước, GV kiểm trước</span></label><label class="opt"><input type="radio" name="q-kit-k45-nang-cao-2" value="2"> <span>Dùng dây điện nối tạm, quấn băng dính</span></label><div class="feedback" aria-live="polite" hidden></div><template>Nước và điện lưới gần nhau có nguy cơ điện giật. Mô hình trọng lực không cần điện; bơm điện áp thấp chỉ dùng khi GV kiểm.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Đo và tính toán</th><td><label class="opt"><input type="radio" name="r-kit-k45-nang-cao-0" value="0" data-ri="0"> <span>Chỉ ghi có nước hay không</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k45-nang-cao-0" value="1" data-ri="0"> <span>Đo được nhưng tính sai trung bình hoặc độ đồng đều</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k45-nang-cao-0" value="2" data-ri="0"> <span>Đo 4 chậu, tính đúng trung bình, độ đồng đều, thời gian tưới, tổng nước</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k45-nang-cao-0" value="3" data-ri="0"> <span>Như mức 2, nêu giả thiết lưu lượng không đổi và đo lại khi bình còn nửa để kiểm</span></label></td></tr><tr><th scope="row">Cải tiến có căn cứ</th><td><label class="opt"><input type="radio" name="r-kit-k45-nang-cao-1" value="0" data-ri="1"> <span>Thay đổi ngẫu nhiên, không đo lại</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k45-nang-cao-1" value="1" data-ri="1"> <span>Có cải tiến nhưng không so sánh trước – sau</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k45-nang-cao-1" value="2" data-ri="1"> <span>Có 2 cải tiến, đo lại, so độ đồng đều và tổng nước bằng số</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k45-nang-cao-1" value="3" data-ri="1"> <span>Như mức 2, giải thích cơ chế (chênh cao, cấp nước hai đầu)</span></label></td></tr><tr><th scope="row">An toàn và hồ sơ</th><td><label class="opt"><input type="radio" name="r-kit-k45-nang-cao-2" value="0" data-ri="2"> <span>Dùng điện lưới gần nước hoặc vật sắc không giám sát</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k45-nang-cao-2" value="1" data-ri="2"> <span>An toàn nhưng hồ sơ thiếu sơ đồ hoặc số đo</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k45-nang-cao-2" value="2" data-ri="2"> <span>Đủ quy tắc an toàn; hồ sơ có sơ đồ, tiêu chí, bảng đo, kết luận</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k45-nang-cao-2" value="3" data-ri="2"> <span>Như mức 2, có kế hoạch vận hành, vệ sinh nước đọng sau buổi</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-kit-k45-nang-cao">Ghi chú riêng cho bài này</label><textarea id="notes-kit-k45-nang-cao" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt32-2018"><strong>32/2018/TT-BGDĐT</strong></a> – Chương trình giáo dục phổ thông · <em>Chương trình GDPT 2018, Chương trình môn Công nghệ (cấp THPT)</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 17/2025/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt17-2025"><strong>17/2025/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số nội dung trong Chương trình giáo dục phổ thông ban hành kèm theo TT 32/2018/TT-BGDĐT · <em>Văn bản sửa đổi, bổ sung Chương trình GDPT 2018</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt22-2021"><strong>22/2021/TT-BGDĐT</strong></a> – Quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông · <em>Đánh giá học sinh THPT, đọc cùng TT 89/2026</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 89/2026/TT-BGDĐT (văn bản sửa đổi).</div></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

@@ -1,0 +1,1 @@
+import{r as e}from"./storage.CTb7ph9d.js";var t=document.querySelector(`#variant-filter`),n=document.querySelectorAll(`[data-variants] [data-level]`),r=()=>n.forEach(e=>{e.hidden=!!t.value&&e.dataset.level!==t.value}),i=e().profile.level;t&&i&&(t.value=i,r()),t?.addEventListener(`change`,r);

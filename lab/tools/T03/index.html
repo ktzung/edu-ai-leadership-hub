@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Việc sau họp tổ trôi trong nhóm tin nhắn, không ai biết việc nào trễ. Bài này dựng bảng Kanban 4 cột trên Trello hoặc Planner với thẻ có người phụ trách, hạn, checklist, lọc việc quá hạn và rà soát 10 phút mỗi tuần."><title>Trello và Microsoft Planner – bảng Kanban cho việc của tổ · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/lab/">AI Lab</a></li><li><span aria-current="page">Trello và Microsoft Planner – bảng Kanban cho việc của tổ</span></li></ol></nav><article class="lesson" data-lesson-id="tool-t03-trello-planner"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Tiểu học</span><span class="badge muted">THCS</span><span class="badge muted">THPT</span><span class="badge muted">Cơ bản</span><span class="badge muted">60 phút</span><span class="badge muted">T03</span></p><h1>Trello và Microsoft Planner – bảng Kanban cho việc của tổ</h1><p class="lead">Việc sau họp tổ trôi trong nhóm tin nhắn, không ai biết việc nào trễ. Bài này dựng bảng Kanban 4 cột trên Trello hoặc Planner với thẻ có người phụ trách, hạn, checklist, lọc việc quá hạn và rà soát 10 phút mỗi tuần.</p><dl class="kv"><dt>Dành cho</dt><dd>Hiệu trưởng, Phó hiệu trưởng, Tổ trưởng chuyên môn, Giáo viên</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b3/">Buổi 3: Điều hành số tinh gọn</a></dd><dt>Cần có trước</dt><dd>Biết đăng nhập tài khoản công vụ và mở trình duyệt; Có danh sách việc đã thống nhất sau họp (hoặc dùng dữ liệu giả của bài)</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Dựng bảng Kanban 4 cột với 7 thẻ, mỗi thẻ có đúng một người phụ trách, hạn và checklist 2–4 bước</li><li>Lọc đúng 2 việc quá hạn tại ngày giả lập 15/03/2027 và giải thích vì sao việc đã xong không tính quá hạn</li><li>Đặt quy tắc giới hạn việc đang làm, quyền xem bảng và lịch rà soát tuần cho tổ</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L03/">L03 Lean và Kanban</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-t03">p-t03</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/datasets/t03-nhiem-vu-hoc-ky-2.csv" download>Danh sách 7 nhiệm vụ học kỳ II – Trường Minh Họa (CSV)</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/t03-kanban-ban-in.md" download>Bảng Kanban bản in, mẫu thẻ và phiếu rà soát tuần</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Sau họp tổ đầu tháng 3, tổ trưởng tổ A của <strong>Trường Minh Họa</strong> (trường giả lập) gõ biên bản và gửi vào nhóm tin nhắn. Đến ngày 15/03/2027:</p>
+<ul>
+<li>Việc “Cập nhật kế hoạch ôn tập lớp 9” hạn 10/03 vẫn chưa ai làm, vì biên bản ghi “tổ D lo”.</li>
+<li>PHT hỏi “rà hồ sơ tổ C đến đâu rồi”, ba người trả lời ba kiểu.</li>
+<li>GV A đang ôm năm việc cùng lúc, việc nào cũng dở.</li>
+<li>Một tin nhắn nhắc việc có ghi hoàn cảnh gia đình của một học sinh, bị chuyển tiếp sang nhóm khác.</li>
+</ul>
+<p>Hệ quả: việc trễ không ai thấy cho đến khi cấp trên hỏi, người làm nhiều bị quá tải, thông tin học sinh lọt ra ngoài phạm vi cần biết.</p>
+<p>Bài đi qua ba lớp: <strong>hiểu công nghệ</strong> (Kanban là gì, thẻ gồm những gì, Trello và Planner khác nhau ở đâu), <strong>thao tác</strong> (tạo bảng, cột, thẻ, người phụ trách, hạn, checklist, lọc) và <strong>tạo sản phẩm</strong> (bảng Kanban học kỳ II của tổ với 7 thẻ, bộ lọc quá hạn, quy tắc rà soát tuần). Tất cả việc, vai trò, ngày trong bài là dữ liệu giả lập.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Lớp 1 – Hiểu công nghệ.</strong> <strong>Kanban</strong> (tiếng Nhật: “bảng tín hiệu”) là cách nhìn việc bằng <strong>cột trạng thái</strong>. Mỗi việc là một <strong>thẻ</strong>; thẻ đi từ trái sang phải: Cần làm → Đang làm → Chờ duyệt → Xong. Nhìn bảng là biết việc đang ở đâu, kẹt ở đâu, ai đang ôm nhiều.</p>
+<p>Ẩn dụ: bảng gỗ phòng giáo viên dán giấy nhớ. Trello và Planner là bảng gỗ đó trên mạng, có thêm hạn tự đổi màu, nhắc việc và bộ lọc.</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa</th>
+<th>Hay nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bảng (Board) / Kế hoạch (Plan)</td>
+<td>Toàn bộ việc của một nhóm hoặc dự án</td>
+<td>Một việc lớn</td>
+</tr>
+<tr>
+<td>Cột: Danh sách (List – Trello) / Bộ chứa (Bucket – Planner)</td>
+<td>Nhóm thẻ; trong bài dùng làm trạng thái</td>
+<td>Trường Tiến độ của Planner</td>
+</tr>
+<tr>
+<td>Thẻ (Card) / Nhiệm vụ (Task)</td>
+<td>Một việc có kết quả rõ</td>
+<td>Một chủ đề chung chung (“Chuyên môn”)</td>
+</tr>
+<tr>
+<td>Người phụ trách</td>
+<td>Một người chịu trách nhiệm làm (R)</td>
+<td>Cả tổ</td>
+</tr>
+<tr>
+<td>Checklist</td>
+<td>Các bước nhỏ trong một thẻ</td>
+<td>Thẻ con độc lập</td>
+</tr>
+<tr>
+<td>Quá hạn</td>
+<td>Chưa xong và đã qua hạn</td>
+<td>Mọi thẻ có hạn đã qua</td>
+</tr>
+<tr>
+<td>Giới hạn việc đang làm (WIP)</td>
+<td>Số thẻ tối đa một người để ở cột Đang làm</td>
+<td>Chỉ tiêu thi đua</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ đúng: thẻ “Rà hồ sơ điện tử tổ C” – phụ trách PHT – hạn 12/03/2027 – checklist: mở thư mục tổ C; đối chiếu danh mục; ghi nhận xét.</p>
+<p>Phản ví dụ: thẻ “Hồ sơ” – phụ trách “tổ C, PHT” – không hạn. Không biết làm gì, ai làm, khi nào xong.</p>
+<p>Khác biệt cốt lõi giữa hai sản phẩm: Trello coi cột là trạng thái, kéo thẻ sang cột khác là đổi trạng thái. Planner có cả <strong>bộ chứa</strong> (tự đặt) và <strong>Tiến độ</strong> (trường có sẵn: chưa bắt đầu, đang tiến hành, đã hoàn thành). Nếu dùng bộ chứa làm cột trạng thái, phải cập nhật Tiến độ cho khớp, vì bộ lọc “trễ hạn” của Planner dựa vào Tiến độ và ngày đến hạn.</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát hình và trả lời: (a) thẻ nào đang quá hạn tại ngày 15/03/2027? (b) vì sao thẻ T-07 hạn 07/03 không có dấu cảnh báo? (c) mở thẻ thì phần nào cho biết việc còn bao nhiêu bước?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="t03-fig1-t t03-fig1-d" xmlns="http://www.w3.org/2000/svg">
+<title id="t03-fig1-t">Mockup bảng Kanban 4 cột và thẻ đang mở, đánh số theo bước</title>
+<desc id="t03-fig1-d">Bốn cột Cần làm, Đang làm, Chờ duyệt, Xong. Số 1 ở nút thêm cột. Cần làm có T-05 hạn 28/03 và T-06 hạn 10/03 có dấu QUÁ HẠN. Đang làm có T-02 hạn 20/03 và T-03 hạn 12/03 có dấu QUÁ HẠN. Chờ duyệt có T-04 hạn 18/03. Xong có T-01 và T-07 có dấu XONG. Số 2 ở nút Thêm thẻ. Bên phải là thẻ T-03 đang mở: số 3 Người phụ trách PHT, số 4 Hạn 12/03/2027, số 5 Checklist 1 trên 3 bước. Số 6 ở nút Lọc: quá hạn, ngày hôm nay giả lập 15/03/2027.</desc>
+<style>.p{fill:#eef3f8;stroke:#1f3a5f}.c{fill:#fff;stroke:#1f3a5f}.w{fill:#fdecea;stroke:#a33;stroke-width:2}.d{fill:#e6f4f1;stroke:#0f766e}.t{font:12px system-ui,sans-serif;fill:#10233f}.b{font:600 12px system-ui,sans-serif;fill:#10233f}.n{font:700 12px system-ui,sans-serif;fill:#fff}.o{fill:#b45309}</style>
+<rect x="5" y="5" width="710" height="290" rx="8" class="p"/>
+<text x="15" y="26" class="b">Bảng: Tổ A – Học kỳ II (giả lập)</text>
+<rect x="300" y="12" width="150" height="22" rx="4" class="c"/><text x="308" y="28" class="t">Lọc: quá hạn · 15/03</text>
+<circle cx="462" cy="23" r="10" class="o"/><text x="458" y="27" class="n">6</text>
+<g class="t">
+<rect x="15" y="42" width="105" height="238" rx="6" class="c"/><text x="22" y="60" class="b">Cần làm</text>
+<rect x="22" y="68" width="91" height="40" rx="4" class="c"/><text x="27" y="84">T-05 Họp PH 6</text><text x="27" y="100">28/03</text>
+<rect x="22" y="114" width="91" height="40" rx="4" class="w"/><text x="27" y="130">T-06 Ôn tập 9</text><text x="27" y="146" class="b">10/03 QUÁ HẠN</text>
+<text x="22" y="176">+ Thêm thẻ</text>
+<rect x="128" y="42" width="105" height="238" rx="6" class="c"/><text x="135" y="60" class="b">Đang làm</text>
+<rect x="135" y="68" width="91" height="40" rx="4" class="c"/><text x="140" y="84">T-02 Chuyên đề</text><text x="140" y="100">20/03</text>
+<rect x="135" y="114" width="91" height="40" rx="4" class="w"/><text x="140" y="130">T-03 Rà HS tổ C</text><text x="140" y="146" class="b">12/03 QUÁ HẠN</text>
+<rect x="241" y="42" width="105" height="238" rx="6" class="c"/><text x="248" y="60" class="b">Chờ duyệt</text>
+<rect x="248" y="68" width="91" height="40" rx="4" class="c"/><text x="253" y="84">T-04 Đề GK NV9</text><text x="253" y="100">18/03</text>
+<rect x="354" y="42" width="105" height="238" rx="6" class="c"/><text x="361" y="60" class="b">Xong</text>
+<rect x="361" y="68" width="91" height="40" rx="4" class="d"/><text x="366" y="84">T-01 Lịch CĐ</text><text x="366" y="100">05/03 XONG</text>
+<rect x="361" y="114" width="91" height="40" rx="4" class="d"/><text x="366" y="130">T-07 BC tuần</text><text x="366" y="146">07/03 XONG</text>
+</g>
+<circle cx="100" cy="172" r="10" class="o"/><text x="96" y="176" class="n">2</text>
+<text x="370" y="200" class="t">+ Thêm cột</text>
+<circle cx="440" cy="196" r="10" class="o"/><text x="436" y="200" class="n">1</text>
+<rect x="475" y="42" width="232" height="238" rx="6" class="c"/>
+<text x="485" y="62" class="b">T-03 Rà hồ sơ điện tử tổ C</text>
+<text x="485" y="90" class="t">Người phụ trách: PHT</text>
+<circle cx="690" cy="86" r="10" class="o"/><text x="686" y="90" class="n">3</text>
+<text x="485" y="116" class="t">Hạn: 12/03/2027</text>
+<circle cx="690" cy="112" r="10" class="o"/><text x="686" y="116" class="n">4</text>
+<text x="485" y="144" class="b">Checklist 1/3</text>
+<circle cx="690" cy="140" r="10" class="o"/><text x="686" y="144" class="n">5</text>
+<text x="485" y="166" class="t">☑ Mở thư mục tổ C</text>
+<text x="485" y="186" class="t">☐ Đối chiếu danh mục</text>
+<text x="485" y="206" class="t">☐ Ghi nhận xét</text>
+<text x="485" y="240" class="t">Khung đỏ + chữ QUÁ HẠN;</text>
+<text x="485" y="258" class="t">khung xanh + chữ XONG</text>
+</svg>
+<figcaption>Hình 1. Bảng Kanban tổ A và thẻ T-03 đang mở, đánh số theo bước 1–6 ở mục 5 (mockup minh họa, không phải ảnh chụp màn hình; dữ liệu giả lập).</figcaption>
+</figure>
+<p>Đáp án: (a) T-03 và T-06; (b) T-07 đã xong, quá hạn chỉ tính việc chưa xong; (c) dòng “Checklist 1/3”.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí</th>
+<th>Khả năng truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: bảng giấy/bảng tính</td>
+<td>Bảng in A3 (<code>tpl-t03-kanban-ban-in</code>) hoặc bảng tính 4 cột</td>
+<td>Gần như không</td>
+<td>Không cần mạng</td>
+<td>Không tự nhắc hạn, khó xem từ xa</td>
+<td>Tổ nhỏ, thiếu thiết bị, họp trực tiếp</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có: Planner</td>
+<td>Trong Microsoft 365, gắn với nhóm Teams</td>
+<td>Tùy gói trường được cấp; kiểm tra trang chính thức</td>
+<td>Trình duyệt, Teams, ứng dụng di động</td>
+<td>Cần tài khoản Microsoft 365 công vụ</td>
+<td>Trường đã dùng Microsoft 365</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có: Trello</td>
+<td>Bảng độc lập, tài khoản Atlassian</td>
+<td>Có gói miễn phí và trả phí; giới hạn cụ thể kiểm tra trang chính thức tại thời điểm dùng</td>
+<td>Trình duyệt, ứng dụng di động</td>
+<td>Tài khoản thường gắn email người dùng, trường khó quản lý tập trung</td>
+<td>Trường dùng Google Workspace hoặc cần bảng gọn</td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Tách đoạn việc sau họp thành thẻ (prompt <code>p-t03</code>)</td>
+<td>Miễn phí/trả phí tùy dịch vụ</td>
+<td>Cần mạng</td>
+<td>Có thể tự thêm việc hoặc đoán người phụ trách</td>
+<td>Khi danh sách việc dài, đã thống nhất</td>
+</tr>
+<tr>
+<td>AI Agent / tự động hóa</td>
+<td>Tạo thẻ hàng loạt, nhắc hạn theo quy tắc</td>
+<td>Cần môi trường được phép</td>
+<td>Do quản trị viên cấu hình</td>
+<td>Không được tự giao việc khi chưa duyệt</td>
+<td>Khi quy trình đã ổn định, có người duyệt</td>
+</tr>
+</tbody>
+</table>
+<p>Khác biệt giao diện cần nhớ:</p>
+<table>
+<thead>
+<tr>
+<th>Việc</th>
+<th>Trello</th>
+<th>Planner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thêm cột</td>
+<td><strong>Thêm danh sách khác</strong> (Add another list)</td>
+<td><strong>Thêm bộ chứa mới</strong> (Add new bucket)</td>
+</tr>
+<tr>
+<td>Thêm việc</td>
+<td><strong>Thêm thẻ</strong> (Add a card)</td>
+<td><strong>Thêm nhiệm vụ</strong> (Add task)</td>
+</tr>
+<tr>
+<td>Người phụ trách</td>
+<td><strong>Thành viên</strong> (Members)</td>
+<td><strong>Gán</strong> (Assign)</td>
+</tr>
+<tr>
+<td>Hạn</td>
+<td><strong>Ngày</strong> → Ngày hết hạn (Dates → Due date)</td>
+<td><strong>Ngày đến hạn</strong> (Due date)</td>
+</tr>
+<tr>
+<td>Checklist</td>
+<td><strong>Danh sách công việc</strong> (Checklist)</td>
+<td><strong>Danh sách kiểm tra</strong> (Checklist)</td>
+</tr>
+<tr>
+<td>Lọc quá hạn</td>
+<td><strong>Lọc</strong> → Quá hạn (Filter → Overdue)</td>
+<td><strong>Bộ lọc</strong> → Đến hạn → Trễ hạn (Filter → Late)</td>
+</tr>
+<tr>
+<td>Quyền xem bảng</td>
+<td>Riêng tư / Không gian làm việc / Công khai</td>
+<td>Theo thành viên nhóm Microsoft 365</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Lớp 2 – Thao tác.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Thông tin công cụ</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hệ điều hành, trình duyệt</td>
+<td>Windows, macOS, ChromeOS; Chrome, Edge, Firefox, Safari bản mới; có ứng dụng di động để xem và đánh dấu checklist</td>
+</tr>
+<tr>
+<td>Tài khoản cần có</td>
+<td>Planner: tài khoản Microsoft 365 công vụ, thuộc một nhóm. Trello: tài khoản Atlassian đăng ký bằng email công vụ</td>
+</tr>
+<tr>
+<td>Miễn phí/trả phí</td>
+<td>Kiểm tra trang chính thức tại thời điểm dùng; không giả định gói miễn phí có đủ tính năng</td>
+</tr>
+<tr>
+<td>Ngày kiểm</td>
+<td>Ngày kiểm: chưa kiểm trên tài khoản thật (biên soạn 16/12/2026)</td>
+</tr>
+</tbody>
+</table>
+<p>Tên nút theo hiểu biết chung; Trello có thể hiện tiếng Anh tùy thiết lập ngôn ngữ, nên bài ghi cả hai. Chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng.</p>
+<p><strong>Bước 1. Tạo bảng và 4 cột (①).</strong> Trello: <strong>Tạo</strong> → <strong>Tạo bảng</strong> → tên “Tổ A – Học kỳ II” → <strong>Quyền xem: Riêng tư</strong> hoặc <strong>Không gian làm việc</strong>. Đổi tên các danh sách mặc định, thêm bằng <strong>Thêm danh sách khác</strong> cho đủ: Cần làm, Đang làm, Chờ duyệt, Xong. Planner: trong Teams nhóm tổ A → <strong>Thêm thẻ (tab)</strong> → Planner → <strong>Tạo kế hoạch mới</strong>; đổi “Cần làm” mặc định và <strong>Thêm bộ chứa mới</strong> cho đủ 4 cột.</p>
+<ul>
+<li>Kết quả: 4 cột từ trái sang phải đúng thứ tự.</li>
+<li>Lỗi thường gặp: Trello để quyền xem <strong>Công khai</strong>, ai tìm được liên kết cũng đọc. Cách sửa: menu bảng → đổi quyền xem.</li>
+</ul>
+<p><strong>Bước 2. Thêm 7 thẻ (②).</strong> Mở <code>ds-t03-nhiem-vu</code> bằng bảng tính để đọc. Ở cột tương ứng bấm <strong>Thêm thẻ</strong> / <strong>Thêm nhiệm vụ</strong>, gõ tiêu đề bắt đầu bằng động từ, ví dụ “Rà hồ sơ điện tử tổ C”. Gõ tay từng thẻ; tính năng nhập từ tệp (nếu có) kiểm tra trang chính thức.</p>
+<ul>
+<li>Kết quả: Cần làm 2 thẻ (T-05, T-06), Đang làm 2 (T-02, T-03), Chờ duyệt 1 (T-04), Xong 2 (T-01, T-07).</li>
+<li>Lỗi thường gặp: gộp nhiều việc vào một thẻ (“Chuyên đề + đề kiểm tra”). Cách sửa: một thẻ một kết quả.</li>
+</ul>
+<p><strong>Bước 3. Gán người phụ trách (③).</strong> Mở thẻ → <strong>Thành viên</strong> (Trello) / <strong>Gán</strong> (Planner) → chọn đúng một người. Khi luyện tập, dùng tài khoản thử đặt tên vai trò (GV A, TT tổ A, PHT).</p>
+<ul>
+<li>Lỗi thường gặp: gán cả tổ cho chắc. Cách sửa: một người phụ trách chính; người hỗ trợ ghi trong mô tả.</li>
+</ul>
+<p><strong>Bước 4. Đặt hạn (④).</strong> Trello: <strong>Ngày</strong> → chọn <strong>Ngày hết hạn</strong> → 12/03/2027 → <strong>Lưu</strong>. Planner: ô <strong>Ngày đến hạn</strong>.</p>
+<ul>
+<li>Kết quả: thẻ có hạn đã qua mà chưa xong đổi màu cảnh báo.</li>
+<li>Lỗi thường gặp: chọn nhầm năm 2026 khi lịch mở mặc định ở tháng hiện tại. Cách sửa: đọc lại cả ngày/tháng/năm trên thẻ.</li>
+</ul>
+<p><strong>Bước 5. Checklist (⑤).</strong> Trello: <strong>Danh sách công việc</strong> → tên “Các bước” → thêm 2–4 mục. Planner: <strong>Danh sách kiểm tra</strong> → thêm mục; có thể chọn “hiển thị trên thẻ”. Đánh dấu mục đầu của T-03.</p>
+<ul>
+<li>Kết quả: thẻ T-03 hiện 1/3.</li>
+<li>Lỗi thường gặp: đánh dấu hết checklist nhưng quên chuyển thẻ sang Chờ duyệt/Xong. Cách sửa: rà soát tuần (Bước 7).</li>
+</ul>
+<p><strong>Bước 6. Lọc quá hạn và theo người (⑥).</strong> Trello: <strong>Lọc</strong> → <strong>Quá hạn</strong>; thêm điều kiện thành viên “PHT”. Planner: <strong>Bộ lọc</strong> → <strong>Đến hạn: Trễ hạn</strong>; <strong>Được giao cho: PHT</strong>; hoặc <strong>Nhóm theo → Tiến độ</strong>.</p>
+<ul>
+<li>Kết quả: tại ngày 15/03/2027, lọc quá hạn còn T-03 và T-06. Lọc theo PHT còn T-03, T-07.</li>
+<li>Lỗi thường gặp ở Planner: T-01 và T-07 nằm ở bộ chứa “Xong” nhưng Tiến độ vẫn “chưa bắt đầu”, nên vẫn bị báo trễ hạn. Cách sửa: đặt Tiến độ = <strong>Đã hoàn thành</strong> khi chuyển sang Xong.</li>
+</ul>
+<p><strong>Bước 7. Quy tắc tổ và rà soát tuần.</strong> Ghi vào mô tả bảng (Trello: <strong>Giới thiệu về bảng này</strong>; Planner: ghi chú của nhóm): tối đa 3 thẻ Đang làm mỗi người, thẻ cần duyệt qua cột Chờ duyệt, không ghi thông tin cá nhân học sinh. Đặt lịch nhắc 10 phút mỗi thứ Hai (xem T01).</p>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p><strong>Lớp 3 – Tạo sản phẩm: bảng Kanban học kỳ II của tổ.</strong></p>
+<p>Đầu vào: <code>ds-t03-nhiem-vu</code> (CSV 7 thẻ), <code>tpl-t03-kanban-ban-in</code> (bản in và phiếu rà soát), prompt <code>p-t03</code> (biến: <em>đơn vị</em>, <em>ngày hôm nay</em>, <em>vai trò</em>, <em>đoạn việc</em>).</p>
+<ol>
+<li>Mở <strong>Lab L03</strong>, bấm nạp Kanban học kỳ II mẫu. Chuyển thẻ bằng kéo thả, rồi thử lại bằng nút ←/→ (cách dùng bàn phím).</li>
+<li>Trong Lab L03, đặt ngày hôm nay giả lập, bật “Chỉ hiện việc quá hạn” và lọc theo người phụ trách. Đọc số thẻ quá hạn ở dòng thống kê. Lab có 3 cột; cột Chờ duyệt thêm khi dựng trên công cụ thật.</li>
+<li>Dựng 7 thẻ của <code>ds-t03-nhiem-vu</code> trên Trello hoặc Planner theo mục 5.</li>
+<li>Lấy một đoạn việc thật sau họp tổ (đã bỏ thông tin cá nhân), điền prompt <code>p-t03</code>, đối chiếu bảng nháp với đoạn gốc rồi mới tạo thẻ.</li>
+<li>Điền phiếu rà soát tuần lần đầu trong bản in.</li>
+</ol>
+<p>Sản phẩm nộp: bảng Kanban (ảnh chụp với dữ liệu giả), kết quả bộ lọc quá hạn, quy tắc tổ, phiếu rà soát tuần.</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra đúng (ngày giả lập 15/03/2027): “Bảng tổ A có 7 thẻ: 2 cần làm, 2 đang làm, 1 chờ duyệt, 2 xong. Quá hạn 2 thẻ: T-06 (TT tổ D, hạn 10/03) và T-03 (PHT, hạn 12/03). Đến hạn trong 7 ngày tới: T-04 (18/03), T-02 (20/03).”</p>
+<p>Checklist:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> 4 cột đúng thứ tự.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mọi thẻ có đúng một người phụ trách và một hạn.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mọi thẻ có checklist 2–4 bước; tiêu đề bắt đầu bằng động từ.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Quyền xem bảng: riêng tư/nhóm, không công khai.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có tên, điểm, hoàn cảnh của học sinh trên thẻ.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Planner: Tiến độ của thẻ ở cột Xong là “Đã hoàn thành”.</li>
+</ul>
+<p>Ca kiểm thử:</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lọc quá hạn tại 15/03/2027</td>
+<td>Đúng 2 thẻ: T-03, T-06</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Chuyển T-03 sang Xong</td>
+<td>Quá hạn còn 1 (T-06)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Lọc theo PHT (dữ liệu gốc)</td>
+<td>T-03, T-07</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Thêm thẻ thứ 4 vào Đang làm của cùng một người</td>
+<td>Vi phạm quy tắc 3 thẻ, nêu ra ở rà soát tuần</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Đổi ngày giả lập sang 19/03/2027</td>
+<td>Quá hạn thêm T-04 (hạn 18/03, Chờ duyệt): 3 thẻ</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Mở bảng bằng tài khoản ngoài nhóm</td>
+<td>Không xem được</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai: nếu số thẻ quá hạn lớn hơn số thẻ chưa xong có hạn trước hôm nay, công cụ đang tính cả thẻ đã xong (thường do Tiến độ Planner chưa cập nhật).</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: một GV nghỉ ốm hai tuần. Lọc theo người đó, chuyển từng thẻ cho người khác và ghi lý do trong bình luận thẻ; không xóa thẻ cũ.</p>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Bảng chuẩn bị ngày hội theo nhóm/lớp độ tuổi: trang trí, đồ dùng, an toàn, phối hợp phụ huynh. Thẻ “Kiểm tra an toàn khu vui chơi” có checklist cụ thể và người duyệt là PHT phụ trách bán trú. Không đăng ảnh trẻ lên thẻ.</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>Bảng của tổ khối: chuyên đề, sinh hoạt chuyên môn, chuẩn bị kiểm tra định kỳ. Thẻ ra đề đi qua cột Chờ duyệt trước khi Xong.</p>
+<h3 id="thcs">THCS</h3>
+<p>Bảng theo tổ chuyên môn như bài mẫu. PHT xem bảng của các tổ để thấy việc trễ, không dùng số thẻ hoàn thành để xếp loại giáo viên.</p>
+<h3 id="thpt">THPT</h3>
+<p>Bảng ôn thi lớp 12 theo môn: mỗi thẻ là một chủ đề ôn, hạn theo kế hoạch của trường. Bảng tư vấn hướng nghiệp không ghi nguyện vọng cá nhân học sinh trên thẻ.</p>
+<p><strong>Phương án ngoại tuyến và bản in:</strong> in <code>tpl-t03-kanban-ban-in</code> khổ A3, dùng giấy nhớ làm thẻ, phiếu rà soát tuần ghi tay. Khi có mạng, người giữ bảng chụp lại (không có thông tin cá nhân) hoặc nhập lên công cụ. Ứng dụng di động có thể xem bảng đã tải gần nhất, nhưng đồng bộ cần mạng.</p>
+<p><strong>Cảnh báo pháp lý:</strong> bảng việc nhiều người xem; không đưa dữ liệu cá nhân của học sinh, phụ huynh lên thẻ vì vượt mục đích nhắc việc (Luật 91/2025, Điều 3). Hồ sơ cần lưu theo quy định vẫn lưu ở hệ thống chính thức; bảng Kanban không thay hồ sơ. Trích dẫn chưa qua người duyệt pháp lý của khóa.</p>
+<p><strong>Chỉ số hiệu quả</strong> (đo theo tổ, không xếp hạng cá nhân): số thẻ quá hạn tại mỗi lần rà soát (baseline: tuần đầu dùng bảng); số việc bị “rơi” (phát hiện khi cấp trên hỏi) mỗi tháng; thời gian họp tổ dành cho hỏi tiến độ.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho TTCM hướng dẫn giáo viên trong tổ:</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Đọc to biên bản họp dạng đoạn văn, hỏi “việc nào trễ?”</td>
+<td>“Mất bao lâu mới tìm ra?”</td>
+</tr>
+<tr>
+<td>5–12</td>
+<td>Chiếu Hình 1, giải thích 4 cột và thẻ</td>
+<td>“Quá hạn khác hạn đã qua thế nào?”</td>
+</tr>
+<tr>
+<td>12–22</td>
+<td>Lab L03: mỗi người nạp mẫu, chuyển thẻ bằng nút ←/→, lọc quá hạn</td>
+<td>“Vì sao T-07 không bị đánh dấu?”</td>
+</tr>
+<tr>
+<td>22–35</td>
+<td>Dựng bảng tổ trên Trello/Planner: mỗi người tạo 1–2 thẻ của mình đủ người, hạn, checklist</td>
+<td>“Thẻ của bạn có đúng một người phụ trách chưa?”</td>
+</tr>
+<tr>
+<td>35–42</td>
+<td>Rà soát thử theo phiếu: quá hạn, đứng yên, quá 3 thẻ</td>
+<td>“Ai đang ôm nhiều việc?”</td>
+</tr>
+<tr>
+<td>42–45</td>
+<td>Chốt quy tắc tổ, người giữ bảng, người dự phòng</td>
+<td>“Thông tin nào không ghi lên thẻ?”</td>
+</tr>
+</tbody>
+</table>
+<p>Hoạt động đồng đẳng: hai người đổi máy, kiểm thẻ của nhau theo checklist mục 7. Hỗ trợ 1:1: với người lần đầu dùng, chỉ làm Bước 2–4 trên một thẻ; người hướng dẫn hỏi “nút nào để đặt hạn?” thay vì bấm hộ.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 3 tiêu chí (0–3) và trả lời 3 câu hỏi có phản hồi. Minh chứng nộp vào <strong>P3</strong>: ảnh bảng Kanban (dữ liệu giả), ảnh kết quả lọc quá hạn, quy tắc tổ, phiếu rà soát tuần đầu.</p>
+<p>Hành động tiếp theo: dùng bảng cho kế hoạch tổ trong 30 ngày, ghi số thẻ quá hạn mỗi lần rà soát; sau 4 tuần so với tuần đầu và quyết định giữ, sửa hay bỏ quy tắc giới hạn 3 thẻ.</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t03-trello-planner--mn/" data-level="MN"><span class="badge">Mầm non</span><strong style="display:block;margin:.35rem 0">Bảng Kanban Planner 4 cột + bản in A3 cho bếp + định nghĩa Xong + phiếu rà soát tuần (P3)</strong><span class="hint">Trường Mầm non Hướng Dương, xã Thanh Hà (hư cấu), 2 điểm trường, 10 nhóm/lớp, 290 trẻ, bán trú toàn trường</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t03-trello-planner--th/" data-level="TH"><span class="badge">Tiểu học</span><strong style="display:block;margin:.35rem 0">Bảng Kanban Trello tổ khối + bảng nháp p-t03 đã sửa + định nghĩa Xong + rà soát tuần (P3)</strong><span class="hint">Trường Tiểu học Bình Minh, xã Hòa Lạc (hư cấu), 20 lớp, 640 học sinh, 32 giáo viên, khối 4 có 5 lớp</span><br><span class="hint">Mức 1 · Hỏi – đáp gợi ý</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t03-trello-planner--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Bảng Kanban Planner tổ chuyên môn + quy tắc thẻ đề kiểm tra + định nghĩa Xong + rà soát tuần (P3)</strong><span class="hint">Trường THCS Thanh Lam, phường Đông Vĩnh (hư cấu), 30 lớp, 1.250 học sinh, 66 giáo viên, tổ KHTN 12 giáo viên</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t03-trello-planner--thpt/" data-level="THPT"><span class="badge">THPT</span><strong style="display:block;margin:.35rem 0">Bảng Kanban Planner theo dõi 6 dự án NCKH + bảng nháp p-t03 đã sửa + định nghĩa Xong + rà soát tuần (P3)</strong><span class="hint">Trường THPT Hoa Phượng, phường An Hòa (hư cấu), 36 lớp, 1.580 học sinh, 88 giáo viên, 6 nhóm dự án NCKH</span><br><span class="hint">Mức 1 · Hỏi – đáp gợi ý</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="0"><legend>Câu 1. Ngày hôm nay giả lập 15/03/2027. Thẻ &quot;Báo cáo tuần T10&quot; hạn 07/03/2027 đang ở cột Xong. Thẻ này có quá hạn không?</legend><label class="opt"><input type="radio" name="q-tool-t03-trello-planner-0" value="0"> <span>Không, vì việc đã xong; quá hạn chỉ tính việc chưa xong có hạn trước hôm nay</span></label><label class="opt"><input type="radio" name="q-tool-t03-trello-planner-0" value="1"> <span>Có, vì hạn đã qua</span></label><label class="opt"><input type="radio" name="q-tool-t03-trello-planner-0" value="2"> <span>Chỉ quá hạn nếu chưa có checklist</span></label><div class="feedback" aria-live="polite" hidden></div><template>Quá hạn là chưa xong và đã qua hạn. Việc xong trễ (nếu có) theo dõi riêng, không lẫn vào danh sách cần gỡ.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Trong Planner, cột (bộ chứa) và trường Tiến độ khác nhau thế nào?</legend><label class="opt"><input type="radio" name="q-tool-t03-trello-planner-1" value="0"> <span>Giống hệt nhau</span></label><label class="opt"><input type="radio" name="q-tool-t03-trello-planner-1" value="1"> <span>Bộ chứa do người dùng tự đặt; Tiến độ là trường có sẵn của mỗi nhiệm vụ (chưa bắt đầu, đang tiến hành, đã hoàn thành)</span></label><label class="opt"><input type="radio" name="q-tool-t03-trello-planner-1" value="2"> <span>Tiến độ chỉ có trong Trello</span></label><div class="feedback" aria-live="polite" hidden></div><template>Nếu dùng bộ chứa làm cột trạng thái, nhớ cập nhật cả Tiến độ cho khớp, hoặc xem bảng theo Nhóm theo Tiến độ.</template></fieldset><fieldset data-answer="2"><legend>Câu 3. Thẻ &quot;Hỗ trợ HS_DEMO_05 có hoàn cảnh khó khăn&quot; nên ghi thế nào?</legend><label class="opt"><input type="radio" name="q-tool-t03-trello-planner-2" value="0"> <span>Ghi đầy đủ hoàn cảnh để mọi người hiểu</span></label><label class="opt"><input type="radio" name="q-tool-t03-trello-planner-2" value="1"> <span>Đính kèm ảnh giấy xác nhận</span></label><label class="opt"><input type="radio" name="q-tool-t03-trello-planner-2" value="2"> <span>Ghi &quot;Rà hồ sơ hỗ trợ học sinh – xem hồ sơ trong hệ thống được phân quyền&quot;, không ghi chi tiết cá nhân</span></label><div class="feedback" aria-live="polite" hidden></div><template>Bảng việc nhiều người xem; thông tin cá nhân của học sinh để ở hệ thống có phân quyền, thẻ chỉ nhắc việc.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Cấu trúc thẻ</th><td><label class="opt"><input type="radio" name="r-tool-t03-trello-planner-0" value="0" data-ri="0"> <span>Thẻ chỉ có tiêu đề</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t03-trello-planner-0" value="1" data-ri="0"> <span>Có người phụ trách hoặc hạn nhưng không đủ cả hai</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t03-trello-planner-0" value="2" data-ri="0"> <span>Mọi thẻ có một người phụ trách, hạn, checklist; tiêu đề bắt đầu bằng động từ</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t03-trello-planner-0" value="3" data-ri="0"> <span>Như mức 2, thẻ cần duyệt ghi người duyệt và đi qua cột Chờ duyệt</span></label></td></tr><tr><th scope="row">Theo dõi tiến độ</th><td><label class="opt"><input type="radio" name="r-tool-t03-trello-planner-1" value="0" data-ri="1"> <span>Không cập nhật cột</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t03-trello-planner-1" value="1" data-ri="1"> <span>Cập nhật nhưng không lọc quá hạn</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t03-trello-planner-1" value="2" data-ri="1"> <span>Lọc đúng việc quá hạn và theo người phụ trách</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t03-trello-planner-1" value="3" data-ri="1"> <span>Như mức 2, có phiếu rà soát tuần và giới hạn việc đang làm</span></label></td></tr><tr><th scope="row">Quyền và dữ liệu</th><td><label class="opt"><input type="radio" name="r-tool-t03-trello-planner-2" value="0" data-ri="2"> <span>Bảng công khai hoặc có thông tin học sinh trên thẻ</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t03-trello-planner-2" value="1" data-ri="2"> <span>Bảng giới hạn nhưng mọi người đều là quản trị</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t03-trello-planner-2" value="2" data-ri="2"> <span>Bảng riêng của tổ/nhóm, không có dữ liệu cá nhân học sinh</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t03-trello-planner-2" value="3" data-ri="2"> <span>Như mức 2, có người giữ bảng và người dự phòng</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-tool-t03-trello-planner">Ghi chú riêng cho bài này</label><textarea id="notes-tool-t03-trello-planner" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 3 – nguyên tắc xử lý dữ liệu cá nhân</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

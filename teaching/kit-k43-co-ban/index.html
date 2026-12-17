@@ -1,0 +1,505 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="HS lớp 10 lập được bảng ngân sách nhưng hay cộng sai, tính tỉ lệ tiết kiệm trên tổng chi và không so kế hoạch với thực tế. Kit dùng ngân sách giả định của HS_DEMO_07, phiếu in và bảng tính để HS tự tìm vì sao &quot;kế hoạch dư tiền mà cuối tháng hết tiền&quot;."><title>Ngân sách cá nhân giả định – lập kế hoạch thu, chi, tiết kiệm và tính đúng tỉ lệ · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><span aria-current="page">Ngân sách cá nhân giả định – lập kế hoạch thu, chi, tiết kiệm và tính đúng tỉ lệ</span></li></ol></nav><article class="lesson" data-lesson-id="kit-k43-co-ban"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">THPT</span><span class="badge muted">Cơ bản</span><span class="badge muted">45 phút</span><span class="badge muted">K43</span></p><h1>Ngân sách cá nhân giả định – lập kế hoạch thu, chi, tiết kiệm và tính đúng tỉ lệ</h1><p class="lead">HS lớp 10 lập được bảng ngân sách nhưng hay cộng sai, tính tỉ lệ tiết kiệm trên tổng chi và không so kế hoạch với thực tế. Kit dùng ngân sách giả định của HS_DEMO_07, phiếu in và bảng tính để HS tự tìm vì sao &quot;kế hoạch dư tiền mà cuối tháng hết tiền&quot;.</p><dl class="kv"><dt>Dành cho</dt><dd>Giáo viên, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b6/">Buổi 6: AI sư phạm, khảo thí, dashboard và AI Skills</a></dd><dt>Cần có trước</dt><dd>HS cộng, trừ, tính phần trăm với số tròn nghìn; GV in phiếu học tập mục 6; có máy tính cầm tay hoặc bảng tính nếu dùng phòng máy</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>HS tính đúng tổng thu, tổng chi, số dư và tỉ lệ tiết kiệm trên tổng thu của một ngân sách giả định 8 khoản</li><li>HS phân loại các khoản thành chi thiết yếu và chi mong muốn, giải thích được ít nhất một khoản có thể xếp theo hai cách</li><li>HS so sánh kế hoạch với sổ chi thực tế, chỉ ra khoản gây thâm hụt và đề xuất kế hoạch tháng sau cân đối, có tiết kiệm và dự phòng</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-k43-cb">p-k43-cb</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Lớp 10C của <strong>Trường Minh Họa</strong> (trường giả lập) học lập kế hoạch tài chính cá nhân. GV B phát cùng một ngân sách giả định của <code>HS_DEMO_07</code>: mỗi tháng có 1.000.000 đ, muốn mua bộ sách 450.000 đ sau 3 tháng. Kế hoạch tháng 9 chi 900.000 đ, dư 100.000 đ. Cuối tháng bạn ấy hết tiền, phải vay 25.000 đ.</p>
+<p>GV hỏi: “Tỉ lệ tiết kiệm là bao nhiêu? Vì sao kế hoạch dư mà thực tế thiếu?”. Kết quả bảng con (dữ liệu giả lập, 36 HS):</p>
+<table>
+<thead>
+<tr>
+<th>Câu trả lời về tỉ lệ tiết kiệm</th>
+<th style="text-align: right">Số HS</th>
+<th>Cách tính HS nêu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10%</td>
+<td style="text-align: right">12</td>
+<td>100.000 chia 1.000.000</td>
+</tr>
+<tr>
+<td>11,1%</td>
+<td style="text-align: right">9</td>
+<td>100.000 chia 900.000</td>
+</tr>
+<tr>
+<td>100.000 đ (không ra tỉ lệ)</td>
+<td style="text-align: right">8</td>
+<td>“Tiết kiệm là số tiền còn lại”</td>
+</tr>
+<tr>
+<td>Khác hoặc bỏ trống</td>
+<td style="text-align: right">7</td>
+<td>Cộng sai tổng chi</td>
+</tr>
+</tbody>
+</table>
+<p>Với câu “vì sao thiếu tiền”, 20 em trả lời “do tiêu hoang”, không em nào chỉ ra khoản cụ thể. Nếu GV chỉ giảng các bước lập kế hoạch rồi cho chép, HS vẫn tính sai mẫu số, không biết đối chiếu sổ chi và coi tiết kiệm là “phần thừa nếu có”. Rủi ro khác: bắt HS kê thu nhập thật của gia đình làm em có hoàn cảnh khó khăn ngại và lộ thông tin riêng. Bài chỉ dùng ngân sách giả định.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Ngân sách cá nhân</strong> là bảng dự kiến một tháng: tiền vào (<strong>thu</strong>), định tiêu gì (<strong>chi</strong>), để riêng bao nhiêu (<strong>tiết kiệm</strong>). <strong>Sổ chi</strong> ghi những gì đã tiêu thật. Đặt hai bảng cạnh nhau mới thấy lệch ở đâu.</p>
+<p>Ẩn dụ: ngân sách là bản đồ vẽ trước chuyến đi, sổ chi là vết bánh xe đã đi. Không nhìn vết đường thì không biết lạc từ ngã rẽ nào.</p>
+<p>Ba phép tính cốt lõi:</p>
+<ul>
+<li>Số dư = tổng thu − tổng chi.</li>
+<li>Tỉ lệ tiết kiệm = tiền tiết kiệm : <strong>tổng thu</strong> × 100%.</li>
+<li>Chênh lệch từng khoản = thực tế − kế hoạch (dương là vượt, âm là tiêu ít hơn dự kiến).</li>
+</ul>
+<p>Ví dụ đúng: tiết kiệm 100.000 : 1.000.000 = 10%. Kiểm: 590.000 (thiết yếu) + 310.000 (mong muốn) + 100.000 = 1.000.000 đ.</p>
+<p>Phản ví dụ 1: 100.000 : 900.000 ≈ 11,1%. Phép chia đúng nhưng sai mẫu số; con số này là “tiết kiệm bằng bao nhiêu phần trăm số đã chi”. Phản ví dụ 2: “tiết kiệm là số còn lại cuối tháng”. Theo cách này, tháng 9 tiết kiệm 0 đ và còn thâm hụt, vì khoản phát sinh đã ăn hết phần để dành.</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa trong bài</th>
+<th>Dễ nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chi thiết yếu</td>
+<td>Cần cho học tập, sinh hoạt cơ bản</td>
+<td>Mọi khoản “em thấy cần”</td>
+</tr>
+<tr>
+<td>Chi mong muốn</td>
+<td>Giảm được mà không ảnh hưởng việc học</td>
+<td>Khoản “lãng phí”</td>
+</tr>
+<tr>
+<td>Tiết kiệm</td>
+<td>Khoản để riêng có chủ đích</td>
+<td>Số dư cuối tháng</td>
+</tr>
+<tr>
+<td>Quỹ dự phòng</td>
+<td>Khoản nhỏ cho việc bất ngờ</td>
+<td>Tiết kiệm cho mục tiêu</td>
+</tr>
+<tr>
+<td>Thâm hụt</td>
+<td>Chi thực tế lớn hơn thu</td>
+<td>Chênh lệch chi so với kế hoạch</td>
+</tr>
+</tbody>
+</table>
+<p>Gói data là thiết yếu nếu chủ yếu dùng học trực tuyến, là mong muốn nếu chủ yếu giải trí. GV chấp nhận cả hai khi HS nêu lý do và tính lại đúng.</p>
+<p><strong>Yêu cầu cần đạt</strong> bài hướng tới: HS lập được kế hoạch tài chính cá nhân đơn giản, tính được thu, chi, tiết kiệm và điều chỉnh kế hoạch theo thực tế (cách diễn đạt của nhóm biên soạn). GV đối chiếu nguyên văn yêu cầu cần đạt môn Giáo dục kinh tế và pháp luật lớp 10 trong Chương trình GDPT 2018 (TT 32/2018/TT-BGDĐT, sửa đổi bởi TT 17/2025/TT-BGDĐT) và sách giáo khoa trường đang dùng; bài không gán mã yêu cầu cần đạt.</p>
+<p>Khung 4C của tiết:</p>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Nội dung</th>
+<th>Minh chứng HS hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context – Bối cảnh</td>
+<td>1.000.000 đ/tháng, mục tiêu bộ sách 450.000 đ sau 3 tháng</td>
+<td>Nêu lại thu, mục tiêu</td>
+</tr>
+<tr>
+<td>Challenge – Thử thách</td>
+<td>“Kế hoạch dư 100.000 đ, vì sao cuối tháng thiếu 25.000 đ?”</td>
+<td>Dự đoán trên bảng con</td>
+</tr>
+<tr>
+<td>Concept – Khái niệm</td>
+<td>Số dư, tỉ lệ trên tổng thu, chênh lệch, thiết yếu – mong muốn</td>
+<td>Bài 1–3 đúng, có phép tính</td>
+</tr>
+<tr>
+<td>Conclusion – Kết luận</td>
+<td>Tiết kiệm trước rồi mới chi; ghi sổ, so với kế hoạch</td>
+<td>Kế hoạch tháng 10 cân đối</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dành-cho-cbql-không-chuyên-môn-môn-này">Dành cho CBQL không chuyên môn môn này</h3>
+<p>Bản chất: bài không dạy “tiêu ít là tốt”. Bài dạy HS đo được tiền đi đâu, thấy lệch giữa dự định và thực tế, rồi sửa kế hoạch bằng con số. Dấu hiệu GV làm đúng: cả lớp dùng ngân sách giả định; HS tự tính, viết phép tính, chỉ ra khoản vượt; GV đưa phản ví dụ chia sai mẫu số. Dấu hiệu chưa đúng: hỏi thu nhập thật của gia đình, đọc định nghĩa cho chép, phê phán khoản “mong muốn” là hư, hoặc dùng AI “tư vấn tài chính” cho từng HS.</p>
+<p>Ba câu hỏi trao đổi với GV sau giờ dự:</p>
+<ol>
+<li>“Bao nhiêu em chia cho tổng chi, em nào tự phát hiện ra?”</li>
+<li>“Em nào chỉ ra đủ ba khoản gây thâm hụt?”</li>
+<li>“Làm sao để HS không phải công khai hoàn cảnh gia đình?”</li>
+</ol>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát: hai thanh dài bằng nhau không? Thanh nào vượt qua vạch đứt “Tổng thu”? Phần chấm (tiết kiệm) trên thanh thực tế đi đâu? Phần gạch chéo (mong muốn) dài thêm bao nhiêu?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="k43cb-fig1-t k43cb-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="k43cb-fig1-t">Ngân sách tháng 9 của HS_DEMO_07: kế hoạch so với thực tế</title>
+  <desc id="k43cb-fig1-d">Hai thanh ngang cùng tỉ lệ. Kế hoạch: thiết yếu 590.000 đ, mong muốn 310.000 đ, tiết kiệm 100.000 đ, dừng đúng vạch tổng thu 1.000.000 đ. Thực tế: thiết yếu 645.000 đ (có sửa xe 40.000 đ), mong muốn 380.000 đ, tổng 1.025.000 đ, vượt vạch 25.000 đ, không còn tiết kiệm.</desc>
+  <defs><pattern id="k43cb-fig1-h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fde7c8"/><line x1="0" y1="0" x2="0" y2="7" stroke="#7a3e00" stroke-width="2"/></pattern><pattern id="k43cb-fig1-p" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#e3f4e8"/><circle cx="4" cy="4" r="1.8" fill="#1d6b3a"/></pattern></defs>
+  <style>.k43cb-fig1-n{font:13px system-ui,sans-serif;fill:#10233f}.k43cb-fig1-b{font:700 14px system-ui,sans-serif;fill:#10233f}.k43cb-fig1-s{font:12px system-ui,sans-serif;fill:#334}</style>
+  <text x="10" y="96" class="k43cb-fig1-b">Kế hoạch</text>
+  <rect x="150" y="70" width="295" height="40" fill="#1f3a5f"/>
+  <rect x="445" y="70" width="155" height="40" fill="url(#k43cb-fig1-h)" stroke="#7a3e00"/>
+  <rect x="600" y="70" width="50" height="40" fill="url(#k43cb-fig1-p)" stroke="#1d6b3a"/>
+  <text x="155" y="128" class="k43cb-fig1-s">Thiết yếu 590.000</text><text x="450" y="128" class="k43cb-fig1-s">Mong muốn 310.000</text><text x="590" y="62" class="k43cb-fig1-s">Tiết kiệm 100.000</text>
+  <text x="10" y="196" class="k43cb-fig1-b">Thực tế</text>
+  <rect x="150" y="170" width="322.5" height="40" fill="#1f3a5f"/>
+  <rect x="472.5" y="170" width="190" height="40" fill="url(#k43cb-fig1-h)" stroke="#7a3e00"/>
+  <text x="155" y="228" class="k43cb-fig1-s">Thiết yếu 645.000 (có sửa xe 40.000)</text><text x="477" y="228" class="k43cb-fig1-s">Mong muốn 380.000</text>
+  <line x1="650" y1="40" x2="650" y2="240" stroke="#b00020" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="560" y="34" class="k43cb-fig1-n">Tổng thu 1.000.000 đ</text>
+  <text x="600" y="258" class="k43cb-fig1-n">vượt 25.000 đ →</text>
+  <rect x="150" y="270" width="18" height="14" fill="#1f3a5f"/><text x="174" y="282" class="k43cb-fig1-s">Thiết yếu (tô đặc)</text>
+  <rect x="300" y="270" width="18" height="14" fill="url(#k43cb-fig1-h)" stroke="#7a3e00"/><text x="324" y="282" class="k43cb-fig1-s">Mong muốn (gạch chéo)</text>
+  <rect x="480" y="270" width="18" height="14" fill="url(#k43cb-fig1-p)" stroke="#1d6b3a"/><text x="504" y="282" class="k43cb-fig1-s">Tiết kiệm (chấm)</text>
+</svg>
+<figcaption>Hình 1. Thanh kế hoạch và thanh thực tế cùng tỉ lệ, 1.000.000 đ dài 500 điểm ảnh (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<p>Ba kiểu nền kèm chữ nên in đen trắng vẫn đọc được. Hỏi: “Phần tiết kiệm biến mất vì đâu?” HS thấy phần mong muốn (ăn vặt) và thiết yếu (sửa xe) dài ra, đẩy thanh vượt vạch tổng thu.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí, truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: phiếu in, máy tính cầm tay</td>
+<td>HS điền bảng, tính tay, vẽ thanh trên giấy kẻ ô</td>
+<td>Giấy, bút; không cần điện</td>
+<td>Dễ cộng sai</td>
+<td><strong>Mặc định</strong>, mọi lớp</td>
+</tr>
+<tr>
+<td>AI chat (cho GV)</td>
+<td>Prompt <code>p-k43-cb</code> tạo thêm ngân sách khác mức thu</td>
+<td>Tùy dịch vụ, kiểm tra trang chính thức</td>
+<td>Hay cộng sai, chèn lời khuyên đầu tư</td>
+<td>Cần nhiều phiên bản đề</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Sinh loạt tệp bảng tính cho từng nhóm</td>
+<td>Cần môi trường trường cho phép</td>
+<td>Phải mở từng tệp kiểm công thức</td>
+<td>Tổ cần đề nhiều mã</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có: bảng tính (Excel/Sheets)</td>
+<td>SUM, SUMIF, phép trừ, định dạng %</td>
+<td>Có sẵn trên máy trường</td>
+<td>Cần phòng máy; dấu phân cách khác theo máy</td>
+<td>HS tự kiểm phép tính</td>
+</tr>
+</tbody>
+</table>
+<p>HS không cần dùng AI trong tiết. AI không tư vấn tài chính cho HS, không chấm phiếu; GV cộng lại mọi con số AI đưa ra.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Bước 1. Chuẩn bị (trước tiết 1 ngày).</strong></p>
+<ul>
+<li>In phiếu mục 6 (mỗi HS 1 bản), Hình 1 khổ A3; 6 bộ thẻ khoản chi (tên khoản, số tiền kế hoạch).</li>
+<li>Lỗi thường gặp: in số không có dấu chấm (1000000), HS đọc nhầm. Cách sửa: viết 1.000.000 đ.</li>
+</ul>
+<p><strong>Bước 2. Dựng bảng tính kiểm tra (nếu có máy).</strong></p>
+<ul>
+<li>Hàng 1: A “Khoản”, B “Nhóm”, C “Kế hoạch”, D “Thực tế”, E “Chênh lệch”. Hàng 2–9: tám khoản của phiếu (“Sửa xe” kế hoạch 0). E2 nhập <code>=D2-C2</code>, kéo xuống E9.</li>
+<li>C10 <code>=SUM(C2:C9)</code> hiện 900000; D10 hiện 1025000. C12, D12 nhập tổng thu 1000000; C13 <code>=C12-C10</code> hiện 100000; D13 <code>=D12-D10</code> hiện -25000; C14 <code>=C13/C12</code> định dạng % hiện 10%.</li>
+<li>Tổng nhóm: <code>=SUMIF(B2:B9;"Thiết yếu";C2:C9)</code> hiện 590000.</li>
+<li>Lỗi thường gặp: máy báo lỗi công thức vì máy dùng dấu phẩy thay dấu chấm phẩy để ngăn tham số; đổi dấu rồi thử lại. Gõ “Thiết yếu “ có dấu cách thừa thì SUMIF bỏ sót dòng; kiểm bằng cách cộng hai nhóm phải bằng tổng chi.</li>
+</ul>
+<p><strong>Bước 3. Dùng prompt <code>p-k43-cb</code> (tùy chọn).</strong> Điền lớp, mức thu, mục tiêu, số khoản. Cộng lại mọi tổng, kiểm tỉ lệ trên tổng thu, bỏ lời khuyên vay, đầu tư, tiền ảo.</p>
+<p><strong>Bước 4. Dạy theo tiến trình 45 phút.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Bước 4C</th>
+<th>GV làm</th>
+<th>HS làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–4</td>
+<td>Context</td>
+<td>Kể tình huống, nói rõ “ngân sách giả định”</td>
+<td>Nêu lại thu, mục tiêu, thời hạn</td>
+</tr>
+<tr>
+<td>4–8</td>
+<td>Challenge</td>
+<td>Hỏi tỉ lệ tiết kiệm và “vì sao thiếu 25.000 đ?”; chưa nhận xét</td>
+<td>Ghi dự đoán lên bảng con</td>
+</tr>
+<tr>
+<td>8–16</td>
+<td>Concept</td>
+<td>Phát thẻ khoản chi, hỏi lý do xếp khoản data</td>
+<td>Xếp hai cột, cộng tổng (bài 2)</td>
+</tr>
+<tr>
+<td>16–24</td>
+<td>Concept</td>
+<td>Đưa hai kết quả 10% và 11,1%: “chia cho cái gì?”</td>
+<td>Làm bài 1, 5, tranh luận mẫu số</td>
+</tr>
+<tr>
+<td>24–32</td>
+<td>Concept</td>
+<td>Phát sổ chi thực tế; chiếu Hình 1 sau khi HS tính</td>
+<td>Làm bài 3, chỉ ra ba khoản lệch</td>
+</tr>
+<tr>
+<td>32–40</td>
+<td>Luyện tập</td>
+<td>Đi quanh lớp, ghi câu nói HS</td>
+<td>Làm bài 4: kế hoạch tháng 10</td>
+</tr>
+<tr>
+<td>40–45</td>
+<td>Conclusion</td>
+<td>Hai nhóm trình bày; chốt ba phép tính, tiết kiệm trước</td>
+<td>Viết phiếu ra cửa</td>
+</tr>
+</tbody>
+</table>
+<p>Lỗi thường gặp khi dạy: nhận xét “em này tiêu hoang”. Cách sửa: chỉ nói về khoản và con số (“ăn vặt vượt 70.000 đ”).</p>
+<p><strong>Bước 5. Storyboard video ngắn (khoảng 60 giây)</strong> cho HS vắng. Quay tay GV với thẻ, không quay mặt HS; phụ đề chữ to.</p>
+<table>
+<thead>
+<tr>
+<th>Khung</th>
+<th>Hình</th>
+<th>Lời thoại / phụ đề</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Phong bì “1.000.000 đ – tháng 9 (giả định)”</td>
+<td>“Có 1 triệu mỗi tháng, muốn mua bộ sách 450 nghìn.”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Xếp 7 thẻ vào hai cột</td>
+<td>“Chi 900 nghìn, để dành 100 nghìn, tức 10% tổng thu.”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sổ chi cạnh kế hoạch, khoanh 3 dòng</td>
+<td>“Ăn sáng thêm 15, ăn vặt thêm 70, sửa xe 40. Thiếu 25 nghìn.”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Gạch phép chia 100.000 : 900.000</td>
+<td>“Tỉ lệ tiết kiệm chia cho tổng thu.”</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Tách 150.000 vào phong bì “Tiết kiệm”</td>
+<td>“Tháng 10: để riêng tiết kiệm trước, thêm dự phòng.”</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>GV tự làm trước: (1) làm phiếu bằng tay, kiểm bằng bảng tính Bước 2; (2) điền prompt <code>p-k43-cb</code> với <em>lop</em> = 10, <em>muc_thu_gia_dinh</em> = 800.000 đ/tháng, <em>muc_tieu</em> = máy tính cầm tay 360.000 đ sau 4 tháng, <em>so_khoan_chi</em> = 7, cộng lại mọi tổng AI đưa ra; (3) xếp data sang nhóm mong muốn, tính lại hai tổng nhóm.</p>
+<p><strong>Phiếu học tập – Ngân sách tháng của HS_DEMO_07</strong> (in A4, dùng được khi không có màn hình; dữ liệu giả lập)</p>
+<p>Mã HS: <code>HS_DEMO_…</code> – Nhóm: ……</p>
+<p>Thu tháng 9: gia đình cho 700.000 đ; phụ giúp bán hàng cuối tuần (giả định) 300.000 đ.</p>
+<table>
+<thead>
+<tr>
+<th>Khoản chi</th>
+<th style="text-align: right">Kế hoạch (đ)</th>
+<th style="text-align: right">Thực tế (đ)</th>
+<th>Nhóm (TY/MM)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ăn sáng</td>
+<td style="text-align: right">330.000</td>
+<td style="text-align: right">345.000</td>
+<td></td>
+</tr>
+<tr>
+<td>Gửi xe, đi lại</td>
+<td style="text-align: right">100.000</td>
+<td style="text-align: right">100.000</td>
+<td></td>
+</tr>
+<tr>
+<td>Đồ dùng học tập</td>
+<td style="text-align: right">90.000</td>
+<td style="text-align: right">90.000</td>
+<td></td>
+</tr>
+<tr>
+<td>Gói data điện thoại</td>
+<td style="text-align: right">70.000</td>
+<td style="text-align: right">70.000</td>
+<td></td>
+</tr>
+<tr>
+<td>Ăn vặt, trà sữa</td>
+<td style="text-align: right">140.000</td>
+<td style="text-align: right">210.000</td>
+<td></td>
+</tr>
+<tr>
+<td>Giải trí</td>
+<td style="text-align: right">120.000</td>
+<td style="text-align: right">120.000</td>
+<td></td>
+</tr>
+<tr>
+<td>Quà sinh nhật bạn</td>
+<td style="text-align: right">50.000</td>
+<td style="text-align: right">50.000</td>
+<td></td>
+</tr>
+<tr>
+<td>Sửa xe (phát sinh)</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">40.000</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Bài 1. Tính tổng thu, tổng chi kế hoạch, tiền tiết kiệm kế hoạch và tỉ lệ tiết kiệm. Ghi phép tính.</p>
+<p>Bài 2. Ghi TY (thiết yếu) hoặc MM (mong muốn) cho 7 khoản kế hoạch. Tính tổng từng nhóm và tỉ lệ trên tổng thu. Khoản nào em thấy xếp được theo hai cách? Vì sao?</p>
+<p>Bài 3. Tính chênh lệch từng khoản (thực tế − kế hoạch), tổng chi thực tế và số dư thực tế. Ba khoản nào gây thâm hụt?</p>
+<p>Bài 4. Để mua bộ sách 450.000 đ sau 3 tháng, mỗi tháng cần tiết kiệm bao nhiêu? Lập kế hoạch tháng 10 có tiết kiệm đủ và quỹ dự phòng, tổng đúng 1.000.000 đ. Chỉ giảm khoản mong muốn.</p>
+<p>Bài 5. Bạn <code>HS_DEMO_12</code> viết: “Tỉ lệ tiết kiệm tháng 9 là 11,1%”. Bạn đúng hay sai? Bạn đã chia cho số nào?</p>
+<p>Phiếu ra cửa: “Tiết kiệm khác số dư cuối tháng ở chỗ ……”</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Đáp án (đã cộng lại bằng tay và bằng bảng tính):</p>
+<table>
+<thead>
+<tr>
+<th>Bài</th>
+<th>Đáp án</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Thu 1.000.000 đ; chi 900.000 đ; tiết kiệm 100.000 đ; tỉ lệ 100.000 : 1.000.000 = 10%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>TY: ăn sáng, đi lại, đồ dùng, data = 590.000 đ (59%). MM: ăn vặt, giải trí, quà = 310.000 đ (31%). Nếu xếp data vào MM có lý do: TY 520.000 đ (52%), MM 380.000 đ (38%). Kiểm: hai nhóm + tiết kiệm = 1.000.000 đ</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Chênh lệch: ăn sáng +15.000, ăn vặt +70.000, sửa xe +40.000, các khoản khác 0. Tổng chi thực tế 1.025.000 đ; số dư −25.000 đ (thâm hụt)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Cần 450.000 : 3 = 150.000 đ/tháng. Một kế hoạch đúng: TY 590.000; ăn vặt 70.000; giải trí 90.000; quà 50.000 (MM 210.000); tiết kiệm 150.000; dự phòng 50.000; tổng 1.000.000 đ</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sai. 100.000 : 900.000 ≈ 11,1% là chia cho tổng chi; tỉ lệ tiết kiệm chia cho tổng thu, bằng 10%</td>
+</tr>
+</tbody>
+</table>
+<p>Bài 4 nhiều đáp án đúng nếu: tổng đúng 1.000.000 đ, tiết kiệm ≥ 150.000 đ, có dự phòng, không cắt khoản thiết yếu.</p>
+<p>Lỗi thường gặp của HS và cách hỗ trợ:</p>
+<ul>
+<li>Nhầm 125.000 đ (tổng chênh lệch) với số dư: hỏi “tổng thu trừ tổng chi thực tế được bao nhiêu?”.</li>
+<li>Chia cho tổng chi: cho em đọc to “tiết kiệm bằng bao nhiêu phần <strong>số tiền có</strong>”.</li>
+<li>Quên dòng sửa xe vì kế hoạch ghi 0: cộng cột thực tế đủ 8 dòng.</li>
+<li>Cắt ăn sáng để có tiết kiệm: hỏi “cắt khoản này ảnh hưởng gì đến việc học?”.</li>
+</ul>
+<p>Checklist GV trước khi dùng:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Số liệu ghi “dữ liệu giả lập”, không hỏi thu nhập thật của gia đình.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Tổng nhóm + tiết kiệm bằng tổng thu trong mọi đáp án; tỉ lệ tính trên tổng thu.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đầu ra AI đã cộng lại, bỏ lời khuyên vay, đầu tư.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Hình 1 và phiếu đọc được khi in đen trắng.</li>
+</ul>
+<p>Ca kiểm thử bảng tính (nhập → kết quả đúng):</p>
+<table>
+<thead>
+<tr>
+<th>Ô / thao tác</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D13 <code>=D12-D10</code></td>
+<td>-25000</td>
+</tr>
+<tr>
+<td>C14 <code>=C13/C12</code>, định dạng %</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>Đổi data sang “Mong muốn”</td>
+<td>SUMIF thiết yếu còn 520000</td>
+</tr>
+<tr>
+<td>“Thiết yếu “ có dấu cách thừa ở B2</td>
+<td>SUMIF giảm 330000: dữ liệu bẩn</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: tháng 11 không còn tiền làm thêm, <code>HS_DEMO_07</code> chỉ có 700.000 đ. HS lập lại kế hoạch, quyết định giữ hay lùi hạn mua sách, giải thích bằng số. Nhóm khá tính: giữ 150.000 đ tiết kiệm thì tỉ lệ khoảng 21,4% và phải cắt khoản nào. Nhóm cần hỗ trợ làm lại bài 1 và 3 với thẻ khoản chi.</p>
+<p>Không có phòng máy hoặc mất điện: cả tiết dùng phiếu bản in, máy tính cầm tay và thẻ; HS vẽ hai thanh trên giấy kẻ ô, 1 ô = 50.000 đ (tổng thu dài 20 ô).</p>
+<p>Nhận xét nêu điều em làm được và bước tiếp theo. Đánh giá HS THPT thực hiện theo TT 22/2021/TT-BGDĐT đã được sửa đổi bởi TT 89/2026/TT-BGDĐT; bài không nêu thang điểm hay ngưỡng, GV đọc văn bản hiện hành. AI không chấm bài, không xếp loại HS. Trích dẫn văn bản trong bài chưa qua người duyệt pháp lý.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho TTCM tập huấn tổ (tổ có GV Giáo dục kinh tế và pháp luật). Mỗi GV tự tính, TTCM không làm thay:</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Chiếu bảng giả lập mục 1; GV chia sẻ lỗi ở lớp mình</td>
+<td>“Vì sao 9 em ra 11,1%?”</td>
+</tr>
+<tr>
+<td>5–13</td>
+<td>TTCM làm mẫu Context, Challenge; GV đóng vai HS</td>
+<td>“Lúc này có nên nói đáp án?”</td>
+</tr>
+<tr>
+<td>13–23</td>
+<td>Từng GV làm bài 1–3, đổi chéo kiểm</td>
+<td>“Số dư là −25.000 hay −125.000?”</td>
+</tr>
+<tr>
+<td>23–31</td>
+<td>Cặp GV dựng bảng tính Bước 2, thử ca dấu cách thừa</td>
+<td>“HS phát hiện SUMIF sai bằng cách nào?”</td>
+</tr>
+<tr>
+<td>31–39</td>
+<td>GV điền prompt <code>p-k43-cb</code>, gạch chỗ cần sửa trong đầu ra</td>
+<td>“Câu nào là lời khuyên không phù hợp HS?”</td>
+</tr>
+<tr>
+<td>39–45</td>
+<td>Thống nhất dự giờ chéo, minh chứng là phiếu bài 4 đã che mã</td>
+<td>“Dự giờ quan sát gì, không đếm gì?”</td>
+</tr>
+</tbody>
+</table>
+<p>Bản 15 phút: giữ phút 0–5, làm bài 1 và 5 trong 6 phút, chốt lịch dự giờ 4 phút; GV về tự làm bài 3–4. Đồng đẳng: người dự ghi ba câu HS nói có chữ “tổng thu”, “vượt” hoặc “để riêng trước”. Hỗ trợ 1:1: GV chưa quen bảng tính dùng phiếu là chính; TTCM ngồi cạnh khi GV tự gõ công thức SUM lần đầu.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>GV tự đánh giá theo rubric 3 tiêu chí (mức 0–3) và làm 3 câu hỏi có phản hồi. Người dự giờ dùng tiêu chí “Đối chiếu kế hoạch và thực tế” để quan sát HS, không chấm theo việc HS tiết kiệm nhiều hay ít.</p>
+<p>Minh chứng nộp: <strong>P5</strong> – prompt <code>p-k43-cb</code> đã điền và một ngân sách AI tạo mà GV đã sửa lỗi cộng; <strong>P7</strong> – phiếu dự giờ có câu nói HS, ảnh phiếu bài 4 đã che mã.</p>
+<p>Hành động tiếp theo: tiết sau dùng tình huống tháng 11; tổ ghi số HS tính đúng tỉ lệ trên tổng thu ở đầu và cuối chủ đề.</p>
+<section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="0"><legend>Câu 1. Thu 1.000.000 đ, chi 900.000 đ. Tỉ lệ tiết kiệm đúng là bao nhiêu?</legend><label class="opt"><input type="radio" name="q-kit-k43-co-ban-0" value="0"> <span>10%</span></label><label class="opt"><input type="radio" name="q-kit-k43-co-ban-0" value="1"> <span>11,1%</span></label><label class="opt"><input type="radio" name="q-kit-k43-co-ban-0" value="2"> <span>90%</span></label><label class="opt"><input type="radio" name="q-kit-k43-co-ban-0" value="3"> <span>100.000%</span></label><div class="feedback" aria-live="polite" hidden></div><template>Tỉ lệ tiết kiệm tính trên tổng thu: 100.000 : 1.000.000 = 10%. Con số 11,1% là chia cho tổng chi, sai mẫu số.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Kế hoạch dư 100.000 đ nhưng sổ chi thực tế là 1.025.000 đ với tổng thu 1.000.000 đ. Kết luận nào đúng?</legend><label class="opt"><input type="radio" name="q-kit-k43-co-ban-1" value="0"> <span>Vẫn tiết kiệm được 100.000 đ vì kế hoạch đã ghi</span></label><label class="opt"><input type="radio" name="q-kit-k43-co-ban-1" value="1"> <span>Thâm hụt 25.000 đ; cần tìm khoản vượt và khoản phát sinh</span></label><label class="opt"><input type="radio" name="q-kit-k43-co-ban-1" value="2"> <span>Thâm hụt 125.000 đ</span></label><div class="feedback" aria-live="polite" hidden></div><template>Số dư thực tế = 1.000.000 − 1.025.000 = −25.000 đ. Con số 125.000 đ là tổng chênh lệch chi so với kế hoạch, không phải số dư.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Cách nào giúp đạt mục tiêu tiết kiệm ổn định hơn?</legend><label class="opt"><input type="radio" name="q-kit-k43-co-ban-2" value="0"> <span>Chi trước, cuối tháng còn bao nhiêu thì để dành</span></label><label class="opt"><input type="radio" name="q-kit-k43-co-ban-2" value="1"> <span>Ngày nhận tiền, để riêng khoản tiết kiệm đã định rồi mới chi</span></label><label class="opt"><input type="radio" name="q-kit-k43-co-ban-2" value="2"> <span>Không ghi sổ chi để đỡ mất thời gian</span></label><div class="feedback" aria-live="polite" hidden></div><template>Để riêng tiết kiệm trước giúp khoản này không bị các khoản phát sinh ăn mất. Ghi sổ chi là cách duy nhất để biết kế hoạch lệch ở đâu.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Tính toán ngân sách</th><td><label class="opt"><input type="radio" name="r-kit-k43-co-ban-0" value="0" data-ri="0"> <span>Cộng sai tổng hoặc không tính số dư</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k43-co-ban-0" value="1" data-ri="0"> <span>Tổng thu, tổng chi đúng nhưng tỉ lệ tiết kiệm chia cho tổng chi</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k43-co-ban-0" value="2" data-ri="0"> <span>Tổng, số dư và tỉ lệ trên tổng thu đều đúng, có ghi phép tính</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k43-co-ban-0" value="3" data-ri="0"> <span>Như mức 2, tự kiểm bằng cách cộng lại các nhóm bằng tổng thu</span></label></td></tr><tr><th scope="row">Đối chiếu kế hoạch và thực tế</th><td><label class="opt"><input type="radio" name="r-kit-k43-co-ban-1" value="0" data-ri="1"> <span>Không so sánh, chỉ chép sổ chi</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k43-co-ban-1" value="1" data-ri="1"> <span>Thấy tổng chi vượt nhưng không chỉ ra khoản nào</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k43-co-ban-1" value="2" data-ri="1"> <span>Tính chênh lệch từng khoản, nêu đúng 3 khoản gây thâm hụt 25.000 đ</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k43-co-ban-1" value="3" data-ri="1"> <span>Như mức 2, đề xuất kế hoạch tháng sau cân đối có tiết kiệm trước và dự phòng</span></label></td></tr><tr><th scope="row">Tổ chức tiết học theo 4C</th><td><label class="opt"><input type="radio" name="r-kit-k43-co-ban-2" value="0" data-ri="2"> <span>GV đọc các bước lập kế hoạch cho HS chép</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k43-co-ban-2" value="1" data-ri="2"> <span>Có ngân sách giả định nhưng GV tự trả lời câu hỏi thử thách</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k43-co-ban-2" value="2" data-ri="2"> <span>HS dự đoán vì sao hết tiền, tự tính trên phiếu rồi đối chiếu</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k43-co-ban-2" value="3" data-ri="2"> <span>Như mức 2, không hỏi tiền thật của gia đình HS, dùng phiếu ra cửa để phân nhóm tiết sau</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-kit-k43-co-ban">Ghi chú riêng cho bài này</label><textarea id="notes-kit-k43-co-ban" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt32-2018"><strong>32/2018/TT-BGDĐT</strong></a> – Chương trình giáo dục phổ thông · <em>Chương trình GDPT 2018, Chương trình môn Giáo dục kinh tế và pháp luật</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 17/2025/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt17-2025"><strong>17/2025/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số nội dung trong Chương trình giáo dục phổ thông ban hành kèm theo TT 32/2018/TT-BGDĐT · <em>Văn bản sửa đổi, bổ sung Chương trình GDPT 2018</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt22-2021"><strong>22/2021/TT-BGDĐT</strong></a> – Quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông · <em>Đánh giá học sinh THPT, đọc cùng TT 89/2026</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 89/2026/TT-BGDĐT (văn bản sửa đổi).</div></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

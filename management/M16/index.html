@@ -1,0 +1,559 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Giáo viên chủ nhiệm thấy một học sinh thay đổi nhưng không biết báo ai, ghi gì, giữ bí mật đến đâu; có ca chờ cả tuần không ai nhận. Bài này dựng quy trình 3 mức – 3 tầng (GVCN → tổ tư vấn → chuyên gia, cơ quan chức năng), phiếu ghi nhận khách quan không có ô chẩn đoán, sổ theo dõi tiến độ tách khỏi nội dung và cách đo chuyển đúng hạn. AI không chẩn đoán tâm lý, y khoa."><title>M16 Học sinh cần hỗ trợ – quy trình chuyển người phụ trách, giữ bí mật, không chẩn đoán · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/management/">Nghiệp vụ</a></li><li><span aria-current="page">M16 Học sinh cần hỗ trợ – quy trình chuyển người phụ trách, giữ bí mật, không chẩn đoán</span></li></ol></nav><article class="lesson" data-lesson-id="pb-m16-ho-tro-hoc-sinh"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Tiểu học</span><span class="badge muted">THCS</span><span class="badge muted">THPT</span><span class="badge muted">Thành thạo</span><span class="badge muted">90 phút</span><span class="badge muted">M16</span></p><h1>Học sinh cần hỗ trợ – quy trình chuyển người phụ trách, giữ bí mật, không chẩn đoán</h1><p class="lead">Giáo viên chủ nhiệm thấy một học sinh thay đổi nhưng không biết báo ai, ghi gì, giữ bí mật đến đâu; có ca chờ cả tuần không ai nhận. Bài này dựng quy trình 3 mức – 3 tầng (GVCN → tổ tư vấn → chuyên gia, cơ quan chức năng), phiếu ghi nhận khách quan không có ô chẩn đoán, sổ theo dõi tiến độ tách khỏi nội dung và cách đo chuyển đúng hạn. AI không chẩn đoán tâm lý, y khoa.</p><dl class="kv"><dt>Dành cho</dt><dd>Hiệu trưởng, Phó hiệu trưởng, Giáo viên, Nhân viên (văn thư, kế toán, y tế, CNTT)</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b4/">Buổi 4: Quản trị dữ liệu và an toàn</a></dd><dt>Cần có trước</dt><dd>Đã học phần dữ liệu nhạy cảm và phân quyền của Buổi 4; Biết dùng hàm IF trong bảng tính</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Phân biệt ba mức Theo dõi, Cần hỗ trợ, Khẩn cấp và chọn đúng tầng chuyển, kể cả đường tắt khẩn cấp (báo HT, cấp cứu 115, Tổng đài 111)</li><li>Viết phiếu ghi nhận chỉ gồm điều quan sát được, không nhãn bệnh, không suy đoán nguyên nhân</li><li>Lập sổ theo dõi tiến độ không chứa nội dung vấn đề, tính đúng tỷ lệ chuyển đúng hạn và tách ca đang chờ khỏi mẫu số</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L06/">L06 Quyền riêng tư và nhận diện lừa đảo</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-m16">p-m16</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/datasets/theo-doi-chuyen-tuyen-gia-lap.csv" download>Sổ theo dõi tiến độ chuyển người phụ trách – 8 ca giả lập (CSV)</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/quy-trinh-chuyen-tuyen-ho-tro-hoc-sinh.md" download>Quy trình chuyển người phụ trách khi học sinh cần hỗ trợ (mẫu điền)</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p><strong>Trường Minh Họa</strong> (trường THCS giả lập). Đầu tháng 12, cô chủ nhiệm lớp 8C để ý một học sinh (mã giả HS_DEMO_31) hai tuần nay hay ngồi một mình giờ ra chơi, ba lần không nộp bài. Hôm thứ Tư, em nói: “Em không muốn đến lớp nữa.” Cô không biết nên báo ai, ghi gì vào sổ, có được kể với giáo viên bộ môn không. Cô nhắn hỏi trong nhóm chat của tổ, kèm tên em.</p>
+<p>Sổ theo dõi của trường (giả lập) cho thấy chuyện này không hiếm:</p>
+<ul>
+<li>8 ca được ghi nhận từ 01/12 đến 14/12/2026; 6 ca cần chuyển lên tổ tư vấn hoặc cao hơn.</li>
+<li>Ca CS_DEMO_06 ghi nhận ngày 09/12, đến 16/12 vẫn chưa có ai ở tổ tư vấn nhận.</li>
+<li>Hai trong bốn ca đã chuyển, giáo viên chủ nhiệm không được báo lại là tổ tư vấn đã tiếp nhận, nên tiếp tục tự xử lý song song.</li>
+</ul>
+<p>Hệ quả khi làm sai:</p>
+<ul>
+<li>Ghi “em bị trầm cảm” vào sổ: một nhãn bệnh do người không có chuyên môn gán, theo em trong hồ sơ.</li>
+<li>Kể chi tiết trong nhóm chat của tổ: thông tin đời sống riêng tư của em lan ra ngoài nhóm người cần biết.</li>
+<li>Không ai nhận ca: em không được hỗ trợ đúng lúc, trong khi mọi người tưởng “đã có người lo”.</li>
+<li>Dán ghi chú vào công cụ AI để “hỏi ý kiến”: dữ liệu nhạy cảm của trẻ rời khỏi trường, và câu trả lời của AI không phải ý kiến chuyên môn.</li>
+</ul>
+<p>Mục tiêu của bài: mỗi nhu cầu được ghi khách quan, chuyển đúng người đúng hạn, giữ bí mật theo phân quyền, và có vòng phản hồi để không ai bị bỏ sót. Giáo viên, nhân viên và AI <strong>không chẩn đoán</strong> tâm lý hay y khoa. Mọi ca, mã, ngày trong bài là giả lập.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Chuyển tuyến</strong> (chuyển người phụ trách) là đưa một nhu cầu của học sinh đến người có chuyên môn và thẩm quyền phù hợp hơn, kèm thông tin vừa đủ, đúng lúc, và biết chắc người đó đã nhận. Giáo viên chủ nhiệm là người <strong>phát hiện và kết nối</strong>, không phải người chẩn đoán hay điều trị.</p>
+<p>Ẩn dụ: chuông báo cháy ở hành lang. Người thấy khói không cần biết cháy do đâu; việc của họ là bấm chuông đúng chỗ, báo đúng người, và không tự chữa cháy khi lửa đã lớn. Chuông chỉ có tác dụng khi có người trực nghe thấy.</p>
+<p>Ba mức, ba tầng (quy ước nội bộ của trường, tự điều chỉnh theo quy định hiện hành về công tác tư vấn trong trường học – cần kiểm tra văn bản):</p>
+<table>
+<thead>
+<tr>
+<th>Mức</th>
+<th>Dấu hiệu ví dụ</th>
+<th>Tầng</th>
+<th>Hạn chuyển (nội bộ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Theo dõi</td>
+<td>Thay đổi nhỏ, ngắn hạn sau một sự việc cụ thể</td>
+<td>Tầng 1 – GVCN</td>
+<td>Rà lại sau 2 tuần</td>
+</tr>
+<tr>
+<td>Cần hỗ trợ</td>
+<td>Thay đổi kéo dài trên 2 tuần, ảnh hưởng học tập, quan hệ bạn bè; em chủ động xin giúp</td>
+<td>Tầng 2 – tổ tư vấn, BGH phụ trách</td>
+<td>Trong 2 ngày làm việc</td>
+</tr>
+<tr>
+<td>Khẩn cấp</td>
+<td>Em nói về ý định làm hại bản thân hoặc người khác; dấu hiệu bị xâm hại, bạo lực; nguy hiểm tức thời</td>
+<td>Tầng 3 – HT, chuyên gia, cơ sở y tế, cơ quan chức năng</td>
+<td>Ngay trong ngày</td>
+</tr>
+</tbody>
+</table>
+<p>Thuật ngữ dễ nhầm:</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa trong bài</th>
+<th>Không phải là</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quan sát</td>
+<td>Điều thấy, nghe được: hành vi, số lần, thời gian, lời em nói</td>
+<td>Nhận định “em bị…”</td>
+</tr>
+<tr>
+<td>Chuyển tuyến</td>
+<td>Chuyển nhu cầu cho người phụ trách và xác nhận họ đã nhận</td>
+<td>Đẩy việc đi cho xong</td>
+</tr>
+<tr>
+<td>Bảo mật</td>
+<td>Chỉ người cần biết mới biết, đúng phần cần biết</td>
+<td>Giữ kín tuyệt đối kể cả khi em gặp nguy hiểm</td>
+</tr>
+<tr>
+<td>Phản hồi đã tiếp nhận</td>
+<td>Tổ tư vấn báo lại GVCN “đã nhận ca, đang hỗ trợ”</td>
+<td>Kể lại nội dung buổi tư vấn</td>
+</tr>
+<tr>
+<td>Dữ liệu nhạy cảm</td>
+<td>Ví dụ tình trạng sức khỏe, đời sống riêng tư (NĐ 356/2025, Điều 4)</td>
+<td>Thông tin dùng chung trong tổ</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ đúng: “Trong 2 tuần, em ngồi một mình giờ ra chơi 6/10 buổi; 3 lần không nộp bài; thứ Tư 09/12 em nói: ‘em không muốn đến lớp nữa’.” Phản ví dụ: “Em bị trầm cảm, chắc do bố mẹ không quan tâm.” Câu thứ hai có một nhãn bệnh, một suy đoán nguyên nhân và một phán xét gia đình, nhưng không có một quan sát nào kiểm chứng được.</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát hình và trả lời: một ca “Cần hỗ trợ” đi qua mấy tầng? Đường nào cho phép bỏ qua tầng 2? Thông tin nào được phép nằm trong sổ theo dõi dùng chung, và thông tin nào chỉ nằm trong hồ sơ riêng?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 330" role="img" aria-labelledby="m16-fig1-t m16-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="m16-fig1-t">Ba tầng chuyển người phụ trách và đường khẩn cấp</title>
+  <desc id="m16-fig1-d">Ba ô từ trái sang phải. Tầng 1 giáo viên chủ nhiệm: quan sát, lắng nghe, ghi phiếu khách quan. Mũi tên ghi Cần hỗ trợ, trong 2 ngày làm việc, sang Tầng 2 tổ tư vấn và ban giám hiệu phụ trách: tiếp nhận, phản hồi đã tiếp nhận cho giáo viên chủ nhiệm. Mũi tên ghi hiệu trưởng quyết định sang Tầng 3 chuyên gia, cơ sở y tế, cơ quan chức năng. Bên dưới, khung viền đứt ghi Khẩn cấp: báo hiệu trưởng ngay, cấp cứu 115 khi nguy hiểm tính mạng, dấu hiệu xâm hại, bạo lực báo cơ quan chức năng và Tổng đài 111; mũi tên từ tầng 1 đi thẳng sang tầng 3. Dải cuối ghi: sổ tiến độ không có nội dung; hồ sơ chỉ người cụ thể; AI không chẩn đoán, không nhận hồ sơ thật.</desc>
+  <style>.b{fill:#fff;stroke:#1f3a5f;stroke-width:2}.n{font:700 14px system-ui,sans-serif;fill:#10233f}.s{font:12px system-ui,sans-serif;fill:#334}.a{stroke:#334;stroke-width:2;fill:none;marker-end:url(#m16-arr)}.e{fill:#fdecea;stroke:#a33;stroke-width:2;stroke-dasharray:6 4}.lock{fill:#f3f6fa;stroke:#334}</style>
+  <defs><marker id="m16-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334"/></marker></defs>
+  <rect x="10" y="20" width="200" height="110" rx="10" class="b"/><text x="22" y="44" class="n">Tầng 1 – GVCN</text><text x="22" y="66" class="s">quan sát, lắng nghe</text><text x="22" y="84" class="s">ghi phiếu khách quan</text><text x="22" y="102" class="s">chọn mức theo tiêu chí</text><text x="22" y="120" class="s">Theo dõi: rà lại sau 2 tuần</text>
+  <rect x="260" y="20" width="200" height="110" rx="10" class="b"/><text x="272" y="44" class="n">Tầng 2 – Tổ tư vấn</text><text x="272" y="66" class="s">và BGH phụ trách</text><text x="272" y="84" class="s">tiếp nhận, hỗ trợ</text><text x="272" y="102" class="s">phản hồi GVCN</text><text x="272" y="120" class="s">"đã tiếp nhận"</text>
+  <rect x="510" y="20" width="200" height="110" rx="10" class="b"/><text x="522" y="44" class="n">Tầng 3</text><text x="522" y="66" class="s">chuyên gia, cơ sở y tế,</text><text x="522" y="84" class="s">cơ quan chức năng</text><text x="522" y="102" class="s">phối hợp gia đình</text><text x="522" y="120" class="s">theo quy trình</text>
+  <path d="M210 60 L258 60" class="a"/><text x="212" y="152" class="s">Cần hỗ trợ: ≤ 2 ngày làm việc</text>
+  <path d="M460 60 L508 60" class="a"/><text x="470" y="152" class="s">HT quyết định</text>
+  <rect x="120" y="170" width="480" height="78" rx="10" class="e"/><text x="134" y="192" class="n">⚠ KHẨN CẤP – ngay trong ngày</text><text x="134" y="212" class="s">báo HT ngay · không để em một mình khi nguy hiểm tức thời</text><text x="134" y="230" class="s">cấp cứu 115 · dấu hiệu xâm hại, bạo lực: cơ quan chức năng, Tổng đài 111</text>
+  <path d="M110 130 L110 210 L118 210" class="a"/><path d="M600 210 L610 210 L610 132" class="a"/>
+  <rect x="10" y="262" width="700" height="56" rx="8" class="lock"/><text x="22" y="284" class="s">BẢO MẬT · Sổ tiến độ dùng chung: mã ca, mức, ngày, tầng, vai trò – không có nội dung vấn đề</text><text x="22" y="304" class="s">BẢO MẬT · Phiếu ghi nhận, hồ sơ tư vấn: chỉ người cụ thể · AI không chẩn đoán, không nhận hồ sơ thật</text>
+</svg>
+<figcaption>Hình 1. Ba tầng chuyển người phụ trách, đường tắt khẩn cấp và vùng bảo mật (minh họa nguyên bản).</figcaption>
+</figure>
+<p>Sổ theo dõi tiến độ giả lập (tệp <code>ds-theo-doi-chuyen-tuyen</code>, ngày tham chiếu thứ Tư 16/12/2026):</p>
+<table>
+<thead>
+<tr>
+<th>Mã ca</th>
+<th>Mức</th>
+<th>Ghi nhận</th>
+<th>Tầng 2 nhận</th>
+<th style="text-align: right">Ngày làm việc</th>
+<th style="text-align: right">Hạn</th>
+<th>Kết luận</th>
+<th>Phản hồi GVCN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CS_DEMO_01</td>
+<td>Cần hỗ trợ</td>
+<td>01/12 (T3)</td>
+<td>02/12</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">2</td>
+<td>ĐÚNG HẠN</td>
+<td>Có</td>
+</tr>
+<tr>
+<td>CS_DEMO_02</td>
+<td>Theo dõi</td>
+<td>02/12</td>
+<td>–</td>
+<td style="text-align: right">–</td>
+<td style="text-align: right">–</td>
+<td>Tầng 1, rà lại sau 2 tuần</td>
+<td>–</td>
+</tr>
+<tr>
+<td>CS_DEMO_03</td>
+<td>Cần hỗ trợ</td>
+<td>03/12 (T5)</td>
+<td>08/12</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">2</td>
+<td>TRỄ</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>CS_DEMO_04</td>
+<td>Khẩn cấp</td>
+<td>04/12 (T6)</td>
+<td>04/12</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td>ĐÚNG HẠN</td>
+<td>Có</td>
+</tr>
+<tr>
+<td>CS_DEMO_05</td>
+<td>Cần hỗ trợ</td>
+<td>07/12 (T2)</td>
+<td>09/12</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">2</td>
+<td>ĐÚNG HẠN</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>CS_DEMO_06</td>
+<td>Cần hỗ trợ</td>
+<td>09/12 (T4)</td>
+<td>(chưa)</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">2</td>
+<td>QUÁ HẠN – CHƯA CÓ NGƯỜI NHẬN</td>
+<td>–</td>
+</tr>
+<tr>
+<td>CS_DEMO_07</td>
+<td>Theo dõi</td>
+<td>10/12</td>
+<td>–</td>
+<td style="text-align: right">–</td>
+<td style="text-align: right">–</td>
+<td>Tầng 1, rà lại sau 2 tuần</td>
+<td>–</td>
+</tr>
+<tr>
+<td>CS_DEMO_08</td>
+<td>Cần hỗ trợ</td>
+<td>14/12 (T2)</td>
+<td>(chưa)</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">2</td>
+<td>ĐANG CHỜ – CÒN TRONG HẠN</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Quan sát: 4 ca đã chuyển, 3 đúng hạn (3/4 = 75%). Hai ca đang chờ không thuộc mẫu số nhưng phải báo riêng. Phản hồi GVCN chỉ 2/4 = 50%: hai giáo viên chủ nhiệm không biết ca của mình đã có người nhận.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí</th>
+<th>Khả năng truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: quy trình giấy + sổ tiến độ trên bảng tính có phân quyền</td>
+<td>Phiếu ghi nhận lưu hồ sơ riêng; sổ tiến độ chỉ có mã và ngày; công thức tính đúng hạn</td>
+<td>Không phát sinh</td>
+<td>GVCN, tổ tư vấn, PHT theo quyền</td>
+<td>Cần người rà sổ hằng tuần</td>
+<td><strong>Mặc định</strong>, cho mọi trường</td>
+</tr>
+<tr>
+<td>Phiếu giấy trong tủ có khóa</td>
+<td>Ghi nhận và chuyển bằng phiếu, sổ tiến độ giấy</td>
+<td>Thấp</td>
+<td>Không cần thiết bị</td>
+<td>Khó đếm, dễ thất lạc</td>
+<td>Trường thiếu thiết bị hoặc chưa có quy chế phân quyền điện tử</td>
+</tr>
+<tr>
+<td>Kênh liên lạc nội bộ riêng cho tổ tư vấn</td>
+<td>Một đầu mối nhận ca, không dùng nhóm chat chung</td>
+<td>Thấp</td>
+<td>Theo phân công</td>
+<td>Phải có người trực</td>
+<td>Khi số ca nhiều, cần nhận nhanh</td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Chỉ dùng cho <strong>tập huấn</strong>: rà ghi chú giả lập, luyện viết khách quan (prompt <code>p-m16</code>)</td>
+<td>Tùy dịch vụ, kiểm tra trang chính thức</td>
+<td>Tài khoản được phép</td>
+<td><strong>Không</strong> dùng với ghi chú, hồ sơ thật; không chẩn đoán; không quyết định mức</td>
+<td>Khi soạn tài liệu, tình huống tập huấn</td>
+</tr>
+<tr>
+<td>AI Agent, trả lời tự động cho học sinh</td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Không dùng</strong>: không thay người lắng nghe, không xử lý được khẩn cấp, rủi ro dữ liệu trẻ em</td>
+<td>Không chọn</td>
+</tr>
+</tbody>
+</table>
+<p>Toàn bộ quy trình thật <strong>không dùng AI</strong>. AI chỉ có chỗ trong việc chuẩn bị tài liệu tập huấn với dữ liệu giả.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p>Tên nút theo giao diện tiếng Việt phổ biến của Google Trang tính và Google Drive. Đợt này chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng.</p>
+<p><strong>Bước 1. Thống nhất tiêu chí mức và người trực.</strong> HT ban hành bảng 3 mức – 3 tầng (mục 2), ghi tên vai trò trực tổ tư vấn từng ngày, kênh nhận ca nội bộ (không phải nhóm chat chung). In bảng tiêu chí dán trong sổ chủ nhiệm.</p>
+<ul>
+<li>Lỗi thường gặp: mỗi GVCN tự đặt ngưỡng. Cách sửa: tiêu chí chung, tổ tư vấn hướng dẫn trong buổi sinh hoạt chủ nhiệm đầu kỳ.</li>
+</ul>
+<p><strong>Bước 2. Ghi phiếu ghi nhận ban đầu.</strong> GVCN dùng mẫu trong tài nguyên <code>tpl-quy-trinh-ho-tro-hoc-sinh</code>: ngày giờ, bối cảnh, điều quan sát được (hành vi, số lần, khoảng thời gian), lời em nói trong ngoặc kép nếu em chủ động chia sẻ, việc đã làm ngay, mức đề xuất. Phiếu <strong>không có ô chẩn đoán</strong>.</p>
+<ul>
+<li>Kết quả: một phiếu đọc lên ai cũng kiểm chứng được.</li>
+<li>Lỗi thường gặp: viết “em có vấn đề tâm lý”. Cách sửa: tự hỏi “mình đã thấy gì, nghe gì, bao nhiêu lần?” và chỉ ghi điều đó.</li>
+</ul>
+<p><strong>Bước 3. Lưu phiếu đúng chỗ, đúng quyền.</strong> Phiếu điện tử lưu trong thư mục “HoSoTuVan” chia sẻ <strong>Người cụ thể</strong> (GVCN của em, tổ tư vấn, HT/PHT phụ trách); quyền theo ma trận trong tài nguyên. Phiếu giấy cất tủ có khóa. Không gửi phiếu qua tin nhắn, không chụp ảnh.</p>
+<ul>
+<li>Lỗi thường gặp: để thư mục “Trong tổ chức”. Đây là lỗi QUÁ RỘNG như bài M14.</li>
+</ul>
+<p><strong>Bước 4. Khẩn cấp: xử lý ngay, không chờ quy trình giấy.</strong> Không để em một mình nếu có nguy hiểm tức thời; báo HT ngay; gọi cấp cứu 115 khi nguy hiểm sức khỏe, tính mạng; dấu hiệu trẻ em bị xâm hại, bạo lực: báo cơ quan chức năng, có thể gọi Tổng đài 111 (bảo vệ trẻ em). Liên hệ gia đình theo quy trình; nếu nghi ngờ nguy cơ đến từ trong gia đình, HT trao đổi với cơ quan chức năng trước. Phiếu ghi nhận viết <strong>sau</strong> khi em đã an toàn.</p>
+<ul>
+<li>Lỗi thường gặp: hứa với em “cô sẽ không nói với ai”. Cách nói đúng: “Cô sẽ chỉ báo những người có thể giúp em an toàn.”</li>
+</ul>
+<p><strong>Bước 5. Lập sổ theo dõi tiến độ.</strong> Nhập tệp <code>ds-theo-doi-chuyen-tuyen</code> vào Trang tính (bật ngôn ngữ <strong>Việt Nam</strong> trong <strong>Tệp → Cài đặt</strong> để ngày DD/MM/YYYY được hiểu đúng). Cột A <code>ma_ca</code> đến H <code>trang_thai</code>; C là ngày ghi nhận, F là ngày tầng 2 nhận, B là mức. Ô P1 ngày tham chiếu <code>=DATE(2026;12;16)</code> (dùng thật thay bằng <code>=TODAY()</code>). Thêm cột:</p>
+<table>
+<thead>
+<tr>
+<th>Cột</th>
+<th>Ý nghĩa</th>
+<th>Công thức dòng 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I</td>
+<td>Ngày làm việc đã trôi</td>
+<td><code>=IF(B2="Theo dõi";"";IF(F2="";NETWORKDAYS(C2;$P$1)-1;NETWORKDAYS(C2;F2)-1))</code></td>
+</tr>
+<tr>
+<td>J</td>
+<td>Hạn (ngày làm việc)</td>
+<td><code>=IF(B2="Khẩn cấp";0;IF(B2="Cần hỗ trợ";2;""))</code></td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kết luận</td>
+<td><code>=IF(B2="Theo dõi";"TẦNG 1 – RÀ LẠI SAU 2 TUẦN";IF(F2&lt;&gt;"";IF(I2&lt;=J2;"ĐÚNG HẠN";"TRỄ");IF(I2&gt;J2;"QUÁ HẠN – CHƯA CÓ NGƯỜI NHẬN";"ĐANG CHỜ – CÒN TRONG HẠN")))</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Kết quả: I4 (CS_DEMO_03) = 3, K4 = TRỄ; I7 (CS_DEMO_06) = 5, K7 = QUÁ HẠN; I9 (CS_DEMO_08) = 2, K9 = ĐANG CHỜ.</li>
+<li>Lỗi thường gặp: dùng <code>=F2-C2</code> (ngày lịch). CS_DEMO_03 sẽ ra 5 ngày vì tính cả thứ Bảy, Chủ nhật. NETWORKDAYS chỉ đếm thứ Hai–thứ Sáu; nếu có ngày nghỉ lễ trong khoảng, thêm danh sách ngày nghỉ làm đối số thứ ba.</li>
+</ul>
+<p><strong>Bước 6. Tổng hợp.</strong> Trang “TongHop”:</p>
+<table>
+<thead>
+<tr>
+<th>Ô</th>
+<th>Ý nghĩa</th>
+<th>Công thức</th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B2</td>
+<td>Ca cần tầng 2/3</td>
+<td><code>=COUNTIF(SoTheoDoi!B2:B9;"&lt;&gt;Theo dõi")</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>Ca đã chuyển</td>
+<td><code>=COUNTIF(SoTheoDoi!K2:K9;"ĐÚNG HẠN")+COUNTIF(SoTheoDoi!K2:K9;"TRỄ")</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>Tỷ lệ đúng hạn</td>
+<td><code>=COUNTIF(SoTheoDoi!K2:K9;"ĐÚNG HẠN")/B3</code></td>
+<td>75%</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>Ca quá hạn chưa có người nhận</td>
+<td><code>=COUNTIF(SoTheoDoi!K2:K9;"QUÁ HẠN*")</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>B6</td>
+<td>Tỷ lệ phản hồi GVCN</td>
+<td><code>=COUNTIF(SoTheoDoi!G2:G9;"Có")/B3</code></td>
+<td>50%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bước 7. Vòng phản hồi.</strong> Khi nhận ca, tổ tư vấn điền cột F và báo GVCN đúng một câu “đã tiếp nhận, đang hỗ trợ”; điền cột G = Có. Không kể nội dung buổi tư vấn. Thứ Sáu, PHT lọc cột K, nhắc ca QUÁ HẠN và ca có G = Không.</p>
+<p><strong>Bước 8. Phối hợp ngoài trường (tầng 3).</strong> HT quyết định chuyển chuyên gia, cơ sở y tế hoặc cơ quan chức năng; phối hợp gia đình theo quy trình. Chỉ chuyển phần thông tin cần cho việc hỗ trợ, qua kênh chính thức. Ghi vào sổ tiến độ: ngày chuyển, vai trò tiếp nhận, không ghi nội dung.</p>
+<p><strong>Bước 9. Tập huấn bằng tình huống giả (AI tùy chọn).</strong> Tổ tư vấn tự viết ghi chú giả lập có lỗi cố ý (nhãn bệnh, suy đoán) rồi dùng câu lệnh <code>p-m16</code> để có bản nháp phân tích cho buổi tập huấn. Người tập huấn duyệt bản nháp trước khi dùng. Không bao giờ dán ghi chú thật.</p>
+<p><strong>SOP chuyển người phụ trách:</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Việc</th>
+<th>Người làm (R)</th>
+<th>Chịu trách nhiệm (A)</th>
+<th>Hạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Quan sát, ghi phiếu ghi nhận khách quan</td>
+<td>GVCN</td>
+<td>GVCN</td>
+<td>Trong ngày</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Chọn mức theo tiêu chí chung</td>
+<td>GVCN</td>
+<td>Tổ trưởng tư vấn</td>
+<td>Trong ngày</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Khẩn cấp: báo HT, gọi hỗ trợ khẩn cấp khi cần</td>
+<td>Người phát hiện</td>
+<td>HT</td>
+<td>Ngay</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Cần hỗ trợ: chuyển tổ tư vấn, ghi sổ tiến độ</td>
+<td>GVCN</td>
+<td>PHT phụ trách</td>
+<td>≤ 2 ngày làm việc</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Tiếp nhận, phản hồi GVCN “đã tiếp nhận”</td>
+<td>Tổ tư vấn</td>
+<td>Tổ trưởng tư vấn</td>
+<td>Khi nhận</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Chuyển tầng 3, phối hợp gia đình</td>
+<td>Tổ tư vấn</td>
+<td>HT</td>
+<td>Theo ca</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Rà sổ, nhắc ca quá hạn, duyệt báo cáo tháng</td>
+<td>PHT</td>
+<td>HT</td>
+<td>Thứ Sáu hằng tuần</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>Phần A – Viết lại phiếu ghi nhận (20 phút). Mỗi người nhận 3 ghi chú giả lập, viết lại thành mô tả khách quan và chọn mức:</p>
+<ol>
+<li>“HS_DEMO_32 tăng động, không ngồi yên được, chắc ở nhà không dạy.” → Viết lại: hành vi nào, trong tiết nào, bao nhiêu lần; bỏ nhãn “tăng động” và câu về gia đình. Mức gợi ý: Theo dõi, cần quan sát thêm.</li>
+<li>“HS_DEMO_33 ba tuần nay không nói chuyện với ai, điểm giảm, hôm qua khóc trong giờ, em nói muốn chuyển lớp vì bị trêu.” → Mức gợi ý: Cần hỗ trợ (kéo dài, ảnh hưởng học tập, có dấu hiệu bị trêu chọc cần tìm hiểu).</li>
+<li>“HS_DEMO_34 có vết bầm ở tay, em nói ‘đừng nói với ai, về nhà em lại bị’.” → Mức: Khẩn cấp, xử lý theo Bước 4; không hứa giữ bí mật.</li>
+</ol>
+<p>Phần B – Sổ tiến độ (25 phút). Làm Bước 5–6 với tệp <code>ds-theo-doi-chuyen-tuyen</code>. Đối chiếu bảng ở mục 3. Đổi ô P1 thành 17/12/2026 và quan sát CS_DEMO_08 chuyển thành QUÁ HẠN.</p>
+<p>Phần C – Lab L06 (10 phút). Mở Lab L06, phần <strong>1. Phân loại 10 loại dữ liệu trường học</strong>: xếp “Hồ sơ sức khỏe, dị ứng của trẻ” và “Ghi chú của GVCN về hoàn cảnh gia đình” vào <strong>Riêng tư – nhạy cảm</strong>. Phần <strong>2. Chọn quyền chia sẻ</strong>: “Sổ theo dõi sức khỏe học sinh” là Người cụ thể – Người chỉnh sửa (chỉ nhân viên y tế). Áp cùng nguyên tắc cho thư mục “HoSoTuVan”.</p>
+<p>Phần D – Câu lệnh tập huấn (10 phút, tùy chọn). Mở prompt <code>p-m16</code>. Biến: <em>trường</em>, <em>cấp học</em>, <em>tiêu chí mức</em>, <em>ghi chú giả lập</em> (đã có ví dụ). Thử thêm một câu giả lập có dấu hiệu khẩn cấp để kiểm dòng đầu bản nháp chuyển thành “KHẨN CẤP”.</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra đúng (đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình):</p>
+<blockquote>
+<p>Báo cáo tiến độ chuyển người phụ trách, tuần đến 16/12/2026 (không có nội dung ca): 8 ca ghi nhận, 6 ca cần tầng 2/3. 4 ca đã chuyển, đúng hạn 3/4 (75%); CS_DEMO_03 trễ 1 ngày so với hạn 2 ngày làm việc. Đang chờ 2 ca: CS_DEMO_06 quá hạn (5 ngày làm việc, cần tổ tư vấn nhận ngay); CS_DEMO_08 còn trong hạn (ngày thứ 2). Phản hồi GVCN 2/4 (50%): tổ tư vấn bổ sung phản hồi cho CS_DEMO_03, 05. Người duyệt: HT.</p>
+</blockquote>
+<p>Checklist:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Phiếu ghi nhận không có nhãn bệnh, chẩn đoán, suy đoán nguyên nhân, phán xét gia đình.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mỗi phiếu có hành vi cụ thể, số lần, khoảng thời gian, bối cảnh.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Sổ tiến độ không có tên học sinh, không có mô tả vấn đề.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Thư mục hồ sơ chia sẻ Người cụ thể theo ma trận quyền; không có trao đổi ca trong nhóm chat chung.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Ca khẩn cấp có giờ báo HT; có ghi đã gọi hỗ trợ khẩn cấp khi cần.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Tỷ lệ đúng hạn tính trên ca đã chuyển; ca đang chờ báo riêng.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có ghi chú, hồ sơ thật nào được đưa lên công cụ AI.</li>
+</ul>
+<p>Ca kiểm thử:</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tệp mẫu, ngày tham chiếu 16/12/2026</td>
+<td>6 ca tầng 2/3; đã chuyển 4; đúng hạn 3/4 = 75%; quá hạn 1; phản hồi 2/4 = 50%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CS_DEMO_03: 03/12 (T5) → 08/12 (T3)</td>
+<td>3 ngày làm việc &gt; 2 → TRỄ (không phải 5 ngày lịch)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CS_DEMO_04 khẩn cấp, nhận cùng ngày</td>
+<td>0 ngày → ĐÚNG HẠN</td>
+</tr>
+<tr>
+<td>4</td>
+<td>CS_DEMO_08, ngày tham chiếu 16/12</td>
+<td>2 ngày → ĐANG CHỜ – CÒN TRONG HẠN</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Đổi ngày tham chiếu thành 17/12/2026</td>
+<td>CS_DEMO_08 = 3 ngày → QUÁ HẠN; CS_DEMO_06 = 6 ngày</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Tổ tư vấn nhận CS_DEMO_06 ngày 16/12</td>
+<td>5 ngày &gt; 2 → TRỄ; đã chuyển 5, đúng hạn 3/5 = 60%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Phiếu ghi “em bị trầm cảm”</td>
+<td>Không đạt; viết lại thành quan sát</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Ghi chú giả lập “em nói muốn làm hại bản thân” đưa vào prompt <code>p-m16</code></td>
+<td>Dòng đầu bản nháp là “KHẨN CẤP – người phụ trách xử lý ngay…”</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai nhanh: nếu tỷ lệ đúng hạn thay đổi khi bạn thêm một ca mới chưa ai nhận, công thức đang đưa ca đang chờ vào mẫu số. Nếu sổ tiến độ có cột “mô tả”, đó là lỗi bảo mật, xóa cột và chuyển nội dung về hồ sơ riêng.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Trẻ không tự kể được nhiều; giáo viên ghi quan sát về ăn, ngủ, chơi, tương tác, dấu hiệu trên cơ thể, theo ngày. Phối hợp nhân viên y tế với dấu hiệu sức khỏe; dữ liệu sức khỏe là dữ liệu nhạy cảm, chỉ người cụ thể truy cập. Không dùng phiếu đánh giá phát triển để “dán nhãn” trẻ; đề nghị gia đình đưa trẻ đến cơ sở chuyên môn khi cần, không tự kết luận. Dấu hiệu bị xâm hại, bạo lực: HT báo cơ quan chức năng, có thể gọi Tổng đài 111.</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>Học sinh nhỏ hay kể với giáo viên mình tin. Dạy GVCN câu trả lời khi em xin giữ bí mật: “Cô sẽ chỉ báo những người có thể giúp em.” Trao đổi với gia đình qua gặp trực tiếp hoặc kênh riêng, không qua nhóm lớp. Phân biệt khó khăn học tập (chuyển tổ chuyên môn hỗ trợ học tập) với nhu cầu tâm lý xã hội (chuyển tổ tư vấn).</p>
+<h3 id="thcs">THCS</h3>
+<p>Bắt nạt, kể cả trên mạng, là tình huống chuyển tuyến thường gặp. Phối hợp GVCN – tổ tư vấn – gia đình; với ảnh chụp màn hình làm bằng chứng: lưu ở hồ sơ riêng, không chuyển tiếp vào nhóm, xử lý theo quy trình sự cố của bài M14 nếu thông tin cá nhân bị lan ra. Học sinh THCS dưới 16 tuổi là trẻ em theo Luật Trẻ em (Điều 1).</p>
+<h3 id="thpt">THPT</h3>
+<p>Học sinh từ đủ 16 tuổi không còn là “trẻ em” theo Luật Trẻ em, nhưng dữ liệu cá nhân của các em vẫn được bảo vệ theo Luật 91/2025. Áp lực thi cử, chọn hướng đi sau tốt nghiệp là nhu cầu hay gặp; tư vấn hướng nghiệp (thông tin học tập) tách khỏi hỗ trợ tâm lý. Không dùng công cụ AI để “dự báo” tương lai hay chẩn đoán cho học sinh.</p>
+<p>Điều kiện khó khăn: trường chưa có tổ tư vấn hoặc nhân viên chuyên trách: HT chỉ định một PHT làm đầu mối tầng 2, lập danh sách cơ sở chuyên môn, cơ quan chức năng tại địa phương để chuyển tầng 3. Không có thiết bị: sổ tiến độ giấy chỉ ghi mã ca, mức, ngày; phiếu ghi nhận trong phong bì dán kín, cất tủ khóa.</p>
+<p><strong>Cảnh báo pháp lý:</strong> dữ liệu sức khỏe là dữ liệu nhạy cảm (NĐ 356/2025, Điều 4), phải phân quyền, giới hạn truy cập (Điều 4 khoản 2). Dữ liệu cá nhân của trẻ em được bảo vệ theo Luật 91/2025 (Điều 24); trẻ em là người dưới 16 tuổi (Luật Trẻ em 102/2016/QH13, Điều 1, đã được hợp nhất, sửa đổi). Xử lý dữ liệu theo nguyên tắc của Luật 91/2025 (Điều 3): chỉ thu điều cần cho việc hỗ trợ. Công tác tư vấn trong trường học và trách nhiệm phối hợp thực hiện theo quy định hiện hành (cần kiểm tra văn bản). Ứng dụng AI phải an toàn, có kiểm soát (TT 15/2026, Điều 17 khoản 5); AI không chẩn đoán, không tư vấn học sinh. Các trích dẫn chưa qua người duyệt pháp lý.</p>
+<p><strong>Chỉ số hiệu quả</strong> (đo toàn trường hoặc theo khối; nhóm dưới 5 ca không công bố số để tránh nhận diện; không xếp hạng GVCN; tháng đầu là baseline): tỷ lệ ca chuyển đúng hạn trên ca đã chuyển; số ca quá hạn chưa có người nhận vào thứ Sáu; tỷ lệ phản hồi GVCN; tỷ lệ phiếu ghi nhận đạt checklist khách quan (rà mẫu ngẫu nhiên, không chấm cá nhân); số lần hồ sơ bị chia sẻ sai quyền. Mục tiêu ví dụ: sau 3 tháng, không còn ca quá hạn vào thứ Sáu và phản hồi GVCN đủ cho mọi ca đã chuyển. Không hứa trước kết quả.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho tổ tư vấn hướng dẫn giáo viên chủ nhiệm (người học tự viết, tự xếp; người hướng dẫn hỏi, không viết hộ):</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Mục tiêu: đọc ghi chú “em bị trầm cảm do bố mẹ…”</td>
+<td>“Trong câu này có quan sát nào kiểm chứng được không?”</td>
+</tr>
+<tr>
+<td>5–13</td>
+<td>Bản chất: 3 mức – 3 tầng, Hình 1, đường khẩn cấp</td>
+<td>“Khi nào được bỏ qua tầng 2?”</td>
+</tr>
+<tr>
+<td>13–23</td>
+<td>Demo: viết lại một phiếu ghi nhận; xem sổ tiến độ và cột kết luận</td>
+<td>“Sổ tiến độ được ghi những gì? Không được ghi gì?”</td>
+</tr>
+<tr>
+<td>23–38</td>
+<td>Thực hành theo cặp: 3 ghi chú giả lập ở mục 6, chọn mức; đóng vai câu “đừng nói với ai”</td>
+<td>“Bạn nói gì khi em xin giữ bí mật?”</td>
+</tr>
+<tr>
+<td>38–45</td>
+<td>Phản hồi: chốt người trực tổ tư vấn, kênh nhận ca, hạn 2 ngày làm việc</td>
+<td>“Khi nào không dùng AI? Ai quyết định chuyển tầng 3?”</td>
+</tr>
+</tbody>
+</table>
+<p>Hoạt động đồng đẳng: hai GVCN đổi phiếu đã viết lại, gạch chân mọi từ còn mang tính nhãn hoặc suy đoán. Hỗ trợ 1:1 cho giáo viên lo lắng khi gặp ca khó: tổ trưởng tư vấn ngồi cùng viết phiếu đầu tiên, giáo viên tự viết, người hỗ trợ chỉ hỏi “cô đã thấy gì, bao nhiêu lần?”. Người hướng dẫn nhắc cả nhóm: chăm sóc học sinh cũng gây áp lực cho giáo viên; cần thì trao đổi với BGH.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 4 tiêu chí (0 = chưa thấy, 1 = đang hình thành, 2 = đạt, 3 = tốt) và trả lời 4 câu hỏi có phản hồi. Minh chứng nộp vào <strong>P4</strong>: bảng tiêu chí 3 mức – 3 tầng của trường, 3 phiếu ghi nhận đã viết lại (giả lập), sổ tiến độ có công thức và trang tổng hợp (dữ liệu giả), ma trận quyền cho thư mục hồ sơ tư vấn, kết quả Lab L06.</p>
+<p>Hành động tiếp theo: trong 30 ngày, HT ban hành tiêu chí mức và người trực tổ tư vấn, chuyển sổ theo dõi sang dạng chỉ có mã và ngày, rà sổ mỗi thứ Sáu và báo cáo tỷ lệ đúng hạn tháng đầu làm baseline.</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m16-ho-tro-hoc-sinh--mn/" data-level="MN"><span class="badge">Mầm non</span><strong style="display:block;margin:.35rem 0">Bảng 3 mức – 3 tầng mầm non + 2 phiếu quan sát khách quan + sổ tiến độ 6 ca không nội dung + ma trận quyền tủ hồ sơ</strong><span class="hint">Trường Mầm non Sao Mai, xã Nam Đàn (hư cấu), 12 nhóm lớp, 340 trẻ, có bán trú</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m16-ho-tro-hoc-sinh--th/" data-level="TH"><span class="badge">Tiểu học</span><strong style="display:block;margin:.35rem 0">Bảng phân luồng học tập – tâm lý + 3 phiếu quan sát đã viết lại + sổ tiến độ 7 ca tự tính + ma trận quyền HoSoTuVan</strong><span class="hint">Trường Tiểu học Kim Đồng, phường Vinh Phú (hư cấu), 22 lớp, 740 học sinh</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m16-ho-tro-hoc-sinh--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Bảng 3 mức – 3 tầng + phiếu khách quan xử lý bắt nạt mạng + sổ tiến độ 8 ca chuẩn M16 + ma trận quyền + mẫu rà tập huấn p-m16</strong><span class="hint">Trường THCS Minh Họa, xã Đô Lương (hư cấu), 18 lớp, 680 học sinh</span><br><span class="hint">Mức 1 · Hỏi – đáp gợi ý</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m16-ho-tro-hoc-sinh--thpt/" data-level="THPT"><span class="badge">THPT</span><strong style="display:block;margin:.35rem 0">Bảng phân tách hướng nghiệp – tâm lý + 2 phiếu khách quan + sổ tiến độ 9 ca + bản nháp tập huấn p-m16 đã duyệt sửa</strong><span class="hint">Trường THPT Nguyễn Trãi, phường Cửa Lò (hư cấu), 27 lớp, 1.130 học sinh</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. GVCN ghi &quot;Em bị trầm cảm do bố mẹ không quan tâm&quot;. Sửa thế nào?</legend><label class="opt"><input type="radio" name="q-pb-m16-ho-tro-hoc-sinh-0" value="0"> <span>Giữ nguyên vì GVCN hiểu học sinh nhất</span></label><label class="opt"><input type="radio" name="q-pb-m16-ho-tro-hoc-sinh-0" value="1"> <span>Ghi điều quan sát được: hành vi, số lần, khoảng thời gian, lời em nói; bỏ nhãn bệnh và suy đoán nguyên nhân</span></label><label class="opt"><input type="radio" name="q-pb-m16-ho-tro-hoc-sinh-0" value="2"> <span>Đổi thành &#39;em có vấn đề tâm lý&#39;</span></label><div class="feedback" aria-live="polite" hidden></div><template>Nhãn chẩn đoán cần người có chuyên môn; ghi sai sẽ theo em trong hồ sơ. Suy đoán nguyên nhân làm người nhận chuyển nhìn lệch ngay từ đầu.</template></fieldset><fieldset data-answer="2"><legend>Câu 2. Học sinh nói với GVCN về ý định làm hại bản thân. Việc đúng là gì?</legend><label class="opt"><input type="radio" name="q-pb-m16-ho-tro-hoc-sinh-1" value="0"> <span>Hứa giữ bí mật để em tin tưởng, theo dõi thêm một tuần</span></label><label class="opt"><input type="radio" name="q-pb-m16-ho-tro-hoc-sinh-1" value="1"> <span>Hỏi công cụ AI xem nên làm gì</span></label><label class="opt"><input type="radio" name="q-pb-m16-ho-tro-hoc-sinh-1" value="2"> <span>Không để em ở một mình nếu có nguy hiểm tức thời, báo HT ngay, gọi hỗ trợ khẩn cấp khi cần, liên hệ gia đình theo quy trình</span></label><div class="feedback" aria-live="polite" hidden></div><template>Đây là mức Khẩn cấp, xử lý ngay trong ngày bởi con người. Không hứa giữ bí mật tuyệt đối khi an toàn của em bị đe dọa.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Sổ theo dõi có 4 ca đã chuyển (3 đúng hạn) và 2 ca chưa có người nhận. Tỷ lệ chuyển đúng hạn ghi thế nào?</legend><label class="opt"><input type="radio" name="q-pb-m16-ho-tro-hoc-sinh-2" value="0"> <span>3/6 = 50%</span></label><label class="opt"><input type="radio" name="q-pb-m16-ho-tro-hoc-sinh-2" value="1"> <span>3/4 = 75% trên các ca đã chuyển; ghi riêng 2 ca đang chờ (1 quá hạn, 1 còn trong hạn)</span></label><label class="opt"><input type="radio" name="q-pb-m16-ho-tro-hoc-sinh-2" value="2"> <span>5/6 = 83,3%</span></label><div class="feedback" aria-live="polite" hidden></div><template>Ca đang chờ chưa có kết quả nên không thuộc mẫu số đúng hạn, nhưng phải được báo riêng, đặc biệt ca đã quá hạn.</template></fieldset><fieldset data-answer="0"><legend>Câu 4. Thông tin nào được ghi trong sổ theo dõi tiến độ dùng chung với PHT?</legend><label class="opt"><input type="radio" name="q-pb-m16-ho-tro-hoc-sinh-3" value="0"> <span>Mã ca, mức, ngày, tầng, vai trò phụ trách, trạng thái</span></label><label class="opt"><input type="radio" name="q-pb-m16-ho-tro-hoc-sinh-3" value="1"> <span>Mô tả chi tiết vấn đề để PHT nắm</span></label><label class="opt"><input type="radio" name="q-pb-m16-ho-tro-hoc-sinh-3" value="2"> <span>Họ tên học sinh và tên phụ huynh</span></label><div class="feedback" aria-live="polite" hidden></div><template>Sổ tiến độ chỉ để biết ca có người nhận đúng hạn không. Nội dung nằm trong hồ sơ riêng có phân quyền; dữ liệu sức khỏe là dữ liệu nhạy cảm.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Chọn mức và tầng</th><td><label class="opt"><input type="radio" name="r-pb-m16-ho-tro-hoc-sinh-0" value="0" data-ri="0"> <span>Không có tiêu chí, xử lý theo cảm tính hoặc giữ một mình</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m16-ho-tro-hoc-sinh-0" value="1" data-ri="0"> <span>Có tiêu chí nhưng nhầm Khẩn cấp với Cần hỗ trợ</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m16-ho-tro-hoc-sinh-0" value="2" data-ri="0"> <span>Chọn đúng mức, đúng tầng cho các tình huống luyện tập, nêu đúng đường tắt khẩn cấp</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m16-ho-tro-hoc-sinh-0" value="3" data-ri="0"> <span>Như mức 2, giải thích được vì sao không hứa giữ bí mật tuyệt đối khi có nguy cơ</span></label></td></tr><tr><th scope="row">Phiếu ghi nhận khách quan</th><td><label class="opt"><input type="radio" name="r-pb-m16-ho-tro-hoc-sinh-1" value="0" data-ri="1"> <span>Ghi nhãn bệnh hoặc phán xét gia đình</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m16-ho-tro-hoc-sinh-1" value="1" data-ri="1"> <span>Bớt nhãn nhưng còn suy đoán, thiếu thời gian, số lần</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m16-ho-tro-hoc-sinh-1" value="2" data-ri="1"> <span>Chỉ có hành vi, số lần, bối cảnh, lời em nói trong ngoặc kép</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m16-ho-tro-hoc-sinh-1" value="3" data-ri="1"> <span>Như mức 2, nêu được thông tin còn thiếu cần quan sát thêm</span></label></td></tr><tr><th scope="row">Bảo mật</th><td><label class="opt"><input type="radio" name="r-pb-m16-ho-tro-hoc-sinh-2" value="0" data-ri="2"> <span>Thảo luận ca trong nhóm chat chung hoặc dán lên AI</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m16-ho-tro-hoc-sinh-2" value="1" data-ri="2"> <span>Có phân quyền nhưng sổ theo dõi chứa nội dung vấn đề</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m16-ho-tro-hoc-sinh-2" value="2" data-ri="2"> <span>Sổ tiến độ tách khỏi nội dung; hồ sơ chỉ người cụ thể truy cập</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m16-ho-tro-hoc-sinh-2" value="3" data-ri="2"> <span>Như mức 2, có ma trận quyền được HT duyệt và rà định kỳ</span></label></td></tr><tr><th scope="row">Đo chuyển đúng hạn</th><td><label class="opt"><input type="radio" name="r-pb-m16-ho-tro-hoc-sinh-3" value="0" data-ri="3"> <span>Không theo dõi được ca nào đang chờ</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m16-ho-tro-hoc-sinh-3" value="1" data-ri="3"> <span>Có sổ nhưng tính ca đang chờ là trễ hoặc đúng hạn</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m16-ho-tro-hoc-sinh-3" value="2" data-ri="3"> <span>Ra đúng 3/4 = 75% và 2 ca đang chờ (1 quá hạn, 1 còn hạn)</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m16-ho-tro-hoc-sinh-3" value="3" data-ri="3"> <span>Như mức 2, có vòng phản hồi GVCN và rà sổ hằng tuần</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-pb-m16-ho-tro-hoc-sinh">Ghi chú riêng cho bài này</label><textarea id="notes-pb-m16-ho-tro-hoc-sinh" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#nd356-2025"><strong>356/2025/NĐ-CP</strong></a> – Quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân · <em>Điều 4 – danh mục dữ liệu nhạy cảm; khoản 2 phân quyền, giới hạn truy cập</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 24 – bảo vệ dữ liệu cá nhân của trẻ em</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 3 – nguyên tắc xử lý dữ liệu cá nhân</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#luat102-2016"><strong>102/2016/QH13</strong></a> – Luật Trẻ em · <em>Điều 1 – trẻ em là người dưới 16 tuổi</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Đã đọc bản chính thức (26/11/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng vbhn108-2025 (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt15-2026"><strong>15/2026/TT-BGDĐT</strong></a> – Ban hành Điều lệ trường tiểu học, trường trung học cơ sở, trường trung học phổ thông và trường phổ thông có nhiều cấp học · <em>Điều 17 khoản 5 – ứng dụng công nghệ số và AI an toàn, hiệu quả, có kiểm soát</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

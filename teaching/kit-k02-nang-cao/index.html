@@ -1,0 +1,478 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Trẻ 5–6 tuổi so sánh hai nhóm đồ vật thật bằng cách đặt từng cặp lên khay thao tác 2 hàng × 10 ô, rồi nói nhóm nào nhiều hơn, ít hơn, bằng nhau và nhiều hơn mấy. Bài xử lý lỗi quen thuộc &quot;hàng dài hơn là nhiều hơn&quot;. AI chỉ giúp GV nháp thẻ nhiệm vụ; GV đếm lại từng thẻ."><title>So sánh số lượng bằng khay thao tác – &quot;Mỗi bạn thỏ một củ cà rốt&quot; · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><span aria-current="page">So sánh số lượng bằng khay thao tác – &quot;Mỗi bạn thỏ một củ cà rốt&quot;</span></li></ol></nav><article class="lesson" data-lesson-id="kit-k02-nang-cao"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Nâng cao</span><span class="badge muted">30 phút</span><span class="badge muted">K02</span></p><h1>So sánh số lượng bằng khay thao tác – &quot;Mỗi bạn thỏ một củ cà rốt&quot;</h1><p class="lead">Trẻ 5–6 tuổi so sánh hai nhóm đồ vật thật bằng cách đặt từng cặp lên khay thao tác 2 hàng × 10 ô, rồi nói nhóm nào nhiều hơn, ít hơn, bằng nhau và nhiều hơn mấy. Bài xử lý lỗi quen thuộc &quot;hàng dài hơn là nhiều hơn&quot;. AI chỉ giúp GV nháp thẻ nhiệm vụ; GV đếm lại từng thẻ.</p><dl class="kv"><dt>Dành cho</dt><dd>Giáo viên, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b7/">Buổi 7: Trường học thông minh và lãnh đạo chuyên môn</a></dd><dt>Cần có trước</dt><dd>Trẻ đã đếm được các nhóm đồ vật trong phạm vi GV dự kiến (GV đối chiếu chương trình); Có đồ chơi nhỏ trong lớp (con giống, khối gỗ, quả thông) và bìa cứng A3</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Chuẩn bị 8 khay thao tác 2 hàng × 10 ô, đồ vật thật cỡ từ 3 cm trở lên và 6 thẻ nhiệm vụ in có đáp án cho GV</li><li>Tổ chức hoạt động 30 phút trong đó mỗi nhóm trẻ giải ít nhất 3 thẻ nhiệm vụ bằng ghép đôi trên khay, nói được nhiều hơn, ít hơn, bằng nhau và chênh lệch</li><li>Ghi phiếu quan sát cách trẻ so sánh (đoán bằng mắt, đếm, ghép đôi) bằng mã trẻ, không chấm điểm và không xếp nhóm năng lực</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-k02-nc">p-k02-nc</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Lớp mẫu giáo lớn A2 của <strong>Trường Mầm non Minh Họa</strong> (trường giả lập) có 24 trẻ, mã TRE_DEMO_01 đến TRE_DEMO_24 (dữ liệu giả lập). Trong giờ làm quen với toán, GV D xếp 7 con giống thỏ đứng sát nhau và 5 củ cà rốt đồ chơi đặt cách xa nhau trên thảm, rồi hỏi “bên nào nhiều hơn?”. Khoảng hai phần ba lớp chỉ vào hàng cà rốt “vì dài hơn”.</p>
+<p>GV D sửa bằng cách đếm to cùng cả lớp “1, 2, 3… 7; 1, 2… 5”, rồi nói “7 nhiều hơn 5”. Trẻ nhắc lại được. Nhưng ở trò chơi tiếp theo, khi GV dàn 6 cái cốc ra thưa hơn 8 cái thìa, nhiều trẻ lại chọn cốc.</p>
+<p>Hệ quả:</p>
+<ul>
+<li>Trẻ thuộc câu “7 nhiều hơn 5” nhưng vẫn đánh giá số lượng bằng mắt.</li>
+<li>Trẻ chưa có cách tự kiểm tra, nên phải chờ cô nói đúng hay sai.</li>
+<li>Trẻ chưa nói được “nhiều hơn mấy”, một ý quan trọng trước khi làm quen phép thêm, bớt.</li>
+</ul>
+<p>Bài này đưa vào một công cụ đơn giản: <strong>khay thao tác</strong> có ô đều nhau, mỗi ô một đồ vật, hai hàng đối diện để ghép đôi.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p>So sánh số lượng hai nhóm có hai cách: đếm từng nhóm rồi so hai số, hoặc <strong>ghép đôi</strong> từng vật của nhóm này với một vật của nhóm kia. Ghép đôi là cách nhìn thấy được: nhóm nào còn vật chưa có đôi thì nhóm đó nhiều hơn; số vật chưa có đôi là số chênh lệch.</p>
+<p>Khay thao tác làm cho ghép đôi trở nên rõ ràng. Ô đều nhau nên độ dài hàng chỉ phụ thuộc số đồ vật, không phụ thuộc cách đặt thưa hay sát.</p>
+<p>Ẩn dụ: giờ ăn, mỗi bạn một chiếc ghế. Còn bạn đứng thì thiếu ghế; còn ghế trống thì thừa ghế. Không cần đếm cả lớp vẫn biết.</p>
+<p>Ví dụ đúng: TRE_DEMO_04 đặt 6 thỏ hàng trên, 4 cà rốt hàng dưới, chỉ vào 2 ô trống: “hai bạn thỏ không có cà rốt, thỏ nhiều hơn hai”. Phản ví dụ: trẻ đặt cà rốt vào ô cách quãng (ô 1, 3, 5, 7) để “bằng hàng thỏ”, rồi nói bằng nhau.</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa trong bài</th>
+<th>Dễ nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ghép đôi (tương ứng 1–1)</td>
+<td>Mỗi vật nhóm này đặt cạnh đúng một vật nhóm kia</td>
+<td>Đặt hai hàng dài bằng nhau</td>
+</tr>
+<tr>
+<td>Nhiều hơn / ít hơn</td>
+<td>Nhóm còn vật chưa có đôi / nhóm thiếu đôi</td>
+<td>Hàng dài hơn / ngắn hơn</td>
+</tr>
+<tr>
+<td>Bằng nhau</td>
+<td>Mọi vật đều có đôi, không ô trống</td>
+<td>Hai hàng trông giống nhau</td>
+</tr>
+<tr>
+<td>Chênh lệch (“nhiều hơn mấy”)</td>
+<td>Số vật chưa có đôi</td>
+<td>Tổng số vật</td>
+</tr>
+<tr>
+<td>Khay thao tác</td>
+<td>Bìa kẻ 2 hàng × 10 ô đều nhau</td>
+<td>Bảng con để viết số</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Khung 4C:</strong></p>
+<ul>
+<li><strong>Context:</strong> “Nhà bạn thỏ có khách. Mẹ thỏ muốn mỗi bạn thỏ được một củ cà rốt.”</li>
+<li><strong>Challenge:</strong> “Cà rốt có đủ cho mỗi bạn không? Làm sao biết chắc mà không đoán?”</li>
+<li><strong>Concept:</strong> đặt mỗi bạn thỏ một ô, mỗi củ cà rốt vào ô ngay dưới; ô trống cho biết nhóm nào thiếu và thiếu mấy.</li>
+<li><strong>Conclusion:</strong> trẻ nói kết quả bằng câu đủ: “thỏ nhiều hơn cà rốt 2, cà rốt ít hơn thỏ 2”, và làm cho bằng nhau bằng hai cách (thêm 2 cà rốt hoặc bớt 2 thỏ).</li>
+</ul>
+<p><strong>Yêu cầu cần đạt</strong> (diễn đạt của nhóm biên soạn): trẻ so sánh được số lượng hai nhóm đối tượng bằng các cách khác nhau (ghép đôi, đếm), nói được nhiều hơn, ít hơn, bằng nhau và nhiều hơn/ít hơn bao nhiêu; tạo được hai nhóm bằng nhau bằng thêm hoặc bớt. Phạm vi số lượng trong bài là đến 10; GV đối chiếu phạm vi và cách diễn đạt với kết quả mong đợi của trẻ 5–6 tuổi, lĩnh vực phát triển nhận thức, trong Chương trình Giáo dục mầm non hiện hành (cần rà bản hợp nhất). Không tự gán mã.</p>
+<h3 id="dành-cho-cbql-không-chuyên-môn-lĩnh-vực-này">Dành cho CBQL không chuyên môn lĩnh vực này</h3>
+<p>Bản chất: trẻ mẫu giáo không học “phép trừ”. Trẻ học <strong>cách kiểm tra số lượng bằng tay</strong>, để không bị đánh lừa bởi hình dạng hàng. Khay là “thước đo” của trẻ.</p>
+<p>Dấu hiệu GV tổ chức đúng: mỗi nhóm trẻ có khay và đồ vật thật; trẻ tự đặt đồ vật, tự chỉ ô trống; GV hỏi “làm sao con biết?” nhiều hơn là nói kết quả; có bước GV dàn thưa đồ vật để trẻ tự kiểm tra lại. Dấu hiệu sai: cả lớp đếm đồng thanh rồi nhắc câu trả lời; trẻ làm phiếu tô màu thay cho thao tác vật thật; có bảng thi đua “nhóm nhanh nhất”; GV gọi trẻ “chậm hiểu” trước lớp.</p>
+<p>Ba câu hỏi để trao đổi với GV:</p>
+<ol>
+<li>“Có bao nhiêu trẻ lúc đầu đoán bằng mắt? Sau giờ, những trẻ đó đã kiểm tra bằng cách nào?”</li>
+<li>“Khi trẻ nói thìa nhiều hơn vì dàn thưa, cô đã làm gì tiếp?”</li>
+<li>“Thẻ nhiệm vụ có phần nào AI nháp không? Cô đã kiểm số lượng trên thẻ thế nào?”</li>
+</ol>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát Hình 1: (1) ở phần A, vì sao nhiều trẻ chọn hàng cà rốt? (2) ở phần B, ô trống ở hàng nào, bao nhiêu ô? (3) muốn hai nhóm bằng nhau, có mấy cách?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 290" role="img" aria-labelledby="k02nc-fig1-t k02nc-fig1-d" xmlns="http://www.w3.org/2000/svg">
+<title id="k02nc-fig1-t">Cùng 7 thỏ và 5 cà rốt: đặt tự do và đặt trên khay thao tác</title>
+<desc id="k02nc-fig1-d">Phần A bên trái: 7 bạn thỏ đứng sát nhau thành hàng ngắn, 5 củ cà rốt dàn thưa thành hàng dài hơn, chú thích trẻ hay nói hàng cà rốt nhiều hơn vì dài hơn. Phần B bên phải: khay 2 hàng 10 ô đều nhau. Hàng trên 7 thỏ ở ô 1 đến 7, hàng dưới 5 cà rốt ở ô 1 đến 5, có vạch nối 5 cặp. Ô 6 và 7 hàng dưới để trống, viền nét đứt. Chú thích: 5 cặp, thừa 2 thỏ, thỏ nhiều hơn cà rốt 2; thêm 2 cà rốt thì bằng nhau 7 bằng 7.</desc>
+<style>.k02nct{font:700 14px system-ui,sans-serif;fill:#10233f}.k02ncs{font:12px system-ui,sans-serif;fill:#334}.k02nck{fill:#fff;stroke:#1f3a5f;stroke-width:1.5}</style>
+<defs><g id="k02nc-th" stroke="#333" stroke-width="1.5" fill="#f4f4f4"><ellipse cx="-4" cy="-13" rx="3" ry="8"/><ellipse cx="4" cy="-13" rx="3" ry="8"/><circle r="9"/></g><g id="k02nc-cr"><path d="M-3 -10 L-6 -17 M0 -10 L0 -18 M3 -10 L6 -17" stroke="#2f7d32" stroke-width="2"/><path d="M-7 -10 L7 -10 L0 13 Z" fill="#f08a24" stroke="#7a3d00" stroke-width="1.5"/></g></defs>
+<text x="10" y="22" class="k02nct">A. Đặt tự do trên thảm</text>
+<use href="#k02nc-th" x="34" y="70"/><use href="#k02nc-th" x="60" y="70"/><use href="#k02nc-th" x="86" y="70"/><use href="#k02nc-th" x="112" y="70"/><use href="#k02nc-th" x="138" y="70"/><use href="#k02nc-th" x="164" y="70"/><use href="#k02nc-th" x="190" y="70"/>
+<text x="10" y="100" class="k02ncs">7 bạn thỏ đứng sát nhau</text>
+<use href="#k02nc-cr" x="34" y="140"/><use href="#k02nc-cr" x="104" y="140"/><use href="#k02nc-cr" x="174" y="140"/><use href="#k02nc-cr" x="244" y="140"/><use href="#k02nc-cr" x="314" y="140"/>
+<text x="10" y="174" class="k02ncs">5 củ cà rốt dàn thưa</text>
+<text x="10" y="204" class="k02ncs">Trẻ hay nói: "cà rốt nhiều hơn vì hàng dài hơn".</text>
+<line x1="356" y1="30" x2="356" y2="240" stroke="#8a8f98" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="372" y="22" class="k02nct">B. Trên khay thao tác 2 × 10 ô</text>
+<rect x="372" y="36" width="328" height="124" rx="8" fill="#f6f8fb" stroke="#1f3a5f" stroke-width="2"/>
+<g class="k02nck"><rect x="376" y="40" width="32" height="56"/><rect x="408" y="40" width="32" height="56"/><rect x="440" y="40" width="32" height="56"/><rect x="472" y="40" width="32" height="56"/><rect x="504" y="40" width="32" height="56"/><rect x="536" y="40" width="32" height="56"/><rect x="568" y="40" width="32" height="56"/><rect x="600" y="40" width="32" height="56"/><rect x="632" y="40" width="32" height="56"/><rect x="664" y="40" width="32" height="56"/><rect x="376" y="100" width="32" height="56"/><rect x="408" y="100" width="32" height="56"/><rect x="440" y="100" width="32" height="56"/><rect x="472" y="100" width="32" height="56"/><rect x="504" y="100" width="32" height="56"/><rect x="600" y="100" width="32" height="56"/><rect x="632" y="100" width="32" height="56"/><rect x="664" y="100" width="32" height="56"/></g>
+<rect x="536" y="100" width="32" height="56" fill="#fdecea" stroke="#a33" stroke-width="2" stroke-dasharray="4 3"/><rect x="568" y="100" width="32" height="56" fill="#fdecea" stroke="#a33" stroke-width="2" stroke-dasharray="4 3"/>
+<use href="#k02nc-th" x="392" y="74"/><use href="#k02nc-th" x="424" y="74"/><use href="#k02nc-th" x="456" y="74"/><use href="#k02nc-th" x="488" y="74"/><use href="#k02nc-th" x="520" y="74"/><use href="#k02nc-th" x="552" y="74"/><use href="#k02nc-th" x="584" y="74"/>
+<use href="#k02nc-cr" x="392" y="130"/><use href="#k02nc-cr" x="424" y="130"/><use href="#k02nc-cr" x="456" y="130"/><use href="#k02nc-cr" x="488" y="130"/><use href="#k02nc-cr" x="520" y="130"/>
+<path d="M392 88 V108 M424 88 V108 M456 88 V108 M488 88 V108 M520 88 V108" stroke="#0f766e" stroke-width="2"/>
+<text x="552" y="140" text-anchor="middle" class="k02ncs">?</text><text x="584" y="140" text-anchor="middle" class="k02ncs">?</text>
+<text x="372" y="182" class="k02ncs">5 cặp ghép đôi (vạch nối), 2 ô trống nét đứt ở hàng cà rốt.</text>
+<text x="372" y="202" class="k02ncs">Thỏ nhiều hơn cà rốt 2. Cà rốt ít hơn thỏ 2.</text>
+<text x="372" y="222" class="k02ncs">Thêm 2 cà rốt → 7 = 7. Hoặc bớt 2 thỏ → 5 = 5.</text>
+<text x="10" y="268" class="k02ncs">Thỏ (tròn có tai) và cà rốt (tam giác có lá) khác hình dạng; ô trống có viền nét đứt, không cần dựa vào màu.</text>
+</svg>
+<figcaption>Hình 1. Cùng hai nhóm đồ vật, đặt tự do và đặt trên khay thao tác (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<p>Đáp án: (1) hàng cà rốt dàn thưa nên dài hơn, trẻ dùng độ dài để đoán; (2) 2 ô trống ở hàng cà rốt, ô số 6 và 7; (3) hai cách: thêm 2 cà rốt hoặc bớt 2 thỏ.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>GV làm gì</th>
+<th>Chi phí</th>
+<th>Truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: khay bìa kẻ tay + đồ chơi có sẵn</td>
+<td>Kẻ 2 × 10 ô trên bìa A3, viết thẻ nhiệm vụ bằng tay</td>
+<td>Bìa, bút, băng dính trong</td>
+<td>Mọi lớp</td>
+<td>Kẻ 8 khay mất khoảng 40 phút</td>
+<td><strong>Mặc định</strong></td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Nháp bộ thẻ nhiệm vụ theo mức, câu hỏi gợi mở, câu trả lời mẫu của trẻ</td>
+<td>Tùy dịch vụ, kiểm tra trang chính thức</td>
+<td>Máy tính, mạng</td>
+<td>Có thể đếm sai, tính sai chênh lệch; phải kiểm từng thẻ</td>
+<td>Khi cần nhiều thẻ phân hóa</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Tạo tệp in khay và thẻ hàng loạt cho cả khối</td>
+<td>Môi trường được trường cho phép</td>
+<td>Hạn chế</td>
+<td>Kích thước ô có thể lệch khi in nếu không đo lại</td>
+<td>Khi cả khối dùng chung bộ khay</td>
+</tr>
+<tr>
+<td>Đồ dùng sẵn của trường</td>
+<td>Khay chia ô bán sẵn, bảng gắn đồ vật</td>
+<td>Theo trang bị</td>
+<td>Tùy trường</td>
+<td>Ô không đều hoặc quá nhỏ với đồ vật</td>
+<td>Khi ô đủ rộng, đều nhau</td>
+</tr>
+</tbody>
+</table>
+<p>Không dùng ứng dụng đếm trên máy tính bảng cho trẻ: mục tiêu là thao tác bằng tay với vật thật.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Chuẩn bị đồ dùng (24 trẻ, 8 nhóm × 3 trẻ):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Đồ dùng</th>
+<th>Số lượng</th>
+<th>An toàn, lưu ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Khay thao tác: bìa cứng A3 (42 × 29,7 cm) kẻ 2 hàng × 10 ô, mỗi ô 4 × 6 cm, dán băng dính trong</td>
+<td>8 khay + 1 khay to cho GV</td>
+<td>Mép bìa bo góc</td>
+</tr>
+<tr>
+<td>Đồ vật theo cặp: con giống thỏ – cà rốt đồ chơi, cốc – thìa nhựa nhỏ, khối vuông – khối trụ, hoa giấy – lọ nhựa nhỏ, quả thông – vỏ ốc to</td>
+<td>Mỗi loại tối đa 10 cái/nhóm, đựng túi vải riêng</td>
+<td>Chỉ dùng vật từ 3 cm trở lên, không cạnh sắc; GV quan sát suốt giờ</td>
+</tr>
+<tr>
+<td>Thẻ nhiệm vụ khổ A6 (bảng dưới)</td>
+<td>6 thẻ × 8 nhóm = 48 thẻ</td>
+<td>In 4 thẻ/tờ A4, ép plastic</td>
+</tr>
+<tr>
+<td>Thẻ câu nói khổ A5 cho GV giơ: “nhiều hơn”, “ít hơn”, “bằng nhau” kèm hình (ô trống trên, ô trống dưới, không ô trống)</td>
+<td>3</td>
+<td>Có hình, không chỉ có chữ</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Thẻ nhiệm vụ (mỗi thẻ in hình hai loại đồ vật và số chấm tròn; số chữ nhỏ ở góc dành cho GV):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Thẻ</th>
+<th>Nhóm 1</th>
+<th>Nhóm 2</th>
+<th>Đáp án cho GV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>6 thỏ</td>
+<td>4 cà rốt</td>
+<td>Thỏ nhiều hơn 2; cà rốt ít hơn 2</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>5 cốc</td>
+<td>5 thìa</td>
+<td>Bằng nhau</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>4 hoa</td>
+<td>7 lọ</td>
+<td>Hoa ít hơn 3; lọ nhiều hơn 3</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>8 khối vuông</td>
+<td>6 khối trụ</td>
+<td>Khối vuông nhiều hơn 2</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>9 quả thông</td>
+<td>9 vỏ ốc</td>
+<td>Bằng nhau</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>7 thỏ</td>
+<td>10 cà rốt</td>
+<td>Thỏ ít hơn 3; cà rốt nhiều hơn 3</td>
+</tr>
+</tbody>
+</table>
+<p>T1, T2 dễ hơn; T3, T4 vừa; T5, T6 có số lượng lớn hơn, dành cho nhóm muốn thử thách.</p>
+<p><strong>Bước 1. Kẻ khay.</strong> Kẻ ô bằng thước, đo lại từng ô 4 × 6 cm. Đánh số nhỏ 1–10 ở mép trên cho GV.</p>
+<ul>
+<li>Lỗi thường gặp: ô cuối hẹp hơn vì hết bìa. Cách sửa: kẻ từ giữa ra hai bên hoặc giảm còn ô 3,8 cm, miễn đều nhau.</li>
+</ul>
+<p><strong>Bước 2. (Tùy chọn) Nháp thẻ nhiệm vụ bằng AI.</strong> Dùng câu lệnh <code>p-k02-nc</code>, điền độ tuổi, phạm vi số lượng, đồ vật có sẵn. Nhận bản nháp bảng thẻ và câu hỏi.</p>
+<ul>
+<li>Lỗi thường gặp: AI tính sai chênh lệch hoặc vượt phạm vi 10. Cách sửa: GV tự đếm và tính lại từng dòng, sửa trước khi in.</li>
+</ul>
+<p><strong>Bước 3. In, ép thẻ; chia túi đồ vật.</strong> Mỗi túi ghi số thẻ phù hợp, đếm đủ số lượng tối đa cần dùng.</p>
+<p><strong>Bước 4. Thử khay.</strong> GV tự giải T3 và T6 trên khay, kiểm tra đồ vật nằm vừa ô.</p>
+<p><strong>Bước 5. Tổ chức (30 phút):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>GV</th>
+<th>Trẻ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–4</td>
+<td>Kể Context; xếp 7 thỏ sát nhau, 5 cà rốt dàn thưa trên thảm; hỏi “bên nào nhiều hơn?”</td>
+<td>Dự đoán, giơ tay chọn bên</td>
+</tr>
+<tr>
+<td>4–9</td>
+<td>Nêu Challenge “làm sao biết chắc?”; nghe ý trẻ; đặt khay to, mời 2 trẻ đặt mỗi thỏ một ô, mỗi cà rốt ô dưới</td>
+<td>Quan sát, chỉ ô trống, nói “thiếu 2 cà rốt”</td>
+</tr>
+<tr>
+<td>9–20</td>
+<td>Phát khay, thẻ T1–T2 rồi T3–T4; đi từng nhóm hỏi “làm sao con biết?”, “nhiều hơn mấy?” (Concept)</td>
+<td>Nhóm 3 trẻ: một trẻ đặt nhóm 1, một trẻ đặt nhóm 2, một trẻ kiểm ô trống; đổi vai mỗi thẻ</td>
+</tr>
+<tr>
+<td>20–25</td>
+<td>Ở thẻ T2 (hoặc T5): lấy đồ vật một hàng ra, dàn thưa trên bàn, hỏi lại “bây giờ thế nào?”</td>
+<td>Tranh luận, đặt lại lên khay để kiểm tra</td>
+</tr>
+<tr>
+<td>25–30</td>
+<td>Giơ 3 thẻ câu nói; mời nhóm nói kết quả và làm cho bằng nhau bằng hai cách (Conclusion)</td>
+<td>Nói câu đủ, thêm hoặc bớt đồ vật, cất đồ vào túi</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bước 6. Ghi phiếu quan sát</strong> 5–6 trẻ theo mục 10.</p>
+<p><strong>Storyboard video 5 khung (cho tập huấn GV; chỉ quay tay người lớn và đồ vật):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Khung</th>
+<th>Hình ảnh</th>
+<th>Phụ đề</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>7 thỏ sát nhau, 5 cà rốt dàn thưa trên thảm</td>
+<td>“Trẻ hay chọn hàng dài hơn. Đây là điều bài cần xử lý.”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tay đặt từng thỏ vào ô hàng trên</td>
+<td>“Mỗi ô một đồ vật. Ô đều nhau.”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tay đặt cà rốt vào ô ngay dưới, vạch nối từng cặp</td>
+<td>“Ghép đôi: mỗi bạn thỏ một củ cà rốt.”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Cận cảnh 2 ô trống</td>
+<td>“Ô trống cho biết bên nào thiếu và thiếu mấy.”</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Tay dàn thưa thìa rồi đặt lại vào khay</td>
+<td>“Dàn thưa không thay đổi số lượng. Để trẻ tự kiểm tra.”</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>GV tự làm trong khoảng 50 phút:</p>
+<ol>
+<li>Kẻ một khay theo Bước 1, đo lại ô.</li>
+<li>Điền câu lệnh <code>p-k02-nc</code> với các biến <em>độ tuổi</em>, <em>phạm vi số lượng</em>, <em>đồ vật có sẵn</em>, <em>số nhóm</em>. Không nhập thông tin trẻ.</li>
+<li>Với từng dòng thẻ AI nháp: đếm lại hai nhóm, tính chênh lệch bằng cách đặt đồ vật thật lên khay. Ghi ✓ hoặc sửa.</li>
+<li>Kiểm tra số lượng không vượt 10 và có ít nhất 2 thẻ “bằng nhau”.</li>
+<li>Đóng vai với đồng nghiệp: đồng nghiệp làm “trẻ” đặt cà rốt cách quãng ô để “bằng hàng”; GV tập hỏi “mỗi bạn thỏ đã có cà rốt ngay dưới chưa?”.</li>
+<li>In, ép thẻ; viết kế hoạch 30 phút cho lớp mình.</li>
+</ol>
+<p>Phương án ngoại tuyến: khay kẻ tay, thẻ vẽ tay bằng chấm tròn; không cần máy tính, máy in.</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra đúng: 9 khay ô đều; 48 thẻ nhiệm vụ đã đếm lại, khớp bảng đáp án; túi đồ vật đủ số; kế hoạch 30 phút; phiếu quan sát in sẵn.</p>
+<p>Checklist:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Ô trên khay đều nhau, đồ vật nằm vừa ô.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mọi thẻ nhiệm vụ đã được GV đếm lại; chênh lệch đúng.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Số lượng không vượt phạm vi dự kiến của lớp.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đồ vật từ 3 cm trở lên, không cạnh sắc.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Có bước dàn thưa để trẻ tự kiểm tra.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có phiếu tô màu hay màn hình thay cho thao tác vật thật.</li>
+</ul>
+<p>Ca kiểm thử (đầu vào → kết quả đúng):</p>
+<table>
+<thead>
+<tr>
+<th>Đầu vào trên khay</th>
+<th>Kết quả đúng trẻ cần thấy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 thỏ – 4 cà rốt</td>
+<td>2 ô trống hàng cà rốt; thỏ nhiều hơn 2</td>
+</tr>
+<tr>
+<td>5 cốc – 5 thìa</td>
+<td>Không ô trống; bằng nhau</td>
+</tr>
+<tr>
+<td>4 hoa – 7 lọ</td>
+<td>3 ô trống hàng hoa; hoa ít hơn 3</td>
+</tr>
+<tr>
+<td>5 thìa dàn thưa ngoài khay, 5 cốc trên khay</td>
+<td>Đặt lại vào khay vẫn không ô trống; vẫn bằng nhau</td>
+</tr>
+<tr>
+<td>Trẻ đặt 4 cà rốt vào ô 1, 3, 5, 7 dưới 7 thỏ</td>
+<td>GV hỏi “thỏ ô số 2 có cà rốt chưa?”; dồn lại ô 1–4, thấy 3 ô trống</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai trong khâu chuẩn bị: đặt đồ vật thật lên khay theo từng thẻ; nếu số ô trống khác đáp án trên bảng, thẻ đã sai.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<ul>
+<li><strong>Góc chơi:</strong> để khay và túi đồ vật ở góc học tập; trẻ tự lấy thẻ, tự kiểm tra với bạn.</li>
+<li><strong>Giờ ăn, giờ ngủ:</strong> hỏi trẻ trực nhật “bát và thìa đủ chưa?”, trẻ đặt mỗi bát một thìa – ghép đôi trong đời sống.</li>
+<li><strong>Trẻ cần hỗ trợ:</strong> bắt đầu với 3–4 đồ vật mỗi nhóm, chênh lệch 1.</li>
+<li><strong>Trẻ muốn thử thách:</strong> cho một nhóm sẵn trên khay, trẻ phải lấy thêm đồ vật để “nhiều hơn 2” hoặc “ít hơn 1”.</li>
+<li><strong>Thiếu đồ chơi:</strong> dùng nắp chai to đã rửa (từ 3 cm), lá cây, hột hạt to; hoặc thẻ hình tròn cắt từ bìa.</li>
+<li><strong>Không có bìa A3:</strong> dán hai tờ A4 cạnh nhau, hoặc kẻ ô bằng băng dính giấy trên mặt bàn.</li>
+</ul>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>TTCM hướng dẫn tổ trong 40 phút. GV tự kẻ, tự đặt, tự hỏi; TTCM không giải hộ.</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>TTCM xếp thỏ sát, cà rốt thưa, hỏi cả tổ “trẻ lớp A2 chọn bên nào?”</td>
+<td>“Vì sao trẻ chọn sai dù đếm được?”</td>
+</tr>
+<tr>
+<td>5–12</td>
+<td>Đọc Hình 1, trả lời 3 câu quan sát</td>
+<td>“Ô trống nói lên điều gì?”</td>
+</tr>
+<tr>
+<td>12–22</td>
+<td>Mỗi GV kẻ nhanh nửa khay (1 hàng 10 ô) trên giấy A4, tự giải T3 và T6</td>
+<td>“Chênh lệch là mấy? Thấy ở đâu?”</td>
+</tr>
+<tr>
+<td>22–32</td>
+<td>TTCM đưa một bảng thẻ AI nháp có 2 dòng sai cố ý; GV tìm và sửa</td>
+<td>“Các cô kiểm tra bằng cách nào? Ai chịu trách nhiệm thẻ in?”</td>
+</tr>
+<tr>
+<td>32–40</td>
+<td>Đóng vai cặp: một người làm trẻ “đặt cách quãng”, một người hỏi; chốt lịch dự giờ</td>
+<td>“Câu hỏi nào giúp trẻ tự sửa mà cô không nói đáp án?”</td>
+</tr>
+</tbody>
+</table>
+<p>Bản 15 phút: phút 0–5, rồi 10 phút sửa bảng thẻ AI nháp có lỗi.</p>
+<p>Hoạt động đồng đẳng: dự giờ chéo, người dự đếm số lần GV hỏi “làm sao con biết?” và số lần GV tự nói đáp án.</p>
+<p>Hỗ trợ 1:1: GV chưa tự tin về phần ghép đôi được TTCM cùng giải 6 thẻ trên khay trước buổi dạy; buổi dạy đầu TTCM đứng ở một nhóm, chỉ hỏi trẻ, không can thiệp GV.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p><strong>Phiếu quan sát GV (bản in A4, dữ liệu giả lập)</strong> – không chấm điểm, không chia trẻ thành nhóm “giỏi/kém”:</p>
+<table>
+<thead>
+<tr>
+<th>Mã trẻ</th>
+<th>Cách so sánh lúc đầu</th>
+<th>Cách so sánh sau khi có khay</th>
+<th>Câu trẻ nói</th>
+<th>Khi đồ vật dàn thưa</th>
+<th>Gợi ý buổi sau</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TRE_DEMO_04</td>
+<td>Đếm</td>
+<td>Ghép đôi, chỉ ô trống</td>
+<td>“Thỏ nhiều hơn hai”</td>
+<td>Nói ngay “vẫn bằng”</td>
+<td>Thử thẻ “lấy thêm để nhiều hơn 2”</td>
+</tr>
+<tr>
+<td>TRE_DEMO_09</td>
+<td>Nhìn độ dài</td>
+<td>Ghép đôi khi bạn gợi ý</td>
+<td>“Bên này thiếu”</td>
+<td>Nói “thìa nhiều hơn”, đặt lại khay rồi đổi ý</td>
+<td>Lặp lại bước dàn thưa với T5</td>
+</tr>
+<tr>
+<td>TRE_DEMO_17</td>
+<td>Nhìn độ dài</td>
+<td>Đặt cách quãng ô, sau đó dồn lại</td>
+<td>“Bằng… à không, thiếu ba”</td>
+<td>—</td>
+<td>Bắt đầu với 4 đồ vật</td>
+</tr>
+<tr>
+<td>…</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Chỉ ghi cách làm và lời nói. Không ghi “chưa có khái niệm số”, “chậm”.</p>
+<p>GV tự đánh giá theo rubric 3 tiêu chí (0 = chưa thấy, 1 = đang hình thành, 2 = đạt, 3 = tốt) và trả lời 3 câu hỏi có giải thích. TTCM dùng rubric khi dự giờ để trao đổi, không xếp loại GV.</p>
+<p>Minh chứng nộp vào <strong>P7</strong>: ảnh một khay đang giải thẻ T3 (không có trẻ), bảng thẻ nhiệm vụ đã kiểm (ghi rõ dòng đã sửa nếu dùng AI), một phiếu quan sát mã giả. Câu lệnh <code>p-k02-nc</code> đã chỉnh vào <strong>P5</strong>.</p>
+<p>Hành động tiếp theo: dùng khay 3 lần trong 2 tuần; ghi số trẻ (theo mã) chuyển từ “nhìn độ dài” sang “ghép đôi” trên phiếu; sau đó thử bước “làm cho nhiều hơn 1, ít hơn 1”.</p>
+<section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="0"><legend>Câu 1. Trên khay, hàng trên có 7 bạn thỏ, hàng dưới có 5 củ cà rốt đặt thẳng ô. Kết luận đúng là gì?</legend><label class="opt"><input type="radio" name="q-kit-k02-nang-cao-0" value="0"> <span>Thỏ nhiều hơn cà rốt 2; cà rốt ít hơn thỏ 2</span></label><label class="opt"><input type="radio" name="q-kit-k02-nang-cao-0" value="1"> <span>Cà rốt nhiều hơn vì trước đó hàng cà rốt dài hơn</span></label><label class="opt"><input type="radio" name="q-kit-k02-nang-cao-0" value="2"> <span>Bằng nhau vì đều nằm trên khay</span></label><div class="feedback" aria-live="polite" hidden></div><template>Có 5 cặp ghép đôi và 2 ô trống ở hàng cà rốt. Hai ô trống cho biết số chênh lệch là 2; độ dài hàng trước khi lên khay không quyết định số lượng.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Thẻ nhiệm vụ AI nháp ghi &quot;4 hoa – 7 lọ, hoa ít hơn 2&quot;. GV làm gì?</legend><label class="opt"><input type="radio" name="q-kit-k02-nang-cao-1" value="0"> <span>In ngay vì AI đã tính</span></label><label class="opt"><input type="radio" name="q-kit-k02-nang-cao-1" value="1"> <span>Đếm lại; 7 − 4 = 3 nên sửa thành &quot;hoa ít hơn 3&quot; trước khi in</span></label><label class="opt"><input type="radio" name="q-kit-k02-nang-cao-1" value="2"> <span>Bỏ phần đáp án để trẻ tự nghĩ</span></label><div class="feedback" aria-live="polite" hidden></div><template>AI có thể đếm hoặc tính sai. GV kiểm từng thẻ trước khi in; đáp án đúng là hoa ít hơn lọ 3.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Sau khi ghép đôi 5 thìa với 5 cốc, GV dàn 5 thìa ra rất thưa. TRE_DEMO_09 nói &quot;thìa nhiều hơn&quot;. GV nên làm gì?</legend><label class="opt"><input type="radio" name="q-kit-k02-nang-cao-2" value="0"> <span>Nói &quot;sai rồi, vẫn bằng nhau&quot;</span></label><label class="opt"><input type="radio" name="q-kit-k02-nang-cao-2" value="1"> <span>Hỏi &quot;làm sao mình kiểm tra được?&quot; và để trẻ đặt lại thìa lên khay</span></label><label class="opt"><input type="radio" name="q-kit-k02-nang-cao-2" value="2"> <span>Ghi vào phiếu &quot;chưa đạt&quot; rồi chuyển sang thẻ khác</span></label><div class="feedback" aria-live="polite" hidden></div><template>Ở độ tuổi này nhiều trẻ còn bị chi phối bởi hình dạng hàng. Cho trẻ tự kiểm tra bằng khay giúp trẻ tự thấy; phiếu chỉ ghi hành vi, không ghi &quot;đạt/chưa đạt&quot;.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Khay thao tác và thẻ nhiệm vụ</th><td><label class="opt"><input type="radio" name="r-kit-k02-nang-cao-0" value="0" data-ri="0"> <span>Không có khay, trẻ so sánh đồ vật để lộn xộn trên bàn</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k02-nang-cao-0" value="1" data-ri="0"> <span>Có khay nhưng ô không đều hoặc thẻ nhiệm vụ đếm sai số lượng</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k02-nang-cao-0" value="2" data-ri="0"> <span>Khay 2 hàng × 10 ô đều nhau, 6 thẻ nhiệm vụ đã đếm lại, có đáp án GV</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k02-nang-cao-0" value="3" data-ri="0"> <span>Như mức 2, có thẻ dễ hơn và khó hơn để trẻ tự chọn</span></label></td></tr><tr><th scope="row">Trẻ dùng ghép đôi để kiểm tra</th><td><label class="opt"><input type="radio" name="r-kit-k02-nang-cao-1" value="0" data-ri="1"> <span>GV nói đáp án, trẻ nhắc lại</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k02-nang-cao-1" value="1" data-ri="1"> <span>Trẻ đếm từng nhóm nhưng không đặt lên khay</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k02-nang-cao-1" value="2" data-ri="1"> <span>Trẻ đặt từng cặp lên khay, chỉ ra ô trống để nói nhiều hơn, ít hơn</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k02-nang-cao-1" value="3" data-ri="1"> <span>Trẻ dùng ô trống để nói &quot;nhiều hơn mấy&quot; và làm cho bằng nhau bằng hai cách</span></label></td></tr><tr><th scope="row">Câu hỏi về số lượng khi đồ vật dàn thưa</th><td><label class="opt"><input type="radio" name="r-kit-k02-nang-cao-2" value="0" data-ri="2"> <span>Không có bước dàn thưa</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k02-nang-cao-2" value="1" data-ri="2"> <span>GV dàn thưa nhưng tự nói đáp án ngay</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k02-nang-cao-2" value="2" data-ri="2"> <span>GV dàn thưa, hỏi lại, cho trẻ đặt lại lên khay để tự kiểm tra</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k02-nang-cao-2" value="3" data-ri="2"> <span>Như mức 2, trẻ giải thích &quot;cô không thêm, không bớt nên vẫn thế&quot;</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-kit-k02-nang-cao">Ghi chú riêng cho bài này</label><textarea id="notes-kit-k02-nang-cao" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt51-2020"><strong>51/2020/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số nội dung của Chương trình Giáo dục mầm non (TT 17/2009, đã sửa bởi TT 28/2016) · <em>Chương trình Giáo dục mầm non (sửa đổi) – cần rà bản hợp nhất</em><br><span class="badge">Cần kiểm tra hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Cần kiểm tra tình trạng hiệu lực và văn bản sửa đổi trước khi trích dẫn.</div></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

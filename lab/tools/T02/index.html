@@ -1,0 +1,422 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Bảng tham gia câu lạc bộ có khoảng trắng thừa, lớp viết lẫn hoa thường, dòng trùng, ô trống và số vượt kế hoạch. Bài này dùng TRIM, xác thực dữ liệu, bộ lọc, bảng tổng hợp, biểu đồ và xuất CSV UTF-8 để có bảng sạch, có nhật ký và mẫu số rõ ràng."><title>Excel và Google Sheets – từ bảng lộn xộn đến dữ liệu sạch · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/lab/">AI Lab</a></li><li><span aria-current="page">Excel và Google Sheets – từ bảng lộn xộn đến dữ liệu sạch</span></li></ol></nav><article class="lesson" data-lesson-id="tool-t02-bang-tinh-du-lieu-sach"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Tiểu học</span><span class="badge muted">THCS</span><span class="badge muted">THPT</span><span class="badge muted">Thành thạo</span><span class="badge muted">90 phút</span><span class="badge muted">T02</span></p><h1>Excel và Google Sheets – từ bảng lộn xộn đến dữ liệu sạch</h1><p class="lead">Bảng tham gia câu lạc bộ có khoảng trắng thừa, lớp viết lẫn hoa thường, dòng trùng, ô trống và số vượt kế hoạch. Bài này dùng TRIM, xác thực dữ liệu, bộ lọc, bảng tổng hợp, biểu đồ và xuất CSV UTF-8 để có bảng sạch, có nhật ký và mẫu số rõ ràng.</p><dl class="kv"><dt>Dành cho</dt><dd>Phó hiệu trưởng, Tổ trưởng chuyên môn, Giáo viên, Nhân viên (văn thư, kế toán, y tế, CNTT)</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b4/">Buổi 4: Quản trị dữ liệu và an toàn</a></dd><dt>Cần có trước</dt><dd>Biết mở tệp, chọn ô, kéo công thức xuống trong bảng tính; Tài khoản công vụ (Google Workspace hoặc Microsoft 365) hoặc Excel cài trên máy; không bắt buộc nếu chỉ làm Lab L05</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Viết đúng cú pháp (cả dấu ; và ,) công thức TRIM, UPPER, COUNTIF và cột kiểm tra lỗi trên bản sao, giữ nguyên bản gốc</li><li>Đặt xác thực dữ liệu cho cột lớp và cột số buổi, phát hiện được 4 dòng ngoại lệ trong dữ liệu mẫu</li><li>Lập bảng tổng hợp và biểu đồ có mẫu số (66/80 = 82,5%), xuất CSV UTF-8 mở lại không lỗi dấu tiếng Việt</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L05/">L05 Làm sạch dữ liệu</a></li><li><a href="/edu-ai-leadership-hub/lab/L09/">L09 Dashboard chất lượng</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-t02">p-t02</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/datasets/hs-demo-loi.csv" download>Dữ liệu học sinh giả lập có lỗi – HS_DEMO (CSV)</a></li><li><a href="/edu-ai-leadership-hub/downloads/datasets/t02-cau-lac-bo-hs-demo.csv" download>Dữ liệu tham gia câu lạc bộ HS_DEMO có lỗi (CSV UTF-8)</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/t02-checklist-du-lieu-sach.md" download>Checklist dữ liệu sạch và nhật ký thay đổi (mẫu in)</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Tổ trưởng tổ C của <strong>Trường Minh Họa</strong> (trường giả lập) gửi PHT bảng tham gia câu lạc bộ học kỳ I của khối 7 và 8. Bảng có 12 dòng (tài nguyên <code>ds-t02-cau-lac-bo</code>, dữ liệu giả lập). PHT dùng bảng tính tính ngay “tỷ lệ tham gia” và được con số lạ. Lý do:</p>
+<ul>
+<li><code>" HS_DEMO_11 "</code> có khoảng trắng ở hai đầu, hàm đếm coi là mã khác.</li>
+<li>Lớp “7a” và “7A” bị tách làm hai nhóm.</li>
+<li>“Đọc  sách” (hai dấu cách) thành một câu lạc bộ thứ tư.</li>
+<li>HS_DEMO_13 xuất hiện hai lần, bị cộng đôi.</li>
+<li>HS_DEMO_14 thiếu lớp; HS_DEMO_15 tham gia 12 trên 10 buổi kế hoạch; HS_DEMO_18 để trống số buổi.</li>
+</ul>
+<p>Hệ quả nếu dùng ngay: báo cáo sai, ô trống bị hiểu là 0 buổi, câu lạc bộ Bóng rổ bị đánh giá thấp dù thực chất chưa đủ dữ liệu. Tệp gửi qua lại còn bị lỗi dấu tiếng Việt khi mở bằng máy khác.</p>
+<p>Bài đi qua ba lớp: <strong>hiểu công nghệ</strong> (bảng tính hiểu dữ liệu thế nào, vì sao có dấu <code>;</code>/<code>,</code>, CSV và bảng mã), <strong>thao tác</strong> (TRIM, xác thực, lọc, bảng tổng hợp, biểu đồ, CSV UTF-8) và <strong>tạo sản phẩm</strong> (bộ “Dữ liệu sạch”: bảng sạch, danh sách ngoại lệ, nhật ký, bảng tổng hợp có mẫu số).</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Lớp 1 – Hiểu công nghệ.</strong> Bảng tính so sánh từng ký tự. Với người, “7a” và “7A” là một lớp; với máy, đó là hai chuỗi khác nhau. Dấu cách thừa cũng là ký tự. Làm sạch dữ liệu là đưa mọi giá trị cùng nghĩa về <strong>một cách viết</strong>, và tách riêng những ô máy không được tự quyết.</p>
+<p>Ẩn dụ: trước khi nấu, phải nhặt rau. Rau dập thì bỏ ra rổ riêng để hỏi người bán, không giấu vào nồi. Rổ riêng đó là <strong>danh sách ngoại lệ</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa</th>
+<th>Hay nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TRIM</td>
+<td>Hàm bỏ dấu cách ở đầu, cuối và gộp nhiều dấu cách giữa chữ thành một</td>
+<td>Xóa mọi dấu cách</td>
+</tr>
+<tr>
+<td>Xác thực dữ liệu (Data validation)</td>
+<td>Quy tắc chặn nhập sai từ nay về sau</td>
+<td>Sửa dữ liệu đã có</td>
+</tr>
+<tr>
+<td>Bộ lọc (Filter)</td>
+<td>Ẩn tạm các dòng không khớp điều kiện</td>
+<td>Xóa dòng</td>
+</tr>
+<tr>
+<td>Bảng tổng hợp (Pivot table)</td>
+<td>Bảng đếm/cộng tự động theo nhóm</td>
+<td>Bảng gõ tay</td>
+</tr>
+<tr>
+<td>CSV UTF-8</td>
+<td>Tệp chữ thuần, các cột cách nhau bằng dấu phẩy, mã hóa giữ được dấu tiếng Việt</td>
+<td>Tệp .xlsx</td>
+</tr>
+<tr>
+<td>Ô trống</td>
+<td>Chưa có dữ liệu</td>
+<td>Số 0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dấu phân cách công thức.</strong> Google Trang tính đặt ngôn ngữ (Tệp → Cài đặt → Ngôn ngữ) Việt Nam dùng dấu phẩy làm dấu thập phân, nên đối số cách nhau bằng <code>;</code>: <code>=IF(E2&gt;F2;"VƯỢT";"")</code>. Đặt Hoa Kỳ thì dùng <code>,</code>: <code>=IF(E2&gt;F2,"VƯỢT","")</code>. Excel lấy theo thiết lập vùng của hệ điều hành. Trong bài, công thức ghi dạng <code>;</code> trước, dạng <code>,</code> sau.</p>
+<p>Ví dụ đúng: giữ trang <code>Goc</code>, tạo cột <code>ma_sach =TRIM(A2)</code>, đánh dấu dòng trùng để xác minh. Phản ví dụ: bấm “Xóa bản sao” ngay trên bản gốc, điền 0 vào ô trống “cho đủ”.</p>
+<p>Bảng chứa mã học sinh là dữ liệu cá nhân (dù ở đây là mã giả): chỉ xử lý đúng mục đích (Luật 91/2025, Điều 3), lưu nơi có phân quyền (NĐ 356/2025, Điều 4 khoản 2).</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát hình và trả lời: (a) những ô nào sẽ đổi sau khi dùng TRIM/UPPER? (b) dòng nào phải vào danh sách ngoại lệ chứ không được tự sửa? (c) bước số mấy chặn được lỗi nhập mới?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="t02-fig1-t t02-fig1-d" xmlns="http://www.w3.org/2000/svg">
+<title id="t02-fig1-t">Mockup bảng tính dữ liệu câu lạc bộ có cột kiểm tra, đánh số theo bước</title>
+<desc id="t02-fig1-d">Thanh menu giản lược gồm Dữ liệu và Chèn. Số 1 ở cột phụ ma_sach dùng TRIM. Số 2 ở menu Dữ liệu, mục Xác thực dữ liệu. Số 3 ở nút bộ lọc trên cột kiem_tra. Số 4 ở mục Chèn bảng tổng hợp, số 5 ở mục Chèn biểu đồ, số 6 ở Tải xuống CSV. Bảng hiện 6 dòng: HS_DEMO_11 có khoảng trắng, 7a viết thường, dòng HS_DEMO_13 thứ hai báo TRÙNG MÃ, HS_DEMO_14 báo THIẾU LỚP, HS_DEMO_15 báo VƯỢT KẾ HOẠCH, HS_DEMO_18 báo THIẾU SỐ BUỔI.</desc>
+<style>.f{fill:#fff;stroke:#1f3a5f}.h{fill:#eef3f8;stroke:#1f3a5f}.e{fill:#fdecea;stroke:#a33}.k{fill:#e6f4f1;stroke:#0f766e}.t{font:12px system-ui,sans-serif;fill:#10233f}.b{font:600 12px system-ui,sans-serif;fill:#10233f}.n{font:700 12px system-ui,sans-serif;fill:#fff}.c{fill:#b45309}</style>
+<rect x="5" y="5" width="710" height="290" rx="8" class="h"/>
+<text x="20" y="28" class="b">Tệp   Chỉnh sửa   Chèn   Dữ liệu   Công cụ</text>
+<circle cx="250" cy="24" r="10" class="c"/><text x="246" y="28" class="n">2</text>
+<text x="270" y="28" class="t">Dữ liệu → Xác thực dữ liệu</text>
+<circle cx="440" cy="24" r="10" class="c"/><text x="436" y="28" class="n">4</text>
+<text x="456" y="28" class="t">Chèn → Bảng tổng hợp</text>
+<circle cx="610" cy="24" r="10" class="c"/><text x="606" y="28" class="n">5</text>
+<text x="626" y="28" class="t">Biểu đồ</text>
+<rect x="15" y="42" width="690" height="24" class="h"/>
+<text x="22" y="59" class="b">ma_hs</text><text x="140" y="59" class="b">lop</text><text x="190" y="59" class="b">cau_lac_bo</text><text x="290" y="59" class="b">TG</text><text x="325" y="59" class="b">KH</text><text x="365" y="59" class="b">ma_sach</text><text x="480" y="59" class="b">kiem_tra ▾</text>
+<circle cx="415" cy="54" r="10" class="c"/><text x="411" y="58" class="n">1</text>
+<circle cx="580" cy="54" r="10" class="c"/><text x="576" y="58" class="n">3</text>
+<rect x="15" y="66" width="690" height="22" class="f"/><text x="22" y="82" class="t">␣HS_DEMO_11␣</text><text x="140" y="82" class="t">7A</text><text x="190" y="82" class="t">Cờ vua</text><text x="290" y="82" class="t">8</text><text x="325" y="82" class="t">10</text><text x="365" y="82" class="t">HS_DEMO_11</text>
+<rect x="15" y="88" width="690" height="22" class="f"/><text x="22" y="104" class="t">HS_DEMO_12</text><text x="140" y="104" class="t">7a → 7A</text><text x="190" y="104" class="t">Cờ vua</text><text x="290" y="104" class="t">10</text><text x="325" y="104" class="t">10</text><text x="365" y="104" class="t">HS_DEMO_12</text>
+<rect x="15" y="110" width="690" height="22" class="e"/><text x="22" y="126" class="t">HS_DEMO_13</text><text x="140" y="126" class="t">7A</text><text x="190" y="126" class="t">Đọc sách</text><text x="290" y="126" class="t">9</text><text x="325" y="126" class="t">10</text><text x="365" y="126" class="t">HS_DEMO_13</text><text x="480" y="126" class="b">TRÙNG MÃ</text>
+<rect x="15" y="132" width="690" height="22" class="e"/><text x="22" y="148" class="t">HS_DEMO_14</text><text x="140" y="148" class="t">(trống)</text><text x="190" y="148" class="t">Bóng rổ</text><text x="290" y="148" class="t">6</text><text x="325" y="148" class="t">10</text><text x="365" y="148" class="t">HS_DEMO_14</text><text x="480" y="148" class="b">THIẾU LỚP</text>
+<rect x="15" y="154" width="690" height="22" class="e"/><text x="22" y="170" class="t">HS_DEMO_15</text><text x="140" y="170" class="t">8B</text><text x="190" y="170" class="t">Bóng rổ</text><text x="290" y="170" class="t">12</text><text x="325" y="170" class="t">10</text><text x="365" y="170" class="t">HS_DEMO_15</text><text x="480" y="170" class="b">VƯỢT KẾ HOẠCH</text>
+<rect x="15" y="176" width="690" height="22" class="e"/><text x="22" y="192" class="t">HS_DEMO_18</text><text x="140" y="192" class="t">8C</text><text x="190" y="192" class="t">Bóng rổ</text><text x="290" y="192" class="t">(trống)</text><text x="325" y="192" class="t">10</text><text x="365" y="192" class="t">HS_DEMO_18</text><text x="480" y="192" class="b">THIẾU SỐ BUỔI</text>
+<rect x="15" y="212" width="330" height="70" rx="6" class="k"/><text x="25" y="234" class="b">Tổng hợp (chỉ dòng hợp lệ)</text><text x="25" y="254" class="t">8 dòng · 66/80 buổi = 82,5%</text><text x="25" y="272" class="t">Ngoại lệ: 3 · Trùng: 1 · Gốc: 12</text>
+<rect x="365" y="212" width="340" height="70" rx="6" class="f"/>
+<circle cx="385" cy="240" r="10" class="c"/><text x="381" y="244" class="n">6</text>
+<text x="402" y="244" class="t">Tệp → Tải xuống → CSV (UTF-8)</text>
+<text x="380" y="270" class="t">Khung đỏ nhạt và chữ in đậm = ngoại lệ</text>
+</svg>
+<figcaption>Hình 1. Bảng tính câu lạc bộ có cột ma_sach và kiem_tra, đánh số theo bước 1–6 ở mục 5 (mockup minh họa, không phải ảnh chụp màn hình; dữ liệu giả lập, chỉ hiện 6/12 dòng).</figcaption>
+</figure>
+<p>Đáp án: (a) HS_DEMO_11 (khoảng trắng), 7a → 7A, và “Đọc  sách” ở dòng HS_DEMO_17 (không hiện trong hình); (b) bốn dòng khung đỏ; (c) bước 2, xác thực dữ liệu.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí</th>
+<th>Khả năng truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: công thức + xác thực + pivot</td>
+<td>Làm theo mục 5</td>
+<td>Có sẵn trong bộ văn phòng của trường; gói cụ thể kiểm tra trang chính thức</td>
+<td>Trình duyệt hoặc Excel cài trên máy, làm được ngoại tuyến với Excel</td>
+<td>Cần biết cú pháp</td>
+<td><strong>Mặc định</strong></td>
+</tr>
+<tr>
+<td>Lab L05 trong website</td>
+<td>Phát hiện lỗi, TRIM, hoàn tác, xuất log</td>
+<td>Miễn phí, chạy trong trình duyệt, không gửi dữ liệu đi</td>
+<td>Mọi máy có trình duyệt</td>
+<td>Chỉ dùng dữ liệu mẫu hoặc CSV tự dán</td>
+<td>Luyện tập trước khi làm tệp thật</td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Viết công thức từ mô tả cột (prompt <code>p-t02</code>), không dán dữ liệu</td>
+<td>Miễn phí/trả phí tùy dịch vụ</td>
+<td>Cần mạng</td>
+<td>Có thể viết sai dấu phân cách hoặc hàm không có</td>
+<td>Khi bí công thức</td>
+</tr>
+<tr>
+<td>AI tích hợp trong bảng tính / AI Agent</td>
+<td>Gợi ý công thức, tóm tắt bảng</td>
+<td>Tùy gói, do quản trị viên bật</td>
+<td>Tùy tài khoản</td>
+<td>Có thể đọc toàn bộ bảng đang mở</td>
+<td>Chỉ với dữ liệu giả hoặc khi trường đã cho phép</td>
+</tr>
+<tr>
+<td>Phần mềm quản lý trường</td>
+<td>Xuất báo cáo có sẵn</td>
+<td>Theo hợp đồng</td>
+<td>Theo phân quyền</td>
+<td>Không sửa được lỗi do người nhập</td>
+<td>Khi số liệu gốc đã nằm trong hệ thống</td>
+</tr>
+</tbody>
+</table>
+<p>Khác biệt cần biết giữa hai sản phẩm:</p>
+<table>
+<thead>
+<tr>
+<th>Việc</th>
+<th>Google Trang tính</th>
+<th>Excel (365/cài máy)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cắt khoảng trắng nhanh</td>
+<td>Dữ liệu → Dọn dẹp dữ liệu → Cắt khoảng trắng</td>
+<td>Dùng hàm TRIM; lưu ý TRIM không bỏ dấu cách không ngắt (CHAR(160))</td>
+</tr>
+<tr>
+<td>Xác thực</td>
+<td>Dữ liệu → Xác thực dữ liệu</td>
+<td>Dữ liệu → Xác thực Dữ liệu; có “Khoanh tròn Dữ liệu Không hợp lệ”</td>
+</tr>
+<tr>
+<td>Bảng tổng hợp</td>
+<td>Chèn → Bảng tổng hợp</td>
+<td>Chèn → PivotTable</td>
+</tr>
+<tr>
+<td>Xuất CSV</td>
+<td>Tệp → Tải xuống → .csv (UTF-8)</td>
+<td>Tệp → Lưu thành → CSV UTF-8 (Phân tách bằng dấu phẩy)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Lớp 2 – Thao tác.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Thông tin công cụ</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hệ điều hành, trình duyệt</td>
+<td>Windows 10/11 hoặc macOS; Google Trang tính trên Chrome/Edge/Firefox/Safari; Excel bản cài máy hoặc bản web</td>
+</tr>
+<tr>
+<td>Tài khoản cần có</td>
+<td>Tài khoản công vụ để lưu tệp trong thư mục có phân quyền; Excel cài máy làm được không cần tài khoản trực tuyến</td>
+</tr>
+<tr>
+<td>Miễn phí/trả phí</td>
+<td>Tùy gói trường được cấp; kiểm tra trang chính thức tại thời điểm dùng</td>
+</tr>
+<tr>
+<td>Ngày kiểm</td>
+<td>Ngày kiểm: chưa kiểm trên tài khoản thật (biên soạn 16/12/2026)</td>
+</tr>
+</tbody>
+</table>
+<p>Tên menu theo hiểu biết chung về giao diện tiếng Việt; chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng.</p>
+<p><strong>Bước 0. Nhập CSV đúng bảng mã.</strong> Tải <code>ds-t02-cau-lac-bo</code>. Trang tính: <strong>Tệp → Nhập → Tải lên</strong> → chọn tệp. Excel: <strong>Dữ liệu → Từ Văn bản/CSV</strong> → chọn <strong>Nguồn gốc tệp: 65001: Unicode (UTF-8)</strong>, <strong>Dấu tách: Dấu phẩy</strong> → <strong>Tải</strong>. Đổi tên trang thành <code>Goc</code>, nhân bản thành <code>LamSach</code>.</p>
+<ul>
+<li>Kết quả: 12 dòng dữ liệu, chữ “Cờ vua”, “Đọc sách” hiện đúng dấu.</li>
+<li>Lỗi thường gặp: nhấp đúp tệp CSV trong Excel, chữ thành “Cá»” hoặc mọi cột dồn vào cột A. Cách sửa: đóng, nhập lại bằng <strong>Từ Văn bản/CSV</strong>.</li>
+</ul>
+<p><strong>Bước 1. Cột phụ làm sạch (①).</strong> Trong <code>LamSach</code> thêm tiêu đề G1 <code>ma_sach</code>, H1 <code>lop_sach</code>, I1 <code>clb_sach</code>. Gõ ở dòng 2 rồi kéo xuống dòng 13:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>G2  =TRIM(A2)</span></span>
+<span class="line"><span>H2  =UPPER(TRIM(B2))</span></span>
+<span class="line"><span>I2  =TRIM(D2)</span></span></code></pre>
+<ul>
+<li>Kết quả: G2 là <code>HS_DEMO_11</code>, H3 là <code>7A</code>, I9 là <code>Đọc sách</code>.</li>
+<li>Lỗi thường gặp: ghi đè công thức lên cột gốc, tạo tham chiếu vòng. Cách sửa: luôn ghi ra cột mới. Nếu cần thay cột gốc, sao chép cột phụ rồi <strong>Dán đặc biệt → Chỉ giá trị</strong>, ghi vào nhật ký.</li>
+</ul>
+<p><strong>Bước 2. Cột kiểm tra lỗi.</strong> J1 <code>kiem_tra</code>, J2 rồi kéo xuống:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Dạng ; (ngôn ngữ Việt Nam):</span></span>
+<span class="line"><span>=IF(H2="";"THIẾU LỚP";IF(E2="";"THIẾU SỐ BUỔI";IF(E2&gt;F2;"VƯỢT KẾ HOẠCH";IF(COUNTIF(G$2:G2;G2)&gt;1;"TRÙNG MÃ";""))))</span></span>
+<span class="line"><span>Dạng , (ngôn ngữ Hoa Kỳ):</span></span>
+<span class="line"><span>=IF(H2="","THIẾU LỚP",IF(E2="","THIẾU SỐ BUỔI",IF(E2&gt;F2,"VƯỢT KẾ HOẠCH",IF(COUNTIF(G$2:G2,G2)&gt;1,"TRÙNG MÃ",""))))</span></span></code></pre>
+<p><code>G$2:G2</code> là vùng mở rộng dần khi kéo xuống, nên chỉ lần xuất hiện thứ hai bị đánh dấu.</p>
+<ul>
+<li>Kết quả: J5 TRÙNG MÃ, J6 THIẾU LỚP, J7 VƯỢT KẾ HOẠCH, J10 THIẾU SỐ BUỔI; các ô khác rỗng.</li>
+<li>Lỗi thường gặp: báo “#ERROR!” hoặc “Công thức có lỗi”. Cách sửa: đổi <code>;</code> ↔ <code>,</code> cho khớp thiết lập ngôn ngữ.</li>
+</ul>
+<p><strong>Bước 3. Xác thực dữ liệu cho lần nhập sau (②).</strong> Tạo trang <code>DanhMuc</code>, A2:A5 ghi 7A, 7B, 8B, 8C. Chọn B2:B100 → <strong>Dữ liệu → Xác thực dữ liệu</strong> → <strong>Trình đơn thả xuống (từ một dải ô)</strong> → <code>DanhMuc!A2:A5</code> → <strong>Từ chối dữ liệu nhập</strong>. Chọn E2:E100 → tiêu chí <strong>Công thức tùy chỉnh</strong>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>=AND(ISNUMBER(E2);E2&gt;=0;E2&lt;=F2)      (dạng ;)</span></span>
+<span class="line"><span>=AND(ISNUMBER(E2),E2&gt;=0,E2&lt;=F2)      (dạng ,)</span></span></code></pre>
+<p>Excel: <strong>Dữ liệu → Xác thực Dữ liệu → Cho phép: Danh sách</strong> (nguồn <code>=DanhMuc!$A$2:$A$5</code>) và <strong>Tùy chỉnh</strong> cho cột E.</p>
+<ul>
+<li>Kết quả: gõ “9A” hay 12 buổi bị từ chối. Dữ liệu cũ sai được đánh dấu (Trang tính hiện tam giác đỏ; Excel dùng <strong>Khoanh tròn Dữ liệu Không hợp lệ</strong>).</li>
+<li>Lỗi thường gặp: nghĩ xác thực đã sửa dữ liệu cũ. Nó chỉ chặn và đánh dấu; sửa vẫn theo Bước 4.</li>
+</ul>
+<p><strong>Bước 4. Lọc ngoại lệ (③).</strong> Chọn dòng tiêu đề → <strong>Dữ liệu → Tạo bộ lọc</strong> (Excel: <strong>Dữ liệu → Bộ lọc</strong>, hoặc Ctrl+Shift+L). Ở cột <code>kiem_tra</code>, bỏ chọn <strong>(Trống)</strong>.</p>
+<ul>
+<li>Kết quả: còn 4 dòng. Chép sang trang <code>NgoaiLe</code>, ghi người cần hỏi và hạn. Dòng TRÙNG MÃ: đối chiếu thấy giống hệt dòng trên thì ghi nhật ký “loại dòng 5 – trùng hoàn toàn”; nếu khác nội dung thì hỏi lại tổ trưởng.</li>
+<li>Lỗi thường gặp: dùng <strong>Xóa bản sao</strong> (Trang tính) hoặc <strong>Loại bỏ Trùng lặp</strong> (Excel) ngay, mất dấu vết. Cách sửa: chỉ dùng sau khi đã đánh dấu và ghi log.</li>
+</ul>
+<p><strong>Bước 5. Bảng tổng hợp (④).</strong> Chọn A1:J13 → <strong>Chèn → Bảng tổng hợp</strong> → trang mới. <strong>Hàng</strong>: <code>clb_sach</code>; <strong>Cột</strong>: <code>khoi</code>; <strong>Giá trị</strong>: SUM <code>buoi_tham_gia</code>, SUM <code>buoi_ke_hoach</code>, COUNTA <code>ma_sach</code>; <strong>Bộ lọc</strong>: <code>kiem_tra</code> chỉ chọn (Trống). Thêm <strong>Trường được tính</strong> <code>=SUM(buoi_tham_gia)/SUM(buoi_ke_hoach)</code>. Excel: <strong>Chèn → PivotTable</strong>, thêm trường tính ở <strong>Phân tích PivotTable → Trường, Mục và Tập hợp → Trường Được tính</strong> với <code>=buoi_tham_gia/buoi_ke_hoach</code>.</p>
+<ul>
+<li>Kết quả: tổng 66/80 = 82,5% trên 8 dòng.</li>
+<li>Lỗi thường gặp: quên bộ lọc, tổng thành 93/120 vì cộng cả dòng lỗi (ô trống tính như 0). Cách sửa: kiểm tra số dòng COUNTA = 8.</li>
+</ul>
+<p><strong>Bước 6. Biểu đồ (⑤).</strong> Từ bảng tổng hợp, chọn cột câu lạc bộ và tỷ lệ tổng → <strong>Chèn → Biểu đồ → Biểu đồ cột</strong>. Sửa nhãn trục thành “Cờ vua (n=4)”, “Đọc sách (n=3)”, “Bóng rổ (n=1)”.</p>
+<ul>
+<li>Lỗi thường gặp: biểu đồ bỏ mất n, người xem tưởng Bóng rổ và Đọc sách “ngang nhau 80%”. Cách sửa: luôn ghi n trong nhãn.</li>
+</ul>
+<p><strong>Bước 7. Xuất CSV UTF-8 (⑥).</strong> Trang tính: mở trang <code>LamSach</code> → <strong>Tệp → Tải xuống → Giá trị được phân tách bằng dấu phẩy (.csv)</strong> (chỉ xuất trang đang mở). Excel: <strong>Tệp → Lưu thành → CSV UTF-8 (Phân tách bằng dấu phẩy) (*.csv)</strong>.</p>
+<ul>
+<li>Kết quả: mở lại bằng Bước 0, chữ có dấu đúng, 12 dòng và các cột phụ còn đủ.</li>
+<li>Lỗi thường gặp: chọn “CSV (Phân tách bằng dấu phẩy)” không có chữ UTF-8 trong Excel, mất dấu. Cách sửa: chọn đúng mục có “UTF-8”.</li>
+</ul>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p><strong>Lớp 3 – Tạo sản phẩm: bộ “Dữ liệu sạch”.</strong></p>
+<p>Đầu vào: <code>ds-t02-cau-lac-bo</code> (CSV), checklist in <code>tpl-t02-checklist-du-lieu-sach</code>, prompt <code>p-t02</code> (biến: <em>công cụ</em>, <em>dấu phân cách</em>, <em>mô tả cột</em>, <em>quy tắc</em>).</p>
+<ol>
+<li>Khởi động bằng <strong>Lab L05</strong>: nạp CSV mẫu HS_DEMO của lab, nhập người xử lý, xem trước TRIM, áp dụng, hoàn tác một bước, xuất log. Chú ý lab không tự đoán lớp hay ngày.</li>
+<li>Làm lại các bước 0–7 với <code>ds-t02-cau-lac-bo</code> trên bảng tính.</li>
+<li>Nếu kẹt công thức, điền prompt <code>p-t02</code> chỉ với tên cột và quy tắc, dán kết quả vào bản sao và chạy thử bốn ca.</li>
+<li>Điền nhật ký thay đổi trong checklist (ít nhất 4 dòng: TRIM mã, UPPER lớp, TRIM tên CLB, loại dòng trùng).</li>
+<li>Mở <strong>Lab L09</strong> đọc một bảng chỉ số có mẫu số để so cách trình bày với bảng tổng hợp của mình.</li>
+</ol>
+<p>Sản phẩm nộp: tệp bảng tính (trang <code>Goc</code>, <code>LamSach</code>, <code>NgoaiLe</code>, <code>TongHop</code>, biểu đồ), CSV UTF-8 xuất lại, checklist đã đánh dấu.</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra đúng (bảng tổng hợp chỉ dòng hợp lệ):</p>
+<table>
+<thead>
+<tr>
+<th>Câu lạc bộ</th>
+<th>Khối 7</th>
+<th>Khối 8</th>
+<th>Tổng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bóng rổ</td>
+<td>8/10 (1 dòng)</td>
+<td>— (0 dòng hợp lệ)</td>
+<td>8/10 = 80% · n=1, mẫu nhỏ</td>
+</tr>
+<tr>
+<td>Cờ vua</td>
+<td>27/30 (3)</td>
+<td>7/10 (1)</td>
+<td>34/40 = 85% · n=4</td>
+</tr>
+<tr>
+<td>Đọc sách</td>
+<td>9/10 (1)</td>
+<td>15/20 (2)</td>
+<td>24/30 = 80% · n=3</td>
+</tr>
+<tr>
+<td>Tổng</td>
+<td>44/50 = 88%</td>
+<td>22/30 = 73,3%</td>
+<td><strong>66/80 = 82,5% · n=8</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Ghi chú bắt buộc: 3 ngoại lệ đều thuộc Bóng rổ (HS_DEMO_14, 15, 18) nên chưa kết luận về câu lạc bộ này.</p>
+<p>Checklist:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Trang <code>Goc</code> còn đúng 12 dòng, không bị sửa.</li>
+<li class="task-list-item"><input type="checkbox" disabled> 8 hợp lệ + 3 ngoại lệ + 1 trùng = 12.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không ô trống nào bị thay bằng 0.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Công thức chạy đúng với dấu phân cách của máy mình.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Bảng tổng hợp có mẫu số và n cho từng nhóm.</li>
+<li class="task-list-item"><input type="checkbox" disabled> CSV mở lại đúng dấu tiếng Việt.</li>
+</ul>
+<p>Ca kiểm thử:</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Dữ liệu mẫu</td>
+<td>4 dòng có nhãn: J5, J6, J7, J10</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Gõ “9A” vào cột lớp</td>
+<td>Bị từ chối (xác thực)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Gõ 11 vào E8 (kế hoạch 10)</td>
+<td>Bị từ chối; nếu dán đè, J8 báo VƯỢT KẾ HOẠCH</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Bỏ bộ lọc <code>kiem_tra</code> trong pivot</td>
+<td>Tổng sai thành 93/120; bật lại phải về 66/80</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sửa E10 thành 7 sau khi hỏi lại</td>
+<td>J10 rỗng; tổng thành 73/90 = 81,1%, n=9</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai nhanh: so COUNTA của bảng tổng hợp với số dòng có <code>kiem_tra</code> rỗng; lệch nhau là bộ lọc chưa đúng.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: Phòng gửi biểu mẫu CSV dùng dấu <code>;</code> thay dấu phẩy. Khi nhập, chọn dấu tách “Dấu chấm phẩy”; khi xuất lại, kiểm tra Phòng yêu cầu dấu nào.</p>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Bảng suất ăn bán trú theo nhóm/lớp độ tuổi: cột ngày, nhóm, số trẻ đăng ký, số trẻ có mặt. Kiểm tra “có mặt ≤ đăng ký”, ngày đúng định dạng. Thông tin dị ứng, sức khỏe của trẻ không đưa vào bảng chia sẻ chung.</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>Bảng mượn sách thư viện theo lớp 1–5. Mã sách viết lẫn hoa thường dùng UPPER(TRIM()). Không dùng bảng này để xếp loại học sinh.</p>
+<h3 id="thcs">THCS</h3>
+<p>Bảng điểm danh câu lạc bộ như bài mẫu. Khi lập bảng tổng hợp theo lớp, nhóm dưới 5 học sinh không công bố số riêng (cách làm của Lab L09).</p>
+<h3 id="thpt">THPT</h3>
+<p>Bảng đăng ký môn học lựa chọn: kiểm tra mỗi mã học sinh đăng ký đúng số môn theo kế hoạch của trường, không trùng tổ hợp. Danh sách đăng ký là dữ liệu cá nhân, chỉ chia sẻ cho người phụ trách xếp lớp.</p>
+<p><strong>Phương án ngoại tuyến và bản in:</strong> Excel cài máy làm được toàn bộ bước 0–7 không cần mạng; Lab L05 chạy trong trình duyệt không gửi dữ liệu đi. Khi không có máy, in checklist <code>tpl-t02-checklist-du-lieu-sach</code>, rà bảng in bằng bút đỏ theo 6 loại lỗi, ghi nhật ký tay rồi nhập một lần.</p>
+<p><strong>Cảnh báo pháp lý:</strong> dữ liệu học sinh chỉ xử lý đúng mục đích đã nêu (Luật 91/2025, Điều 3); tệp có mã học sinh lưu ở thư mục có phân quyền, giới hạn truy cập (NĐ 356/2025, Điều 4 khoản 2). Không dán bảng dữ liệu thật lên công cụ AI công cộng. Các trích dẫn này chưa qua người duyệt pháp lý của khóa.</p>
+<p><strong>Chỉ số hiệu quả</strong> (đo theo tổ, không xếp hạng cá nhân): số lỗi phát hiện trước khi gửi báo cáo (baseline: tệp gửi tháng trước); thời gian làm sạch một tệp (phút); số lần cấp trên trả tệp vì lỗi định dạng hoặc lỗi dấu.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho TTCM hoặc nhân viên phụ trách dữ liệu hướng dẫn đồng nghiệp:</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Chiếu bảng gốc, cho đoán “có mấy câu lạc bộ” (máy đếm 4, thực tế 3)</td>
+<td>“Vì sao máy đếm 4?”</td>
+</tr>
+<tr>
+<td>5–12</td>
+<td>Bước 0: nhập CSV đúng UTF-8, thử nhấp đúp để thấy lỗi dấu</td>
+<td>“Chọn bảng mã nào?”</td>
+</tr>
+<tr>
+<td>12–22</td>
+<td>Bước 1–2: cột phụ và cột kiểm tra; mỗi người tự gõ, đổi <code>;</code>/<code>,</code> khi lỗi</td>
+<td>“Dòng nào bị đánh dấu, vì sao?”</td>
+</tr>
+<tr>
+<td>22–30</td>
+<td>Bước 3–4: xác thực và lọc ngoại lệ</td>
+<td>“Ô trống có phải 0 không?”</td>
+</tr>
+<tr>
+<td>30–40</td>
+<td>Bước 5–6: pivot, biểu đồ có n</td>
+<td>“Vì sao chưa kết luận về Bóng rổ?”</td>
+</tr>
+<tr>
+<td>40–45</td>
+<td>Xuất CSV, đối chiếu checklist</td>
+<td>“Kiểm tra gì trước khi gửi?”</td>
+</tr>
+</tbody>
+</table>
+<p>Hoạt động đồng đẳng: hai người đổi tệp, người kia chạy 5 ca kiểm thử ở mục 7 trên tệp của bạn. Hỗ trợ 1:1: người chưa quen công thức chỉ làm Bước 1 và Bước 4 bằng menu Dọn dẹp dữ liệu và bộ lọc, sau đó mới thêm cột kiểm tra.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 3 tiêu chí (0–3) và trả lời 3 câu hỏi có phản hồi. Minh chứng nộp vào <strong>P4</strong>: ảnh trang <code>TongHop</code> có mẫu số, danh sách ngoại lệ, nhật ký thay đổi, tệp CSV UTF-8 xuất lại (dữ liệu giả).</p>
+<p>Hành động tiếp theo: chọn một bảng thật của tổ (đã bỏ cột họ tên, chỉ giữ mã), chạy cột kiểm tra và đếm lỗi trước khi gửi; ghi số lỗi làm baseline cho tháng sau.</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t02-bang-tinh-du-lieu-sach--mn/" data-level="MN"><span class="badge">Mầm non</span><strong style="display:block;margin:.35rem 0">Bảng tính dữ liệu sạch (suất ăn, đón trả) + tệp sức khỏe hạn chế + tổng hợp có mẫu số + nhật ký + ca kiểm thử (P4)</strong><span class="hint">Trường Mầm non Minh Họa, phường Đông Hòa (hư cấu), 7 nhóm/lớp, 215 trẻ, bán trú</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t02-bang-tinh-du-lieu-sach--th/" data-level="TH"><span class="badge">Tiểu học</span><strong style="display:block;margin:.35rem 0">Bảng tính dữ liệu sạch (mức đạt theo môn, nhận xét) + cột kiểm tra + tổng hợp có mẫu số + nhật ký + ca kiểm thử (P4)</strong><span class="hint">Trường Tiểu học Hoa Sen, xã Tân Lập (hư cấu), 18 lớp, 610 học sinh; lớp 3A có 32 học sinh</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t02-bang-tinh-du-lieu-sach--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Bảng tính dữ liệu sạch (điểm kiểm tra định kỳ theo phần, vắng kiểm tra) + cột kiểm tra + tổng hợp có mẫu số + nhật ký + ca kiểm thử (P4)</strong><span class="hint">Trường THCS Minh Họa, phường Bắc Sơn (hư cấu), 20 lớp, 790 học sinh; khối 8 có 5 lớp, 196 học sinh</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t02-bang-tinh-du-lieu-sach--thpt/" data-level="THPT"><span class="badge">THPT</span><strong style="display:block;margin:.35rem 0">Bảng tính dữ liệu sạch (xếp ca, phòng máy, số máy, tài khoản kiểm tra) + cột kiểm tra + tổng hợp sức chứa + nhật ký + ca kiểm thử (P4)</strong><span class="hint">Trường THPT Hoa Sen, phường Trung Tâm (hư cấu), 30 lớp, 1.260 học sinh; 6 lớp 11 học môn Tin học, 236 học sinh; 2 phòng máy</span><br><span class="hint">Mức 1 · Hỏi – đáp gợi ý</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="2"><legend>Câu 1. Công thức =IF(E2&gt;F2,&quot;VƯỢT&quot;,&quot;&quot;) báo lỗi khi gõ vào Google Trang tính đặt ngôn ngữ Việt Nam. Nguyên nhân thường gặp?</legend><label class="opt"><input type="radio" name="q-tool-t02-bang-tinh-du-lieu-sach-0" value="0"> <span>Hàm IF không có trong Trang tính</span></label><label class="opt"><input type="radio" name="q-tool-t02-bang-tinh-du-lieu-sach-0" value="1"> <span>Phải viết hoa toàn bộ tên cột</span></label><label class="opt"><input type="radio" name="q-tool-t02-bang-tinh-du-lieu-sach-0" value="2"> <span>Thiết lập Việt Nam dùng dấu ; để phân cách đối số, cần viết =IF(E2&gt;F2;&quot;VƯỢT&quot;;&quot;&quot;)</span></label><div class="feedback" aria-live="polite" hidden></div><template>Khi dấu thập phân là dấu phẩy (Việt Nam), đối số trong công thức phân cách bằng dấu chấm phẩy. Đổi thiết lập ngôn ngữ thì đổi dấu theo.</template></fieldset><fieldset data-answer="0"><legend>Câu 2. HS_DEMO_18 để trống số buổi tham gia. Khi tổng hợp nên làm gì?</legend><label class="opt"><input type="radio" name="q-tool-t02-bang-tinh-du-lieu-sach-1" value="0"> <span>Đưa vào danh sách ngoại lệ, không tính vào mẫu số, hỏi lại người nhập</span></label><label class="opt"><input type="radio" name="q-tool-t02-bang-tinh-du-lieu-sach-1" value="1"> <span>Điền 0 cho đủ bảng</span></label><label class="opt"><input type="radio" name="q-tool-t02-bang-tinh-du-lieu-sach-1" value="2"> <span>Điền số trung bình của lớp</span></label><div class="feedback" aria-live="polite" hidden></div><template>Ô trống là chưa có dữ liệu, không phải tham gia 0 buổi. Điền 0 hoặc trung bình đều là bịa số.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Mở tệp CSV bằng cách nhấp đúp trong Excel thấy chữ &quot;Cá»&quot; thay cho &quot;Cờ&quot;. Cách sửa?</legend><label class="opt"><input type="radio" name="q-tool-t02-bang-tinh-du-lieu-sach-2" value="0"> <span>Gõ lại toàn bộ tên câu lạc bộ</span></label><label class="opt"><input type="radio" name="q-tool-t02-bang-tinh-du-lieu-sach-2" value="1"> <span>Dùng Dữ liệu → Từ Văn bản/CSV, chọn nguồn gốc tệp 65001 Unicode (UTF-8)</span></label><label class="opt"><input type="radio" name="q-tool-t02-bang-tinh-du-lieu-sach-2" value="2"> <span>Đổi phông chữ sang Times New Roman</span></label><div class="feedback" aria-live="polite" hidden></div><template>Lỗi do Excel đọc tệp theo bảng mã khác. Nhập qua trình nhập dữ liệu và chọn UTF-8 thì hiện đúng dấu; khi lưu chọn kiểu CSV UTF-8.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Bảo toàn và truy vết</th><td><label class="opt"><input type="radio" name="r-tool-t02-bang-tinh-du-lieu-sach-0" value="0" data-ri="0"> <span>Sửa thẳng vào bản gốc, không ghi lại</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t02-bang-tinh-du-lieu-sach-0" value="1" data-ri="0"> <span>Có bản sao nhưng không ghi nhật ký thay đổi</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t02-bang-tinh-du-lieu-sach-0" value="2" data-ri="0"> <span>Bản gốc nguyên vẹn, nhật ký ghi dòng, trước/sau, người xử lý</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t02-bang-tinh-du-lieu-sach-0" value="3" data-ri="0"> <span>Như mức 2, ngoại lệ có người được hỏi và hạn xác minh</span></label></td></tr><tr><th scope="row">Công thức và xác thực</th><td><label class="opt"><input type="radio" name="r-tool-t02-bang-tinh-du-lieu-sach-1" value="0" data-ri="1"> <span>Không dùng công thức, sửa tay từng ô</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t02-bang-tinh-du-lieu-sach-1" value="1" data-ri="1"> <span>Có công thức nhưng sai dấu phân cách hoặc báo sai dòng</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t02-bang-tinh-du-lieu-sach-1" value="2" data-ri="1"> <span>Cột kiểm tra bắt đủ 4 dòng ngoại lệ, xác thực chặn nhập sai mới</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t02-bang-tinh-du-lieu-sach-1" value="3" data-ri="1"> <span>Như mức 2, giải thích được vì sao ô trống không phải 0</span></label></td></tr><tr><th scope="row">Tổng hợp và trình bày</th><td><label class="opt"><input type="radio" name="r-tool-t02-bang-tinh-du-lieu-sach-2" value="0" data-ri="2"> <span>Không có tổng hợp</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t02-bang-tinh-du-lieu-sach-2" value="1" data-ri="2"> <span>Có tổng hợp nhưng tính cả dòng lỗi hoặc thiếu mẫu số</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t02-bang-tinh-du-lieu-sach-2" value="2" data-ri="2"> <span>Bảng tổng hợp và biểu đồ chỉ dùng dòng hợp lệ, ghi mẫu số</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t02-bang-tinh-du-lieu-sach-2" value="3" data-ri="2"> <span>Như mức 2, ghi chú nhóm mẫu nhỏ và xuất CSV UTF-8 kiểm tra lại được</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-tool-t02-bang-tinh-du-lieu-sach">Ghi chú riêng cho bài này</label><textarea id="notes-tool-t02-bang-tinh-du-lieu-sach" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 3 – nguyên tắc xử lý dữ liệu cá nhân</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#nd356-2025"><strong>356/2025/NĐ-CP</strong></a> – Quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân · <em>Điều 4 khoản 2 – phân quyền, giới hạn truy cập</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

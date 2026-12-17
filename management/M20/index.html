@@ -1,0 +1,749 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Trường đã có màn hình ở hầu hết phòng học nhưng học sinh hiếm khi tự thao tác, học liệu rời rạc, dữ liệu chưa có quy chế. Bài này hướng dẫn viết đề án 6 phần từ số đo thực trạng, căn cứ đã kiểm chứng, mục tiêu SMART có baseline, bốn trụ cột, lộ trình có cổng, RACI, dự toán, rủi ro và thước đo trước/sau; không cam kết 100% hay mức chính thức khi thiếu minh chứng."><title>M20 Đề án chuyển đổi số 2026–2030 khi đã có thiết bị nhưng thiếu chiến lược · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/management/">Nghiệp vụ</a></li><li><span aria-current="page">M20 Đề án chuyển đổi số 2026–2030 khi đã có thiết bị nhưng thiếu chiến lược</span></li></ol></nav><article class="lesson" data-lesson-id="pb-m20-de-an-chuyen-doi-so"><header><p class="badges"><span class="badge goc" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">GỐC</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Tiểu học</span><span class="badge muted">THCS</span><span class="badge muted">THPT</span><span class="badge muted">Nâng cao</span><span class="badge muted">90 phút</span><span class="badge muted">M20</span></p><h1>Đề án chuyển đổi số 2026–2030 khi đã có thiết bị nhưng thiếu chiến lược</h1><p class="lead">Trường đã có màn hình ở hầu hết phòng học nhưng học sinh hiếm khi tự thao tác, học liệu rời rạc, dữ liệu chưa có quy chế. Bài này hướng dẫn viết đề án 6 phần từ số đo thực trạng, căn cứ đã kiểm chứng, mục tiêu SMART có baseline, bốn trụ cột, lộ trình có cổng, RACI, dự toán, rủi ro và thước đo trước/sau; không cam kết 100% hay mức chính thức khi thiếu minh chứng.</p><dl class="kv"><dt>Dành cho</dt><dd>Hiệu trưởng, Phó hiệu trưởng, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b8/">Buổi 8: Workshop, phản biện và thu hoạch</a></dd><dt>Cần có trước</dt><dd>Đã có sản phẩm P1–P6 hoặc số đo thực trạng tương đương (tự đánh giá, báo cáo tuần, kho học liệu, quyền dữ liệu); Đã làm Lab L02 (RACI) và Lab L12 (Smart School) hoặc đọc kết quả mẫu; Biết dùng bảng tính để tính tỷ lệ và tổng</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Lập bảng căn cứ chỉ gồm văn bản đã kiểm chứng, ghi đúng trạng thái và nội dung được phép trích</li><li>Viết 4–6 mục tiêu SMART có baseline, mẫu số, thời điểm; loại bỏ cam kết 100% và mức chính thức không có minh chứng</li><li>Phân bổ nguồn lực cho bốn trụ cột theo ba giai đoạn có cổng chuyển giai đoạn, tổng khớp dự toán</li><li>Hoàn thiện RACI một A mỗi nhiệm vụ, bảng rủi ro có điểm và bảng thước đo trước/sau theo tổ, khối</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L01/">L01 Tự đánh giá chuyển đổi số bằng minh chứng</a></li><li><a href="/edu-ai-leadership-hub/lab/L02/">L02 Ma trận RACI</a></li><li><a href="/edu-ai-leadership-hub/lab/L12/">L12 Smart School</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-m20">p-m20</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/datasets/m20-thuoc-do-de-an-thpt.csv" download>Bảng thước đo trước/sau của đề án THPT giả lập (CSV)</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/m20-khung-de-an-cds-2026-2030.md" download>Khung đề án chuyển đổi số 2026–2030: 6 phần có hướng dẫn điền</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p><strong>Trường Minh Họa</strong> (trường THPT giả lập) có 28 lớp, 62 giáo viên (GV), 8 tổ chuyên môn. Ba năm qua, trường được trang bị màn hình hoặc máy chiếu cho 26/28 phòng học, hai phòng máy tính. Sở yêu cầu các trường xây dựng đề án chuyển đổi số giai đoạn 2026–2030. Bản dự thảo đầu tiên của nhóm soạn (tình huống giả lập) có những câu sau:</p>
+<ul>
+<li>“Phấn đấu 100% giáo viên ứng dụng thành thạo AI trong dạy học vào năm 2027.”</li>
+<li>“Trường đạt mức 3 về chuyển đổi số vào năm 2028.”</li>
+<li>“Căn cứ Điều 5 Nghị quyết 57-NQ/TW…” (nhóm soạn chưa đọc toàn văn, chép từ một bài báo).</li>
+<li>Dự toán: 70% kinh phí cho mua thêm thiết bị, 8% cho bồi dưỡng.</li>
+<li>Phân công: “Toàn thể hội đồng sư phạm thực hiện.”</li>
+</ul>
+<p>Số đo thực trạng thì kể một câu chuyện khác (khảo sát mẫu 400 tiết, tháng 11/2026, dữ liệu giả lập): 148 tiết có dùng thiết bị (37,0%), nhưng chỉ 21 tiết học sinh trực tiếp thao tác công cụ số (5,3%). Kho học liệu đã qua phản biện có 12 học liệu. Báo cáo tuần mất trung bình 240 phút. Chưa có quy chế nội bộ phân quyền học bạ số. Rà soát phát hiện 3 thư mục chia sẻ công khai chứa dữ liệu cá nhân.</p>
+<p>Hệ quả nếu giữ bản dự thảo: mục tiêu không đo được nên cuối giai đoạn không biết đạt hay không; trích căn cứ chưa kiểm chứng; tiếp tục mua thiết bị trong khi vấn đề là con người, học liệu và quy trình; không ai chịu trách nhiệm cuối. Mục tiêu của bài: một đề án <strong>6 phần</strong> đi từ số đo, có căn cứ đúng, mục tiêu đo được, nguồn lực khả thi và người chịu trách nhiệm rõ. Dữ liệu trong bài là hư cấu.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p>Đề án chuyển đổi số là <strong>kế hoạch thay đổi cách nhà trường làm việc</strong>, có thiết bị đi kèm, không phải danh mục mua sắm. Ba mức thường bị gộp:</p>
+<table>
+<thead>
+<tr>
+<th>Mức</th>
+<th>Nghĩa</th>
+<th>Ví dụ ở trường</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Số hóa thông tin</td>
+<td>Chuyển giấy thành tệp</td>
+<td>Quét biên bản giấy thành PDF</td>
+</tr>
+<tr>
+<td>Số hóa quy trình</td>
+<td>Luồng nộp – duyệt chạy trên hệ thống</td>
+<td>Báo cáo tuần qua biểu mẫu, không nhập lại (M04)</td>
+</tr>
+<tr>
+<td>Chuyển đổi số</td>
+<td>Thiết kế lại công việc và cách dạy, học</td>
+<td>Học sinh tự thao tác mô phỏng, GV phản hồi trên LMS, dữ liệu dùng để hỗ trợ</td>
+</tr>
+</tbody>
+</table>
+<p>Ẩn dụ đời thường: mua xe chưa phải là có kế hoạch đi đường dài. Cần biết đi đâu (mục tiêu), xe đang ở đâu (thực trạng), ai lái, ai đọc bản đồ (RACI), xăng bao nhiêu (dự toán), đường nào hay tắc (rủi ro), và đồng hồ đo quãng đường (thước đo).</p>
+<p><strong>Bốn trụ cột</strong> (Buổi 7): (1) thiết bị, hạ tầng; (2) nền tảng LMS (hệ thống quản lý học tập); (3) học liệu số và AI sư phạm; (4) phương pháp sư phạm số và quản trị. Trường thông minh không đồng nhất với mua thiết bị; bốn trụ cột phải đi cùng nhau.</p>
+<p><strong>Sáu phần của đề án</strong> (Buổi 8): (1) căn cứ đã kiểm chứng và thực trạng; (2) mục tiêu SMART; (3) nội dung trụ cột; (4) lộ trình; (5) RACI; (6) dự toán và rủi ro, kèm thước đo trước/sau.</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ dễ nhầm</th>
+<th>Nghĩa trong bài</th>
+<th>Không phải là</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Căn cứ đã kiểm chứng</td>
+<td>Văn bản có trong kho, đã đọc phần được trích</td>
+<td>Văn bản nghe nói, chép từ bài báo</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>Số đo trước khi làm, có ngày, nguồn</td>
+<td>Ước đoán “khoảng một nửa”</td>
+</tr>
+<tr>
+<td>SMART</td>
+<td>Cụ thể, Đo được, Khả thi, Liên quan, Có hạn</td>
+<td>Câu khẩu hiệu có chữ “phấn đấu”</td>
+</tr>
+<tr>
+<td>Cổng chuyển giai đoạn</td>
+<td>Điều kiện phải đạt mới làm giai đoạn sau</td>
+<td>Mốc thời gian tự động sang giai đoạn sau</td>
+</tr>
+<tr>
+<td>Thước đo trước/sau</td>
+<td>Cùng chỉ số, cùng cách đo, đo hai lần</td>
+<td>So trường mình với trường khác</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ đúng: “Thời gian tổng hợp báo cáo tuần từ 240 phút (trung bình 2 tuần, 11/2026) xuống 180 phút vào 05/2027 (giảm 25%).” Phản ví dụ: “Giảm mạnh thời gian làm báo cáo.”</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát hai phần của hình: hàng trên là 6 phần đề án theo thứ tự viết; hàng dưới là lộ trình 3 giai đoạn của Trường Minh Họa với số tiền, số giờ lấy từ Lab L12 mẫu B. Để ý vị trí hai cổng và việc giai đoạn 1 chi ít cho thiết bị.</p>
+<figure class="visual">
+<svg viewBox="0 0 760 310" role="img" aria-labelledby="m20-fig1-t m20-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="m20-fig1-t">Sáu phần đề án và lộ trình ba giai đoạn có cổng chuyển giai đoạn</title>
+  <desc id="m20-fig1-d">Hàng trên: 6 ô đánh số từ 1 đến 6: căn cứ và thực trạng; mục tiêu SMART; nội dung bốn trụ cột; lộ trình; RACI; dự toán, rủi ro, thước đo. Hàng dưới: trục thời gian 5 năm. Giai đoạn 1 năm 1 nền tảng và con người, 170 triệu đồng, 264 giờ bồi dưỡng. Giai đoạn 2 năm 2 đến 3 thí điểm 1 đến 2 tổ có đánh giá, 170 triệu, 196 giờ. Giai đoạn 3 năm 4 đến 5 nhân rộng phần đã đạt, 140 triệu, 140 giờ. Cổng 1 ở cuối năm 1: có baseline, nhóm nòng cốt, kế hoạch thí điểm được duyệt. Cổng 2 ở cuối năm 3: báo cáo thí điểm có số liệu trước và sau. Tổng phân bổ 480 triệu cộng dự phòng 20 bằng 500 triệu, số giả định.</desc>
+  <style>.m20h{font:600 13px system-ui,sans-serif;fill:#10233f}.m20s{font:12px system-ui,sans-serif;fill:#10233f}.m20p{fill:#f6f8fb;stroke:#1f3a5f;stroke-width:1.5}.m20g{fill:#e6f4f1;stroke:#0f766e;stroke-width:2}</style>
+  <rect x="10" y="20" width="116" height="56" rx="6" class="m20p"/><text x="18" y="42" class="m20h">1. Căn cứ</text><text x="18" y="62" class="m20s">và thực trạng</text>
+  <rect x="134" y="20" width="116" height="56" rx="6" class="m20p"/><text x="142" y="42" class="m20h">2. Mục tiêu</text><text x="142" y="62" class="m20s">SMART, baseline</text>
+  <rect x="258" y="20" width="116" height="56" rx="6" class="m20p"/><text x="266" y="42" class="m20h">3. Nội dung</text><text x="266" y="62" class="m20s">4 trụ cột</text>
+  <rect x="382" y="20" width="116" height="56" rx="6" class="m20p"/><text x="390" y="42" class="m20h">4. Lộ trình</text><text x="390" y="62" class="m20s">3 giai đoạn, cổng</text>
+  <rect x="506" y="20" width="116" height="56" rx="6" class="m20p"/><text x="514" y="42" class="m20h">5. RACI</text><text x="514" y="62" class="m20s">mỗi việc 1 A</text>
+  <rect x="630" y="20" width="120" height="56" rx="6" class="m20p"/><text x="638" y="42" class="m20h">6. Dự toán</text><text x="638" y="62" class="m20s">rủi ro, thước đo</text>
+  <rect x="60" y="110" width="136" height="90" class="m20g"/><text x="68" y="132" class="m20h">GĐ1 · Năm 1</text><text x="68" y="152" class="m20s">nền tảng, con người</text><text x="68" y="172" class="m20s">170 tr · 264 giờ</text>
+  <rect x="196" y="110" width="272" height="90" class="m20g"/><text x="206" y="132" class="m20h">GĐ2 · Năm 2–3</text><text x="206" y="152" class="m20s">thí điểm 1–2 tổ có đánh giá trước/sau</text><text x="206" y="172" class="m20s">170 tr · 196 giờ</text>
+  <rect x="468" y="110" width="272" height="90" class="m20g"/><text x="478" y="132" class="m20h">GĐ3 · Năm 4–5</text><text x="478" y="152" class="m20s">nhân rộng phần đã đạt cổng 2</text><text x="478" y="172" class="m20s">140 tr · 140 giờ</text>
+  <line x1="60" y1="222" x2="740" y2="222" stroke="#334" stroke-width="2"/>
+  <text x="96" y="240" class="m20s">Năm 1</text><text x="232" y="240" class="m20s">Năm 2</text><text x="368" y="240" class="m20s">Năm 3</text><text x="504" y="240" class="m20s">Năm 4</text><text x="640" y="240" class="m20s">Năm 5</text>
+  <path d="M196,212 l10,10 l-10,10 l-10,-10 z" fill="#8a5a00"/><path d="M468,212 l10,10 l-10,10 l-10,-10 z" fill="#8a5a00"/>
+  <text x="10" y="266" class="m20s">◆ Cổng 1 (cuối năm 1): có baseline, nhóm nòng cốt, kế hoạch thí điểm được duyệt.</text>
+  <text x="10" y="284" class="m20s">◆ Cổng 2 (cuối năm 3): báo cáo thí điểm có số liệu trước/sau và ý kiến người dùng.</text>
+  <text x="10" y="302" class="m20s">Tổng 480 triệu + dự phòng 20 = 500 triệu (giả định, Lab L12 mẫu B). Độ dài thanh theo thời gian, không theo tiền.</text>
+</svg>
+<figcaption>Hình 1. Sáu phần đề án và lộ trình ba giai đoạn có cổng (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<p>So sánh hai cách phân bổ 500 triệu đồng và 600 giờ bồi dưỡng (số giả định, lấy đúng từ Lab L12; trụ cột 1, 2 tự đánh giá Trung bình, trụ cột 3, 4 Yếu):</p>
+<table>
+<thead>
+<tr>
+<th>Trụ cột</th>
+<th style="text-align: right">Mẫu A – tiền</th>
+<th style="text-align: right">Mẫu A – giờ</th>
+<th style="text-align: right">Mẫu B – tiền</th>
+<th style="text-align: right">Mẫu B – giờ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Thiết bị, hạ tầng</td>
+<td style="text-align: right">350 (70%)</td>
+<td style="text-align: right">60</td>
+<td style="text-align: right">180 (36%)</td>
+<td style="text-align: right">40</td>
+</tr>
+<tr>
+<td>2. LMS</td>
+<td style="text-align: right">60</td>
+<td style="text-align: right">120</td>
+<td style="text-align: right">80</td>
+<td style="text-align: right">120</td>
+</tr>
+<tr>
+<td>3. Học liệu số, AI sư phạm</td>
+<td style="text-align: right">50</td>
+<td style="text-align: right">100</td>
+<td style="text-align: right">130</td>
+<td style="text-align: right">200</td>
+</tr>
+<tr>
+<td>4. Phương pháp, quản trị</td>
+<td style="text-align: right">40 (8%)</td>
+<td style="text-align: right">80 (khoảng 13%)</td>
+<td style="text-align: right">90</td>
+<td style="text-align: right">240 (40%)</td>
+</tr>
+<tr>
+<td>Cộng</td>
+<td style="text-align: right">500</td>
+<td style="text-align: right">360</td>
+<td style="text-align: right">480 + 20 dự phòng</td>
+<td style="text-align: right">600</td>
+</tr>
+</tbody>
+</table>
+<p>Quan sát: mẫu A không vượt ngân sách nhưng bị cảnh báo vì thiết bị trên 60% khi trụ cột 3, 4 yếu; trụ cột 4 dưới 15% cả tiền và giờ; trụ cột 4 dưới 25% giờ; còn 240 giờ chưa dùng. Mẫu B không có cảnh báo đánh đổi, còn 20 triệu dự phòng.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí, truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: khung mẫu + bảng tính + lab</td>
+<td>Điền khung 6 phần (<code>tpl-m20-khung-de-an-cds</code>), tính thước đo trong bảng tính, cân đối bằng Lab L12, kiểm RACI bằng Lab L02</td>
+<td>Thấp; lab chạy trên trình duyệt, không gửi dữ liệu</td>
+<td>Nhóm soạn phải tự viết lời văn</td>
+<td><strong>Mặc định</strong>; đủ để hoàn thành P7</td>
+</tr>
+<tr>
+<td>Không AI: hội thảo giấy</td>
+<td>In khung, mỗi tổ điền thực trạng, dán lên bảng, nhóm soạn tổng hợp</td>
+<td>Thấp</td>
+<td>Tốn thời gian tổng hợp</td>
+<td>Trường muốn nhiều GV tham gia, thiếu máy</td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Dán thực trạng tổng hợp, nguồn lực, danh sách căn cứ đã kiểm để soạn nháp 6 phần (prompt <code>p-m20</code>)</td>
+<td>Miễn phí hoặc trả phí tùy dịch vụ</td>
+<td>Dễ bịa văn bản, số điều, thêm “100%”; phải đối chiếu từng dòng</td>
+<td>Khi đã có đủ số đo, cần bản nháp lời văn nhanh</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Trong môi trường được phép: đọc các tệp P1–P6 giả lập, ghép thành bản nháp, tính bảng dự toán, liệt kê điểm cần kiểm</td>
+<td>Cần môi trường Agent nhà trường cho phép</td>
+<td>Không cho Agent gửi đề án, đăng công khai hay sửa tệp gốc; xem thay đổi trước khi nhận</td>
+<td>Nhóm soạn quen Agent, có nhiều tệp nguồn</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có</td>
+<td>Phần mềm quản lý trường, công cụ tự đánh giá của ngành (nếu có, đã phân quyền)</td>
+<td>Theo hợp đồng</td>
+<td>Không thay được phần chiến lược</td>
+<td>Lấy số đo thực trạng</td>
+</tr>
+</tbody>
+</table>
+<p>Phần cốt lõi <strong>không cần AI</strong>: đề án tốt đến từ số đo và quyết định của Ban Giám hiệu. AI chỉ giúp viết nháp và rà lỗi. AI <strong>không</strong> phê duyệt đề án, không gán mức chuyển đổi số chính thức, không chọn nhà cung cấp.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p>Lab trong website chạy ngoại tuyến trên trình duyệt. Tên nút ở các công cụ văn phòng theo hiểu biết chung; bài chưa chụp màn hình trên tài khoản thật, nếu giao diện khác hãy tìm nút có cùng chức năng.</p>
+<p><strong>Bước 1. Lập nhóm soạn và mở khung.</strong> Hiệu trưởng (A) cử nhóm soạn: PHT chuyên môn (trưởng nhóm), PHT cơ sở vật chất, 2 tổ trưởng, nhân viên thiết bị/CNTT. Tải khung <code>tpl-m20-khung-de-an-cds</code>, lưu vào thư mục nhóm với tên <code>DeAnCDS_2026-2030_v0.1_YYYYMMDD</code>.</p>
+<ul>
+<li>Lỗi thường gặp: một người viết một mình. Cách sửa: mỗi phần có người viết và người đọc chéo.</li>
+</ul>
+<p><strong>Bước 2. Lập bảng căn cứ (Phần 1.1).</strong> Chỉ chép từ kho văn bản của khóa, kèm trạng thái. Với Trường Minh Họa:</p>
+<ul>
+<li>Đã có hiệu lực, được trích nội dung: TT 18/2026 (6 miền, 20 năng lực thành phần, 3 cấp độ, miền 6 trí tuệ nhân tạo; không quy định tỷ lệ phân nhóm GV); TT 02/2025 (6 miền, 24 năng lực thành phần cho người học); TT 15/2026 (Điều 17 khoản 5; Điều 21 khoản 4); TT 70/2026 (Điều 22 khoản 6 quy chế nội bộ phân quyền); Luật 91/2025 (Điều 3, Điều 23 khoản 1); NĐ 356/2025 (Điều 4); QĐ 2422/QĐ-BGDĐT (4 mạch năng lực, 12 tiết/lớp/năm học).</li>
+<li>Chỉ nêu tên: NQ 57-NQ/TW (chưa mở toàn văn); QĐ 131/QĐ-TTg (đề án giai đoạn 2022–2025, định hướng đến 2030; cần kiểm tra; không nhầm với quyết định cùng số năm 2026); Luật 134/2025/QH15 (hiệu lực 01/03/2026, chưa đọc toàn văn).</li>
+<li>QĐ 4725/QĐ-BGDĐT: chỉ nêu là bộ chỉ số, tiêu chí đánh giá chuyển đổi số cơ sở giáo dục phổ thông và GDTX; phải lấy bản gốc và phụ lục, kiểm tra cập nhật trước khi dùng để tự đánh giá. Không trích tiêu chí, không ghi mức.</li>
+<li>Lỗi thường gặp: chép “Điều 5 NQ 57” từ bài báo. Cách sửa: xóa số điều, ghi “chỉ nêu tên – cần kiểm tra toàn văn”.</li>
+</ul>
+<p><strong>Bước 3. Đo thực trạng và baseline (Phần 1.2).</strong> Lấy số từ các sản phẩm đã làm: tự đánh giá minh chứng (Lab L01), thời gian báo cáo tuần (M04), sổ kho học liệu (M19), rà soát quyền chia sẻ (M14), danh mục tài sản (M12). Khảo sát mẫu tiết học: chọn ngẫu nhiên 400 tiết trong 2 tuần, ghi “có dùng thiết bị” và “học sinh trực tiếp thao tác”. Ghi mỗi số kèm mẫu số, nguồn, ngày đo.</p>
+<ul>
+<li>Kết quả với dữ liệu giả lập: 148/400 = 37,0%; 21/400 = 5,3%; 12/62 = 19,4%; 240 phút; 12 học liệu; 3 thư mục chia sẻ công khai; 0/96 thiết bị có lịch bảo trì.</li>
+<li>Lỗi thường gặp: dùng số tiết dùng thiết bị làm thước đo chất lượng dạy. Cách sửa: giữ số này để theo dõi, không đặt mục tiêu, không đánh giá cá nhân GV.</li>
+</ul>
+<p><strong>Bước 4. Viết mục tiêu SMART (Phần 2).</strong> Mỗi mục tiêu gắn một hạn chế ở thực trạng. Mẫu câu: “[Chỉ số] từ [baseline] lên/xuống [mục tiêu] vào [thời điểm], đo bằng [nguồn]”. Với Trường Minh Họa:</p>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Mục tiêu</th>
+<th>Baseline (11/2026)</th>
+<th>Mục tiêu</th>
+<th>Thời điểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MT1</td>
+<td>GV tự đánh giá có minh chứng đạt cấp độ trường quy ước ở các năng lực miền 6 (TT 18/2026), tổng hợp theo tổ</td>
+<td>12/62 (19,4%)</td>
+<td>31/62 (50,0%)</td>
+<td>05/2028</td>
+</tr>
+<tr>
+<td>MT2</td>
+<td>Thời gian tổng hợp báo cáo tuần (giảm tải)</td>
+<td>240 phút</td>
+<td>180 phút (giảm 25%)</td>
+<td>05/2027</td>
+</tr>
+<tr>
+<td>MT3</td>
+<td>Học liệu đã qua phản biện PLC trong kho</td>
+<td>12</td>
+<td>96</td>
+<td>05/2028</td>
+</tr>
+<tr>
+<td>MT4</td>
+<td>Tiết học sinh trực tiếp thao tác công cụ số (mẫu 400 tiết)</td>
+<td>21 (5,3%)</td>
+<td>60 (15,0%)</td>
+<td>05/2028</td>
+</tr>
+<tr>
+<td>MT5</td>
+<td>Lớp thí điểm đủ 12 tiết giáo dục AI (QĐ 2422) có đánh giá trước/sau</td>
+<td>0</td>
+<td>4 lớp 10</td>
+<td>Năm học 2027–2028</td>
+</tr>
+<tr>
+<td>MT6</td>
+<td>Quy chế nội bộ phân quyền học bạ số (TT 70/2026 Điều 22 khoản 6); thư mục chia sẻ công khai chứa dữ liệu cá nhân</td>
+<td>Chưa có; 3</td>
+<td>Ban hành; 0 ở mỗi lần rà soát</td>
+<td>12/2027</td>
+</tr>
+</tbody>
+</table>
+<p>Cấp độ “trường quy ước” ở MT1 phải lấy từ phụ lục TT 18/2026 (cần đọc phụ lục riêng cho CBQL và GV); TT 18/2026 không quy định tỷ lệ GV phải đạt, nên 50% là mục tiêu nội bộ.</p>
+<ul>
+<li>Lỗi thường gặp: “100% GV”. Cách sửa: thay bằng số có baseline; nếu muốn đặt mức cao, giải thích nguồn lực ở Phần 6.</li>
+</ul>
+<p><strong>Bước 5. Nội dung trụ cột và phân bổ (Phần 3) bằng Lab L12.</strong> Mở <strong>Lab L12</strong>, bấm <strong>Nạp mẫu A – dồn tiền vào thiết bị</strong>, đọc phần Đánh đổi; sau đó <strong>Nạp mẫu B – cân đối</strong>. Chỉnh theo trường mình (ngân sách giả định, giờ bồi dưỡng, hiện trạng từng trụ cột). Mỗi trụ cột ghi 2–4 nhiệm vụ, mỗi nhiệm vụ nói phục vụ MT nào. Ví dụ trụ cột 3: lập kho học liệu có phiên bản, giấy phép (MT3); trụ cột 4: bồi dưỡng đồng đẳng 15 phút/tuần, dự giờ có phiếu tiêu chí (MT1, MT4), quy chế dữ liệu (MT6).</p>
+<ul>
+<li>Kết quả nhìn thấy với mẫu B: không có cảnh báo đánh đổi; ghi nhận còn 20 triệu dự phòng.</li>
+</ul>
+<p><strong>Bước 6. Lộ trình có cổng (Phần 4).</strong> Trong Lab L12, đọc bảng <strong>Lộ trình 3 giai đoạn tự đề xuất</strong>. Quy tắc chia của lab: trụ cột Yếu 50/30/20%, Trung bình 30/40/30%, Khá 20/40/40%; riêng thiết bị chưa Yếu 20/40/40% (mua theo kết quả thí điểm). Với mẫu B:</p>
+<table>
+<thead>
+<tr>
+<th>Trụ cột (hiện trạng)</th>
+<th style="text-align: right">GĐ1</th>
+<th style="text-align: right">GĐ2</th>
+<th style="text-align: right">GĐ3</th>
+<th style="text-align: right">Cộng</th>
+<th>Giờ GĐ1/GĐ2/GĐ3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Thiết bị (Trung bình)</td>
+<td style="text-align: right">36</td>
+<td style="text-align: right">72</td>
+<td style="text-align: right">72</td>
+<td style="text-align: right">180</td>
+<td>8 / 16 / 16</td>
+</tr>
+<tr>
+<td>2. LMS (Trung bình)</td>
+<td style="text-align: right">24</td>
+<td style="text-align: right">32</td>
+<td style="text-align: right">24</td>
+<td style="text-align: right">80</td>
+<td>36 / 48 / 36</td>
+</tr>
+<tr>
+<td>3. Học liệu (Yếu)</td>
+<td style="text-align: right">65</td>
+<td style="text-align: right">39</td>
+<td style="text-align: right">26</td>
+<td style="text-align: right">130</td>
+<td>100 / 60 / 40</td>
+</tr>
+<tr>
+<td>4. Phương pháp (Yếu)</td>
+<td style="text-align: right">45</td>
+<td style="text-align: right">27</td>
+<td style="text-align: right">18</td>
+<td style="text-align: right">90</td>
+<td>120 / 72 / 48</td>
+</tr>
+<tr>
+<td><strong>Cộng</strong></td>
+<td style="text-align: right"><strong>170</strong></td>
+<td style="text-align: right"><strong>170</strong></td>
+<td style="text-align: right"><strong>140</strong></td>
+<td style="text-align: right"><strong>480</strong></td>
+<td><strong>264 / 196 / 140</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Thời gian: GĐ1 đến hết năm học 2026–2027; GĐ2 năm học 2027–2028 và 2028–2029; GĐ3 năm học 2029–2030 và tổng kết 2030. Ghi rõ hai cổng như Hình 1. Bấm <strong>Xuất Markdown</strong> để dán bảng vào Phần 4 và 6.</p>
+<p><strong>Bước 7. RACI (Phần 5) bằng Lab L02.</strong> Mở <strong>Lab L02</strong>, nhập 8 nhiệm vụ × 6 vai trò, sửa đến khi mỗi nhiệm vụ đúng một A:</p>
+<table>
+<thead>
+<tr>
+<th>Nhiệm vụ</th>
+<th>HT</th>
+<th>PHT CM</th>
+<th>PHT CSVC</th>
+<th>Tổ trưởng</th>
+<th>NV TB/CNTT</th>
+<th>GV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Khảo sát thực trạng, baseline</td>
+<td>A</td>
+<td>R</td>
+<td>R</td>
+<td>C</td>
+<td>R</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Bồi dưỡng năng lực số (TT 18/2026)</td>
+<td>I</td>
+<td>A</td>
+<td>I</td>
+<td>R</td>
+<td>C</td>
+<td>R</td>
+</tr>
+<tr>
+<td>Kho học liệu, PLC</td>
+<td>I</td>
+<td>A</td>
+<td>–</td>
+<td>R</td>
+<td>C</td>
+<td>R</td>
+</tr>
+<tr>
+<td>Kiểm kê, bảo trì, lịch dùng thiết bị</td>
+<td>I</td>
+<td>C</td>
+<td>A</td>
+<td>C</td>
+<td>R</td>
+<td>I</td>
+</tr>
+<tr>
+<td>LMS: chuẩn hóa lớp, phân quyền</td>
+<td>I</td>
+<td>A</td>
+<td>C</td>
+<td>C</td>
+<td>R</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Quy chế phân quyền dữ liệu, học bạ số</td>
+<td>A</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>R</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Thí điểm 12 tiết giáo dục AI</td>
+<td>I</td>
+<td>A</td>
+<td>C</td>
+<td>R</td>
+<td>C</td>
+<td>R</td>
+</tr>
+<tr>
+<td>Đánh giá giữa kỳ, điều chỉnh đề án</td>
+<td>A</td>
+<td>R</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Lỗi thường gặp: “toàn thể hội đồng sư phạm” là R và A. Cách sửa: chọn một người chịu trách nhiệm cuối; nhiều R được nếu có lý do.</li>
+</ul>
+<p><strong>Bước 8. Dự toán, rủi ro, thước đo (Phần 6).</strong> Dán bảng dự toán từ Bước 6, thêm dòng dự phòng 20 triệu, tổng 500. Nguồn kinh phí ghi theo quy định tài chính hiện hành (cần kiểm tra văn bản). Bảng rủi ro, điểm = khả năng × tác động (6–9 cao, 3–4 trung bình, 1–2 thấp):</p>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Rủi ro</th>
+<th style="text-align: right">KN</th>
+<th style="text-align: right">TĐ</th>
+<th style="text-align: right">Điểm</th>
+<th>Biện pháp</th>
+<th>Theo dõi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Thiết bị mua nhưng ít dùng</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">6 (cao)</td>
+<td>GĐ1 chỉ 36 triệu cho thiết bị; mua theo kết quả thí điểm; lịch sử dụng</td>
+<td>PHT CSVC</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Lộ dữ liệu học sinh do chia sẻ sai quyền hoặc dán vào AI công cộng</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">6 (cao)</td>
+<td>Ma trận quyền, rà soát học kỳ, quy định dùng AI, diễn tập 1 lần/năm</td>
+<td>HT</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>GV quá tải khi vừa dạy vừa thí điểm</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">4 (TB)</td>
+<td>Thí điểm 1–2 tổ; giảm báo cáo (MT2); bồi dưỡng đồng đẳng 15 phút</td>
+<td>PHT CM</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Căn cứ thay đổi hoặc chưa kiểm chứng</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">4 (TB)</td>
+<td>Rà bảng căn cứ mỗi học kỳ</td>
+<td>PHT CM</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Kinh phí thực tế thấp hơn dự kiến</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">6 (cao)</td>
+<td>Giữ trụ cột 3, 4 (chủ yếu là giờ người); cắt hạng mục thiết bị GĐ3 trước</td>
+<td>HT</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Công cụ miễn phí đổi điều khoản hoặc ngừng</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">4 (TB)</td>
+<td>Dữ liệu xuất được (CSV, Markdown); không phụ thuộc một nhà cung cấp</td>
+<td>NV CNTT</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>Mạng không đủ cho học sinh thao tác</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">6 (cao)</td>
+<td>Phương án ngoại tuyến, lịch phòng máy</td>
+<td>PHT CSVC</td>
+</tr>
+</tbody>
+</table>
+<p>Với R2: nếu vi phạm dữ liệu cá nhân có thể gây tổn hại, thông báo chậm nhất 72 giờ cho cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an (Điều 23 Luật 91/2025). Bảng thước đo: dùng tệp <code>ds-m20-thuoc-do-de-an</code> (9 chỉ số, mỗi chỉ số có công thức, mẫu số, baseline, mốc 05/2027, 05/2028, 05/2030).</p>
+<p><strong>Bước 9. Phản biện, hoàn thiện, trình duyệt.</strong> Lấy ý kiến các tổ (1 tuần). Phản biện theo rubric ở mục 10 (Buổi 8: 15 phút trình bày, 5 phút phản biện). Sửa, lên phiên bản v1.0, trình người có thẩm quyền phê duyệt theo quy định hiện hành (cần kiểm tra văn bản). Nếu có dùng AI soạn nháp, nhóm soạn đọc lại và đối chiếu từng số trước khi trình.</p>
+<p><strong>SOP xây dựng đề án (10 bước, tính từ khi có quyết định lập nhóm soạn):</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Việc</th>
+<th>R</th>
+<th>A</th>
+<th>Hạn (ví dụ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lập nhóm soạn, mở khung</td>
+<td>PHT CM</td>
+<td>HT</td>
+<td>Tuần 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Bảng căn cứ có trạng thái</td>
+<td>PHT CM</td>
+<td>HT</td>
+<td>Tuần 1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Đo thực trạng, baseline</td>
+<td>PHT CM, PHT CSVC, NV CNTT</td>
+<td>HT</td>
+<td>Tuần 2–3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Mục tiêu SMART</td>
+<td>Nhóm soạn</td>
+<td>HT</td>
+<td>Tuần 4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Trụ cột, phân bổ (Lab L12)</td>
+<td>PHT CM</td>
+<td>HT</td>
+<td>Tuần 4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Lộ trình có cổng, RACI (Lab L02)</td>
+<td>PHT CM</td>
+<td>HT</td>
+<td>Tuần 5</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Dự toán, rủi ro, thước đo</td>
+<td>PHT CSVC, kế toán</td>
+<td>HT</td>
+<td>Tuần 5</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Lấy ý kiến tổ, phản biện</td>
+<td>Tổ trưởng</td>
+<td>PHT CM</td>
+<td>Tuần 6</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Hoàn thiện, trình duyệt theo thẩm quyền</td>
+<td>PHT CM</td>
+<td>HT</td>
+<td>Tuần 7</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Đo thước đo, đánh giá, điều chỉnh hằng năm</td>
+<td>PHT CM</td>
+<td>HT</td>
+<td>Tháng 5 mỗi năm</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>Đầu vào: khung <code>tpl-m20-khung-de-an-cds</code>, bảng thước đo <code>ds-m20-thuoc-do-de-an</code> (CSV, dữ liệu giả lập), Lab L12, Lab L02, Lab L01.</p>
+<ol>
+<li>Mở Lab L12, nạp mẫu A. Ghi lại các cảnh báo. Nạp mẫu B. Kiểm tra lộ trình ra 170/170/140 triệu và 264/196/140 giờ. Bấm <strong>Xuất Markdown</strong>.</li>
+<li>Thử sửa trụ cột 1 của mẫu B thành 220 triệu: tổng 520 vượt 500, lab phải báo lỗi và khóa xuất. Đặt lại 180.</li>
+<li>Mở tệp CSV, tính lại tỷ lệ của T2 (12/62, 20/62, 31/62, 40/62) và T4 (21/400, 40/400, 60/400, 80/400). Đối chiếu với mục 7.</li>
+<li>Mở Lab L02, nhập bảng RACI ở Bước 7, cố ý thêm A thứ hai ở dòng “Quy chế phân quyền dữ liệu” để thấy cảnh báo, rồi sửa.</li>
+<li>Điền khung 6 phần cho trường của mình (thay số giả lập bằng số đo thật ở trường, đã loại dữ liệu cá nhân). Phần nào chưa có số thì ghi “cần đo”, không ước đoán.</li>
+<li>(Tùy chọn, có AI) Mở prompt <code>p-m20</code> trong thư viện, điền 5 biến: <em>trường</em>, <em>cấp học</em>, <em>thực trạng</em>, <em>nguồn lực</em>, <em>căn cứ đã kiểm</em>. Dán vào công cụ AI được nhà trường cho phép. Dùng checklist mục 7 để rà bản nháp: tìm “100%”, “mức 3”, số điều lạ.</li>
+<li>Đổi bản với một nhóm khác, phản biện theo rubric mục 10 trong 5 phút.</li>
+</ol>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra đúng (đoạn tóm tắt đề án, Trường Minh Họa): “Trường có thiết bị ở 26/28 phòng học nhưng học sinh trực tiếp thao tác ở 21/400 tiết khảo sát (5,3%); trụ cột học liệu và phương pháp tự đánh giá Yếu. Đề án 2026–2030 ưu tiên con người và học liệu ở giai đoạn 1 (170 triệu, 264 giờ bồi dưỡng, trong đó thiết bị 36 triệu), thí điểm ở giai đoạn 2, nhân rộng phần đạt cổng ở giai đoạn 3. Sáu mục tiêu có baseline 11/2026, ví dụ GV đạt cấp độ quy ước ở miền 6 từ 12/62 lên 31/62 vào 05/2028. Tổng dự toán 480 triệu cộng 20 triệu dự phòng (số giả định). Đề án không gán mức chuyển đổi số chính thức; việc tự đánh giá theo QĐ 4725/QĐ-BGDĐT thực hiện sau khi có bản gốc và phụ lục.”</p>
+<p>Checklist trước khi nộp phản biện:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Đủ 6 phần theo đúng thứ tự.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mọi căn cứ có trong kho, có trạng thái; NQ 57, QĐ 131, Luật 134 chỉ nêu tên; QĐ 4725 không trích tiêu chí.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có “100%”, “đạt mức 3”, “đạt chuẩn” không có minh chứng.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mỗi mục tiêu có baseline, mẫu số, thời điểm, nguồn đo; ít nhất một mục tiêu giảm tải.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Bốn trụ cột đều có tiền hoặc giờ; thiết bị không quá 60% khi trụ cột 3, 4 yếu (hoặc có giải thích).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Lộ trình có hai cổng; tổng ba giai đoạn khớp dự toán.</li>
+<li class="task-list-item"><input type="checkbox" disabled> RACI: mỗi dòng đúng một A.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Có rủi ro dữ liệu cá nhân và cách thông báo theo Điều 23 Luật 91/2025.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Thước đo báo theo tổ, khối; không xếp hạng cá nhân; không có tên người.</li>
+</ul>
+<p>Ca kiểm thử:</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lab L12 mẫu A</td>
+<td>Cảnh báo thiết bị 70% &gt; 60% khi trụ cột 3, 4 yếu; trụ cột 4 dưới 15% tiền và giờ; trụ cột 4 dưới 25% giờ; ghi nhận còn 240 giờ</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Lab L12 mẫu B</td>
+<td>Không cảnh báo đánh đổi; còn 20 triệu; GĐ 170/170/140 triệu, 264/196/140 giờ</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Mẫu B, thiết bị sửa thành 220</td>
+<td>Lỗi tổng 520 vượt 500 (thừa 20), khóa xuất</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Mục tiêu “100% GV thành thạo AI vào 2027”</td>
+<td>Không đạt SMART: không đo được, không baseline, cam kết 100%; sửa thành dạng MT1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Câu “trường đạt mức 3 theo QĐ 4725 vào 2028”</td>
+<td>Xóa; thay bằng kế hoạch tự đánh giá sau khi có bản gốc, phụ lục</td>
+</tr>
+<tr>
+<td>6</td>
+<td>“Căn cứ Điều 5 NQ 57-NQ/TW”</td>
+<td>Xóa số điều; ghi “chỉ nêu tên – cần kiểm tra toàn văn”</td>
+</tr>
+<tr>
+<td>7</td>
+<td>RACI dòng quy chế dữ liệu có HT = A và PHT CM = A</td>
+<td>Lab L02 cảnh báo nhiều người cùng chịu trách nhiệm cuối; giữ một A</td>
+</tr>
+<tr>
+<td>8</td>
+<td>T2: 12/62, 31/62, 40/62</td>
+<td>19,4%; 50,0%; 64,5%</td>
+</tr>
+<tr>
+<td>9</td>
+<td>T4: 21/400, 60/400</td>
+<td>5,3%; 15,0%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Rủi ro KN 2, TĐ 3</td>
+<td>Điểm 6, mức cao</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai nhanh: cộng cột GĐ1 + GĐ2 + GĐ3 của mỗi trụ cột phải bằng cột Cộng; tổng các trụ cột cộng dự phòng phải bằng nguồn lực. Mục tiêu nào không chỉ ra được dòng tương ứng trong bảng thước đo là mục tiêu chưa đo được.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Định hướng “trường mầm non số an toàn – nhân văn”: số hóa quy trình dinh dưỡng, bán trú (M17), y tế, thu chi (M11); kết nối phụ huynh đúng kênh (M09); chơi mà học, trẻ không dùng AI, hạn chế màn hình, AI chỉ hỗ trợ GV chuẩn bị. TT 15/2026 và QĐ 4725 <strong>không</strong> áp dụng cho mầm non; dùng Điều lệ trường mầm non hiện hành (cần kiểm tra văn bản) và bộ tự đánh giá nội bộ; không gọi QĐ 1904 là chuẩn mức độ chuyển đổi số mầm non. TT 18/2026 áp dụng cho GV, CBQL cơ sở giáo dục mầm non nên MT bồi dưỡng dùng được. Dữ liệu trẻ em có quy định riêng (Luật 91/2025, Điều 24). Ví dụ mục tiêu: thời gian chốt suất ăn từ giờ báo đến khi bếp nhận phiếu, có baseline.</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>Trọng tâm nâng năng lực GV, hồ sơ phù hợp luật (học bạ số theo TT 70/2026, quy chế phân quyền Điều 22 khoản 6), bồi dưỡng đồng đẳng 15 phút/tuần. Đánh giá học sinh theo TT 27/2020 đã được sửa đổi bởi TT 89/2026; đề án không đặt mục tiêu điểm số hay tỷ lệ xếp loại. Giáo dục AI cho học sinh: đối chiếu phụ lục QĐ 2422 để biết lớp và nội dung áp dụng trước khi đặt mục tiêu. Học sinh thao tác thiết bị phải phù hợp lứa tuổi, có phương án không màn hình.</p>
+<h3 id="thcs">THCS</h3>
+<p>Trọng tâm quản trị chuyên môn (kiểm tra nội bộ bằng minh chứng tự nhiên – M18), khảo thí (ma trận, đặc tả, đáp án có phản biện), công dân số (khung năng lực số người học TT 02/2025, chọn năng lực thành phần theo phụ lục), STEM phù hợp. Đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026. Mục tiêu ví dụ: số đề kiểm tra định kỳ có ma trận, đặc tả đã phản biện; không dùng số lượt đăng nhập làm thước đo chất lượng GV.</p>
+<h3 id="thpt">THPT</h3>
+<p>Ví dụ chính của bài (tham chiếu Lab L12 mẫu B). Trọng tâm quản trị dữ liệu (phân quyền học bạ số, sao lưu khảo thí), ôn thi có dữ liệu giả lập để luyện phân tích, AI Skills cho GV có kiểm thử. Thí điểm 12 tiết giáo dục AI theo QĐ 2422 ở một khối trước khi mở rộng. Kiểm tra trên máy tính có phương án dự phòng (TT 89/2026). Không dùng dự báo kết quả thi làm quyết định tự động; không lấy riêng tỷ lệ khá giỏi, tốt nghiệp để khen thưởng (Chỉ thị 37/CT-TTg).</p>
+<p>Điều kiện khó khăn: trường không có kinh phí đầu tư giai đoạn 1 vẫn làm được trụ cột 3, 4 (chủ yếu là giờ người) và đo baseline; đề án ghi rõ hạng mục thiết bị “chỉ triển khai khi có nguồn”. Mạng yếu: ưu tiên học liệu in được, mô phỏng chạy ngoại tuyến, lịch phòng máy. Điểm trường lẻ: đề án có mục riêng, không lấy số trung bình của điểm chính thay cho điểm lẻ.</p>
+<p><strong>Cảnh báo pháp lý:</strong> đề án chỉ trích văn bản có trong kho và chỉ nội dung đã kiểm. NQ 57-NQ/TW, QĐ 131/QĐ-TTg đang ở trạng thái cần kiểm tra; Luật 134/2025/QH15 chưa được đọc toàn văn; QĐ 4725/QĐ-BGDĐT phải lấy bản gốc và phụ lục trước khi dùng để tự đánh giá, không ghi mức chính thức khi chưa có minh chứng. TT 18/2026 không quy định tỷ lệ phân nhóm GV; mọi tỷ lệ trong mục tiêu là mục tiêu nội bộ. Hồ sơ điện tử là chủ yếu (TT 15/2026, Điều 21 khoản 4) nhưng từng loại hồ sơ vẫn theo quy định riêng; không cam kết “100% hồ sơ điện tử”. Ứng dụng AI phải an toàn, có kiểm soát (TT 15/2026, Điều 17 khoản 5). Dữ liệu cá nhân xử lý theo Luật 91/2025 và NĐ 356/2025 (NĐ 13/2023 đã hết hiệu lực từ 01/01/2026). Quy trình phê duyệt đề án, nguồn kinh phí theo quy định hiện hành (cần kiểm tra văn bản). Các trích dẫn chưa qua người duyệt pháp lý.</p>
+<p><strong>Chỉ số hiệu quả</strong> (đo theo tổ, khối và trường, không xếp hạng cá nhân): 9 chỉ số trong tệp <code>ds-m20-thuoc-do-de-an</code>, mỗi chỉ số đo hai lần trở lên theo cùng cách đo, baseline 11/2026. Báo cáo hằng năm vào tháng 5. Phân biệt tương quan và tác động: tăng số tiết học sinh thao tác không chứng minh kết quả học tập tăng; muốn kết luận tác động cần thiết kế đánh giá phù hợp. Không hứa trước kết quả.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Workshop 90 phút cho Hiệu trưởng dẫn nhóm soạn đề án ở trường (theo khung 10–15–20–35–10 của khóa; người được hướng dẫn tự làm, người hướng dẫn đặt câu hỏi):</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Vấn đề: chiếu 5 câu của bản dự thảo đầu (100%, mức 3, Điều 5 NQ 57, 70% thiết bị, “toàn thể hội đồng”)</td>
+<td>“Câu nào không kiểm tra được vào năm 2030?”</td>
+</tr>
+<tr>
+<td>10–25</td>
+<td>Bản chất: ba mức số hóa, bốn trụ cột, sáu phần; xem Hình 1</td>
+<td>“Vì sao giai đoạn 1 chi ít cho thiết bị?”</td>
+</tr>
+<tr>
+<td>25–45</td>
+<td>Demo: Lab L12 mẫu A rồi mẫu B; đọc cảnh báo; xuất Markdown</td>
+<td>“Mẫu A không vượt ngân sách, sao vẫn bị cảnh báo?”</td>
+</tr>
+<tr>
+<td>45–80</td>
+<td>Thực hành: chia 3 nhóm viết Phần 1.2 + Phần 2, Phần 4 + 5 (Lab L02), Phần 6; ghép lại</td>
+<td>“Mục tiêu này đo bằng dòng nào trong bảng thước đo? Ai là A?”</td>
+</tr>
+<tr>
+<td>80–90</td>
+<td>Phản biện chéo theo rubric, chốt việc tuần tới</td>
+<td>“Khi nào không dùng AI cho đề án? Ai phê duyệt?”</td>
+</tr>
+</tbody>
+</table>
+<p>Kịch bản trình bày ở Buổi 8 (mỗi đại diện): 15 phút trình bày (2 phút thực trạng bằng số, 4 phút mục tiêu, 4 phút lộ trình và nguồn lực, 3 phút RACI và rủi ro, 2 phút thước đo), 5 phút phản biện theo 4 tiêu chí rubric.</p>
+<p>Hoạt động đồng đẳng: hai nhóm đổi đề án, mỗi nhóm tìm 3 điểm cần sửa theo checklist mục 7 (một về căn cứ, một về mục tiêu, một về khả thi). Hỗ trợ 1:1 cho CBQL chưa quen bảng tính: ngồi cạnh, để họ tự nhập ngân sách vào Lab L12 và tự đọc cảnh báo; người hướng dẫn chỉ hỏi “con số này lấy từ đâu?”.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Đề án là sản phẩm <strong>P7</strong> (60% điểm khóa). Tự đánh giá theo rubric 4 tiêu chí bên dưới, mỗi tiêu chí mức 0–3 (0 = không có minh chứng, 1 = đang hình thành, 2 = đạt, 3 = vượt yêu cầu), quy đổi theo trọng số 20% – 35% – 30% – 15%. Ví dụ mức 2, 3, 2, 2: 20 × 2/3 + 35 × 3/3 + 30 × 2/3 + 15 × 2/3 = 13,3 + 35 + 20 + 10 = 78,3/100. Nếu điểm quá trình P1–P6 là 80 thì điểm tổng = 0,4 × 80 + 0,6 × 78,3 = 79,0. Đây là quy ước đề xuất khi giảng viên chưa quy định; người có thẩm quyền chấm, AI chỉ gợi ý. Lỗi căn cứ chưa kiểm chứng hoặc lỗi quyền riêng tư phải sửa trước khi sản phẩm được chấp nhận.</p>
+<p>Minh chứng nộp vào <strong>P7</strong>: đề án 6 phần (khung đã điền), bảng xuất Markdown từ Lab L12, bảng RACI đã qua Lab L02, bảng thước đo có baseline, phiếu dự giờ và lộ trình của Buổi 7 (tích hợp vào P7, không tạo sản phẩm thứ 8).</p>
+<p>Hành động tiếp theo: kế hoạch 30–60–90 ngày sau khóa: 30 ngày đo baseline còn thiếu và lập nhóm nòng cốt; 60 ngày thí điểm một việc giảm tải (ví dụ báo cáo tuần) ở 1 tổ; 90 ngày báo cáo số trước/sau với Ban Giám hiệu rồi quyết định bước tiếp theo.</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m20-de-an-chuyen-doi-so--mn/" data-level="MN"><span class="badge">Mầm non</span><strong style="display:block;margin:.35rem 0">Đề án chuyển đổi số 6 phần + RACI + dự toán 3 giai đoạn + bảng thước đo trước/sau (P7)</strong><span class="hint">Trường Mầm non Sao Mai, xã Yên Bình (hư cấu), 11 nhóm lớp, 285 trẻ, 24 giáo viên và 5 nhân viên nuôi dưỡng – y tế</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m20-de-an-chuyen-doi-so--th/" data-level="TH"><span class="badge">Tiểu học</span><strong style="display:block;margin:.35rem 0">Đề án chuyển đổi số 6 phần + mục riêng điểm lẻ + RACI + dự toán + thước đo (P7)</strong><span class="hint">Trường Tiểu học Lê Lợi, xã Tân Hợp (hư cấu), 2 điểm trường (14 lớp điểm chính, 4 lớp điểm lẻ), 540 học sinh, 29 giáo viên</span><br><span class="hint">Mức 1 · Hỏi – đáp gợi ý</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m20-de-an-chuyen-doi-so--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Đề án chuyển đổi số 6 phần + bảng phân bổ Lab L12 + RACI Lab L02 + thước đo (P7)</strong><span class="hint">Trường THCS Quang Trung, xã Minh Châu (hư cấu), 20 lớp, 760 học sinh, 44 giáo viên, 5 tổ chuyên môn</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m20-de-an-chuyen-doi-so--thpt/" data-level="THPT"><span class="badge">THPT</span><strong style="display:block;margin:.35rem 0">Bản tóm tắt 1 trang + Đề án chuyển đổi số 6 phần + RACI + dự toán + thước đo (P7)</strong><span class="hint">Trường THPT Sông Dinh, phường Bắc Sơn (hư cấu), 32 lớp, 1.280 học sinh, 70 giáo viên, 8 tổ chuyên môn</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. Câu mục tiêu nào đạt yêu cầu SMART?</legend><label class="opt"><input type="radio" name="q-pb-m20-de-an-chuyen-doi-so-0" value="0"> <span>100% giáo viên thành thạo AI vào năm 2027</span></label><label class="opt"><input type="radio" name="q-pb-m20-de-an-chuyen-doi-so-0" value="1"> <span>Tỷ lệ GV tự đánh giá có minh chứng đạt cấp độ trường quy ước ở miền 6 (TT 18/2026) từ 12/62 (19,4%, 11/2026) lên 31/62 (50,0%) vào 05/2028, tổng hợp theo tổ</span></label><label class="opt"><input type="radio" name="q-pb-m20-de-an-chuyen-doi-so-0" value="2"> <span>Trường đạt mức 3 chuyển đổi số theo QĐ 4725 vào năm 2028</span></label><div class="feedback" aria-live="polite" hidden></div><template>Phương án đúng có baseline, mẫu số, thời điểm và nguồn đo. Phương án đầu không đo được và cam kết 100%; phương án cuối hứa mức chính thức khi chưa đối chiếu bản gốc và chưa có minh chứng.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Trong Lab L12, mẫu A dành 350/500 triệu (70%) cho thiết bị khi trụ cột học liệu và phương pháp tự đánh giá Yếu. Lab cảnh báo gì?</legend><label class="opt"><input type="radio" name="q-pb-m20-de-an-chuyen-doi-so-1" value="0"> <span>Không cảnh báo vì tổng vẫn bằng ngân sách</span></label><label class="opt"><input type="radio" name="q-pb-m20-de-an-chuyen-doi-so-1" value="1"> <span>Cảnh báo thiết bị trên 60% trong khi trụ cột 3 hoặc 4 yếu; trụ cột phương pháp nhận dưới 15% tiền và giờ; trụ cột 4 dưới 25% giờ bồi dưỡng</span></label><label class="opt"><input type="radio" name="q-pb-m20-de-an-chuyen-doi-so-1" value="2"> <span>Báo lỗi vượt ngân sách và khóa xuất</span></label><div class="feedback" aria-live="polite" hidden></div><template>Tổng 500 không vượt ngân sách nên không có lỗi. Các cảnh báo nói về đánh đổi, vì mua thiết bị khi con người và học liệu chưa sẵn sàng thì thiết bị dễ nằm im.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Nghị quyết 57-NQ/TW đang có trạng thái &quot;chưa mở toàn văn&quot; trong kho văn bản của khóa. Trong đề án nên trích thế nào?</legend><label class="opt"><input type="radio" name="q-pb-m20-de-an-chuyen-doi-so-2" value="0"> <span>Trích một điều cụ thể để tăng sức thuyết phục</span></label><label class="opt"><input type="radio" name="q-pb-m20-de-an-chuyen-doi-so-2" value="1"> <span>Chỉ nêu tên văn bản làm định hướng chung, ghi &quot;cần kiểm tra toàn văn&quot;</span></label><label class="opt"><input type="radio" name="q-pb-m20-de-an-chuyen-doi-so-2" value="2"> <span>Không được nhắc đến</span></label><div class="feedback" aria-live="polite" hidden></div><template>Văn bản chưa được đọc toàn văn thì không trích số điều hay nội dung. Có thể nêu tên làm định hướng, kèm trạng thái kiểm chứng để người phản biện biết.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Căn cứ pháp lý (trọng số 20%)</th><td><label class="opt"><input type="radio" name="r-pb-m20-de-an-chuyen-doi-so-0" value="0" data-ri="0"> <span>Trích văn bản không có trong kho, tự thêm số điều hoặc dùng văn bản hết hiệu lực</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m20-de-an-chuyen-doi-so-0" value="1" data-ri="0"> <span>Căn cứ đúng văn bản nhưng không ghi trạng thái kiểm chứng hoặc trích quá nội dung đã kiểm</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m20-de-an-chuyen-doi-so-0" value="2" data-ri="0"> <span>Mọi căn cứ có trong kho, ghi trạng thái, chỉ trích nội dung đã kiểm; nêu rõ văn bản cần kiểm bản gốc</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m20-de-an-chuyen-doi-so-0" value="3" data-ri="0"> <span>Như mức 2, mỗi căn cứ gắn với phần đề án nó phục vụ; có lịch rà soát căn cứ</span></label></td></tr><tr><th scope="row">Mục tiêu SMART và giảm tải (trọng số 35%)</th><td><label class="opt"><input type="radio" name="r-pb-m20-de-an-chuyen-doi-so-1" value="0" data-ri="1"> <span>Mục tiêu khẩu hiệu, có &quot;100%&quot; hoặc &quot;đạt mức 3&quot; không minh chứng</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m20-de-an-chuyen-doi-so-1" value="1" data-ri="1"> <span>Có số mục tiêu nhưng thiếu baseline hoặc mẫu số</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m20-de-an-chuyen-doi-so-1" value="2" data-ri="1"> <span>4–6 mục tiêu đủ 5 chữ SMART, có baseline và mẫu số, ít nhất một mục tiêu giảm tải</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m20-de-an-chuyen-doi-so-1" value="3" data-ri="1"> <span>Như mức 2, mỗi mục tiêu gắn một hạn chế ở thực trạng và một dòng thước đo trước/sau</span></label></td></tr><tr><th scope="row">Khả thi về nhân lực, hạ tầng, tài chính, dữ liệu (trọng số 30%)</th><td><label class="opt"><input type="radio" name="r-pb-m20-de-an-chuyen-doi-so-2" value="0" data-ri="2"> <span>Chỉ có danh mục mua sắm hoặc tổng vượt nguồn lực</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m20-de-an-chuyen-doi-so-2" value="1" data-ri="2"> <span>Có bốn trụ cột nhưng phân bổ lệch, không có cổng chuyển giai đoạn hay RACI</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m20-de-an-chuyen-doi-so-2" value="2" data-ri="2"> <span>Tổng khớp, có dự phòng, lộ trình có cổng, RACI mỗi dòng một A, có rủi ro dữ liệu cá nhân</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m20-de-an-chuyen-doi-so-2" value="3" data-ri="2"> <span>Như mức 2, giải thích đánh đổi bằng số (ví dụ Lab L12) và có phương án khi thiếu kinh phí</span></label></td></tr><tr><th scope="row">Trình bày khoa học, hành chính – sư phạm (trọng số 15%)</th><td><label class="opt"><input type="radio" name="r-pb-m20-de-an-chuyen-doi-so-3" value="0" data-ri="3"> <span>Thiếu phần, không theo cấu trúc 6 phần</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m20-de-an-chuyen-doi-so-3" value="1" data-ri="3"> <span>Đủ 6 phần nhưng bảng, số liệu khó đọc</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m20-de-an-chuyen-doi-so-3" value="2" data-ri="3"> <span>Đủ 6 phần, bảng rõ, số liệu có nguồn, không có dữ liệu cá nhân</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m20-de-an-chuyen-doi-so-3" value="3" data-ri="3"> <span>Như mức 2, có bản tóm tắt 1 trang và trình bày được trong 15 phút</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-pb-m20-de-an-chuyen-doi-so">Ghi chú riêng cho bài này</label><textarea id="notes-pb-m20-de-an-chuyen-doi-so" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#nq57-2024"><strong>57-NQ/TW</strong></a> – Nghị quyết về đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia · <em>Chỉ nêu tên – chưa mở toàn văn</em><br><span class="badge">Cần kiểm tra hiệu lực</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Cần kiểm tra tình trạng hiệu lực và văn bản sửa đổi trước khi trích dẫn.</div></li><li><a href="/edu-ai-leadership-hub/legal/#qd131-2022"><strong>131/QĐ-TTg</strong></a> – Phê duyệt Đề án &quot;Tăng cường ứng dụng công nghệ thông tin và chuyển đổi số trong giáo dục và đào tạo giai đoạn 2022 - 2025, định hướng đến năm 2030&quot; · <em>Tên đề án, giai đoạn 2022–2025 định hướng đến 2030 – cần kiểm tra</em><br><span class="badge">Cần kiểm tra hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Cần kiểm tra tình trạng hiệu lực và văn bản sửa đổi trước khi trích dẫn.</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt18-2026"><strong>18/2026/TT-BGDĐT</strong></a> – Ban hành Khung năng lực số đối với giáo viên, cán bộ quản lý cơ sở giáo dục mầm non, phổ thông và giáo dục thường xuyên · <em>6 miền, 20 năng lực thành phần, 3 cấp độ; miền 6 trí tuệ nhân tạo</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (17/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt02-2025"><strong>02/2025/TT-BGDĐT</strong></a> – Quy định Khung năng lực số cho người học · <em>6 miền, 24 năng lực thành phần</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt15-2026"><strong>15/2026/TT-BGDĐT</strong></a> – Ban hành Điều lệ trường tiểu học, trường trung học cơ sở, trường trung học phổ thông và trường phổ thông có nhiều cấp học · <em>Điều 17 khoản 5 – ứng dụng công nghệ số và AI an toàn, có kiểm soát; Điều 21 khoản 4 – hồ sơ điện tử là chủ yếu</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt70-2026"><strong>70/2026/TT-BGDĐT</strong></a> – Quy định về học bạ số · <em>Điều 22 khoản 6 – quy chế nội bộ phân quyền</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 3 – nguyên tắc; Điều 23 khoản 1 – thông báo chậm nhất 72 giờ</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#nd356-2025"><strong>356/2025/NĐ-CP</strong></a> – Quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân · <em>Điều 4 – dữ liệu nhạy cảm, phân quyền giới hạn truy cập</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#luat134-2025"><strong>134/2025/QH15</strong></a> – Luật Trí tuệ nhân tạo · <em>Chưa đọc toàn văn – chỉ nêu tên và ngày hiệu lực</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#qd2422-2026"><strong>2422/QĐ-BGDĐT</strong></a> – Khung nội dung giáo dục trí tuệ nhân tạo cho học sinh phổ thông · <em>4 mạch năng lực; 12 tiết/lớp/năm học</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (26/11/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#qd4725-2022"><strong>4725/QĐ-BGDĐT</strong></a> – Bộ chỉ số, tiêu chí đánh giá chuyển đổi số cơ sở giáo dục phổ thông và giáo dục thường xuyên · <em>Chỉ nêu là bộ chỉ số CĐS phổ thông, GDTX – cần kiểm bản gốc và phụ lục</em><br><span class="badge">Cần kiểm tra hiệu lực</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Cần kiểm tra tình trạng hiệu lực và văn bản sửa đổi trước khi trích dẫn.</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt89-2026"><strong>89/2026/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số điều của Quy định đánh giá học sinh tiểu học (TT 27/2020) và Quy định đánh giá học sinh THCS, THPT (TT 22/2021) · <em>Điều 15 – kiểm tra trên máy tính, phương án dự phòng</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#ct37-2026"><strong>37/CT-TTg</strong></a> – Về tăng cường phòng, chống gian lận thi cử, kiểm tra, đánh giá trong giáo dục và đào tạo · <em>Không lấy riêng tỷ lệ khá giỏi, tốt nghiệp để khen thưởng</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

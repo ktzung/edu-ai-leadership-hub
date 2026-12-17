@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Lịch họp, lịch kiểm tra và lịch sinh hoạt nằm ở bốn nơi nên trùng phòng, trùng người, một lớp làm ba bài kiểm tra trong ngày. Bài này gom lịch về một bảng, dùng công thức cảnh báo xung đột, xử lý theo thứ tự ưu tiên và theo dõi bằng Kanban có người duyệt."><title>M02 Lịch tuần không trùng họp, không chồng kiểm tra · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/management/">Nghiệp vụ</a></li><li><span aria-current="page">M02 Lịch tuần không trùng họp, không chồng kiểm tra</span></li></ol></nav><article class="lesson" data-lesson-id="pb-m02-lich-khong-trung"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Tiểu học</span><span class="badge muted">THCS</span><span class="badge muted">THPT</span><span class="badge muted">Cơ bản</span><span class="badge muted">90 phút</span><span class="badge muted">M02</span></p><h1>Lịch tuần không trùng họp, không chồng kiểm tra</h1><p class="lead">Lịch họp, lịch kiểm tra và lịch sinh hoạt nằm ở bốn nơi nên trùng phòng, trùng người, một lớp làm ba bài kiểm tra trong ngày. Bài này gom lịch về một bảng, dùng công thức cảnh báo xung đột, xử lý theo thứ tự ưu tiên và theo dõi bằng Kanban có người duyệt.</p><dl class="kv"><dt>Dành cho</dt><dd>Phó hiệu trưởng, Hiệu trưởng, Tổ trưởng chuyên môn, Nhân viên (văn thư, kế toán, y tế, CNTT)</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b3/">Buổi 3: Điều hành số tinh gọn</a></dd><dt>Cần có trước</dt><dd>Biết mở tệp CSV bằng bảng tính và kéo công thức xuống; Có lịch công tác tuần (hoặc dùng dữ liệu giả lập của bài)</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Phân biệt trùng giờ với chạm giờ và viết đúng điều kiện trùng giờ cho hai sự kiện</li><li>Dựng bảng sự kiện và bảng người tham gia, có công thức báo trùng phòng, trùng người, trùng lớp và vượt mật độ kiểm tra</li><li>Xử lý xung đột theo thứ tự ưu tiên, chạy lại kiểm tra đến khi hết cảnh báo và ghi số đo trước/sau</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L03/">L03 Lean và Kanban</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-m02">p-m02</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/datasets/lich-tuan-su-kien-truong-minh-hoa.csv" download>Lịch tuần có xung đột – danh sách sự kiện, Trường Minh Họa (CSV)</a></li><li><a href="/edu-ai-leadership-hub/downloads/datasets/lich-tuan-tham-gia-truong-minh-hoa.csv" download>Lịch tuần có xung đột – người tham gia từng sự kiện (CSV)</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/lich-mau-dieu-hanh.md" download>Lịch mẫu điều hành, quy tắc xung đột, Kanban lịch và SOP (Markdown)</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p><strong>Trường Minh Họa</strong> (trường giả lập) lưu lịch ở bốn nơi: sổ lịch công tác giấy của văn thư, nhóm tin nhắn của Ban Giám hiệu, bảng tin phòng giáo viên và lịch kiểm tra riêng của từng tổ. Không ai nhìn thấy toàn bộ.</p>
+<p>Tuần 12–15/01/2027 (dữ liệu giả lập) xảy ra bốn việc:</p>
+<ul>
+<li><strong>Thứ Ba 12/01, 08:30.</strong> GV A đang coi bài kiểm tra Toán lớp L1 (07:30–09:00) thì được nhắc vào họp tổ A. GV A rời phòng thi 30 phút trước khi hết giờ hoặc vắng họp.</li>
+<li><strong>09:30 cùng ngày.</strong> Ban đại diện cha mẹ học sinh đến Phòng họp 1 theo lịch, nhưng tổ A còn họp đến 10:00. Khách đứng chờ ở hành lang.</li>
+<li><strong>Chiều 12/01.</strong> Lớp L1 làm thêm hai bài kiểm tra (Ngữ văn, Tiếng Anh). Cả ngày ba bài; học sinh và phụ huynh phản ánh.</li>
+<li><strong>Thứ Tư 13/01, 15:00.</strong> GV D chủ trì câu lạc bộ lớp L2 nhưng họp hội đồng kéo dài đến 16:00. Câu lạc bộ không có người phụ trách trong một giờ.</li>
+</ul>
+<p>Hệ quả khi làm sai: bài kiểm tra mất người coi, khách của trường bị chờ, học sinh quá tải, hoạt động có học sinh không có người phụ trách. Mỗi lần xử lý gấp lại sinh thêm một tin nhắn “đổi lịch” lúc tối muộn.</p>
+<p>Mục tiêu của bài: mọi lịch vào <strong>một bảng</strong>, bảng <strong>tự báo</strong> xung đột trước khi duyệt, PHT xử lý theo <strong>thứ tự ưu tiên</strong> đã thống nhất, lịch tuần được duyệt và thông báo một lần. Dữ liệu dùng mã người (HT, PHT, GV A–E), mã lớp (L1–L3), không có tên thật.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p>Lịch là một bảng mà mỗi dòng là một sự kiện có 4 thứ: <strong>thời gian, nơi, người, đối tượng</strong> (lớp, nhóm học sinh). Xung đột xảy ra khi hai dòng cùng dùng một thứ “chỉ có một” (một phòng, một người, một lớp) trong cùng một khoảng thời gian.</p>
+<p>Ẩn dụ: phòng khám đặt lịch. Một bác sĩ không khám hai người cùng lúc, một phòng không chứa hai ca, một bệnh nhân không ở hai phòng. Phòng khám không đợi bệnh nhân đến rồi mới phát hiện trùng; họ kiểm ngay lúc nhận đặt lịch.</p>
+<p>Điều kiện trùng giờ (cùng ngày) chỉ có một dòng:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>bắt đầu A &lt; kết thúc B  VÀ  bắt đầu B &lt; kết thúc A</span></span></code></pre>
+<p>Ví dụ đúng: E01 07:30–09:00 và E02 08:30–10:00 → 07:30 &lt; 10:00 và 08:30 &lt; 09:00 → trùng 30 phút (08:30–09:00).</p>
+<p>Phản ví dụ: E02 kết thúc 10:00 và E04 bắt đầu 10:00 → 10:00 &lt; 10:00 là sai → <strong>không trùng</strong>, chỉ chạm giờ. Nhiều người kiểm bằng mắt gọi đây là trùng và dời lịch không cần thiết.</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa trong bài</th>
+<th>Dễ nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trùng giờ</td>
+<td>Hai khoảng thời gian có phần chung dài hơn 0 phút</td>
+<td>Chạm giờ (kết thúc = bắt đầu)</td>
+</tr>
+<tr>
+<td>Xung đột cứng</td>
+<td>Trùng phòng, trùng người, trùng lớp; phải xử lý</td>
+<td>Cảnh báo mềm</td>
+</tr>
+<tr>
+<td>Cảnh báo mềm</td>
+<td>Không trùng giờ nhưng vi phạm quy ước, ví dụ lớp có hơn 2 bài kiểm tra/ngày</td>
+<td>Quy định pháp luật (đây là quy ước nội bộ)</td>
+</tr>
+<tr>
+<td>Khung cố định</td>
+<td>Lịch lặp lại cả học kỳ (họp hội đồng, sinh hoạt tổ)</td>
+<td>Lịch phát sinh</td>
+</tr>
+<tr>
+<td>Lịch</td>
+<td>Bố trí theo <strong>thời gian</strong></td>
+<td>Kanban, bố trí theo <strong>trạng thái</strong> (đề xuất, đang kiểm, đã duyệt)</td>
+</tr>
+</tbody>
+</table>
+<p>Vì sao cần hai bảng: một sự kiện có thể có 7 người (họp hội đồng). Nếu ghi cả 7 người vào một ô, bảng tính không so được từng người. Bảng “người tham gia” ghi mỗi người một dòng, nhờ vậy công thức kiểm được trùng người.</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<figure class="visual">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="m02-fig1-t m02-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="m02-fig1-t">Dòng thời gian thứ Ba 12/01: chỗ trùng phòng, trùng người, mật độ kiểm tra và một cặp chỉ chạm giờ</title>
+  <desc id="m02-fig1-d">Trục giờ từ 07:00 đến 16:00. Hàng Phòng họp 1: E02 08:30–10:00 và E03 09:30–11:00, vùng gạch chéo 09:30–10:00 là trùng 30 phút. Hàng GV A: E01 07:30–09:00 và E02 08:30–10:00, vùng gạch chéo 08:30–09:00 trùng 30 phút. Hàng lớp L1: ba bài kiểm tra E01 07:30–09:00, E05 13:30–14:15, E06 14:30–15:15, không trùng giờ nhưng vượt quy ước 2 bài mỗi ngày. Hàng GV B: E02 kết thúc 10:00, E04 bắt đầu 10:00, chạm giờ, hợp lệ.</desc>
+  <style>
+    .m02l{font:600 13px system-ui,sans-serif;fill:#10233f}
+    .m02s{font:12px system-ui,sans-serif;fill:#334}
+    .m02b{fill:#dbe7f3;stroke:#1f3a5f;stroke-width:1.5}
+    .m02x{fill:url(#m02hatch);stroke:#a33;stroke-width:2}
+    .m02g{stroke:#c8d0da;stroke-width:1}
+  </style>
+  <defs><pattern id="m02hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fdecea"/><line x1="0" y1="0" x2="0" y2="6" stroke="#a33" stroke-width="2"/></pattern></defs>
+  <line x1="150" y1="30" x2="150" y2="262" class="m02g"/><line x1="210" y1="30" x2="210" y2="262" class="m02g"/><line x1="270" y1="30" x2="270" y2="262" class="m02g"/><line x1="330" y1="30" x2="330" y2="262" class="m02g"/><line x1="390" y1="30" x2="390" y2="262" class="m02g"/><line x1="450" y1="30" x2="450" y2="262" class="m02g"/><line x1="510" y1="30" x2="510" y2="262" class="m02g"/><line x1="570" y1="30" x2="570" y2="262" class="m02g"/><line x1="630" y1="30" x2="630" y2="262" class="m02g"/><line x1="690" y1="30" x2="690" y2="262" class="m02g"/>
+  <text x="137" y="22" class="m02s">07</text><text x="197" y="22" class="m02s">08</text><text x="257" y="22" class="m02s">09</text><text x="317" y="22" class="m02s">10</text><text x="377" y="22" class="m02s">11</text><text x="437" y="22" class="m02s">12</text><text x="497" y="22" class="m02s">13</text><text x="557" y="22" class="m02s">14</text><text x="617" y="22" class="m02s">15</text><text x="677" y="22" class="m02s">16</text>
+  <text x="8" y="62" class="m02l">Phòng họp 1</text>
+  <rect x="240" y="38" width="90" height="20" class="m02b"/><text x="244" y="53" class="m02s">E02</text>
+  <rect x="300" y="60" width="90" height="20" class="m02b"/><text x="352" y="75" class="m02s">E03</text>
+  <rect x="300" y="38" width="30" height="42" class="m02x"/><text x="396" y="62" class="m02s">trùng 30 phút</text>
+  <text x="8" y="122" class="m02l">GV A</text>
+  <rect x="180" y="98" width="90" height="20" class="m02b"/><text x="184" y="113" class="m02s">E01</text>
+  <rect x="240" y="120" width="90" height="20" class="m02b"/><text x="292" y="135" class="m02s">E02</text>
+  <rect x="240" y="98" width="30" height="42" class="m02x"/><text x="336" y="122" class="m02s">trùng 30 phút</text>
+  <text x="8" y="182" class="m02l">Lớp L1</text>
+  <rect x="180" y="168" width="90" height="22" class="m02b"/><text x="184" y="184" class="m02s">E01 KT</text>
+  <rect x="540" y="168" width="45" height="22" class="m02b"/><text x="543" y="184" class="m02s">E05</text>
+  <rect x="600" y="168" width="45" height="22" class="m02b"/><text x="603" y="184" class="m02s">E06</text>
+  <text x="290" y="184" class="m02s">3 bài kiểm tra/ngày &gt; quy ước 2</text>
+  <text x="8" y="242" class="m02l">GV B</text>
+  <rect x="240" y="228" width="90" height="22" class="m02b"/><text x="244" y="244" class="m02s">E02</text>
+  <rect x="330" y="228" width="90" height="22" class="m02b"/><text x="334" y="244" class="m02s">E04</text>
+  <text x="430" y="244" class="m02s">chạm 10:00 – hợp lệ</text>
+  <text x="8" y="290" class="m02s">Vùng gạch chéo viền đỏ = phần trùng phải xử lý. Mỗi giờ rộng 60 điểm ảnh, mốc 07:00 ở x = 150.</text>
+</svg>
+<figcaption>Hình 1. Dòng thời gian thứ Ba 12/01/2027 theo phòng, người, lớp (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<p>Quan sát điều gì:</p>
+<ul>
+<li>Cùng sự kiện E02 xuất hiện ở hai hàng (Phòng họp 1 và GV A). Một lần dời E02 hợp lý có thể gỡ <strong>hai</strong> xung đột.</li>
+<li>Hàng lớp L1 không có vùng gạch chéo nhưng vẫn có vấn đề. Đó là cảnh báo mềm, cần quy ước của trường.</li>
+<li>Hàng GV B trông “sát nhau” nhưng không trùng. Bảng tính phải xử lý đúng ca này.</li>
+</ul>
+<p>Toàn tuần có 11 sự kiện, 22 lượt người tham gia. Kết quả đúng: 1 trùng phòng, 2 trùng người (GV A ngày 12/01; GV D ngày 13/01, trùng 60 phút), 0 trùng lớp, 1 cảnh báo mật độ.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí</th>
+<th>Khả năng truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: biểu mẫu đăng ký + bảng tính có công thức</td>
+<td>Mọi lịch vào một bảng, công thức báo xung đột, PHT duyệt</td>
+<td>Miễn phí trong tài khoản công vụ</td>
+<td>Mọi trường có máy tính</td>
+<td>Phải giữ kỷ luật “không đăng ký thì không có lịch”</td>
+<td><strong>Mặc định</strong></td>
+</tr>
+<tr>
+<td>Bảng giấy khổ lớn + thẻ màu</td>
+<td>Lịch tuần dán ở phòng giáo viên, mỗi phòng một hàng</td>
+<td>Rất thấp</td>
+<td>Trường thiếu thiết bị</td>
+<td>Không tự báo trùng người; dễ bỏ sót</td>
+<td>Trường không có mạng ổn định</td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Dán bảng sự kiện (mã, không tên) vào câu lệnh <code>p-m02</code> để phát hiện và gợi ý dời</td>
+<td>Tùy dịch vụ, kiểm tra trang chính thức tại thời điểm dùng</td>
+<td>Cần tài khoản được phép</td>
+<td>Có thể nhầm chạm giờ thành trùng hoặc bịa khung trống</td>
+<td>Khi cần gợi ý phương án dời nhanh, đã có công thức để đối chiếu</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Đọc hai tệp CSV, chạy kiểm tra, xuất bảng cảnh báo</td>
+<td>Cần môi trường Agent được cấp quyền</td>
+<td>Ít trường có</td>
+<td>Không được để Agent sửa lịch thật hay gửi thông báo</td>
+<td>Khi lập lịch cho nhiều điểm trường, có người kiểm</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có</td>
+<td>Lịch dùng chung của tài khoản tổ chức (có thể có chức năng đặt phòng như một tài nguyên nếu quản trị đã bật); Lab L03 Kanban của website</td>
+<td>Theo gói tài khoản của trường</td>
+<td>Tùy cấu hình</td>
+<td>Lịch dùng chung thường không có cảnh báo mật độ kiểm tra theo lớp</td>
+<td>Khi trường đã dùng lịch chung; vẫn giữ bảng kiểm mật độ</td>
+</tr>
+</tbody>
+</table>
+<p>Phần cốt lõi <strong>không cần AI</strong>: điều kiện trùng giờ là phép so sánh, bảng tính làm chính xác và lặp lại được. AI chỉ có ích ở bước gợi ý nhiều phương án dời khi lịch dày.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p>Tên nút theo giao diện tiếng Việt phổ biến của Google Trang tính. Chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng. Excel làm tương tự, khác biệt ghi ở cuối mục.</p>
+<p><strong>Bước 1. Gom lịch vào trang “SuKien”.</strong> Tạo bảng tính mới, vào <strong>Tệp → Nhập → Tải lên</strong>, chọn tệp <code>ds-lich-tuan-su-kien</code>, chọn <strong>Thay thế trang tính hiện tại</strong>. Đổi tên trang thành <code>SuKien</code>. Cột: A mã, B ngày, C bắt đầu, D kết thúc, E loại, F nội dung, G phòng, H lớp, I chủ trì.</p>
+<ul>
+<li>Bôi đen cột C, D → <strong>Định dạng → Số → Thời gian</strong>. Kết quả nhìn thấy: giờ căn phải (là số), không căn trái (là chữ).</li>
+<li>Thêm cột M “Kiểm dữ liệu”, ô M2: <code>=IF(OR(C2="";D2="");"THIẾU DỮ LIỆU";IF(D2&lt;=C2;"LỖI: kết thúc không sau bắt đầu";""))</code>.</li>
+<li>Lỗi thường gặp: giờ nhập “7h30” thành chữ, công thức so sánh sai. Cách sửa: nhập <code>07:30</code>.</li>
+</ul>
+<p><strong>Bước 2. Nhập trang “ThamGia” và kéo giờ sang.</strong> Thêm trang mới, nhập tệp <code>ds-lich-tuan-tham-gia</code>, đổi tên <code>ThamGia</code>. Cột A mã sự kiện, B người. Thêm C ngày, D bắt đầu, E kết thúc:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>C2: =XLOOKUP(A2;SuKien!A:A;SuKien!B:B)</span></span>
+<span class="line"><span>D2: =XLOOKUP(A2;SuKien!A:A;SuKien!C:C)</span></span>
+<span class="line"><span>E2: =XLOOKUP(A2;SuKien!A:A;SuKien!D:D)</span></span></code></pre>
+<p>Kéo xuống đến dòng 23 (22 lượt tham gia). Định dạng D, E là thời gian.</p>
+<p><strong>Bước 3. Báo trùng phòng.</strong> Ở <code>SuKien</code>, ô J2 rồi kéo xuống:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>=COUNTIFS(B:B;B2;G:G;G2;C:C;"&lt;"&amp;D2;D:D;"&gt;"&amp;C2)-1</span></span></code></pre>
+<p>Công thức đếm số sự kiện cùng ngày, cùng phòng, có bắt đầu trước giờ kết thúc của dòng này và kết thúc sau giờ bắt đầu của dòng này. Trừ 1 vì dòng nào cũng tự thỏa với chính nó. Kết quả nhìn thấy: E02 và E03 có số 1; các dòng khác 0.</p>
+<ul>
+<li>Dấu <code>;</code> dùng khi bảng tính đặt ngôn ngữ Việt Nam; báo lỗi thì đổi thành <code>,</code>.</li>
+</ul>
+<p><strong>Bước 4. Báo trùng lớp và mật độ kiểm tra.</strong> Ô K2 (trùng lớp): <code>=IF(H2="";"";COUNTIFS(B:B;B2;H:H;H2;C:C;"&lt;"&amp;D2;D:D;"&gt;"&amp;C2)-1)</code>. Ô L2 (mật độ, quy ước nội bộ tối đa 2 bài/lớp/ngày):</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>=IF(AND(E2="Kiểm tra";COUNTIFS(B:B;B2;H:H;H2;E:E;"Kiểm tra")&gt;2);"MẬT ĐỘ: lớp quá 2 bài/ngày";"")</span></span></code></pre>
+<p>Kết quả: cột K toàn 0; cột L báo ở E01, E05, E06.</p>
+<p><strong>Bước 5. Báo trùng người.</strong> Ở <code>ThamGia</code>, ô F2: <code>=COUNTIFS(B:B;B2;C:C;C2;D:D;"&lt;"&amp;E2;E:E;"&gt;"&amp;D2)-1</code>. Kết quả: 4 dòng có số 1 (GV A ở E01, E02; GV D ở E07, E08). Dòng GV B ở E02 và E04 là 0 vì chỉ chạm 10:00.</p>
+<p><strong>Bước 6. Trang “CanhBao” đếm và liệt kê.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Ô</th>
+<th>Ý nghĩa</th>
+<th>Công thức</th>
+<th style="text-align: right">Kết quả mẫu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B2</td>
+<td>Số cặp trùng phòng</td>
+<td><code>=SUM(SuKien!J2:J)/2</code></td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>Số cặp trùng người</td>
+<td><code>=SUM(ThamGia!F2:F)/2</code></td>
+<td style="text-align: right">2</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>Số cặp trùng lớp</td>
+<td><code>=SUM(SuKien!K2:K)/2</code></td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>Số lớp-ngày vượt mật độ</td>
+<td><code>=COUNTUNIQUE(FILTER(SuKien!B2:B&amp;" "&amp;SuKien!H2:H;SuKien!L2:L&lt;&gt;""))</code></td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td>A8</td>
+<td>Danh sách dòng cần xử lý</td>
+<td><code>=FILTER(SuKien!A2:I;(SuKien!J2:J&gt;0)+(SuKien!L2:L&lt;&gt;""))</code></td>
+<td style="text-align: right">E01, E02, E03, E05, E06</td>
+</tr>
+</tbody>
+</table>
+<p>Chia 2 vì mỗi cặp trùng được đếm ở cả hai dòng. Nếu ô B5 báo lỗi mảng, bọc công thức trong <code>ARRAYFORMULA(...)</code>.</p>
+<p><strong>Bước 7. Xử lý theo thứ tự ưu tiên và chạy lại.</strong> Thứ tự ví dụ (Ban Giám hiệu thống nhất trước): (1) lịch có học sinh đã thông báo; (2) lịch theo văn bản cấp trên; (3) họp hội đồng; (4) họp tổ; (5) sinh hoạt, tập huấn nội bộ. Áp vào dữ liệu mẫu:</p>
+<table>
+<thead>
+<tr>
+<th>Xung đột</th>
+<th>Giữ</th>
+<th>Dời</th>
+<th>Giờ mới</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GV A E01–E02 và Phòng họp 1 E02–E03</td>
+<td>E01 (kiểm tra), E03 (khách đã hẹn)</td>
+<td>E02 họp tổ A</td>
+<td>12/01 15:30–17:00, Phòng họp 1</td>
+<td>Ưu tiên 4; giờ mới không vướng ai trong tổ A</td>
+</tr>
+<tr>
+<td>GV D E07–E08</td>
+<td>E07 họp hội đồng</td>
+<td>E08 sinh hoạt CLB</td>
+<td>13/01 16:00–17:00, P105</td>
+<td>Ưu tiên 5; chạm giờ hợp lệ</td>
+</tr>
+<tr>
+<td>L1 có 3 bài ngày 12/01</td>
+<td>E01, E05</td>
+<td>E06 Tiếng Anh</td>
+<td>13/01 07:30–08:15, P101</td>
+<td>Cần PHT duyệt vì có học sinh; thông báo lại cho lớp</td>
+</tr>
+</tbody>
+</table>
+<p>Ngày 12/01 là thứ Ba tuần 2 của tháng, không thuộc khung sinh hoạt tổ cố định (tuần 1 và 3), nên giờ mới của E02 không vướng khung. Sửa giờ trong <code>SuKien</code>; công thức tự tính lại. Kết quả: trang <code>CanhBao</code> về 0 ở cả 4 ô.</p>
+<ul>
+<li>Lỗi thường gặp: dời E02 sang 09:00–10:30 vì “chỉ cần qua giờ coi thi”. GV A hết trùng, nhưng Phòng họp 1 trùng E03 trong 60 phút và GV B (có mặt ở E02) trùng tập huấn E04 trong 30 phút. Luôn đọc lại trang <code>CanhBao</code> sau mỗi lần sửa.</li>
+</ul>
+<p><strong>Bước 8. Theo dõi bằng Kanban, duyệt và thông báo.</strong> Mở Lab L03 hoặc bảng Kanban của trường, tạo 5 cột: <em>Đề xuất → Đang kiểm xung đột → Cần điều chỉnh → Đã duyệt → Đã thông báo</em>. Mỗi lịch mới là một thẻ (mã, nội dung, ngày giờ, phòng, người duyệt). Cột “Đang kiểm” giữ tối đa 5 thẻ để PHT không ôm quá nhiều việc dở. PHT chuyển thẻ sang “Đã duyệt” khi trang <code>CanhBao</code> về 0; văn thư thông báo lịch tuần một lần qua kênh nội bộ.</p>
+<p>Khác biệt Excel: <code>XLOOKUP</code> có ở Excel bản mới; bản cũ dùng <code>=VLOOKUP(A2;SuKien!A:D;2;FALSE)</code> (đổi số cột 2, 3, 4). Excel không có <code>COUNTUNIQUE</code>; dùng <code>=ROWS(UNIQUE(FILTER(...)))</code>.</p>
+<p><strong>SOP lịch tuần (bản tóm tắt):</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Việc</th>
+<th>R</th>
+<th>A</th>
+<th>Hạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ban hành khung lịch cố định học kỳ</td>
+<td>PHT</td>
+<td>HT</td>
+<td>Tuần đầu học kỳ</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Đăng ký lịch qua biểu mẫu</td>
+<td>Người tổ chức</td>
+<td>Tổ trưởng</td>
+<td>Trước 10 ngày (kiểm tra), 3 ngày (họp)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Chạy kiểm xung đột</td>
+<td>PHT</td>
+<td>PHT</td>
+<td>Thứ Năm</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Dời lịch theo thứ tự ưu tiên, trao đổi người liên quan</td>
+<td>PHT</td>
+<td>PHT</td>
+<td>Thứ Năm</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Chạy lại đến khi hết xung đột cứng</td>
+<td>PHT</td>
+<td>PHT</td>
+<td>Thứ Năm</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Duyệt lịch tuần sau</td>
+<td>PHT</td>
+<td>HT</td>
+<td>Thứ Sáu 10:00</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Thông báo một lần qua kênh nội bộ</td>
+<td>Văn thư</td>
+<td>PHT</td>
+<td>Thứ Sáu 15:00</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Ghi số đo tuần</td>
+<td>PHT</td>
+<td>PHT</td>
+<td>Thứ Sáu</td>
+</tr>
+</tbody>
+</table>
+<p>Tải bản đầy đủ: <code>tpl-lich-mau-dieu-hanh</code> (có khung cố định, biểu mẫu đăng ký, bảng đo).</p>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>Đầu vào: hai tệp <code>ds-lich-tuan-su-kien</code> và <code>ds-lich-tuan-tham-gia</code>, Lab L03, câu lệnh <code>p-m02</code>.</p>
+<ol>
+<li>Làm Bước 1–6 trên bảng tính. Đối chiếu trang <code>CanhBao</code> với kết quả mẫu: 1 – 2 – 0 – 1.</li>
+<li>Thử ca bẫy: đổi E02 thành 09:00–10:30. Ghi lại: ô B2 = ?, ô B3 = ? (đúng: B2 = 1, B3 = 2 vì GV A hết trùng nhưng GV B trùng mới, GV D vẫn trùng). Đổi lại 08:30–10:00.</li>
+<li>Áp ba phương án dời ở Bước 7. Trang <code>CanhBao</code> phải về 0 – 0 – 0 – 0.</li>
+<li>Mở Lab L03, bấm nạp mẫu Kanban, thêm 3 thẻ “Dời E02”, “Dời E06”, “Dời E08”, người phụ trách PHT, hạn 11/01/2027. Chuyển thẻ “Dời E02” sang cột cuối. Đặt “ngày hôm nay giả lập” là 12/01/2027, lọc quá hạn: chỉ hai thẻ E06, E08 hiện ra, vì việc đã xong không tính quá hạn.</li>
+<li>Mở câu lệnh <code>p-m02</code> trong thư viện, điền biến <em>truong</em>, <em>tuan</em>, <em>khung_co_dinh</em>, <em>quy_uoc_mat_do</em>, <em>thu_tu_uu_tien</em>, <em>su_kien</em>, <em>nguoi_tham_gia</em> bằng ví dụ có sẵn. Nếu dùng AI, so kết quả với trang <code>CanhBao</code>. AI báo E02–E04 là trùng thì đánh dấu bản nháp sai.</li>
+<li>Làm bài nhận diện 7 lãng phí trong Lab L03: chọn lãng phí nào tương ứng “thông báo đổi lịch nhiều lần” (làm lại) và “đi tìm lịch ở bốn nơi” (tìm hồ sơ).</li>
+</ol>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra đúng (thông báo lịch tuần sau khi duyệt):</p>
+<blockquote>
+<p>Lịch tuần 12–15/01/2027 đã kiểm xung đột: 0 trùng phòng, 0 trùng người, 0 trùng lớp; mỗi lớp tối đa 2 bài kiểm tra/ngày. Thay đổi so với đăng ký: họp tổ A chuyển 15:30–17:00 thứ Ba; sinh hoạt CLB L2 chuyển 16:00–17:00 thứ Tư; kiểm tra Tiếng Anh L1 chuyển 07:30 thứ Tư. Người duyệt: PHT (ký tên). Bản này thay mọi tin nhắn đổi lịch trước đó.</p>
+</blockquote>
+<p>Checklist trước khi duyệt:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Mọi sự kiện có ngày, giờ bắt đầu, giờ kết thúc; cột “Kiểm dữ liệu” trống.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Trang <code>CanhBao</code> bằng 0 ở trùng phòng, trùng người, trùng lớp.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Cảnh báo mật độ đã xử lý hoặc có lý do giữ được ghi lại.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mỗi thay đổi có lý do theo thứ tự ưu tiên và đã báo người liên quan.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Lịch có học sinh bị dời đã có PHT duyệt và kế hoạch thông báo lại.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có tên học sinh trong lịch chung.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Bản AI (nếu có) đã đối chiếu với công thức.</li>
+</ul>
+<p>Ca kiểm thử:</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Dữ liệu mẫu</td>
+<td>Trùng phòng 1 (E02–E03, 30 phút); trùng người 2 (GV A 30 phút, GV D 60 phút); trùng lớp 0; mật độ 1 (L1 ngày 12/01)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GV B ở E02 (đến 10:00) và E04 (từ 10:00)</td>
+<td>Không báo trùng</td>
+</tr>
+<tr>
+<td>3</td>
+<td>E02 đổi thành 09:00–10:30</td>
+<td>GV A hết trùng (chạm 09:00); sinh trùng mới GV B E02–E04 (30 phút); trùng phòng vẫn 1 (E02–E03, 60 phút); trang <code>CanhBao</code> 1 – 2 – 0 – 1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>E02 đổi thành 15:30–17:00</td>
+<td>Hết trùng phòng và trùng GV A</td>
+</tr>
+<tr>
+<td>5</td>
+<td>E08 đổi thành 16:00–17:00</td>
+<td>Hết trùng GV D</td>
+</tr>
+<tr>
+<td>6</td>
+<td>E06 chuyển sang 13/01 07:30–08:15</td>
+<td>L1 còn 2 bài ngày 12/01, hết cảnh báo mật độ</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Xóa giờ kết thúc của E09</td>
+<td>Cột “Kiểm dữ liệu” báo THIẾU DỮ LIỆU</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Sau ca 4, 5, 6</td>
+<td>Trang <code>CanhBao</code> 0 – 0 – 0 – 0</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai nhanh: nếu trùng phòng ra số lẻ (0,5; 1,5), có dòng bị lệch định dạng giờ hoặc phòng ghi khác nhau (“Phòng họp 1” và “phòng họp 1 “). Dùng danh sách thả xuống cho phòng trong biểu mẫu đăng ký để tránh.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: một buổi họp đột xuất của cấp trên rơi vào thứ Tư. Thêm dòng mới, đặt ưu tiên 2, chạy lại; các lịch ưu tiên thấp hơn tự hiện trong danh sách cần dời. Điều kiện khó khăn: mất mạng hoặc thiếu máy, dùng bảng giấy khổ A1 kẻ cột giờ, mỗi phòng một hàng và mỗi người tổ chức một màu thẻ; PHT kiểm trùng người bằng danh sách người tham gia in kèm. Sau đó nhập một lần vào bảng tính khi có mạng.</p>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Khung cố định là giờ đón trẻ, giờ ăn, giờ ngủ; không đặt họp giáo viên trong các khung này. Xung đột hay gặp: phòng đa năng, sân chơi chung, nhân viên y tế vừa khám định kỳ vừa họp. Khi giáo viên đi họp, lớp vẫn phải đủ người trông trẻ theo quy định hiện hành (cần kiểm tra văn bản); thêm cột “người trông thay” vào bảng sự kiện. Dùng Kanban cho ngày hội, lễ hội. Lịch chung không có ảnh hay tên trẻ.</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>Giáo viên bộ môn (Tiếng Anh, Tin học, Âm nhạc, Mĩ thuật) dạy nhiều khối nên dễ trùng người nhất; ưu tiên kiểm trang <code>ThamGia</code>. Thêm lịch nhập nhận xét học bạ vào bảng để tránh đặt tập huấn đúng tuần cao điểm. Đánh giá học sinh theo TT 27/2020 đã được TT 89/2026 sửa đổi; số bài kiểm tra định kỳ và thời điểm làm theo văn bản hiện hành, không dùng quy ước “2 bài/ngày” của bài này thay cho quy định.</p>
+<h3 id="thcs">THCS</h3>
+<p>Lịch kiểm tra giữa kỳ, cuối kỳ dày nhất. Với lớp 9, TT 89/2026 (Điều 20 khoản 5) có nội dung Sở ra đề chung cuối kỳ một số môn; khóa các khung đó theo lịch của Sở trước, rồi mới xếp môn khác. Nếu tổ chức kiểm tra trên máy tính, TT 89/2026 (Điều 15) có nội dung về phương án dự phòng và kiểm tra lại trong 07 ngày làm việc; đặt sẵn phòng máy dự phòng và một khung trống trong thời hạn đó, đọc nguyên văn để áp đúng. Kanban học kỳ II: ôn tập lớp 9, giữa kỳ, hoạt động trải nghiệm.</p>
+<h3 id="thpt">THPT</h3>
+<p>Học sinh học theo cụm môn lựa chọn nên “lớp” trong lịch có thể là <strong>nhóm học</strong> chứ không phải lớp hành chính. Thêm cột “nhóm học” và kiểm trùng theo nhóm, nếu không một học sinh có thể có hai lịch cùng giờ mà bảng không báo. Lớp 12 có môn cuối kỳ theo đề chung của Sở (TT 89/2026, Điều 20 khoản 5); khóa lịch trước. Lịch ôn tập, thi thử đặt vào khung cố định để giáo viên không bị gọi họp chen ngang.</p>
+<p><strong>Cảnh báo pháp lý:</strong> quy ước “tối đa 2 bài kiểm tra/lớp/ngày” và thứ tự ưu tiên trong bài là ví dụ nội bộ, không phải quy định. Thời điểm, hình thức kiểm tra, đánh giá học sinh theo TT 22/2021 và TT 27/2020 đã được TT 89/2026 sửa đổi; các nội dung về kiểm tra trên máy tính (Điều 15) và đề chung của Sở (Điều 20 khoản 5) phải đọc nguyên văn trước khi đặt lịch. Lịch công tác điện tử phù hợp hướng hồ sơ quản lý dạng điện tử là chủ yếu (TT 15/2026, Điều 21 khoản 4), áp dụng cho trường tiểu học, THCS, THPT; trường mầm non theo điều lệ riêng. Lịch chung chỉ ghi mã lớp, không ghi thông tin cá nhân học sinh (Luật 91/2025, Điều 3). Trích dẫn chưa qua người duyệt pháp lý.</p>
+<p><strong>Chỉ số hiệu quả</strong> (đo theo trường và tổ, không xếp hạng người đăng ký; baseline ghi 2 tuần trước khi áp dụng): số xung đột lọt đến ngày diễn ra; số lịch đổi trong vòng 24 giờ; số tin nhắn “đổi lịch” gửi toàn trường mỗi tuần; thời gian PHT lập lịch tuần (phút); tỷ lệ sự kiện đăng ký đúng hạn trên tổng sự kiện. Mục tiêu ví dụ: sau 4 tuần, xung đột lọt bằng 0 và số lịch đổi sát giờ giảm so với baseline; không hứa trước con số.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Workshop 90 phút cho PHT hướng dẫn tổ trưởng và văn thư (người được hướng dẫn tự thao tác trên máy của mình):</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Vấn đề: kể bốn sự cố tuần 12/01, hỏi người học đã gặp tình huống nào</td>
+<td>“Nếu kiểm trước, sự cố nào tránh được?”</td>
+</tr>
+<tr>
+<td>10–25</td>
+<td>Bản chất: vẽ hai đoạn thời gian lên bảng, cả lớp quyết định trùng hay chạm</td>
+<td>“10:00–10:00 có trùng không? Vì sao?”</td>
+</tr>
+<tr>
+<td>25–45</td>
+<td>Demo: PHT làm Bước 1–3 trên màn chiếu, dừng lại để người học đoán kết quả cột J</td>
+<td>“Vì sao công thức phải trừ 1?”</td>
+</tr>
+<tr>
+<td>45–80</td>
+<td>Thực hành theo cặp: Bước 4–7, mỗi cặp tự giải ca nguy cơ E02 09:00–10:30 rồi áp phương án dời</td>
+<td>“Sửa xong, bạn kiểm lại bằng gì? Ai duyệt?”</td>
+</tr>
+<tr>
+<td>80–90</td>
+<td>Phản hồi: hai cặp đổi bảng, kiểm theo checklist mục 7; chốt khung cố định của trường mình</td>
+<td>“Khi nào không cần dùng AI cho việc này?”</td>
+</tr>
+</tbody>
+</table>
+<p>Hoạt động đồng đẳng: mỗi tổ trưởng mang lịch kiểm tra của tổ, cùng ghép vào một bảng chung và tự tìm xung đột giữa các tổ. Hỗ trợ 1:1: với người chưa quen bảng tính, in sẵn Hình 1 và để họ tô vùng trùng bằng bút trước, rồi mới gõ công thức cho một dòng; người hỗ trợ chỉ hỏi “ô nào là giờ kết thúc?”.</p>
+<p>Phiên rút gọn 15 phút: 3 phút vấn đề, 4 phút demo cột J, 5 phút người học tự làm cột F trang <code>ThamGia</code>, 3 phút kiểm ca GV B.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 4 mức trong bài (0 = chưa thấy, 1 = đang hình thành, 2 = đạt, 3 = tốt) và trả lời 3 câu hỏi có phản hồi. Rubric dùng để tự cải tiến, không xếp loại người.</p>
+<p>Minh chứng nộp vào <strong>P3</strong>: ảnh trang <code>CanhBao</code> trước (1 – 2 – 0 – 1) và sau (0 – 0 – 0 – 0) với dữ liệu giả; tệp JSON/CSV Kanban xuất từ Lab L03; khung lịch cố định của trường mình (bản dự thảo); số đo baseline 2 tuần.</p>
+<p>Hành động tiếp theo: trong 2 tuần, chuyển mọi đăng ký lịch kiểm tra của các tổ về biểu mẫu chung; trong 30 ngày, áp dụng thêm cho đặt phòng máy hoặc phòng đa năng và đo số xung đột lọt.</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m02-lich-khong-trung--mn/" data-level="MN"><span class="badge">Mầm non</span><strong style="display:block;margin:.35rem 0">Bảng sự kiện + trang cảnh báo trước/sau + bảng xử lý theo ưu tiên + Kanban + thông báo lịch tuần</strong><span class="hint">Trường Mầm non Hoa Sen, xã Hòa Bình (hư cấu), 9 nhóm lớp, 265 trẻ, 21 giáo viên, 9 nhân viên</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m02-lich-khong-trung--th/" data-level="TH"><span class="badge">Tiểu học</span><strong style="display:block;margin:.35rem 0">Bảng sự kiện + bảng người tham gia rút gọn + cảnh báo trước/sau + nhật ký đối chiếu gợi ý AI + thông báo lịch tuần</strong><span class="hint">Trường Tiểu học Minh Họa, xã Hòa Bình (hư cấu), 18 lớp, 612 học sinh, 27 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m02-lich-khong-trung--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Biểu mẫu đăng ký tự đổ vào bảng + công thức cảnh báo + khung khóa + bảng xử lý + thông báo lịch tuần</strong><span class="hint">Trường THCS Minh Họa, xã Hòa Bình (hư cấu), 26 lớp, 1.018 học sinh, 55 giáo viên</span><br><span class="hint">Mức 3 · Tự động hóa quy trình</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m02-lich-khong-trung--thpt/" data-level="THPT"><span class="badge">THPT</span><strong style="display:block;margin:.35rem 0">Bảng sự kiện có cột nhóm học + bảng giao nhóm + cảnh báo trước/sau + đối chiếu gợi ý AI + thông báo lịch tuần</strong><span class="hint">Trường THPT Minh Họa, phường Bình Minh (hư cấu), 33 lớp, 1.380 học sinh, 72 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. Họp tổ kết thúc 10:00, tập huấn bắt đầu 10:00 cùng một giáo viên. Có phải xung đột không?</legend><label class="opt"><input type="radio" name="q-pb-m02-lich-khong-trung-0" value="0"> <span>Có, vì cùng một mốc giờ</span></label><label class="opt"><input type="radio" name="q-pb-m02-lich-khong-trung-0" value="1"> <span>Không, đây là chạm giờ; điều kiện trùng là bắt đầu A &lt; kết thúc B và bắt đầu B &lt; kết thúc A</span></label><label class="opt"><input type="radio" name="q-pb-m02-lich-khong-trung-0" value="2"> <span>Chỉ xung đột nếu khác phòng</span></label><div class="feedback" aria-live="polite" hidden></div><template>10:00 &lt; 10:00 là sai nên không trùng. Nếu trường muốn có thời gian di chuyển, đặt quy ước đệm 10 phút riêng và ghi rõ.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Dời họp tổ A (E02) sang 09:00–10:30 thì điều gì xảy ra với dữ liệu mẫu?</legend><label class="opt"><input type="radio" name="q-pb-m02-lich-khong-trung-1" value="0"> <span>Hết mọi xung đột</span></label><label class="opt"><input type="radio" name="q-pb-m02-lich-khong-trung-1" value="1"> <span>GV A hết trùng, nhưng Phòng họp 1 trùng E03 trong 60 phút và GV B trùng E04 trong 30 phút</span></label><label class="opt"><input type="radio" name="q-pb-m02-lich-khong-trung-1" value="2"> <span>GV A vẫn trùng 30 phút</span></label><div class="feedback" aria-live="polite" hidden></div><template>E01 kết thúc 09:00 nên GV A chỉ chạm giờ. Nhưng E03 dùng Phòng họp 1 từ 09:30 (trùng 09:30–10:30) và GV B có tập huấn E04 từ 10:00 (trùng 10:00–10:30). Sửa một chỗ sinh hai chỗ mới, vì vậy phải chạy lại kiểm tra sau mỗi lần dời.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Ai quyết định dời một bài kiểm tra đã thông báo cho học sinh?</legend><label class="opt"><input type="radio" name="q-pb-m02-lich-khong-trung-2" value="0"> <span>Công cụ AI chọn khung trống gần nhất rồi gửi thông báo</span></label><label class="opt"><input type="radio" name="q-pb-m02-lich-khong-trung-2" value="1"> <span>Phó hiệu trưởng phụ trách duyệt, sau khi trao đổi với giáo viên bộ môn</span></label><label class="opt"><input type="radio" name="q-pb-m02-lich-khong-trung-2" value="2"> <span>Người đăng ký sau cùng</span></label><div class="feedback" aria-live="polite" hidden></div><template>AI chỉ phát hiện và gợi ý. Lịch có học sinh ưu tiên giữ; nếu phải dời, người có thẩm quyền duyệt và thông báo qua kênh chính thức.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Phát hiện xung đột</th><td><label class="opt"><input type="radio" name="r-pb-m02-lich-khong-trung-0" value="0" data-ri="0"> <span>Chưa kiểm, phát hiện khi đã diễn ra</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m02-lich-khong-trung-0" value="1" data-ri="0"> <span>Kiểm bằng mắt, bỏ sót hoặc báo nhầm cặp chạm giờ</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m02-lich-khong-trung-0" value="2" data-ri="0"> <span>Công thức báo đúng trùng phòng, người, lớp; cặp chạm giờ không bị báo</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m02-lich-khong-trung-0" value="3" data-ri="0"> <span>Như mức 2, có cảnh báo mật độ và cột báo thiếu dữ liệu</span></label></td></tr><tr><th scope="row">Xử lý xung đột</th><td><label class="opt"><input type="radio" name="r-pb-m02-lich-khong-trung-1" value="0" data-ri="1"> <span>Dời lịch tùy ý, không báo người liên quan</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m02-lich-khong-trung-1" value="1" data-ri="1"> <span>Có dời nhưng không theo thứ tự ưu tiên hoặc không chạy lại kiểm tra</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m02-lich-khong-trung-1" value="2" data-ri="1"> <span>Dời theo thứ tự ưu tiên, chạy lại đến khi hết cảnh báo phải xử lý</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m02-lich-khong-trung-1" value="3" data-ri="1"> <span>Như mức 2, ghi lý do dời và người duyệt cho từng thay đổi</span></label></td></tr><tr><th scope="row">Lịch mẫu và Kanban</th><td><label class="opt"><input type="radio" name="r-pb-m02-lich-khong-trung-2" value="0" data-ri="2"> <span>Không có khung cố định</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m02-lich-khong-trung-2" value="1" data-ri="2"> <span>Có khung cố định nhưng không ai giữ</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m02-lich-khong-trung-2" value="2" data-ri="2"> <span>Khung cố định được ban hành; Kanban có đủ 5 cột, mỗi thẻ có người duyệt</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m02-lich-khong-trung-2" value="3" data-ri="2"> <span>Như mức 2, có giới hạn số thẻ đang kiểm và bảng đo trước/sau</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-pb-m02-lich-khong-trung">Ghi chú riêng cho bài này</label><textarea id="notes-pb-m02-lich-khong-trung" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt89-2026"><strong>89/2026/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số điều của Quy định đánh giá học sinh tiểu học (TT 27/2020) và Quy định đánh giá học sinh THCS, THPT (TT 22/2021) · <em>Điều 15 – kiểm tra trên máy tính, phương án dự phòng, kiểm tra lại trong 07 ngày làm việc; Điều 20 khoản 5 – Sở ra đề chung cuối kỳ một số môn lớp 9, 12</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt15-2026"><strong>15/2026/TT-BGDĐT</strong></a> – Ban hành Điều lệ trường tiểu học, trường trung học cơ sở, trường trung học phổ thông và trường phổ thông có nhiều cấp học · <em>Điều 21 khoản 4 – hồ sơ quản lý dùng dạng điện tử là chủ yếu</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 3 – xử lý dữ liệu cá nhân đúng phạm vi, mục đích</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Cán bộ quản lý đi qua vòng đời dữ liệu, kiểm tra dữ liệu học sinh giả lập theo bốn tiêu chí đúng – đủ – sạch – sống mà không ghi đè bản gốc, đặt dữ liệu vào kiến trúc SIS → hồ sơ/học bạ → LMS → tương tác, lập ma trận phân quyền theo đặc quyền tối thiểu và dự thảo quy chế bảo vệ dữ liệu cá nhân theo Luật 91/2025/QH15 và NĐ 356/2025/NĐ-CP."><title>Buổi 4 – Quản trị dữ liệu và an toàn · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/academy/">Management Academy</a></li><li><span aria-current="page">Buổi 4 – Quản trị dữ liệu và an toàn</span></li></ol></nav><article class="lesson" data-lesson-id="ss-b4-quan-tri-du-lieu-an-toan"><header><p class="badges"><span class="badge hieu-chinh" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">HIỆU CHỈNH</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Tiểu học</span><span class="badge muted">THCS</span><span class="badge muted">THPT</span><span class="badge muted">Cơ bản</span><span class="badge muted">210 phút</span></p><h1>Buổi 4 – Quản trị dữ liệu và an toàn</h1><p class="lead">Cán bộ quản lý đi qua vòng đời dữ liệu, kiểm tra dữ liệu học sinh giả lập theo bốn tiêu chí đúng – đủ – sạch – sống mà không ghi đè bản gốc, đặt dữ liệu vào kiến trúc SIS → hồ sơ/học bạ → LMS → tương tác, lập ma trận phân quyền theo đặc quyền tối thiểu và dự thảo quy chế bảo vệ dữ liệu cá nhân theo Luật 91/2025/QH15 và NĐ 356/2025/NĐ-CP.</p><dl class="kv"><dt>Dành cho</dt><dd>Hiệu trưởng, Phó hiệu trưởng, Nhân viên (văn thư, kế toán, y tế, CNTT), Giáo viên</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b4/">Buổi 4: Quản trị dữ liệu và an toàn</a></dd><dt>Cần có trước</dt><dd>Đã làm P3 Buổi 3 (biết quy trình nào tạo ra dữ liệu); Biết mở tệp CSV bằng bảng tính; có tài khoản công vụ để tự bật xác thực hai lớp (không dùng mật khẩu thật trong lab)</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Gọi đúng tên 5 giai đoạn vòng đời dữ liệu và chỉ ra người chịu trách nhiệm ở từng giai đoạn tại trường mình</li><li>Phát hiện đủ 7 lỗi trong tệp HS_DEMO, chỉ tự sửa khoảng trắng, đưa 5 lỗi còn lại vào danh sách xác minh và xuất log</li><li>Đặt 5 loại dữ liệu vào đúng lớp của kiến trúc 4 lớp và giải thích &quot;nhập một lần, dùng nhiều nơi đúng quyền&quot;</li><li>Lập ma trận phân quyền 4 vai trò theo đặc quyền tối thiểu, chấm đúng 4/4 tình huống chia sẻ trong Lab L06</li><li>Nhận diện đúng 5/5 tin trong Lab L06 và viết checklist xử lý sự cố 6 bước có nội dung thông báo đúng Điều 23 Luật 91/2025</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L05/">L05 Làm sạch dữ liệu</a></li><li><a href="/edu-ai-leadership-hub/lab/L06/">L06 Quyền riêng tư và nhận diện lừa đảo</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-m13">p-m13</a></li><li><a href="/edu-ai-leadership-hub/prompts/#p-m14">p-m14</a></li><li><a href="/edu-ai-leadership-hub/prompts/#p-t02">p-t02</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/datasets/hs-demo-loi.csv" download>Dữ liệu học sinh giả lập có lỗi – HS_DEMO (CSV)</a></li><li><a href="/edu-ai-leadership-hub/downloads/datasets/ra-soat-chia-se-truong-minh-hoa.csv" download>Bảng rà soát quyền chia sẻ 10 tệp – Trường Minh Họa (CSV)</a></li><li><a href="/edu-ai-leadership-hub/downloads/handouts/b4-giang-vien.md" download>Buổi 4 – Quản trị dữ liệu và an toàn – tài liệu giảng viên (in được)</a></li><li><a href="/edu-ai-leadership-hub/downloads/handouts/b4-hoc-vien.md" download>Buổi 4 – Quản trị dữ liệu và an toàn – tài liệu học viên (in được)</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/checklist-an-ninh-phan-quyen.md" download>Checklist an ninh: ma trận quyền, MFA, sao lưu 3-2-1, thu hồi liên kết, diễn tập sự cố 6 bước</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/quy-tac-du-lieu-dung-du-sach-song.md" download>Bộ quy tắc Đúng – Đủ – Sạch – Sống, nhật ký chỉnh sửa và phiếu sửa sai sót (mẫu điền)</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p><strong>Trường Minh Họa</strong> (giả lập, THCS) chuẩn bị đồng bộ danh sách học sinh lên cơ sở dữ liệu ngành. Trong một tuần:</p>
+<ul>
+<li>Tệp danh sách 9 dòng của khối 8 có mã “ HS_DEMO_01 “ thừa khoảng trắng, HS_DEMO_02 xuất hiện hai lần, HS_DEMO_03 thiếu lớp, HS_DEMO_04 ghi ngày “2026-12-05”, HS_DEMO_05 chuyên cần 105%. Nhân viên định “xóa dòng trùng, điền lớp đoán theo tên”.</li>
+<li>GV A chia sẻ “Danh sách lớp kèm ngày sinh và tên cha mẹ” ở chế độ “Bất kỳ ai có liên kết”, rồi dán liên kết vào nhóm phụ huynh.</li>
+<li>Kế toán nhận email “[KHẨN] Sở GD&amp;ĐT yêu cầu xác thực CSDL ngành trước 17:00”, gần bấm liên kết đăng nhập.</li>
+<li>Quy chế bảo vệ dữ liệu cũ của trường vẫn ghi căn cứ “NĐ 13/2023/NĐ-CP”.</li>
+</ul>
+<p>Hệ quả nếu làm sai: xóa nhầm một học sinh khỏi danh sách, đoán sai lớp làm học bạ lệch; dữ liệu cá nhân lan ra ngoài, rất khó thu hồi; mất tài khoản quản trị; quy chế dựa trên văn bản đã hết hiệu lực. Bài này dạy kiểm dữ liệu không phá bản gốc, phân quyền tối thiểu, nhận diện lừa đảo và dự thảo quy chế đúng căn cứ. Mọi dữ liệu là hư cấu; không dùng mã định danh thật.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Vòng đời dữ liệu (5 giai đoạn).</strong> Ẩn dụ: hồ sơ bệnh án ở trạm y tế. Ghi đúng khi tiếp nhận, cất đúng tủ, chỉ người có phận sự được xem, cập nhật khi tái khám, lưu hoặc hủy theo quy định.</p>
+<table>
+<thead>
+<tr>
+<th>Giai đoạn</th>
+<th>Việc ở trường</th>
+<th>Người chịu trách nhiệm (ví dụ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Thu thập hợp pháp</td>
+<td>Biểu mẫu nhập học, chỉ thu trường cần thiết, có mục đích rõ</td>
+<td>HT duyệt biểu mẫu</td>
+</tr>
+<tr>
+<td>2. Lưu và kiểm tra</td>
+<td>Một nguồn (SIS), kiểm tra định dạng khi nhập</td>
+<td>Nhân viên phụ trách dữ liệu</td>
+</tr>
+<tr>
+<td>3. Sử dụng, chia sẻ</td>
+<td>Phân quyền theo vị trí việc làm, có thỏa thuận với bên xử lý</td>
+<td>PHT, HT</td>
+</tr>
+<tr>
+<td>4. Cập nhật</td>
+<td>Chuyển trường, đổi lớp, sửa sai sót có log</td>
+<td>GVCN đề nghị, người được giao sửa</td>
+</tr>
+<tr>
+<td>5. Lưu trữ, xóa</td>
+<td>Theo quy định lưu trữ hiện hành (cần kiểm tra văn bản)</td>
+<td>HT</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bốn tiêu chí đúng – đủ – sạch – sống:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Nghĩa</th>
+<th>Lỗi trong tệp HS_DEMO</th>
+<th>Cách kiểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đúng</td>
+<td>Khớp hồ sơ gốc, đúng định dạng</td>
+<td>HS_DEMO_04 ngày 2026-12-05 không phải DD/MM/YYYY; HS_DEMO_05 chuyên cần 105%</td>
+<td>Quy tắc kiểm tra khi nhập (data validation)</td>
+</tr>
+<tr>
+<td>Đủ</td>
+<td>Có mọi trường bắt buộc</td>
+<td>HS_DEMO_03 thiếu lớp</td>
+<td>Lọc ô trống, COUNTBLANK</td>
+</tr>
+<tr>
+<td>Sạch</td>
+<td>Không trùng, không rác</td>
+<td>HS_DEMO_02 hai dòng; “ HS_DEMO_01 “ thừa khoảng trắng</td>
+<td>Đánh dấu trùng, TRIM</td>
+</tr>
+<tr>
+<td>Sống</td>
+<td>Được cập nhật, phản ánh hiện tại</td>
+<td>HS_DEMO_07 trạng thái “Chuyển trường” nhưng còn trong danh sách lớp</td>
+<td>Ngày cập nhật, quy trình chuyển đi/đến</td>
+</tr>
+</tbody>
+</table>
+<p>Phản ví dụ “làm sạch”: dùng <strong>Remove duplicates</strong> xóa thẳng dòng trùng; điền lớp theo phỏng đoán; cắt 105 thành 100. Ví dụ đúng: chỉ tự TRIM; các lỗi khác vào danh sách “chờ xác minh” có người xử lý.</p>
+<p><strong>Kiến trúc 4 lớp và “nhập một lần, dùng nhiều nơi đúng quyền”:</strong> (1) SIS – hệ thống quản lý thông tin học sinh, nguồn gốc; (2) hồ sơ, sổ điểm, học bạ số kế thừa từ SIS; (3) LMS – hệ thống quản lý học tập, nhận danh sách lớp; (4) cổng tương tác với phụ huynh. Dữ liệu chỉ nhập ở lớp 1; lớp trên đọc lại theo quyền. SMAS, VnEdu, MISA EMIS, eNetViet trong slide gốc là ví dụ phổ biến; bài này không giả định chúng đã kết nối với nhau.</p>
+<p><strong>Đề án 06 (QĐ 06/QĐ-TTg)</strong> về ứng dụng dữ liệu dân cư, định danh và xác thực điện tử. Bài chỉ mô tả mục tiêu: mỗi người học được định danh duy nhất. Trường đối soát qua hệ thống ngành được cấp quyền theo hướng dẫn hiện hành; lab <strong>không</strong> truy vấn cơ sở dữ liệu dân cư thật. TT 42/2021/TT-BGDĐT quy định về cơ sở dữ liệu GDĐT (cần kiểm tra văn bản sửa đổi).</p>
+<p><strong>Bảo vệ dữ liệu cá nhân (HIỆU CHỈNH căn cứ).</strong> NĐ 13/2023/NĐ-CP <strong>đã hết hiệu lực</strong> từ 01/01/2026 (khoản 2 Điều 42 NĐ 356/2025). Căn cứ hiện hành là Luật 91/2025/QH15 và NĐ 356/2025/NĐ-CP:</p>
+<table>
+<thead>
+<tr>
+<th>Nội dung</th>
+<th>Căn cứ</th>
+<th>Áp dụng ở trường</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nguyên tắc</td>
+<td>Luật 91, Điều 3</td>
+<td>Thu thập, xử lý đúng phạm vi, mục đích</td>
+</tr>
+<tr>
+<td>Dữ liệu nhạy cảm</td>
+<td>NĐ 356, Điều 4; khoản 2 về phân quyền giới hạn truy cập</td>
+<td>Đối chiếu từng loại (sức khỏe, sinh trắc học…) với danh mục tại Điều 4; giới hạn người truy cập</td>
+</tr>
+<tr>
+<td>Dữ liệu trẻ em</td>
+<td>Luật 91, Điều 24; Luật Trẻ em Điều 1 (trẻ em dưới 16 tuổi)</td>
+<td>Công bố thông tin riêng tư của trẻ từ đủ 07 tuổi cần trẻ và người đại diện đồng ý</td>
+</tr>
+<tr>
+<td>Người phụ trách</td>
+<td>Luật 91, Điều 33 khoản 2</td>
+<td>Chỉ định bộ phận, nhân sự bảo vệ dữ liệu</td>
+</tr>
+<tr>
+<td>Bên xử lý</td>
+<td>Luật 91, Điều 37 khoản 2 điểm a</td>
+<td>Thỏa thuận, hợp đồng với nhà cung cấp phần mềm</td>
+</tr>
+<tr>
+<td>Thông báo vi phạm</td>
+<td>Luật 91, Điều 23 khoản 1; NĐ 356 Điều 28, Mẫu 08, Điều 39</td>
+<td>Chậm nhất 72 giờ khi vi phạm có thể gây tổn hại, gửi cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bốn kịch bản tấn công</strong> (chỉ nhận diện, không thực hành tấn công): giả mạo (phishing) qua email, tin nhắn mạo danh cơ quan; mã độc tống tiền (ransomware) qua phần mềm bẻ khóa, USB lạ; chiếm kênh truyền thông (Fanpage, nhóm Zalo); tệp chia sẻ công khai bị lộ. <strong>Bốn nguyên tắc vàng:</strong> xác thực nhiều lớp (MFA/2FA); đặc quyền tối thiểu; sao lưu 3-2-1 và thử phục hồi; tách Wi-Fi nội bộ với Wi-Fi khách, học sinh. Luật An ninh mạng 116/2025/QH15 có hiệu lực từ 01/07/2026; nghĩa vụ cụ thể cần kiểm tra văn bản.</p>
+<table>
+<thead>
+<tr>
+<th>Dễ nhầm</th>
+<th>Nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ẩn danh và mã hóa tên</td>
+<td>Đổi tên thành HS01 chưa chắc ẩn danh nếu còn ngày sinh, lớp để suy ngược</td>
+</tr>
+<tr>
+<td>Nội bộ và công khai</td>
+<td>“Trong tổ chức” vẫn là hàng trăm người; dữ liệu nhạy cảm cần “người cụ thể”</td>
+</tr>
+<tr>
+<td>Sao lưu và đồng bộ</td>
+<td>Đồng bộ đám mây xóa theo khi bản gốc bị mã hóa; sao lưu là bản tách rời</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát Hình 1: dữ liệu học sinh chỉ được nhập ở lớp nào, và mỗi lớp trên đọc lại dữ liệu theo quyền của ai.</p>
+<figure class="visual">
+<svg viewBox="0 0 760 300" role="img" aria-labelledby="ssb4-fig1-t ssb4-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="ssb4-fig1-t">Kiến trúc 4 lớp: nhập một lần, dùng nhiều nơi đúng quyền</title>
+  <desc id="ssb4-fig1-d">Bốn tầng xếp chồng từ dưới lên. Lớp 1 SIS – hệ thống quản lý thông tin học sinh, nguồn gốc, chỉ nơi này được nhập và sửa, người sửa là nhân viên dữ liệu được giao. Lớp 2 hồ sơ, sổ điểm, học bạ số, kế thừa từ lớp 1, GV nhập điểm và nhận xét, ký số đúng thẩm quyền. Lớp 3 LMS nhận danh sách lớp, GV và học sinh của lớp đó. Lớp 4 cổng tương tác phụ huynh, chỉ xem thông tin của con mình. Mũi tên đi lên từ lớp 1 ghi "đọc lại, không nhập lại". Bên phải ghi đặc quyền tối thiểu cho từng lớp.</desc>
+  <style>.l{fill:#fff;stroke:#1f3a5f;stroke-width:2}.k{fill:#e6f4f1;stroke:#0f766e;stroke-width:3}.h{font:700 14px system-ui,sans-serif;fill:#10233f}.t{font:12px system-ui,sans-serif;fill:#223}.a{stroke:#0f766e;stroke-width:3;marker-end:url(#ssb4a)}</style>
+  <defs><marker id="ssb4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker></defs>
+  <rect x="80" y="10" width="440" height="56" rx="8" class="l"/><text x="94" y="34" class="h">Lớp 4 · Cổng tương tác phụ huynh</text><text x="94" y="54" class="t">Thông báo, kết quả của con mình, phản hồi hai chiều</text>
+  <rect x="80" y="76" width="440" height="56" rx="8" class="l"/><text x="94" y="100" class="h">Lớp 3 · LMS – hệ thống quản lý học tập</text><text x="94" y="120" class="t">Nhận danh sách lớp; bài tập, học liệu</text>
+  <rect x="80" y="142" width="440" height="56" rx="8" class="l"/><text x="94" y="166" class="h">Lớp 2 · Hồ sơ, sổ điểm, học bạ số</text><text x="94" y="186" class="t">Kế thừa từ lớp 1; nhập điểm, nhận xét; ký số đúng thẩm quyền</text>
+  <rect x="80" y="208" width="440" height="60" rx="8" class="k"/><text x="94" y="232" class="h">Lớp 1 · SIS – nguồn gốc duy nhất</text><text x="94" y="252" class="t">CHỈ NHẬP, SỬA Ở ĐÂY · có kiểm tra định dạng · có log</text>
+  <line x1="40" y1="262" x2="40" y2="20" class="a"/><text x="10" y="286" class="t">Đọc lại, không nhập lại</text>
+  <text x="540" y="38" class="t">Phụ huynh: chỉ con mình</text>
+  <text x="540" y="104" class="t">GV, học sinh của lớp</text>
+  <text x="540" y="170" class="t">GV bộ môn, GVCN, HT ký</text>
+  <text x="540" y="236" class="t">Nhân viên dữ liệu được giao</text>
+  <text x="540" y="286" class="t">Cột phải: đặc quyền tối thiểu</text>
+</svg>
+<figcaption>Hình 1. Kiến trúc 4 lớp và quyền truy cập từng lớp (minh họa nguyên bản, không mô tả một phần mềm cụ thể).</figcaption>
+</figure>
+<p>Quan sát Hình 2: quy trình xử lý sự cố 6 bước. Tìm vị trí của việc “đánh giá nghĩa vụ thông báo 72 giờ”.</p>
+<figure class="visual">
+<svg viewBox="0 0 760 170" role="img" aria-labelledby="ssb4-fig2-t ssb4-fig2-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="ssb4-fig2-t">Sáu bước xử lý sự cố dữ liệu</title>
+  <desc id="ssb4-fig2-d">Sáu khối nối tiếp: 1 phát hiện; 2 ngăn chặn trong phạm vi quyền, ví dụ tắt liên kết công khai; 3 báo đầu mối; 4 đánh giá ảnh hưởng và nghĩa vụ pháp lý, ghi chú: nếu vi phạm có thể gây tổn hại thì thông báo chậm nhất 72 giờ cho cơ quan chuyên trách thuộc Bộ Công an theo Điều 23 Luật 91/2025; 5 khắc phục, khôi phục từ bản sao lưu; 6 ghi nhận, rút kinh nghiệm.</desc>
+  <style>.b{fill:#fff;stroke:#1f3a5f;stroke-width:2}.k{fill:#fff4d6;stroke:#8a5a00;stroke-width:3}.h{font:700 13px system-ui,sans-serif;fill:#10233f}.t{font:12px system-ui,sans-serif;fill:#223}</style>
+  <rect x="10" y="10" width="115" height="70" rx="8" class="b"/><text x="18" y="34" class="h">1 Phát hiện</text><text x="18" y="54" class="t">ai thấy, lúc nào</text>
+  <rect x="135" y="10" width="115" height="70" rx="8" class="b"/><text x="143" y="34" class="h">2 Ngăn chặn</text><text x="143" y="54" class="t">tắt liên kết,</text><text x="143" y="70" class="t">đổi mật khẩu</text>
+  <rect x="260" y="10" width="115" height="70" rx="8" class="b"/><text x="268" y="34" class="h">3 Báo đầu mối</text><text x="268" y="54" class="t">người phụ trách</text><text x="268" y="70" class="t">bảo vệ dữ liệu</text>
+  <rect x="385" y="10" width="115" height="70" rx="8" class="k"/><text x="393" y="34" class="h">4 Đánh giá</text><text x="393" y="54" class="t">ảnh hưởng và</text><text x="393" y="70" class="t">nghĩa vụ pháp lý</text>
+  <rect x="510" y="10" width="115" height="70" rx="8" class="b"/><text x="518" y="34" class="h">5 Khắc phục</text><text x="518" y="54" class="t">khôi phục từ</text><text x="518" y="70" class="t">bản sao lưu</text>
+  <rect x="635" y="10" width="115" height="70" rx="8" class="b"/><text x="643" y="34" class="h">6 Ghi nhận</text><text x="643" y="54" class="t">rút kinh nghiệm</text>
+  <text x="10" y="112" class="t">Bước 4 (viền đậm): nếu vi phạm có thể gây tổn hại, thông báo chậm nhất 72 giờ cho cơ quan chuyên trách</text>
+  <text x="10" y="130" class="t">bảo vệ dữ liệu cá nhân thuộc Bộ Công an (Điều 23 Luật 91/2025); nội dung theo Điều 28, Mẫu 08 NĐ 356/2025.</text>
+  <text x="10" y="156" class="t">Các bước đánh số; không cần phân biệt màu để đọc thứ tự.</text>
+</svg>
+<figcaption>Hình 2. Sáu bước xử lý sự cố dữ liệu (minh họa nguyên bản).</figcaption>
+</figure>
+<p>Tệp mẫu của Lab L05 (<code>ds-hs-demo-loi</code>, dữ liệu giả lập): 9 dòng, 8 mã HS_DEMO_01–08. Lab phát hiện 7 lỗi: 2 ô khoảng trắng thừa (tự sửa được) và 5 lỗi cần xác minh (2 dòng trùng HS_DEMO_02, thiếu lớp HS_DEMO_03, ngày sai HS_DEMO_04, chuyên cần 105 của HS_DEMO_05). Quan sát: sau khi TRIM, số dòng vẫn là 9.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí, truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: bảng tính + quy tắc kiểm tra</td>
+<td>TRIM, đánh dấu trùng, lọc trống, kiểm định dạng ngày, data validation</td>
+<td>Có trong bảng tính</td>
+<td>Phải tự viết công thức</td>
+<td><strong>Mặc định</strong></td>
+</tr>
+<tr>
+<td>Lab L05</td>
+<td>Phát hiện lỗi, xem trước, áp dụng TRIM, hoàn tác, log, xuất CSV ngoại lệ</td>
+<td>Chạy trên trình duyệt, dữ liệu không gửi đi</td>
+<td>Chỉ tệp CSV nhỏ</td>
+<td>Luyện quy trình làm sạch an toàn</td>
+</tr>
+<tr>
+<td>Lab L06</td>
+<td>Phân loại dữ liệu, quyền Drive, nhận diện lừa đảo</td>
+<td>Chạy trên trình duyệt</td>
+<td>Mô phỏng</td>
+<td>Tập huấn đội ngũ</td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Viết công thức kiểm tra (p-t02), phân loại lỗi đối soát (p-m13), rà quyền chia sẻ và kịch bản diễn tập (p-m14)</td>
+<td>Tùy dịch vụ</td>
+<td><strong>Không dán dữ liệu học sinh thật</strong>; chỉ mô tả cột hoặc dữ liệu giả</td>
+<td>Khi cần công thức hoặc khung văn bản</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Chạy kiểm tra trên tệp giả, đề xuất thay đổi dạng diff</td>
+<td>Môi trường được phép</td>
+<td>Không tự sửa SIS, học bạ; không tự xóa</td>
+<td>Có người duyệt từng thay đổi</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có (SIS, hệ thống ngành, quản trị tài khoản)</td>
+<td>Kiểm tra trùng, phân quyền, bật xác thực hai lớp</td>
+<td>Theo hệ thống được cấp</td>
+<td>Không tự tích hợp cơ sở dữ liệu quốc gia</td>
+<td>Dữ liệu thật, đúng quyền</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p>Lab L05, L06 chạy trong trình duyệt; tên nút theo lab. Bảng tính, Google Drive, cài đặt xác thực hai lớp: chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng.</p>
+<p><strong>Bước 1. Giữ bản gốc.</strong> Tải <code>ds-hs-demo-loi</code>. Tạo bản sao tên <code>..._lam_viec</code>; bản gốc đặt chỉ đọc.</p>
+<ul>
+<li>Lỗi thường gặp: sửa thẳng trên tệp gốc. Cách sửa: luôn làm trên bản sao; Lab L05 hiển thị bản gốc song song, không đổi.</li>
+</ul>
+<p><strong>Bước 2. Nạp vào Lab L05.</strong> Bấm <strong>Nạp dữ liệu mẫu</strong> (hoặc dán CSV, <strong>Đọc dữ liệu</strong>). Lab báo “9 dòng, phát hiện 7 lỗi”.</p>
+<ul>
+<li>Kết quả: bảng <strong>Lỗi phát hiện trên bản làm việc</strong> với nhãn “✎ Tự sửa” hoặc “⚠ Cần xác minh”.</li>
+</ul>
+<p><strong>Bước 3. Áp dụng TRIM có người xử lý.</strong> Nhập <strong>Người xử lý</strong> (ví dụ PHT_DEMO). Ở <strong>Xem trước thay đổi</strong>, tích 2 ô khoảng trắng, bấm <strong>Áp dụng thay đổi đã chọn</strong>.</p>
+<ul>
+<li>Lỗi thường gặp: quên nhập người xử lý; lab không áp dụng và nhắc. Thử <strong>Hoàn tác bước gần nhất</strong>: log ghi cả lần áp dụng và hoàn tác.</li>
+<li>Trên bảng tính: cột mới <code>=TRIM(A2)</code>, rồi dán giá trị.</li>
+</ul>
+<p><strong>Bước 4. Không tự xóa trùng.</strong> HS_DEMO_02 ở dòng 3 và 4: giữ cả hai, trạng thái “⏳ Chờ xác minh”. Trên bảng tính, cột kiểm tra <code>=IF(COUNTIF(A:A;A2)&gt;1;"TRÙNG – xác minh";"")</code>. Dấu <code>;</code> khi bảng tính đặt ngôn ngữ Việt Nam; báo lỗi thì đổi sang <code>,</code>.</p>
+<p><strong>Bước 5. Đưa lỗi khác vào danh sách xác minh.</strong> Thiếu lớp, ngày sai, chuyên cần ngoài 0–100: không đoán, không cắt về 100. Ghi người cần hỏi (GVCN), hạn. Bấm <strong>Xuất CSV ngoại lệ</strong> và <strong>Xuất log thay đổi</strong>.</p>
+<ul>
+<li>Với học bạ số đã khóa, sửa sai sót theo quy trình tại TT 70/2026 Điều 22 khoản 8 (sửa trong 10 ngày làm việc) và quy chế nội bộ.</li>
+</ul>
+<p><strong>Bước 6. Chặn lỗi từ đầu.</strong> Trên bảng tính công vụ, đặt <strong>Xác thực dữ liệu</strong> (data validation): cột ngày chỉ nhận ngày hợp lệ; chuyên cần chỉ nhận số 0–100; lớp chọn từ danh sách. Câu lệnh p-t02 giúp viết công thức; chỉ mô tả cột, không dán dữ liệu.</p>
+<p><strong>Bước 7. Lab L06, Phần 1: phân loại 10 loại dữ liệu.</strong> Đặt vào <strong>Công khai</strong>, <strong>Nội bộ theo phân quyền</strong>, <strong>Riêng tư – nhạy cảm</strong>. Bấm <strong>Kiểm tra phân loại</strong>.</p>
+<ul>
+<li>Kết quả đúng: 2 công khai (thông báo tuyển sinh đã duyệt, thực đơn), 3 nội bộ (bảng điểm 8A, danh sách lớp kèm ngày sinh và tên cha mẹ, biên bản họp tổ), 5 riêng tư – nhạy cảm (hồ sơ sức khỏe, dị ứng; ghi chú hoàn cảnh gia đình; ảnh thẻ căn cước phụ huynh; vân tay, khuôn mặt; vị trí xe đưa đón).</li>
+</ul>
+<p><strong>Bước 8. Lab L06, Phần 2: quyền chia sẻ Drive.</strong> Chọn phạm vi và quyền cho 4 tình huống, bấm <strong>Chấm quyền chia sẻ</strong>. Lab báo “Quá rộng” hoặc “Quá chặt” theo đặc quyền tối thiểu.</p>
+<ul>
+<li>Đáp án: lịch họp phụ huynh – Bất kỳ ai có liên kết, Người xem; dự thảo kế hoạch giáo dục – Trong tổ chức, Người nhận xét; bảng điểm 8A – Người cụ thể, Người xem; sổ theo dõi sức khỏe – Người cụ thể, Người chỉnh sửa (y tế).</li>
+</ul>
+<p><strong>Bước 9. Lab L06, Phần 3: nhận diện lừa đảo.</strong> Với 5 tin, chọn Lừa đảo/Hợp lệ và tích dấu hiệu, bấm <strong>Chấm các tin</strong>. Tin 1, 2, 3 là lừa đảo; tin 4, 5 hợp lệ. Nút “Mở liên kết trong thư (mô phỏng an toàn)” mở trang đăng nhập giả: <strong>không gõ mật khẩu thật</strong>; lab không đọc, không lưu ký tự và hiện cảnh báo bẫy.</p>
+<p><strong>Bước 10. Bật xác thực hai lớp trên tài khoản công vụ.</strong> Vào phần cài đặt bảo mật tài khoản, bật xác thực 2 bước bằng ứng dụng xác thực; lưu mã dự phòng ở nơi an toàn. Làm trên thiết bị của chính mình, giảng viên không thao tác hộ, không ai nhìn mật khẩu.</p>
+<p><strong>Bước 11. Lập ma trận phân quyền và dự thảo quy chế.</strong> Ma trận: hàng là loại dữ liệu, cột là vai trò (BGH, y tế, kế toán, GV), ô ghi Xem/Sửa/Không. Quy chế dự thảo 8 mục: phạm vi; căn cứ (Luật 91/2025, NĐ 356/2025); phân loại dữ liệu; người phụ trách bảo vệ dữ liệu; phân quyền và thu hồi; bên xử lý và thỏa thuận; sao lưu 3-2-1 và thử phục hồi; xử lý sự cố 6 bước. Dùng mẫu <code>tpl-checklist-an-ninh</code>. Nộp P4.</p>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>Hai phần (45 phút làm sạch, 45 phút an toàn). Đầu vào: Lab L05, Lab L06, <code>ds-hs-demo-loi</code>, <code>ds-ra-soat-chia-se</code> (10 tệp giả cần rà quyền), bộ quy tắc <code>tpl-quy-tac-du-lieu-sach</code>, checklist <code>tpl-checklist-an-ninh</code>, phiếu nhiệm vụ <code>ho-b4-hoc-vien</code>.</p>
+<ol>
+<li>Làm sạch tệp HS_DEMO theo Bước 1–6; nộp CSV đã sạch, CSV ngoại lệ, log.</li>
+<li>Lập danh mục hồ sơ điện tử của cấp mình; cột “quy định cho phép thay sổ giấy chưa” ghi “đã kiểm tra văn bản…” hoặc “cần kiểm tra”.</li>
+<li>Rà 10 tệp trong <code>ds-ra-soat-chia-se</code>: đánh dấu ĐÚNG, QUÁ RỘNG, QUÁ CHẶT.</li>
+<li>(Tùy chọn, có AI) Câu lệnh p-m14 với bảng tệp giả; biến: trường, nền tảng, tình huống, bảng tệp. Câu lệnh p-m13 cho bảng đối soát giả; biến: trường, hệ thống, ngày đối soát, danh mục lớp, ngưỡng ngày, bảng đối soát. Kiểm tra AI không đề xuất xóa dòng.</li>
+<li>Làm Lab L06, bật xác thực hai lớp, hoàn thiện ma trận quyền và quy chế theo cấp (mục 8).</li>
+</ol>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra đúng (trích log và quy chế):</p>
+<blockquote>
+<p>Log: 15/12 09:12, PHT_DEMO, dòng 2, cột id, “ HS_DEMO_01 “ → “HS_DEMO_01” (TRIM). Ngoại lệ: HS_DEMO_02 dòng 3–4 trùng, chờ GVCN 8A xác minh trước 18/12; HS_DEMO_03 thiếu lớp; HS_DEMO_04 ngày sai định dạng; HS_DEMO_05 chuyên cần 105. Quy chế, mục Sự cố: “Khi vi phạm dữ liệu cá nhân có thể gây tổn hại, người phụ trách bảo vệ dữ liệu trình HT thông báo chậm nhất 72 giờ cho cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an (Điều 23 Luật 91/2025), nội dung theo Mẫu 08 NĐ 356/2025.”</p>
+</blockquote>
+<p>Checklist P4:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Bản gốc không đổi; có bản làm việc, CSV sạch, CSV ngoại lệ, log.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không xóa dòng trùng, không đoán giá trị, không cắt số về ngưỡng.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Có quy tắc kiểm tra khi nhập cho ngày, chuyên cần, lớp.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Ma trận quyền theo đặc quyền tối thiểu; dữ liệu nhạy cảm chỉ người cụ thể.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Quy chế dùng Luật 91/2025, NĐ 356/2025; không trích NĐ 13/2023 làm căn cứ.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mốc 72 giờ ghi đúng điều kiện (có thể gây tổn hại) và nơi nhận.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Có người phụ trách bảo vệ dữ liệu, thỏa thuận với bên xử lý, sao lưu 3-2-1 có lịch thử phục hồi.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có mã định danh, số điện thoại, mật khẩu thật.</li>
+</ul>
+<p>Ca kiểm thử:</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lab L05, nạp mẫu</td>
+<td>9 dòng, 7 lỗi: 2 tự sửa, 5 cần xác minh</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Áp dụng TRIM</td>
+<td>Còn 0 lỗi tự sửa, 5 cần xác minh, vẫn 9 dòng</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Áp dụng khi chưa nhập người xử lý</td>
+<td>Bị từ chối</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Hoàn tác</td>
+<td>Log ghi cả áp dụng và hoàn tác</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Lab L06, bảng điểm 8A chọn “Bất kỳ ai – Người chỉnh sửa”</td>
+<td>Báo quá rộng</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Lab L06, tin 4 (lịch họp hội đồng) chọn Lừa đảo</td>
+<td>Báo cảnh giác quá mức</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Quy chế ghi “báo trong 24 giờ cho Phòng GDĐT theo luật”</td>
+<td>Sai: không đúng Điều 23 Luật 91/2025</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai nhanh: nếu số dòng sau làm sạch ít hơn số dòng gốc mà không có biên bản xác minh, đã có dòng bị xóa sai.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: máy văn phòng bị mã độc tống tiền khóa thư mục kế toán. Ngắt mạng máy đó, không trả tiền chuộc, báo đầu mối, đánh giá có dữ liệu cá nhân bị lộ không, khôi phục từ bản sao ngoài trường, ghi nhận. Trường không có NAS: dùng ổ cứng rời cất tủ khóa + bản đám mây của tài khoản trường; vẫn thử phục hồi mỗi học kỳ.</p>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Làm sạch danh sách trẻ giả lập (mã, nhóm lớp, dị ứng thực phẩm, lịch tiêm chủng); dữ liệu sức khỏe chỉ y tế và GV lớp được xem. Ma trận quyền BGH, y tế, kế toán, GVMN. Quy định hình ảnh trẻ: phiếu đồng ý của cha mẹ (người đại diện) trước khi đăng Fanpage/Zalo (Luật 91/2025, Điều 24); ảnh không thấy rõ mặt trẻ khi chưa có đồng ý.</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>Chuẩn hóa mã giả, danh mục hồ sơ điện tử theo đúng thẩm quyền (học bạ số ký theo TT 70/2026). Quy định bảo mật danh sách số điện thoại phụ huynh: không dán vào nhóm; quy trình xác minh khi phụ huynh nhận tin “con cấp cứu, chuyển tiền gấp” hoặc “đóng học phí qua tài khoản lạ”: gọi lại số trường, không chuyển tiền theo tin nhắn.</p>
+<h3 id="thcs">THCS</h3>
+<p>Mô phỏng chuyển đi/chuyển đến: HS_DEMO_07 “Chuyển trường” phải ra khỏi danh sách lớp đang học, giữ lịch sử, không xóa. Khóa học bạ số và sửa sai sót theo TT 70/2026 Điều 22 khoản 8. Quy trình phối hợp GVCN – tổ tư vấn – gia đình phòng bắt nạt trực tuyến; khi cần, hướng dẫn gia đình liên hệ Tổng đài 111. Không chẩn đoán tâm lý; chuyển người có chuyên môn.</p>
+<h3 id="thpt">THPT</h3>
+<p>Chuẩn hóa dữ liệu định danh giả của học sinh lớp 12 phục vụ đăng ký thi tốt nghiệp: đối soát qua hệ thống ngành được cấp quyền, không tự truy vấn dữ liệu dân cư. Ma trận đặc quyền tối thiểu trên SIS, LMS, eOffice, Fanpage; sao lưu 3-2-1 cho dữ liệu khảo thí và kế toán, có biên bản thử phục hồi.</p>
+<p><strong>Cảnh báo pháp lý:</strong> NĐ 13/2023/NĐ-CP đã hết hiệu lực từ 01/01/2026 (Điều 42 khoản 2 NĐ 356/2025). Thông báo vi phạm: chậm nhất 72 giờ khi vi phạm có thể gây tổn hại, gửi cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an (Điều 23 Luật 91/2025). Dữ liệu nhạy cảm đối chiếu Điều 4 NĐ 356/2025; dữ liệu trẻ em theo Điều 24 Luật 91/2025. Không yêu cầu thay thế hoàn toàn sổ giấy khi chưa rà quy định từng loại hồ sơ. Các trích dẫn chưa qua người duyệt pháp lý của khóa.</p>
+<p><strong>Chỉ số hiệu quả</strong> (theo trường/bộ phận, có baseline): số lỗi dữ liệu phát hiện trước khi đồng bộ; số tệp chia sẻ “bất kỳ ai có liên kết” chứa dữ liệu cá nhân (mục tiêu 0); tỷ lệ tài khoản quản trị đã bật xác thực hai lớp; số lần thử phục hồi thành công mỗi học kỳ; thời gian từ phát hiện đến ngăn chặn sự cố diễn tập. Không xếp hạng cá nhân.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho PHT tập huấn lại nhân viên, GVCN:</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Chiếu Hình 1; mỗi người nói mình nhập dữ liệu ở lớp nào</td>
+<td>“Vì sao không nhập lại ở LMS?”</td>
+</tr>
+<tr>
+<td>5–20</td>
+<td>Lab L05: nạp mẫu, TRIM, đưa 5 lỗi vào danh sách xác minh</td>
+<td>“Vì sao không xóa dòng trùng?”</td>
+</tr>
+<tr>
+<td>20–30</td>
+<td>Lab L06 Phần 1–2 theo cặp</td>
+<td>“Trong tổ chức có đủ an toàn cho hồ sơ sức khỏe không?”</td>
+</tr>
+<tr>
+<td>30–38</td>
+<td>Lab L06 Phần 3; mỗi người tự bật xác thực hai lớp</td>
+<td>“Dấu hiệu nào ở tin 3?”</td>
+</tr>
+<tr>
+<td>38–45</td>
+<td>Diễn tập sự cố: liên kết công khai bị lộ, đi 6 bước Hình 2</td>
+<td>“Khi nào phải thông báo 72 giờ, gửi ai?”</td>
+</tr>
+</tbody>
+</table>
+<p>Hoạt động đồng đẳng: hai người đổi máy, rà quyền chia sẻ 5 tệp của nhau theo checklist. Hỗ trợ 1:1: người kèm ngồi cạnh khi bật xác thực hai lớp, không cầm máy hộ, không nhìn mật khẩu.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 4 tiêu chí (0–3) và làm 8 câu hỏi trước, sau buổi. Minh chứng nộp vào <strong>P4</strong>: CSV trước/sau, CSV ngoại lệ, log thay đổi, ma trận phân quyền, dự thảo quy chế bảo vệ dữ liệu, checklist xử lý sự cố 6 bước, kết quả Lab L06 (Markdown). Sản phẩm trích NĐ 13/2023 làm căn cứ hoặc ghi sai điều kiện 72 giờ phải sửa trước khi được chấp nhận.</p>
+<p>Hành động tiếp theo: trong 30 ngày, rà quyền chia sẻ toàn bộ thư mục có dữ liệu học sinh, bật xác thực hai lớp cho mọi tài khoản quản trị, thử phục hồi một bản sao lưu, chỉ định người phụ trách bảo vệ dữ liệu. Buổi 5 dùng các quy tắc dữ liệu này khi đưa văn bản vào công cụ AI.</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-ss-b4-quan-tri-du-lieu-an-toan--mn/" data-level="MN"><span class="badge">Mầm non</span><strong style="display:block;margin:.35rem 0">Nhật ký làm sạch danh sách trẻ + ma trận phân quyền + dự thảo quy định bảo vệ dữ liệu và hình ảnh trẻ (P4)</strong><span class="hint">Trường Mầm non Minh Họa, xã Hòa Bình (hư cấu), 10 nhóm lớp, 290 trẻ, 26 giáo viên và nhân viên</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-ss-b4-quan-tri-du-lieu-an-toan--th/" data-level="TH"><span class="badge">Tiểu học</span><strong style="display:block;margin:.35rem 0">Bảng tính cột kiểm tra + nhật ký làm sạch + danh mục hồ sơ điện tử + quy định bảo mật liên lạc phụ huynh và phân quyền (P4)</strong><span class="hint">Trường Tiểu học Hoa Sen, xã Hòa Bình (hư cấu), 18 lớp, 610 học sinh, 30 giáo viên</span><br><span class="hint">Mức 3 · Tự động hóa quy trình</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-ss-b4-quan-tri-du-lieu-an-toan--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Nhật ký làm sạch + bảng đối soát hai hệ thống + quy trình chuyển đi/chuyển đến + ma trận phân quyền + dự thảo quy chế và kịch bản phối hợp (P4)</strong><span class="hint">Trường THCS Minh Họa, xã Hòa Bình (hư cấu), 24 lớp, 960 học sinh, 52 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-ss-b4-quan-tri-du-lieu-an-toan--thpt/" data-level="THPT"><span class="badge">THPT</span><strong style="display:block;margin:.35rem 0">Nhật ký làm sạch qua Skill chuẩn hóa dữ liệu + 6 ca kiểm thử + ma trận đặc quyền tối thiểu 6 hệ thống + kế hoạch sao lưu 3-2-1 + điểm chính của quy chế (P4)</strong><span class="hint">Trường THPT Hoa Sen, phường Hòa Bình (hư cấu), 33 lớp, 1.350 học sinh, 78 giáo viên</span><br><span class="hint">Mức 4 · AI Skill</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. Tệp HS_DEMO có hai dòng HS_DEMO_02 giống hệt nhau. Làm gì?</legend><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-0" value="0"> <span>Xóa ngay một dòng cho gọn</span></label><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-0" value="1"> <span>Đánh dấu chờ xác minh, hỏi người nhập và đối chiếu hồ sơ, không tự xóa</span></label><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-0" value="2"> <span>Đổi mã một dòng thành HS_DEMO_09</span></label><div class="feedback" aria-live="polite" hidden></div><template>Dòng trùng có thể là nhập hai lần, nhưng cũng có thể là hai học sinh bị gán nhầm cùng mã. Xóa trước khi xác minh có thể làm mất một học sinh khỏi danh sách.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Căn cứ bảo vệ dữ liệu cá nhân hiện hành tại trường là gì?</legend><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-1" value="0"> <span>NĐ 13/2023/NĐ-CP</span></label><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-1" value="1"> <span>Luật 91/2025/QH15 và NĐ 356/2025/NĐ-CP</span></label><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-1" value="2"> <span>Chỉ Luật An ninh mạng</span></label><div class="feedback" aria-live="polite" hidden></div><template>NĐ 13/2023 hết hiệu lực từ 01/01/2026 theo khoản 2 Điều 42 NĐ 356/2025. Luật 91/2025 và NĐ 356/2025 có hiệu lực từ 01/01/2026.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Khi nào phải thông báo vi phạm dữ liệu cá nhân chậm nhất 72 giờ, và gửi ai?</legend><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-2" value="0"> <span>Mọi sự cố nhỏ, gửi Phòng GDĐT</span></label><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-2" value="1"> <span>Khi vi phạm có thể gây tổn hại; gửi cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an (Điều 23 Luật 91/2025)</span></label><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-2" value="2"> <span>Trong 24 giờ, gửi phụ huynh</span></label><div class="feedback" aria-live="polite" hidden></div><template>Điều 23 khoản 1 Luật 91/2025. Nội dung thông báo theo Điều 28 và Mẫu 08 NĐ 356/2025. Vẫn báo đầu mối nội bộ và cơ quan quản lý theo quy định hiện hành.</template></fieldset><fieldset data-answer="2"><legend>Câu 4. Tệp &quot;Bảng điểm lớp 8A&quot; trên Drive nên chia sẻ thế nào?</legend><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-3" value="0"> <span>Bất kỳ ai có liên kết – Người xem</span></label><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-3" value="1"> <span>Trong tổ chức – Người chỉnh sửa</span></label><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-3" value="2"> <span>Người cụ thể – Người xem</span></label><div class="feedback" aria-live="polite" hidden></div><template>Theo đặc quyền tối thiểu, chỉ người cần dùng và chỉ quyền cần thiết. Bảng điểm gắn với từng học sinh không để ai có liên kết cũng mở được.</template></fieldset><fieldset data-answer="0"><legend>Câu 5. Sao lưu 3-2-1 nghĩa là gì?</legend><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-4" value="0"> <span>3 bản sao, trên 2 loại phương tiện, 1 bản ở ngoài trường; và phải thử phục hồi định kỳ</span></label><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-4" value="1"> <span>3 người giữ mật khẩu, 2 máy chủ, 1 USB</span></label><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-4" value="2"> <span>Sao lưu 3 lần mỗi ngày</span></label><div class="feedback" aria-live="polite" hidden></div><template>Sao lưu chỉ có giá trị khi phục hồi được. Ghi lịch thử phục hồi và người kiểm.</template></fieldset><fieldset data-answer="0"><legend>Câu 6. Email &quot;[KHẨN] xác thực CSDL ngành&quot; từ tên miền edu-vn.top yêu cầu đăng nhập ngay. Dấu hiệu nào cho thấy lừa đảo?</legend><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-5" value="0"> <span>Tên miền người gửi lạ, giục gấp, đòi thông tin đăng nhập, có liên kết lạ</span></label><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-5" value="1"> <span>Thư có tiêu đề tiếng Việt</span></label><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-5" value="2"> <span>Thư gửi trong giờ hành chính</span></label><div class="feedback" aria-live="polite" hidden></div><template>Đây là 4 dấu hiệu Lab L06 yêu cầu chỉ ra. Không bấm liên kết; báo đầu mối CNTT; xác minh qua kênh chính thức.</template></fieldset><fieldset data-answer="1"><legend>Câu 7. Trường muốn dùng phần mềm quản lý bán trú của một công ty, công ty sẽ nhận dữ liệu trẻ. Cần gì trước?</legend><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-6" value="0"> <span>Chỉ cần công ty cam kết miệng</span></label><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-6" value="1"> <span>Thỏa thuận, hợp đồng xử lý dữ liệu với bên xử lý (Luật 91/2025, Điều 37 khoản 2 điểm a), phân quyền và thu thập tối thiểu</span></label><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-6" value="2"> <span>Không cần gì vì là dữ liệu trẻ mầm non</span></label><div class="feedback" aria-live="polite" hidden></div><template>Bên thứ ba nhận dữ liệu cá nhân phải có thỏa thuận, hợp đồng. Dữ liệu trẻ em còn có quy định riêng tại Điều 24.</template></fieldset><fieldset data-answer="1"><legend>Câu 8. Đề án 06 được dùng thế nào trong lab?</legend><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-7" value="0"> <span>Truy vấn thử cơ sở dữ liệu dân cư thật bằng mã học sinh</span></label><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-7" value="1"> <span>Chỉ mô tả mục tiêu định danh và xác thực; lab dùng mã giả, không truy vấn dữ liệu dân cư thật</span></label><label class="opt"><input type="radio" name="q-ss-b4-quan-tri-du-lieu-an-toan-7" value="2"> <span>Nhập số định danh thật của học sinh để luyện tập</span></label><div class="feedback" aria-live="polite" hidden></div><template>Không tự tích hợp hay truy vấn cơ sở dữ liệu quốc gia; mọi thực hành dùng mã HS_DEMO.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Làm sạch dữ liệu</th><td><label class="opt"><input type="radio" name="r-ss-b4-quan-tri-du-lieu-an-toan-0" value="0" data-ri="0"> <span>Sửa trực tiếp trên bản gốc hoặc xóa dòng trùng</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b4-quan-tri-du-lieu-an-toan-0" value="1" data-ri="0"> <span>Phát hiện được lỗi nhưng tự đoán giá trị thiếu</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b4-quan-tri-du-lieu-an-toan-0" value="2" data-ri="0"> <span>Giữ bản gốc, chỉ TRIM tự động, 5 lỗi còn lại vào danh sách xác minh, có log</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b4-quan-tri-du-lieu-an-toan-0" value="3" data-ri="0"> <span>Như mức 2, thêm quy tắc kiểm tra khi nhập để lỗi không lặp lại</span></label></td></tr><tr><th scope="row">Phân quyền</th><td><label class="opt"><input type="radio" name="r-ss-b4-quan-tri-du-lieu-an-toan-1" value="0" data-ri="1"> <span>Chia sẻ công khai hoặc mọi người cùng quyền sửa</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b4-quan-tri-du-lieu-an-toan-1" value="1" data-ri="1"> <span>Giới hạn trong trường nhưng quyền rộng hơn nhu cầu</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b4-quan-tri-du-lieu-an-toan-1" value="2" data-ri="1"> <span>Ma trận đủ vai trò theo đặc quyền tối thiểu; dữ liệu nhạy cảm chỉ người cụ thể</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b4-quan-tri-du-lieu-an-toan-1" value="3" data-ri="1"> <span>Như mức 2, có lịch rà quyền và thu hồi khi nghỉ việc, chuyển công tác</span></label></td></tr><tr><th scope="row">Căn cứ pháp lý</th><td><label class="opt"><input type="radio" name="r-ss-b4-quan-tri-du-lieu-an-toan-2" value="0" data-ri="2"> <span>Trích NĐ 13/2023 làm căn cứ hiện hành hoặc tự thêm thời hạn</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b4-quan-tri-du-lieu-an-toan-2" value="1" data-ri="2"> <span>Dùng Luật 91/2025 nhưng sai điều hoặc sai điều kiện 72 giờ</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b4-quan-tri-du-lieu-an-toan-2" value="2" data-ri="2"> <span>Trích đúng điều có trong kho; 72 giờ ghi đúng điều kiện và nơi nhận</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b4-quan-tri-du-lieu-an-toan-2" value="3" data-ri="2"> <span>Như mức 2, quy chế có người phụ trách bảo vệ dữ liệu và thỏa thuận với bên xử lý</span></label></td></tr><tr><th scope="row">An toàn thông tin</th><td><label class="opt"><input type="radio" name="r-ss-b4-quan-tri-du-lieu-an-toan-3" value="0" data-ri="3"> <span>Chưa có biện pháp</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b4-quan-tri-du-lieu-an-toan-3" value="1" data-ri="3"> <span>Có mật khẩu mạnh nhưng chưa có xác thực hai lớp hoặc sao lưu</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b4-quan-tri-du-lieu-an-toan-3" value="2" data-ri="3"> <span>Đủ 4 nguyên tắc; sao lưu 3-2-1 có lịch thử phục hồi</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b4-quan-tri-du-lieu-an-toan-3" value="3" data-ri="3"> <span>Như mức 2, có diễn tập sự cố 6 bước và ghi nhận rút kinh nghiệm</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-ss-b4-quan-tri-du-lieu-an-toan">Ghi chú riêng cho bài này</label><textarea id="notes-ss-b4-quan-tri-du-lieu-an-toan" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 3 nguyên tắc; Điều 23 khoản 1 thông báo chậm nhất 72 giờ; Điều 24 dữ liệu trẻ em; Điều 33 khoản 2 chỉ định bộ phận, nhân sự bảo vệ dữ liệu; Điều 37 khoản 2 điểm a thỏa thuận với bên xử lý</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#nd356-2025"><strong>356/2025/NĐ-CP</strong></a> – Quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân · <em>Điều 4 danh mục dữ liệu nhạy cảm, khoản 2 phân quyền giới hạn truy cập; Điều 28 và Mẫu 08 nội dung thông báo vi phạm; Điều 39 cơ quan chuyên trách thuộc Bộ Công an; Điều 42 khoản 2 NĐ 13/2023 hết hiệu lực</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt70-2026"><strong>70/2026/TT-BGDĐT</strong></a> – Quy định về học bạ số · <em>Điều 17 bảo mật; Điều 22 khoản 8 sửa sai sót trong 10 ngày làm việc</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#qd06-2022"><strong>06/QĐ-TTg</strong></a> – Phê duyệt Đề án phát triển ứng dụng dữ liệu về dân cư, định danh và xác thực điện tử phục vụ chuyển đổi số quốc gia giai đoạn 2022 - 2025, tầm nhìn đến năm 2030 · <em>Đề án 06 – dữ liệu dân cư, định danh và xác thực điện tử (chỉ mô tả)</em><br><span class="badge">Cần kiểm tra hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Cần kiểm tra tình trạng hiệu lực và văn bản sửa đổi trước khi trích dẫn.</div></li><li><a href="/edu-ai-leadership-hub/legal/#luat102-2016"><strong>102/2016/QH13</strong></a> – Luật Trẻ em · <em>Điều 1 – trẻ em là người dưới 16 tuổi</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Đã đọc bản chính thức (26/11/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng vbhn108-2025 (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt42-2021"><strong>42/2021/TT-BGDĐT</strong></a> – Quy định về cơ sở dữ liệu giáo dục và đào tạo · <em>Quy định về cơ sở dữ liệu giáo dục và đào tạo</em><br><span class="badge">Cần kiểm tra hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Cần kiểm tra tình trạng hiệu lực và văn bản sửa đổi trước khi trích dẫn.</div></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

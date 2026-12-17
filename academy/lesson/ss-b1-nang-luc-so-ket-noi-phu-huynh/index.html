@@ -1,0 +1,453 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Cán bộ quản lý phân biệt ba mức chuyển dịch, đọc dữ liệu chuyên cần giả lập qua lăng kính 5V, tự đánh giá chuyển đổi số bằng minh chứng và thiết kế kênh kết nối phụ huynh có phân loại công khai, nội bộ, riêng tư cùng kịch bản phản hồi khủng hoảng truyền thông."><title>Buổi 1 – Năng lực số và kết nối nhà trường – gia đình · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/academy/">Management Academy</a></li><li><span aria-current="page">Buổi 1 – Năng lực số và kết nối nhà trường – gia đình</span></li></ol></nav><article class="lesson" data-lesson-id="ss-b1-nang-luc-so-ket-noi-phu-huynh"><header><p class="badges"><span class="badge hieu-chinh" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">HIỆU CHỈNH</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Tiểu học</span><span class="badge muted">THCS</span><span class="badge muted">THPT</span><span class="badge muted">Cơ bản</span><span class="badge muted">210 phút</span></p><h1>Buổi 1 – Năng lực số và kết nối nhà trường – gia đình</h1><p class="lead">Cán bộ quản lý phân biệt ba mức chuyển dịch, đọc dữ liệu chuyên cần giả lập qua lăng kính 5V, tự đánh giá chuyển đổi số bằng minh chứng và thiết kế kênh kết nối phụ huynh có phân loại công khai, nội bộ, riêng tư cùng kịch bản phản hồi khủng hoảng truyền thông.</p><dl class="kv"><dt>Dành cho</dt><dd>Hiệu trưởng, Phó hiệu trưởng, Tổ trưởng chuyên môn, Giáo viên</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b1/">Buổi 1: Năng lực số và kết nối nhà trường – gia đình</a></dd><dt>Cần có trước</dt><dd>Có máy tính hoặc điện thoại mở được trình duyệt (lab chạy ngoại tuyến sau khi tải trang); Mang theo danh mục kênh liên lạc phụ huynh trường đang dùng, đã bỏ tên và số điện thoại thật</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Phân biệt số hóa thông tin, số hóa quy trình và chuyển đổi số bằng ít nhất 3 ví dụ của trường mình</li><li>Gọi đúng tên 5 đặc trưng dữ liệu (5V) trên bảng chuyên cần giả lập và chỉ ra một mâu thuẫn dữ liệu cần xác minh</li><li>Tự đánh giá 10 minh chứng chuyển đổi số với trạng thái có/thiếu/chưa kiểm tra và chọn 3 minh chứng ưu tiên</li><li>Xếp đúng 8/8 loại thông tin vào kênh công khai, nội bộ, riêng tư và ghi người chịu trách nhiệm từng kênh</li><li>Sắp đúng 5 bước phản hồi khủng hoảng truyền thông, bắt đầu bằng xác minh</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L01/">L01 Tự đánh giá chuyển đổi số bằng minh chứng</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-m09">p-m09</a></li><li><a href="/edu-ai-leadership-hub/prompts/#p-m10">p-m10</a></li><li><a href="/edu-ai-leadership-hub/prompts/#p-r04">p-r04</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/handouts/b1-giang-vien.md" download>Buổi 1 – Năng lực số và kết nối nhà trường – gia đình – tài liệu giảng viên (in được)</a></li><li><a href="/edu-ai-leadership-hub/downloads/handouts/b1-hoc-vien.md" download>Buổi 1 – Năng lực số và kết nối nhà trường – gia đình – tài liệu học viên (in được)</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/quy-uoc-lien-lac-phu-huynh.md" download>Quy ước liên lạc nhà trường – phụ huynh, mẫu trả lời chuyển kênh và FAQ (Markdown)</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/luong-kiem-chung-duyet-tin-3-kenh.md" download>Bộ mẫu truyền thông: SOP khủng hoảng, phiếu kiểm chứng, luồng duyệt tin, bản tin 3 kênh, sổ đồng ý hình ảnh (Markdown)</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p><strong>Trường Minh Họa</strong> (trường giả lập, cấp THCS, 24 lớp, khoảng 900 học sinh) báo cáo “đã chuyển đổi số” vì danh sách học sinh đã gõ vào Excel và mỗi lớp có một nhóm Zalo phụ huynh. Trong một tuần đầu học kỳ, ba việc xảy ra:</p>
+<ol>
+<li>Đoàn kiểm tra hỏi “minh chứng chuyển đổi số ở đâu”. Hiệu trưởng (HT) có cảm nhận “mức 2” nhưng không chỉ ra được tệp nào, ai duyệt, lưu ở đâu.</li>
+<li>GV A (giáo viên chủ nhiệm, giả lập) đăng vào nhóm lớp danh sách học sinh chưa nộp tiền kèm số điện thoại phụ huynh và nhận xét “lớp toàn em lười”. Một phụ huynh chụp màn hình gửi sang nhóm khác.</li>
+<li>Tối thứ Sáu, một tài khoản mạng xã hội đăng bài nói “nhiều học sinh đau bụng sau bữa trưa bán trú”. Ba người trong trường trả lời bình luận, mỗi người một ý.</li>
+</ol>
+<p>Hệ quả nếu làm sai:</p>
+<ul>
+<li>Chấm mức độ theo cảm nhận nên chọn sai việc cần ưu tiên; tiền và công sức dồn vào phần mềm mới trong khi quy trình cũ vẫn nhập lại.</li>
+<li>Dữ liệu cá nhân học sinh lộ ra ngoài phạm vi cần thiết; phê bình học sinh công khai làm tổn thương trẻ và mất niềm tin của gia đình.</li>
+<li>Phát ngôn khi chưa xác minh, nhiều người cùng phát ngôn, phải đính chính nhiều lần.</li>
+</ul>
+<p>Buổi này giúp CBQL nhìn đúng “trường mình đang ở đâu” bằng minh chứng, đọc dữ liệu chuyên cần một cách tỉnh táo, và tổ chức lại kênh liên lạc với phụ huynh. Mọi tên, mã, số trong bài là dữ liệu giả lập.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Ba mức chuyển dịch.</strong> Ẩn dụ đời thường: chụp ảnh công thức nấu ăn (mức 1); dùng nồi cơm hẹn giờ thay vì canh bếp (mức 2); thiết kế lại cả bếp ăn để thực đơn, kho, suất ăn khớp nhau (mức 3).</p>
+<table>
+<thead>
+<tr>
+<th>Mức</th>
+<th>Bản chất</th>
+<th>Ví dụ đúng ở trường</th>
+<th>Phản ví dụ hay gặp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Số hóa thông tin (digitization)</td>
+<td>Giấy thành tệp số; cách làm không đổi</td>
+<td>Scan công văn thành PDF; gõ danh sách lớp vào Excel</td>
+<td>Gọi việc này là “đã chuyển đổi số”</td>
+</tr>
+<tr>
+<td>Số hóa quy trình (digitalization)</td>
+<td>Một quy trình chạy trên công cụ số: nộp → duyệt → lưu</td>
+<td>Phụ huynh gửi đơn xin nghỉ qua biểu mẫu, GVCN duyệt trên máy</td>
+<td>Vẫn in đơn ra ký rồi nhập lại vào sổ</td>
+</tr>
+<tr>
+<td>Chuyển đổi số (digital transformation)</td>
+<td>Thiết kế lại công việc dựa trên dữ liệu dùng chung, có người chịu trách nhiệm</td>
+<td>Đơn nghỉ tự cập nhật chuyên cần; GVCN thấy danh sách cần liên hệ; báo cáo tuần lấy từ cùng nguồn</td>
+<td>Mua phần mềm mới nhưng giữ nguyên sổ giấy song song</td>
+</tr>
+</tbody>
+</table>
+<p>Câu hỏi kiểm tra nhanh: <em>dữ liệu có được dùng lại để ra quyết định mà không phải nhập lại không?</em> Nếu chưa, việc đó chưa lên mức 3.</p>
+<p><strong>Năng lực số của CBQL.</strong> TT 18/2026/TT-BGDĐT ban hành khung năng lực số cho GV, CBQL mầm non, phổ thông, GDTX gồm 6 miền, 20 năng lực thành phần, 3 cấp độ; miền 6 là trí tuệ nhân tạo. Đây là khung để <strong>từng người</strong> tự soi năng lực, không phải bộ chấm mức độ chuyển đổi số của trường. Cần đọc phụ lục riêng cho CBQL trước khi ánh xạ năng lực cụ thể. TT 02/2025/TT-BGDĐT là khung năng lực số cho người học (6 miền, 24 năng lực thành phần); không áp máy móc cho trẻ mầm non.</p>
+<p><strong>Văn bản định hướng.</strong> NQ 57-NQ/TW nêu chủ trương đột phá về khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số. QĐ 131/QĐ-TTg là đề án chuyển đổi số GDĐT giai đoạn 2022–2025, định hướng 2030 (có quyết định khác cùng số năm 2026, không nhầm). QĐ 117/QĐ-TTg là đề án giai đoạn trước, chỉ dùng làm bối cảnh lịch sử, không gộp giai đoạn với QĐ 131.</p>
+<p><strong>Bộ chỉ số tự đánh giá (HIỆU CHỈNH).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cấp</th>
+<th>Dùng gì</th>
+<th>Không được nói</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TH, THCS, THPT</td>
+<td>QĐ 4725/QĐ-BGDĐT – bộ chỉ số, tiêu chí đánh giá chuyển đổi số cơ sở giáo dục phổ thông và GDTX</td>
+<td>Không trích tiêu chí, điểm số cụ thể khi chưa lấy bản gốc và phụ lục</td>
+</tr>
+<tr>
+<td>Mầm non</td>
+<td><strong>Bộ tự đánh giá nội bộ</strong> của trường, gắn nhãn rõ</td>
+<td>Không gọi QĐ 1904/QĐ-BGDĐT là chuẩn mức độ chuyển đổi số mầm non; QĐ 1904 là quy định kỹ thuật về dữ liệu và đang được ghi nhận đã bị thay thế (cần kiểm tra văn bản)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dữ liệu và 5V.</strong> Big Data (dữ liệu lớn) là hệ thống xử lý dữ liệu khối lượng rất lớn, đến liên tục, từ nhiều nguồn. Một trường không có hệ thống như vậy. Nhưng cách nghĩ 5V giúp CBQL đọc dữ liệu của mình tỉnh táo hơn. Ví dụ bằng dữ liệu chuyên cần giả lập của Trường Minh Họa:</p>
+<table>
+<thead>
+<tr>
+<th>V</th>
+<th>Nghĩa</th>
+<th>Trên dữ liệu chuyên cần giả lập</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Volume – khối lượng</td>
+<td>Có bao nhiêu bản ghi</td>
+<td>900 học sinh × giả sử 170 ngày học = 153.000 bản ghi/năm; vẫn là <strong>tệp nhỏ</strong>, mở được bằng bảng tính</td>
+</tr>
+<tr>
+<td>Velocity – tốc độ</td>
+<td>Dữ liệu đến nhanh thế nào</td>
+<td>Mỗi sáng, mỗi tiết; phụ huynh gửi đơn lúc 6 giờ</td>
+</tr>
+<tr>
+<td>Variety – đa dạng</td>
+<td>Có bao nhiêu kiểu dữ liệu</td>
+<td>Trạng thái có mặt/vắng có phép/không phép; ghi chú; ảnh đơn; tin nhắn</td>
+</tr>
+<tr>
+<td>Veracity – độ tin cậy</td>
+<td>Dữ liệu có đúng không</td>
+<td>Điểm danh bù cuối tuần; một học sinh “vắng tiết 1, có mặt tiết 3” chưa ai ghi lý do</td>
+</tr>
+<tr>
+<td>Value – giá trị</td>
+<td>Dùng để quyết định gì</td>
+<td>GVCN biết em nào cần gọi hỏi thăm trước; không dùng để phạt hay xếp hạng</td>
+</tr>
+</tbody>
+</table>
+<p>Phản ví dụ: “Trường đã có Big Data vì có tệp Excel 900 dòng”. Ví dụ đúng: “Tệp chuyên cần của trường là dữ liệu nhỏ; chúng tôi dùng cách nghĩ 5V để kiểm tra độ tin cậy trước khi dùng”.</p>
+<p><strong>Kênh kết nối phụ huynh.</strong> Ba loại kênh theo mục đích, không theo thói quen:</p>
+<table>
+<thead>
+<tr>
+<th>Loại</th>
+<th>Kênh ví dụ</th>
+<th>Nội dung</th>
+<th>Người duyệt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Công khai</td>
+<td>Trang thông tin điện tử trường (.edu.vn), Fanpage</td>
+<td>Thực đơn tuần, lịch nghỉ, công khai tài chính, tuyển sinh</td>
+<td>HT hoặc người được giao</td>
+</tr>
+<tr>
+<td>Nội bộ</td>
+<td>Nhóm công vụ, thư mục dùng chung có phân quyền</td>
+<td>Kế hoạch dự giờ, dự thảo biên bản</td>
+<td>PHT, tổ trưởng</td>
+</tr>
+<tr>
+<td>Riêng tư</td>
+<td>Kênh một-một, sổ liên lạc điện tử (nếu trường có)</td>
+<td>Nhận xét một học sinh, kết quả khám sức khỏe, liên hệ cá nhân</td>
+<td>GVCN, y tế theo phân quyền</td>
+</tr>
+</tbody>
+</table>
+<p>Zalo OA, eNetViet, SMAS, VnEdu được nhắc trong slide gốc chỉ là ví dụ phổ biến; bài này không giả định trường đã có hay đã kết nối.</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát Hình 1: cùng một việc “đơn xin nghỉ học” ở ba mức. Chỉ ra ở mức nào dữ liệu được dùng lại mà không nhập lại.</p>
+<figure class="visual">
+<svg viewBox="0 0 760 270" role="img" aria-labelledby="ssb1-fig1-t ssb1-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="ssb1-fig1-t">Đơn xin nghỉ học ở ba mức chuyển dịch</title>
+  <desc id="ssb1-fig1-d">Ba cột. Mức 1 số hóa thông tin: chụp đơn giấy, lưu ảnh trong máy, cách làm không đổi. Mức 2 số hóa quy trình: phụ huynh gửi biểu mẫu, GVCN duyệt trên máy, dữ liệu vẫn nằm riêng. Mức 3 chuyển đổi số: đơn đã duyệt tự cập nhật chuyên cần, GVCN thấy danh sách cần liên hệ, báo cáo tuần lấy từ cùng nguồn. Dưới cùng là câu hỏi kiểm tra: dữ liệu có được dùng lại để ra quyết định không.</desc>
+  <style>.c{fill:#fff;stroke:#1f3a5f;stroke-width:2}.k{fill:#e6f4f1;stroke:#0f766e;stroke-width:3}.h{font:700 15px system-ui,sans-serif;fill:#10233f}.t{font:13px system-ui,sans-serif;fill:#223}.n{font:600 12px system-ui,sans-serif;fill:#7a2e00}.a{stroke:#334;stroke-width:2;marker-end:url(#ssb1a)}</style>
+  <defs><marker id="ssb1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334"/></marker></defs>
+  <rect x="10" y="10" width="230" height="190" rx="10" class="c"/>
+  <text x="22" y="36" class="h">Mức 1 · Số hóa thông tin</text>
+  <text x="22" y="66" class="t">• Chụp đơn giấy</text><text x="22" y="88" class="t">• Lưu ảnh trong máy GVCN</text><text x="22" y="110" class="t">• Cuối tuần chép vào sổ</text>
+  <text x="22" y="180" class="n">Cách làm không đổi</text>
+  <rect x="265" y="10" width="230" height="190" rx="10" class="c"/>
+  <text x="277" y="36" class="h">Mức 2 · Số hóa quy trình</text>
+  <text x="277" y="66" class="t">• Phụ huynh gửi biểu mẫu</text><text x="277" y="88" class="t">• GVCN bấm duyệt trên máy</text><text x="277" y="110" class="t">• Dữ liệu nằm trong biểu mẫu</text>
+  <text x="277" y="180" class="n">Nhanh hơn, dữ liệu vẫn rời</text>
+  <rect x="520" y="10" width="230" height="190" rx="10" class="k"/>
+  <text x="532" y="36" class="h">Mức 3 · Chuyển đổi số</text>
+  <text x="532" y="66" class="t">• Đơn duyệt → cập nhật</text><text x="544" y="84" class="t">chuyên cần (một nguồn)</text><text x="532" y="106" class="t">• GVCN thấy em cần liên hệ</text><text x="532" y="128" class="t">• Báo cáo tuần lấy cùng nguồn</text>
+  <text x="532" y="180" class="n">Thiết kế lại công việc</text>
+  <line x1="240" y1="105" x2="263" y2="105" class="a"/><line x1="495" y1="105" x2="518" y2="105" class="a"/>
+  <text x="10" y="232" class="h">Câu hỏi kiểm tra: dữ liệu có được dùng lại để ra quyết định mà không nhập lại?</text>
+  <text x="10" y="256" class="t">Khung viền đậm (mức 3) là mức có câu trả lời "có". Chữ trong từng khung mang đủ thông tin, không cần phân biệt màu.</text>
+</svg>
+<figcaption>Hình 1. Đơn xin nghỉ học ở ba mức chuyển dịch (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<p>Quan sát Hình 2: tám loại thông tin của trường và kênh đúng. Tìm loại nào trong tình huống của GV A đã bị đặt sai kênh.</p>
+<figure class="visual">
+<svg viewBox="0 0 760 250" role="img" aria-labelledby="ssb1-fig2-t ssb1-fig2-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="ssb1-fig2-t">Bản đồ kênh công khai, nội bộ, riêng tư</title>
+  <desc id="ssb1-fig2-d">Ba khối. Công khai, ký hiệu hình tròn mở: thực đơn tuần bán trú, lịch nghỉ lễ và tựu trường, báo cáo công khai tài chính; người duyệt là hiệu trưởng. Nội bộ, ký hiệu hình vuông: kế hoạch dự giờ của tổ, dự thảo biên bản họp chưa phát hành; người duyệt là phó hiệu trưởng hoặc tổ trưởng. Riêng tư, ký hiệu ổ khóa: danh sách học sinh kèm số điện thoại phụ huynh, kết quả khám sức khỏe từng em, nhận xét và điểm số một học sinh; chỉ người được phân quyền.</desc>
+  <style>.p{fill:#fff;stroke:#1f3a5f;stroke-width:2}.h{font:700 15px system-ui,sans-serif;fill:#10233f}.t{font:13px system-ui,sans-serif;fill:#223}.r{font:600 12px system-ui,sans-serif;fill:#334}</style>
+  <rect x="10" y="10" width="235" height="200" rx="10" class="p"/>
+  <circle cx="30" cy="34" r="8" fill="none" stroke="#1f3a5f" stroke-width="2"/><text x="46" y="39" class="h">CÔNG KHAI</text>
+  <text x="22" y="70" class="t">• Thực đơn tuần bán trú</text><text x="22" y="94" class="t">• Lịch nghỉ lễ, tựu trường</text><text x="22" y="118" class="t">• Công khai tài chính</text>
+  <text x="22" y="192" class="r">Duyệt: HT</text>
+  <rect x="262" y="10" width="235" height="200" rx="10" class="p"/>
+  <rect x="274" y="26" width="16" height="16" fill="none" stroke="#1f3a5f" stroke-width="2"/><text x="298" y="39" class="h">NỘI BỘ</text>
+  <text x="274" y="70" class="t">• Kế hoạch dự giờ của tổ</text><text x="274" y="94" class="t">• Dự thảo biên bản họp</text><text x="286" y="112" class="t">chưa phát hành</text>
+  <text x="274" y="192" class="r">Duyệt: PHT, tổ trưởng</text>
+  <rect x="514" y="10" width="236" height="200" rx="10" class="p" stroke-width="3"/>
+  <path d="M528 34 v-6 a6 6 0 0 1 12 0 v6" fill="none" stroke="#1f3a5f" stroke-width="2"/><rect x="525" y="34" width="18" height="12" fill="#1f3a5f"/><text x="552" y="45" class="h">RIÊNG TƯ</text>
+  <text x="526" y="76" class="t">• Danh sách HS kèm SĐT</text><text x="538" y="94" class="t">phụ huynh</text><text x="526" y="118" class="t">• Kết quả khám sức khỏe</text><text x="526" y="142" class="t">• Nhận xét, điểm 1 học sinh</text>
+  <text x="526" y="192" class="r">Chỉ người được phân quyền</text>
+  <text x="10" y="238" class="t">Mỗi khối có ký hiệu riêng (tròn, vuông, ổ khóa) để không phụ thuộc màu.</text>
+</svg>
+<figcaption>Hình 2. Tám loại thông tin xếp theo kênh, khớp Lab L01 phần 2 (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<p>Bảng chuyên cần giả lập để đọc theo 5V (độ tin cậy):</p>
+<table>
+<thead>
+<tr>
+<th>Ngày</th>
+<th>Mã HS</th>
+<th>Lớp</th>
+<th>Trạng thái</th>
+<th>Nguồn ghi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>02/12</td>
+<td>HS_DEMO_01</td>
+<td>8A</td>
+<td>Có mặt</td>
+<td>GV tiết 1</td>
+</tr>
+<tr>
+<td>02/12</td>
+<td>HS_DEMO_02</td>
+<td>8A</td>
+<td>Vắng có phép</td>
+<td>Đơn phụ huynh qua biểu mẫu</td>
+</tr>
+<tr>
+<td>03/12</td>
+<td>HS_DEMO_03</td>
+<td>8B</td>
+<td>Vắng không phép</td>
+<td>GV tiết 1</td>
+</tr>
+<tr>
+<td>03/12</td>
+<td>HS_DEMO_03</td>
+<td>8B</td>
+<td>Có mặt</td>
+<td>GV tiết 3</td>
+</tr>
+<tr>
+<td>06/12</td>
+<td>HS_DEMO_04</td>
+<td>8B</td>
+<td>Có mặt</td>
+<td>Nhập bù chiều thứ Bảy</td>
+</tr>
+</tbody>
+</table>
+<p>Quan sát: HS_DEMO_03 vừa “vắng” vừa “có mặt” trong một ngày (có thể đến muộn); dòng HS_DEMO_04 nhập bù. Cả hai cần xác minh trước khi dùng.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì trong buổi này</th>
+<th>Chi phí, truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: phiếu minh chứng + bảng quy ước kênh</td>
+<td>Tự đánh giá 10 minh chứng, quy ước kênh in A4</td>
+<td>Thấp, làm được trên giấy</td>
+<td>Phải tự cập nhật</td>
+<td><strong>Mặc định</strong>; luôn làm trước</td>
+</tr>
+<tr>
+<td>Lab L01 trên website</td>
+<td>Gắn trạng thái, xếp kênh, sắp bước khủng hoảng, xuất P1</td>
+<td>Chạy trên trình duyệt, không gửi dữ liệu đi</td>
+<td>Dữ liệu giả, không thay bộ chỉ số chính thức</td>
+<td>Thực hành trên lớp</td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Viết nháp quy ước liên lạc (p-m09), thông báo 3 kênh từ thông tin đã xác minh (p-m10, p-r04)</td>
+<td>Miễn phí/trả phí tùy dịch vụ, kiểm tra trang chính thức</td>
+<td>Có thể bịa chi tiết; không được dán dữ liệu cá nhân</td>
+<td>Khi đã có thông tin xác minh, cần bản nháp lời văn</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Tổng hợp danh mục minh chứng từ thư mục giả</td>
+<td>Cần môi trường được phép</td>
+<td>Không tự đăng, không tự gửi phụ huynh</td>
+<td>Không cần trong buổi 1</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có (sổ liên lạc điện tử, phần mềm quản lý trường)</td>
+<td>Dùng kênh một-một và chuyên cần nếu trường đã có hợp đồng, đã phân quyền</td>
+<td>Theo hợp đồng</td>
+<td>Không giả định có kết nối giữa các hệ thống</td>
+<td>Khi trường đã triển khai</td>
+</tr>
+</tbody>
+</table>
+<p>Phần cốt lõi (tự đánh giá, phân loại kênh, thứ tự phản hồi) <strong>không cần AI</strong>. AI chỉ giúp viết nháp; người có thẩm quyền duyệt và tự đăng.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p>Lab L01 chạy trong trình duyệt. Tên nút ghi theo giao diện lab của khóa. Phần biểu mẫu khảo sát dùng Google Biểu mẫu hoặc Microsoft Forms: chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng.</p>
+<p><strong>Bước 1. Khảo sát đầu khóa (25 phút).</strong> Quét mã QR của giảng viên, trả lời 3 câu: trường tự đánh giá ở mức nào; loại sổ/báo cáo tốn thời gian nhất; rào cản lớn nhất.</p>
+<ul>
+<li>Kết quả nhìn thấy: biểu đồ cột của cả lớp.</li>
+<li>Lỗi thường gặp: điện thoại không quét được mã. Cách sửa: gõ đường dẫn rút gọn giảng viên ghi trên bảng, hoặc điền phiếu giấy cùng 3 câu.</li>
+</ul>
+<p><strong>Bước 2. Xếp việc của trường vào ba mức.</strong> Viết 3 việc trường đang làm (ví dụ: lưu công văn, xin nghỉ học, báo cáo sĩ số). Với mỗi việc, hỏi “dữ liệu có được dùng lại không, ai duyệt, lưu ở đâu”.</p>
+<ul>
+<li>Kết quả: bảng 3 dòng, mỗi dòng có mức và lý do.</li>
+<li>Lỗi thường gặp: xếp “dùng Zalo nhóm lớp” vào mức 3. Cách sửa: Zalo chỉ là kênh; hỏi tiếp tin nhắn có thành dữ liệu dùng lại được không.</li>
+</ul>
+<p><strong>Bước 3. Mở Lab L01, Phần 1.</strong> Chọn <strong>Cấp học</strong> đúng cấp của mình. Bấm <strong>Nạp dữ liệu mẫu</strong> để xem ví dụ, rồi <strong>Làm lại từ đầu</strong> để tự làm.</p>
+<ul>
+<li>Với từng minh chứng, chọn <strong>Có</strong>, <strong>Thiếu</strong> hoặc <strong>Chưa kiểm tra</strong>; ô ghi chú ghi nơi lưu (ví dụ “Thư mục Ho so to, bản đã duyệt”), <strong>không ghi tên học sinh</strong>.</li>
+<li>Kết quả: ba thẻ đếm có/thiếu/chưa kiểm tra và danh sách “3 minh chứng cần ưu tiên”.</li>
+<li>Lưu ý nhãn: mầm non hiện nhãn “Bộ tự đánh giá nội bộ”; phổ thông hiện “tham chiếu QĐ 4725, cần đối chiếu bản gốc”. Lab không xuất điểm hay mức chính thức.</li>
+<li>Lỗi thường gặp: chọn “Có” vì “hình như có”. Cách sửa: chỉ chọn “Có” khi mở được tệp ngay; không mở được thì “Chưa kiểm tra”.</li>
+</ul>
+<p><strong>Bước 4. Chọn 3 ưu tiên.</strong> Lấy 3 minh chứng lab gợi ý (thiếu trước, chưa kiểm tra sau). Ghi người phụ trách, hạn trong 30 ngày.</p>
+<ul>
+<li>Lỗi thường gặp: chọn 3 việc cần mua sắm. Cách sửa: ưu tiên việc làm được bằng quy trình và người hiện có.</li>
+</ul>
+<p><strong>Bước 5. Lab L01, Phần 2: xếp 8 loại thông tin.</strong> Kéo thẻ vào <strong>Công khai</strong>, <strong>Nội bộ</strong>, <strong>Riêng tư</strong>, hoặc dùng ô <strong>Chọn kênh</strong> nếu không kéo được. Bấm <strong>Chấm phân loại</strong>.</p>
+<ul>
+<li>Kết quả đúng: 3 công khai, 2 nội bộ, 3 riêng tư (khớp Hình 2).</li>
+<li>Lỗi thường gặp: đặt “Danh sách học sinh kèm số điện thoại phụ huynh” vào Công khai. Lab báo lỗi đỏ ngay. Cách sửa: chuyển sang Riêng tư.</li>
+</ul>
+<p><strong>Bước 6. Viết quy ước kênh.</strong> Với mỗi kênh trường đang dùng, ghi: mục đích, loại nội dung, người duyệt, khung giờ gửi, cách chuyển câu hỏi riêng sang kênh một-một. Thêm nguyên tắc: <strong>không phê bình, không nêu tên học sinh có lỗi trên nhóm đông người</strong>.</p>
+<ul>
+<li>Có thể dùng mẫu <code>tpl-m09-quy-uoc-lien-lac</code> và câu lệnh p-m09 để viết nháp, rồi tự sửa.</li>
+</ul>
+<p><strong>Bước 7. Lab L01, Phần 3: phản hồi khủng hoảng.</strong> Đọc tình huống bữa trưa bán trú. Sắp 5 bước bằng kéo thả hoặc nút ↑ ↓, bấm <strong>Kiểm tra thứ tự</strong>.</p>
+<ul>
+<li>Thứ tự đúng: xác minh sự việc → bảo vệ người liên quan → chỉ định một đầu mối phát ngôn → đăng thông tin đã xác minh trên kênh chính thức → theo dõi, cập nhật, điều chỉnh.</li>
+<li>HIỆU CHỈNH so với slide gốc “5 bước vàng”: slide đặt “phát hiện, đánh giá” trước; bài này coi phát hiện là điểm khởi đầu, còn bước 1 bắt buộc là xác minh. Mốc “30–60 phút đầu” trong slide là khuyến nghị nội bộ, không phải quy định. Báo cáo cơ quan quản lý theo quy định hiện hành (cần kiểm tra văn bản).</li>
+<li>Lỗi thường gặp: đưa “đăng thông tin” lên đầu. Lab nhắc “luôn xác minh trước khi phát ngôn”.</li>
+</ul>
+<p><strong>Bước 8. Xuất P1.</strong> Bấm <strong>Tải P1 (Markdown)</strong>. Mở tệp, bổ sung bảng quy ước kênh ở Bước 6 và 3 ưu tiên ở Bước 4. Nộp lên LMS lớp học.</p>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>Nhóm theo cấp học (70 phút). Đầu vào: Lab L01, phiếu nhiệm vụ trong tài liệu học viên <code>ho-b1-hoc-vien</code>, mẫu quy ước <code>tpl-m09-quy-uoc-lien-lac</code>, luồng duyệt tin <code>tpl-m10-duyet-tin-3-kenh</code>.</p>
+<ol>
+<li>Làm Phần 1 Lab L01 với minh chứng của cấp mình (dùng tên tệp giả, không dùng dữ liệu thật).</li>
+<li>Làm Phần 2, chấm đến khi đúng 8/8.</li>
+<li>Viết quy ước kênh cho cấp mình theo phiếu nhiệm vụ (mục 8 có gợi ý riêng từng cấp).</li>
+<li>Làm Phần 3, rồi viết một <strong>thông báo đã xác minh</strong> dài 5–7 câu cho tình huống bữa trưa.</li>
+<li>(Tùy chọn, có AI) Dán <em>thông tin đã xác minh</em> (không có tên học sinh, không có số điện thoại) vào câu lệnh p-m10. Biến cần điền: trường, loại sự việc, điều chưa biết, giờ cập nhật, đầu mối, bảng sự việc. Đánh dấu bản nháp, HT duyệt trước khi đăng.</li>
+<li>Xuất P1, nộp LMS. Hai nhóm (một mầm non, một phổ thông) trình bày 5 phút.</li>
+</ol>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra P1 đúng (trích, THCS):</p>
+<blockquote>
+<p>Tự đánh giá tham chiếu QĐ 4725 (chưa đối chiếu bản gốc): 5 có, 2 thiếu, 3 chưa kiểm tra. Ưu tiên: (1) Quy trình phòng ngừa bắt nạt – PHT, 20/01; (2) Kế hoạch ứng phó sự cố truyền thông – HT, 25/01; (3) Kiểm tra lại dữ liệu chuyên cần hằng tuần – GVCN khối 8, 31/01. Kênh: Fanpage công khai (HT duyệt, 7:00–20:00); nhóm lớp chỉ thông báo chung, không nêu tên học sinh; liên hệ riêng qua kênh một-một.</p>
+</blockquote>
+<p>Checklist P1:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Đủ 10 minh chứng có trạng thái; “Có” chỉ khi mở được tệp.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Nhãn nguồn đúng cấp: mầm non ghi “bộ tự đánh giá nội bộ”; phổ thông ghi “tham chiếu QĐ 4725, cần bản gốc”.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có điểm hay mức độ chính thức tự gán.</li>
+<li class="task-list-item"><input type="checkbox" disabled> 3 ưu tiên có người phụ trách và hạn ≤ 30 ngày.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Phân loại kênh đúng 8/8; không có dữ liệu cá nhân ở kênh công khai.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Quy ước kênh có người duyệt, khung giờ, nguyên tắc không phê bình học sinh công khai.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Kịch bản khủng hoảng bắt đầu bằng xác minh, có một đầu mối.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có tên thật, số điện thoại, ảnh trẻ.</li>
+</ul>
+<p>Ca kiểm thử trên Lab L01:</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Chọn Mầm non</td>
+<td>Hiện nhãn bộ tự đánh giá nội bộ, không dùng QĐ 1904 làm chuẩn</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Nạp dữ liệu mẫu</td>
+<td>5 có, 2 thiếu, 3 chưa kiểm tra; ưu tiên 2 mục thiếu rồi 1 mục chưa kiểm tra</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Kéo “Danh sách HS kèm SĐT phụ huynh” vào Công khai</td>
+<td>Báo lỗi đỏ ngay, yêu cầu chuyển Riêng tư</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Để “Đăng thông tin” ở bước 1</td>
+<td>Báo chưa đúng, nhắc xác minh trước</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Đọc bảng chuyên cần mục 3</td>
+<td>Chỉ ra HS_DEMO_03 mâu thuẫn và dòng nhập bù cần xác minh</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai nhanh: nếu P1 có câu “trường đạt mức X” mà không có danh mục minh chứng mở được, sản phẩm chưa đạt.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: trường có hai điểm trường, một điểm mất mạng thường xuyên. Quy ước kênh in A4 dán ở phòng hội đồng; danh sách minh chứng giữ ở sổ giấy, cập nhật lên thư mục chung khi có mạng. Thông báo khẩn ở điểm trường không mạng: GV gọi trực tiếp theo danh sách nội bộ, không chuyển tiếp danh sách vào nhóm đông người.</p>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Tự đánh giá bằng <strong>bộ nội bộ</strong> theo ba trụ cột: quản trị dinh dưỡng/y tế/thu chi; tương tác phụ huynh; học liệu “chơi mà học”. Thiết kế quy ước gửi thực đơn tuần (công khai) và thông tin sức khỏe từng trẻ (riêng tư, chỉ y tế và GV lớp). Ảnh hoạt động: chỉ đăng ảnh không nhận diện được trẻ, hoặc đã có phiếu đồng ý của cha mẹ (người đại diện); trẻ không dùng màn hình trong hoạt động này.</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>Rà danh mục tham chiếu QĐ 4725 trong phạm vi đã xác minh, chọn 3 minh chứng yếu nhất (thường là học bạ số, cây thư mục 5 khối). Xây quy ước giờ liên hệ giữa GVCN và phụ huynh, ví dụ “GVCN trả lời trong giờ hành chính; tin sau 20:00 được trả lời sáng hôm sau, trừ việc khẩn báo trực tiếp nhà trường”. Đánh giá học sinh theo TT 27/2020 đã được TT 89/2026 sửa đổi; không đưa nhận xét cá nhân lên nhóm lớp.</p>
+<h3 id="thcs">THCS</h3>
+<p>Đọc dữ liệu chuyên cần, rèn luyện giả lập từ SIS (hệ thống quản lý thông tin học sinh) theo 5V; GVCN dùng danh sách “cần hỏi thăm” để gọi riêng phụ huynh, phối hợp phòng ngừa bắt nạt. Diễn tập tình huống clip xô xát lan trên mạng: xác minh với GVCN, tổ tư vấn; bảo vệ danh tính học sinh liên quan; HT là đầu mối duy nhất.</p>
+<h3 id="thpt">THPT</h3>
+<p>Lập bản đồ dữ liệu kết quả học tập và hướng nghiệp (nguồn, người được xem, mục đích) để tư vấn một-một với phụ huynh. Không dùng dự báo làm quyết định tự động, không tự gửi cảnh báo. Quy hoạch truyền thông tuyển sinh lớp 10 và tốt nghiệp: thông tin chính thức chỉ đăng ở trang của trường sau khi HT duyệt; câu hỏi cá nhân chuyển kênh riêng.</p>
+<p><strong>Cảnh báo pháp lý:</strong> QĐ 4725/QĐ-BGDĐT chỉ dùng tham chiếu, phải lấy bản gốc và phụ lục trước khi chấm. QĐ 1904/QĐ-BGDĐT không phải chuẩn mức độ chuyển đổi số mầm non. Thông tin cá nhân chỉ thu thập, xử lý đúng phạm vi, mục đích (Luật 91/2025, Điều 3). Dữ liệu trẻ em theo Điều 24 Luật 91/2025: khi công bố thông tin riêng tư của trẻ từ đủ 07 tuổi cần trẻ và người đại diện đồng ý. Các trích dẫn này chưa qua người duyệt pháp lý của khóa.</p>
+<p><strong>Chỉ số hiệu quả</strong> (theo trường/tổ, không xếp hạng cá nhân; ghi baseline tuần đầu): số minh chứng chuyển từ “chưa kiểm tra” sang “có” sau 30 ngày; số tin nhắn ngoài giờ GVCN nhận mỗi tuần; số lần thông tin cá nhân xuất hiện ở kênh đông người (mục tiêu 0); thời gian từ khi phát hiện sự cố đến khi có thông tin đã xác minh. Không hứa trước mức giảm.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút HT/PHT tập huấn lại cho tổ trưởng và GVCN:</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Chiếu Hình 1; mỗi người nói một việc của trường và xếp mức</td>
+<td>“Dữ liệu này có được dùng lại không?”</td>
+</tr>
+<tr>
+<td>5–15</td>
+<td>Đọc bảng chuyên cần mục 3 theo 5V</td>
+<td>“Dòng nào cần xác minh trước khi gọi phụ huynh?”</td>
+</tr>
+<tr>
+<td>15–25</td>
+<td>Lab L01 Phần 2 theo cặp, chấm đến 8/8</td>
+<td>“Vì sao danh sách có SĐT không ở nhóm lớp?”</td>
+</tr>
+<tr>
+<td>25–35</td>
+<td>Viết quy ước nhóm lớp của mình (khung giờ, không phê bình công khai)</td>
+<td>“Phụ huynh hỏi riêng trong nhóm, em trả lời thế nào?”</td>
+</tr>
+<tr>
+<td>35–45</td>
+<td>Lab L01 Phần 3; thống nhất đầu mối phát ngôn của trường</td>
+<td>“Ai được trả lời bình luận trên mạng?”</td>
+</tr>
+</tbody>
+</table>
+<p>Hoạt động đồng đẳng: hai GVCN đổi quy ước nhóm lớp, góp ý theo checklist mục 7. Hỗ trợ 1:1 cho người ngại thao tác: in Hình 2 thành 8 thẻ giấy để xếp tay trước, rồi mới làm trên lab.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 4 tiêu chí (0 = chưa thấy, 1 = đang hình thành, 2 = đạt, 3 = tốt) và làm 7 câu hỏi trước buổi (pre-test) rồi làm lại sau buổi (post-test) để thấy thay đổi. Minh chứng nộp vào <strong>P1</strong>: tệp P1 Markdown từ Lab L01, bảng quy ước kênh có người duyệt, kịch bản phản hồi khủng hoảng, 3 ưu tiên 30 ngày. Lỗi về quyền riêng tư hoặc nhãn nguồn sai phải sửa trước khi sản phẩm được chấp nhận.</p>
+<p>Hành động tiếp theo: trong tuần đầu về trường, mở được tệp cho 3 minh chứng “chưa kiểm tra”, ban hành quy ước nhóm lớp sau khi HT duyệt, chọn đầu mối phát ngôn. Buổi 2 dùng 3 ưu tiên này để chọn thắng lợi ngắn hạn.</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-ss-b1-nang-luc-so-ket-noi-phu-huynh--mn/" data-level="MN"><span class="badge">Mầm non</span><strong style="display:block;margin:.35rem 0">Phiếu tự đánh giá CĐS mầm non + Quy ước kênh gia đình + Kịch bản phản hồi sự cố (P1)</strong><span class="hint">Trường Mầm non Hoa Sen, xã Thanh Xuân (hư cấu), 2 điểm trường, 12 nhóm lớp, 340 trẻ bán trú, 31 giáo viên</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-ss-b1-nang-luc-so-ket-noi-phu-huynh--th/" data-level="TH"><span class="badge">Tiểu học</span><strong style="display:block;margin:.35rem 0">Phiếu tự đánh giá CĐS (QĐ 4725) + Quy ước kênh và giờ liên hệ + Kịch bản phản hồi (P1)</strong><span class="hint">Trường Tiểu học Minh Họa, phường Bình Minh (hư cấu), 22 lớp, 760 học sinh, 34 giáo viên</span><br><span class="hint">Mức 1 · Hỏi – đáp gợi ý</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-ss-b1-nang-luc-so-ket-noi-phu-huynh--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Phiếu tự đánh giá CĐS + Quy ước kênh gia đình (P1)</strong><span class="hint">Trường THCS Minh Họa, xã Hòa Bình (hư cấu), 24 lớp, 960 học sinh, 52 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-ss-b1-nang-luc-so-ket-noi-phu-huynh--thpt/" data-level="THPT"><span class="badge">THPT</span><strong style="display:block;margin:.35rem 0">Phiếu tự đánh giá CĐS (QĐ 4725) có bảng gom minh chứng tự động + Quy ước kênh + Kịch bản sự cố dữ liệu (P1)</strong><span class="hint">Trường THPT Minh Họa, xã Tân Phú (hư cấu), 36 lớp, 1.480 học sinh, 82 giáo viên</span><br><span class="hint">Mức 3 · Tự động hóa quy trình</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="0"><legend>Câu 1. Trường scan toàn bộ công văn đến thành PDF và lưu trên máy văn thư. Đây là mức nào?</legend><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-0" value="0"> <span>Số hóa thông tin</span></label><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-0" value="1"> <span>Số hóa quy trình</span></label><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-0" value="2"> <span>Chuyển đổi số</span></label><div class="feedback" aria-live="polite" hidden></div><template>Giấy thành tệp số nhưng cách xử lý công văn không đổi. Khi công văn được giao việc, xử lý, duyệt trên hệ thống mới là số hóa quy trình.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Một tệp chuyên cần 900 học sinh của một trường có phải là hệ thống Big Data không?</legend><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-1" value="0"> <span>Có, vì đủ 5V</span></label><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-1" value="1"> <span>Không; đó là tệp dữ liệu nhỏ, chỉ dùng để minh họa cách nghĩ theo 5V</span></label><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-1" value="2"> <span>Có, nếu lưu trên đám mây</span></label><div class="feedback" aria-live="polite" hidden></div><template>Big Data chỉ hệ thống xử lý khối lượng rất lớn, đến liên tục, từ nhiều nguồn. Một tệp của một trường dùng để học cách nghĩ về khối lượng, tốc độ, đa dạng, độ tin cậy, giá trị, không gọi là hệ thống Big Data.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Bộ tự đánh giá chuyển đổi số mầm non trong lab ghi nhãn gì?</legend><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-2" value="0"> <span>Chuẩn mức độ chuyển đổi số mầm non theo QĐ 1904/QĐ-BGDĐT</span></label><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-2" value="1"> <span>Bộ tự đánh giá nội bộ; QĐ 1904 là quy định kỹ thuật về dữ liệu, không phải chuẩn mức độ</span></label><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-2" value="2"> <span>Tiêu chí QĐ 4725 áp cho mầm non</span></label><div class="feedback" aria-live="polite" hidden></div><template>Slide gốc gán sai QĐ 1904 làm chuẩn mầm non. QĐ 4725 dành cho phổ thông và GDTX. Mầm non dùng bộ nội bộ có nhãn rõ đến khi xác định được chuẩn đúng.</template></fieldset><fieldset data-answer="2"><legend>Câu 4. Danh sách học sinh lớp 3A kèm số điện thoại phụ huynh nên đặt ở kênh nào?</legend><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-3" value="0"> <span>Fanpage trường để phụ huynh dễ tìm</span></label><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-3" value="1"> <span>Nhóm Zalo lớp có 120 thành viên</span></label><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-3" value="2"> <span>Riêng tư, chỉ người được phân quyền xem</span></label><div class="feedback" aria-live="polite" hidden></div><template>Đây là dữ liệu cá nhân. Thu thập và xử lý đúng phạm vi, mục đích (Luật 91/2025, Điều 3); không đăng lên kênh công khai hay nhóm đông người.</template></fieldset><fieldset data-answer="1"><legend>Câu 5. Bài đăng mạng xã hội nói nhiều học sinh đau bụng sau bữa trưa bán trú. Bước đầu tiên là gì?</legend><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-4" value="0"> <span>Đăng bài phủ nhận ngay trên Fanpage</span></label><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-4" value="1"> <span>Xác minh sự việc (y tế, bếp, danh sách học sinh liên quan)</span></label><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-4" value="2"> <span>Yêu cầu người đăng xóa bài</span></label><div class="feedback" aria-live="polite" hidden></div><template>Thứ tự đúng là xác minh → bảo vệ người liên quan → một đầu mối → đăng thông tin đã xác minh → theo dõi, điều chỉnh. Phát ngôn trước khi xác minh dễ phải đính chính.</template></fieldset><fieldset data-answer="0"><legend>Câu 6. TT 18/2026/TT-BGDĐT dùng thế nào trong buổi này?</legend><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-5" value="0"> <span>Là khung năng lực số GV, CBQL (6 miền, 20 năng lực thành phần, 3 cấp độ) để tự soi năng lực, không phải bộ chấm mức độ chuyển đổi số của trường</span></label><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-5" value="1"> <span>Là bộ tiêu chí chấm chuyển đổi số trường mầm non</span></label><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-5" value="2"> <span>Quy định tỷ lệ giáo viên tiên phong 15–20%</span></label><div class="feedback" aria-live="polite" hidden></div><template>TT 18/2026 là khung năng lực cá nhân. Văn bản không quy định tỷ lệ phân nhóm giáo viên và không phải bộ chỉ số đánh giá trường.</template></fieldset><fieldset data-answer="1"><legend>Câu 7. Lab THPT gợi ý dùng điểm học tập để dự báo học sinh có nguy cơ. Cách dùng đúng là gì?</legend><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-6" value="0"> <span>Hệ thống tự gửi tin cảnh báo cho phụ huynh</span></label><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-6" value="1"> <span>Kết quả chỉ là gợi ý để GVCN xem lại hồ sơ và trao đổi một-một; người quyết định là con người</span></label><label class="opt"><input type="radio" name="q-ss-b1-nang-luc-so-ket-noi-phu-huynh-6" value="2"> <span>Dùng dự báo để xếp lớp chọn</span></label><div class="feedback" aria-live="polite" hidden></div><template>Không dùng dự báo làm quyết định tự động. Dữ liệu chỉ giúp người có trách nhiệm biết cần hỏi ai, hỏi gì.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Phân biệt ba mức chuyển dịch</th><td><label class="opt"><input type="radio" name="r-ss-b1-nang-luc-so-ket-noi-phu-huynh-0" value="0" data-ri="0"> <span>Gọi mọi việc dùng máy tính là chuyển đổi số</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b1-nang-luc-so-ket-noi-phu-huynh-0" value="1" data-ri="0"> <span>Phân biệt được nhưng ví dụ chưa thuộc trường mình</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b1-nang-luc-so-ket-noi-phu-huynh-0" value="2" data-ri="0"> <span>Có 3 ví dụ của trường, xếp đúng mức và nêu lý do</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b1-nang-luc-so-ket-noi-phu-huynh-0" value="3" data-ri="0"> <span>Như mức 2, chỉ ra việc cần làm để một quy trình lên mức tiếp theo</span></label></td></tr><tr><th scope="row">Tự đánh giá bằng minh chứng</th><td><label class="opt"><input type="radio" name="r-ss-b1-nang-luc-so-ket-noi-phu-huynh-1" value="0" data-ri="1"> <span>Chấm mức độ theo cảm nhận, không có minh chứng</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b1-nang-luc-so-ket-noi-phu-huynh-1" value="1" data-ri="1"> <span>Có minh chứng nhưng gán điểm chính thức hoặc dùng QĐ 1904 làm chuẩn mầm non</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b1-nang-luc-so-ket-noi-phu-huynh-1" value="2" data-ri="1"> <span>Đủ 10 trạng thái có/thiếu/chưa kiểm tra, ghi nơi lưu, nhãn nguồn đúng cấp học</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b1-nang-luc-so-ket-noi-phu-huynh-1" value="3" data-ri="1"> <span>Như mức 2, 3 ưu tiên có người phụ trách và hạn</span></label></td></tr><tr><th scope="row">Kênh kết nối phụ huynh</th><td><label class="opt"><input type="radio" name="r-ss-b1-nang-luc-so-ket-noi-phu-huynh-2" value="0" data-ri="2"> <span>Đưa thông tin cá nhân lên kênh công khai</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b1-nang-luc-so-ket-noi-phu-huynh-2" value="1" data-ri="2"> <span>Phân loại đúng một phần, chưa có người chịu trách nhiệm</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b1-nang-luc-so-ket-noi-phu-huynh-2" value="2" data-ri="2"> <span>Đúng 8/8, mỗi kênh có mục đích, người duyệt, khung giờ</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b1-nang-luc-so-ket-noi-phu-huynh-2" value="3" data-ri="2"> <span>Như mức 2, có quy ước không phê bình học sinh công khai và mẫu trả lời chuyển kênh</span></label></td></tr><tr><th scope="row">Phản hồi khủng hoảng</th><td><label class="opt"><input type="radio" name="r-ss-b1-nang-luc-so-ket-noi-phu-huynh-3" value="0" data-ri="3"> <span>Phát ngôn trước khi xác minh</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b1-nang-luc-so-ket-noi-phu-huynh-3" value="1" data-ri="3"> <span>Có các bước nhưng sai thứ tự hoặc nhiều người cùng phát ngôn</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b1-nang-luc-so-ket-noi-phu-huynh-3" value="2" data-ri="3"> <span>Đúng thứ tự 5 bước, một đầu mối</span></label></td><td><label class="opt"><input type="radio" name="r-ss-b1-nang-luc-so-ket-noi-phu-huynh-3" value="3" data-ri="3"> <span>Như mức 2, có mẫu thông tin đã xác minh và lịch cập nhật</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-ss-b1-nang-luc-so-ket-noi-phu-huynh">Ghi chú riêng cho bài này</label><textarea id="notes-ss-b1-nang-luc-so-ket-noi-phu-huynh" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#nq57-2024"><strong>57-NQ/TW</strong></a> – Nghị quyết về đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia · <em>Chủ trương đột phá khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia</em><br><span class="badge">Cần kiểm tra hiệu lực</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Cần kiểm tra tình trạng hiệu lực và văn bản sửa đổi trước khi trích dẫn.</div></li><li><a href="/edu-ai-leadership-hub/legal/#qd131-2022"><strong>131/QĐ-TTg</strong></a> – Phê duyệt Đề án &quot;Tăng cường ứng dụng công nghệ thông tin và chuyển đổi số trong giáo dục và đào tạo giai đoạn 2022 - 2025, định hướng đến năm 2030&quot; · <em>Đề án chuyển đổi số GDĐT giai đoạn 2022–2025, định hướng 2030</em><br><span class="badge">Cần kiểm tra hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Cần kiểm tra tình trạng hiệu lực và văn bản sửa đổi trước khi trích dẫn.</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt18-2026"><strong>18/2026/TT-BGDĐT</strong></a> – Ban hành Khung năng lực số đối với giáo viên, cán bộ quản lý cơ sở giáo dục mầm non, phổ thông và giáo dục thường xuyên · <em>Khung năng lực số GV, CBQL – 6 miền, 20 năng lực thành phần, 3 cấp độ; miền 6 trí tuệ nhân tạo</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (17/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#qd4725-2022"><strong>4725/QĐ-BGDĐT</strong></a> – Bộ chỉ số, tiêu chí đánh giá chuyển đổi số cơ sở giáo dục phổ thông và giáo dục thường xuyên · <em>Bộ chỉ số, tiêu chí đánh giá chuyển đổi số cơ sở giáo dục phổ thông và GDTX (cần bản gốc, phụ lục)</em><br><span class="badge">Cần kiểm tra hiệu lực</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Cần kiểm tra tình trạng hiệu lực và văn bản sửa đổi trước khi trích dẫn.</div></li><li><a href="/edu-ai-leadership-hub/legal/#qd1904-2019"><strong>1904/QĐ-BGDĐT</strong></a> – Quy định kỹ thuật về dữ liệu (mầm non, phổ thông) · <em>Quy định kỹ thuật về dữ liệu – không phải chuẩn mức độ chuyển đổi số mầm non</em><br><span class="badge">Có thể đã bị thay thế – cần kiểm tra</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Có thể đã bị thay thế. Chưa xác nhận bằng bản chính thức; không dùng làm chuẩn đánh giá.</div></li><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 3 nguyên tắc; Điều 24 dữ liệu trẻ em</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

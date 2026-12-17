@@ -1,0 +1,404 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Tổ mở lớp trên LMS, học sinh tự tạo tài khoản bằng email cá nhân, bài tập bị sửa sau khi đã có người nộp và mã lớp lan ra ngoài. Bài này hướng dẫn dựng một lớp mẫu chỉ dùng tài khoản GV và tài khoản thử, tạo học phần, giao bài có rubric, phản hồi, ghi phiên bản, đặt quyền và đưa học liệu vào kho của trường."><title>LMS và kho học liệu – lớp mẫu có học phần, giao bài, phản hồi, phiên bản và quyền · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/lab/">AI Lab</a></li><li><span aria-current="page">LMS và kho học liệu – lớp mẫu có học phần, giao bài, phản hồi, phiên bản và quyền</span></li></ol></nav><article class="lesson" data-lesson-id="tool-t11-lms-kho-hoc-lieu"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Tiểu học</span><span class="badge muted">THCS</span><span class="badge muted">THPT</span><span class="badge muted">Thành thạo</span><span class="badge muted">90 phút</span><span class="badge muted">T11</span></p><h1>LMS và kho học liệu – lớp mẫu có học phần, giao bài, phản hồi, phiên bản và quyền</h1><p class="lead">Tổ mở lớp trên LMS, học sinh tự tạo tài khoản bằng email cá nhân, bài tập bị sửa sau khi đã có người nộp và mã lớp lan ra ngoài. Bài này hướng dẫn dựng một lớp mẫu chỉ dùng tài khoản GV và tài khoản thử, tạo học phần, giao bài có rubric, phản hồi, ghi phiên bản, đặt quyền và đưa học liệu vào kho của trường.</p><dl class="kv"><dt>Dành cho</dt><dd>Giáo viên, Tổ trưởng chuyên môn, Phó hiệu trưởng, Hiệu trưởng</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b7/">Buổi 7: Trường học thông minh và lãnh đạo chuyên môn</a></dd><dt>Cần có trước</dt><dd>Tài khoản công vụ của trường (Google Workspace, Microsoft 365 hoặc Moodle do trường quản trị); Đã học bài T01 (thư mục, quyền xem/chỉnh)</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Tạo lớp mẫu trên một LMS bằng tài khoản công vụ, có một học phần gồm tài liệu, bài tập có hạn và rubric, câu hỏi nhanh, thông báo</li><li>Nộp thử bằng tài khoản thử, phản hồi theo rubric 3 tiêu chí và trả bài; đạt 7 ca kiểm thử quyền và phiên bản</li><li>Lập ma trận quyền theo vai trò và nhật ký phiên bản; không yêu cầu học sinh dùng tài khoản khi trường chưa có quy định</li><li>Đưa học phần vào kho học liệu của trường với siêu dữ liệu (cấp, môn, phiên bản, giấy phép, người duyệt) và bản in tương ứng</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-t11">p-t11</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/templates/t11-thiet-ke-lop-mau-lms.md" download>Thiết kế lớp mẫu LMS: học phần, rubric, ma trận quyền, nhật ký phiên bản</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Tổ Khoa học xã hội <strong>Trường Minh Họa</strong> (trường giả lập) mở lớp trên một LMS (hệ thống quản lý học tập) cho học phần “Tiết kiệm nước ở trường” lớp 7. Sau hai tuần, TTCM ghi nhận (dữ liệu giả lập):</p>
+<ul>
+<li>11 học sinh tự tạo tài khoản bằng email cá nhân, có em lấy ảnh đại diện là ảnh chụp mặt mình. Trường chưa có quy định dùng LMS cho học sinh, chưa thông báo phụ huynh.</li>
+<li>Mã lớp được một phụ huynh chia sẻ lên nhóm công khai; 3 tài khoản lạ vào lớp.</li>
+<li>GV A sửa đề Nhiệm vụ 1 sau khi đã có 9 bài nộp; học sinh không biết bài mình làm theo đề nào.</li>
+<li>GV B (đồng dạy) không chấm được vì chỉ được mời như học sinh.</li>
+<li>Học liệu nằm rải rác trong lớp của từng GV. Năm sau, tổ không tìm được bản đã duyệt.</li>
+</ul>
+<p>Hệ quả: dữ liệu cá nhân học sinh đi vào hệ thống chưa được trường quản lý; người ngoài xem được bài làm; phản hồi không công bằng; công sức soạn học liệu bị mất.</p>
+<p>Bài đi qua ba lớp: <strong>hiểu công nghệ</strong> (LMS khác thư mục chia sẻ ở chỗ nào, quyền và phiên bản), <strong>thao tác</strong> (Google Classroom, Microsoft Teams phần Bài tập, Moodle) và <strong>tạo sản phẩm</strong> (lớp mẫu đạt 7 ca kiểm thử, có trong kho học liệu).</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Lớp 1 – Hiểu công nghệ.</strong> LMS là phần mềm tổ chức việc dạy học theo <strong>lớp – học phần – hoạt động</strong>: GV đăng tài liệu, giao bài có hạn, nhận bài nộp, phản hồi, trả bài; hệ thống ghi ai nộp lúc nào. <strong>Kho học liệu</strong> là nơi trường lưu bản đã duyệt của học liệu, có siêu dữ liệu để tìm và dùng lại qua các năm.</p>
+<p>Ẩn dụ: LMS là <strong>lớp học có sổ giao bài và hộp nộp bài</strong>; kho học liệu là <strong>thư viện của trường</strong>. Bài giao trong lớp năm nay xong thì đóng lại; bản tốt nhất được đưa vào thư viện có nhãn, có ngày, có người duyệt.</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa</th>
+<th>Hay nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lớp (class/course)</td>
+<td>Không gian của một nhóm người học và GV</td>
+<td>Một thư mục chia sẻ</td>
+</tr>
+<tr>
+<td>Học phần (chủ đề/topic/section)</td>
+<td>Cụm tài liệu và hoạt động cho một mạch nội dung</td>
+<td>Một bài đăng trên bảng tin</td>
+</tr>
+<tr>
+<td>Bài tập (assignment)</td>
+<td>Hoạt động có hạn, có nơi nộp, có phản hồi</td>
+<td>Thông báo kèm tệp</td>
+</tr>
+<tr>
+<td>Rubric</td>
+<td>Tiêu chí và mức mô tả dùng để phản hồi</td>
+<td>Thang điểm 10 không có mô tả</td>
+</tr>
+<tr>
+<td>Phiên bản</td>
+<td>Bản có số (v1.0, v1.1) và nhật ký thay đổi</td>
+<td>Sửa trực tiếp, ghi đè</td>
+</tr>
+<tr>
+<td>Quyền theo vai trò</td>
+<td>Ai xem, sửa, chấm, xem bài người khác</td>
+<td>“Ai có mã lớp là vào được”</td>
+</tr>
+<tr>
+<td>Lớp mẫu</td>
+<td>Lớp chỉ có tài khoản GV và tài khoản thử, dữ liệu giả lập</td>
+<td>Lớp thật dùng thử với học sinh</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ đúng: lớp <code>LOP_MAU_7_DEMO</code>, học phần “HP1 – Tiết kiệm nước ở trường (v1.0)”, tài khoản thử <code>HS_DEMO_01</code>, <code>HS_DEMO_02</code> do quản trị viên cấp, GV B được mời với vai trò GV.</p>
+<p>Phản ví dụ: học sinh tự tạo tài khoản; mã lớp gửi vào nhóm công khai; sửa đề không ghi nhật ký.</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát hình và trả lời: (a) học phần có mấy thành phần, thành phần nào có hạn nộp? (b) bài nộp của <code>HS_DEMO_01</code> được phản hồi theo những tiêu chí nào? (c) dòng cảnh báo trên cùng nhắc điều gì về tài khoản?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 320" role="img" aria-labelledby="t11-fig1-t t11-fig1-d" xmlns="http://www.w3.org/2000/svg">
+<title id="t11-fig1-t">Mockup trang lớp mẫu trên LMS: học phần, bài tập có rubric, khung phản hồi</title>
+<desc id="t11-fig1-d">Dải trên cùng ghi lớp mẫu LOP_MAU_7_DEMO, chỉ tài khoản GV và tài khoản thử, dữ liệu giả lập. Số 1 là hàng thẻ Bảng tin, Bài tập, Mọi người, Điểm. Số 2 là học phần HP1 Tiết kiệm nước ở trường phiên bản 1.0 gồm 4 mục: Đọc nước ở trường mình đi đâu, Nhiệm vụ 1 phiếu quan sát vòi nước hạn thứ Sáu tuần 1 có rubric, Câu hỏi nhanh 3 câu, Thông báo lịch trình bày. Số 3 bên phải là khung phản hồi bài của HS_DEMO_01 với rubric Quan sát mức 2, Lập luận mức 1, Trình bày mức 2 và nhận xét gợi ý bước tiếp theo, nút Trả bài. Số 4 là nút Cài đặt mã lớp ghi chỉ chia sẻ nội bộ. Số 5 là dòng Nhật ký phiên bản v1.0 ngày 16/12/2026.</desc>
+<style>.p{fill:#eef3f8;stroke:#1f3a5f}.c{fill:#fff;stroke:#1f3a5f}.w{fill:#fff7e6;stroke:#b45309}.d{fill:#e6f4f1;stroke:#0f766e}.t{font:12px system-ui,sans-serif;fill:#10233f}.b{font:600 12px system-ui,sans-serif;fill:#10233f}.n{font:700 12px system-ui,sans-serif;fill:#fff}.o{fill:#b45309}</style>
+<rect x="5" y="5" width="710" height="310" rx="8" class="p"/>
+<rect x="15" y="12" width="690" height="24" rx="4" class="w"/>
+<text x="25" y="29" class="b">LỚP MẪU LOP_MAU_7_DEMO · chỉ tài khoản GV và tài khoản thử · dữ liệu giả lập</text>
+<rect x="15" y="44" width="400" height="28" rx="4" class="c"/>
+<text x="25" y="63" class="t">Bảng tin</text><text x="95" y="63" class="b">[Bài tập]</text><text x="170" y="63" class="t">Mọi người</text><text x="250" y="63" class="t">Điểm</text>
+<circle cx="400" cy="58" r="10" class="o"/><text x="396" y="62" class="n">1</text>
+<rect x="15" y="80" width="400" height="190" rx="6" class="c"/>
+<circle cx="400" cy="96" r="10" class="o"/><text x="396" y="100" class="n">2</text>
+<text x="25" y="100" class="b">HP1 – Tiết kiệm nước ở trường (v1.0)</text>
+<rect x="25" y="112" width="380" height="30" class="c"/><text x="35" y="131" class="t">▤ Đọc: Nước ở trường mình đi đâu? · tài liệu</text>
+<rect x="25" y="146" width="380" height="44" class="d"/><text x="35" y="164" class="b">✎ Nhiệm vụ 1: Phiếu quan sát vòi nước</text><text x="35" y="182" class="t">Hạn: thứ Sáu tuần 1 · Rubric 3 tiêu chí · 2/2 đã nộp</text>
+<rect x="25" y="194" width="380" height="30" class="c"/><text x="35" y="213" class="t">? Câu hỏi nhanh: 3 câu · không tính điểm chính thức</text>
+<rect x="25" y="228" width="380" height="30" class="c"/><text x="35" y="247" class="t">✉ Thông báo: lịch trình bày</text>
+<rect x="425" y="44" width="280" height="226" rx="6" class="c"/>
+<circle cx="690" cy="60" r="10" class="o"/><text x="686" y="64" class="n">3</text>
+<text x="435" y="64" class="b">Phản hồi · HS_DEMO_01</text>
+<text x="435" y="90" class="t">Quan sát</text><text x="560" y="90" class="t">0 1 [2] 3</text>
+<text x="435" y="112" class="t">Lập luận</text><text x="560" y="112" class="t">0 [1] 2 3</text>
+<text x="435" y="134" class="t">Trình bày</text><text x="560" y="134" class="t">0 1 [2] 3</text>
+<rect x="435" y="146" width="260" height="70" class="d"/>
+<text x="442" y="164" class="t">Em đã ghi đủ vị trí 4 vòi. Bước tiếp</text>
+<text x="442" y="182" class="t">theo: đo thời gian nhỏ giọt ở vòi</text>
+<text x="442" y="200" class="t">nhà B để đề xuất có số liệu.</text>
+<rect x="435" y="228" width="80" height="28" rx="4" class="d"/><text x="450" y="247" class="b">Trả bài</text>
+<text x="525" y="247" class="t">(phản hồi riêng tư)</text>
+<rect x="15" y="278" width="330" height="30" rx="4" class="w"/>
+<circle cx="30" cy="293" r="10" class="o"/><text x="26" y="297" class="n">4</text>
+<text x="46" y="297" class="t">⚙ Mã lớp: chỉ chia sẻ nội bộ · tắt khi không dùng</text>
+<rect x="355" y="278" width="350" height="30" rx="4" class="c"/>
+<circle cx="370" cy="293" r="10" class="o"/><text x="366" y="297" class="n">5</text>
+<text x="386" y="297" class="t">Nhật ký: v1.0 · 16/12/2026 · GV A · tạo học phần</text>
+</svg>
+<figcaption>Hình 1. Trang lớp mẫu trên LMS giản lược, đánh số theo các bước ở mục 5 (mockup minh họa, không phải ảnh chụp màn hình; dữ liệu giả lập).</figcaption>
+</figure>
+<p>Đáp án: (a) 4 thành phần; chỉ Nhiệm vụ 1 có hạn (thứ Sáu tuần 1); (b) Quan sát, Lập luận, Trình bày; (c) lớp mẫu chỉ có tài khoản GV và tài khoản thử, không có tài khoản học sinh thật.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí</th>
+<th>Khả năng truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI, không LMS</td>
+<td>Phiếu in, hộp nộp bài, sổ phản hồi; kho học liệu là thư mục chia sẻ có quy ước tên</td>
+<td>Thời gian, giấy</td>
+<td>Mọi lớp</td>
+<td>Khó tổng hợp, dễ thất lạc</td>
+<td>Trường chưa có quy định dùng LMS; học sinh thiếu thiết bị</td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Soạn nháp rubric, câu hỏi nhanh, lời nhận xét mẫu (prompt <code>p-t11</code>)</td>
+<td>Kiểm tra trang chính thức</td>
+<td>Tài khoản GV</td>
+<td>Không đưa bài làm, tên học sinh vào AI; AI không chấm</td>
+<td>Soạn học phần nhanh, GV duyệt</td>
+</tr>
+<tr>
+<td>AI Agent (bài T10)</td>
+<td>Đóng gói học phần thành tệp xuất, kiểm siêu dữ liệu trong thư mục demo</td>
+<td>Môi trường được phép</td>
+<td>Quản trị viên cấp</td>
+<td>Không thao tác trên lớp thật, không tự giao bài</td>
+<td>Chuẩn bị gói học liệu đưa vào kho</td>
+</tr>
+<tr>
+<td>Google Classroom</td>
+<td>Lớp, chủ đề, bài tập, rubric, trả bài</td>
+<td>Kiểm tra trang chính thức</td>
+<td>Tài khoản Google Workspace của trường</td>
+<td>Phụ thuộc thiết lập của quản trị viên</td>
+<td>Trường dùng Google Workspace</td>
+</tr>
+<tr>
+<td>Microsoft Teams (Bài tập)</td>
+<td>Nhóm lớp, Bài tập, rubric, trả bài</td>
+<td>Kiểm tra trang chính thức</td>
+<td>Tài khoản Microsoft 365 của trường</td>
+<td>Nhiều mục, người mới dễ lạc</td>
+<td>Trường dùng Microsoft 365</td>
+</tr>
+<tr>
+<td>Moodle</td>
+<td>Khóa học, phần (section), hoạt động, vai trò chi tiết, sao lưu khóa học</td>
+<td>Mã nguồn mở; chi phí máy chủ, quản trị</td>
+<td>Máy chủ trường hoặc Sở</td>
+<td>Cần người quản trị</td>
+<td>Trường/Sở có hệ thống riêng</td>
+</tr>
+</tbody>
+</table>
+<p>Khác biệt giao diện (tên mục có thể đổi theo phiên bản):</p>
+<table>
+<thead>
+<tr>
+<th>Việc</th>
+<th>Google Classroom</th>
+<th>Microsoft Teams</th>
+<th>Moodle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Học phần</td>
+<td>Thẻ Bài tập trên lớp → Tạo → Chủ đề</td>
+<td>Kênh hoặc nhãn; bài tập trong thẻ Bài tập</td>
+<td>Phần (section) của khóa học</td>
+</tr>
+<tr>
+<td>Giao bài</td>
+<td>Tạo → Bài tập; hạn, điểm, rubric</td>
+<td>Bài tập → Tạo; hạn, rubric</td>
+<td>Thêm hoạt động → Bài tập (Assignment)</td>
+</tr>
+<tr>
+<td>Mời GV đồng dạy</td>
+<td>Thẻ Mọi người → mời giáo viên</td>
+<td>Thêm thành viên với vai trò chủ sở hữu</td>
+<td>Ghi danh với vai trò giáo viên</td>
+</tr>
+<tr>
+<td>Xem như học sinh</td>
+<td>Dùng tài khoản thử</td>
+<td>Dùng tài khoản thử</td>
+<td>Chuyển vai trò sang học viên</td>
+</tr>
+<tr>
+<td>Bản sao/phiên bản</td>
+<td>Sao chép lớp, dùng lại bài đăng</td>
+<td>Dùng lại bài tập từ lớp khác</td>
+<td>Sao lưu và khôi phục khóa học</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Lớp 2 – Thao tác.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Thông tin công cụ</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hệ điều hành, trình duyệt</td>
+<td>Windows, macOS, ChromeOS; Chrome, Edge, Firefox, Safari bản mới; có ứng dụng Android/iOS (Classroom, Teams; Moodle có ứng dụng nếu máy chủ trường bật)</td>
+</tr>
+<tr>
+<td>Tài khoản cần có</td>
+<td>Tài khoản công vụ của GV; tài khoản thử <code>HS_DEMO_01</code>, <code>HS_DEMO_02</code> do quản trị viên cấp. <strong>Không</strong> yêu cầu học sinh tạo hay dùng tài khoản khi trường chưa có quy định</td>
+</tr>
+<tr>
+<td>Miễn phí/trả phí</td>
+<td>Kiểm tra trang chính thức tại thời điểm dùng</td>
+</tr>
+<tr>
+<td>Ngày kiểm</td>
+<td>Ngày kiểm: chưa kiểm trên tài khoản thật (biên soạn 16/12/2026)</td>
+</tr>
+</tbody>
+</table>
+<p>Tên nút theo hiểu biết chung; chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng. Điền phiếu <code>tpl-t11-lop-mau-lms</code> song song.</p>
+<p><strong>Bước 1. Kiểm quy định và tài khoản.</strong> Hỏi PHT phụ trách: trường đã có quy định dùng LMS chưa, nền tảng nào, ai cấp tài khoản. Đọc điều khoản độ tuổi, quyền riêng tư trên trang chính thức; ghi ngày đọc vào phiếu mục 5. Xin quản trị viên 2 tài khoản thử.</p>
+<ul>
+<li>Lỗi thường gặp: dùng tài khoản cá nhân của GV. Cách sửa: chỉ dùng tài khoản công vụ để dữ liệu thuộc quản lý của trường.</li>
+</ul>
+<p><strong>Bước 2. Tạo lớp mẫu.</strong> Bấm <strong>Tạo lớp</strong> (Classroom: dấu ＋ → Tạo lớp; Teams: Tham gia hoặc tạo nhóm → loại Lớp học; Moodle: quản trị viên tạo khóa học). Tên <code>LOP_MAU_7_DEMO</code>; mô tả “Lớp mẫu tập huấn, dữ liệu giả lập, không có học sinh thật”.</p>
+<ul>
+<li>Lỗi thường gặp: đặt tên giống lớp thật, sau này nhầm. Cách sửa: luôn có tiền tố <code>LOP_MAU_</code>.</li>
+</ul>
+<p><strong>Bước 3. Tạo học phần (②).</strong> Tạo chủ đề/phần “HP1 – Tiết kiệm nước ở trường (v1.0)”. Thêm tài liệu đọc tự viết (không dán tài liệu có bản quyền khi chưa rõ quyền). Sắp thứ tự: Đọc → Nhiệm vụ 1 → Câu hỏi nhanh → Thông báo.</p>
+<ul>
+<li>Kết quả: học phần có 4 thành phần như phiếu mục 1.</li>
+</ul>
+<p><strong>Bước 4. Giao bài có hạn và rubric.</strong> Tạo <strong>Bài tập</strong> “Nhiệm vụ 1: Phiếu quan sát vòi nước”: hướng dẫn 3 dòng, hạn thứ Sáu tuần 1, đính kèm phiếu, tạo <strong>rubric</strong> 3 tiêu chí × 4 mức (chép từ phiếu mục 2). Giao cho 2 tài khoản thử. Câu hỏi nhanh ghi “không tính điểm chính thức”.</p>
+<ul>
+<li>Lỗi thường gặp: quên đặt hạn, LMS không đánh dấu nộp muộn. Cách sửa: mở lại bài tập, đặt hạn, ghi nhật ký.</li>
+</ul>
+<p><strong>Bước 5. Nộp thử bằng tài khoản thử.</strong> Mở cửa sổ ẩn danh, đăng nhập <code>HS_DEMO_01</code>, nộp phiếu giả; <code>HS_DEMO_02</code> nộp sau hạn. Moodle có thể <strong>chuyển vai trò sang học viên</strong> để xem nhanh.</p>
+<ul>
+<li>Kết quả: GV thấy 2/2 đã nộp, một bài gắn “nộp muộn”.</li>
+</ul>
+<p><strong>Bước 6. Phản hồi và trả bài (③).</strong> Mở bài <code>HS_DEMO_01</code>, chọn mức rubric, viết nhận xét theo mẫu “Em đã… Bước tiếp theo: …”, bấm <strong>Trả bài</strong>. GV B đồng dạy chấm bài <code>HS_DEMO_02</code> theo cùng rubric; hai người so nhận xét.</p>
+<ul>
+<li>Lỗi thường gặp: nhận xét trong bình luận công khai của lớp. Cách sửa: dùng bình luận riêng tư hoặc khung phản hồi của bài.</li>
+</ul>
+<p><strong>Bước 7. Ghi phiên bản (⑤).</strong> Mọi thay đổi sau khi đã có bài nộp ghi vào nhật ký: phiên bản, ngày, người sửa, thay đổi, lý do. Thay đổi lớn: tạo bài tập mới “v1.1”, giữ bản cũ, thông báo lớp. Cuối học phần: sao chép lớp hoặc sao lưu khóa học làm bản v1.0.</p>
+<p><strong>Bước 8. Đặt quyền (④).</strong> Mời GV B với vai trò <strong>giáo viên</strong>; CBQL dự giờ với quyền xem theo quy chế. Mở cài đặt <strong>mã lớp</strong>: chỉ chia sẻ qua kênh nội bộ, đặt lại hoặc tắt mã khi không dùng; chặn tài khoản ngoài tổ chức nếu quản trị viên cho phép. Điền ma trận quyền phiếu mục 3.</p>
+<p><strong>Bước 9. Đưa vào kho học liệu.</strong> Xuất hoặc chép tài liệu, phiếu, rubric vào thư mục kho của trường, đặt tên <code>KHXH_7_HP1_TietKiemNuoc_v1.0</code>, kèm tệp siêu dữ liệu: cấp, lớp, môn, phiên bản, ngày, giấy phép, tác giả (vai trò), người duyệt. Không đưa bài làm của học sinh vào kho.</p>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p><strong>Lớp 3 – Tạo sản phẩm: lớp mẫu.</strong></p>
+<p>Đầu vào: phiếu <code>tpl-t11-lop-mau-lms</code> (6 phần), prompt <code>p-t11</code> nếu muốn AI soạn nháp rubric và câu hỏi nhanh.</p>
+<ol>
+<li>Nhóm 2 người (GV chính, GV đồng dạy) chọn nền tảng trường đang dùng; nếu chưa có, làm toàn bộ trên giấy theo phiếu.</li>
+<li>Dùng <code>p-t11</code> với biến <em>môn</em>, <em>lớp</em>, <em>chủ đề học phần</em>, <em>sản phẩm học sinh nộp</em> để có nháp rubric và 3 câu hỏi nhanh; sửa theo yêu cầu cần đạt của chương trình và SGK.</li>
+<li>Làm Bước 2–6 với 2 tài khoản thử.</li>
+<li>GV chính cố ý sửa đề sau khi có bài nộp, rồi xử lý đúng theo Bước 7.</li>
+<li>Làm Bước 8, chạy 7 ca kiểm thử ở mục 7.</li>
+<li>Làm Bước 9; TTCM nhóm bạn đóng vai người duyệt kho.</li>
+</ol>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra đúng: lớp <code>LOP_MAU_7_DEMO</code> có học phần v1.0 đủ 4 thành phần; 2 bài nộp thử đã phản hồi theo rubric và trả bài; ma trận quyền và nhật ký phiên bản đã điền; thư mục kho <code>KHXH_7_HP1_TietKiemNuoc_v1.0</code> có siêu dữ liệu và người duyệt; có bản in tương ứng.</p>
+<p>Checklist:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Chỉ có tài khoản GV và tài khoản thử; không học sinh thật.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Bài tập có hạn, hướng dẫn, rubric 3 tiêu chí.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Phản hồi riêng tư, có bước tiếp theo cụ thể.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Nhật ký phiên bản ghi mọi thay đổi sau khi có bài nộp.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mã lớp không xuất hiện ở kênh công khai.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đạt 7/7 ca kiểm thử.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Học phần có trong kho với siêu dữ liệu; có bản in.</li>
+</ul>
+<p>Ca kiểm thử (thao tác → kết quả đúng):</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Thao tác</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tài khoản ngoài tổ chức thử vào bằng mã lớp</td>
+<td>Bị chặn hoặc chờ GV duyệt (tùy thiết lập quản trị viên); GV không duyệt</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>HS_DEMO_01</code> mở bài tập</td>
+<td>Chỉ thấy bài của mình, không thấy bài <code>HS_DEMO_02</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>HS_DEMO_02</code> nộp sau hạn</td>
+<td>Bài gắn nhãn nộp muộn</td>
+</tr>
+<tr>
+<td>4</td>
+<td>GV B (đồng dạy) mở bài nộp</td>
+<td>Chấm và phản hồi được</td>
+</tr>
+<tr>
+<td>5</td>
+<td>CBQL dự giờ mở lớp</td>
+<td>Xem được, không sửa học phần (theo vai trò được cấp)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Sửa đề sau khi có bài nộp</td>
+<td>Có dòng nhật ký và thông báo lớp</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Tạo v1.1</td>
+<td>Bản v1.0 vẫn còn, bài nộp cũ không mất</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai: đăng nhập lần lượt bằng từng tài khoản thử trong cửa sổ ẩn danh và làm đúng thao tác của vai trò đó; đừng kiểm quyền bằng tài khoản GV.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: trường đã ban hành quy định, cấp tài khoản học sinh do trường quản lý và thông báo phụ huynh. Khi đó chuyển học phần từ lớp mẫu sang lớp thật bằng chức năng dùng lại/sao chép; vẫn giữ ma trận quyền và nhật ký phiên bản. Học sinh thiếu thiết bị: in học phần, nộp giấy.</p>
+<p><strong>Phương án ngoại tuyến và bản in:</strong> in tài liệu đọc, phiếu quan sát, rubric (phiếu mục 6). Học sinh nộp giấy; GV ghi phản hồi theo rubric lên phiếu và lập danh sách nộp bằng mã khi tập huấn. Kho học liệu vẫn lưu bản PDF in được của học phần.</p>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Không mở LMS cho trẻ. Kho học liệu của trường lưu kế hoạch hoạt động, thẻ in, bài hát tự viết; trao đổi với phụ huynh theo kênh trường quy định. Không đưa ảnh, video trẻ lên lớp mẫu.</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>GV dùng lớp mẫu để chuẩn bị và chia sẻ học liệu trong tổ; học sinh làm phiếu in. Nếu trường có quy định cho học sinh dùng, phụ huynh được thông báo và tài khoản do trường quản lý.</p>
+<h3 id="thcs">THCS</h3>
+<p>Sau khi có quy định, giao bài có hạn và rubric; nhấn mạnh phản hồi riêng tư, không công khai điểm trên bảng tin. Kiểm tra điều khoản độ tuổi trên trang chính thức.</p>
+<h3 id="thpt">THPT</h3>
+<p>Như THCS; có thể giao học sinh tự đánh giá theo rubric trước khi nộp. Điểm trên LMS không thay sổ điểm chính thức; đánh giá theo TT 22/2021 đã được sửa đổi bởi TT 89/2026 và hệ thống của trường.</p>
+<p><strong>Cảnh báo pháp lý:</strong> tổ chức dạy học trực tuyến theo TT 09/2021 (trích dẫn chưa kiểm tra văn bản sửa đổi). Dữ liệu học sinh trên LMS là dữ liệu cá nhân: xử lý theo nguyên tắc ở Điều 3 Luật 91/2025, dữ liệu trẻ em theo Điều 24; phân quyền, giới hạn truy cập theo Điều 4 khoản 2 NĐ 356/2025. Hồ sơ điện tử là chủ yếu (TT 15/2026, Điều 21 khoản 4) nên kho học liệu cần quy ước lưu trữ rõ. Trích dẫn chưa qua người duyệt pháp lý.</p>
+<p><strong>Chỉ số hiệu quả</strong> (đo theo tổ, không xếp hạng cá nhân): số học phần của tổ có trong kho với siêu dữ liệu đủ (baseline: đầu học kỳ); tỷ lệ bài tập có rubric; tỷ lệ bài nộp được phản hồi trong 7 ngày; số tài khoản lạ trong lớp (mục tiêu 0); số thay đổi đề không có nhật ký (mục tiêu 0).</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho TTCM hoặc PHT:</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Đọc 5 sự cố ở mục 1, chọn sự cố nghiêm trọng nhất</td>
+<td>“Vì sao học sinh tự tạo tài khoản là vấn đề?”</td>
+</tr>
+<tr>
+<td>5–12</td>
+<td>Phân biệt lớp, học phần, bài tập, kho học liệu trên Hình 1</td>
+<td>“Bản tốt nhất năm nay lưu ở đâu?”</td>
+</tr>
+<tr>
+<td>12–25</td>
+<td>Cặp đôi làm Bước 2–4 trên lớp mẫu (hoặc giấy)</td>
+<td>“Bài tập đã có hạn và rubric chưa?”</td>
+</tr>
+<tr>
+<td>25–33</td>
+<td>Nộp thử bằng tài khoản thử, phản hồi, trả bài</td>
+<td>“Phản hồi của bạn có bước tiếp theo không?”</td>
+</tr>
+<tr>
+<td>33–40</td>
+<td>Chạy ca kiểm thử 1, 2, 6, 7</td>
+<td>“Bạn kiểm quyền bằng tài khoản nào?”</td>
+</tr>
+<tr>
+<td>40–45</td>
+<td>Chốt quy ước tổ: tên lớp mẫu, nhật ký phiên bản, mã lớp nội bộ, kho</td>
+<td>“Khi chưa có quy định, học sinh làm bài bằng gì?”</td>
+</tr>
+</tbody>
+</table>
+<p>Hoạt động đồng đẳng: hai cặp chấm cùng một bài nộp giả theo rubric rồi so mức; lệch hơn 1 mức thì thảo luận lại mô tả rubric. Hỗ trợ 1:1: với GV ít dùng máy, làm Bước 2–4 cùng nhau trên một máy, sau đó GV tự làm Bước 6.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 3 tiêu chí (0–3) và trả lời 3 câu hỏi có phản hồi. Minh chứng nộp vào <strong>P7</strong>: phiếu thiết kế lớp mẫu đã điền (cấu trúc học phần, rubric, ma trận quyền, nhật ký phiên bản, checklist), bảng 7 ca kiểm thử, đường dẫn nội bộ hoặc bản PDF học phần trong kho.</p>
+<p>Hành động tiếp theo: trong 30 ngày, mỗi tổ đưa ít nhất một học phần đã duyệt vào kho; PHT đề xuất quy định dùng LMS (tài khoản học sinh, thông báo phụ huynh, quyền, lưu trữ) trình Hiệu trưởng trước khi mở lớp cho học sinh.</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t11-lms-kho-hoc-lieu--mn/" data-level="MN"><span class="badge">Mầm non</span><strong style="display:block;margin:.35rem 0">Phiếu thiết kế không gian học liệu nội bộ GV, ma trận quyền, nhật ký phiên bản và thẻ kho (P7)</strong><span class="hint">Trường Mầm non Bình Yên, xã Sơn Hà (hư cấu), 10 nhóm lớp, 260 trẻ, 24 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t11-lms-kho-hoc-lieu--th/" data-level="TH"><span class="badge">Tiểu học</span><strong style="display:block;margin:.35rem 0">Phiếu thiết kế lớp mẫu LMS, rubric nhận xét, ma trận quyền, nhật ký phiên bản và thẻ kho (P7)</strong><span class="hint">Trường Tiểu học Nắng Mai, xã Tây Đô (hư cấu), 15 lớp, 510 học sinh, 28 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t11-lms-kho-hoc-lieu--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Phiếu thiết kế lớp mẫu LMS, rubric 3 tiêu chí, ma trận quyền, nhật ký phiên bản và thẻ kho (P7)</strong><span class="hint">Trường THCS Minh Họa, xã Hòa Bình (hư cấu), 24 lớp, 960 học sinh, 52 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t11-lms-kho-hoc-lieu--thpt/" data-level="THPT"><span class="badge">THPT</span><strong style="display:block;margin:.35rem 0">Phiếu thiết kế lớp mẫu LMS Teams, rubric có tự đánh giá, ma trận quyền, nhật ký phiên bản và thẻ kho (P7)</strong><span class="hint">Trường THPT Sông Lam Minh Họa, phường Trung Tâm (hư cấu), 27 lớp, 1.150 học sinh, 72 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. Trường chưa có quy định dùng LMS cho học sinh. GV muốn thử ngay với lớp 7A. Cách làm đúng là gì?</legend><label class="opt"><input type="radio" name="q-tool-t11-lms-kho-hoc-lieu-0" value="0"> <span>Cho học sinh tự tạo tài khoản bằng email cá nhân để vào lớp</span></label><label class="opt"><input type="radio" name="q-tool-t11-lms-kho-hoc-lieu-0" value="1"> <span>Dựng lớp mẫu chỉ với tài khoản GV và tài khoản thử do quản trị viên cấp; học sinh dùng bản in cho đến khi trường có quy định</span></label><label class="opt"><input type="radio" name="q-tool-t11-lms-kho-hoc-lieu-0" value="2"> <span>Đăng mã lớp lên nhóm phụ huynh để ai muốn thì vào</span></label><div class="feedback" aria-live="polite" hidden></div><template>Tài khoản học sinh, điều khoản độ tuổi, thông báo phụ huynh cần quy định của trường. Lớp mẫu giúp GV luyện mà không thu dữ liệu học sinh.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Bài tập đã có 12 bài nộp, GV phát hiện đề sai một câu. Làm gì?</legend><label class="opt"><input type="radio" name="q-tool-t11-lms-kho-hoc-lieu-1" value="0"> <span>Sửa thẳng đề, không báo ai</span></label><label class="opt"><input type="radio" name="q-tool-t11-lms-kho-hoc-lieu-1" value="1"> <span>Ghi nhật ký phiên bản, thông báo trong lớp, sửa và nói rõ ảnh hưởng tới bài đã nộp (hoặc tạo bản v1.1 và giữ bản cũ)</span></label><label class="opt"><input type="radio" name="q-tool-t11-lms-kho-hoc-lieu-1" value="2"> <span>Xóa bài tập và các bài đã nộp, giao lại</span></label><div class="feedback" aria-live="polite" hidden></div><template>Bài đã nộp dựa trên đề cũ. Phải để lại dấu vết thay đổi và báo người học; xóa làm mất bài của học sinh.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Điểm trên LMS có thay được sổ điểm chính thức không?</legend><label class="opt"><input type="radio" name="q-tool-t11-lms-kho-hoc-lieu-2" value="0"> <span>Có, vì LMS tự tính</span></label><label class="opt"><input type="radio" name="q-tool-t11-lms-kho-hoc-lieu-2" value="1"> <span>Không; LMS hỗ trợ giao bài và phản hồi, việc ghi điểm chính thức theo quy định đánh giá và hệ thống của trường</span></label><label class="opt"><input type="radio" name="q-tool-t11-lms-kho-hoc-lieu-2" value="2"> <span>Có, nếu xuất ra Excel</span></label><div class="feedback" aria-live="polite" hidden></div><template>Ghi nhận kết quả chính thức theo quy định hiện hành và hệ thống trường quy định; LMS là công cụ hỗ trợ.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Cấu trúc học phần và giao bài</th><td><label class="opt"><input type="radio" name="r-tool-t11-lms-kho-hoc-lieu-0" value="0" data-ri="0"> <span>Đăng tệp rời rạc lên bảng tin, không có hạn, không rubric</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t11-lms-kho-hoc-lieu-0" value="1" data-ri="0"> <span>Có chủ đề nhưng bài tập thiếu hạn hoặc thiếu hướng dẫn nộp</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t11-lms-kho-hoc-lieu-0" value="2" data-ri="0"> <span>Học phần đủ 4 thành phần, bài tập có hạn, rubric 3 tiêu chí, nộp thử thành công</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t11-lms-kho-hoc-lieu-0" value="3" data-ri="0"> <span>Như mức 2, có bản in tương ứng và đã thử với tài khoản thử trên điện thoại</span></label></td></tr><tr><th scope="row">Phản hồi</th><td><label class="opt"><input type="radio" name="r-tool-t11-lms-kho-hoc-lieu-1" value="0" data-ri="1"> <span>Chỉ cho điểm</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t11-lms-kho-hoc-lieu-1" value="1" data-ri="1"> <span>Nhận xét chung &quot;tốt&quot;, &quot;cần cố gắng&quot;</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t11-lms-kho-hoc-lieu-1" value="2" data-ri="1"> <span>Phản hồi theo rubric, nêu điều đã làm được và một bước tiếp theo cụ thể, trả bài</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t11-lms-kho-hoc-lieu-1" value="3" data-ri="1"> <span>Như mức 2, phản hồi nhất quán giữa GV chính và GV đồng dạy trên cùng bài mẫu</span></label></td></tr><tr><th scope="row">Phiên bản và quyền</th><td><label class="opt"><input type="radio" name="r-tool-t11-lms-kho-hoc-lieu-2" value="0" data-ri="2"> <span>Học sinh tự tạo tài khoản bằng email cá nhân; mã lớp đăng công khai</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t11-lms-kho-hoc-lieu-2" value="1" data-ri="2"> <span>Tài khoản công vụ nhưng chưa có ma trận quyền hoặc nhật ký phiên bản</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t11-lms-kho-hoc-lieu-2" value="2" data-ri="2"> <span>Lớp mẫu chỉ có tài khoản GV/tài khoản thử, ma trận quyền và nhật ký phiên bản đủ, đạt 7/7 ca kiểm thử</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t11-lms-kho-hoc-lieu-2" value="3" data-ri="2"> <span>Như mức 2, học phần đã vào kho của trường với siêu dữ liệu và người duyệt</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-tool-t11-lms-kho-hoc-lieu">Ghi chú riêng cho bài này</label><textarea id="notes-tool-t11-lms-kho-hoc-lieu" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt09-2021"><strong>09/2021/TT-BGDĐT</strong></a> – Quy định về quản lý và tổ chức dạy học trực tuyến trong cơ sở giáo dục phổ thông và cơ sở giáo dục thường xuyên<br><span class="badge">Cần kiểm tra hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Cần kiểm tra tình trạng hiệu lực và văn bản sửa đổi trước khi trích dẫn.</div></li><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 3 – nguyên tắc; Điều 24 – dữ liệu cá nhân của trẻ em</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#nd356-2025"><strong>356/2025/NĐ-CP</strong></a> – Quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân · <em>Điều 4 khoản 2 – phân quyền, giới hạn truy cập</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt15-2026"><strong>15/2026/TT-BGDĐT</strong></a> – Ban hành Điều lệ trường tiểu học, trường trung học cơ sở, trường trung học phổ thông và trường phổ thông có nhiều cấp học · <em>Điều 21 khoản 4 – hồ sơ điện tử là chủ yếu</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

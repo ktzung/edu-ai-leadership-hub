@@ -1,0 +1,497 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Mỗi đợt kiểm tra nội bộ, tổ chuyên môn mất nhiều buổi in, chụp, gom hồ sơ vào cặp; ban kiểm tra lại không biết bản nào là gốc. Bài này thay bằng kế hoạch có tiêu chí rõ, checklist minh chứng tự nhiên, một bảng liên kết tới bản gốc trên hệ thống, phiếu phản hồi riêng từng tổ và bảng theo dõi khắc phục."><title>M18 Kiểm tra nội bộ bằng bảng liên kết minh chứng · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/management/">Nghiệp vụ</a></li><li><span aria-current="page">M18 Kiểm tra nội bộ bằng bảng liên kết minh chứng</span></li></ol></nav><article class="lesson" data-lesson-id="pb-m18-kiem-tra-noi-bo"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Tiểu học</span><span class="badge muted">THCS</span><span class="badge muted">THPT</span><span class="badge muted">Cơ bản</span><span class="badge muted">90 phút</span><span class="badge muted">M18</span></p><h1>Kiểm tra nội bộ bằng bảng liên kết minh chứng</h1><p class="lead">Mỗi đợt kiểm tra nội bộ, tổ chuyên môn mất nhiều buổi in, chụp, gom hồ sơ vào cặp; ban kiểm tra lại không biết bản nào là gốc. Bài này thay bằng kế hoạch có tiêu chí rõ, checklist minh chứng tự nhiên, một bảng liên kết tới bản gốc trên hệ thống, phiếu phản hồi riêng từng tổ và bảng theo dõi khắc phục.</p><dl class="kv"><dt>Dành cho</dt><dd>Hiệu trưởng, Phó hiệu trưởng, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b3/">Buổi 3: Điều hành số tinh gọn</a></dd><dt>Cần có trước</dt><dd>Có tài khoản Google Workspace hoặc Microsoft 365 công vụ, biết chia sẻ tệp ở quyền chỉ xem; Nhà trường đã có thư mục lưu hồ sơ tổ trên hệ thống (Drive, OneDrive, eOffice hoặc LMS); Biết lọc và đếm trong bảng tính</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Lập kế hoạch đợt kiểm tra nội bộ có tiêu chí, minh chứng chấp nhận và không chấp nhận cho từng tiêu chí</li><li>Dùng bảng liên kết minh chứng trỏ tới bản gốc trên hệ thống thay cho ảnh chụp, bản in làm lại</li><li>Tính tỷ lệ đạt trên số đã kiểm tra, tách riêng minh chứng thiếu và minh chứng chưa kiểm tra</li><li>Viết phiếu phản hồi riêng cho từng tổ có việc khắc phục, hạn, người làm và theo dõi đến khi xong</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L01/">L01 Tự đánh giá chuyển đổi số bằng minh chứng</a></li><li><a href="/edu-ai-leadership-hub/lab/L03/">L03 Lean và Kanban</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-m18">p-m18</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/datasets/m18-bang-lien-ket-minh-chung.csv" download>Bảng liên kết minh chứng kiểm tra nội bộ – Trường Minh Họa (CSV)</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/m18-bo-mau-kiem-tra-noi-bo.md" download>Bộ mẫu kiểm tra nội bộ có bảng liên kết minh chứng (mẫu điền)</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p><strong>Trường Minh Họa</strong> (trường THCS giả lập) có 5 tổ chuyên môn A, B, C, D, E. Tháng 12, Ban Giám hiệu tổ chức kiểm tra nội bộ hồ sơ chuyên môn của tổ. Thông báo gửi qua nhóm tin nhắn: “Các tổ chuẩn bị đầy đủ hồ sơ, nộp về phòng Hiệu phó trước thứ Sáu”.</p>
+<p>Những gì xảy ra (tình huống giả lập):</p>
+<ul>
+<li>Tổ trưởng tổ B mất hai buổi tối in lại kế hoạch, chụp ảnh biên bản, đóng thành cặp. Kế hoạch bản gốc đã ký số trên eOffice từ tháng 9, nhưng tổ vẫn in ra vì “sợ thiếu”.</li>
+<li>Tổ C gửi 3 tệp Word cùng tên “KHBD góp ý”, ban kiểm tra không biết bản nào là bản đã góp ý.</li>
+<li>Tổ E chưa kịp nộp. Báo cáo cuối đợt ghi “tổ E không đạt”, trong khi ban kiểm tra chưa xem hồ sơ của tổ.</li>
+<li>Một thành viên ban kiểm tra tải bảng điểm có tên học sinh từ phần mềm, gửi qua tin nhắn cho cả ban “để tiện xem”.</li>
+<li>Phản hồi kiểm tra được đọc trong họp hội đồng, so sánh tổ này với tổ kia. Không có ai theo dõi việc khắc phục.</li>
+</ul>
+<p>Hệ quả: tổ mất thời gian làm hồ sơ để kiểm tra thay vì làm chuyên môn; minh chứng bị làm lại nên không còn phản ánh công việc thật; số liệu báo cáo sai vì trộn “thiếu” với “chưa kiểm tra”; dữ liệu học sinh đi ra ngoài hệ thống; tổ ngại kiểm tra. Mục tiêu của bài: kiểm tra trên <strong>bản gốc đã có sẵn</strong>, đếm đúng, phản hồi riêng, có theo dõi khắc phục. Dữ liệu trong bài là hư cấu.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p>Kiểm tra nội bộ là <strong>đối chiếu công việc đã làm với tiêu chí đã công bố</strong>, để hỗ trợ khắc phục. Minh chứng tốt nhất là <strong>minh chứng tự nhiên</strong>: sản phẩm sinh ra khi làm việc, lưu ở nơi làm việc. Kế hoạch tổ đã duyệt trên eOffice, biên bản sinh hoạt chuyên môn (SHCM) trong thư mục tổ, kết quả đánh giá trên phần mềm quản lý. Ban kiểm tra chỉ cần <strong>đường dẫn</strong> tới bản gốc và <strong>quyền chỉ xem</strong>.</p>
+<p>Ẩn dụ đời thường: khi kiểm tra một bếp ăn, người ta vào bếp xem sổ nhập hàng đang dùng, không bảo bếp chép lại sổ cho đẹp. Sổ chép lại thì đẹp, nhưng không còn cho biết bếp vận hành thế nào.</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa trong bài</th>
+<th>Không phải là</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minh chứng tự nhiên</td>
+<td>Sản phẩm sinh ra trong công việc, lưu ở hệ thống làm việc</td>
+<td>Hồ sơ tạo mới hay in lại cho đợt kiểm tra</td>
+</tr>
+<tr>
+<td>Bảng liên kết minh chứng</td>
+<td>Bảng mỗi dòng là một minh chứng: mã, tiêu chí, nơi lưu, liên kết, ngày tạo gốc, trạng thái</td>
+<td>Thư mục chứa bản sao mọi tệp</td>
+</tr>
+<tr>
+<td>Bản quét của bản giấy gốc</td>
+<td>Biên bản viết tay đã ký, quét lại để lưu điện tử</td>
+<td>Ảnh chụp rời gửi trong nhóm tin nhắn</td>
+</tr>
+<tr>
+<td>Thiếu</td>
+<td>Tổ chưa có minh chứng cho tiêu chí</td>
+<td>Chưa kiểm tra</td>
+</tr>
+<tr>
+<td>Chưa kiểm tra</td>
+<td>Ban kiểm tra chưa xem được (chưa có quyền, lùi lịch)</td>
+<td>Không đạt</td>
+</tr>
+<tr>
+<td>Phản hồi</td>
+<td>Phiếu riêng gửi tổ trưởng: điểm tốt, việc cần làm, hạn</td>
+<td>Xếp hạng tổ trước hội đồng</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ đúng: “MC14 – tổ D – TC2 – bản quét của biên bản SHCM giấy tháng 9–11 – Drive tổ D – ngày tạo 25/11 – Đạt”. Phản ví dụ: “Tổ D: có biên bản (ảnh kèm theo)”, ảnh chụp ngày 08/12, không nói bản gốc ở đâu.</p>
+<p>Không phải mọi ảnh chụp đều sai. Biên bản giấy gốc được quét lại vẫn là minh chứng hợp lệ. Điều cần tránh là <strong>tạo ra</strong> minh chứng sau khi có thông báo kiểm tra, hoặc dùng ảnh rời thay cho bản lưu chính thức.</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát ma trận 5 tổ × 4 tiêu chí dưới đây. Đếm số ô “Chưa KT” và xem chúng làm thay đổi mẫu số thế nào. Ô có cờ ⚑ là minh chứng cần xác minh nguồn gốc.</p>
+<figure class="visual">
+<svg viewBox="0 0 760 300" role="img" aria-labelledby="m18-fig1-t m18-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="m18-fig1-t">Ma trận trạng thái minh chứng 5 tổ nhân 4 tiêu chí và hai cách tính tỷ lệ</title>
+  <desc id="m18-fig1-d">Ma trận có 5 hàng là tổ A đến E, 4 cột là tiêu chí TC1 đến TC4. Tổ A: cả 4 ô Đạt. Tổ B: Đạt, Bổ sung có cờ xác minh nguồn gốc, Đạt, Đạt. Tổ C: Đạt, Đạt, Thiếu, Đạt. Tổ D: Đạt, Đạt, Đạt, Chưa kiểm tra. Tổ E: Bổ sung, Thiếu, Chưa kiểm tra, Chưa kiểm tra. Bên phải: tổng 20 ô gồm 13 Đạt, 2 Bổ sung, 2 Thiếu, 3 Chưa kiểm tra. Đã kiểm tra 17 trên 20 bằng 85 phần trăm. Tỷ lệ đạt đúng 13 trên 17 bằng 76,5 phần trăm. Cách sai 13 trên 20 bằng 65 phần trăm vì coi ô chưa kiểm tra là không đạt.</desc>
+  <style>.m18t{font:600 13px system-ui,sans-serif;fill:#10233f}.m18s{font:12px system-ui,sans-serif;fill:#10233f}.m18d{fill:#e6f4f1;stroke:#0f766e;stroke-width:1.5}.m18b{fill:#fff7e6;stroke:#8a5a00;stroke-width:1.5}.m18m{fill:#fdecea;stroke:#a33;stroke-width:1.5}.m18u{fill:#fff;stroke:#556;stroke-width:1.5;stroke-dasharray:5 3}</style>
+  <text x="96" y="38" class="m18t">TC1</text><text x="180" y="38" class="m18t">TC2</text><text x="264" y="38" class="m18t">TC3</text><text x="348" y="38" class="m18t">TC4</text>
+  <text x="30" y="72" class="m18t">Tổ A</text><text x="30" y="112" class="m18t">Tổ B</text><text x="30" y="152" class="m18t">Tổ C</text><text x="30" y="192" class="m18t">Tổ D</text><text x="30" y="232" class="m18t">Tổ E</text>
+  <rect x="90" y="50" width="80" height="34" class="m18d"/><text x="98" y="72" class="m18s">Đạt</text><rect x="174" y="50" width="80" height="34" class="m18d"/><text x="182" y="72" class="m18s">Đạt</text><rect x="258" y="50" width="80" height="34" class="m18d"/><text x="266" y="72" class="m18s">Đạt</text><rect x="342" y="50" width="80" height="34" class="m18d"/><text x="350" y="72" class="m18s">Đạt</text>
+  <rect x="90" y="90" width="80" height="34" class="m18d"/><text x="98" y="112" class="m18s">Đạt</text><rect x="174" y="90" width="80" height="34" class="m18b"/><text x="182" y="112" class="m18s">Bổ sung ⚑</text><rect x="258" y="90" width="80" height="34" class="m18d"/><text x="266" y="112" class="m18s">Đạt</text><rect x="342" y="90" width="80" height="34" class="m18d"/><text x="350" y="112" class="m18s">Đạt</text>
+  <rect x="90" y="130" width="80" height="34" class="m18d"/><text x="98" y="152" class="m18s">Đạt</text><rect x="174" y="130" width="80" height="34" class="m18d"/><text x="182" y="152" class="m18s">Đạt</text><rect x="258" y="130" width="80" height="34" class="m18m"/><text x="266" y="152" class="m18s">Thiếu</text><rect x="342" y="130" width="80" height="34" class="m18d"/><text x="350" y="152" class="m18s">Đạt</text>
+  <rect x="90" y="170" width="80" height="34" class="m18d"/><text x="98" y="192" class="m18s">Đạt</text><rect x="174" y="170" width="80" height="34" class="m18d"/><text x="182" y="192" class="m18s">Đạt</text><rect x="258" y="170" width="80" height="34" class="m18d"/><text x="266" y="192" class="m18s">Đạt</text><rect x="342" y="170" width="80" height="34" class="m18u"/><text x="350" y="192" class="m18s">Chưa KT</text>
+  <rect x="90" y="210" width="80" height="34" class="m18b"/><text x="98" y="232" class="m18s">Bổ sung</text><rect x="174" y="210" width="80" height="34" class="m18m"/><text x="182" y="232" class="m18s">Thiếu</text><rect x="258" y="210" width="80" height="34" class="m18u"/><text x="266" y="232" class="m18s">Chưa KT</text><rect x="342" y="210" width="80" height="34" class="m18u"/><text x="350" y="232" class="m18s">Chưa KT</text>
+  <rect x="456" y="50" width="292" height="194" rx="8" fill="#f6f8fb" stroke="#1f3a5f" stroke-width="1.5"/>
+  <text x="470" y="74" class="m18t">20 ô: 13 Đạt · 2 Bổ sung · 2 Thiếu · 3 Chưa KT</text>
+  <text x="470" y="104" class="m18s">Đã kiểm tra = 20 − 3 = 17 → 17/20 = 85%</text>
+  <text x="470" y="134" class="m18t">✓ Tỷ lệ đạt = 13/17 = 76,5%</text>
+  <text x="470" y="154" class="m18s">mẫu số là số đã kiểm tra</text>
+  <text x="470" y="186" class="m18t">✗ 13/20 = 65%</text>
+  <text x="470" y="206" class="m18s">sai: coi 3 ô chưa kiểm tra là không đạt</text>
+  <text x="470" y="230" class="m18s">⚑ MC06: ảnh tạo 08/12, sau ngày công bố 01/12</text>
+  <text x="30" y="282" class="m18s">Mỗi ô có chữ ghi trạng thái; viền nét đứt là Chưa KT. Màu chỉ hỗ trợ, không mang thông tin riêng. Dữ liệu giả lập.</text>
+</svg>
+<figcaption>Hình 1. Ma trận trạng thái minh chứng và hai cách tính tỷ lệ đạt (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<p>Tổng hợp theo tổ (dùng để soạn phiếu phản hồi riêng, <strong>không</strong> để xếp hạng):</p>
+<table>
+<thead>
+<tr>
+<th>Tổ</th>
+<th style="text-align: right">Đạt</th>
+<th style="text-align: right">Cần bổ sung</th>
+<th style="text-align: right">Thiếu</th>
+<th style="text-align: right">Chưa kiểm tra</th>
+<th style="text-align: right">Đã kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">4</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">4</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">4</td>
+</tr>
+<tr>
+<td>D</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td>E</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">2</td>
+</tr>
+<tr>
+<td><strong>Cộng</strong></td>
+<td style="text-align: right"><strong>13</strong></td>
+<td style="text-align: right"><strong>2</strong></td>
+<td style="text-align: right"><strong>2</strong></td>
+<td style="text-align: right"><strong>3</strong></td>
+<td style="text-align: right"><strong>17</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Quan sát: tổ E có 2 ô chưa kiểm tra vì tổ đề nghị lùi lịch. Nếu ghi “tổ E: 0/4 đạt” là sai, vì ban kiểm tra mới xem 2/4 minh chứng của tổ.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí, truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: thư mục chuẩn + bảng liên kết</td>
+<td>Thư mục tổ trên Drive/OneDrive/eOffice; bảng liên kết trên Trang tính/Excel có cột cờ; Kanban theo dõi khắc phục</td>
+<td>Dùng tài khoản công vụ sẵn có</td>
+<td>Phải thống nhất cây thư mục và quyền chỉ xem trước đợt</td>
+<td><strong>Mặc định</strong></td>
+</tr>
+<tr>
+<td>Không AI: hồ sơ giấy + danh mục</td>
+<td>Hồ sơ giấy giữ tại tổ; ban kiểm tra xem tại chỗ, ghi trạng thái vào danh mục in sẵn (Mẫu 3)</td>
+<td>Thấp</td>
+<td>Không xem từ xa được; dễ thất lạc</td>
+<td>Trường thiếu thiết bị hoặc loại hồ sơ bắt buộc giữ giấy</td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Dán bảng trạng thái và nhận xét (không có tên học sinh, không có nội dung hồ sơ) để soạn nháp phiếu phản hồi, prompt <code>p-m18</code></td>
+<td>Miễn phí hoặc trả phí tùy dịch vụ</td>
+<td>Có thể đếm sai, có thể viết lời quy kết; phải kiểm từng số và từng câu</td>
+<td>Khi bảng đã chấm xong, cần lời văn phiếu phản hồi</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Trong môi trường được phép, đọc bảng liên kết, thử mở từng liên kết ở quyền chỉ xem, báo liên kết hỏng, đối chiếu ngày tạo</td>
+<td>Cần môi trường Agent nhà trường cho phép</td>
+<td>Không cho Agent sửa, xóa tệp của tổ hay gửi phiếu; không cho đọc học bạ, bảng điểm</td>
+<td>Trường có nhiều đợt kiểm tra, bảng liên kết dài</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có</td>
+<td>Chức năng hồ sơ, phê duyệt của eOffice, LMS, phần mềm quản lý trường (nếu đã có)</td>
+<td>Theo hợp đồng</td>
+<td>Không chắc có cột trạng thái như bài; phân quyền ban kiểm tra cần cấu hình</td>
+<td>Khi trường đã dùng và cấp được quyền chỉ xem cho ban kiểm tra</td>
+</tr>
+</tbody>
+</table>
+<p>Phần cốt lõi <strong>không cần AI</strong>: chỉ cần thống nhất nơi lưu và dùng bảng liên kết là đã bỏ được việc in, chụp lại hồ sơ. AI chỉ giúp viết nháp phiếu phản hồi. AI <strong>không</strong> chấm minh chứng, không kết luận tổ đạt hay không đạt, không xếp loại thi đua.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p>Tên nút theo giao diện tiếng Việt phổ biến của Google Drive và Google Trang tính. Bài chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng. Khác biệt Microsoft 365 ghi cuối mục.</p>
+<p><strong>Bước 1. Viết kế hoạch đợt kiểm tra (Mẫu 1).</strong> PHT điền mục đích, đối tượng, tiêu chí, thời gian, lực lượng, phương pháp, sản phẩm. Ví dụ đợt tháng 12: công bố 01/12/2026, kiểm tra 09–11/12, kiểm tra bổ sung 16/12.</p>
+<ul>
+<li>Kết quả: một trang kế hoạch có chữ ký Hiệu trưởng (ký số trên eOffice nếu trường dùng).</li>
+<li>Lỗi thường gặp: thành viên ban kiểm tra được phân kiểm tra chính tổ mình. Cách sửa: phân chéo, ghi rõ trong kế hoạch.</li>
+</ul>
+<p><strong>Bước 2. Viết checklist tiêu chí (Mẫu 2).</strong> Với mỗi tiêu chí, ghi 3 cột: minh chứng tự nhiên được chấp nhận, không được chấp nhận, nơi lưu gốc.</p>
+<ul>
+<li>Ví dụ TC2: chấp nhận “biên bản điện tử gốc hoặc bản quét của biên bản giấy gốc”; không chấp nhận “ảnh rời trong nhóm tin nhắn thay cho bản lưu”; nơi lưu “thư mục tổ/Biên bản SHCM”.</li>
+<li>Lỗi thường gặp: tiêu chí “hồ sơ đầy đủ”. Cách sửa: tách thành từng loại hồ sơ đếm được.</li>
+</ul>
+<p><strong>Bước 3. Tạo bảng liên kết và chia sẻ đúng quyền.</strong> Tạo Trang tính “KTNB_2026-12” với 12 cột như tệp <code>ds-m18-lien-ket-minh-chung</code>. Bấm <strong>Chia sẻ</strong> → thêm tài khoản các tổ trưởng ở quyền <strong>Người chỉnh sửa</strong> chỉ cho các dòng của tổ mình (dùng <strong>Dữ liệu</strong> → <strong>Bảo vệ trang tính và dải ô</strong> để khóa dòng của tổ khác), ban kiểm tra ở quyền <strong>Người chỉnh sửa</strong> cho cột Trạng thái, Nhận xét, Người kiểm tra.</p>
+<ul>
+<li>Kết quả: tổ trưởng A không sửa được dòng của tổ B.</li>
+<li>Lỗi thường gặp: để “Bất kỳ ai có đường liên kết”. Cách sửa: chuyển về <strong>Bị hạn chế</strong> hoặc trong tổ chức.</li>
+</ul>
+<p><strong>Bước 4. Tổ trưởng điền liên kết tới bản gốc.</strong> Mở tệp gốc trên Drive → <strong>Chia sẻ</strong> → <strong>Sao chép đường liên kết</strong>, quyền trong tổ chức ở mức <strong>Người xem</strong>. Dán vào cột liên kết, ghi ngày tạo gốc (xem ở <strong>Thông tin chi tiết</strong> của tệp), loại minh chứng.</p>
+<ul>
+<li>Không tải lại, không đổi tên tệp gốc, không tạo bản sao mới cho đợt kiểm tra.</li>
+<li>Phần mềm quản lý điểm, học bạ: không dán liên kết tải về; ghi “xem trên hệ thống bằng quyền chỉ xem” và đề nghị cấp quyền cho ban kiểm tra.</li>
+</ul>
+<p><strong>Bước 5. Thêm cột cờ tự động.</strong> Tạo trang <code>TongHop</code>, ô B2 ghi ngày công bố kế hoạch (01/12/2026, định dạng Ngày). Ở trang minh chứng, cột M dòng 2 (giả sử E = loại, G = liên kết, H = ngày tạo gốc, J = trạng thái):</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>=IF(AND(J2="Đạt";G2="");"LỖI: Đạt nhưng không có liên kết";IF(AND(E2="Ảnh chụp";H2&gt;TongHop!$B$2);"XÁC MINH NGUỒN GỐC";IF(AND(J2="Thiếu";G2&lt;&gt;"");"XEM LẠI: có liên kết mà ghi Thiếu";"")))</span></span></code></pre>
+<p>Dấu <code>;</code> dùng khi bảng tính đặt ngôn ngữ Việt Nam; nếu báo lỗi, đổi thành <code>,</code>. Kéo công thức xuống đến dòng 21. Với dữ liệu mẫu, chỉ MC06 hiện “XÁC MINH NGUỒN GỐC”.</p>
+<p><strong>Bước 6. Ban kiểm tra xem và ghi trạng thái.</strong> Mở từng liên kết, đối chiếu với checklist. Chỉ dùng 4 trạng thái: Đạt, Cần bổ sung, Thiếu, Chưa kiểm tra. Nhận xét viết về hồ sơ, không về con người (“thiếu biên bản tháng 11”, không viết “tổ trưởng cẩu thả”).</p>
+<ul>
+<li>Liên kết không mở được: ghi “Chưa kiểm tra” và lý do (ví dụ MC16 chưa được cấp quyền), không ghi “Thiếu”.</li>
+<li>Lỗi thường gặp: tải tệp về máy cá nhân để xem. Cách sửa: xem trực tiếp trên hệ thống.</li>
+</ul>
+<p><strong>Bước 7. Tổng hợp có mẫu số.</strong> Trên trang TongHop:</p>
+<table>
+<thead>
+<tr>
+<th>Ô</th>
+<th>Ý nghĩa</th>
+<th>Công thức</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B4</td>
+<td>Tổng minh chứng</td>
+<td><code>=COUNTA(MinhChung!A2:A21)</code> → 20</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>Đạt</td>
+<td><code>=COUNTIF(MinhChung!J:J;"Đạt")</code> → 13</td>
+</tr>
+<tr>
+<td>B6</td>
+<td>Cần bổ sung</td>
+<td><code>=COUNTIF(MinhChung!J:J;"Cần bổ sung")</code> → 2</td>
+</tr>
+<tr>
+<td>B7</td>
+<td>Thiếu</td>
+<td><code>=COUNTIF(MinhChung!J:J;"Thiếu")</code> → 2</td>
+</tr>
+<tr>
+<td>B8</td>
+<td>Chưa kiểm tra</td>
+<td><code>=COUNTIF(MinhChung!J:J;"Chưa kiểm tra")</code> → 3</td>
+</tr>
+<tr>
+<td>B9</td>
+<td>Đã kiểm tra</td>
+<td><code>=B4-B8</code> → 17</td>
+</tr>
+<tr>
+<td>B10</td>
+<td>Tỷ lệ hoàn thành kiểm tra</td>
+<td><code>=B9/B4</code> → 85%</td>
+</tr>
+<tr>
+<td>B11</td>
+<td>Tỷ lệ đạt</td>
+<td><code>=B5/B9</code> → 76,5%</td>
+</tr>
+<tr>
+<td>B12</td>
+<td>Kiểm tra tổng</td>
+<td><code>=B5+B6+B7+B8=B4</code> → TRUE</td>
+</tr>
+</tbody>
+</table>
+<p>Bảng theo tổ: <code>=COUNTIFS(MinhChung!B:B;"A";MinhChung!J:J;"Đạt")</code>, thay “A” và “Đạt” cho từng ô. Ô B12 ra FALSE nghĩa là có dòng ghi trạng thái ngoài 4 giá trị (ví dụ “đạt “ có dấu cách); dùng <strong>Xác thực dữ liệu</strong> dạng danh sách thả xuống ở cột J để chặn.</p>
+<p><strong>Bước 8. Phiếu phản hồi riêng, theo dõi khắc phục, lưu hồ sơ.</strong> PHT soạn Mẫu 4 cho từng tổ (có thể nhờ AI viết nháp bằng prompt <code>p-m18</code>, chỉ dán bảng trạng thái), đọc lại, ký, gửi riêng tổ trưởng. Tổ trưởng ghi ý kiến. Việc khắc phục đưa vào Mẫu 5 hoặc bảng Kanban (Lab L03: mỗi việc một thẻ, có người phụ trách và hạn). Khi kết thúc đợt, văn thư lưu kế hoạch, bảng liên kết đã chấm, phiếu phản hồi, bảng khắc phục vào thư mục “KTNB/2026-12”.</p>
+<p>Khác biệt Microsoft 365: chia sẻ bằng OneDrive/SharePoint, chọn <strong>Những người trong tổ chức</strong> → <strong>Có thể xem</strong>. Khóa dải ô trong Excel trực tuyến dùng <strong>Xem lại</strong> → <strong>Quản lý bảo vệ</strong> (tên nút có thể khác theo phiên bản). Công thức COUNTIF, COUNTIFS, IF, AND dùng như trên.</p>
+<p><strong>SOP 8 bước (bản tóm tắt dùng ngay):</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Việc</th>
+<th>R</th>
+<th>A</th>
+<th>Hạn (quy ước ví dụ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lập kế hoạch năm học và kế hoạch đợt</td>
+<td>PHT</td>
+<td>Hiệu trưởng</td>
+<td>Đầu năm học; mỗi đợt</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Công bố kế hoạch, checklist, bảng liên kết trống</td>
+<td>PHT</td>
+<td>Hiệu trưởng</td>
+<td>Trước đợt ít nhất 7 ngày</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Điền liên kết tới bản gốc</td>
+<td>Tổ trưởng</td>
+<td>Tổ trưởng</td>
+<td>Trước đợt 2 ngày</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Xem, ghi trạng thái, nhận xét</td>
+<td>Thành viên ban kiểm tra</td>
+<td>Trưởng ban</td>
+<td>Trong đợt</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Tổng hợp, soạn phiếu phản hồi từng tổ</td>
+<td>PHT</td>
+<td>Hiệu trưởng</td>
+<td>5 ngày làm việc sau đợt</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Trao đổi, tổ ghi ý kiến</td>
+<td>Tổ trưởng</td>
+<td>PHT</td>
+<td>3 ngày làm việc sau khi nhận phiếu</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Theo dõi khắc phục, kiểm tra lại</td>
+<td>PHT</td>
+<td>Hiệu trưởng</td>
+<td>Theo hạn từng việc</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Lưu hồ sơ điện tử của đợt</td>
+<td>Văn thư</td>
+<td>Hiệu trưởng</td>
+<td>Khi kết thúc đợt</td>
+</tr>
+</tbody>
+</table>
+<p>Hạn trong SOP là quy ước nội bộ ví dụ; nhà trường đối chiếu hướng dẫn kiểm tra nội bộ hiện hành của cấp quản lý (cần kiểm tra văn bản). Tải bộ mẫu: tài nguyên <code>tpl-m18-kiem-tra-noi-bo</code>.</p>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>Tệp đầu vào: <code>ds-m18-lien-ket-minh-chung</code> (CSV UTF-8, 20 dòng, dữ liệu giả lập; cột liên kết là chuỗi giả, không mở được thật). Nhập vào bảng tính, đặt tên trang <code>MinhChung</code>.</p>
+<ol>
+<li>Tạo trang TongHop, nhập ngày công bố 01/12/2026 ở B2. Làm Bước 5 và Bước 7. Kiểm tra: 13, 2, 2, 3; 17/20 = 85%; 13/17 = 76,5%.</li>
+<li>Lọc cột cờ: chỉ MC06 hiện “XÁC MINH NGUỒN GỐC”. Viết một câu hỏi lịch sự gửi tổ trưởng B về bản gốc.</li>
+<li>Thử xóa liên kết ở MC09 (đang Đạt): cột cờ phải hiện “LỖI: Đạt nhưng không có liên kết”. Hoàn tác.</li>
+<li>Ngày 16/12 kiểm tra bổ sung: đổi MC19 thành Đạt, MC20 thành Đạt, MC16 thành Đạt (đã được cấp quyền). Tính lại: Đạt 16, Chưa kiểm tra 0, đã kiểm tra 20, tỷ lệ đạt 16/20 = 80%.</li>
+<li>Mở prompt <code>p-m18</code> trong thư viện, điền biến <em>bảng minh chứng</em> bằng các cột Mã, Tổ, Tiêu chí, Loại, Ngày tạo gốc, Liên kết (ghi “có”/“không”), Trạng thái, Nhận xét; <em>tổ cần phản hồi</em> là Tổ B. Dán vào công cụ AI được nhà trường cho phép. Đối chiếu bản nháp với checklist mục 7.</li>
+<li>Mở <strong>Lab L01</strong>, chọn cấp học của trường, gắn trạng thái Có/Thiếu/Chưa kiểm tra cho 10 minh chứng giả lập. Lab dùng cùng nguyên tắc tách “thiếu” và “chưa kiểm tra”. Sau đó mở <strong>Lab L03</strong>, tạo 3 thẻ khắc phục (MC06, MC11, MC18) có người phụ trách và hạn, lọc việc quá hạn.</li>
+</ol>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra đúng (báo cáo tổng hợp cấp trường, sau khi duyệt): “Đợt kiểm tra nội bộ tháng 12/2026, hồ sơ chuyên môn 5 tổ, 4 tiêu chí, 20 minh chứng. Đã kiểm tra 17/20 (85%); 3 minh chứng chưa kiểm tra (MC16 chờ cấp quyền; MC19, MC20 tổ E đề nghị lùi lịch), kiểm tra bổ sung ngày 16/12. Tỷ lệ đạt 13/17 = 76,5% trên số đã kiểm tra. 2 minh chứng cần bổ sung, 2 minh chứng thiếu; đã gửi phiếu phản hồi riêng cho từng tổ, có hạn khắc phục. Kiến nghị: thống nhất thư mục lưu biên bản SHCM; cấp quyền chỉ xem phần mềm quản lý cho ban kiểm tra.”</p>
+<p>Checklist trước khi gửi phiếu phản hồi và báo cáo:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Kế hoạch có chữ ký, có checklist minh chứng chấp nhận và không chấp nhận.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mỗi minh chứng Đạt đều có liên kết tới bản gốc ở quyền chỉ xem, không có liên kết công khai.</li>
+<li class="task-list-item"><input type="checkbox" disabled> “Thiếu” và “Chưa kiểm tra” được tách; tỷ lệ đạt có mẫu số là số đã kiểm tra.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Ô B12 (kiểm tra tổng) ra TRUE.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mọi cờ “XÁC MINH NGUỒN GỐC” đã được hỏi lại tổ, không ghi kết luận quy kết.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Phiếu phản hồi gửi riêng từng tổ, không có so sánh, xếp hạng tổ; không nhận xét cá nhân giáo viên.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có bảng điểm, học bạ hay tệp có tên học sinh trong thư mục kiểm tra hoặc trong tin nhắn của ban.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mỗi việc khắc phục có người làm, hạn, người kiểm tra lại.</li>
+</ul>
+<p>Ca kiểm thử (làm trên tệp <code>ds-m18-lien-ket-minh-chung</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Dữ liệu mẫu</td>
+<td>Đạt 13, Bổ sung 2, Thiếu 2, Chưa KT 3; 17/20 = 85%; 13/17 = 76,5%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Lọc cột cờ</td>
+<td>Chỉ MC06: XÁC MINH NGUỒN GỐC</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Xóa liên kết MC09 (Đạt)</td>
+<td>LỖI: Đạt nhưng không có liên kết</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ghi MC11 là Thiếu nhưng dán một liên kết</td>
+<td>XEM LẠI: có liên kết mà ghi Thiếu</td>
+</tr>
+<tr>
+<td>5</td>
+<td>MC14 bản quét biên bản giấy gốc, ngày 25/11</td>
+<td>Không có cờ; Đạt hợp lệ</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Gõ trạng thái MC01 là “đạt “ (chữ thường, có dấu cách)</td>
+<td>B5 còn 12; B12 ra FALSE</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Kiểm tra bổ sung: MC16, MC19, MC20 thành Đạt</td>
+<td>Đạt 16; đã kiểm tra 20; 16/20 = 80%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Tổ E trước kiểm tra bổ sung</td>
+<td>Ghi “đã kiểm tra 2/4, đạt 0/2, chưa kiểm tra 2”, không ghi “0/4 đạt”</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai nhanh: nếu tỷ lệ đạt giảm khi ban kiểm tra <strong>chưa làm xong</strong> thì công thức đang chia cho tổng thay vì số đã kiểm tra. Nếu tỷ lệ đạt bằng 100% thì có thể đang chia Đạt cho Đạt.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Kiểm tra nội bộ hồ sơ nhóm/lớp, kế hoạch giáo dục, công tác bán trú (nối với bài M17). TT 15/2026 là Điều lệ trường tiểu học, THCS, THPT, <strong>không</strong> áp dụng cho trường mầm non; trường mầm non đối chiếu Điều lệ trường mầm non và hướng dẫn hiện hành (cần kiểm tra văn bản). Hồ sơ sức khỏe của trẻ chỉ người có quyền xem tại chỗ; bảng liên kết chung ghi “đã kiểm tra tại chỗ, người kiểm tra: …”, không dán liên kết tới hồ sơ y tế. Ảnh trẻ không dùng làm minh chứng gửi nhóm.</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>Thêm tiêu chí học bạ số. TT 70/2026 Điều 22 khoản 6 yêu cầu quy chế nội bộ phân quyền: ban kiểm tra chỉ có quyền xem. Phát hiện sai sót trong học bạ số, ban kiểm tra ghi vào phiếu phản hồi và chuyển người có thẩm quyền sửa theo quy trình; TT 70/2026 Điều 22 khoản 8 có quy định sửa sai sót trong 10 ngày làm việc (đọc nguyên văn để biết mốc tính). Đánh giá học sinh theo TT 27/2020 đã được sửa đổi bởi TT 89/2026; kiểm tra nội bộ không chấm lại nhận xét của giáo viên.</p>
+<h3 id="thcs">THCS</h3>
+<p>Tiêu chí như ví dụ trong bài (kế hoạch tổ, biên bản SHCM, kế hoạch bài dạy có góp ý, đánh giá thường xuyên). Đánh giá học sinh theo TT 22/2021 đã được sửa đổi bởi TT 89/2026. Có thể thêm tiêu chí “đề kiểm tra định kỳ có ma trận, đặc tả, đáp án đã phản biện”; minh chứng là thư mục đề của tổ có lịch sử phiên bản, không phải bản in lại.</p>
+<h3 id="thpt">THPT</h3>
+<p>Thêm tiêu chí khảo thí. TT 89/2026 Điều 21: nhà trường coi, chấm, chịu trách nhiệm; minh chứng tự nhiên là biên bản coi, chấm, nhật ký hệ thống (nếu kiểm tra trên máy tính). Không tải bài làm, điểm cá nhân học sinh vào thư mục kiểm tra. Báo cáo kiểm tra nội bộ không dùng tỷ lệ khá giỏi, tỷ lệ tốt nghiệp làm thước đo riêng để khen thưởng tổ (Chỉ thị 37/CT-TTg có nội dung về việc này; trích dẫn chưa qua người duyệt pháp lý).</p>
+<p>Điều kiện khó khăn: hồ sơ còn ở dạng giấy hoặc mạng yếu, ban kiểm tra xem tại tổ, ghi trạng thái vào Mẫu 3 bản in, nhập một lần vào bảng tính sau; vẫn tách thiếu với chưa kiểm tra. Hệ thống quá tải trong đợt: kiểm tra theo lịch từng tổ, không yêu cầu tất cả nộp cùng giờ.</p>
+<p><strong>Cảnh báo pháp lý:</strong> Điều lệ trường (TT 15/2026, Điều 21 khoản 4) định hướng hồ sơ quản lý dùng dạng điện tử là chủ yếu, nhưng từng loại hồ sơ (học bạ, sổ điểm, hồ sơ khảo thí, chứng từ tài chính) vẫn phải theo quy định riêng của loại đó; không tự bỏ bản giấy khi chưa đối chiếu. Dùng AI để soạn nháp phiếu phản hồi phải an toàn, có kiểm soát (TT 15/2026, Điều 17 khoản 5). Học bạ số: phân quyền theo quy chế nội bộ và sửa sai sót theo TT 70/2026 Điều 22. Dữ liệu cá nhân học sinh trong hồ sơ chỉ xử lý đúng phạm vi, mục đích (Luật 91/2025, Điều 3); không gửi bảng điểm có tên qua tin nhắn. Hướng dẫn kiểm tra nội bộ cụ thể của cấp quản lý chưa có trong kho văn bản của khóa (cần kiểm tra văn bản). Các trích dẫn trong bài chưa qua người duyệt pháp lý.</p>
+<p><strong>Chỉ số hiệu quả</strong> (đo theo tổ và trường, không xếp hạng cá nhân): tổng số giờ các tổ chuẩn bị hồ sơ cho một đợt; số giờ ban kiểm tra làm việc; số minh chứng phải tạo mới cho đợt (mục tiêu giảm dần); số liên kết không mở được; số việc khắc phục xong đúng hạn trên tổng số việc. Baseline là đợt kiểm tra gần nhất trước khi áp dụng (ước lượng có ghi cách ước lượng). Mục tiêu ví dụ: giảm 30% giờ chuẩn bị của tổ sau 2 đợt; không hứa trước kết quả.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Phiên 45 phút cho PHT hướng dẫn tổ trưởng và thành viên ban kiểm tra (người được hướng dẫn tự thao tác trên máy của mình):</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Mục tiêu: chiếu cặp hồ sơ in lại của đợt trước và bảng liên kết của đợt mới</td>
+<td>“Bản nào cho biết tổ làm việc thật thế nào?”</td>
+</tr>
+<tr>
+<td>5–13</td>
+<td>Bản chất: minh chứng tự nhiên; thiếu khác chưa kiểm tra; ví dụ bản quét hợp lệ và ảnh rời</td>
+<td>“MC14 và MC06 khác nhau ở đâu?”</td>
+</tr>
+<tr>
+<td>13–23</td>
+<td>Demo: sao chép liên kết ở quyền chỉ xem, dán vào bảng, xem cột cờ</td>
+<td>“Vì sao không dùng liên kết công khai?”</td>
+</tr>
+<tr>
+<td>23–38</td>
+<td>Thực hành: mỗi tổ trưởng điền 4 dòng của tổ mình; thành viên ban kiểm tra chấm chéo 4 dòng của tổ khác; cả nhóm đọc TongHop</td>
+<td>“Tỷ lệ đạt hiện tại có mẫu số là bao nhiêu? Ai sửa dòng sai?”</td>
+</tr>
+<tr>
+<td>38–45</td>
+<td>Phản hồi: đọc một phiếu phản hồi mẫu, sửa câu quy kết thành câu mô tả; chốt lịch đợt</td>
+<td>“Khi nào không dùng AI để soạn phiếu? Ai ký phiếu?”</td>
+</tr>
+</tbody>
+</table>
+<p>Bản 15 phút (cho tổ trưởng mới): 3 phút vấn đề, 4 phút demo dán liên kết, 5 phút tự điền 2 dòng, 3 phút kiểm tra cột cờ.</p>
+<p>Hoạt động đồng đẳng: hai tổ trưởng đổi bảng, kiểm tra quyền chia sẻ của mọi liên kết trong bảng của nhau. Hỗ trợ 1:1 cho tổ trưởng chưa quen Drive: ngồi cạnh, để họ tự mở <strong>Thông tin chi tiết</strong> của tệp để tìm ngày tạo gốc, tự đổi quyền chia sẻ; người hướng dẫn chỉ hỏi “tệp gốc đang ở đâu?”.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 4 mức bên dưới (0 = chưa thấy, 1 = đang hình thành, 2 = đạt, 3 = tốt) và trả lời 3 câu hỏi có phản hồi. Nếu tiêu chí “Minh chứng tự nhiên” ở mức 0, sửa kế hoạch trước khi công bố đợt kiểm tra thật.</p>
+<p>Minh chứng nộp vào <strong>P3</strong> (bảng công việc, biểu mẫu, SOP, KPI trước/sau): kế hoạch đợt kiểm tra với dữ liệu giả, checklist tiêu chí, bảng liên kết đã chấm (dữ liệu mẫu), một phiếu phản hồi đã sửa, bảng theo dõi khắc phục, số đo giờ chuẩn bị của đợt trước làm baseline. Ma trận quyền chia sẻ của bảng liên kết có thể đưa thêm vào <strong>P4</strong>.</p>
+<p>Hành động tiếp theo: áp dụng cho đợt kiểm tra nội bộ kế tiếp ở 2 tổ, đo giờ chuẩn bị, sau đó nhân rộng. Rà lại cây thư mục tổ để mọi loại hồ sơ có một nơi lưu gốc duy nhất.</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m18-kiem-tra-noi-bo--mn/" data-level="MN"><span class="badge">Mầm non</span><strong style="display:block;margin:.35rem 0">Kế hoạch đợt + checklist minh chứng + bảng liên kết đã chấm + phiếu phản hồi + bảng khắc phục (P3)</strong><span class="hint">Trường Mầm non Hoa Sen, xã Hòa Bình (hư cấu), 10 nhóm lớp, 4 tổ (Nhà trẻ, Mẫu giáo bé–nhỡ, Mẫu giáo lớn, Văn phòng – nuôi dưỡng)</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m18-kiem-tra-noi-bo--th/" data-level="TH"><span class="badge">Tiểu học</span><strong style="display:block;margin:.35rem 0">Kế hoạch đợt + checklist + bảng liên kết 20 minh chứng + tổng hợp có mẫu số + phiếu phản hồi + khắc phục (P3)</strong><span class="hint">Trường Tiểu học Hoa Sen, phường Minh Khai (hư cấu), 25 lớp, 5 tổ chuyên môn, 46 giáo viên</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m18-kiem-tra-noi-bo--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Kế hoạch + checklist 5 tiêu chí + bảng liên kết 25 minh chứng có cột cờ + phiếu phản hồi có nháp AI + khắc phục (P3)</strong><span class="hint">Trường THCS Hoa Sen, xã Hòa Bình (hư cấu), 28 lớp, 5 tổ chuyên môn, 58 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m18-kiem-tra-noi-bo--thpt/" data-level="THPT"><span class="badge">THPT</span><strong style="display:block;margin:.35rem 0">Kế hoạch chuyên đề + checklist 3 tiêu chí khảo thí + bảng liên kết có dòng không áp dụng + báo cáo tổng hợp có nháp AI + khắc phục (P3)</strong><span class="hint">Trường THPT Minh Họa, phường Bắc Sơn (hư cấu), 33 lớp, 6 tổ chuyên môn, 74 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="0"><legend>Câu 1. Đợt kiểm tra có 20 minh chứng, Đạt 13, Cần bổ sung 2, Thiếu 2, Chưa kiểm tra 3. Báo cáo tỷ lệ đạt thế nào là đúng?</legend><label class="opt"><input type="radio" name="q-pb-m18-kiem-tra-noi-bo-0" value="0"> <span>13/17 = 76,5% trên 17 minh chứng đã kiểm tra; ghi riêng 3 chưa kiểm tra</span></label><label class="opt"><input type="radio" name="q-pb-m18-kiem-tra-noi-bo-0" value="1"> <span>13/20 = 65%, coi 3 minh chứng chưa kiểm tra là không đạt</span></label><label class="opt"><input type="radio" name="q-pb-m18-kiem-tra-noi-bo-0" value="2"> <span>13/13 = 100% vì chỉ tính minh chứng đạt</span></label><div class="feedback" aria-live="polite" hidden></div><template>Chưa kiểm tra là việc của ban kiểm tra chưa làm xong, không phải lỗi của tổ. Mẫu số là số đã kiểm tra; số chưa kiểm tra báo riêng để có lịch bổ sung.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Tổ B nộp ảnh chụp biên bản sinh hoạt chuyên môn, ảnh tạo ngày 08/12, sau ngày công bố kế hoạch 01/12. Ban kiểm tra nên ghi gì?</legend><label class="opt"><input type="radio" name="q-pb-m18-kiem-tra-noi-bo-1" value="0"> <span>Ghi &quot;làm đối phó&quot; và trừ điểm thi đua của tổ</span></label><label class="opt"><input type="radio" name="q-pb-m18-kiem-tra-noi-bo-1" value="1"> <span>Đánh dấu &quot;cần xác minh nguồn gốc&quot;, hỏi tổ bản gốc lưu ở đâu, đề nghị lưu bản quét của biên bản giấy gốc vào thư mục tổ</span></label><label class="opt"><input type="radio" name="q-pb-m18-kiem-tra-noi-bo-1" value="2"> <span>Chấp nhận vì có ảnh là đủ</span></label><div class="feedback" aria-live="polite" hidden></div><template>Ngày tạo muộn chỉ là dấu hiệu cần hỏi lại, chưa phải kết luận. Biên bản giấy gốc quét lại là minh chứng hợp lệ; ảnh rời trong nhóm tin nhắn thì không thay được bản lưu.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Thông tư 15/2026 Điều 21 khoản 4 nói hồ sơ quản lý dùng dạng điện tử là chủ yếu. Điều này có nghĩa trường được bỏ ngay mọi sổ giấy không?</legend><label class="opt"><input type="radio" name="q-pb-m18-kiem-tra-noi-bo-2" value="0"> <span>Có, bỏ ngay toàn bộ sổ giấy</span></label><label class="opt"><input type="radio" name="q-pb-m18-kiem-tra-noi-bo-2" value="1"> <span>Không; mỗi loại hồ sơ vẫn phải theo quy định riêng của loại đó, chỉ bỏ giấy khi quy định cho phép</span></label><label class="opt"><input type="radio" name="q-pb-m18-kiem-tra-noi-bo-2" value="2"> <span>Không, vì Điều lệ bắt buộc giữ cả hai bản</span></label><div class="feedback" aria-live="polite" hidden></div><template>Khoản 4 là định hướng chung. Học bạ số, chứng từ tài chính, hồ sơ khảo thí… có văn bản riêng; phải đối chiếu từng loại trước khi bỏ bản giấy.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Kế hoạch và tiêu chí</th><td><label class="opt"><input type="radio" name="r-pb-m18-kiem-tra-noi-bo-0" value="0" data-ri="0"> <span>Chưa có kế hoạch, kiểm tra theo trí nhớ người kiểm tra</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m18-kiem-tra-noi-bo-0" value="1" data-ri="0"> <span>Có kế hoạch nhưng tiêu chí chung chung, không nói minh chứng nào được chấp nhận</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m18-kiem-tra-noi-bo-0" value="2" data-ri="0"> <span>Có kế hoạch được duyệt; mỗi tiêu chí có minh chứng chấp nhận, không chấp nhận và nơi lưu gốc</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m18-kiem-tra-noi-bo-0" value="3" data-ri="0"> <span>Như mức 2, có lịch kiểm tra bổ sung và người kiểm tra không kiểm tra tổ mình</span></label></td></tr><tr><th scope="row">Minh chứng tự nhiên</th><td><label class="opt"><input type="radio" name="r-pb-m18-kiem-tra-noi-bo-1" value="0" data-ri="1"> <span>Yêu cầu tổ in, chụp, làm lại hồ sơ cho đợt kiểm tra</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m18-kiem-tra-noi-bo-1" value="1" data-ri="1"> <span>Có liên kết nhưng trộn ảnh chụp, tệp tạo sau ngày công bố mà không đánh dấu</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m18-kiem-tra-noi-bo-1" value="2" data-ri="1"> <span>Liên kết tới bản gốc ở quyền chỉ xem; ảnh chụp tạo sau ngày công bố được đánh dấu cần xác minh</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m18-kiem-tra-noi-bo-1" value="3" data-ri="1"> <span>Như mức 2, có số đo minh chứng phải tạo mới giảm qua các đợt</span></label></td></tr><tr><th scope="row">Tính đúng</th><td><label class="opt"><input type="radio" name="r-pb-m18-kiem-tra-noi-bo-2" value="0" data-ri="2"> <span>Không có số tổng hợp</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m18-kiem-tra-noi-bo-2" value="1" data-ri="2"> <span>Có tỷ lệ nhưng coi chưa kiểm tra là không đạt hoặc không ghi mẫu số</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m18-kiem-tra-noi-bo-2" value="2" data-ri="2"> <span>Tỷ lệ hoàn thành kiểm tra và tỷ lệ đạt đúng, ghi mẫu số, tách thiếu với chưa kiểm tra</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m18-kiem-tra-noi-bo-2" value="3" data-ri="2"> <span>Như mức 2, có cột cờ tự động và giải thích được từng cờ</span></label></td></tr><tr><th scope="row">Phản hồi và khắc phục</th><td><label class="opt"><input type="radio" name="r-pb-m18-kiem-tra-noi-bo-3" value="0" data-ri="3"> <span>Không có phản hồi hoặc phản hồi công khai so sánh các tổ</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m18-kiem-tra-noi-bo-3" value="1" data-ri="3"> <span>Có phản hồi chung nhưng không có việc cụ thể, hạn, người làm</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m18-kiem-tra-noi-bo-3" value="2" data-ri="3"> <span>Phiếu riêng từng tổ có mã minh chứng, việc, hạn, người làm; có ý kiến của tổ</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m18-kiem-tra-noi-bo-3" value="3" data-ri="3"> <span>Như mức 2, có bảng theo dõi đến khi xong và kiểm tra lại có ghi tên người kiểm tra</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-pb-m18-kiem-tra-noi-bo">Ghi chú riêng cho bài này</label><textarea id="notes-pb-m18-kiem-tra-noi-bo" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt15-2026"><strong>15/2026/TT-BGDĐT</strong></a> – Ban hành Điều lệ trường tiểu học, trường trung học cơ sở, trường trung học phổ thông và trường phổ thông có nhiều cấp học · <em>Điều 21 khoản 4 – hồ sơ quản lý dùng dạng điện tử là chủ yếu; Điều 17 khoản 5 – ứng dụng công nghệ số và AI an toàn, có kiểm soát</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt70-2026"><strong>70/2026/TT-BGDĐT</strong></a> – Quy định về học bạ số · <em>Điều 22 khoản 6 – quy chế nội bộ phân quyền; khoản 8 – sửa sai sót trong 10 ngày làm việc</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt89-2026"><strong>89/2026/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số điều của Quy định đánh giá học sinh tiểu học (TT 27/2020) và Quy định đánh giá học sinh THCS, THPT (TT 22/2021) · <em>Điều 21 – nhà trường coi, chấm, chịu trách nhiệm</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 3 – nguyên tắc xử lý dữ liệu cá nhân</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#ct37-2026"><strong>37/CT-TTg</strong></a> – Về tăng cường phòng, chống gian lận thi cử, kiểm tra, đánh giá trong giáo dục và đào tạo · <em>Không lấy riêng tỷ lệ khá giỏi, tốt nghiệp để khen thưởng</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

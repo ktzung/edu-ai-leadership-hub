@@ -1,0 +1,484 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Danh sách học sinh trên hệ thống quản lý (SIS) và hệ thống học tập (LMS) không khớp nhau, có mã trùng, có học sinh đã chuyển đi vẫn &quot;đang học&quot;. Bài này xây bộ quy tắc Đúng–Đủ–Sạch–Sống, đối soát hai bảng giả lập bằng công thức, đưa ngoại lệ vào danh sách xác minh và ghi nhật ký chỉnh sửa, không tự đoán, không tự xóa."><title>M13 Hồ sơ thiếu, trùng mã – bộ quy tắc Đúng–Đủ–Sạch–Sống, nhật ký chỉnh sửa và tích hợp giả · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/management/">Nghiệp vụ</a></li><li><span aria-current="page">M13 Hồ sơ thiếu, trùng mã – bộ quy tắc Đúng–Đủ–Sạch–Sống, nhật ký chỉnh sửa và tích hợp giả</span></li></ol></nav><article class="lesson" data-lesson-id="pb-m13-ho-so-du-lieu"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Tiểu học</span><span class="badge muted">THCS</span><span class="badge muted">THPT</span><span class="badge muted">Thành thạo</span><span class="badge muted">90 phút</span><span class="badge muted">M13</span></p><h1>Hồ sơ thiếu, trùng mã – bộ quy tắc Đúng–Đủ–Sạch–Sống, nhật ký chỉnh sửa và tích hợp giả</h1><p class="lead">Danh sách học sinh trên hệ thống quản lý (SIS) và hệ thống học tập (LMS) không khớp nhau, có mã trùng, có học sinh đã chuyển đi vẫn &quot;đang học&quot;. Bài này xây bộ quy tắc Đúng–Đủ–Sạch–Sống, đối soát hai bảng giả lập bằng công thức, đưa ngoại lệ vào danh sách xác minh và ghi nhật ký chỉnh sửa, không tự đoán, không tự xóa.</p><dl class="kv"><dt>Dành cho</dt><dd>Hiệu trưởng, Phó hiệu trưởng, Nhân viên (văn thư, kế toán, y tế, CNTT), Giáo viên</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b4/">Buổi 4: Quản trị dữ liệu và an toàn</a></dd><dt>Cần có trước</dt><dd>Đã làm quen với lọc, TRIM, COUNTIF trong bảng tính hoặc đã học bài M04; Hiểu vì sao không đưa dữ liệu học sinh thật lên AI công cộng (Buổi 4)</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Phân loại đúng 8 trường hợp lệch dữ liệu theo 9 quy tắc Đúng–Đủ–Sạch–Sống và chỉ ra trường hợp nào được tự sửa</li><li>Đối soát hai bảng SIS và LMS giả lập bằng công thức, ra đúng kết quả khớp 2/8 mã và danh sách 6 mã cần xác minh</li><li>Ghi nhật ký chỉnh sửa có trước/sau, căn cứ, người duyệt và lập phiếu sửa sai sót học bạ số theo TT 70/2026 Điều 22</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L05/">L05 Làm sạch dữ liệu</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-m13">p-m13</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/datasets/hs-demo-loi.csv" download>Dữ liệu học sinh giả lập có lỗi – HS_DEMO (CSV)</a></li><li><a href="/edu-ai-leadership-hub/downloads/datasets/tich-hop-gia-sis-lms.csv" download>Tích hợp giả SIS – LMS: hai bảng học sinh cần đối soát (CSV)</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/quy-tac-du-lieu-dung-du-sach-song.md" download>Bộ quy tắc Đúng – Đủ – Sạch – Sống, nhật ký chỉnh sửa và phiếu sửa sai sót (mẫu điền)</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p><strong>Trường Minh Họa</strong> (trường giả lập, khối 9 có ba lớp 9A, 9B, 9C) dùng hai hệ thống: <strong>SIS</strong> – hệ thống quản lý thông tin học sinh, nơi văn phòng nhập hồ sơ, và <strong>LMS</strong> – hệ thống quản lý học tập, nơi giáo viên giao bài. Đầu tháng 12, giáo viên chủ nhiệm 9B báo: một em đã chuyển trường từ tháng 11 vẫn nhận bài tập trên LMS. Tổ trưởng phát hiện thêm một mã học sinh có hai dòng với hai ngày sinh khác nhau.</p>
+<p>Phó hiệu trưởng (PHT) xuất hai bảng giả lập ra CSV và thấy:</p>
+<ul>
+<li>SIS có 8 dòng nhưng chỉ 7 mã, vì HS_DEMO_15 xuất hiện hai lần.</li>
+<li>LMS có 7 dòng, trong đó HS_DEMO_18 không có trên SIS, còn HS_DEMO_17 của SIS không có trên LMS.</li>
+<li>HS_DEMO_16 ở lớp 9C trên SIS nhưng ở lớp “9D” trên LMS. Trường không có lớp 9D.</li>
+<li>HS_DEMO_12 có ngày sinh 05/07/2012 trên SIS và 07/05/2012 trên LMS.</li>
+</ul>
+<p>Hệ quả khi làm sai:</p>
+<ul>
+<li>Xóa một dòng HS_DEMO_15 cho “gọn”, rồi phát hiện đó là hai học sinh khác nhau. Một em mất hồ sơ.</li>
+<li>Lấy ngày sinh trên LMS ghi đè SIS mà không xem hồ sơ gốc. Sai sót lan sang học bạ số.</li>
+<li>Sửa thẳng vào bảng, không ai biết ai sửa, sửa từ giá trị nào. Khi có khiếu nại, không truy vết được.</li>
+<li>Học sinh đã chuyển đi vẫn có tài khoản LMS, vẫn xem được tài liệu lớp. Đây là rủi ro dữ liệu cá nhân.</li>
+</ul>
+<p>Mục tiêu của bài: mỗi lệch dữ liệu được gọi đúng tên, đưa đúng người xác minh, mọi thay đổi có nhật ký, bản gốc giữ nguyên. Dữ liệu trong bài là hư cấu, không có họ tên hay mã định danh cá nhân.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p>Dữ liệu tốt có bốn phẩm chất, gọi tắt <strong>Đúng – Đủ – Sạch – Sống</strong>:</p>
+<ul>
+<li><strong>Đúng</strong>: giá trị đúng định dạng, đúng phạm vi và khớp hồ sơ gốc.</li>
+<li><strong>Đủ</strong>: các ô bắt buộc không trống.</li>
+<li><strong>Sạch</strong>: một cách viết thống nhất, không khoảng trắng thừa, mỗi mã một dòng.</li>
+<li><strong>Sống</strong>: được cập nhật kịp thời, trạng thái phản ánh hiện tại ở mọi hệ thống.</li>
+</ul>
+<p>Ẩn dụ: sổ danh bạ gia đình. <em>Đúng</em> là số điện thoại gọi được. <em>Đủ</em> là ai cũng có số. <em>Sạch</em> là không có hai mục “Bác Hai” và “bác hai”. <em>Sống</em> là người đã đổi số thì danh bạ đổi theo.</p>
+<p>Nguyên tắc vận hành đi kèm: <strong>nhập một lần, dùng nhiều nơi</strong>. Kiến trúc dữ liệu nhà trường có bốn lớp: SIS là lõi, hồ sơ và học bạ số lấy từ SIS, LMS lấy danh sách lớp từ SIS, cổng tương tác với gia đình ở ngoài cùng. Khi LMS tự nhập danh sách riêng, hai nguồn sẽ lệch nhau. Bài này gọi việc so hai bảng là <strong>tích hợp giả</strong>: ta làm bằng tay trên dữ liệu giả để hiểu cái máy cần làm khi các hệ thống được kết nối thật.</p>
+<p>Thuật ngữ dễ nhầm:</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa trong bài</th>
+<th>Không phải là</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Làm sạch</td>
+<td>Phát hiện lỗi, sửa phần được phép (TRIM), đưa phần còn lại đi xác minh</td>
+<td>Xóa dòng lạ cho gọn</td>
+</tr>
+<tr>
+<td>Trùng mã</td>
+<td>Một mã xuất hiện nhiều hơn một dòng trong cùng hệ thống</td>
+<td>Chắc chắn là một người nhập hai lần</td>
+</tr>
+<tr>
+<td>Đối soát</td>
+<td>So từng mã giữa hai nguồn, ghi lệch</td>
+<td>Chép nguồn này đè lên nguồn kia</td>
+</tr>
+<tr>
+<td>Nhật ký chỉnh sửa</td>
+<td>Bảng ghi ai, lúc nào, sửa ô nào, trước/sau, căn cứ</td>
+<td>Lịch sử phiên bản tự động của phần mềm (có ích nhưng không ghi căn cứ)</td>
+</tr>
+<tr>
+<td>Đề án 06</td>
+<td>Đề án phát triển ứng dụng dữ liệu về dân cư, định danh và xác thực điện tử (QĐ 06/QĐ-TTg)</td>
+<td>Quyền để trường tự tra cứu cơ sở dữ liệu dân cư</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ đúng: “HS_DEMO_12: lệch ngày sinh (Đ2), chờ người quản lý hồ sơ đối chiếu hồ sơ nhập học gốc.” Phản ví dụ: “HS_DEMO_12: đã sửa ngày sinh theo LMS.” Câu thứ hai là đoán, vì 05/07 và 07/05 có thể là lỗi đảo ngày–tháng ở bất kỳ bên nào.</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát hình và trả lời: có bao nhiêu mã chỉ xuất hiện ở một bên? Mã nào không được ghép dù có một dòng LMS trùng khớp với một dòng SIS? Vì sao HS_DEMO_14 vi phạm cả hai quy tắc “Sống”?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 330" role="img" aria-labelledby="m13-fig1-t m13-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="m13-fig1-t">Đối soát 8 mã học sinh giữa SIS và LMS</title>
+  <desc id="m13-fig1-d">Bảng bốn cột: mã, SIS, LMS, kết luận. HS_DEMO_11 và 13 khớp. HS_DEMO_12 lệch ngày sinh 05/07/2012 và 07/05/2012. HS_DEMO_14 SIS chuyển đi, LMS đang học, LMS 102 ngày chưa cập nhật. HS_DEMO_15 hai dòng trên SIS, trùng mã, không ghép. HS_DEMO_16 lớp 9C và 9D, 9D ngoài danh mục. HS_DEMO_17 thiếu lớp trên SIS và không có trên LMS. HS_DEMO_18 chỉ có trên LMS. Tổng: khớp 2 trên 8 mã, 6 mã cần xác minh, không dòng nào bị xóa.</desc>
+  <style>.h{font:700 13px system-ui,sans-serif;fill:#10233f}.t{font:12px system-ui,sans-serif;fill:#10233f}.ok{font:700 12px system-ui,sans-serif;fill:#0f766e}.bad{font:700 12px system-ui,sans-serif;fill:#a33}.g{fill:#f3f6fa}</style>
+  <rect x="8" y="10" width="704" height="26" class="g"/>
+  <text x="16" y="28" class="h">Mã</text><text x="120" y="28" class="h">SIS (8 dòng, 7 mã)</text><text x="320" y="28" class="h">LMS (7 dòng, 7 mã)</text><text x="520" y="28" class="h">Kết luận</text>
+  <text x="16" y="58" class="t">HS_DEMO_11</text><text x="120" y="58" class="t">9A · 12/03/2012 · Đang học</text><text x="320" y="58" class="t">9A · 12/03/2012 · Đang học</text><text x="520" y="58" class="ok">✓ KHỚP</text>
+  <text x="16" y="86" class="t">HS_DEMO_12</text><text x="120" y="86" class="t">9A · 05/07/2012</text><text x="320" y="86" class="t">9A · 07/05/2012</text><text x="520" y="86" class="bad">≠ LỆCH NGÀY SINH (Đ2)</text>
+  <text x="16" y="114" class="t">HS_DEMO_13</text><text x="120" y="114" class="t">9B · 21/11/2012 · Đang học</text><text x="320" y="114" class="t">9B · 21/11/2012 · Đang học</text><text x="520" y="114" class="ok">✓ KHỚP</text>
+  <text x="16" y="142" class="t">HS_DEMO_14</text><text x="120" y="142" class="t">Chuyển đi</text><text x="320" y="142" class="t">Đang học · 102 ngày chưa cập nhật</text><text x="520" y="142" class="bad">≠ LỆCH TRẠNG THÁI (SỐNG1, 2)</text>
+  <text x="16" y="170" class="t">HS_DEMO_15</text><text x="120" y="170" class="t">2 dòng, ngày sinh khác nhau</text><text x="320" y="170" class="t">1 dòng</text><text x="520" y="170" class="bad">⚠ TRÙNG MÃ – không ghép (S2)</text>
+  <text x="16" y="198" class="t">HS_DEMO_16</text><text x="120" y="198" class="t">9C</text><text x="320" y="198" class="t">9D (ngoài danh mục)</text><text x="520" y="198" class="bad">≠ LỆCH LỚP (Đ2, S3)</text>
+  <text x="16" y="226" class="t">HS_DEMO_17</text><text x="120" y="226" class="t">lớp trống</text><text x="320" y="226" class="t">— không có</text><text x="520" y="226" class="bad">⚠ THIẾU LỚP; CHƯA CÓ Ở LMS</text>
+  <text x="16" y="254" class="t">HS_DEMO_18</text><text x="120" y="254" class="t">— không có</text><text x="320" y="254" class="t">9A · 25/12/2012</text><text x="520" y="254" class="bad">⚠ CHỈ CÓ Ở LMS (Đ2)</text>
+  <line x1="8" y1="270" x2="712" y2="270" stroke="#334"/>
+  <text x="16" y="294" class="h">Khớp 2/8 mã (25%) · 6 mã vào danh sách cần xác minh · không dòng nào bị xóa hay tự sửa</text>
+  <text x="16" y="316" class="t">Ký hiệu ✓, ≠, ⚠ đi kèm chữ để không phụ thuộc màu.</text>
+</svg>
+<figcaption>Hình 1. Kết quả tích hợp giả giữa SIS và LMS (minh họa nguyên bản, dữ liệu giả lập, ngày tham chiếu 16/12/2026).</figcaption>
+</figure>
+<p>Bộ quy tắc của bài (bản in đầy đủ trong tài nguyên <code>tpl-quy-tac-du-lieu-sach</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Nhóm</th>
+<th>Quy tắc</th>
+<th>Được tự sửa?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đ1</td>
+<td>Đúng</td>
+<td>Ngày dạng DD/MM/YYYY, có thật</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>Đ2</td>
+<td>Đúng</td>
+<td>Giá trị khớp hồ sơ gốc</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>Đ3</td>
+<td>Đúng</td>
+<td>Số trong phạm vi (chuyên cần 0–100)</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>ĐỦ1</td>
+<td>Đủ</td>
+<td>Không trống mã, lớp, ngày sinh, trạng thái</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>S1</td>
+<td>Sạch</td>
+<td>Không khoảng trắng thừa</td>
+<td><strong>Có</strong> (TRIM, xem trước, ghi nhật ký)</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Sạch</td>
+<td>Mỗi mã một dòng</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Sạch</td>
+<td>Lớp thuộc danh mục 9A, 9B, 9C</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>SỐNG1</td>
+<td>Sống</td>
+<td>Trạng thái giống nhau giữa hệ thống</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>SỐNG2</td>
+<td>Sống</td>
+<td>Bản ghi đang học cập nhật trong 90 ngày (ngưỡng nội bộ)</td>
+<td>Không</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí</th>
+<th>Khả năng truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: bảng tính + bộ quy tắc</td>
+<td>TRIM, COUNTIFS, FILTER, cột kết luận, nhật ký</td>
+<td>Không phát sinh với tài khoản công vụ</td>
+<td>Máy có trình duyệt hoặc Excel</td>
+<td>Phải dựng công thức; FILTER/UNIQUE cần Excel bản mới</td>
+<td><strong>Mặc định</strong>, cả khi đã có phần mềm</td>
+</tr>
+<tr>
+<td>Lab L05 của website</td>
+<td>Phát hiện lỗi, xem trước, TRIM, hoàn tác, xuất log</td>
+<td>Không</td>
+<td>Chạy trên trình duyệt, không gửi dữ liệu đi</td>
+<td>Chỉ một bảng, chưa đối soát hai nguồn</td>
+<td>Luyện thao tác làm sạch trước</td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Dán bảng đối soát mã giả để phân loại lỗi, viết nháp danh sách xác minh</td>
+<td>Tùy dịch vụ, kiểm tra trang chính thức</td>
+<td>Tài khoản được phép</td>
+<td>Có thể “đề xuất” giá trị đúng như thật; tuyệt đối không dán dữ liệu thật</td>
+<td>Khi bảng đối soát đã sẵn, cần nháp lời văn</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Viết script đối soát chạy trên tệp giả, xuất diff</td>
+<td>Môi trường Agent được phép</td>
+<td>Người có kỹ năng</td>
+<td>Không cho Agent ghi vào hệ thống thật hay sửa học bạ số</td>
+<td>Khi đối soát lặp hằng tháng, có người duyệt script</td>
+</tr>
+<tr>
+<td>Chức năng sẵn có của phần mềm quản lý trường/CSDL ngành</td>
+<td>Báo trùng, đồng bộ danh sách nếu có</td>
+<td>Theo hợp đồng</td>
+<td>Theo phân quyền</td>
+<td>Chưa chắc báo đủ loại lệch; tên chức năng khác nhau</td>
+<td>Khi trường đã được cấp quyền và có hướng dẫn</td>
+</tr>
+</tbody>
+</table>
+<p>Cốt lõi của bài <strong>không cần AI</strong>. Bảng tính đã phát hiện đủ 6 mã lệch. AI chỉ giúp viết nháp danh sách xác minh từ bảng mã giả.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p>Tên nút theo giao diện tiếng Việt phổ biến của Google Trang tính. Đợt này chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng. Excel làm tương tự với Microsoft 365 (cần hàm FILTER, UNIQUE, TEXTJOIN).</p>
+<p><strong>Bước 1. Giữ bản gốc.</strong> Tải tệp <code>ds-tich-hop-gia-sis-lms</code>. Tạo bảng tính mới, vào <strong>Tệp → Cài đặt</strong> chọn ngôn ngữ <strong>Việt Nam</strong> (để ngày DD/MM/YYYY được hiểu là ngày), rồi <strong>Tệp → Nhập → Tải lên</strong>, chọn <strong>Chèn trang tính mới</strong>. Đổi tên trang thành <code>Goc</code>. Nhấp chuột phải vào thẻ trang → <strong>Bảo vệ trang tính</strong> → chỉ mình bạn sửa. Nhân bản thành trang <code>DuLieu</code> để làm việc.</p>
+<ul>
+<li>Kết quả: 15 dòng dữ liệu, cột A <code>nguon</code> đến F <code>ngay_cap_nhat</code>.</li>
+<li>Lỗi thường gặp: làm thẳng trên trang gốc. Cách sửa: luôn làm trên bản sao; bản gốc để đối chiếu.</li>
+</ul>
+<p><strong>Bước 2. Làm sạch phần được phép (S1).</strong> Trong <code>DuLieu</code>, thêm cột G: <code>=TRIM(B2)</code>, kéo xuống. So G với B; nếu khác, ghi một dòng vào nhật ký rồi mới dán giá trị đã TRIM vào cột B. Tệp mẫu này không có khoảng trắng thừa, nên cột G giống hệt B. Muốn thấy TRIM hoạt động, làm Lab L05 ở mục 6.</p>
+<ul>
+<li>Lỗi thường gặp: dùng <strong>Dọn dẹp dữ liệu → Xóa bản sao</strong> của phần mềm. Lệnh này xóa dòng trùng, vi phạm S2. Không dùng ở bước này.</li>
+</ul>
+<p><strong>Bước 3. Lập danh sách mã duy nhất.</strong> Tạo trang <code>DoiSoat</code>. Ô A1 ghi <code>ma_hs</code>, A2:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>=SORT(UNIQUE(FILTER(DuLieu!B2:B16;DuLieu!B2:B16&lt;&gt;"")))</span></span></code></pre>
+<ul>
+<li>Kết quả: 8 mã từ HS_DEMO_11 đến HS_DEMO_18.</li>
+</ul>
+<p><strong>Bước 4. Đếm dòng mỗi bên và lấy giá trị so sánh.</strong> Ở <code>DoiSoat</code>, dòng 1 ghi tiêu đề B–I: <code>n_sis</code>, <code>n_lms</code>, <code>lop_sis</code>, <code>lop_lms</code>, <code>ngaysinh_sis</code>, <code>ngaysinh_lms</code>, <code>trangthai_sis</code>, <code>trangthai_lms</code>. Công thức dòng 2 (kéo xuống đến dòng 9):</p>
+<table>
+<thead>
+<tr>
+<th>Cột</th>
+<th>Công thức</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B</td>
+<td><code>=COUNTIFS(DuLieu!$A:$A;"SIS";DuLieu!$B:$B;A2)</code></td>
+</tr>
+<tr>
+<td>C</td>
+<td><code>=COUNTIFS(DuLieu!$A:$A;"LMS";DuLieu!$B:$B;A2)</code></td>
+</tr>
+<tr>
+<td>D</td>
+<td><code>=IF(B2=1;FILTER(DuLieu!$C:$C;DuLieu!$A:$A="SIS";DuLieu!$B:$B=A2);"")</code></td>
+</tr>
+<tr>
+<td>E</td>
+<td><code>=IF(C2=1;FILTER(DuLieu!$C:$C;DuLieu!$A:$A="LMS";DuLieu!$B:$B=A2);"")</code></td>
+</tr>
+<tr>
+<td>F, G</td>
+<td>Như D, E nhưng lấy cột <code>DuLieu!$D:$D</code> (ngày sinh)</td>
+</tr>
+<tr>
+<td>H, I</td>
+<td>Như D, E nhưng lấy cột <code>DuLieu!$E:$E</code> (trạng thái)</td>
+</tr>
+</tbody>
+</table>
+<p>Chỉ lấy giá trị khi mã có đúng 1 dòng. Mã trùng (B = 2) để trống, vì không biết dòng nào đúng.</p>
+<ul>
+<li>Kết quả: B6 (HS_DEMO_15) = 2; B9 (HS_DEMO_18) = 0; C8 (HS_DEMO_17) = 0. Ô D8 hiện trống vì lớp của HS_DEMO_17 trên SIS bị bỏ trống.</li>
+<li>Lỗi thường gặp: dùng VLOOKUP. VLOOKUP chỉ lấy dòng đầu tiên của mã trùng và che mất lỗi S2.</li>
+</ul>
+<p><strong>Bước 5. Cột kết luận.</strong> J1 ghi <code>van_de</code>, J2:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>=TEXTJOIN("; ";TRUE;IF(B2&gt;1;"TRÙNG MÃ SIS";"");IF(B2=0;"CHỈ CÓ Ở LMS";"");IF(AND(B2=1;D2="");"THIẾU LỚP SIS";"");IF(AND(B2&gt;=1;C2=0);"CHƯA CÓ Ở LMS";"");IF(AND(B2=1;C2=1;D2&lt;&gt;"";D2&lt;&gt;E2);"LỆCH LỚP";"");IF(AND(B2=1;C2=1;F2&lt;&gt;G2);"LỆCH NGÀY SINH";"");IF(AND(B2=1;C2=1;H2&lt;&gt;I2);"LỆCH TRẠNG THÁI";""))</span></span></code></pre>
+<p>K2: <code>=IF(J2="";"KHỚP";J2)</code>. Kéo cả hai cột xuống dòng 9.</p>
+<ul>
+<li>Kết quả: K2 và K4 = KHỚP; K8 = “THIẾU LỚP SIS; CHƯA CÓ Ở LMS”. Đếm khớp: <code>=COUNTIF(K2:K9;"KHỚP")</code> = 2; tỷ lệ <code>=COUNTIF(K2:K9;"KHỚP")/COUNTA(A2:A9)</code> = 25%.</li>
+</ul>
+<p><strong>Bước 6. Kiểm tra “Sạch” và “Sống”.</strong> Tạo trang <code>DanhMucLop</code> ghi 9A, 9B, 9C ở cột A. Ở L2: <code>=IF(AND(E2&lt;&gt;"";COUNTIF(DanhMucLop!A:A;E2)=0);"LỚP LMS NGOÀI DANH MỤC";"")</code> → L7 (HS_DEMO_16) báo lỗi. Ô P1 ghi ngày tham chiếu <code>=DATE(2026;12;16)</code>. Ở M2: <code>=IF(C2=1;$P$1-FILTER(DuLieu!$F:$F;DuLieu!$A:$A="LMS";DuLieu!$B:$B=A2);"")</code>, định dạng <strong>Số</strong>. Thêm N2: <code>=IF(AND(ISNUMBER(M2);M2&gt;90;I2="Đang học");"SỐNG2: quá 90 ngày";"")</code>.</p>
+<ul>
+<li>Kết quả: M5 (HS_DEMO_14) = 102 và N5 báo SỐNG2. Các mã khác trên LMS là 8 ngày.</li>
+</ul>
+<p><strong>Bước 7. Danh sách cần xác minh và nhật ký.</strong> Lọc cột K khác “KHỚP” (<strong>Dữ liệu → Tạo bộ lọc</strong>). Với mỗi mã, ghi một dòng vào trang <code>NhatKy</code> theo mẫu: thời gian, người xử lý (chức danh/mã, ví dụ NV_HOSO_DEMO), mã, hệ thống – cột, trước, sau (“chờ xác minh”), căn cứ, người duyệt, trạng thái. Chỉ điền cột “sau” khi đã có hồ sơ gốc và người duyệt.</p>
+<p><strong>Bước 8. Nháp lời văn (AI tùy chọn).</strong> Chỉ dán bảng <code>DoiSoat</code> (mã giả, không tên) vào công cụ AI được phép, dùng câu lệnh <code>p-m13</code>. Đối chiếu bản nháp với cột K; AI đề xuất giá trị “đúng” nào thì gạch bỏ.</p>
+<p><strong>Bước 9. Xác minh, sửa đúng thẩm quyền, duyệt.</strong> Người quản lý hồ sơ đối chiếu hồ sơ gốc; PHT duyệt từng dòng nhật ký; người được phân quyền sửa trên hệ thống thật. Với lỗi đã vào <strong>học bạ số</strong>: sửa theo quy chế nội bộ phân quyền (TT 70/2026, Điều 22 khoản 6), trong thời hạn 10 ngày làm việc (khoản 8). Điều 22 khoản 9 quy định trách nhiệm trước pháp luật; mở bản chính thức để xem chủ thể cụ thể và mốc tính thời hạn.</p>
+<p>Mẹo đếm 10 ngày làm việc để theo dõi nội bộ: <code>=WORKDAY(ngày_mốc;10)</code>. Ví dụ giả định mốc là thứ Tư 16/12/2026 và không có ngày nghỉ lễ xen giữa: <code>=WORKDAY(DATE(2026;12;16);10)</code> cho 30/12/2026. Mốc tính thật phải theo văn bản.</p>
+<p><strong>SOP đối soát hằng tháng:</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Việc</th>
+<th>Người làm (R)</th>
+<th>Chịu trách nhiệm (A)</th>
+<th>Hạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Xuất SIS và LMS ra CSV, lưu bản gốc có khóa</td>
+<td>Quản trị hệ thống</td>
+<td>PHT</td>
+<td>Ngày 1 hằng tháng</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Chạy TRIM, đối soát, cột kết luận</td>
+<td>Nhân viên hồ sơ</td>
+<td>PHT</td>
+<td>Ngày 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Lập danh sách cần xác minh, ghi nhật ký</td>
+<td>Nhân viên hồ sơ</td>
+<td>PHT</td>
+<td>Ngày 2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Đối chiếu hồ sơ gốc, hỏi GVCN</td>
+<td>Nhân viên hồ sơ, GVCN</td>
+<td>PHT</td>
+<td>Trong 5 ngày làm việc</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Duyệt từng dòng sửa</td>
+<td>PHT</td>
+<td>HT</td>
+<td>Sau bước 4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Sửa trên hệ thống thật đúng phân quyền; khóa tài khoản HS đã chuyển đi</td>
+<td>Người được phân quyền</td>
+<td>HT</td>
+<td>Sau duyệt; lỗi học bạ số trong 10 ngày làm việc</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Báo cáo tỷ lệ khớp và số lỗi theo khối</td>
+<td>PHT</td>
+<td>HT</td>
+<td>Cuối tháng</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>Phần A – Lab L05, làm sạch một bảng (20 phút). Mở Lab L05, bấm <strong>Nạp dữ liệu mẫu</strong>. Lab báo 9 dòng, phát hiện 7 lỗi; bốn thẻ số liệu hiện 9 / 2 / 5 / 0 (dòng dữ liệu, ô còn khoảng trắng thừa, lỗi cần xác minh, bước đã áp dụng).</p>
+<ol>
+<li>Đọc bảng <strong>Lỗi phát hiện trên bản làm việc</strong>: HS_DEMO_01 khoảng trắng thừa ở mã và trạng thái; HS_DEMO_02 trùng ở dòng 3, 4; HS_DEMO_03 thiếu lớp; HS_DEMO_04 ngày “2026-12-05” sai định dạng; HS_DEMO_05 chuyên cần 105.</li>
+<li>Bấm <strong>Áp dụng thay đổi đã chọn</strong> khi chưa nhập người xử lý: lab từ chối. Nhập <code>PHT_DEMO</code> rồi áp dụng. Thẻ số liệu thành 9 / 0 / 5 / 1.</li>
+<li>Bấm <strong>Hoàn tác bước gần nhất</strong>, xem bảng <strong>Log thay đổi</strong> có thêm dòng “Hoàn tác”. Áp dụng lại.</li>
+<li>Bấm <strong>Xuất CSV đã sạch</strong>, <strong>Xuất CSV ngoại lệ</strong>, <strong>Xuất log thay đổi</strong>. Mở tệp đã sạch: vẫn đủ 9 dòng dữ liệu, có thêm cột <code>can_xac_minh</code>, <code>ly_do_xac_minh</code>. Tệp ngoại lệ có 5 dòng “Chờ xác minh”.</li>
+</ol>
+<p>Gắn mã quy tắc cho từng lỗi của L05: khoảng trắng → S1; trùng → S2; thiếu lớp → ĐỦ1; ngày sai → Đ1; chuyên cần 105 → Đ3.</p>
+<p>Phần B – Đối soát hai nguồn (30 phút). Làm Bước 1–7 ở mục 5 với tệp <code>ds-tich-hop-gia-sis-lms</code>. Đối chiếu với Hình 1: khớp 2/8.</p>
+<p>Phần C – Câu lệnh (10 phút). Mở prompt <code>p-m13</code>. Biến cần điền: <em>trường</em>, <em>hệ thống</em>, <em>ngày đối soát</em>, <em>danh mục lớp</em>, <em>ngưỡng ngày</em>, <em>bảng đối soát</em> (có ví dụ mã giả). Kiểm bản nháp theo bốn dòng “cách kiểm chứng” của prompt.</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra đúng (đầu ra minh họa do nhóm biên soạn viết, không phải kết quả gọi mô hình):</p>
+<blockquote>
+<p>Đối soát SIS – LMS khối 9, ngày 16/12/2026: 8 mã, khớp 2/8 (25%). Cần xác minh 6 mã: HS_DEMO_12 lệch ngày sinh (Đ2); HS_DEMO_14 SIS chuyển đi nhưng LMS còn “đang học”, 102 ngày chưa cập nhật (SỐNG1, SỐNG2) – đề nghị khóa tài khoản LMS sau khi xác minh; HS_DEMO_15 trùng mã trên SIS, hai dòng khác ngày sinh (S2) – không ghép, không xóa; HS_DEMO_16 lệch lớp, 9D ngoài danh mục (Đ2, S3); HS_DEMO_17 thiếu lớp và chưa có trên LMS (ĐỦ1); HS_DEMO_18 chỉ có trên LMS (Đ2). Bản gốc giữ nguyên; nhật ký 6 dòng chờ xác minh. Người duyệt: PHT.</p>
+</blockquote>
+<p>Checklist:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Trang <code>Goc</code> được bảo vệ, không bị sửa.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không dòng nào bị xóa; dòng trùng vẫn còn đủ.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Chỉ TRIM được áp dụng tự động; mọi lỗi khác “chờ xác minh”.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mỗi mã lệch có một dòng nhật ký với người xử lý và căn cứ.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Tỷ lệ khớp ghi mẫu số (2/8).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có họ tên, mã định danh cá nhân trong tệp và trong nội dung dán lên AI.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Lỗi liên quan học bạ số có phiếu sửa sai sót, ghi thời hạn 10 ngày làm việc và người có thẩm quyền.</li>
+</ul>
+<p>Ca kiểm thử:</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tệp mẫu</td>
+<td>8 mã; KHỚP 2 (HS_DEMO_11, 13); tỷ lệ 25%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HS_DEMO_15 hai dòng SIS</td>
+<td>B = 2; “TRÙNG MÃ SIS”; cột lớp, ngày sinh để trống; không ghép</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HS_DEMO_17</td>
+<td>“THIẾU LỚP SIS; CHƯA CÓ Ở LMS” (hai vấn đề cùng hiện)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>HS_DEMO_14, ngày tham chiếu 16/12/2026</td>
+<td>LỆCH TRẠNG THÁI; LMS 102 ngày; báo SỐNG2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sửa LMS của HS_DEMO_16 từ 9D thành 9C</td>
+<td>HS_DEMO_16 thành KHỚP; tỷ lệ 3/8 = 37,5%; hết cảnh báo lớp ngoài danh mục</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Thêm khoảng trắng “ HS_DEMO_11” ở dòng LMS</td>
+<td>Trước TRIM: HS_DEMO_11 thành CHƯA CÓ Ở LMS và xuất hiện thêm mã lạ; sau TRIM trở về KHỚP</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Lab L05, áp dụng khi chưa nhập người xử lý</td>
+<td>Bị từ chối</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>=WORKDAY(DATE(2026;12;16);10)</code></td>
+<td>30/12/2026 (ví dụ đếm, không phải mốc pháp lý)</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai nhanh: nếu số mã ở cột A ít hơn 8, công thức UNIQUE đang chạy trên vùng thiếu dòng. Nếu HS_DEMO_15 hiện “KHỚP”, bạn đang dùng VLOOKUP hoặc đã lỡ xóa một dòng trùng.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Dữ liệu trẻ gồm mã giả, nhóm/lớp theo độ tuổi, thông tin dị ứng và tiêm chủng. Thông tin sức khỏe là dữ liệu nhạy cảm (NĐ 356/2025, Điều 4); bảng đối soát chỉ cần cột “có ghi chú dị ứng: có/không”, chi tiết nằm ở sổ y tế có phân quyền riêng. Học bạ số theo TT 70/2026 áp dụng cho cơ sở giáo dục phổ thông, không áp dụng cho mầm non; hồ sơ trẻ quản lý theo điều lệ trường mầm non và quy định hiện hành (cần kiểm tra văn bản).</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>Năm khối, nhiều lớp, mã giả chuẩn hóa một kiểu (ví dụ <code>HS_DEMO_</code> + số). Lỗi hay gặp là đảo ngày–tháng khi nhập từ giấy. Thêm quy tắc Đ1 kiểm tra năm sinh hợp lý theo khối (ví dụ khối 1 không có năm sinh ngoài khoảng trường thống nhất). Hồ sơ điện tử lập đúng thẩm quyền; không yêu cầu bỏ sổ giấy khi chưa rà quy định của từng loại hồ sơ.</p>
+<h3 id="thcs">THCS</h3>
+<p>Tình huống chuyển đi – chuyển đến: học sinh chuyển đi phải được đổi trạng thái trên SIS, khóa tài khoản LMS và xử lý học bạ số theo quy chế. Đưa HS_DEMO_14 thành tình huống diễn tập: ai đổi trạng thái, ai khóa LMS, trong bao lâu. Không để học sinh đã chuyển đi còn xem được nhóm lớp.</p>
+<h3 id="thpt">THPT</h3>
+<p>Dữ liệu lớp 12 dùng cho đăng ký thi và hồ sơ sau tốt nghiệp nên đòi hỏi Đúng và Sống cao nhất. Chạy đối soát hằng tuần trong tháng trước hạn đăng ký; mọi sửa đổi ngày sinh, lớp phải có hồ sơ gốc và người duyệt. Việc xác thực thông tin định danh thực hiện qua hệ thống và kênh được cấp có thẩm quyền triển khai theo Đề án 06; trường không tự truy vấn cơ sở dữ liệu dân cư.</p>
+<p>Điều kiện khó khăn: không có Excel bản mới (thiếu FILTER, UNIQUE) thì sắp xếp theo mã, dùng COUNTIF đánh dấu trùng và so hai cột bằng <code>=IF(C2=D2;"";"LỆCH")</code> sau khi xếp hai bảng cạnh nhau theo mã. Không có máy: in hai danh sách cùng thứ tự mã, hai người dò song song, đánh dấu bằng ký hiệu ✓/≠/⚠ và ghi nhật ký giấy.</p>
+<p><strong>Cảnh báo pháp lý:</strong> TT 70/2026 về học bạ số yêu cầu quy chế nội bộ phân quyền (Điều 22 khoản 6), sửa sai sót trong thời hạn 10 ngày làm việc (khoản 8) và quy định trách nhiệm trước pháp luật (khoản 9); mở bản chính thức để xác định mốc tính và chủ thể. Đề án 06 (QĐ 06/QĐ-TTg) chỉ được mô tả; bài không truy vấn và không hướng dẫn tự tích hợp cơ sở dữ liệu quốc gia. TT 42/2021 quy định về cơ sở dữ liệu giáo dục và đào tạo; cần kiểm tra văn bản sửa đổi trước khi áp dụng chi tiết. Xử lý dữ liệu cá nhân theo nguyên tắc của Luật 91/2025 (Điều 3); phân quyền, giới hạn truy cập theo NĐ 356/2025 (Điều 4 khoản 2). Các trích dẫn chưa qua người duyệt pháp lý.</p>
+<p><strong>Chỉ số hiệu quả</strong> (đo theo khối/lớp, không xếp hạng cá nhân; lần đối soát đầu tiên là baseline): tỷ lệ mã khớp giữa SIS và LMS có mẫu số; số lỗi trùng mã; số ô bắt buộc còn trống; số ngày làm việc trung bình từ phát hiện đến xác minh xong; số tài khoản LMS của học sinh đã chuyển đi chưa khóa. Mục tiêu ví dụ: sau 3 tháng, không còn tài khoản LMS của học sinh đã chuyển đi và tỷ lệ khớp tăng rõ so với baseline. Không hứa trước kết quả.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Workshop 90 phút cho nhân viên hồ sơ, quản trị hệ thống và GVCN (người học tự bấm, người hướng dẫn hỏi):</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Mở đầu: kể tình huống học sinh đã chuyển đi vẫn nhận bài trên LMS</td>
+<td>“Lỗi này thuộc nhóm nào: Đúng, Đủ, Sạch hay Sống?”</td>
+</tr>
+<tr>
+<td>10–25</td>
+<td>Bản chất: bốn phẩm chất, bộ 9 quy tắc, “nhập một lần, dùng nhiều nơi”; Đề án 06 chỉ mô tả</td>
+<td>“Lỗi nào được tự sửa? Vì sao chỉ có một?”</td>
+</tr>
+<tr>
+<td>25–45</td>
+<td>Demo: Lab L05 nạp mẫu, áp dụng TRIM, hoàn tác, xuất log</td>
+<td>“Log ghi những gì? Thiếu người xử lý thì sao?”</td>
+</tr>
+<tr>
+<td>45–80</td>
+<td>Thực hành theo nhóm 3 người: đối soát tệp SIS – LMS, cột kết luận, nhật ký 6 dòng; chạy ca kiểm thử 5 và 6</td>
+<td>“HS_DEMO_15 xử lý thế nào? Ai quyết?”</td>
+</tr>
+<tr>
+<td>80–90</td>
+<td>Chốt: SOP hằng tháng, quy chế phân quyền học bạ số, phiếu sửa sai sót</td>
+<td>“Sai sót học bạ số sửa trong bao lâu? Ai chịu trách nhiệm?”</td>
+</tr>
+</tbody>
+</table>
+<p>Hoạt động đồng đẳng: nhóm đổi nhật ký cho nhau, tìm dòng nào điền cột “sau” mà chưa có căn cứ. Hỗ trợ 1:1 cho người chưa quen hàm FILTER: dùng cách sắp xếp hai bảng cạnh nhau theo mã (mục 8), làm cùng 2 mã đầu rồi để họ tự làm 6 mã còn lại.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 4 tiêu chí (0 = chưa thấy, 1 = đang hình thành, 2 = đạt, 3 = tốt) và trả lời 4 câu hỏi có phản hồi. Minh chứng nộp vào <strong>P4</strong>: tệp CSV trước/sau (bản gốc và trang <code>DoiSoat</code>), log xuất từ Lab L05, nhật ký chỉnh sửa 6 dòng, một phiếu sửa sai sót học bạ số đã điền (dữ liệu giả), dự thảo điều khoản phân quyền trong quy chế nội bộ.</p>
+<p>Hành động tiếp theo: trong 30 ngày, chạy đối soát thật một lần trên tài khoản công vụ được phân quyền (không dùng AI công cộng), ghi tỷ lệ khớp làm baseline và trình HT danh sách tài khoản cần khóa.</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m13-ho-so-du-lieu--mn/" data-level="MN"><span class="badge">Mầm non</span><strong style="display:block;margin:.35rem 0">Bảng đối soát hai nguồn + danh sách xác minh + nhật ký chỉnh sửa + SOP tháng</strong><span class="hint">Trường Mầm non Hoa Sen, xã Hòa Bình (hư cấu), 9 nhóm lớp, 265 trẻ, 1 bếp ăn bán trú</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m13-ho-so-du-lieu--th/" data-level="TH"><span class="badge">Tiểu học</span><strong style="display:block;margin:.35rem 0">Bảng đối soát SIS–LMS + nhật ký + phiếu sửa sai sót học bạ số</strong><span class="hint">Trường Tiểu học Minh Họa, xã Hòa Bình (hư cấu), 22 lớp, 690 học sinh, khối 2 có 4 lớp</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m13-ho-so-du-lieu--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Bảng đối soát SIS–LMS–điểm danh + nhật ký + bảng phân việc chuyển trường</strong><span class="hint">Trường THCS Hoa Sen, xã Tân Lập (hư cấu), 28 lớp, 1.120 học sinh, khối 7 có 4 lớp</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m13-ho-so-du-lieu--thpt/" data-level="THPT"><span class="badge">THPT</span><strong style="display:block;margin:.35rem 0">Báo cáo đối soát 3 tuần + danh sách ngoại lệ + nhật ký + quy trình tuần</strong><span class="hint">Trường THPT Minh Họa, phường Bình Minh (hư cấu), 36 lớp, 1.480 học sinh, khối 12 có 12 lớp</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. HS_DEMO_15 có 2 dòng trên SIS với ngày sinh khác nhau. Xử lý thế nào?</legend><label class="opt"><input type="radio" name="q-pb-m13-ho-so-du-lieu-0" value="0"> <span>Xóa dòng không khớp với LMS</span></label><label class="opt"><input type="radio" name="q-pb-m13-ho-so-du-lieu-0" value="1"> <span>Giữ cả hai dòng, đánh dấu TRÙNG MÃ chờ xác minh, hỏi GVCN và người quản lý hồ sơ</span></label><label class="opt"><input type="radio" name="q-pb-m13-ho-so-du-lieu-0" value="2"> <span>Ghép hai dòng, lấy ngày sinh trên LMS</span></label><div class="feedback" aria-live="polite" hidden></div><template>Có thể đây là hai học sinh khác nhau bị cấp chung mã. Xóa hay ghép sẽ làm mất hồ sơ của một em. Chỉ người có thẩm quyền quyết định sau khi đối chiếu hồ sơ gốc.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Lỗi nào được phép tự sửa ngay (có xem trước và ghi nhật ký)?</legend><label class="opt"><input type="radio" name="q-pb-m13-ho-so-du-lieu-1" value="0"> <span>Ngày sinh 05/07 và 07/05 lệch nhau</span></label><label class="opt"><input type="radio" name="q-pb-m13-ho-so-du-lieu-1" value="1"> <span>Khoảng trắng thừa đầu, cuối mã học sinh</span></label><label class="opt"><input type="radio" name="q-pb-m13-ho-so-du-lieu-1" value="2"> <span>Ô lớp bị trống</span></label><div class="feedback" aria-live="polite" hidden></div><template>TRIM không làm thay đổi nghĩa dữ liệu. Ngày sinh lệch và ô trống đều cần hồ sơ gốc; tự sửa là đoán.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Phát hiện sai ngày sinh trong học bạ số của một học sinh. Câu nào đúng với TT 70/2026?</legend><label class="opt"><input type="radio" name="q-pb-m13-ho-so-du-lieu-2" value="0"> <span>Ai phát hiện thì sửa ngay, không cần quy trình</span></label><label class="opt"><input type="radio" name="q-pb-m13-ho-so-du-lieu-2" value="1"> <span>Sửa theo quy chế nội bộ phân quyền, trong thời hạn 10 ngày làm việc; mở bản chính thức để xác định mốc tính</span></label><label class="opt"><input type="radio" name="q-pb-m13-ho-so-du-lieu-2" value="2"> <span>Chờ cuối năm học sửa một lần</span></label><div class="feedback" aria-live="polite" hidden></div><template>Điều 22 khoản 6 yêu cầu quy chế nội bộ phân quyền; khoản 8 nêu sửa sai sót trong thời hạn 10 ngày làm việc. Bài không tự thêm mốc tính.</template></fieldset><fieldset data-answer="1"><legend>Câu 4. Bài thực hành có dùng mã định danh cá nhân thật để kiểm tra với cơ sở dữ liệu dân cư không?</legend><label class="opt"><input type="radio" name="q-pb-m13-ho-so-du-lieu-3" value="0"> <span>Có, để dữ liệu chính xác hơn</span></label><label class="opt"><input type="radio" name="q-pb-m13-ho-so-du-lieu-3" value="1"> <span>Không; bài chỉ đối soát hai bảng giả lập, Đề án 06 chỉ được mô tả</span></label><div class="feedback" aria-live="polite" hidden></div><template>Việc kết nối, xác thực với cơ sở dữ liệu quốc gia làm qua hệ thống và kênh được cấp có thẩm quyền triển khai, đúng phân quyền. Lớp tập huấn không truy vấn dữ liệu thật.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Áp dụng bộ quy tắc</th><td><label class="opt"><input type="radio" name="r-pb-m13-ho-so-du-lieu-0" value="0" data-ri="0"> <span>Không phân loại được lỗi hoặc gộp mọi lỗi là &quot;sai&quot;</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m13-ho-so-du-lieu-0" value="1" data-ri="0"> <span>Nhận ra lỗi nhưng gắn sai nhóm Đúng/Đủ/Sạch/Sống</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m13-ho-so-du-lieu-0" value="2" data-ri="0"> <span>Gắn đúng mã quy tắc cho cả 8 mã, chỉ TRIM được tự sửa</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m13-ho-so-du-lieu-0" value="3" data-ri="0"> <span>Như mức 2, giải thích được vì sao trùng mã và lệch ngày sinh không được tự sửa</span></label></td></tr><tr><th scope="row">Đối soát (tích hợp giả)</th><td><label class="opt"><input type="radio" name="r-pb-m13-ho-so-du-lieu-1" value="0" data-ri="1"> <span>Chưa đối soát hoặc so bằng mắt</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m13-ho-so-du-lieu-1" value="1" data-ri="1"> <span>Có công thức nhưng ghép nhầm dòng trùng hoặc bỏ sót mã chỉ có một bên</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m13-ho-so-du-lieu-1" value="2" data-ri="1"> <span>Ra đúng 2/8 khớp và đủ 6 mã cần xác minh</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m13-ho-so-du-lieu-1" value="3" data-ri="1"> <span>Như mức 2, có cột số ngày chưa cập nhật và phát hiện lớp ngoài danh mục</span></label></td></tr><tr><th scope="row">Nhật ký và truy vết</th><td><label class="opt"><input type="radio" name="r-pb-m13-ho-so-du-lieu-2" value="0" data-ri="2"> <span>Sửa thẳng vào bảng gốc, không ghi lại</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m13-ho-so-du-lieu-2" value="1" data-ri="2"> <span>Có ghi chú nhưng thiếu trước/sau hoặc người xử lý</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m13-ho-so-du-lieu-2" value="2" data-ri="2"> <span>Nhật ký đủ thời gian, người xử lý, trước/sau, căn cứ, người duyệt</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m13-ho-so-du-lieu-2" value="3" data-ri="2"> <span>Như mức 2, có dòng hoàn tác và bản gốc giữ nguyên song song</span></label></td></tr><tr><th scope="row">Đúng thẩm quyền và pháp lý</th><td><label class="opt"><input type="radio" name="r-pb-m13-ho-so-du-lieu-3" value="0" data-ri="3"> <span>Truy vấn dữ liệu dân cư thật hoặc dán dữ liệu thật lên AI công cộng</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m13-ho-so-du-lieu-3" value="1" data-ri="3"> <span>Dùng dữ liệu giả nhưng tự quyết sửa học bạ số</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m13-ho-so-du-lieu-3" value="2" data-ri="3"> <span>Sửa học bạ số theo quy chế phân quyền, ghi thời hạn 10 ngày làm việc</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m13-ho-so-du-lieu-3" value="3" data-ri="3"> <span>Như mức 2, quy chế nội bộ nêu rõ ai được sửa, ai duyệt, ai chịu trách nhiệm</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-pb-m13-ho-so-du-lieu">Ghi chú riêng cho bài này</label><textarea id="notes-pb-m13-ho-so-du-lieu" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt70-2026"><strong>70/2026/TT-BGDĐT</strong></a> – Quy định về học bạ số · <em>Điều 22 khoản 6 – quy chế nội bộ phân quyền</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt70-2026"><strong>70/2026/TT-BGDĐT</strong></a> – Quy định về học bạ số · <em>Điều 22 khoản 8 – sửa sai sót trong 10 ngày làm việc</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt70-2026"><strong>70/2026/TT-BGDĐT</strong></a> – Quy định về học bạ số · <em>Điều 22 khoản 9 – chịu trách nhiệm trước pháp luật</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#qd06-2022"><strong>06/QĐ-TTg</strong></a> – Phê duyệt Đề án phát triển ứng dụng dữ liệu về dân cư, định danh và xác thực điện tử phục vụ chuyển đổi số quốc gia giai đoạn 2022 - 2025, tầm nhìn đến năm 2030<br><span class="badge">Cần kiểm tra hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Cần kiểm tra tình trạng hiệu lực và văn bản sửa đổi trước khi trích dẫn.</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt42-2021"><strong>42/2021/TT-BGDĐT</strong></a> – Quy định về cơ sở dữ liệu giáo dục và đào tạo<br><span class="badge">Cần kiểm tra hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Cần kiểm tra tình trạng hiệu lực và văn bản sửa đổi trước khi trích dẫn.</div></li><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 3 – nguyên tắc xử lý dữ liệu cá nhân</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#nd356-2025"><strong>356/2025/NĐ-CP</strong></a> – Quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân · <em>Điều 4 khoản 2 – phân quyền, giới hạn truy cập</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt15-2026"><strong>15/2026/TT-BGDĐT</strong></a> – Ban hành Điều lệ trường tiểu học, trường trung học cơ sở, trường trung học phổ thông và trường phổ thông có nhiều cấp học · <em>Điều 21 khoản 4 – hồ sơ điện tử là chủ yếu</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

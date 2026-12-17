@@ -1,0 +1,569 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Tổ trưởng nhận đề do AI soạn nháp có 7/13 câu dồn vào một mục tiêu, tổng 10,5 điểm và một đáp án sai. Bài này thay bằng quy trình ma trận → đặc tả → câu hỏi → đáp án → phản biện độc lập → duyệt, có bảng tính tự báo lỗi tổng câu, tổng điểm và mục tiêu bị bỏ trống."><title>M07 Đề kiểm tra bám mục tiêu – ma trận, đặc tả, đáp án và phản biện · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/management/">Nghiệp vụ</a></li><li><span aria-current="page">M07 Đề kiểm tra bám mục tiêu – ma trận, đặc tả, đáp án và phản biện</span></li></ol></nav><article class="lesson" data-lesson-id="pb-m07-ma-tran-de"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Tiểu học</span><span class="badge muted">THCS</span><span class="badge muted">THPT</span><span class="badge muted">Thành thạo</span><span class="badge muted">90 phút</span><span class="badge muted">M07</span></p><h1>Đề kiểm tra bám mục tiêu – ma trận, đặc tả, đáp án và phản biện</h1><p class="lead">Tổ trưởng nhận đề do AI soạn nháp có 7/13 câu dồn vào một mục tiêu, tổng 10,5 điểm và một đáp án sai. Bài này thay bằng quy trình ma trận → đặc tả → câu hỏi → đáp án → phản biện độc lập → duyệt, có bảng tính tự báo lỗi tổng câu, tổng điểm và mục tiêu bị bỏ trống.</p><dl class="kv"><dt>Dành cho</dt><dd>Tổ trưởng chuyên môn, Giáo viên, Phó hiệu trưởng</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b6/">Buổi 6: AI sư phạm, khảo thí, dashboard và AI Skills</a></dd><dt>Cần có trước</dt><dd>Biết nhập ô và công thức SUM trong bảng tính; Có kế hoạch dạy học của tổ và danh sách yêu cầu cần đạt của phần kiến thức cần kiểm tra</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Lập ma trận đề có tổng số câu, tổng điểm và tỷ lệ điểm theo mức khớp khung tổ đã thống nhất</li><li>Viết bản đặc tả nêu rõ mỗi câu đo yêu cầu cần đạt nào, ở mức nào, bao nhiêu điểm</li><li>Tổ chức phản biện độc lập phát hiện được đáp án sai, câu ngoài phạm vi và câu gắn sai mức trước khi duyệt</li><li>Viết SOP 8 bước có người làm, người chịu trách nhiệm, hạn và quy tắc bảo mật đề</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L10/">L10 Exam Studio</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-m07">p-m07</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/datasets/ma-tran-de-toan8-demo.csv" download>Ma trận đề Toán 8: bản nháp AI và bản đã sửa (CSV)</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/ma-tran-dac-ta-phan-bien-de.md" download>Bộ mẫu khảo thí: ma trận, đặc tả, đáp án, phiếu phản biện, SOP (Markdown)</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p><strong>Trường Minh Họa</strong> (trường THCS giả lập) chuẩn bị bài kiểm tra giữa học kỳ I môn Toán 8. Khung tổ Toán–Tin đã thống nhất: <strong>12 câu, 10 điểm, 4 mục tiêu</strong>. GV A dùng công cụ AI soạn nháp cả đề trong 15 phút và gửi tổ trưởng (TTCM) lúc 21:00 để kịp in.</p>
+<p>Tổ trưởng đếm lại bản nháp và thấy:</p>
+<table>
+<thead>
+<tr>
+<th>Kiểm tra</th>
+<th style="text-align: right">Bản nháp AI</th>
+<th style="text-align: right">Khung tổ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tổng số câu</td>
+<td style="text-align: right">13</td>
+<td style="text-align: right">12</td>
+</tr>
+<tr>
+<td>Tổng điểm</td>
+<td style="text-align: right">10,5</td>
+<td style="text-align: right">10</td>
+</tr>
+<tr>
+<td>Câu thuộc mục tiêu 1 (đa thức)</td>
+<td style="text-align: right">7/13 = 53,8%</td>
+<td style="text-align: right">4/12 = 33,3%</td>
+</tr>
+<tr>
+<td>Câu thuộc mục tiêu 4 (bài toán thực tế)</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td>Câu đáp án sai</td>
+<td style="text-align: right">1 (“(x − 3)² = x² − 9”)</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td>Câu ngoài phạm vi kiểm tra</td>
+<td style="text-align: right">1 (giải phương trình bậc hai)</td>
+<td style="text-align: right">0</td>
+</tr>
+</tbody>
+</table>
+<p>Hệ quả nếu in đề như vậy:</p>
+<ul>
+<li>Học sinh làm tốt phần đa thức được điểm cao dù chưa biết vận dụng vào bài toán thực tế. Điểm không còn cho biết học sinh đạt yêu cầu nào.</li>
+<li>Đáp án sai làm chấm sai cả lớp; sửa sau khi trả bài mất thời gian và mất niềm tin của phụ huynh.</li>
+<li>Đề hoàn chỉnh đã dán lên một công cụ AI công cộng và gửi qua tin nhắn: nguy cơ lộ đề.</li>
+</ul>
+<p>Mục tiêu của bài: mỗi câu hỏi có lý do tồn tại (đo một yêu cầu cần đạt cụ thể), tổng câu và tổng điểm khớp khung, đáp án được một người thứ hai kiểm độc lập, và đề được duyệt trước khi in. Toàn bộ đề, mục tiêu và số liệu trong bài là <strong>dữ liệu giả lập</strong> do nhóm biên soạn viết; GV đối chiếu yêu cầu cần đạt trong Chương trình GDPT 2018 (TT 32/2018, sửa đổi bởi TT 17/2025) trước khi dùng cho lớp thật.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p>Một đề kiểm tra là <strong>một dụng cụ đo</strong>. Ma trận là bản vẽ của dụng cụ đó: đo cái gì (mục tiêu), đo sâu đến đâu (mức độ), nặng bao nhiêu (điểm). Khi không có bản vẽ, người soạn – hoặc AI – sẽ viết những câu dễ viết nhất, thường là câu nhận biết, và bỏ qua phần khó viết như bài toán thực tế.</p>
+<p>Ẩn dụ: đề kiểm tra như một chiếc cân. Nếu một đĩa cân nặng hơn từ trước khi đặt hàng, mọi lần cân đều sai, dù từng quả cân đều chuẩn.</p>
+<p>Bốn sản phẩm hay bị gộp làm một:</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa trong bài</th>
+<th>Dễ nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ma trận đề</td>
+<td>Bảng mục tiêu × mức độ, mỗi ô ghi số câu và số điểm, có tổng hàng, tổng cột</td>
+<td>Danh sách câu hỏi</td>
+</tr>
+<tr>
+<td>Bản đặc tả</td>
+<td>Mỗi ô (hoặc mỗi câu) ghi yêu cầu cần đạt, minh chứng mong đợi, dạng câu</td>
+<td>Ma trận viết dài hơn</td>
+</tr>
+<tr>
+<td>Đáp án và hướng dẫn chấm</td>
+<td>Đáp án đúng, các bước được điểm, cách cho điểm khi làm đúng một phần</td>
+<td>Chỉ ghi kết quả cuối</td>
+</tr>
+<tr>
+<td>Phản biện chuyên môn</td>
+<td>Người thứ hai giải đề <strong>không xem đáp án</strong>, rồi so và ghi phiếu</td>
+<td>Người soạn tự đọc lại</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mức độ câu hỏi</strong>: dùng theo quy định và hướng dẫn hiện hành áp dụng cho môn và cấp học; <strong>không áp cứng 4 mức cho mọi môn</strong>. Ví dụ trong bài dùng 3 mức “Biết – Hiểu – Vận dụng” giống mặc định của Lab L10; tổ có thể đổi tên và số mức sau khi đối chiếu văn bản. Quy định đánh giá THCS, THPT là TT 22/2021, <strong>đã được sửa đổi bởi TT 89/2026</strong>; tiểu học là TT 27/2020, cũng đã được TT 89/2026 sửa đổi.</p>
+<p>Ví dụ đúng: “Câu 12 (2,0 điểm) đo mục tiêu 4 – vận dụng hằng đẳng thức để viết biểu thức diện tích tăng thêm; minh chứng: học sinh viết được (x + 2)² − x² và rút gọn thành 4x + 4.”</p>
+<p>Phản ví dụ: “Câu 12: bài toán khó, 2 điểm.” Không nói đo mục tiêu nào, không nói thế nào là đạt, người chấm thứ hai sẽ cho điểm khác.</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát hai ma trận dưới đây. Đếm số câu từng hàng và tìm hàng nào trống hoàn toàn. Sau đó so tổng ở dòng cuối với khung 12 câu, 10 điểm.</p>
+<figure class="visual">
+<svg viewBox="0 0 760 310" role="img" aria-labelledby="m07-fig1-t m07-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="m07-fig1-t">Ma trận đề Toán 8: bản nháp AI và bản đã sửa</title>
+  <desc id="m07-fig1-d">Hai bảng 4 mục tiêu nhân 3 mức Biết, Hiểu, Vận dụng, mỗi ô ghi số câu. Bản nháp AI: mục tiêu 1 có 5, 2, 0 câu; mục tiêu 2 có 2, 2, 0; mục tiêu 3 có 1, 0, 1; mục tiêu 4 không có câu nào. Tổng 13 câu, 10,5 điểm, lệch khung 12 câu, 10 điểm. Bản đã sửa: mục tiêu 1 có 3, 1, 0; mục tiêu 2 có 2, 1, 1; mục tiêu 3 có 1, 2, 0; mục tiêu 4 có 0, 0, 1. Tổng 12 câu, 10 điểm, khớp khung.</desc>
+  <style>.g{fill:#fff;stroke:#1f3a5f;stroke-width:1.5}.z{fill:#fdecea;stroke:#a33;stroke-width:2;stroke-dasharray:5 3}.h{font:700 15px system-ui,sans-serif;fill:#10233f}.s{font:12px system-ui,sans-serif;fill:#334}.c{font:13px system-ui,sans-serif;fill:#334;text-anchor:middle}.n{font:700 16px system-ui,sans-serif;fill:#10233f;text-anchor:middle}</style>
+  <text x="20" y="28" class="h">Bản nháp AI (chưa có ma trận)</text>
+  <text x="400" y="28" class="h">Bản đã sửa theo ma trận</text>
+  <g transform="translate(20,0)">
+    <text x="125" y="58" class="c">Biết</text><text x="195" y="58" class="c">Hiểu</text><text x="265" y="58" class="c">Vận dụng</text>
+    <text x="0" y="95" class="s">MT1 đa thức</text><text x="0" y="135" class="s">MT2 HĐT</text><text x="0" y="175" class="s">MT3 nhân tử</text><text x="0" y="215" class="s">MT4 thực tế</text>
+    <rect x="90" y="70" width="70" height="40" class="g"/><rect x="160" y="70" width="70" height="40" class="g"/><rect x="230" y="70" width="70" height="40" class="g"/>
+    <rect x="90" y="110" width="70" height="40" class="g"/><rect x="160" y="110" width="70" height="40" class="g"/><rect x="230" y="110" width="70" height="40" class="g"/>
+    <rect x="90" y="150" width="70" height="40" class="g"/><rect x="160" y="150" width="70" height="40" class="g"/><rect x="230" y="150" width="70" height="40" class="g"/>
+    <rect x="90" y="190" width="210" height="40" class="z"/>
+    <text x="125" y="96" class="n">5</text><text x="195" y="96" class="n">2</text><text x="265" y="96" class="n">0</text>
+    <text x="125" y="136" class="n">2</text><text x="195" y="136" class="n">2</text><text x="265" y="136" class="n">0</text>
+    <text x="125" y="176" class="n">1</text><text x="195" y="176" class="n">0</text><text x="265" y="176" class="n">1</text>
+    <text x="195" y="216" class="n">0 câu – mục tiêu bị bỏ</text>
+    <text x="0" y="262" class="s">Cộng: 13 câu · 10,5 điểm → LỆCH khung (12 câu, 10 điểm)</text>
+  </g>
+  <g transform="translate(400,0)">
+    <text x="125" y="58" class="c">Biết</text><text x="195" y="58" class="c">Hiểu</text><text x="265" y="58" class="c">Vận dụng</text>
+    <text x="0" y="95" class="s">MT1 đa thức</text><text x="0" y="135" class="s">MT2 HĐT</text><text x="0" y="175" class="s">MT3 nhân tử</text><text x="0" y="215" class="s">MT4 thực tế</text>
+    <rect x="90" y="70" width="70" height="40" class="g"/><rect x="160" y="70" width="70" height="40" class="g"/><rect x="230" y="70" width="70" height="40" class="g"/>
+    <rect x="90" y="110" width="70" height="40" class="g"/><rect x="160" y="110" width="70" height="40" class="g"/><rect x="230" y="110" width="70" height="40" class="g"/>
+    <rect x="90" y="150" width="70" height="40" class="g"/><rect x="160" y="150" width="70" height="40" class="g"/><rect x="230" y="150" width="70" height="40" class="g"/>
+    <rect x="90" y="190" width="70" height="40" class="g"/><rect x="160" y="190" width="70" height="40" class="g"/><rect x="230" y="190" width="70" height="40" class="g"/>
+    <text x="125" y="96" class="n">3</text><text x="195" y="96" class="n">1</text><text x="265" y="96" class="n">0</text>
+    <text x="125" y="136" class="n">2</text><text x="195" y="136" class="n">1</text><text x="265" y="136" class="n">1</text>
+    <text x="125" y="176" class="n">1</text><text x="195" y="176" class="n">2</text><text x="265" y="176" class="n">0</text>
+    <text x="125" y="216" class="n">0</text><text x="195" y="216" class="n">0</text><text x="265" y="216" class="n">1</text>
+    <text x="0" y="262" class="s">Cộng: 12 câu · 10 điểm → KHỚP khung</text>
+  </g>
+  <text x="20" y="296" class="s">Khung viền nét đứt đánh dấu hàng không có câu nào; chữ trong ô và dòng cộng mang đủ thông tin, không cần phân biệt màu.</text>
+</svg>
+<figcaption>Hình 1. Cùng 4 mục tiêu, hai cách phân bố câu hỏi (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<p>Điều cần thấy: bản nháp không sai ở một câu riêng lẻ mà sai ở <strong>phân bố</strong>. Mục tiêu 1 chiếm 7/13 câu, mục tiêu 4 bị bỏ trống. Sửa từng câu sẽ không chữa được lỗi này; phải sửa ma trận trước.</p>
+<p>Ma trận đã sửa, ghi cả số câu và số điểm mỗi ô (số điểm là <strong>tổng điểm của ô</strong>, không phải điểm mỗi câu):</p>
+<table>
+<thead>
+<tr>
+<th>Mục tiêu</th>
+<th>Biết</th>
+<th>Hiểu</th>
+<th>Vận dụng</th>
+<th style="text-align: right">Cộng câu</th>
+<th style="text-align: right">Cộng điểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MT1 Thu gọn, cộng, trừ, nhân đa thức</td>
+<td>3 câu · 1,5 đ</td>
+<td>1 câu · 1,0 đ</td>
+<td>–</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">2,5</td>
+</tr>
+<tr>
+<td>MT2 Hằng đẳng thức đáng nhớ</td>
+<td>2 câu · 1,0 đ</td>
+<td>1 câu · 1,0 đ</td>
+<td>1 câu · 1,0 đ</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">3,0</td>
+</tr>
+<tr>
+<td>MT3 Phân tích đa thức thành nhân tử</td>
+<td>1 câu · 0,5 đ</td>
+<td>2 câu · 2,0 đ</td>
+<td>–</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">2,5</td>
+</tr>
+<tr>
+<td>MT4 Vận dụng vào bài toán thực tế</td>
+<td>–</td>
+<td>–</td>
+<td>1 câu · 2,0 đ</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">2,0</td>
+</tr>
+<tr>
+<td><strong>Cộng</strong></td>
+<td>6 câu · 3,0 đ</td>
+<td>4 câu · 4,0 đ</td>
+<td>2 câu · 3,0 đ</td>
+<td style="text-align: right"><strong>12</strong></td>
+<td style="text-align: right"><strong>10,0</strong></td>
+</tr>
+<tr>
+<td>Tỷ lệ điểm</td>
+<td>30%</td>
+<td>40%</td>
+<td>30%</td>
+<td style="text-align: right"></td>
+<td style="text-align: right">100%</td>
+</tr>
+</tbody>
+</table>
+<p>Tỷ lệ 30/40/30 là lựa chọn ví dụ của tổ giả lập, không phải quy định.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí, truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: ma trận trên bảng tính + phiếu giấy</td>
+<td>TTCM giao khung, GV điền ma trận, đặc tả, câu hỏi; người thứ hai phản biện bằng phiếu</td>
+<td>Không tốn thêm; làm được ngoại tuyến</td>
+<td>Soạn câu hỏi mất thời gian hơn</td>
+<td><strong>Mặc định</strong> cho mọi đề chính thức</td>
+</tr>
+<tr>
+<td>Lab L10 (Exam Studio) của website</td>
+<td>Nhập mục tiêu, mức, số câu, điểm; lab báo lỗi tổng, tạo đặc tả và câu hỏi khung; đáp án chờ duyệt</td>
+<td>Chạy trên trình duyệt, không gửi dữ liệu đi</td>
+<td>Câu hỏi khung chỉ là gợi ý cấu trúc</td>
+<td>Luyện tập, kiểm tra nhanh ma trận</td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Gợi ý <strong>câu hỏi nháp</strong> cho một ô đặc tả (không dán cả đề)</td>
+<td>Miễn phí/trả phí tùy dịch vụ, kiểm tra trang chính thức</td>
+<td>Đáp án có thể sai, câu có thể ngoài phạm vi; lộ đề nếu dán đề hoàn chỉnh</td>
+<td>Khi cần nhiều phương án để GV chọn và sửa</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Đọc tệp ma trận giả, sinh bảng đặc tả, xuất Markdown/LaTeX</td>
+<td>Cần môi trường Agent được nhà trường cho phép</td>
+<td>Không để Agent tự gửi đề, tự in, tự đưa lên kho</td>
+<td>Tổ có nhiều đề lặp cấu trúc, có người kiểm</td>
+</tr>
+<tr>
+<td>Phần mềm ngân hàng câu hỏi có sẵn</td>
+<td>Rút câu theo ma trận từ kho đã duyệt</td>
+<td>Theo hợp đồng của trường</td>
+<td>Chất lượng phụ thuộc kho; phải rà câu cũ</td>
+<td>Khi trường đã có kho và phân quyền</td>
+</tr>
+</tbody>
+</table>
+<p>Phần quyết định chất lượng – ma trận, đặc tả, phản biện – <strong>không cần AI</strong>. AI chỉ rút ngắn bước viết câu nháp, và chỉ khi người soạn đã có đặc tả để kiểm từng câu.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p>Tên nút dưới đây theo Google Trang tính giao diện tiếng Việt; Excel làm tương tự. Chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng. Có thể tải sẵn mẫu <code>tpl-m07-ma-tran-dac-ta</code> và dữ liệu <code>ds-m07-ma-tran-de</code> để làm theo.</p>
+<p><strong>Bước 1. Ghi khung đề.</strong> Tạo trang tính “Khung”. Ô B1 ghi tổng số câu (12), B2 ghi tổng điểm (10), B3 ghi tên mức (Biết; Hiểu; Vận dụng).</p>
+<ul>
+<li>Dữ liệu nhập: lấy từ kế hoạch kiểm tra tổ đã thống nhất, không tự đặt.</li>
+<li>Kết quả nhìn thấy: ba ô khung, mọi kiểm tra phía sau đều so với ba ô này.</li>
+<li>Lỗi thường gặp: mỗi GV tự đặt khung khác nhau. Cách sửa: TTCM khóa trang “Khung” (menu <strong>Dữ liệu → Bảo vệ trang tính và dải ô</strong>).</li>
+</ul>
+<p><strong>Bước 2. Lập ma trận số câu và số điểm.</strong> Tạo trang “MaTran”. Hàng 1 là tiêu đề; A2:A5 là 4 mục tiêu; B–D là số câu theo 3 mức; F–H là <strong>tổng điểm của ô</strong> theo 3 mức. Thêm cột tổng:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>E2  =SUM(B2:D2)        tổng câu của mục tiêu</span></span>
+<span class="line"><span>I2  =SUM(F2:H2)        tổng điểm của mục tiêu</span></span>
+<span class="line"><span>B6  =SUM(B2:B5)        kéo sang C6:D6 và F6:I6</span></span>
+<span class="line"><span>E6  =SUM(E2:E5)</span></span></code></pre>
+<ul>
+<li>Kết quả: với ma trận đã sửa, E6 = 12 và I6 = 10.</li>
+<li>Lỗi thường gặp: ghi điểm mỗi câu thay vì tổng điểm của ô, dẫn tới I6 sai. Cách sửa: thống nhất “ô điểm = tổng điểm các câu trong ô”, ghi chú ngay dưới bảng.</li>
+</ul>
+<p><strong>Bước 3. Thêm cột kiểm tra tự động.</strong> Ở J2 rồi kéo xuống J5:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>=IF(E2=0;"CẢNH BÁO: mục tiêu không có câu";IF(AND(E2&gt;0;I2=0);"LỖI: có câu nhưng 0 điểm";""))</span></span></code></pre>
+<p>Ở trang “Khung”, thêm bốn ô kiểm tra toàn đề:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>B5  =IF(MaTran!E6&lt;&gt;B1;"LỖI tổng câu: "&amp;MaTran!E6&amp;"/"&amp;B1;"Đủ câu")</span></span>
+<span class="line"><span>B6  =IF(ABS(MaTran!I6-B2)&gt;0,001;"LỖI tổng điểm: "&amp;MaTran!I6;"Đủ điểm")</span></span>
+<span class="line"><span>B7  =IF(COUNTIF(MaTran!F2:H5;"&lt;0")&gt;0;"LỖI: có điểm âm";"Không có điểm âm")</span></span>
+<span class="line"><span>B8  =IF(SUMPRODUCT((MaTran!B2:D5&gt;0)*(MaTran!F2:H5=0))&gt;0;"LỖI: ô có câu nhưng 0 điểm";"Ô điểm hợp lệ")</span></span></code></pre>
+<ul>
+<li>Kết quả: nhập bản nháp AI (13 câu, 10,5 điểm, MT4 trống) thì B5, B6 báo lỗi và J5 báo “mục tiêu không có câu”.</li>
+<li>Dấu <code>;</code> dùng khi bảng tính đặt ngôn ngữ Việt Nam; nếu báo lỗi công thức, đổi <code>;</code> thành <code>,</code> và <code>0,001</code> thành <code>0.001</code>.</li>
+</ul>
+<p><strong>Bước 4. Tính tỷ lệ điểm theo mức.</strong> Ở F7 nhập <code>=F6/$I$6</code>, kéo sang H7, định dạng %. Ma trận đã sửa cho 30% – 40% – 30%. So với tỷ lệ tổ đã thống nhất; nếu lệch, sửa ma trận chứ không sửa câu.</p>
+<p><strong>Bước 5. Viết bản đặc tả.</strong> Tạo trang “DacTa”, mỗi dòng một câu: Câu | Mục tiêu | Mức | Yêu cầu cần đạt (GV chép từ chương trình) | Minh chứng mong đợi | Dạng câu | Điểm. Thêm cột kiểm tra cộng điểm theo ô:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>=SUMIFS(DacTa!G:G;DacTa!B:B;"MT2";DacTa!C:C;"Hiểu")     phải bằng MaTran!G3</span></span></code></pre>
+<p>Ví dụ ba dòng đặc tả:</p>
+<table>
+<thead>
+<tr>
+<th>Câu</th>
+<th>MT</th>
+<th>Mức</th>
+<th>Minh chứng mong đợi</th>
+<th style="text-align: right">Điểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>MT2</td>
+<td>Hiểu</td>
+<td>Viết 99² = (100 − 1)² và tính được 9801</td>
+<td style="text-align: right">1,0</td>
+</tr>
+<tr>
+<td>11</td>
+<td>MT3</td>
+<td>Hiểu</td>
+<td>Đặt nhân tử chung rồi dùng hiệu hai bình phương: x³ − 4x = x(x − 2)(x + 2)</td>
+<td style="text-align: right">1,0</td>
+</tr>
+<tr>
+<td>12</td>
+<td>MT4</td>
+<td>Vận dụng</td>
+<td>Viết (x + 2)² − x², rút gọn 4x + 4; với x = 10 tính được 44 m²</td>
+<td style="text-align: right">2,0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Lỗi thường gặp: cột “Yêu cầu cần đạt” ghi lại tên bài học. Cách sửa: viết bằng động từ đo được (“phân tích được…”, “tính được…”).</li>
+</ul>
+<p><strong>Bước 6. Viết câu hỏi, đáp án và hướng dẫn chấm.</strong> Mỗi câu viết từ một dòng đặc tả. Có thể dùng AI để gợi ý câu nháp cho <strong>một dòng đặc tả</strong> bằng prompt <code>p-m07</code> (chỉ dán mục tiêu và đặc tả, không dán đề hoàn chỉnh). Hướng dẫn chấm ghi điểm từng bước, ví dụ câu 12: viết đúng biểu thức (x + 2)² − x² được 0,75 đ; rút gọn đúng 4x + 4 được 0,75 đ; thay x = 10 tính đúng 44 m² được 0,5 đ.</p>
+<ul>
+<li>Lỗi thường gặp: đáp án AI ghi “(x − 3)² = x² − 9”. Đúng là x² − 6x + 9. Đây là lý do cần Bước 7.</li>
+</ul>
+<p><strong>Bước 7. Phản biện độc lập.</strong> TTCM gửi GV B <strong>đề không kèm đáp án</strong> qua thư mục tổ có phân quyền. GV B giải toàn bộ, ghi thời gian làm, rồi mới mở đáp án để so. Ghi phiếu phản biện (có trong mẫu tải về): câu nào sai đáp án, câu nào hai đáp án đúng, câu nào ngoài phạm vi, câu nào gắn sai mức, câu nào lời dẫn khó hiểu.</p>
+<ul>
+<li>Kết quả nhìn thấy: phiếu có danh sách lỗi theo số câu, GV A sửa và ghi phiên bản (v1 → v2).</li>
+<li>Lỗi thường gặp: phản biện chỉ ghi “đề ổn”. Cách sửa: phiếu bắt buộc ghi đáp án GV B tự giải cho từng câu.</li>
+</ul>
+<p><strong>Bước 8. Duyệt, bảo mật và lưu.</strong> TTCM duyệt nội dung (ghi tên, ngày); PHT phụ trách chuyên môn phê duyệt và quyết định người giữ đề, in sao. Đề chính thức lưu ở thư mục giới hạn quyền, không gửi qua nhóm chat, không dán lên công cụ AI công cộng. Sau kiểm tra, tổ phân tích câu hỏi (câu nào hầu hết học sinh sai, câu nào ai cũng đúng) và đưa câu đã duyệt vào ngân hàng.</p>
+<p><strong>SOP 8 bước (N = ngày kiểm tra):</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Việc</th>
+<th>Người làm (R)</th>
+<th>Chịu trách nhiệm (A)</th>
+<th>Hạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Gửi khung đề (tổng câu, tổng điểm, mức, tỷ lệ)</td>
+<td>TTCM</td>
+<td>TTCM</td>
+<td>N − 15</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Lập ma trận, cột kiểm tra không còn lỗi</td>
+<td>GV soạn</td>
+<td>TTCM</td>
+<td>N − 12</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Viết bản đặc tả từng câu</td>
+<td>GV soạn</td>
+<td>TTCM</td>
+<td>N − 11</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Viết câu hỏi, đáp án, hướng dẫn chấm (AI chỉ gợi ý nháp từng dòng đặc tả)</td>
+<td>GV soạn</td>
+<td>GV soạn</td>
+<td>N − 9</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Phản biện độc lập, ghi phiếu</td>
+<td>GV phản biện</td>
+<td>TTCM</td>
+<td>N − 7</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Sửa theo phiếu, ghi phiên bản, TTCM duyệt</td>
+<td>GV soạn, TTCM</td>
+<td>TTCM</td>
+<td>N − 5</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Phê duyệt, giao người giữ đề, in sao</td>
+<td>PHT</td>
+<td>HT</td>
+<td>N − 3</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Phân tích câu hỏi sau kiểm tra, cập nhật ngân hàng</td>
+<td>Tổ</td>
+<td>TTCM</td>
+<td>N + 7</td>
+</tr>
+</tbody>
+</table>
+<p>Tải SOP, mẫu ma trận, đặc tả và phiếu phản biện: tài nguyên <code>tpl-m07-ma-tran-dac-ta</code> (Markdown, in được A4).</p>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>Làm trong <strong>Lab L10 (Exam Studio)</strong> của website (chạy trên trình duyệt, không gửi dữ liệu đi) hoặc trên bảng tính.</p>
+<ol>
+<li>Mở tệp <code>ds-m07-ma-tran-de</code> (CSV). Tệp có hai bản: <code>nhap_AI</code> và <code>ban_sua</code>, mỗi dòng là một ô ma trận (mục tiêu, mức, số câu, tổng điểm của ô).</li>
+<li>Lọc bản <code>nhap_AI</code>, cộng cột số câu và cột điểm. Kết quả đúng: 13 câu, 10,5 điểm; MT4 không có dòng nào có số câu lớn hơn 0.</li>
+<li>Mở Lab L10, nhập 4 mục tiêu của bài, 3 mức Biết – Hiểu – Vận dụng, khung 12 câu – 10 điểm. Nhập số câu và điểm của bản <code>nhap_AI</code>. Đọc các lỗi lab báo.</li>
+<li>Sửa ô theo bản <code>ban_sua</code> cho đến khi lab hết lỗi. Bấm <strong>Tạo đặc tả và câu hỏi khung</strong>.</li>
+<li>Duyệt từng đáp án. Thử sửa một đáp án sau khi đã duyệt: trạng thái phải quay về “Chờ người duyệt”.</li>
+<li>Dùng prompt <code>p-m07</code> để xin gợi ý câu nháp cho <strong>một</strong> dòng đặc tả (ví dụ MT4 – Vận dụng). Biến cần điền: môn và lớp, mục tiêu, mức, minh chứng mong đợi, số điểm, phạm vi kiến thức đã dạy. Tự giải lại câu AI gợi ý trước khi dùng.</li>
+<li>Đổi vai với một đồng nghiệp: giải đề của nhau khi chưa xem đáp án, điền phiếu phản biện.</li>
+</ol>
+<p>Có thể nạp mẫu Toán 9 có sẵn trong Lab L10 để luyện thêm một bộ mục tiêu khác.</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra đúng (tóm tắt trình TTCM): “Đề Toán 8 giữa kỳ I, phiên bản v2: 12 câu, 10 điểm; 4/4 mục tiêu có câu; tỷ lệ điểm Biết 30%, Hiểu 40%, Vận dụng 30%. Phản biện GV B: 3 lỗi ở v1 (đáp án sai câu 5, câu 9 ngoài phạm vi, câu 3 gắn sai mức), đã sửa. Chờ PHT phê duyệt.”</p>
+<p>Checklist trước khi trình duyệt:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Tổng số câu và tổng điểm khớp khung tổ; ô kiểm tra không còn chữ LỖI.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mọi mục tiêu đều có ít nhất một câu.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mỗi câu có một dòng đặc tả với minh chứng mong đợi; tổng điểm theo ô khớp ma trận.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đáp án có hướng dẫn chấm từng bước cho câu tự luận.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Người phản biện đã tự giải khi chưa xem đáp án; phiếu phản biện có chữ ký hoặc tên.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có câu nào ngoài phạm vi kiến thức đã dạy theo kế hoạch tổ.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đề chính thức không nằm trong lịch sử chat của công cụ AI công cộng, không gửi qua nhóm tin nhắn.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Ghi số phiên bản và người duyệt.</li>
+</ul>
+<p>Ca kiểm thử (làm trên bảng tính của Bước 3 hoặc trong Lab L10):</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ma trận <code>ban_sua</code></td>
+<td>12 câu, 10 điểm, không lỗi; tỷ lệ 30% – 40% – 30%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ma trận <code>nhap_AI</code></td>
+<td>Báo “LỖI tổng câu: 13/12” và “LỖI tổng điểm: 10,5”; MT4 cảnh báo không có câu</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>ban_sua</code> nhưng ô MT2–Vận dụng: 1 câu, 0 điểm</td>
+<td>Báo “có câu nhưng 0 điểm”; tổng điểm 9 → lỗi tổng điểm</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>ban_sua</code> nhưng ô MT1–Biết điểm −0,5</td>
+<td>Báo “có điểm âm”</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Câu 5 đáp án “(x − 3)² = x² − 9”</td>
+<td>Phản biện ghi sai; đáp án đúng x² − 6x + 9</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Câu “Tính nhanh 99²”, đáp án 9801</td>
+<td>Đúng: (100 − 1)² = 10000 − 200 + 1 = 9801</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Câu 12 với x = 10</td>
+<td>(10 + 2)² − 10² = 144 − 100 = 44 m²; khớp 4·10 + 4 = 44</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Sửa đáp án đã duyệt trong Lab L10</td>
+<td>Trạng thái về “Chờ người duyệt”; nút xuất đề bị khóa</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai nhanh: nếu tỷ lệ điểm mức Biết vượt xa khung mà tổng điểm vẫn đúng 10, đề đang “dễ hóa” – thường do AI viết nhiều câu nhận biết. Nếu một mục tiêu có điểm 0, đề không đo mục tiêu đó dù tổng đúng.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Mầm non không tổ chức đề kiểm tra, không chấm điểm trẻ. Dùng cùng tư duy ma trận cho <strong>phiếu quan sát</strong>: hàng là mục tiêu của chủ đề theo Chương trình GDMN, cột là tình huống quan sát (chơi tự do, hoạt động học, sinh hoạt). Mỗi ô ghi số lần quan sát dự kiến. Kiểm tra mục tiêu nào chưa có lần quan sát nào. Không đưa ảnh, tên trẻ lên công cụ AI; AI chỉ gợi ý tình huống quan sát cho giáo viên.</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>Bài kiểm tra định kỳ của các môn có bài kiểm tra theo quy định đánh giá tiểu học (TT 27/2020, đã được sửa đổi bởi TT 89/2026). Mức độ câu hỏi theo văn bản hiện hành của cấp tiểu học; tổ đối chiếu văn bản, không chép mức của THCS. Lời dẫn câu hỏi ngắn, có hình minh họa tự vẽ; phản biện thêm tiêu chí “học sinh lớp này đọc hiểu được lời dẫn không”.</p>
+<h3 id="thcs">THCS</h3>
+<p>Áp dụng như ví dụ Toán 8 trong bài. Với bài kiểm tra cuối kỳ của <strong>một số môn lớp 9 do Sở ra đề chung</strong> (TT 89/2026, Điều 20 khoản 5), trường không tự ra đề thay; nhà trường tổ chức coi, chấm và chịu trách nhiệm theo Điều 21. Ma trận của tổ dùng cho các bài do trường ra và cho đề ôn tập.</p>
+<h3 id="thpt">THPT</h3>
+<p>Tương tự THCS; lớp 12 có môn Sở ra đề chung cuối kỳ (Điều 20 khoản 5). Khi kiểm tra <strong>trên máy tính</strong>, chuẩn bị phương án dự phòng (máy dự phòng, đề giấy cùng ma trận) và quy trình kiểm tra lại trong 07 ngày làm việc theo Điều 15 TT 89/2026; đọc nguyên văn điều này để biết trường hợp áp dụng. Phòng kiểm tra kiểm soát thiết bị có kết nối AI.</p>
+<p>Điều kiện khó khăn: không có máy tính trong buổi họp tổ thì in ma trận trống (trong mẫu tải về), cộng bằng tay theo hàng và cột, ghi tổng vào ô viền đậm; phản biện bằng bút khác màu. Không có mạng thì bỏ qua bước AI; quy trình vẫn đủ.</p>
+<p><strong>Cảnh báo pháp lý:</strong> Quy định đánh giá học sinh THCS, THPT (TT 22/2021) và tiểu học (TT 27/2020) <strong>đã được sửa đổi bởi TT 89/2026</strong>; bài này không nêu ngưỡng điểm hay số bài kiểm tra cụ thể, tổ đọc văn bản hiện hành. TT 89/2026 có nội dung: kiểm tra trên máy tính có phương án dự phòng và kiểm tra lại trong 07 ngày làm việc (Điều 15); Sở ra đề chung cuối kỳ một số môn lớp 9, 12 (Điều 20 khoản 5); nhà trường coi, chấm và chịu trách nhiệm (Điều 21). Chỉ thị 37/CT-TTg yêu cầu tăng cường phòng, chống gian lận thi cử, kiểm tra, đánh giá, trong đó có gian lận bằng AI và thiết bị công nghệ cao: không dán đề hoàn chỉnh lên AI công cộng trước giờ kiểm tra, kiểm soát thiết bị trong phòng. AI không chấm điểm chính thức. Các trích dẫn trên chưa qua người duyệt pháp lý của khóa.</p>
+<p><strong>Chỉ số hiệu quả</strong> (đo theo tổ, không xếp hạng cá nhân; baseline lấy từ đề học kỳ trước):</p>
+<table>
+<thead>
+<tr>
+<th>Chỉ số</th>
+<th>Cách tính</th>
+<th>Baseline (giả lập)</th>
+<th>Mục tiêu ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đề khớp khung</td>
+<td>Số đề khớp tổng câu, tổng điểm, đủ mục tiêu / số đề của tổ</td>
+<td>3/6</td>
+<td>6/6</td>
+</tr>
+<tr>
+<td>Lỗi đáp án phát hiện trước khi in</td>
+<td>Số lỗi do phản biện tìm ra / tổng lỗi đáp án cả kỳ</td>
+<td>1/4</td>
+<td>Phần lớn lỗi được tìm trước khi in</td>
+</tr>
+<tr>
+<td>Đáp án phải sửa sau khi trả bài</td>
+<td>Số lần</td>
+<td>3</td>
+<td>Giảm so với baseline</td>
+</tr>
+<tr>
+<td>Thời gian soạn một đề</td>
+<td>Phút, tự ghi</td>
+<td>240</td>
+<td>Không tăng khi thêm bước phản biện</td>
+</tr>
+</tbody>
+</table>
+<p>Không hứa trước kết quả; ghi số thật sau mỗi kỳ.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho TTCM hướng dẫn tổ (người được hướng dẫn tự thao tác, người hướng dẫn hỏi chứ không làm thay):</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Mục tiêu: chiếu bảng so sánh bản nháp AI và khung tổ</td>
+<td>“Đề này sai ở câu nào hay sai ở đâu?”</td>
+</tr>
+<tr>
+<td>5–13</td>
+<td>Bản chất: ma trận, đặc tả, đáp án, phản biện là 4 sản phẩm khác nhau</td>
+<td>“Đặc tả trả lời câu hỏi gì mà ma trận không trả lời?”</td>
+</tr>
+<tr>
+<td>13–23</td>
+<td>Demo: nhập bản nháp vào bảng tính hoặc Lab L10, xem lỗi tự báo</td>
+<td>“Ô nào báo lỗi? Vì sao?”</td>
+</tr>
+<tr>
+<td>23–38</td>
+<td>Thực hành theo cặp: GV sửa ma trận đến hết lỗi, viết 3 dòng đặc tả; đổi đề với cặp bên cạnh để phản biện</td>
+<td>“Bạn tự giải câu 12 được bao nhiêu? Đáp án ghi bao nhiêu?”</td>
+</tr>
+<tr>
+<td>38–45</td>
+<td>Phản hồi: thống nhất hạn SOP, người giữ đề</td>
+<td>“Khi nào không dùng AI? Ai duyệt đề cuối cùng?”</td>
+</tr>
+</tbody>
+</table>
+<p>Hoạt động đồng đẳng: hai GV cùng môn đổi vai soạn – phản biện cho hai đề liên tiếp, để ai cũng trải qua cả hai vai. Hỗ trợ 1:1 cho GV chưa quen công thức: dùng mẫu in, cộng bằng tay, sau đó cùng gõ công thức <code>=SUM</code> cho một hàng và để GV tự kéo các hàng còn lại.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 4 tiêu chí (0 = chưa thấy, 1 = đang hình thành, 2 = đạt, 3 = tốt) và trả lời 4 câu hỏi có phản hồi bên dưới. Minh chứng nộp vào <strong>P6</strong>: ảnh ma trận không còn lỗi (dữ liệu giả lập), 3 dòng đặc tả, một phiếu phản biện đã điền, SOP có tên người phụ trách và hạn theo lịch kiểm tra của tổ.</p>
+<p>Hành động tiếp theo: áp dụng SOP cho bài kiểm tra kế tiếp của tổ, ghi số lỗi phát hiện ở bước phản biện so với kỳ trước, và đưa 5 câu hỏi đã duyệt đầu tiên vào ngân hàng câu hỏi của tổ.</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m07-ma-tran-de--mn/" data-level="MN"><span class="badge">Mầm non</span><strong style="display:block;margin:.35rem 0">Ma trận phiếu quan sát trẻ + Đặc tả hành vi + Phiếu phản biện + SOP 8 bước (P6)</strong><span class="hint">Trường Mầm non Hoa Sen, xã Bình Minh (hư cấu), 12 nhóm lớp, 310 trẻ, 28 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m07-ma-tran-de--th/" data-level="TH"><span class="badge">Tiểu học</span><strong style="display:block;margin:.35rem 0">Ma trận đề + Bản đặc tả + Hướng dẫn chấm + Phiếu phản biện + SOP 8 bước (P6)</strong><span class="hint">Trường Tiểu học Bình An, xã Tân Lập (hư cấu), 18 lớp, 610 học sinh, 32 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m07-ma-tran-de--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Ma trận đề + Bản đặc tả + Hướng dẫn chấm + Phiếu phản biện + SOP 8 bước (P6)</strong><span class="hint">Trường THCS Minh Họa, xã Hòa Bình (hư cấu), 24 lớp, 960 học sinh, 52 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m07-ma-tran-de--thpt/" data-level="THPT"><span class="badge">THPT</span><strong style="display:block;margin:.35rem 0">Ma trận đề + Đặc tả + Phản biện + Phương án dự phòng kiểm tra máy tính (P6)</strong><span class="hint">Trường THPT Hồng Lĩnh, phường Trung Tâm (hư cấu), 36 lớp, 1.440 học sinh, 84 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. Bản nháp đề có 13 câu, tổng 10,5 điểm, khung tổ là 12 câu, 10 điểm. Việc đầu tiên cần làm là gì?</legend><label class="opt"><input type="radio" name="q-pb-m07-ma-tran-de-0" value="0"> <span>Chia lại điểm cho đủ 10 rồi in đề</span></label><label class="opt"><input type="radio" name="q-pb-m07-ma-tran-de-0" value="1"> <span>Quay lại ma trận, sửa phân bố câu và điểm theo khung trước khi sửa từng câu</span></label><label class="opt"><input type="radio" name="q-pb-m07-ma-tran-de-0" value="2"> <span>Bỏ câu cuối cùng cho đủ 12 câu</span></label><div class="feedback" aria-live="polite" hidden></div><template>Lỗi nằm ở phân bố, không ở một câu riêng lẻ. Sửa ma trận trước, rồi đặc tả, rồi mới chọn hoặc viết lại câu hỏi.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Đề kiểm tra nên dùng mấy mức độ câu hỏi?</legend><label class="opt"><input type="radio" name="q-pb-m07-ma-tran-de-1" value="0"> <span>Luôn đúng 4 mức cho mọi môn</span></label><label class="opt"><input type="radio" name="q-pb-m07-ma-tran-de-1" value="1"> <span>Theo quy định và hướng dẫn hiện hành áp dụng cho môn, cấp học; tổ thống nhất tên và số mức</span></label><label class="opt"><input type="radio" name="q-pb-m07-ma-tran-de-1" value="2"> <span>Bao nhiêu mức cũng được, miễn đủ 10 điểm</span></label><div class="feedback" aria-live="polite" hidden></div><template>Không áp cứng 4 mức cho tất cả môn. Tổ đối chiếu văn bản hiện hành và hướng dẫn chuyên môn rồi ghi rõ trong ma trận.</template></fieldset><fieldset data-answer="2"><legend>Câu 3. Ai nên phản biện đáp án của GV A?</legend><label class="opt"><input type="radio" name="q-pb-m07-ma-tran-de-2" value="0"> <span>Công cụ AI đã soạn đề</span></label><label class="opt"><input type="radio" name="q-pb-m07-ma-tran-de-2" value="1"> <span>GV A tự đọc lại</span></label><label class="opt"><input type="radio" name="q-pb-m07-ma-tran-de-2" value="2"> <span>GV B cùng tổ giải độc lập khi chưa xem đáp án, sau đó mới so sánh</span></label><div class="feedback" aria-live="polite" hidden></div><template>Người thứ hai giải độc lập mới phát hiện được đáp án sai và câu hai đáp án. AI có thể mắc cùng lỗi với bản nháp nó đã viết.</template></fieldset><fieldset data-answer="1"><legend>Câu 4. Cuối học kỳ, Sở ra đề chung cho một số môn lớp 9. Trường làm gì với ma trận của tổ?</legend><label class="opt"><input type="radio" name="q-pb-m07-ma-tran-de-3" value="0"> <span>Vẫn tự ra đề riêng thay cho đề của Sở</span></label><label class="opt"><input type="radio" name="q-pb-m07-ma-tran-de-3" value="1"> <span>Không tự ra đề thay cho các môn đó; nhà trường vẫn tổ chức coi, chấm và chịu trách nhiệm theo quy định</span></label><label class="opt"><input type="radio" name="q-pb-m07-ma-tran-de-3" value="2"> <span>Gửi ma trận của tổ để Sở dùng</span></label><div class="feedback" aria-live="polite" hidden></div><template>TT 89/2026 có nội dung Sở ra đề chung cuối kỳ một số môn lớp 9, 12 và nhà trường coi, chấm, chịu trách nhiệm. Ma trận tổ dùng cho các bài kiểm tra do trường ra.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Ma trận khớp khung</th><td><label class="opt"><input type="radio" name="r-pb-m07-ma-tran-de-0" value="0" data-ri="0"> <span>Chưa có ma trận hoặc ma trận không có tổng</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m07-ma-tran-de-0" value="1" data-ri="0"> <span>Có ma trận nhưng tổng câu hoặc tổng điểm lệch khung</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m07-ma-tran-de-0" value="2" data-ri="0"> <span>Tổng câu, tổng điểm khớp; mọi mục tiêu đều có câu</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m07-ma-tran-de-0" value="3" data-ri="0"> <span>Như mức 2, có cột kiểm tra tự động và giải thích được tỷ lệ điểm theo mức</span></label></td></tr><tr><th scope="row">Bản đặc tả</th><td><label class="opt"><input type="radio" name="r-pb-m07-ma-tran-de-1" value="0" data-ri="1"> <span>Không có đặc tả</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m07-ma-tran-de-1" value="1" data-ri="1"> <span>Có đặc tả chung chung, không chỉ ra câu nào đo yêu cầu nào</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m07-ma-tran-de-1" value="2" data-ri="1"> <span>Mỗi câu gắn một yêu cầu cần đạt, một mức, số điểm khớp ma trận</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m07-ma-tran-de-1" value="3" data-ri="1"> <span>Như mức 2, có mô tả minh chứng mong đợi và lỗi thường gặp của học sinh</span></label></td></tr><tr><th scope="row">Đáp án và phản biện</th><td><label class="opt"><input type="radio" name="r-pb-m07-ma-tran-de-2" value="0" data-ri="2"> <span>Đáp án chưa ai kiểm</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m07-ma-tran-de-2" value="1" data-ri="2"> <span>Người soạn tự kiểm lại đáp án của mình</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m07-ma-tran-de-2" value="2" data-ri="2"> <span>Người thứ hai giải độc lập, ghi phiếu phản biện, người soạn sửa</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m07-ma-tran-de-2" value="3" data-ri="2"> <span>Như mức 2, có phân tích câu hỏi sau kiểm tra và cập nhật ngân hàng câu hỏi</span></label></td></tr><tr><th scope="row">Bảo mật và quy trình</th><td><label class="opt"><input type="radio" name="r-pb-m07-ma-tran-de-3" value="0" data-ri="3"> <span>Dán đề hoàn chỉnh lên công cụ AI công cộng hoặc gửi qua nhóm chat</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m07-ma-tran-de-3" value="1" data-ri="3"> <span>Có hạn nộp nhưng không rõ ai duyệt, ai giữ đề</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m07-ma-tran-de-3" value="2" data-ri="3"> <span>SOP 8 bước có R/A, hạn, người giữ đề</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m07-ma-tran-de-3" value="3" data-ri="3"> <span>Như mức 2, có phương án dự phòng khi kiểm tra trên máy tính và nhật ký phiên bản đề</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-pb-m07-ma-tran-de">Ghi chú riêng cho bài này</label><textarea id="notes-pb-m07-ma-tran-de" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt22-2021"><strong>22/2021/TT-BGDĐT</strong></a> – Quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông · <em>Quy định đánh giá học sinh THCS, THPT – đã được sửa đổi bởi TT 89/2026</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 89/2026/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt89-2026"><strong>89/2026/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số điều của Quy định đánh giá học sinh tiểu học (TT 27/2020) và Quy định đánh giá học sinh THCS, THPT (TT 22/2021) · <em>Điều 15 – kiểm tra trên máy tính, phương án dự phòng, kiểm tra lại trong 07 ngày làm việc</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt89-2026"><strong>89/2026/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số điều của Quy định đánh giá học sinh tiểu học (TT 27/2020) và Quy định đánh giá học sinh THCS, THPT (TT 22/2021) · <em>Điều 20 khoản 5 – Sở ra đề chung cuối kỳ một số môn lớp 9, 12</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt89-2026"><strong>89/2026/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số điều của Quy định đánh giá học sinh tiểu học (TT 27/2020) và Quy định đánh giá học sinh THCS, THPT (TT 22/2021) · <em>Điều 21 – nhà trường coi, chấm, chịu trách nhiệm</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#ct37-2026"><strong>37/CT-TTg</strong></a> – Về tăng cường phòng, chống gian lận thi cử, kiểm tra, đánh giá trong giáo dục và đào tạo · <em>Phòng, chống gian lận bằng AI, thiết bị công nghệ cao</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt27-2020"><strong>27/2020/TT-BGDĐT</strong></a> – Ban hành Quy định đánh giá học sinh tiểu học · <em>Quy định đánh giá học sinh tiểu học – đã được sửa đổi bởi TT 89/2026</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 89/2026/TT-BGDĐT (văn bản sửa đổi).</div></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Học sinh lớp 3 hay lẫn chu vi với diện tích và đếm ô ở viền để tính chu vi. Kit này dùng que tính, giấy lưới ô 1 cm và bài toán &quot;16 que làm viền thảm&quot; để học sinh tự phát hiện hình cùng chu vi có thể khác diện tích."><title>Chu vi và diện tích trên lưới ô vuông – cùng chu vi, khác diện tích · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><span aria-current="page">Chu vi và diện tích trên lưới ô vuông – cùng chu vi, khác diện tích</span></li></ol></nav><article class="lesson" data-lesson-id="kit-k07-nang-cao"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Tiểu học</span><span class="badge muted">Nâng cao</span><span class="badge muted">35 phút</span><span class="badge muted">K07</span></p><h1>Chu vi và diện tích trên lưới ô vuông – cùng chu vi, khác diện tích</h1><p class="lead">Học sinh lớp 3 hay lẫn chu vi với diện tích và đếm ô ở viền để tính chu vi. Kit này dùng que tính, giấy lưới ô 1 cm và bài toán &quot;16 que làm viền thảm&quot; để học sinh tự phát hiện hình cùng chu vi có thể khác diện tích.</p><dl class="kv"><dt>Dành cho</dt><dd>Giáo viên, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b6/">Buổi 6: AI sư phạm, khảo thí, dashboard và AI Skills</a></dd><dt>Cần có trước</dt><dd>Học sinh đã biết đo độ dài bằng xăng-ti-mét và đã làm quen hình chữ nhật, hình vuông; GV in được giấy lưới ô vuông cạnh 1 cm (kiểm tra tỉ lệ in 100%)</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Học sinh tính đúng chu vi bằng đếm cạnh ô và diện tích bằng đếm ô của ít nhất 3 hình chữ nhật trên lưới, ghi đúng đơn vị cm và cm²</li><li>Học sinh tìm được ít nhất 3 hình chữ nhật có chu vi 16 cm và chỉ ra hình có diện tích lớn nhất</li><li>Học sinh giải thích bằng hình vì sao cắt một góc hình chữ nhật có thể giảm diện tích mà không đổi chu vi</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-k07-nc">p-k07-nc</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Lớp 3B của <strong>Trường Minh Họa</strong> (trường giả lập) làm “góc đọc sách”. Cô GV B giao: lát nền bằng các miếng thảm xốp hình vuông, rồi viền quanh thảm bằng ruy băng. Khi hỏi “Cần bao nhiêu miếng thảm, bao nhiêu ruy băng?”, câu trả lời của 28 học sinh (<code>HS_DEMO_01</code>–<code>HS_DEMO_28</code>, dữ liệu giả lập) cho thấy ba kiểu nhầm:</p>
+<table>
+<thead>
+<tr>
+<th>Kiểu trả lời với thảm 4 × 4 miếng</th>
+<th style="text-align: right">Số học sinh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thảm 16 miếng, ruy băng dài 16 cạnh miếng (đúng)</td>
+<td style="text-align: right">9</td>
+</tr>
+<tr>
+<td>Ruy băng “12 cạnh” vì đếm 12 miếng sát viền</td>
+<td style="text-align: right">11</td>
+</tr>
+<tr>
+<td>Dùng một con số cho cả hai câu, không phân biệt</td>
+<td style="text-align: right">6</td>
+</tr>
+<tr>
+<td>Chưa làm</td>
+<td style="text-align: right">2</td>
+</tr>
+</tbody>
+</table>
+<p>Một nhóm khác khẳng định: “Thảm 7 × 1 và thảm 4 × 4 cùng cần 16 cạnh ruy băng nên cần số miếng thảm như nhau”. Nếu GV chỉ cho thuộc công thức “(dài + rộng) × 2” và “dài × rộng”, học sinh làm được bài tập mẫu nhưng vẫn không biết bài hỏi đại lượng nào. Sang lớp trên, các em dễ ghi chu vi bằng cm² hay cộng chiều dài với chiều rộng rồi quên nhân 2.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Chu vi</strong> là độ dài đường bao quanh hình: đi một vòng sát mép, đếm bao nhiêu xăng-ti-mét. <strong>Diện tích</strong> là phần mặt phẳng bên trong hình: lấp kín bằng các ô vuông cạnh 1 cm, đếm bao nhiêu ô, mỗi ô là 1 cm².</p>
+<p>Ẩn dụ: hàng rào và mảnh vườn. Hàng rào là chu vi, đo bằng mét dây thép. Đất trồng rau bên trong là diện tích, đo bằng số luống vuông. Cùng một cuộn dây rào có thể quây mảnh vườn dài hẹp hay vuông vức, nhưng số luống trồng được khác nhau.</p>
+<p>Ví dụ đúng: hình chữ nhật 5 ô × 3 ô trên lưới 1 cm. Đếm cạnh quanh viền: 5 + 3 + 5 + 3 = 16 cm. Đếm ô bên trong: 3 hàng, mỗi hàng 5 ô, được 15 cm².</p>
+<p>Phản ví dụ: đếm các ô chạm viền của hình vuông 4 × 4 được 12 ô rồi gọi là chu vi 12 cm. Sai vì chu vi đo cạnh chứ không đếm ô; ô ở góc có 2 cạnh nằm trên viền. Một phản ví dụ nữa: “cùng chu vi thì cùng diện tích”. Hình 7 × 1 và 4 × 4 cùng chu vi 16 cm nhưng diện tích là 7 cm² và 16 cm².</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Đo cái gì</th>
+<th>Đơn vị</th>
+<th>Cách đếm trên lưới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chu vi</td>
+<td>Độ dài đường bao</td>
+<td>cm</td>
+<td>Đếm cạnh ô nằm trên viền</td>
+</tr>
+<tr>
+<td>Diện tích</td>
+<td>Phần bên trong</td>
+<td>cm²</td>
+<td>Đếm ô nằm trong hình</td>
+</tr>
+<tr>
+<td>Cạnh ô</td>
+<td>Một đoạn dài 1 cm</td>
+<td>cm</td>
+<td>Một que tính trong mô hình</td>
+</tr>
+<tr>
+<td>Ô vuông</td>
+<td>Một mảnh 1 cm × 1 cm</td>
+<td>cm²</td>
+<td>Một miếng thảm trong mô hình</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Yêu cầu cần đạt</strong> bài hướng tới (nhóm biên soạn diễn đạt): tính được chu vi hình chữ nhật, hình vuông; làm quen diện tích và đơn vị xăng-ti-mét vuông; tính được diện tích hình chữ nhật, hình vuông. GV đối chiếu nguyên văn trong Chương trình môn Toán lớp 3 (Chương trình GDPT 2018, TT 32/2018/TT-BGDĐT, sửa đổi bởi TT 17/2025/TT-BGDĐT) và sách giáo khoa đang dùng. Bài không tự đặt mã yêu cầu cần đạt. Phần “cắt góc giữ chu vi” là mở rộng cho học sinh khá, không bắt buộc với cả lớp.</p>
+<p>Khung 4C:</p>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Trong tiết</th>
+<th>GV nghe học sinh nói gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context</td>
+<td>Góc đọc sách: miếng thảm vuông và ruy băng viền</td>
+<td>“Thảm cần … miếng, ruy băng dài … cạnh”</td>
+</tr>
+<tr>
+<td>Challenge</td>
+<td>Có đúng 16 que tính làm viền. Xếp khung chữ nhật nào chứa được nhiều miếng thảm nhất?</td>
+<td>Dự đoán trước khi xếp</td>
+</tr>
+<tr>
+<td>Concept</td>
+<td>Que tính = cạnh = chu vi; ô bên trong = diện tích; ghi bảng kết quả 4 hình</td>
+<td>“Cùng 16 que mà số ô khác nhau”</td>
+</tr>
+<tr>
+<td>Conclusion</td>
+<td>Học sinh chọn hình 4 × 4, giải thích bằng lưới; phân biệt cm và cm²</td>
+<td>Phiếu ra cửa có hình</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dành-cho-cbql-không-chuyên-môn-môn-này">Dành cho CBQL không chuyên môn môn này</h3>
+<p>Bản chất: một đại lượng đo “đường đi quanh”, một đại lượng đo “chỗ bên trong”. Học sinh hiểu khi tự xếp que và đếm ô, không phải khi đọc thuộc công thức. Dấu hiệu GV làm đúng: học sinh có que tính hoặc lưới trên tay; bảng lớp có cột riêng cho chu vi (cm) và diện tích (cm²); GV hỏi “bài hỏi hàng rào hay mảnh vườn?”. Dấu hiệu chưa đúng: GV ghi công thức ngay phút đầu; lưới in sai tỉ lệ nhưng vẫn gọi là cm; chấm đúng sai theo đáp số mà không xem cách đếm.</p>
+<p>Ba câu hỏi trao đổi với GV:</p>
+<ol>
+<li>“Em nào lúc đầu đếm ô viền, và em ấy đổi cách đếm khi nào?”</li>
+<li>“Thầy cô kiểm tra lưới in đúng 1 cm bằng cách nào?”</li>
+<li>“Học sinh khá được giao thử thách gì để không ngồi chờ?”</li>
+</ol>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát Hình 1: bốn khung cùng dùng 16 cạnh ô. Đếm số ô bên trong từng khung. Khung nào “dài hẹp”, khung nào “vuông”, số ô thay đổi thế nào?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 240" role="img" aria-labelledby="k07nc-fig1-t k07nc-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="k07nc-fig1-t">Bốn hình chữ nhật cùng chu vi 16 cm trên lưới ô vuông</title>
+  <desc id="k07nc-fig1-d">Lưới ô vuông, mỗi ô 1 cm. Hình A 7 ô nhân 1 ô: chu vi 16 cm, diện tích 7 cm vuông. Hình B 6 nhân 2: chu vi 16 cm, diện tích 12 cm vuông. Hình C 5 nhân 3: chu vi 16 cm, diện tích 15 cm vuông. Hình D là hình vuông 4 nhân 4: chu vi 16 cm, diện tích 16 cm vuông, lớn nhất.</desc>
+  <defs><pattern id="k07nc-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#b8c4d6" stroke-width="1"/></pattern></defs>
+  <style>.k07nc-f{fill:#cfe3f5;fill-opacity:.7;stroke:#10233f;stroke-width:3}.k07nc-t{font:600 14px system-ui,sans-serif;fill:#10233f}.k07nc-s{font:13px system-ui,sans-serif;fill:#334}</style>
+  <rect x="0" y="20" width="720" height="120" fill="url(#k07nc-g)"/>
+  <rect x="20" y="40" width="140" height="20" class="k07nc-f"/>
+  <rect x="200" y="40" width="120" height="40" class="k07nc-f"/>
+  <rect x="360" y="40" width="100" height="60" class="k07nc-f"/>
+  <rect x="520" y="40" width="80" height="80" class="k07nc-f"/>
+  <text x="20" y="162" class="k07nc-t">A: 7 × 1</text><text x="20" y="180" class="k07nc-s">Chu vi 16 cm</text><text x="20" y="198" class="k07nc-s">Diện tích 7 cm²</text>
+  <text x="200" y="162" class="k07nc-t">B: 6 × 2</text><text x="200" y="180" class="k07nc-s">Chu vi 16 cm</text><text x="200" y="198" class="k07nc-s">Diện tích 12 cm²</text>
+  <text x="360" y="162" class="k07nc-t">C: 5 × 3</text><text x="360" y="180" class="k07nc-s">Chu vi 16 cm</text><text x="360" y="198" class="k07nc-s">Diện tích 15 cm²</text>
+  <text x="520" y="162" class="k07nc-t">D: 4 × 4 (lớn nhất)</text><text x="520" y="180" class="k07nc-s">Chu vi 16 cm</text><text x="520" y="198" class="k07nc-s">Diện tích 16 cm²</text>
+  <text x="20" y="228" class="k07nc-s">1 ô = 1 cm × 1 cm khi in đúng tỉ lệ 100%. Cùng 16 cạnh ô, hình càng gần vuông thì chứa càng nhiều ô.</text>
+</svg>
+<figcaption>Hình 1. Cùng chu vi 16 cm, diện tích 7, 12, 15, 16 cm² (minh họa nguyên bản, số liệu đã đếm lại).</figcaption>
+</figure>
+<p>Quan sát Hình 2 dành cho nhóm khá: so khung trái và khung giữa. Phần nào của đường bao bị mất, phần nào mọc thêm? Ở khung phải, đếm ô viền rồi đếm cạnh viền, hai số khác nhau ở đâu?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 230" role="img" aria-labelledby="k07nc-fig2-t k07nc-fig2-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="k07nc-fig2-t">Cắt góc giữ nguyên chu vi và lỗi đếm ô viền</title>
+  <desc id="k07nc-fig2-d">Trái: hình chữ nhật 4 nhân 3 ô, chu vi 14 cm, diện tích 12 cm vuông. Giữa: cùng hình đó cắt bỏ góc trên bên phải 2 nhân 1 ô, được hình chữ L, chu vi vẫn 14 cm, diện tích 10 cm vuông. Phải: hình vuông 4 nhân 4, 12 ô sát viền được chấm bi; 12 ô viền khác với chu vi 16 cm vì mỗi ô góc có hai cạnh trên viền.</desc>
+  <defs><pattern id="k07nc-g2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#b8c4d6" stroke-width="1"/></pattern><pattern id="k07nc-dot" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fde9c8"/><circle cx="4" cy="4" r="1.6" fill="#7a4b00"/></pattern></defs>
+  <style>.k07nc-f{fill:#cfe3f5;fill-opacity:.7;stroke:#10233f;stroke-width:3}.k07nc-t{font:600 14px system-ui,sans-serif;fill:#10233f}.k07nc-s{font:13px system-ui,sans-serif;fill:#334}</style>
+  <rect x="0" y="20" width="720" height="120" fill="url(#k07nc-g2)"/>
+  <rect x="40" y="40" width="80" height="60" class="k07nc-f"/>
+  <polygon points="240,40 280,40 280,60 320,60 320,100 240,100" class="k07nc-f"/>
+  <rect x="280" y="40" width="40" height="20" fill="none" stroke="#a33" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="480" y="40" width="80" height="80" class="k07nc-f"/>
+  <rect x="480" y="40" width="80" height="20" fill="url(#k07nc-dot)"/><rect x="480" y="100" width="80" height="20" fill="url(#k07nc-dot)"/><rect x="480" y="60" width="20" height="40" fill="url(#k07nc-dot)"/><rect x="540" y="60" width="20" height="40" fill="url(#k07nc-dot)"/>
+  <rect x="480" y="40" width="80" height="80" fill="none" stroke="#10233f" stroke-width="3"/>
+  <text x="40" y="162" class="k07nc-t">4 × 3</text><text x="40" y="180" class="k07nc-s">Chu vi 14 cm · Diện tích 12 cm²</text>
+  <text x="240" y="162" class="k07nc-t">Chữ L (cắt góc 2 × 1, nét đứt)</text><text x="240" y="180" class="k07nc-s">Chu vi 14 cm · Diện tích 10 cm²</text>
+  <text x="480" y="162" class="k07nc-t">4 × 4: 12 ô viền chấm bi</text><text x="480" y="180" class="k07nc-s">Chu vi 16 cm, không phải 12</text>
+  <text x="40" y="215" class="k07nc-s">Ô góc có 2 cạnh nằm trên viền: 4 ô góc × 2 + 8 ô cạnh × 1 = 16 cạnh.</text>
+</svg>
+<figcaption>Hình 2. Cắt góc giữ chu vi; đếm ô viền khác đếm cạnh viền (minh họa nguyên bản).</figcaption>
+</figure>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí, truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: que tính, giấy lưới, ô bìa</td>
+<td>Xếp 16 que thành khung, lấp ô bìa 1 cm</td>
+<td>Rẻ, có sẵn ở lớp</td>
+<td>Que tính dài khác 1 cm nên chỉ gọi “cạnh ô” khi xếp que</td>
+<td><strong>Mặc định</strong></td>
+</tr>
+<tr>
+<td>AI chat (cho GV)</td>
+<td>Prompt <code>p-k07-nc</code> gợi ý bài toán cùng chu vi/cùng diện tích, bảng lỗi</td>
+<td>Tùy dịch vụ, kiểm tra trang chính thức</td>
+<td>AI dễ tính nhầm chu vi hình chữ L; phải đếm lại trên lưới</td>
+<td>Cần thêm bài phân hóa</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Sinh nhiều phiếu lưới khác số đo</td>
+<td>Môi trường Agent được phép</td>
+<td>Phải kiểm tỉ lệ in và từng đáp án</td>
+<td>Tổ làm ngân hàng phiếu cho cả khối</td>
+</tr>
+<tr>
+<td>Nền tảng có sẵn</td>
+<td>Phần mềm hình học trên máy tính của trường (nếu có)</td>
+<td>Tùy trường</td>
+<td>Học sinh lớp 3 thao tác chậm; không thay được que thật</td>
+<td>Trình chiếu kết quả nhóm</td>
+</tr>
+</tbody>
+</table>
+<p>Lab L13 của khóa không có phần lưới hình học, nên kit này dùng đồ dùng thật. AI không dùng với học sinh.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Bước 1. In và kiểm tra lưới.</strong> In giấy kẻ ô vuông cạnh 1 cm, chọn tỉ lệ 100% (không “vừa trang”). Đặt thước lên 10 ô: phải đúng 10 cm.</p>
+<ul>
+<li>Lỗi thường gặp: máy in thu nhỏ còn 0,9 cm/ô. Khi đó gọi là “ô” và “cạnh ô”, không gọi cm.</li>
+<li>Nếu dùng vở ô li, ô thường không đúng 1 cm; chỉ dùng để luyện đếm, không dùng để đo.</li>
+</ul>
+<p><strong>Bước 2. Chuẩn bị bộ đồ dùng mỗi nhóm 3–4 học sinh.</strong> 16 que tính, 16 ô vuông bìa (hoặc giấy màu cắt vuông bằng ô lưới), 1 tờ lưới, bút chì hai màu. Bảng ghi kết quả dán bảng lớp với hai cột tách riêng: “Chu vi (cm)” và “Diện tích (cm²)”.</p>
+<p><strong>Bước 3. Tự giải bài Challenge trước.</strong> GV xếp 16 que thành các khung 7 × 1, 6 × 2, 5 × 3, 4 × 4; lấp ô; ghi diện tích 7, 12, 15, 16. Thử thêm: 8 × 0 không phải hình. Học sinh có thể hỏi “hình vuông có phải hình chữ nhật không?”; trả lời theo cách sách giáo khoa lớp đang dùng.</p>
+<p><strong>Bước 4. Dùng prompt <code>p-k07-nc</code> (tùy chọn).</strong> Điền lớp, chu vi cố định, kích thước lưới. Với mỗi hình AI đề xuất, GV vẽ lại trên lưới và đếm. Bỏ mọi hình có cạnh không nằm trên đường lưới.</p>
+<p><strong>Bước 5. Tiến trình 35 phút.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>4C</th>
+<th>GV</th>
+<th>Học sinh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–4</td>
+<td>Context</td>
+<td>Đặt 9 miếng thảm 3 × 3 và sợi ruy băng; hỏi hai câu “bao nhiêu miếng?”, “ruy băng dài mấy cạnh?”</td>
+<td>Đếm, nhận ra hai câu hỏi khác nhau</td>
+</tr>
+<tr>
+<td>4–8</td>
+<td>Challenge</td>
+<td>Phát 16 que: “Xếp khung chữ nhật chứa nhiều miếng thảm nhất”</td>
+<td>Dự đoán, ghi một hình vào bảng con</td>
+</tr>
+<tr>
+<td>8–18</td>
+<td>Concept</td>
+<td>Đi các nhóm, hỏi “que là chu vi hay diện tích?”</td>
+<td>Xếp ít nhất 3 khung, lấp ô, ghi kết quả</td>
+</tr>
+<tr>
+<td>18–23</td>
+<td>Concept</td>
+<td>Ghi bảng kết quả cả lớp, dồn theo thứ tự 7 × 1 → 4 × 4</td>
+<td>Nêu quy luật: gần vuông thì nhiều ô hơn</td>
+</tr>
+<tr>
+<td>23–31</td>
+<td>Luyện tập</td>
+<td>Phát phiếu; nhóm khá làm thêm bài 5 và Hình 2</td>
+<td>Làm phiếu</td>
+</tr>
+<tr>
+<td>31–35</td>
+<td>Conclusion</td>
+<td>Mời một em sửa lỗi “12 ô viền” trên bảng</td>
+<td>Phiếu ra cửa: vẽ một hình, ghi chu vi và diện tích có đơn vị</td>
+</tr>
+</tbody>
+</table>
+<p>Lỗi thường gặp khi dạy: GV gộp chu vi và diện tích vào một ô bảng; học sinh chép số mà không biết số nào là gì. Tách hai cột ngay từ đầu.</p>
+<p><strong>Bước 6. Storyboard video (4 khung, quay bàn tay và que tính, khoảng 45 giây).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Khung</th>
+<th>Hình</th>
+<th>Phụ đề</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>16 que xếp thành khung dài 7 × 1</td>
+<td>“16 que làm viền. Bên trong chứa 7 ô.”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Đẩy que thành 6 × 2, lấp ô</td>
+<td>“Vẫn 16 que. Bây giờ 12 ô.”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Thành 5 × 3 rồi 4 × 4</td>
+<td>“15 ô… rồi 16 ô.”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Bảng 4 dòng kết quả</td>
+<td>“Chu vi giống nhau, diện tích khác nhau.”</td>
+</tr>
+</tbody>
+</table>
+<p>Không quay mặt học sinh. Video là tùy chọn; giờ học vẫn chạy đủ khi không có video.</p>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>GV làm thử theo trình tự:</p>
+<ol>
+<li>In một tờ lưới, đo 10 ô bằng thước.</li>
+<li>Tô Hình 1 lên lưới, đếm lại chu vi và diện tích bốn hình, so với chú thích.</li>
+<li>Xếp hình chữ L ở Hình 2 bằng ô bìa, đi ngón tay quanh viền, đếm 14 cạnh.</li>
+<li>Điền prompt <code>p-k07-nc</code> với <em>lop</em> = 3, <em>chu_vi_co_dinh</em> = 16 cm, <em>kich_thuoc_luoi</em> = 10 × 8 ô. Tìm một chỗ AI có thể sai và ghi lại.</li>
+<li>Làm phiếu dưới đây, so với đáp án mục 7.</li>
+</ol>
+<p><strong>Phiếu học tập – Chu vi và diện tích trên lưới</strong> (bản in A4, dùng được không cần màn hình; dữ liệu giả lập)</p>
+<p>Mã học sinh: <code>HS_DEMO_…</code>. Dùng giấy lưới ô 1 cm kèm theo.</p>
+<p>Bài 1. Vẽ hình chữ nhật dài 5 ô, rộng 3 ô. Chu vi: …… cm. Diện tích: …… cm².</p>
+<p>Bài 2. Vẽ hình vuông cạnh 4 ô. Bạn <code>HS_DEMO_15</code> đếm 12 ô sát viền và viết “chu vi 12 cm”. Em đồng ý không? Tô màu các cạnh viền và đếm lại: …… cm.</p>
+<p>Bài 3. Vẽ 3 hình chữ nhật khác nhau đều có chu vi 16 cm. Ghi diện tích từng hình. Hình nào có diện tích lớn nhất?</p>
+<p>Bài 4. Có 12 ô vuông bìa. Xếp thành hình chữ nhật (dùng hết 12 ô). Tìm hình có chu vi lớn nhất và hình có chu vi nhỏ nhất.</p>
+<p>Bài 5 (thử thách). Vẽ hình chữ nhật 4 × 3, cắt đi một góc 2 × 1 ô. Diện tích còn …… cm². Chu vi là …… cm. Vì sao chu vi không giảm?</p>
+<p>Phiếu ra cửa: vẽ một hình bất kỳ trên lưới, ghi “chu vi … cm, diện tích … cm²”.</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Đáp án (đã đếm lại trên lưới):</p>
+<table>
+<thead>
+<tr>
+<th>Bài</th>
+<th>Đáp án</th>
+<th>Cách kiểm tra nhanh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Chu vi 16 cm; diện tích 15 cm²</td>
+<td>(5 + 3) × 2 = 16; 5 × 3 = 15</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Không đồng ý; chu vi 16 cm, diện tích 16 cm²</td>
+<td>4 cạnh × 4 = 16 cạnh ô</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Chọn 3 trong 7 × 1 (7 cm²), 6 × 2 (12 cm²), 5 × 3 (15 cm²), 4 × 4 (16 cm²); lớn nhất 4 × 4</td>
+<td>Mọi hình: dài + rộng = 8</td>
+</tr>
+<tr>
+<td>4</td>
+<td>12 × 1: chu vi 26 cm (lớn nhất); 4 × 3: chu vi 14 cm (nhỏ nhất); 6 × 2: 16 cm</td>
+<td>Cùng 12 cm², chu vi khác nhau</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Diện tích 10 cm²; chu vi 14 cm</td>
+<td>Hai cạnh mất đi được thay bằng hai cạnh mới cùng độ dài</td>
+</tr>
+</tbody>
+</table>
+<p>Lỗi thường gặp của học sinh:</p>
+<ul>
+<li>Đếm ô viền làm chu vi: cho em đặt que tính lên từng cạnh viền rồi đếm que.</li>
+<li>Cộng dài + rộng rồi dừng (5 + 3 = 8): hỏi “ruy băng đã đi hết một vòng chưa?”.</li>
+<li>Ghi chu vi bằng cm², diện tích bằng cm: tách hai cột trên phiếu, đọc to đơn vị.</li>
+<li>Vẽ cạnh không theo đường lưới: nhắc “đầu bút đi trên đường kẻ”.</li>
+<li>Nghĩ 12 × 1 không phải hình chữ nhật vì “quá dài”: xếp lại bằng ô bìa cho em thấy.</li>
+</ul>
+<p>Checklist trước khi dùng:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Lưới in đúng tỉ lệ (10 ô = 10 cm).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mọi số liệu trong phiếu và đáp án đã đếm lại trên lưới.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Bảng kết quả tách cột chu vi (cm) và diện tích (cm²).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Hình không chỉ phân biệt bằng màu (có nét đứt, chấm bi, chữ).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đầu ra AI đã đối chiếu, đặc biệt chu vi hình không phải chữ nhật.</li>
+</ul>
+<p>Ca kiểm thử cho người soạn đáp án:</p>
+<table>
+<thead>
+<tr>
+<th>Hình</th>
+<th>Chu vi đúng</th>
+<th>Diện tích đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 × 1</td>
+<td>16 cm</td>
+<td>7 cm²</td>
+</tr>
+<tr>
+<td>4 × 4</td>
+<td>16 cm</td>
+<td>16 cm²</td>
+</tr>
+<tr>
+<td>12 × 1</td>
+<td>26 cm</td>
+<td>12 cm²</td>
+</tr>
+<tr>
+<td>4 × 3</td>
+<td>14 cm</td>
+<td>12 cm²</td>
+</tr>
+<tr>
+<td>Chữ L (4 × 3 bỏ góc 2 × 1)</td>
+<td>14 cm</td>
+<td>10 cm²</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: lớp muốn quây “vườn rau mini” trong khay bằng 20 que. Học sinh tìm khung chứa nhiều ô nhất (5 × 5 = 25 ô) và so với 9 × 1 (9 ô). Nhóm khá thử hình chữ L có cùng chu vi với một hình chữ nhật và giải thích bằng cách “đẩy góc ra”.</p>
+<p>Thiếu thiết bị, không có máy in: GV kẻ lưới bằng thước lên bảng phụ, học sinh dùng que tính và ô giấy tự cắt. Phiếu chép tay vẫn dùng được; chỉ cần nhắc “ô” thay cho “cm” nếu ô không đúng 1 cm. Phân hóa: nhóm cần hỗ trợ làm bài 1–2 với ô bìa trên tay; nhóm khá làm bài 4–5 và tự ra một câu cho nhóm bạn.</p>
+<p>Nhận xét theo hướng hỗ trợ tiến bộ, ghi theo minh chứng trên phiếu. Ví dụ: “<code>HS_DEMO_15</code> đã sửa từ 12 thành 16 sau khi đặt que lên viền. Tiết sau em thử tự kiểm tra bằng cách đếm cạnh ở bốn góc trước.” Không so sánh học sinh với nhau trước lớp. Đánh giá học sinh thực hiện theo TT 27/2020/TT-BGDĐT đã được sửa đổi bởi TT 89/2026/TT-BGDĐT; bài không nêu mức hay ngưỡng, GV và tổ đọc văn bản hiện hành. AI không viết nhận xét chính thức. Trích dẫn văn bản chưa qua người duyệt pháp lý.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho TTCM tập huấn tổ khối 3:</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Chiếu bảng giả lập mục 1; mỗi GV đoán lớp mình có bao nhiêu em đếm ô viền</td>
+<td>“Lỗi này đến từ đâu?”</td>
+</tr>
+<tr>
+<td>5–15</td>
+<td>Mỗi GV nhận 16 que, tự giải Challenge, ghi bảng 4 hình</td>
+<td>“Vì sao 4 × 4 nhiều ô nhất?”</td>
+</tr>
+<tr>
+<td>15–22</td>
+<td>TTCM làm mẫu sửa lỗi “12 ô viền” bằng que đặt lên cạnh</td>
+<td>“Ô góc góp mấy cạnh?”</td>
+</tr>
+<tr>
+<td>22–32</td>
+<td>Từng GV soạn 1 bài phân hóa (có thể dùng prompt <code>p-k07-nc</code>), vẽ lại trên lưới, đếm kiểm</td>
+<td>“Đầu ra AI có hình nào sai không?”</td>
+</tr>
+<tr>
+<td>32–40</td>
+<td>Đổi bài theo cặp, kiểm bằng checklist mục 7</td>
+<td>“Đơn vị đã tách cm và cm² chưa?”</td>
+</tr>
+<tr>
+<td>40–45</td>
+<td>Chốt lịch dự giờ; người dự quan sát học sinh đếm cạnh hay đếm ô</td>
+<td>“Minh chứng học sinh hiểu là gì?”</td>
+</tr>
+</tbody>
+</table>
+<p>Bản 15 phút: giữ phút 5–15 và 15–22, giao phần soạn bài về nhà.</p>
+<p>Hoạt động đồng đẳng: hai GV dạy cùng bài trong tuần, chụp bảng kết quả (không có mặt học sinh) để so cách tổ chức. Hỗ trợ 1:1: GV mới chỉ cần dạy phần Concept với que tính; TTCM dự và cùng ghi lời học sinh.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>GV tự đánh giá bằng rubric 3 tiêu chí (0–3) và 3 câu hỏi có phản hồi. Khi dự giờ, CBQL dùng tiêu chí “Phân biệt chu vi và diện tích”: nghe học sinh nói “đếm cạnh” hay “đếm ô”, không tính số phiếu đúng hết.</p>
+<p>Minh chứng: <strong>P5</strong> – prompt <code>p-k07-nc</code> đã điền, kèm một lỗi của AI GV phát hiện và sửa; <strong>P7</strong> – phiếu dự giờ có lời học sinh, ảnh phiếu ra cửa đã che tên.</p>
+<p>Hành động tiếp theo: dùng lại bộ que và lưới cho bài toán “cùng diện tích, khác chu vi” (12 ô); sau 2 tuần, tổ đếm lại số học sinh còn đếm ô viền ở phiếu ra cửa.</p>
+<section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. Hình vuông cạnh 4 ô trên lưới 1 cm. Học sinh đếm 12 ô sát viền và ghi &quot;chu vi 12 cm&quot;. Lỗi nằm ở đâu?</legend><label class="opt"><input type="radio" name="q-kit-k07-nang-cao-0" value="0"> <span>Chu vi đúng là 12 cm, học sinh làm đúng</span></label><label class="opt"><input type="radio" name="q-kit-k07-nang-cao-0" value="1"> <span>Chu vi là độ dài đường bao, đếm cạnh ô được 16 cm; ô ở góc góp 2 cạnh</span></label><label class="opt"><input type="radio" name="q-kit-k07-nang-cao-0" value="2"> <span>Chu vi là 16 cm² vì là hình vuông</span></label><div class="feedback" aria-live="polite" hidden></div><template>Mỗi ô ở góc có 2 cạnh nằm trên đường bao nên đếm ô viền bị thiếu 4 cạnh. Chu vi đo bằng cm, không phải cm².</template></fieldset><fieldset data-answer="0"><legend>Câu 2. Hình chữ nhật nào có cùng chu vi 16 cm với hình 6 cm × 2 cm?</legend><label class="opt"><input type="radio" name="q-kit-k07-nang-cao-1" value="0"> <span>5 cm × 3 cm</span></label><label class="opt"><input type="radio" name="q-kit-k07-nang-cao-1" value="1"> <span>4 cm × 3 cm</span></label><label class="opt"><input type="radio" name="q-kit-k07-nang-cao-1" value="2"> <span>8 cm × 2 cm</span></label><div class="feedback" aria-live="polite" hidden></div><template>(5 + 3) × 2 = 16 cm. Hình 4 × 3 có chu vi 14 cm, hình 8 × 2 có chu vi 20 cm.</template></fieldset><fieldset data-answer="0"><legend>Câu 3. Cắt bỏ một góc 2 ô × 1 ô khỏi hình chữ nhật 4 ô × 3 ô (lưới 1 cm). Điều gì xảy ra?</legend><label class="opt"><input type="radio" name="q-kit-k07-nang-cao-2" value="0"> <span>Diện tích còn 10 cm², chu vi vẫn 14 cm</span></label><label class="opt"><input type="radio" name="q-kit-k07-nang-cao-2" value="1"> <span>Diện tích còn 10 cm², chu vi giảm còn 11 cm</span></label><label class="opt"><input type="radio" name="q-kit-k07-nang-cao-2" value="2"> <span>Diện tích và chu vi đều không đổi</span></label><div class="feedback" aria-live="polite" hidden></div><template>Hai cạnh bị cắt đi được thay bằng hai cạnh mới cùng độ dài ở chỗ lõm vào, nên đường bao vẫn dài 14 cm; còn diện tích mất 2 ô.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Phân biệt chu vi và diện tích</th><td><label class="opt"><input type="radio" name="r-kit-k07-nang-cao-0" value="0" data-ri="0"> <span>Dùng lẫn hai khái niệm, không ghi đơn vị</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k07-nang-cao-0" value="1" data-ri="0"> <span>Tính đúng một đại lượng, đại lượng kia đếm ô viền</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k07-nang-cao-0" value="2" data-ri="0"> <span>Đếm cạnh cho chu vi, đếm ô cho diện tích, ghi đúng cm và cm²</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k07-nang-cao-0" value="3" data-ri="0"> <span>Như mức 2 và giải thích được bằng que tính vì sao 12 ô viền không phải chu vi 16 cm</span></label></td></tr><tr><th scope="row">Khám phá cùng chu vi khác diện tích</th><td><label class="opt"><input type="radio" name="r-kit-k07-nang-cao-1" value="0" data-ri="1"> <span>Chưa tìm được hình nào có chu vi cho trước</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k07-nang-cao-1" value="1" data-ri="1"> <span>Tìm được 1–2 hình, chưa so diện tích</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k07-nang-cao-1" value="2" data-ri="1"> <span>Tìm đủ các hình 7×1, 6×2, 5×3, 4×4 và chỉ ra 4×4 lớn nhất</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k07-nang-cao-1" value="3" data-ri="1"> <span>Tự đặt bài toán mới (ví dụ chu vi 12 cm) và kiểm chứng</span></label></td></tr><tr><th scope="row">Chuẩn bị học liệu của GV</th><td><label class="opt"><input type="radio" name="r-kit-k07-nang-cao-2" value="0" data-ri="2"> <span>Lưới in sai tỉ lệ, hình không khớp ô</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k07-nang-cao-2" value="1" data-ri="2"> <span>Lưới đúng nhưng đáp án chưa kiểm</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k07-nang-cao-2" value="2" data-ri="2"> <span>Lưới đúng, mọi số liệu đáp án đã đếm lại</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k07-nang-cao-2" value="3" data-ri="2"> <span>Như mức 2, có phiếu hai mức cho nhóm cần hỗ trợ và nhóm khá</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-kit-k07-nang-cao">Ghi chú riêng cho bài này</label><textarea id="notes-kit-k07-nang-cao" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt32-2018"><strong>32/2018/TT-BGDĐT</strong></a> – Chương trình giáo dục phổ thông<br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 17/2025/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt17-2025"><strong>17/2025/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số nội dung trong Chương trình giáo dục phổ thông ban hành kèm theo TT 32/2018/TT-BGDĐT<br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt27-2020"><strong>27/2020/TT-BGDĐT</strong></a> – Ban hành Quy định đánh giá học sinh tiểu học · <em>Quy định đánh giá học sinh tiểu học – đọc cùng TT 89/2026</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 89/2026/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt89-2026"><strong>89/2026/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số điều của Quy định đánh giá học sinh tiểu học (TT 27/2020) và Quy định đánh giá học sinh THCS, THPT (TT 22/2021)<br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

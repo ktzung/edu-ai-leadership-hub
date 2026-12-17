@@ -1,0 +1,416 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Mô phỏng chỉ giúp học sinh hiểu khi các em dự đoán trước, đổi một biến mỗi lần rồi giải thích chỗ dự đoán sai. Bài này hướng dẫn chọn mô phỏng đúng mô hình, kiểm giấy phép trên trang chính thức, điều chỉnh thanh trượt và tham số, và đóng gói thành một hoạt động học có phiếu in."><title>GeoGebra, PhET và lab tự xây – mô phỏng theo chu trình dự đoán–quan sát–giải thích · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/lab/">AI Lab</a></li><li><span aria-current="page">GeoGebra, PhET và lab tự xây – mô phỏng theo chu trình dự đoán–quan sát–giải thích</span></li></ol></nav><article class="lesson" data-lesson-id="tool-t09-geogebra-phet"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Tiểu học</span><span class="badge muted">THCS</span><span class="badge muted">THPT</span><span class="badge muted">Thành thạo</span><span class="badge muted">60 phút</span><span class="badge muted">T09</span></p><h1>GeoGebra, PhET và lab tự xây – mô phỏng theo chu trình dự đoán–quan sát–giải thích</h1><p class="lead">Mô phỏng chỉ giúp học sinh hiểu khi các em dự đoán trước, đổi một biến mỗi lần rồi giải thích chỗ dự đoán sai. Bài này hướng dẫn chọn mô phỏng đúng mô hình, kiểm giấy phép trên trang chính thức, điều chỉnh thanh trượt và tham số, và đóng gói thành một hoạt động học có phiếu in.</p><dl class="kv"><dt>Dành cho</dt><dd>Giáo viên, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b6/">Buổi 6: AI sư phạm, khảo thí, dashboard và AI Skills</a></dd><dt>Cần có trước</dt><dd>Máy tính hoặc máy tính bảng có trình duyệt bản mới, máy chiếu nếu dạy cả lớp; Đã xem Lab L13 trong website</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Chọn được một mô phỏng theo 7 tiêu chí của phiếu, tự kiểm 3 giá trị đúng và ghi giấy phép đọc trên trang chính thức kèm ngày đọc</li><li>Điều chỉnh mô phỏng (giá trị khởi đầu, phạm vi thanh trượt, biến bị khóa) để học sinh chỉ đổi một biến mỗi lần</li><li>Thiết kế hoạt động học 15–20 phút theo chu trình dự đoán–quan sát–giải thích, có câu dự đoán viết trước, bảng quan sát và đáp án GV</li><li>Chuẩn bị phương án không màn hình (vật thật hoặc phiếu in) cho cùng mục tiêu</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L13/">L13 Teaching Lab</a></li><li><a href="/edu-ai-leadership-hub/lab/L14/">L14 Teaching Gallery</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-t09">p-t09</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/templates/t09-phieu-du-doan-quan-sat-giai-thich.md" download>Phiếu Dự đoán – Quan sát – Giải thích (con lắc, đồ thị) và phiếu chọn mô phỏng</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Tổ Toán – Khoa học tự nhiên <strong>Trường Minh Họa</strong> (trường giả lập) dự giờ ba tiết có dùng mô phỏng. Biên bản dự giờ (dữ liệu giả lập) ghi:</p>
+<ul>
+<li>Tiết Vật lý lớp 10 của GV A: chiếu mô phỏng con lắc, GV tự kéo các thanh trượt suốt 15 phút. Học sinh xem rất chăm chú. Hỏi cuối tiết “chu kỳ phụ thuộc vào gì?”, 19/36 em trả lời “khối lượng” vì GV từng tăng dây và tăng khối lượng cùng lúc.</li>
+<li>Tiết Toán lớp 8 của GV B: mô phỏng đồ thị lấy từ một trang chia sẻ có quảng cáo, đòi đăng nhập ở phút thứ 10. Một phần thanh trượt b chạy từ −100 đến 100, kéo nhẹ là đường thẳng ra khỏi màn hình.</li>
+<li>Tiết Toán lớp 4 của GV C: máy chiếu mất mạng, mô phỏng không mở được, tiết học dừng 8 phút.</li>
+</ul>
+<p>Hệ quả: học sinh “xem” mô phỏng mà không suy nghĩ, rút ra kết luận sai; trường nhúng nội dung khi chưa biết điều kiện giấy phép; tiết học phụ thuộc vào mạng.</p>
+<p>Bài đi qua ba lớp: <strong>hiểu công nghệ</strong> (mô phỏng là mô hình có giả thiết, giấy phép quyết định cách dùng), <strong>thao tác</strong> (GeoGebra, PhET, Lab L13, L14 của website) và <strong>tạo sản phẩm</strong> (một hoạt động học dự đoán–quan sát–giải thích có phiếu in và phương án không màn hình).</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Lớp 1 – Hiểu công nghệ.</strong> Mô phỏng là <strong>một mô hình chạy bằng công thức</strong>. Con lắc trong mô phỏng tuân theo phương trình người lập trình đặt vào, với giả thiết riêng: dây không giãn, góc nhỏ, có hoặc không có lực cản. Đồ thị trong GeoGebra là tập điểm thỏa phương trình. Mô phỏng đúng khi mô hình đúng và giá trị hiển thị khớp công thức.</p>
+<p>Ẩn dụ: mô phỏng giống <strong>phòng thí nghiệm thu nhỏ có nút điều khiển</strong>. Người học chỉ học được khi tự hỏi “nếu xoay nút này thì sao?” trước khi xoay. Xem người khác xoay nút thì giống xem video nấu ăn: thấy hay nhưng chưa biết nấu.</p>
+<p><strong>Chu trình dự đoán–quan sát–giải thích (POE – Predict, Observe, Explain):</strong></p>
+<ol>
+<li><strong>Dự đoán</strong>: học sinh viết câu trả lời và lý do <em>trước</em> khi chạy.</li>
+<li><strong>Quan sát</strong>: đổi đúng một biến, ghi số liệu vào bảng.</li>
+<li><strong>Giải thích</strong>: so với dự đoán, chỉ ra chỗ đúng/sai và vì sao.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa</th>
+<th>Hay nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mô phỏng (simulation)</td>
+<td>Mô hình tương tác, kết quả tính theo công thức</td>
+<td>Hoạt hình minh họa (chạy cố định, không đổi được biến)</td>
+</tr>
+<tr>
+<td>Thanh trượt (slider)</td>
+<td>Điều khiển một tham số trong phạm vi, có bước nhảy</td>
+<td>Ô nhập tự do không giới hạn</td>
+</tr>
+<tr>
+<td>Biến điều khiển / biến giữ cố định</td>
+<td>Biến được đổi / các biến phải giữ nguyên</td>
+<td>“Đổi hết cho nhanh”</td>
+</tr>
+<tr>
+<td>Giấy phép sử dụng</td>
+<td>Điều kiện dùng, nhúng, tải, sửa, ghi công do nhà phát triển đặt</td>
+<td>“Miễn phí thì dùng gì cũng được”</td>
+</tr>
+<tr>
+<td>Lab tự xây</td>
+<td>Mô phỏng nhỏ do trường hoặc nhóm biên soạn viết, như Lab L13</td>
+<td>Mô phỏng tải từ trang không rõ nguồn</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ đúng: học sinh viết “dây dài gấp 4 thì chu kỳ gấp 4”, chạy thử thấy chỉ gấp 2, giải thích bằng T tỉ lệ với căn bậc hai của L.</p>
+<p>Phản ví dụ: GV chiếu và tự kéo thanh trượt, học sinh chép kết luận. Hoặc đổi chiều dài và khối lượng cùng lúc.</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát hình và trả lời: (a) thanh trượt nào làm đường thẳng dịch lên, thanh nào làm đường thẳng nghiêng? (b) khi b đổi từ 1 lên 3, giao điểm với trục tung dời từ đâu đến đâu? (c) khung ④ ghi việc gì GV phải làm trước khi dùng mô phỏng với lớp?</p>
+<figure class="visual">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="t09-fig1-t t09-fig1-d" xmlns="http://www.w3.org/2000/svg">
+<title id="t09-fig1-t">Mockup giao diện máy tính đồ thị với thanh trượt a, b và hai đường thẳng</title>
+<desc id="t09-fig1-d">Bên trái là cột đại số: số 1 dòng a bằng 1 có thanh trượt từ âm 3 đến 3; số 2 dòng b có thanh trượt từ âm 5 đến 5, đang kéo từ 1 lên 3; số 3 dòng y bằng a x cộng b. Bên dưới số 4 là ghi chú: kiểm giấy phép trên trang chính thức, ghi ngày đọc. Bên phải là lưới tọa độ đơn vị 1 ô: đường nét liền y bằng x cộng 1 cắt trục tung tại điểm 0 phẩy 1; đường nét đứt y bằng x cộng 3 cắt trục tung tại 0 phẩy 3, song song với đường cũ.</desc>
+<style>.p{fill:#eef3f8;stroke:#1f3a5f}.c{fill:#fff;stroke:#1f3a5f}.g{stroke:#d5dde8}.x{stroke:#10233f;stroke-width:1.5}.t{font:12px system-ui,sans-serif;fill:#10233f}.b{font:600 12px system-ui,sans-serif;fill:#10233f}.n{font:700 12px system-ui,sans-serif;fill:#fff}.o{fill:#b45309}.s{stroke:#1f3a5f;stroke-width:4}</style>
+<rect x="5" y="5" width="710" height="290" rx="8" class="p"/>
+<rect x="15" y="15" width="340" height="270" rx="6" class="c"/>
+<text x="25" y="38" class="b">Đại số</text>
+<text x="50" y="68" class="t">a = 1</text><line x1="110" y1="64" x2="300" y2="64" class="s"/><circle cx="237" cy="64" r="7" class="o"/><text x="105" y="84" class="t">−3</text><text x="295" y="84" class="t">3</text>
+<circle cx="32" cy="64" r="10" class="o"/><text x="28" y="68" class="n">1</text>
+<text x="50" y="118" class="t">b = 3</text><line x1="110" y1="114" x2="300" y2="114" class="s"/><circle cx="262" cy="114" r="7" class="o"/><text x="105" y="134" class="t">−5</text><text x="295" y="134" class="t">5</text>
+<circle cx="32" cy="114" r="10" class="o"/><text x="28" y="118" class="n">2</text>
+<text x="50" y="168" class="t">y = a x + b</text>
+<circle cx="32" cy="164" r="10" class="o"/><text x="28" y="168" class="n">3</text>
+<rect x="25" y="200" width="320" height="70" rx="6" fill="#fff7e6" stroke="#b45309"/>
+<circle cx="42" cy="220" r="10" class="o"/><text x="38" y="224" class="n">4</text>
+<text x="60" y="224" class="b">Trước khi dùng với lớp:</text>
+<text x="40" y="244" class="t">kiểm giấy phép trên trang chính thức,</text>
+<text x="40" y="262" class="t">ghi ngày đọc; tự kiểm 3 giá trị.</text>
+<rect x="370" y="15" width="335" height="270" rx="6" class="c"/>
+<path d="M390 30V270M410 30V270M430 30V270M450 30V270M470 30V270M490 30V270M510 30V270M550 30V270M570 30V270M590 30V270M610 30V270M630 30V270M650 30V270M670 30V270M380 50H690M380 70H690M380 90H690M380 110H690M380 130H690M380 150H690M380 190H690M380 210H690M380 230H690M380 250H690" class="g"/>
+<path d="M380 170H690M530 30V270" class="x"/>
+<line x1="410" y1="270" x2="650" y2="30" stroke="#1f3a5f" stroke-width="2.5"/>
+<line x1="390" y1="250" x2="610" y2="30" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="8 5"/>
+<circle cx="530" cy="150" r="4" fill="#1f3a5f"/><circle cx="530" cy="110" r="4" fill="#0f766e"/>
+<text x="538" y="164" class="t">(0; 1)</text><text x="538" y="106" class="t">(0; 3)</text>
+<text x="540" y="186" class="t">O</text><text x="678" y="186" class="t">x</text><text x="516" y="42" class="t">y</text>
+<text x="590" y="262" class="t">— y = x + 1 (b = 1)</text><text x="590" y="278" class="t">- - y = x + 3 (b = 3)</text>
+</svg>
+<figcaption>Hình 1. Máy tính đồ thị giản lược với thanh trượt a, b; mỗi ô lưới là 1 đơn vị (mockup minh họa, không phải ảnh chụp màn hình; dữ liệu giả lập).</figcaption>
+</figure>
+<p>Đáp án: (a) b làm đường thẳng dịch lên/xuống, a làm đường thẳng nghiêng; (b) từ (0; 1) lên (0; 3), đường mới song song đường cũ; (c) kiểm giấy phép trên trang chính thức, ghi ngày đọc và tự kiểm 3 giá trị.</p>
+<figure class="visual">
+<svg viewBox="0 0 720 150" role="img" aria-labelledby="t09-fig2-t t09-fig2-d" xmlns="http://www.w3.org/2000/svg">
+<title id="t09-fig2-t">Chu trình dự đoán, quan sát, giải thích với ví dụ con lắc</title>
+<desc id="t09-fig2-d">Ba khối nối bằng mũi tên. Khối 1 Dự đoán: viết trước, ví dụ dây gấp 4 thì chu kỳ gấp mấy. Khối 2 Quan sát: chỉ đổi chiều dài, 1 mét được 2,01 giây, 4 mét được 4,01 giây. Khối 3 Giải thích: chu kỳ gấp 2 vì căn của 4 bằng 2. Mũi tên quay lại từ khối 3 về khối 1 ghi dự đoán mới.</desc>
+<style>.k{fill:#fff;stroke:#1f3a5f;stroke-width:2}.h{font:700 13px system-ui,sans-serif;fill:#10233f}.t{font:12px system-ui,sans-serif;fill:#10233f}</style>
+<defs><marker id="t09-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334"/></marker></defs>
+<rect x="10" y="20" width="210" height="80" rx="8" class="k"/><text x="22" y="44" class="h">1. DỰ ĐOÁN (viết trước)</text><text x="22" y="66" class="t">Dây 1 m → 4 m,</text><text x="22" y="84" class="t">chu kỳ gấp mấy lần? Vì sao?</text>
+<rect x="255" y="20" width="210" height="80" rx="8" class="k"/><text x="267" y="44" class="h">2. QUAN SÁT (1 biến)</text><text x="267" y="66" class="t">Chỉ đổi L: 1 m → 2,01 s</text><text x="267" y="84" class="t">4 m → 4,01 s</text>
+<rect x="500" y="20" width="210" height="80" rx="8" class="k"/><text x="512" y="44" class="h">3. GIẢI THÍCH</text><text x="512" y="66" class="t">Gấp 2 vì T tỉ lệ √L, √4 = 2;</text><text x="512" y="84" class="t">dự đoán "gấp 4" sai ở đâu?</text>
+<path d="M220 60H253M465 60H498" stroke="#334" stroke-width="2" marker-end="url(#t09-ar)"/>
+<path d="M605 100V130H115V102" fill="none" stroke="#334" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#t09-ar)"/><text x="290" y="125" class="t">dự đoán mới: đổi g (Mặt Trăng) thì sao?</text>
+</svg>
+<figcaption>Hình 2. Chu trình dự đoán–quan sát–giải thích; giá trị tính theo T = 2π√(L/g), g = 9,8 m/s² (minh họa nguyên bản).</figcaption>
+</figure>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí</th>
+<th>Khả năng truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI, không màn hình</td>
+<td>Con lắc bằng chỉ và đai ốc, giấy kẻ ô, bánh giấy</td>
+<td>Vật liệu rẻ</td>
+<td>Mọi lớp</td>
+<td>Sai số đo; khó đổi g</td>
+<td>Luôn chuẩn bị làm dự phòng; mầm non dùng vật thật</td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Soạn câu dự đoán, phiếu POE (prompt <code>p-t09</code>)</td>
+<td>Kiểm tra trang chính thức</td>
+<td>Cần mạng, tài khoản GV</td>
+<td>Có thể sai công thức, số liệu; không thay mô phỏng</td>
+<td>Soạn phiếu nhanh, GV tự kiểm từng số</td>
+</tr>
+<tr>
+<td>AI Agent (bài T10)</td>
+<td>Viết một lab nhỏ HTML tự chứa trong thư mục demo</td>
+<td>Môi trường được phép</td>
+<td>Do quản trị viên cấp</td>
+<td>Phải xem diff, test giá trị, duyệt</td>
+<td>Trường cần mô phỏng riêng không có sẵn</td>
+</tr>
+<tr>
+<td>GeoGebra</td>
+<td>Đồ thị, hình học, thanh trượt; tự dựng hoặc dùng tài liệu có sẵn</td>
+<td>Kiểm tra trang chính thức</td>
+<td>Trình duyệt, ứng dụng; có ứng dụng cài máy</td>
+<td>Tài liệu cộng đồng chất lượng không đều</td>
+<td>Toán mọi cấp phổ thông</td>
+</tr>
+<tr>
+<td>PhET</td>
+<td>Mô phỏng khoa học và toán dựng sẵn, chạy trên trình duyệt</td>
+<td>Kiểm tra trang chính thức</td>
+<td>Trình duyệt; có thể có bản tải về</td>
+<td>Không sửa được mô hình bên trong</td>
+<td>Vật lý, Hóa học, Sinh học, Toán</td>
+</tr>
+<tr>
+<td>Lab L13, L14 của website</td>
+<td>Phân số, Đồ thị hàm số, Con lắc, Thuật toán tìm kiếm; Timeline, Bản đồ, Tế bào, Chuỗi thức ăn, Hội thoại, Thẻ tranh mầm non</td>
+<td>Miễn phí trong khóa</td>
+<td>Chạy trong trình duyệt, không đăng nhập</td>
+<td>Phạm vi nhỏ, chỉ các chủ đề có sẵn</td>
+<td>Tập huấn, tiết dạy cần giá trị đã kiểm</td>
+</tr>
+</tbody>
+</table>
+<p>Khác biệt giữa hai sản phẩm (tên mục có thể đổi theo phiên bản):</p>
+<table>
+<thead>
+<tr>
+<th>Việc</th>
+<th>GeoGebra</th>
+<th>PhET</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bản chất</td>
+<td>Công cụ dựng: GV tự gõ phương trình, tạo thanh trượt</td>
+<td>Mô phỏng dựng sẵn: GV chọn màn hình, công cụ đo có sẵn</td>
+</tr>
+<tr>
+<td>Điều chỉnh</td>
+<td>Đặt min, max, bước của thanh trượt; ẩn/hiện đối tượng</td>
+<td>Chọn màn hình, bật/tắt công cụ đo, đặt giá trị ban đầu bằng tay trước tiết</td>
+</tr>
+<tr>
+<td>Tài khoản</td>
+<td>Không cần để dùng; cần tài khoản nếu lưu, chia sẻ, tạo lớp</td>
+<td>Không cần để chạy mô phỏng; tài khoản giáo viên phục vụ tài nguyên kèm theo</td>
+</tr>
+<tr>
+<td>Giấy phép</td>
+<td>Đọc trang điều khoản/giấy phép chính thức</td>
+<td>Đọc trang giấy phép chính thức</td>
+</tr>
+<tr>
+<td>Ngoại tuyến</td>
+<td>Có ứng dụng cài máy (kiểm tra trang chính thức)</td>
+<td>Có thể tải mô phỏng HTML5 về máy (kiểm tra trang chính thức)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Lớp 2 – Thao tác.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Thông tin công cụ</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hệ điều hành, trình duyệt</td>
+<td>Windows, macOS, ChromeOS, Android, iPadOS; Chrome, Edge, Firefox, Safari bản mới; máy chiếu độ phân giải từ 1280 px</td>
+</tr>
+<tr>
+<td>Tài khoản cần có</td>
+<td>Không cần để chạy. GV cần tài khoản (công vụ nếu có) khi lưu, chia sẻ. Học sinh <strong>không</strong> cần tài khoản cho hoạt động này</td>
+</tr>
+<tr>
+<td>Miễn phí/trả phí</td>
+<td>Kiểm tra trang chính thức tại thời điểm dùng</td>
+</tr>
+<tr>
+<td>Ngày kiểm</td>
+<td>Ngày kiểm: chưa kiểm trên tài khoản thật (biên soạn 16/12/2026)</td>
+</tr>
+</tbody>
+</table>
+<p>Tên nút theo hiểu biết chung; chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng.</p>
+<p><strong>Bước 1. Chọn mô phỏng bằng phiếu A.</strong> Mở phiếu <code>tpl-t09-phieu-poe</code>, phần A. Với mỗi ứng viên, đánh dấu 7 tiêu chí: đúng mô hình, đổi được đúng biến, chạy trên thiết bị trường, ngôn ngữ, không đăng nhập/quảng cáo, lấy từ trang chính thức, có bản ngoại tuyến.</p>
+<ul>
+<li>Kết quả: chọn được một mô phỏng chính và một dự phòng.</li>
+<li>Lỗi thường gặp: chọn mô phỏng đẹp nhất. Cách sửa: tiêu chí “đúng mô hình” và “đổi được đúng biến” xét trước.</li>
+</ul>
+<p><strong>Bước 2. Kiểm giấy phép trên trang chính thức.</strong> Vào trang chủ của nhà phát triển (gõ địa chỉ, không bấm quảng cáo tìm kiếm), tìm mục điều khoản sử dụng hoặc giấy phép. Ghi vào phiếu A: địa chỉ trang, ngày đọc, câu trả lời cho 4 câu hỏi: dùng trong lớp, nhúng vào web/LMS, tải về và chép, sửa/dịch và cách ghi công.</p>
+<ul>
+<li>Lỗi thường gặp: chép thông tin giấy phép từ bài viết khác. Cách sửa: chỉ ghi điều đọc được trên trang chính thức; câu nào chưa rõ ghi “chưa rõ – hỏi TTCM”.</li>
+</ul>
+<p><strong>Bước 3. Tự kiểm 3 giá trị.</strong> Trước khi lên lớp, nhập giá trị đã biết đáp án:</p>
+<ul>
+<li>Đồ thị: y = 1,5x + 1 phải cắt trục hoành tại (−2/3; 0); a = 0 thì đường thẳng song song trục hoành.</li>
+<li>Con lắc: L = 1 m, g = 9,8 m/s² cho T ≈ 2,01 s; L = 0,25 m cho T ≈ 1,00 s (bảng đủ ở phiếu D).</li>
+<li>Lỗi thường gặp: mô phỏng con lắc để góc lệch lớn, chu kỳ đo được dài hơn bảng. Cách sửa: đặt góc nhỏ (khoảng dưới 10°) vì công thức chỉ đúng với góc nhỏ.</li>
+</ul>
+<p><strong>Bước 4. Điều chỉnh mô phỏng – GeoGebra (Hình 1).</strong> Mở GeoGebra, chọn ứng dụng <strong>Máy tính đồ thị</strong> (Graphing). Ở cột <strong>Đại số</strong>, gõ <code>a = 1</code> rồi Enter (①), gõ <code>b = 1</code> (②); thanh trượt xuất hiện (nếu không, bấm biểu tượng hiện thanh trượt cạnh dòng). Gõ <code>y = a x + b</code> (③). Mở <strong>Cài đặt</strong> của từng thanh trượt: a từ −3 đến 3, b từ −5 đến 5, bước 0,5. Chọn <strong>Lưu</strong> nếu có tài khoản, hoặc ghi lại 3 dòng lệnh để gõ lại.</p>
+<ul>
+<li>Kết quả: kéo b chỉ làm đường thẳng dịch lên/xuống trong khung nhìn.</li>
+<li>Lỗi thường gặp: gõ <code>y = ax + b</code> thiếu dấu cách, phần mềm hiểu <code>ax</code> là một tên mới. Cách sửa: gõ <code>a x</code> hoặc <code>a*x</code>.</li>
+</ul>
+<p><strong>Bước 5. Điều chỉnh mô phỏng – PhET.</strong> Mở trang PhET, tìm mô phỏng con lắc (Pendulum Lab), bấm chạy bản HTML5. Chọn màn hình đơn giản nhất có đủ biến cần dạy. Đặt chiều dài 1 m, khối lượng mặc định, góc nhỏ, ma sát bằng 0. Bật công cụ đo chu kỳ hoặc đồng hồ bấm giây có sẵn trong mô phỏng.</p>
+<ul>
+<li>Kết quả: chu kỳ hiển thị khớp bảng phiếu D trong khoảng sai số đọc.</li>
+<li>Lỗi thường gặp: để hai con lắc chạy cùng lúc làm học sinh rối. Cách sửa: chỉ bật một con lắc cho phần dự đoán đầu.</li>
+</ul>
+<p><strong>Bước 6. Mở lab tự xây.</strong> Mở <strong>Lab L13</strong>, chọn phần <strong>Con lắc</strong> hoặc <strong>Đồ thị hàm số</strong>; với lớp nhỏ chọn phần <strong>Phân số</strong>; Tin học chọn <strong>Thuật toán tìm kiếm</strong>. Với Lịch sử, Địa lý, Sinh học, Ngoại ngữ, mầm non mở <strong>Lab L14</strong>: Timeline, Bản đồ, Tế bào, Chuỗi thức ăn, Hội thoại, Thẻ tranh mầm non. Thử nút <strong>Làm lại</strong> trước giờ học.</p>
+<ul>
+<li>Lỗi thường gặp: quên rằng lab tự xây chỉ có các chủ đề sẵn. Cách sửa: khi cần chủ đề khác, dùng GeoGebra/PhET hoặc giao Agent theo bài T10.</li>
+</ul>
+<p><strong>Bước 7. Viết phiếu POE và chạy thử.</strong> In phiếu B (con lắc) hoặc C (đồ thị). Quy ước trên lớp: “Bút viết dự đoán trước, rồi mới bấm chạy.” GV giữ chuột ở bước Quan sát hoặc giao nhóm 3–4 em một máy. Chạy thử một lượt với đồng nghiệp đóng vai học sinh, bấm giờ.</p>
+<ul>
+<li>Lỗi thường gặp: GV nói đáp án khi học sinh đang dự đoán. Cách sửa: thu dự đoán bằng giơ thẻ A/B/C/D, ghi số lượng lên bảng, không nhận xét đúng/sai lúc đó.</li>
+</ul>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p><strong>Lớp 3 – Tạo sản phẩm: một hoạt động học 15–20 phút.</strong></p>
+<p>Đầu vào: phiếu <code>tpl-t09-phieu-poe</code> (phần A–D), Lab L13 (phần Con lắc hoặc Đồ thị hàm số), prompt <code>p-t09</code> nếu muốn AI soạn nháp câu dự đoán.</p>
+<ol>
+<li>Chọn một mục tiêu nhỏ, ví dụ “nhận ra chu kỳ con lắc không phụ thuộc khối lượng” hoặc “hệ số b làm đường thẳng tịnh tiến”. GV đối chiếu với yêu cầu cần đạt trong chương trình và SGK của lớp mình.</li>
+<li>Điền phiếu A cho hai mô phỏng: một trên nền tảng ngoài (GeoGebra hoặc PhET), một là Lab L13. Ghi giấy phép của mô phỏng ngoài theo trang chính thức.</li>
+<li>Làm Bước 3 (tự kiểm 3 giá trị) trên cả hai.</li>
+<li>Viết 2 câu dự đoán có phương án nhiễu là quan niệm sai phổ biến (“gấp 4 lần”, “quả nặng chậm hơn”). Nếu dùng <code>p-t09</code>, điền biến <em>chủ đề</em>, <em>lớp</em>, <em>biến cần đổi</em>, <em>biến giữ cố định</em>; kiểm từng số AI đưa ra bằng công thức (đầu ra của công cụ AI không được dùng khi chưa kiểm).</li>
+<li>Lập bảng quan sát 3–4 lần đo, mỗi lần chỉ đổi một biến.</li>
+<li>Viết câu giải thích yêu cầu học sinh so với dự đoán của chính mình.</li>
+<li>Chuẩn bị phương án không màn hình (Bước 7, mục 8).</li>
+<li>Dạy thử 15 phút với 3 đồng nghiệp, ghi lại câu dự đoán sai nhiều nhất.</li>
+</ol>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra đúng (rút gọn, con lắc):</p>
+<blockquote>
+<p>Mục tiêu: nhận ra chu kỳ tăng khi dây dài hơn nhưng không tỉ lệ thuận; không phụ thuộc khối lượng (mô hình góc nhỏ, bỏ qua lực cản).
+Dự đoán 1: dây 1 m → 4 m thì chu kỳ: không đổi / gấp 2 / gấp 4 / giảm. Dự đoán 2: quả nặng gấp đôi thì chu kỳ: tăng / giảm / không đổi.
+Quan sát: 4 lần đo theo bảng phiếu B. Giải thích: “Em đoán …, kết quả …, vì …”.
+Đáp án GV: gấp 2 (2,01 s → 4,01 s); không đổi. Dự phòng: con lắc thật, đo 10 dao động chia 10.</p>
+</blockquote>
+<p>Checklist:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Phiếu A đủ 7 tiêu chí; giấy phép ghi địa chỉ trang chính thức và ngày đọc.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đã tự kiểm 3 giá trị, khớp bảng.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mỗi lần quan sát chỉ đổi một biến; các biến khác ghi rõ “giữ nguyên”.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Câu dự đoán viết trước khi chạy, có phương án là quan niệm sai.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Học sinh không phải đăng nhập, không có quảng cáo.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Có phương án không màn hình đã thử.</li>
+</ul>
+<p>Ca kiểm thử (nhập vào mô phỏng → kết quả đúng):</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Con lắc L = 1 m, g = 9,8 m/s²</td>
+<td>T ≈ 2,01 s</td>
+</tr>
+<tr>
+<td>2</td>
+<td>L = 4 m</td>
+<td>T ≈ 4,01 s (gấp 2 lần ca 1)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>L = 1 m, khối lượng gấp đôi</td>
+<td>T không đổi ≈ 2,01 s</td>
+</tr>
+<tr>
+<td>4</td>
+<td>L = 1 m, g = 1,62 m/s²</td>
+<td>T ≈ 4,94 s</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Đồ thị y = 1,5x + 1</td>
+<td>Cắt Ox tại (−2/3; 0), Oy tại (0; 1)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>a = 0, b = 2</td>
+<td>Đường thẳng y = 2 song song trục hoành</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Lab L13 phần Phân số: 1/2 và 2/4; mẫu số 0</td>
+<td>Bằng nhau, nhỏ hơn 3/4; mẫu số 0 báo lỗi</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Lab L13 Thuật toán tìm kiếm, dãy 16 phần tử</td>
+<td>Nhị phân tối đa 5 bước, tuần tự tối đa 16 bước</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai: nếu ca 3 cho chu kỳ khác, kiểm lại góc lệch và lực cản; nếu ca 5 lệch, kiểm cách gõ phương trình. Mô phỏng không qua ca kiểm thì không dùng với lớp.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: phòng học không có mạng. Tải trước bản ngoại tuyến được giấy phép cho phép (ứng dụng GeoGebra cài máy, bản HTML5 tải về của PhET nếu có), hoặc dùng lab tự xây chạy cục bộ. Thử mở khi đã tắt Wi-Fi trước buổi học. Không có máy chiếu: dùng bản in và vật thật.</p>
+<p><strong>Phương án ngoại tuyến và bản in:</strong> in phiếu B, C và bảng D; con lắc bằng sợi chỉ và đai ốc, thước dây, đồng hồ bấm giây; đo 10 dao động rồi chia 10. Đồ thị: giấy kẻ ô, học sinh vẽ y = x + 1 và y = x + 3 trên cùng hệ trục. Kết quả đo thật lệch vài phần trăm so với bảng là bình thường; đó là dịp nói về sai số.</p>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Trẻ không dùng màn hình. GV dùng <strong>Thẻ tranh mầm non</strong> trong Lab L14 để in thẻ, và tổ chức “đoán – thử – nói” với vật thật: vật nào chìm, vật nào nổi; trẻ đặt vật vào khay “đoán chìm/đoán nổi” trước khi thả vào chậu nước. Không chụp ảnh trẻ đưa lên nền tảng nào.</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>Phân số: trẻ gấp, tô bánh giấy chia đều trước; GV chiếu <strong>Lab L13 phần Phân số</strong> để kiểm 1/2 = 2/4. Học sinh nói dự đoán bằng thẻ, GV thao tác trên máy. Không giao tài khoản cho học sinh.</p>
+<h3 id="thcs">THCS</h3>
+<p>Đồ thị bậc nhất bằng GeoGebra hoặc Lab L13 phần Đồ thị hàm số; nhóm 3–4 em một máy, phiếu C. Sinh học dùng Lab L14 phần Tế bào, Chuỗi thức ăn theo cùng chu trình: đoán “bỏ một mắt xích thì sao” trước khi bấm.</p>
+<h3 id="thpt">THPT</h3>
+<p>Vật lý: con lắc PhET hoặc Lab L13, phiếu B; học sinh tự đề xuất biến thứ hai để kiểm (g). Tin học: Lab L13 Thuật toán tìm kiếm, dự đoán số bước tối đa trước khi chạy. Nếu học sinh dùng nền tảng có tài khoản, kiểm điều khoản độ tuổi trên trang chính thức và quy định của trường trước.</p>
+<p><strong>Cảnh báo pháp lý:</strong> dùng công nghệ số trong dạy học phải an toàn, hiệu quả, có kiểm soát (TT 15/2026, Điều 17 khoản 5). Không yêu cầu học sinh tạo tài khoản, không đưa tên, ảnh học sinh lên nền tảng mô phỏng; xử lý dữ liệu cá nhân theo nguyên tắc ở Điều 3 Luật 91/2025, dữ liệu trẻ em theo Điều 24. Điều kiện nhúng, tải, sửa mô phỏng theo giấy phép trên trang chính thức của nhà phát triển. Trích dẫn chưa qua người duyệt pháp lý.</p>
+<p><strong>Chỉ số hiệu quả</strong> (đo theo tổ, không xếp hạng cá nhân): tỷ lệ tiết dùng mô phỏng có phiếu dự đoán viết trước (baseline: 3 tiết dự giờ đầu, ở tình huống mục 1 là 0/3); tỷ lệ học sinh trả lời đúng câu hỏi khái niệm cuối tiết; số mô phỏng của tổ có phiếu A đầy đủ; số tiết bị gián đoạn do mạng.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho TTCM:</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Kể lại ba tiết dự giờ ở mục 1</td>
+<td>“Vì sao 19/36 em nói khối lượng?”</td>
+</tr>
+<tr>
+<td>5–12</td>
+<td>Cả tổ làm phiếu B như học sinh: viết dự đoán, giơ thẻ</td>
+<td>“Bao nhiêu người chọn gấp 4?”</td>
+</tr>
+<tr>
+<td>12–20</td>
+<td>TTCM chạy Lab L13 phần Con lắc, đổi từng biến; mọi người điền bảng</td>
+<td>“Biến nào đang giữ nguyên?”</td>
+</tr>
+<tr>
+<td>20–28</td>
+<td>Cặp đôi điền phiếu A cho một mô phỏng ngoài, đọc giấy phép trên trang chính thức</td>
+<td>“Trang này có cho nhúng vào LMS không? Đọc ở đâu?”</td>
+</tr>
+<tr>
+<td>28–38</td>
+<td>Mỗi cặp viết 2 câu dự đoán cho chủ đề của mình, đổi phiếu góp ý</td>
+<td>“Phương án nhiễu có phải quan niệm sai thật không?”</td>
+</tr>
+<tr>
+<td>38–45</td>
+<td>Chốt quy ước tổ: dự đoán viết trước, một biến mỗi lần, có dự phòng ngoại tuyến</td>
+<td>“Mất mạng thì tiết của bạn chạy thế nào?”</td>
+</tr>
+</tbody>
+</table>
+<p>Hoạt động đồng đẳng: hai GV dạy thử cho nhau 10 phút, người dự ghi số lần GV tự nói đáp án. Hỗ trợ 1:1: với GV ít dùng máy, bắt đầu bằng Lab L13 (không cần tài khoản, không cài đặt), chỉ thao tác nút Làm lại và một thanh trượt.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 3 tiêu chí (0–3) và trả lời 3 câu hỏi có phản hồi. Minh chứng nộp vào <strong>P6</strong>: phiếu A đã điền (giấy phép, ngày đọc), phiếu POE của hoạt động, bảng ca kiểm thử đã đánh dấu, ghi chú dạy thử (câu dự đoán sai nhiều nhất).</p>
+<p>Hành động tiếp theo: trong 30 ngày, mỗi GV của tổ dạy một tiết có mô phỏng theo chu trình dự đoán–quan sát–giải thích; tổ lập danh mục mô phỏng đã kiểm (tên, nguồn chính thức, giấy phép, ngày đọc, ca kiểm thử đạt).</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t09-geogebra-phet--mn/" data-level="MN"><span class="badge">Mầm non</span><strong style="display:block;margin:.35rem 0">Phiếu hoạt động khám phá dự đoán–quan sát–giải thích bằng vật thật + đáp án cho GV (P6)</strong><span class="hint">Trường Mầm non Hoa Sen, xã Hòa Bình (hư cấu), 9 nhóm lớp, 265 trẻ, 22 giáo viên</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t09-geogebra-phet--th/" data-level="TH"><span class="badge">Tiểu học</span><strong style="display:block;margin:.35rem 0">Phiếu chọn mô phỏng + phiếu POE lớp 4 (phân số cùng tử số) + đáp án và nhận xét mẫu (P6)</strong><span class="hint">Trường Tiểu học Minh Họa, xã Hòa Bình (hư cấu), 18 lớp, 610 học sinh, 2 điểm trường</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t09-geogebra-phet--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Phiếu chọn mô phỏng + thiết lập thanh trượt + phiếu POE Toán 8 + đáp án GV + nhật ký sửa nháp AI (P6)</strong><span class="hint">Trường THCS Hoa Sen, phường An Phú (hư cấu), 28 lớp, 1.120 học sinh, phòng máy 20 máy</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-tool-t09-geogebra-phet--thpt/" data-level="THPT"><span class="badge">THPT</span><strong style="display:block;margin:.35rem 0">Phiếu chọn mô phỏng + phiếu POE Vật lý 11 bốn biến, mỗi lần một biến + đáp án tính theo công thức + đối chiếu con lắc thật (P6)</strong><span class="hint">Trường THPT Minh Họa, xã Hòa Bình (hư cấu), 30 lớp, 1.280 học sinh, 2 phòng máy</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="0"><legend>Câu 1. Học sinh đổi cùng lúc chiều dài dây từ 1 m lên 2 m và khối lượng quả nặng lên gấp đôi, thấy chu kỳ tăng. Em kết luận &quot;quả nặng hơn dao động chậm hơn&quot;. Lỗi ở đâu?</legend><label class="opt"><input type="radio" name="q-tool-t09-geogebra-phet-0" value="0"> <span>Đổi hai biến cùng lúc nên không biết biến nào gây ra thay đổi; trong mô hình con lắc đơn, khối lượng không ảnh hưởng chu kỳ</span></label><label class="opt"><input type="radio" name="q-tool-t09-geogebra-phet-0" value="1"> <span>Kết luận đúng vì chu kỳ đã tăng</span></label><label class="opt"><input type="radio" name="q-tool-t09-geogebra-phet-0" value="2"> <span>Lỗi do mô phỏng chạy chậm</span></label><div class="feedback" aria-live="polite" hidden></div><template>Mỗi lần chỉ đổi một biến. Theo T = 2π√(L/g), chu kỳ tăng vì chiều dài tăng, không phải vì khối lượng.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Thầy cô muốn nhúng một mô phỏng vào trang học phần của trường. Nên kiểm giấy phép ở đâu?</legend><label class="opt"><input type="radio" name="q-tool-t09-geogebra-phet-1" value="0"> <span>Trên một trang tổng hợp &quot;mô phỏng miễn phí&quot; bất kỳ</span></label><label class="opt"><input type="radio" name="q-tool-t09-geogebra-phet-1" value="1"> <span>Trên trang điều khoản hoặc giấy phép chính thức của nhà phát triển, ghi lại địa chỉ và ngày đọc</span></label><label class="opt"><input type="radio" name="q-tool-t09-geogebra-phet-1" value="2"> <span>Không cần kiểm vì dùng cho giáo dục</span></label><div class="feedback" aria-live="polite" hidden></div><template>Điều kiện dùng, nhúng, sửa, ghi công do nhà phát triển quy định và có thể thay đổi. Chỉ trang chính thức mới là căn cứ.</template></fieldset><fieldset data-answer="0"><legend>Câu 3. Mô phỏng đồ thị đang có y = 1,5x + 1. Giá trị nào dùng để tự kiểm mô phỏng đúng?</legend><label class="opt"><input type="radio" name="q-tool-t09-geogebra-phet-2" value="0"> <span>Đường thẳng cắt trục hoành tại (−2/3; 0) và cắt trục tung tại (0; 1)</span></label><label class="opt"><input type="radio" name="q-tool-t09-geogebra-phet-2" value="1"> <span>Đường thẳng cắt trục hoành tại (1,5; 0)</span></label><label class="opt"><input type="radio" name="q-tool-t09-geogebra-phet-2" value="2"> <span>Đường thẳng đi qua gốc tọa độ</span></label><div class="feedback" aria-live="polite" hidden></div><template>Cho y = 0 thì x = −1/1,5 = −2/3; cho x = 0 thì y = 1. Đây cũng là ca kiểm của Lab L13.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Chọn mô phỏng và giấy phép</th><td><label class="opt"><input type="radio" name="r-tool-t09-geogebra-phet-0" value="0" data-ri="0"> <span>Lấy mô phỏng từ trang chia sẻ không rõ nguồn, chưa xem giấy phép</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t09-geogebra-phet-0" value="1" data-ri="0"> <span>Lấy từ trang chính thức nhưng chưa tự kiểm giá trị hoặc chưa ghi giấy phép</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t09-geogebra-phet-0" value="2" data-ri="0"> <span>Điền đủ 7 tiêu chí, tự kiểm 3 giá trị, ghi địa chỉ trang giấy phép và ngày đọc</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t09-geogebra-phet-0" value="3" data-ri="0"> <span>Như mức 2, giải thích cho đồng nghiệp được việc nào giấy phép cho phép và việc nào cần hỏi</span></label></td></tr><tr><th scope="row">Điều chỉnh mô phỏng</th><td><label class="opt"><input type="radio" name="r-tool-t09-geogebra-phet-1" value="0" data-ri="1"> <span>Dùng nguyên mô phỏng, học sinh đổi nhiều biến cùng lúc</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t09-geogebra-phet-1" value="1" data-ri="1"> <span>Có đặt giá trị khởi đầu nhưng chưa giới hạn biến</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t09-geogebra-phet-1" value="2" data-ri="1"> <span>Đặt giá trị khởi đầu, phạm vi thanh trượt, giữ cố định các biến không dạy</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t09-geogebra-phet-1" value="3" data-ri="1"> <span>Như mức 2, có bản dự phòng ngoại tuyến đã thử trên máy của lớp</span></label></td></tr><tr><th scope="row">Chu trình dự đoán–quan sát–giải thích</th><td><label class="opt"><input type="radio" name="r-tool-t09-geogebra-phet-2" value="0" data-ri="2"> <span>Học sinh xem GV trình chiếu, không có dự đoán</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t09-geogebra-phet-2" value="1" data-ri="2"> <span>Có dự đoán nói miệng, không ghi lại</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t09-geogebra-phet-2" value="2" data-ri="2"> <span>Dự đoán viết trước, bảng quan sát đổi một biến, câu giải thích so với dự đoán</span></label></td><td><label class="opt"><input type="radio" name="r-tool-t09-geogebra-phet-2" value="3" data-ri="2"> <span>Như mức 2, GV dùng dự đoán sai phổ biến để mở thảo luận và có đáp án đúng theo công thức</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-tool-t09-geogebra-phet">Ghi chú riêng cho bài này</label><textarea id="notes-tool-t09-geogebra-phet" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt15-2026"><strong>15/2026/TT-BGDĐT</strong></a> – Ban hành Điều lệ trường tiểu học, trường trung học cơ sở, trường trung học phổ thông và trường phổ thông có nhiều cấp học · <em>Điều 17 khoản 5 – ứng dụng công nghệ số và AI an toàn, hiệu quả, có kiểm soát</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 3 – nguyên tắc; Điều 24 – dữ liệu cá nhân của trẻ em</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

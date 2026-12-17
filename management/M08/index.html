@@ -1,0 +1,539 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Hội đồng nhận xét &quot;lớp 9A2 học kém&quot; chỉ dựa vào ấn tượng. Bài này dựng một dashboard nhỏ trên bảng tính với chỉ số có tử số, mẫu số, kỳ dữ liệu; tách dữ liệu thiếu khỏi số 0; ẩn nhóm dưới 5 học sinh; lập bảng nhóm cần rà soát có người phụ trách thay cho xếp hạng."><title>M08 Từ nhận xét cảm tính đến dashboard chất lượng có mẫu số · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/management/">Nghiệp vụ</a></li><li><span aria-current="page">M08 Từ nhận xét cảm tính đến dashboard chất lượng có mẫu số</span></li></ol></nav><article class="lesson" data-lesson-id="pb-m08-dashboard-chat-luong"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Tiểu học</span><span class="badge muted">THCS</span><span class="badge muted">THPT</span><span class="badge muted">Thành thạo</span><span class="badge muted">90 phút</span><span class="badge muted">M08</span></p><h1>Từ nhận xét cảm tính đến dashboard chất lượng có mẫu số</h1><p class="lead">Hội đồng nhận xét &quot;lớp 9A2 học kém&quot; chỉ dựa vào ấn tượng. Bài này dựng một dashboard nhỏ trên bảng tính với chỉ số có tử số, mẫu số, kỳ dữ liệu; tách dữ liệu thiếu khỏi số 0; ẩn nhóm dưới 5 học sinh; lập bảng nhóm cần rà soát có người phụ trách thay cho xếp hạng.</p><dl class="kv"><dt>Dành cho</dt><dd>Phó hiệu trưởng, Hiệu trưởng, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b6/">Buổi 6: AI sư phạm, khảo thí, dashboard và AI Skills</a></dd><dt>Cần có trước</dt><dd>Biết lọc và dùng hàm SUM, SUMIFS trong bảng tính; Đã học bài M04 (mẫu số, dữ liệu thiếu) hoặc tương đương</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Định nghĩa mỗi chỉ số bằng tử số, mẫu số, kỳ dữ liệu và nguồn, tính đúng trên bảng tính</li><li>Phát hiện và sửa ba lỗi thường gặp - tính dữ liệu thiếu là 0, công bố nhóm dưới 5 học sinh, suy ngược nhóm nhỏ bằng phép trừ</li><li>Lập bảng nhóm cần rà soát có câu hỏi, người phụ trách, hạn; không xếp hạng lớp hay giáo viên</li><li>Phân biệt tương quan và nhân quả khi viết nhận xét cho hội đồng</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L09/">L09 Dashboard chất lượng</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-m08">p-m08</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/datasets/chat-luong-khoi9-demo.csv" download>Dữ liệu tổng hợp điểm khối 9 theo lớp – Trường Minh Họa (CSV)</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/phieu-doc-dashboard-ra-soat.md" download>Phiếu đọc dashboard chất lượng và bảng hành động rà soát (Markdown)</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Họp hội đồng sau kiểm tra giữa học kỳ I ở <strong>Trường Minh Họa</strong> (trường THCS giả lập). Một thành viên phát biểu: “Lớp 9A2 năm nay học kém hẳn, Toán chắc phải xem lại người dạy.” Người khác nói “9CĐ học tốt nhất khối”. Không ai có số liệu trước mặt; bảng điểm nằm rải rác trong 5 tệp của 5 giáo viên chủ nhiệm.</p>
+<p>Khi PHT gom tệp lại, thấy:</p>
+<ul>
+<li>Lớp 9A2 có 3 học sinh <strong>chưa có điểm</strong> Toán (nghỉ dài ngày, chưa kiểm tra bù). Một tệp đã ghi 3 ô này là 0, làm điểm trung bình lớp tụt từ 5,70 xuống 5,25.</li>
+<li>Nhóm 9CĐ chỉ có <strong>4 học sinh</strong>. Nói “9CĐ đạt trung bình 7,5” trước hội đồng gần như là công bố điểm của từng em.</li>
+<li>Không ai nói đến 9A4, nơi tỷ lệ dưới 5 môn Toán là 16,7%, chỉ thấp hơn 9A2.</li>
+</ul>
+<p>Hệ quả khi làm sai: kết luận về một giáo viên dựa trên số tính sai; học sinh trong nhóm nhỏ bị lộ kết quả; nhóm thật sự cần hỗ trợ bị bỏ sót; và một cuộc họp trôi qua bằng tranh luận ấn tượng thay vì quyết định hỗ trợ.</p>
+<p>Mục tiêu của bài: một dashboard nhỏ (bảng tính hoặc Lab L09) trả lời ba câu: số liệu nói gì, mẫu số là gì, nhóm nào cần rà soát và ai làm. Toàn bộ số liệu là <strong>dữ liệu giả lập</strong>, tổng hợp theo lớp, không có tên học sinh.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Dashboard</strong> (bảng điều khiển) là một trang gom các chỉ số quan trọng để người quản lý nhìn nhanh và đặt câu hỏi đúng. Dashboard không trả lời “vì sao”; nó chỉ cho biết <strong>nên hỏi ở đâu</strong>.</p>
+<p>Ẩn dụ: dashboard giống bảng đồng hồ trên ô tô. Đèn báo nhiệt độ sáng không có nghĩa là động cơ hỏng; nó nghĩa là cần dừng xe và kiểm tra. Đập vỡ đèn báo (giấu số liệu) hay mắng người lái (quy lỗi) đều không sửa được xe.</p>
+<p>Mỗi chỉ số phải có đủ 4 phần:</p>
+<table>
+<thead>
+<tr>
+<th>Phần</th>
+<th>Ví dụ với “tỷ lệ dưới 5 môn Toán”</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tử số</td>
+<td>Số học sinh có điểm Toán dưới 5</td>
+</tr>
+<tr>
+<td>Mẫu số</td>
+<td>Số học sinh <strong>có điểm</strong> Toán (không phải sĩ số)</td>
+</tr>
+<tr>
+<td>Kỳ dữ liệu</td>
+<td>Kiểm tra giữa học kỳ I</td>
+</tr>
+<tr>
+<td>Nguồn</td>
+<td>Sổ điểm điện tử, tổng hợp theo lớp, xuất ngày ghi trên trang</td>
+</tr>
+</tbody>
+</table>
+<p>Bảng phân biệt thuật ngữ dễ nhầm:</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa trong bài</th>
+<th>Không phải là</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dữ liệu thiếu</td>
+<td>Học sinh chưa có điểm</td>
+<td>Điểm 0</td>
+</tr>
+<tr>
+<td>Mẫu quá nhỏ</td>
+<td>Nhóm dưới 5 học sinh, ẩn số liệu khi trình bày</td>
+<td>Nhóm “giỏi” hay “kém”</td>
+</tr>
+<tr>
+<td>Nhóm cần rà soát</td>
+<td>Nhóm có dấu hiệu theo ngưỡng nội bộ, cần người phụ trách tìm hiểu</td>
+<td>Danh sách xếp hạng, danh sách kỷ luật</td>
+</tr>
+<tr>
+<td>Tương quan</td>
+<td>Hai chỉ số cùng tăng/giảm</td>
+<td>Nhân quả (cái này gây ra cái kia)</td>
+</tr>
+</tbody>
+</table>
+<p>Bốn cấp độ phân tích, áp vào 9A2:</p>
+<ol>
+<li><strong>Mô tả</strong>: tỷ lệ dưới 5 môn Toán 9A2 là 9/35 = 25,7%, cao nhất khối.</li>
+<li><strong>Chẩn đoán</strong>: đặt giả thuyết và kiểm (3 em thiếu điểm vì sao, lịch dạy có bị gián đoạn, đề có khác lớp khác không). Chưa kết luận khi chưa kiểm.</li>
+<li><strong>Dự báo</strong>: dùng thận trọng; không dán nhãn học sinh hay lớp từ một lần kiểm tra.</li>
+<li><strong>Đề xuất</strong>: hành động có người phụ trách và hạn, ví dụ tổ Toán rà soát bài làm câu sai nhiều nhất và tổ chức kiểm tra bù cho 3 em.</li>
+</ol>
+<p>Ví dụ đúng: “Tỷ lệ dưới 5 môn Toán 9A2: 9/35 = 25,7% (giữa kỳ I; 3 học sinh chưa có điểm, chưa tính). Đề nghị tổ Toán rà soát trước 20/11.” Phản ví dụ: “9A2 có 25,7% học sinh yếu Toán do giáo viên dạy chưa tốt.” Câu này dùng sai mẫu số (học sinh có điểm chứ không phải cả lớp), gọi “yếu” là xếp loại, và gán nguyên nhân không có căn cứ.</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Quan sát biểu đồ: cột nào vượt đường nét đứt, cột nào bị thay bằng khung “ẩn”. Đọc mẫu số dưới mỗi cột và so 9A2 với 9A4.</p>
+<figure class="visual">
+<svg viewBox="0 0 760 300" role="img" aria-labelledby="m08-fig1-t m08-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="m08-fig1-t">Tỷ lệ điểm Toán dưới 5 theo lớp khối 9, giữa học kỳ I</title>
+  <desc id="m08-fig1-d">Biểu đồ cột, trục dọc từ 0 đến 30 phần trăm. 9A1: 4 trên 39, 10,3 phần trăm. 9A2: 9 trên 35, 25,7 phần trăm, vượt đường ngưỡng rà soát ví dụ 20 phần trăm. 9A3: 5 trên 41, 12,2 phần trăm. 9A4: 6 trên 36, 16,7 phần trăm. Nhóm 9CĐ có 4 học sinh nên ẩn số liệu, chỉ ghi mẫu quá nhỏ.</desc>
+  <style>.ax{stroke:#334;stroke-width:1.5}.gr{stroke:#bbb;stroke-width:1}.th{stroke:#a33;stroke-width:2;stroke-dasharray:6 4}.b{fill:#1f3a5f}.bh{fill:#fff;stroke:#a33;stroke-width:3}.hid{fill:#f3f3f3;stroke:#666;stroke-width:1.5;stroke-dasharray:4 3}.t{font:12px system-ui,sans-serif;fill:#334}.v{font:700 13px system-ui,sans-serif;fill:#10233f;text-anchor:middle}.c{font:12px system-ui,sans-serif;fill:#334;text-anchor:middle}.h{font:700 14px system-ui,sans-serif;fill:#10233f}</style>
+  <text x="20" y="24" class="h">Tỷ lệ dưới 5 môn Toán (mẫu số: học sinh có điểm)</text>
+  <line x1="90" y1="50" x2="640" y2="50" class="gr"/><line x1="90" y1="170" x2="640" y2="170" class="gr"/>
+  <line x1="90" y1="110" x2="640" y2="110" class="th"/>
+  <line x1="90" y1="230" x2="640" y2="230" class="ax"/><line x1="90" y1="40" x2="90" y2="230" class="ax"/>
+  <text x="80" y="234" class="t" text-anchor="end">0%</text><text x="80" y="174" class="t" text-anchor="end">10%</text><text x="80" y="114" class="t" text-anchor="end">20%</text><text x="80" y="54" class="t" text-anchor="end">30%</text>
+  <rect x="110" y="168.4" width="70" height="61.6" class="b"/><text x="145" y="162" class="v">10,3%</text>
+  <rect x="220" y="75.7" width="70" height="154.3" class="bh"/><text x="255" y="69" class="v">25,7% ▲</text>
+  <rect x="330" y="156.8" width="70" height="73.2" class="b"/><text x="365" y="150" class="v">12,2%</text>
+  <rect x="440" y="130" width="70" height="100" class="b"/><text x="475" y="124" class="v">16,7%</text>
+  <rect x="550" y="150" width="70" height="80" class="hid"/><text x="585" y="185" class="c">ẩn</text><text x="585" y="201" class="c">mẫu &lt; 5</text>
+  <text x="145" y="250" class="c">9A1</text><text x="255" y="250" class="c">9A2</text><text x="365" y="250" class="c">9A3</text><text x="475" y="250" class="c">9A4</text><text x="585" y="250" class="c">9CĐ</text>
+  <text x="145" y="266" class="c">4/39</text><text x="255" y="266" class="c">9/35</text><text x="365" y="266" class="c">5/41</text><text x="475" y="266" class="c">6/36</text><text x="585" y="266" class="c">4 HS</text>
+  <text x="650" y="106" class="t">ngưỡng rà</text><text x="650" y="122" class="t">soát ví dụ 20%</text>
+  <text x="20" y="292" class="t">Cột viền đỏ có dấu ▲ vượt ngưỡng nội bộ; đây là tín hiệu cần rà soát, không phải xếp loại. Ngưỡng 20% do trường tự đặt, không phải quy định.</text>
+</svg>
+<figcaption>Hình 1. Một chỉ số, năm nhóm, một ngưỡng rà soát (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<p>Bảng số đứng sau biểu đồ (môn Toán, giữa học kỳ I):</p>
+<table>
+<thead>
+<tr>
+<th>Lớp</th>
+<th style="text-align: right">Sĩ số</th>
+<th style="text-align: right">Có điểm</th>
+<th style="text-align: right">Thiếu điểm</th>
+<th style="text-align: right">Tổng điểm</th>
+<th style="text-align: right">Điểm TB</th>
+<th style="text-align: right">Dưới 5</th>
+<th style="text-align: right">Tỷ lệ dưới 5</th>
+<th style="text-align: right">Tỷ lệ thiếu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9A1</td>
+<td style="text-align: right">40</td>
+<td style="text-align: right">39</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">265,2</td>
+<td style="text-align: right">6,80</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">10,3%</td>
+<td style="text-align: right">2,5%</td>
+</tr>
+<tr>
+<td>9A2</td>
+<td style="text-align: right">38</td>
+<td style="text-align: right">35</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">199,5</td>
+<td style="text-align: right">5,70</td>
+<td style="text-align: right">9</td>
+<td style="text-align: right">25,7%</td>
+<td style="text-align: right">7,9%</td>
+</tr>
+<tr>
+<td>9A3</td>
+<td style="text-align: right">41</td>
+<td style="text-align: right">41</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">274,7</td>
+<td style="text-align: right">6,70</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">12,2%</td>
+<td style="text-align: right">0%</td>
+</tr>
+<tr>
+<td>9A4</td>
+<td style="text-align: right">36</td>
+<td style="text-align: right">36</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">226,8</td>
+<td style="text-align: right">6,30</td>
+<td style="text-align: right">6</td>
+<td style="text-align: right">16,7%</td>
+<td style="text-align: right">0%</td>
+</tr>
+<tr>
+<td>9CĐ</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">–</td>
+<td style="text-align: right">–</td>
+<td style="text-align: right">–</td>
+<td style="text-align: right">mẫu quá nhỏ</td>
+<td style="text-align: right">–</td>
+<td style="text-align: right">–</td>
+<td style="text-align: right">–</td>
+</tr>
+<tr>
+<td><strong>Khối (4 lớp ≥ 5 HS)</strong></td>
+<td style="text-align: right">155</td>
+<td style="text-align: right">151</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">966,2</td>
+<td style="text-align: right">6,40</td>
+<td style="text-align: right">24</td>
+<td style="text-align: right">15,9%</td>
+<td style="text-align: right">2,6%</td>
+</tr>
+</tbody>
+</table>
+<p>Quan sát thêm: nếu dashboard hiện “Khối, gồm 9CĐ: tổng điểm 996,2 trên 155 lượt có điểm” bên cạnh 4 lớp, ai cũng trừ được 996,2 − 966,2 = 30 điểm cho 4 em, tức trung bình 7,5. Vì vậy dòng khối ghi rõ “tính trên 4 lớp từ 5 học sinh trở lên”.</p>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí, truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: bảng tính có công thức</td>
+<td>Một trang dữ liệu tổng hợp theo lớp, một trang chỉ số, một trang hành động</td>
+<td>Có sẵn trong tài khoản công vụ hoặc máy tính</td>
+<td>Biểu đồ đơn giản; phải tự cập nhật</td>
+<td><strong>Mặc định</strong> cho trường</td>
+</tr>
+<tr>
+<td>Lab L09 (Dashboard chất lượng)</td>
+<td>Lọc cấp, khối, lớp, môn; tự ẩn nhóm dưới 5; xuất CSV hành động</td>
+<td>Chạy trên trình duyệt, dữ liệu giả có sẵn</td>
+<td>Không nạp dữ liệu thật</td>
+<td>Luyện đọc dashboard trước khi làm thật</td>
+</tr>
+<tr>
+<td>Công cụ dashboard (Looker Studio, Power BI…)</td>
+<td>Nối bảng tính, tạo thẻ chỉ số, bộ lọc</td>
+<td>Kiểm tra trang chính thức về gói và quyền</td>
+<td>Dễ chia sẻ nhầm quyền xem công khai</td>
+<td>Khi trường có người phụ trách dữ liệu và quy chế phân quyền</td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Dán <strong>bảng tổng hợp theo lớp</strong> để viết nháp nhận xét, câu hỏi rà soát</td>
+<td>Miễn phí/trả phí tùy dịch vụ</td>
+<td>Có thể suy diễn nguyên nhân, tính sai tỷ lệ</td>
+<td>Khi đã có bảng đúng, cần bản nháp lời văn</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Đọc tệp CSV giả, vẽ biểu đồ, xuất trang tóm tắt</td>
+<td>Cần môi trường Agent được phép</td>
+<td>Không cho Agent đọc sổ điểm thật hay tự gửi báo cáo</td>
+<td>Báo cáo lặp nhiều kỳ, có người kiểm</td>
+</tr>
+</tbody>
+</table>
+<p>Phần cốt lõi – định nghĩa chỉ số, tách dữ liệu thiếu, ẩn nhóm nhỏ, chọn nhóm rà soát – <strong>không cần AI</strong>. Không dán bảng điểm từng học sinh lên AI công cộng, kể cả khi đã thay tên bằng mã.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p>Tên nút theo Google Trang tính giao diện tiếng Việt; Excel có hàm cùng tên. Chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng. Dữ liệu dùng tệp <code>ds-m08-chat-luong-khoi9</code>.</p>
+<p><strong>Bước 1. Nạp dữ liệu tổng hợp.</strong> Tạo bảng tính mới, chọn <strong>Tệp → Nhập → Tải lên</strong>, chọn tệp CSV, chọn <strong>Thay thế trang tính hiện tại</strong>. Đổi tên trang thành “DuLieu”.</p>
+<ul>
+<li>Kết quả nhìn thấy: 10 dòng (5 nhóm × 2 môn), cột A–H: ky, lop, mon, si_so, so_co_diem, so_thieu_diem, tong_diem, so_duoi_5.</li>
+<li>Lỗi thường gặp: số thập phân 265.2 bị đọc thành chữ hoặc thành 2652 khi bảng tính đặt ngôn ngữ Việt Nam. Cách sửa: khi nhập, đặt <strong>Chuyển đổi văn bản thành số</strong> và kiểm cột G; hoặc tạm đặt ngôn ngữ bảng tính là Hoa Kỳ trong <strong>Tệp → Cài đặt</strong>, nhập xong đổi lại.</li>
+</ul>
+<p><strong>Bước 2. Kiểm tra dữ liệu trước khi tính.</strong> Ở I2 rồi kéo xuống:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>=IF(E2+F2&lt;&gt;D2;"LỖI sĩ số";IF(H2&gt;E2;"LỖI dưới 5 &gt; có điểm";""))</span></span></code></pre>
+<ul>
+<li>Kết quả: dữ liệu mẫu không có lỗi. Nếu sửa 9A1 Toán <code>so_thieu_diem</code> từ 1 thành 2, ô báo “LỖI sĩ số” vì 39 + 2 = 41 ≠ 40.</li>
+<li>Quy tắc: thấy LỖI thì hỏi lại người nhập, không tự sửa số.</li>
+</ul>
+<p><strong>Bước 3. Tính chỉ số, ẩn nhóm nhỏ.</strong> Thêm các cột:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>J2  Điểm TB        =IF(D2&lt;5;"mẫu quá nhỏ";ROUND(G2/E2;2))</span></span>
+<span class="line"><span>K2  Tỷ lệ dưới 5   =IF(D2&lt;5;"mẫu quá nhỏ";H2/E2)</span></span>
+<span class="line"><span>L2  Tỷ lệ thiếu    =IF(D2&lt;5;"mẫu quá nhỏ";F2/D2)</span></span></code></pre>
+<p>Định dạng K và L là %. Kết quả đúng với 9A2 Toán: J = 5,7; K = 25,7%; L = 7,9%.</p>
+<ul>
+<li>Lỗi thường gặp: dùng <code>G2/D2</code> (chia cho sĩ số). Cách nhận ra: 9A2 ra 5,25 thay vì 5,70.</li>
+</ul>
+<p><strong>Bước 4. Đánh dấu nhóm cần rà soát.</strong> Trường tự đặt ngưỡng nội bộ và ghi vào trang “QuyUoc”. Ví dụ trong bài: tỷ lệ dưới 5 từ 20% trở lên <strong>hoặc</strong> tỷ lệ thiếu điểm từ 5% trở lên. Ở M2:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>=IF(D2&lt;5;"";IF(OR(H2/E2&gt;=0,2;F2/D2&gt;=0,05);"CẦN RÀ SOÁT";""))</span></span></code></pre>
+<ul>
+<li>Kết quả: chỉ 9A2 Toán được đánh dấu (25,7% và 7,9%). Ngữ văn không lớp nào vượt ngưỡng.</li>
+<li>Lưu ý: ngưỡng là quy ước sàng lọc của trường, không phải quy tắc xếp loại, không dùng để ra quyết định về học sinh.</li>
+</ul>
+<p><strong>Bước 5. Tính dòng khối, chặn suy ngược.</strong> Tạo trang “ChiSo”:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Toán – lượt có điểm (≥ 5 HS)   =SUMIFS(DuLieu!E:E;DuLieu!C:C;"Toán";DuLieu!D:D;"&gt;=5")          → 151</span></span>
+<span class="line"><span>Toán – điểm TB khối            =SUMIFS(DuLieu!G:G;DuLieu!C:C;"Toán";DuLieu!D:D;"&gt;=5")/B2       → 6,40</span></span>
+<span class="line"><span>Toán – tỷ lệ dưới 5 khối       =SUMIFS(DuLieu!H:H;DuLieu!C:C;"Toán";DuLieu!D:D;"&gt;=5")/B2       → 24/151 = 15,9%</span></span></code></pre>
+<p>Ghi chú ngay dưới: “Khối tính trên 4 lớp có từ 5 học sinh; nhóm nhỏ do GV phụ trách theo dõi riêng.”</p>
+<ul>
+<li>Lỗi thường gặp: bỏ điều kiện <code>"&gt;=5"</code>, khối thành 6,43 và 15,5%; khi đặt cạnh 4 lớp, nhóm 4 em bị suy ngược.</li>
+</ul>
+<p><strong>Bước 6. Tạo thẻ chỉ số và biểu đồ.</strong> Chọn cột lớp và cột K của môn Toán (bỏ dòng 9CĐ), <strong>Chèn → Biểu đồ → Biểu đồ cột</strong>. Thêm một chuỗi hằng số 20% làm đường ngưỡng nếu muốn. Mỗi thẻ ghi: tên chỉ số, giá trị, tử số/mẫu số, kỳ dữ liệu, ngày xuất.</p>
+<ul>
+<li>Muốn có bộ lọc theo môn: chọn bảng, <strong>Dữ liệu → Tạo chế độ xem bộ lọc</strong>. Bỏ lọc phải trả lại đủ 10 dòng.</li>
+</ul>
+<p><strong>Bước 7. Lập bảng hành động rà soát.</strong> Trang “HanhDong”: Nhóm | Dấu hiệu (có mẫu số) | Câu hỏi cần trả lời | Người phụ trách | Hạn | Kết quả rà soát. Ví dụ:</p>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Dấu hiệu</th>
+<th>Câu hỏi cần trả lời</th>
+<th>Người phụ trách</th>
+<th>Hạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9A2 – Toán</td>
+<td>Dưới 5: 9/35 = 25,7%; thiếu 3/38</td>
+<td>Ba em thiếu điểm đã có lịch kiểm tra bù chưa? Câu nào sai nhiều nhất? Lịch dạy có gián đoạn?</td>
+<td>TTCM Toán, GVCN 9A2</td>
+<td>2 tuần</td>
+</tr>
+<tr>
+<td>9A4 – Toán</td>
+<td>Dưới 5: 6/36 = 16,7% (dưới ngưỡng)</td>
+<td>Theo dõi ở kỳ sau, không hành động riêng</td>
+<td>TTCM Toán</td>
+<td>Kỳ sau</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bước 8. Viết nhận xét và duyệt.</strong> Có thể dán <strong>trang ChiSo và HanhDong</strong> (không có dòng học sinh) vào AI với prompt <code>p-m08</code> để viết nháp. PHT đối chiếu từng con số với bảng tính, xóa mọi câu gán nguyên nhân chưa kiểm, rồi trình HT. Dashboard chia sẻ cho Ban Giám hiệu và tổ trưởng ở quyền <strong>Người xem</strong>, không bật “Bất kỳ ai có đường liên kết”.</p>
+<p><strong>SOP 7 bước sau mỗi kỳ kiểm tra:</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Việc</th>
+<th>Người làm (R)</th>
+<th>Chịu trách nhiệm (A)</th>
+<th>Hạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Xuất dữ liệu tổng hợp theo lớp (không tên học sinh)</td>
+<td>Nhân viên phụ trách dữ liệu</td>
+<td>PHT</td>
+<td>3 ngày sau khi nhập điểm xong</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Chạy cột kiểm tra, hỏi lại dòng LỖI</td>
+<td>Nhân viên dữ liệu</td>
+<td>PHT</td>
+<td>+1 ngày</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cập nhật trang chỉ số, kiểm tra nhóm nhỏ đã ẩn</td>
+<td>PHT</td>
+<td>PHT</td>
+<td>+2 ngày</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Lập bảng hành động rà soát</td>
+<td>PHT, TTCM</td>
+<td>PHT</td>
+<td>+3 ngày</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Viết nhận xét (AI chỉ viết nháp từ bảng tổng hợp)</td>
+<td>PHT</td>
+<td>PHT</td>
+<td>+4 ngày</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Duyệt trước khi trình hội đồng</td>
+<td>PHT</td>
+<td>HT</td>
+<td>Trước họp 2 ngày</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Ghi kết quả rà soát vào cột cuối, so với kỳ trước</td>
+<td>TTCM</td>
+<td>PHT</td>
+<td>Theo hạn từng dòng</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>Làm trong <strong>Lab L09</strong> (dữ liệu giả có sẵn, chạy trên trình duyệt) rồi dựng lại trên bảng tính bằng tệp <code>ds-m08-chat-luong-khoi9</code>.</p>
+<ol>
+<li>Mở Lab L09, chọn cấp THCS, khối 9. Đọc các thẻ chỉ số: mỗi thẻ ghi mẫu số gì?</li>
+<li>Lọc đến một lớp có dưới 5 học sinh (nếu dữ liệu lab có): thẻ phải hiện “Mẫu quá nhỏ”. Bấm đặt lại bộ lọc: số liệu trở về ban đầu.</li>
+<li>Đọc nhóm cần rà soát của lab, ghi một hành động rà soát và xuất CSV.</li>
+<li>Chuyển sang bảng tính: làm Bước 1–5 với tệp tải về. Đối chiếu kết quả của bạn với bảng ở mục 3.</li>
+<li>Dùng prompt <code>p-m08</code>. Biến cần điền: kỳ dữ liệu, cấp và khối, bảng tổng hợp theo lớp (không có tên học sinh), ngưỡng rà soát nội bộ, ngưỡng nhóm nhỏ.</li>
+<li>Đọc bản nháp AI, đánh dấu mọi câu gán nguyên nhân. Viết lại bằng câu hỏi cần kiểm.</li>
+<li>Thử bài tập tương quan: thêm cột giả lập “lượt truy cập kho bài tập” (9A1: 312; 9A2: 148; 9A3: 290; 9A4: 205). Thứ tự giống hệt thứ tự điểm TB Toán. Viết một câu nhận xét đúng.</li>
+</ol>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu nhận xét đúng: “Giữa học kỳ I, khối 9 (4 lớp từ 5 học sinh): điểm TB Toán 6,40 trên 151 học sinh có điểm, 4 em chưa có điểm; tỷ lệ dưới 5 là 24/151 = 15,9%. Lớp 9A2 vượt ngưỡng rà soát nội bộ (dưới 5: 9/35 = 25,7%; thiếu điểm 3/38). Tổ Toán và GVCN 9A2 rà soát trong 2 tuần. Ngữ văn không có lớp vượt ngưỡng. Dashboard dùng để hỗ trợ, không xếp hạng lớp hay giáo viên.”</p>
+<p>Checklist trước khi trình hội đồng:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Mọi tỷ lệ có tử số/mẫu số; mọi trung bình ghi số học sinh có điểm.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Dữ liệu thiếu ghi riêng, không thành 0.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Nhóm dưới 5 học sinh hiện “mẫu quá nhỏ”; dòng khối không cho phép trừ ra nhóm nhỏ.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Ghi kỳ dữ liệu, nguồn, ngày xuất.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có bảng xếp hạng lớp, giáo viên; không có tên học sinh.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mỗi nhóm cần rà soát có câu hỏi, người phụ trách, hạn.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có câu kết luận nguyên nhân chưa kiểm; có câu “tương quan không chứng minh nhân quả” nếu so hai chỉ số.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Quyền chia sẻ: chỉ người được giao, quyền xem.</li>
+</ul>
+<p>Ca kiểm thử:</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>9A2 Toán</td>
+<td>TB 199,5/35 = 5,70; dưới 5: 9/35 = 25,7%; thiếu 3/38 = 7,9%; CẦN RÀ SOÁT</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cố ý chia 9A2 cho sĩ số</td>
+<td>5,25 và (9+3)/38 = 31,6% → sai, vì coi 3 em thiếu là dưới 5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9CĐ (4 học sinh)</td>
+<td>“mẫu quá nhỏ” ở TB, tỷ lệ; không có cờ rà soát</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Khối Toán, điều kiện ≥ 5 HS</td>
+<td>966,2/151 = 6,40; 24/151 = 15,9%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Khối Toán, quên điều kiện</td>
+<td>996,2/155 = 6,43 → suy ngược được 9CĐ = 7,5 → sai quy tắc</td>
+</tr>
+<tr>
+<td>6</td>
+<td>9A1 Toán sửa thiếu điểm thành 2</td>
+<td>“LỖI sĩ số” (39 + 2 ≠ 40)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Khối Ngữ văn (4 lớp)</td>
+<td>1012,8/154 = 6,58; dưới 5: 14/154 = 9,1%; không lớp nào cần rà soát</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Bỏ bộ lọc sau khi lọc 9A2</td>
+<td>Hiện lại đủ 10 dòng, số khối không đổi</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai nhanh: điểm TB lớp nào thấp bất thường so với kỳ trước, xem ngay cột thiếu điểm; nếu tổng khối khác tổng các lớp đang hiển thị, kiểm điều kiện nhóm nhỏ.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Không có điểm số. Dashboard dùng chỉ số chuyên cần (số ngày trẻ có mặt / số ngày học dự kiến của nhóm lớp) và khảo sát hài lòng của phụ huynh (số phiếu chọn “hài lòng” / số phiếu đã trả lời, ghi số phiếu chưa trả lời). Không đưa dữ liệu sức khỏe, cân nặng từng trẻ lên dashboard chung; không dùng dashboard để chẩn đoán. Nhóm dưới 5 trẻ ẩn số liệu.</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>Chỉ số dựa trên kết quả đánh giá định kỳ môn Toán, Tiếng Việt theo quy định đánh giá tiểu học hiện hành (TT 27/2020, đã được sửa đổi bởi TT 89/2026); không tự quy đổi kết quả nhận xét thành điểm số. Nhóm cần hỗ trợ do GV rà soát cùng minh chứng bài làm; dashboard chỉ gợi ý nơi cần xem.</p>
+<h3 id="thcs">THCS</h3>
+<p>Như ví dụ trong bài. Có thể thêm chỉ số theo môn ở khối 9 trước kỳ cuối học kỳ; với các môn lớp 9 Sở ra đề chung cuối kỳ (nếu có), so sánh kết quả giữa các lớp vẫn chỉ dùng để rà soát, không đánh giá giáo viên.</p>
+<h3 id="thpt">THPT</h3>
+<p>Phổ điểm thi thử theo môn cho lớp 12: dùng biểu đồ phân bố (bao nhiêu bài trong từng khoảng điểm), ghi mẫu số là số bài dự thi. Không dự báo đỗ/trượt cho từng học sinh, không công bố danh sách theo điểm. Nhóm học tự chọn có ít học sinh gộp lại hoặc ẩn.</p>
+<p>Điều kiện khó khăn: không có máy tính trong phòng họp thì in trang ChiSo và HanhDong (một trang A4), không in dữ liệu từng lớp nếu có nhóm nhỏ. Không có mạng thì dashboard bảng tính vẫn chạy ngoại tuyến trên máy.</p>
+<p><strong>Cảnh báo pháp lý:</strong> Chỉ thị 37/CT-TTg yêu cầu không lấy riêng tỷ lệ khá giỏi, tốt nghiệp để khen thưởng; dashboard này không dùng cho thi đua, khen thưởng hay xếp loại giáo viên. Quy định đánh giá học sinh THCS, THPT (TT 22/2021) đã được sửa đổi bởi TT 89/2026; bài không nêu ngưỡng xếp loại hay xét lên lớp, ngưỡng 20% chỉ là quy ước sàng lọc nội bộ. Dữ liệu điểm gắn với học sinh là dữ liệu cá nhân: xử lý đúng mục đích, tối thiểu (Luật 91/2025, Điều 3); phân quyền giới hạn truy cập (NĐ 356/2025, Điều 4 khoản 2). Ẩn nhóm dưới 5 học sinh là biện pháp nội bộ của khóa học. Các trích dẫn trên chưa qua người duyệt pháp lý của khóa.</p>
+<p><strong>Chỉ số hiệu quả</strong> (đo theo tổ, khối; không xếp hạng cá nhân; baseline là kỳ kiểm tra trước khi áp dụng):</p>
+<table>
+<thead>
+<tr>
+<th>Chỉ số</th>
+<th>Baseline (giả lập)</th>
+<th>Cách đo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thời gian chuẩn bị số liệu cho họp hội đồng</td>
+<td>6 giờ</td>
+<td>PHT tự ghi</td>
+</tr>
+<tr>
+<td>Số nhận xét trong biên bản có mẫu số</td>
+<td>2/9</td>
+<td>Đếm trong biên bản</td>
+</tr>
+<tr>
+<td>Số nhóm cần rà soát có kết quả rà soát ghi lại đúng hạn</td>
+<td>Chưa có</td>
+<td>Cột cuối trang HanhDong</td>
+</tr>
+<tr>
+<td>Số lần công bố nhóm dưới 5 học sinh</td>
+<td>1</td>
+<td>Mục tiêu 0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Kịch bản 45 phút cho PHT hướng dẫn tổ trưởng (người được hướng dẫn tự bấm, người hướng dẫn hỏi):</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Mục tiêu: đọc câu “9A2 học kém” và bảng số mục 3</td>
+<td>“Câu nhận xét ban đầu thiếu những gì?”</td>
+</tr>
+<tr>
+<td>5–13</td>
+<td>Bản chất: 4 phần của chỉ số; dữ liệu thiếu; nhóm nhỏ; tương quan</td>
+<td>“Mẫu số của tỷ lệ dưới 5 là gì?”</td>
+</tr>
+<tr>
+<td>13–23</td>
+<td>Demo: Lab L09 lọc khối 9, xem thẻ mẫu quá nhỏ, đặt lại bộ lọc</td>
+<td>“Vì sao lab không hiện điểm nhóm này?”</td>
+</tr>
+<tr>
+<td>23–38</td>
+<td>Thực hành: mỗi tổ trưởng làm Bước 2–5 trên tệp tải về, rồi viết 1 dòng hành động</td>
+<td>“Nếu chia cho sĩ số, 9A2 ra bao nhiêu? Vì sao sai?”</td>
+</tr>
+<tr>
+<td>38–45</td>
+<td>Phản hồi: đọc chéo nhận xét của nhau, gạch câu gán nguyên nhân</td>
+<td>“Ai duyệt trước khi trình hội đồng? Khi nào không dùng AI?”</td>
+</tr>
+</tbody>
+</table>
+<p>Hoạt động đồng đẳng: hai tổ trưởng đổi bảng tính, chạy ca kiểm thử 2, 5, 6 trên bảng của nhau. Hỗ trợ 1:1 cho người chưa quen hàm SUMIFS: viết công thức một lần cùng nhau với từng điều kiện tách dòng, để họ tự thêm điều kiện thứ hai.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 4 tiêu chí (0 = chưa thấy, 1 = đang hình thành, 2 = đạt, 3 = tốt) và trả lời 4 câu hỏi có phản hồi. Minh chứng nộp vào <strong>P6</strong>: ảnh trang ChiSo có mẫu số (dữ liệu giả lập), bảng hành động rà soát, một đoạn nhận xét đã sửa (có cả bản nháp ban đầu để thấy chỗ sửa), ảnh cài đặt chia sẻ ở quyền xem.</p>
+<p>Hành động tiếp theo: dùng cùng cấu trúc cho kỳ kiểm tra cuối học kỳ I; trước khi họp, ghi kết quả rà soát của 9A2 (hoặc nhóm tương ứng ở trường) vào cột cuối và so với kỳ này.</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m08-dashboard-chat-luong--mn/" data-level="MN"><span class="badge">Mầm non</span><strong style="display:block;margin:.35rem 0">Dashboard bảng tính + Bảng hành động rà soát + Quy ước phân quyền (P6)</strong><span class="hint">Trường Mầm non Hoa Mai, xã Đồng Tâm (hư cấu), 7 nhóm lớp, 152 trẻ, 18 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m08-dashboard-chat-luong--th/" data-level="TH"><span class="badge">Tiểu học</span><strong style="display:block;margin:.35rem 0">Dashboard bảng tính + Bảng hành động rà soát + Quy chế phân quyền (P6)</strong><span class="hint">Trường Tiểu học Sơn Ca, xã Xuân Hòa (hư cấu), 16 lớp, 486 học sinh, 29 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m08-dashboard-chat-luong--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Dashboard bảng tính + Bảng hành động rà soát + SOP 7 bước (P6)</strong><span class="hint">Trường THCS Minh Họa, xã Hòa Bình (hư cấu), 24 lớp, 960 học sinh, 52 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m08-dashboard-chat-luong--thpt/" data-level="THPT"><span class="badge">THPT</span><strong style="display:block;margin:.35rem 0">Dashboard phổ điểm + Bảng hành động rà soát ôn tập + Quy chế phân quyền (P6)</strong><span class="hint">Trường THPT Lam Giang, phường Nam Thành (hư cấu), 30 lớp, 1.210 học sinh, 74 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. Lớp 9A2 có 38 học sinh, 35 em có điểm Toán, tổng điểm 199,5. Điểm trung bình đúng là bao nhiêu?</legend><label class="opt"><input type="radio" name="q-pb-m08-dashboard-chat-luong-0" value="0"> <span>199,5/38 = 5,25</span></label><label class="opt"><input type="radio" name="q-pb-m08-dashboard-chat-luong-0" value="1"> <span>199,5/35 = 5,70, ghi rõ 3 em thiếu điểm</span></label><label class="opt"><input type="radio" name="q-pb-m08-dashboard-chat-luong-0" value="2"> <span>Không tính được vì thiếu điểm</span></label><div class="feedback" aria-live="polite" hidden></div><template>Mẫu số là số học sinh có điểm. Ba em thiếu điểm là dữ liệu thiếu, không phải điểm 0; ghi số thiếu bên cạnh để người đọc biết.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Nhóm 9CĐ có 4 học sinh. Dashboard trình hội đồng nên hiển thị thế nào?</legend><label class="opt"><input type="radio" name="q-pb-m08-dashboard-chat-luong-1" value="0"> <span>Hiện điểm trung bình 7,5 như các lớp khác</span></label><label class="opt"><input type="radio" name="q-pb-m08-dashboard-chat-luong-1" value="1"> <span>Ghi &quot;mẫu quá nhỏ&quot;, không hiện điểm và tỷ lệ; tổng khối tính trên các lớp từ 5 học sinh trở lên và ghi chú điều đó</span></label><label class="opt"><input type="radio" name="q-pb-m08-dashboard-chat-luong-1" value="2"> <span>Xóa nhóm khỏi dữ liệu gốc</span></label><div class="feedback" aria-live="polite" hidden></div><template>Nhóm dưới 5 học sinh dễ nhận diện cá nhân. Nếu tổng khối gồm nhóm nhỏ còn 4 lớp kia hiện đủ, người đọc trừ ra được điểm của nhóm nhỏ.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Lớp truy cập kho bài tập nhiều hơn có điểm trung bình cao hơn. Nhận xét nào đúng?</legend><label class="opt"><input type="radio" name="q-pb-m08-dashboard-chat-luong-2" value="0"> <span>Kho bài tập làm tăng điểm, nên bắt mọi lớp truy cập</span></label><label class="opt"><input type="radio" name="q-pb-m08-dashboard-chat-luong-2" value="1"> <span>Hai chỉ số cùng chiều; chưa biết nguyên nhân, cần tìm hiểu thêm trước khi kết luận</span></label><label class="opt"><input type="radio" name="q-pb-m08-dashboard-chat-luong-2" value="2"> <span>Lớp điểm thấp lười học</span></label><div class="feedback" aria-live="polite" hidden></div><template>Tương quan không chứng minh nhân quả. Có thể lớp học tốt truy cập nhiều hơn, hoặc cả hai cùng phụ thuộc yếu tố khác như thiết bị ở nhà.</template></fieldset><fieldset data-answer="1"><legend>Câu 4. Có nên dùng tỷ lệ dưới 5 của từng lớp để xếp loại giáo viên dạy lớp đó?</legend><label class="opt"><input type="radio" name="q-pb-m08-dashboard-chat-luong-3" value="0"> <span>Có, vì là số liệu khách quan</span></label><label class="opt"><input type="radio" name="q-pb-m08-dashboard-chat-luong-3" value="1"> <span>Không; dashboard dùng để rà soát và hỗ trợ, không xếp hạng lớp hay giáo viên</span></label><label class="opt"><input type="radio" name="q-pb-m08-dashboard-chat-luong-3" value="2"> <span>Có, nếu đã ẩn tên học sinh</span></label><div class="feedback" aria-live="polite" hidden></div><template>Một chỉ số không phản ánh đủ bối cảnh lớp. Chỉ thị 37/CT-TTg cũng nêu không lấy riêng tỷ lệ khá giỏi, tốt nghiệp để khen thưởng.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Định nghĩa chỉ số</th><td><label class="opt"><input type="radio" name="r-pb-m08-dashboard-chat-luong-0" value="0" data-ri="0"> <span>Chỉ có con số, không có công thức</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m08-dashboard-chat-luong-0" value="1" data-ri="0"> <span>Có công thức nhưng thiếu mẫu số hoặc kỳ dữ liệu</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m08-dashboard-chat-luong-0" value="2" data-ri="0"> <span>Mỗi chỉ số có tử số, mẫu số, kỳ dữ liệu, nguồn</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m08-dashboard-chat-luong-0" value="3" data-ri="0"> <span>Như mức 2, có ghi hạn chế của chỉ số và cách cập nhật</span></label></td></tr><tr><th scope="row">Xử lý dữ liệu thiếu và nhóm nhỏ</th><td><label class="opt"><input type="radio" name="r-pb-m08-dashboard-chat-luong-1" value="0" data-ri="1"> <span>Tính dữ liệu thiếu là 0 hoặc công bố nhóm dưới 5 học sinh</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m08-dashboard-chat-luong-1" value="1" data-ri="1"> <span>Tách dữ liệu thiếu nhưng vẫn hiện nhóm nhỏ</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m08-dashboard-chat-luong-1" value="2" data-ri="1"> <span>Tách dữ liệu thiếu, ẩn nhóm dưới 5 học sinh</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m08-dashboard-chat-luong-1" value="3" data-ri="1"> <span>Như mức 2, chặn được suy ngược nhóm nhỏ từ tổng khối</span></label></td></tr><tr><th scope="row">Nhóm cần rà soát và hành động</th><td><label class="opt"><input type="radio" name="r-pb-m08-dashboard-chat-luong-2" value="0" data-ri="2"> <span>Xếp hạng lớp hoặc giáo viên</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m08-dashboard-chat-luong-2" value="1" data-ri="2"> <span>Liệt kê nhóm cần chú ý nhưng không có hành động</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m08-dashboard-chat-luong-2" value="2" data-ri="2"> <span>Mỗi nhóm có câu hỏi rà soát, người phụ trách, hạn</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m08-dashboard-chat-luong-2" value="3" data-ri="2"> <span>Như mức 2, có kết quả rà soát được ghi lại và so sánh kỳ sau</span></label></td></tr><tr><th scope="row">Diễn giải</th><td><label class="opt"><input type="radio" name="r-pb-m08-dashboard-chat-luong-3" value="0" data-ri="3"> <span>Kết luận nguyên nhân từ một con số</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m08-dashboard-chat-luong-3" value="1" data-ri="3"> <span>Có thận trọng nhưng vẫn ngầm quy lỗi cho lớp, giáo viên</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m08-dashboard-chat-luong-3" value="2" data-ri="3"> <span>Tách mô tả với chẩn đoán, nêu giả thuyết cần kiểm</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m08-dashboard-chat-luong-3" value="3" data-ri="3"> <span>Như mức 2, ghi rõ tương quan không phải nhân quả và nguồn kiểm chứng</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-pb-m08-dashboard-chat-luong">Ghi chú riêng cho bài này</label><textarea id="notes-pb-m08-dashboard-chat-luong" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#ct37-2026"><strong>37/CT-TTg</strong></a> – Về tăng cường phòng, chống gian lận thi cử, kiểm tra, đánh giá trong giáo dục và đào tạo · <em>Không lấy riêng tỷ lệ khá giỏi, tốt nghiệp để khen thưởng</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 3 – nguyên tắc xử lý dữ liệu cá nhân</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#nd356-2025"><strong>356/2025/NĐ-CP</strong></a> – Quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân · <em>Điều 4 khoản 2 – phân quyền giới hạn truy cập</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#tt22-2021"><strong>22/2021/TT-BGDĐT</strong></a> – Quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông · <em>Quy định đánh giá học sinh THCS, THPT – đã được sửa đổi bởi TT 89/2026</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 89/2026/TT-BGDĐT (văn bản sửa đổi).</div></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tô phân số – web mini mẫu (Trường Minh Họa)</title>
+<style>
+:root{--ink:#10233f;--line:#1f3a5f;--ok:#0f766e;--bad:#a33;--bg:#f7f9fc;--focus:#b45309}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header,main,footer{max-width:860px;margin:0 auto;padding:12px 16px}
+h1{font-size:1.45rem;margin:.4rem 0}
+h2{font-size:1.15rem;margin:.2rem 0 .6rem}
+.note{font-size:.92rem;color:#334}
+.levels,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+button{font:inherit;padding:8px 14px;border-radius:8px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+button[aria-pressed="true"]{background:var(--line);color:#fff}
+button:focus-visible,.part:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.card{background:#fff;border:1px solid #c9d3e0;border-radius:12px;padding:16px;margin:12px 0}
+.task{font-size:1.15rem;font-weight:600;margin:.3rem 0}
+svg.shape{width:100%;max-width:420px;height:auto;touch-action:none;display:block;margin:10px auto;user-select:none}
+.part{fill:#fff;stroke:var(--line);stroke-width:2;cursor:pointer}
+.part.on{fill:url(#hatch)}
+.part:focus{outline:none;stroke:var(--focus);stroke-width:5}
+.status{font-weight:600;text-align:center}
+.msg{padding:10px 12px;border-radius:8px;margin:8px 0 0;border-left:6px solid}
+.msg.ok{background:#e6f4f1;border-color:var(--ok)}
+.msg.bad{background:#fdecea;border-color:var(--bad)}
+input[type=number]{font:inherit;width:5.5em;padding:6px;border:2px solid var(--line);border-radius:6px;min-height:44px}
+label{font-weight:600}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+td,th{border:1px solid #c9d3e0;padding:4px 8px;text-align:left;vertical-align:top}
+#sheet{display:none}
+#sheet svg{max-width:300px;page-break-inside:avoid}
+@media print{
+  body{background:#fff}
+  .levels,main>*:not(#sheet),footer{display:none!important}
+  #sheet{display:block}
+  .part.on{fill:#fff}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f4b740"/><line x1="0" y1="0" x2="0" y2="10" stroke="#7a4a00" stroke-width="3"/></pattern></defs></svg>
+<header>
+  <h1>Tô phân số</h1>
+  <p class="note">Web mini mẫu cho bài T10 (EDU AI Leadership Hub). Chạy ngoại tuyến, không gọi mạng, không đăng nhập, không lưu dữ liệu học sinh. Hình tự vẽ bằng SVG; phần đã tô có màu và vạch chéo.</p>
+  <div class="levels" role="group" aria-label="Chọn mức bài tập">
+    <button type="button" data-level="1" aria-pressed="true">Mức 1 · Tô theo phân số</button>
+    <button type="button" data-level="2" aria-pressed="false">Mức 2 · Phân số bằng nhau</button>
+    <button type="button" data-level="3" aria-pressed="false">Mức 3 · Tự chia hình</button>
+  </div>
+</header>
+<main>
+  <section class="card" aria-labelledby="task">
+    <p id="progress" class="note"></p>
+    <p id="task" class="task"></p>
+    <div id="divide" class="row" hidden>
+      <label for="den">Chia hình thành bao nhiêu phần bằng nhau? (1–12)</label>
+      <input id="den" type="number" min="1" max="12" step="1" inputmode="numeric">
+      <button type="button" id="btnDivide">Chia hình</button>
+    </div>
+    <div id="shapeWrap"></div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div class="row">
+      <button type="button" id="btnCheck">Kiểm tra</button>
+      <button type="button" id="btnClear">Xóa phần tô</button>
+      <button type="button" id="btnNext">Bài tiếp</button>
+      <button type="button" id="btnReset">Làm lại từ đầu</button>
+      <button type="button" id="btnPrint">In phiếu</button>
+    </div>
+    <div id="msg" role="status" aria-live="polite"></div>
+    <p class="note">Cách tô: bấm từng phần hoặc giữ và kéo qua nhiều phần. Bàn phím: Tab đến hình, phím mũi tên chuyển phần, Enter hoặc Space để tô/bỏ tô.</p>
+  </section>
+  <section class="card" aria-labelledby="eqh">
+    <h2 id="eqh">So sánh hai phân số</h2>
+    <div class="row">
+      <label for="a">Tử số 1</label><input id="a" type="number" min="0" value="1">
+      <label for="b">Mẫu số 1</label><input id="b" type="number" min="1" value="2">
+    </div>
+    <div class="row">
+      <label for="c">Tử số 2</label><input id="c" type="number" min="0" value="2">
+      <label for="d">Mẫu số 2</label><input id="d" type="number" min="1" value="4">
+      <button type="button" id="btnEq">So sánh</button>
+    </div>
+    <div id="eqMsg" role="status" aria-live="polite"></div>
+    <div id="eqShapes"></div>
+  </section>
+  <section class="card">
+    <details id="testBox"><summary>Kiểm thử tích hợp (dành cho GV duyệt)</summary>
+      <p class="note">Chạy các ca kiểm thử logic ngay trong trình duyệt. Thêm <code>#tu-kiem</code> vào cuối địa chỉ để tự chạy khi mở trang.</p>
+      <button type="button" id="btnTest">Chạy kiểm thử</button>
+      <div id="testOut" aria-live="polite"></div>
+    </details>
+  </section>
+  <section id="sheet" aria-label="Phiếu in"></section>
+</main>
+<footer class="note">Bài tập là mẫu do nhóm biên soạn viết; GV kiểm tra trước khi dùng với học sinh. Phiên bản 1.0.0 (16/12/2026). Giấy phép CC BY 4.0 – nhóm biên soạn EDU AI Leadership Hub.</footer>
+<script>
+(function () {
+  'use strict';
+  var LEVELS = {
+    1: [{ n: 1, d: 2, parts: 2, shape: 'rect' }, { n: 3, d: 4, parts: 4, shape: 'pie' }, { n: 2, d: 3, parts: 3, shape: 'rect' }, { n: 5, d: 6, parts: 6, shape: 'pie' }, { n: 3, d: 8, parts: 8, shape: 'rect' }],
+    2: [{ n: 1, d: 2, parts: 4, shape: 'rect' }, { n: 1, d: 3, parts: 6, shape: 'pie' }, { n: 3, d: 4, parts: 8, shape: 'rect' }, { n: 2, d: 5, parts: 10, shape: 'rect' }, { n: 2, d: 3, parts: 12, shape: 'pie' }],
+    3: [{ n: 1, d: 2, shape: 'rect' }, { n: 3, d: 4, shape: 'pie' }, { n: 2, d: 3, shape: 'rect' }, { n: 3, d: 5, shape: 'rect' }]
+  };
+  var state = { level: 1, idx: 0, parts: 0, on: [] };
+  var NS = 'http://www.w3.org/2000/svg';
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- Logic thuần (được kiểm thử) ---------- */
+  function equivalent(a, b, c, d) { return a * d === b * c; }
+  function toInt(str) { var s = String(str).trim(); return /^\d+$/.test(s) ? parseInt(s, 10) : null; }
+  function fmt(x) { return String(Math.round(x * 100) / 100).replace('.', ','); }
+  function multiples(d) { var r = []; for (var k = d; k <= 12; k += d) r.push(k); return r; }
+  function validateFraction(n, d) {
+    var tn = toInt(n), td = toInt(d);
+    if (tn === null || td === null) return { ok: false, error: 'Tử số và mẫu số phải là số tự nhiên (0, 1, 2, …); không để trống, không dùng số âm hay số thập phân.' };
+    if (td === 0) return { ok: false, error: 'Mẫu số không thể bằng 0: không thể chia một hình thành 0 phần bằng nhau.' };
+    if (tn > 999 || td > 999) return { ok: false, error: 'Dùng số nhỏ hơn 1000.' };
+    return { ok: true, n: tn, d: td };
+  }
+  function validateDivide(str, t) {
+    var v = toInt(str);
+    if (v === null) return { ok: false, error: 'Nhập một số tự nhiên từ 1 đến 12.' };
+    if (v === 0) return { ok: false, error: 'Mẫu số không thể bằng 0: không thể chia hình thành 0 phần bằng nhau.' };
+    if (v > 12) return { ok: false, error: 'Hình chỉ chia tối đa 12 phần để còn nhìn rõ.' };
+    if (v % t.d !== 0) return { ok: false, error: 'Chia ' + v + ' phần thì ' + t.n + '/' + t.d + ' ứng với ' + fmt(t.n * v / t.d) + ' phần, không phải số phần nguyên. Chọn số phần là bội của ' + t.d + ' (' + multiples(t.d).join(', ') + ').' };
+    return { ok: true, value: v };
+  }
+  function judge(t, parts, painted) {
+    if (painted === 0) return { ok: false, text: 'Chưa tô phần nào. Bấm hoặc kéo qua các phần để tô.' };
+    if (equivalent(painted, parts, t.n, t.d)) {
+      var s = 'Đúng. Bạn tô ' + painted + '/' + parts + ' hình.';
+      if (parts !== t.d) s += ' ' + painted + '/' + parts + ' = ' + t.n + '/' + t.d + ' vì ' + painted + ' × ' + t.d + ' = ' + t.n + ' × ' + parts + ' = ' + (painted * t.d) + '.';
+      else s += ' Tử số ' + t.n + ' là số phần được tô, mẫu số ' + t.d + ' là số phần bằng nhau của cả hình.';
+      return { ok: true, text: s };
+    }
+    var need = t.n * parts / t.d, diff = need - painted;
+    var w = 'Chưa đúng. Bạn đang tô ' + painted + '/' + parts + ' hình. ';
+    if (parts === t.d) w += 'Phân số ' + t.n + '/' + t.d + ' nghĩa là tô ' + t.n + ' phần trong ' + t.d + ' phần bằng nhau. ';
+    else { var k = parts / t.d; w += 'Hình chia ' + parts + ' phần, gấp ' + k + ' lần mẫu số ' + t.d + '. Nhân cả tử và mẫu với ' + k + ': ' + t.n + '/' + t.d + ' = ' + (t.n * k) + '/' + parts + ', nên cần tô ' + need + ' phần. '; }
+    w += diff > 0 ? 'Hãy tô thêm ' + diff + ' phần.' : 'Hãy bỏ tô ' + (-diff) + ' phần.';
+    return { ok: false, text: w };
+  }
+
+  /* ---------- Vẽ hình ---------- */
+  function el(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function drawShape(shape, parts, on, interactive) {
+    var svg = el('svg', { viewBox: shape === 'pie' ? '0 0 420 260' : '0 0 420 140', 'class': 'shape' });
+    svg.setAttribute('role', interactive ? 'group' : 'img');
+    svg.setAttribute('aria-label', (shape === 'pie' ? 'Hình tròn' : 'Hình chữ nhật') + ' chia ' + parts + ' phần bằng nhau');
+    for (var i = 0; i < parts; i++) {
+      var p;
+      if (shape === 'rect') { var w = 400 / parts; p = el('rect', { x: (10 + i * w).toFixed(2), y: 10, width: w.toFixed(2), height: 120 }); }
+      else if (parts === 1) p = el('circle', { cx: 210, cy: 130, r: 120 });
+      else {
+        var a0 = -Math.PI / 2 + i * 2 * Math.PI / parts, a1 = a0 + 2 * Math.PI / parts;
+        p = el('path', { d: 'M210 130 L' + (210 + 120 * Math.cos(a0)).toFixed(2) + ' ' + (130 + 120 * Math.sin(a0)).toFixed(2) + ' A120 120 0 0 1 ' + (210 + 120 * Math.cos(a1)).toFixed(2) + ' ' + (130 + 120 * Math.sin(a1)).toFixed(2) + ' Z' });
+      }
+      p.setAttribute('class', 'part' + (on[i] ? ' on' : ''));
+      if (interactive) {
+        p.setAttribute('tabindex', i === 0 ? '0' : '-1');
+        p.setAttribute('role', 'button');
+        p.setAttribute('aria-pressed', on[i] ? 'true' : 'false');
+        p.setAttribute('aria-label', 'Phần ' + (i + 1) + ' trên ' + parts);
+        p.setAttribute('data-i', i);
+      }
+      svg.appendChild(p);
+    }
+    return svg;
+  }
+
+  /* ---------- Giao diện bài tập ---------- */
+  function current() { return LEVELS[state.level][state.idx]; }
+  function painted() { return state.on.filter(Boolean).length; }
+  function msgTo(box, ok, text) { box.innerHTML = ''; var p = document.createElement('p'); p.className = 'msg ' + (ok ? 'ok' : 'bad'); p.textContent = (ok ? '✓ ' : '✗ ') + text; box.appendChild(p); }
+  function updateStatus() { $('status').textContent = state.parts ? 'Đã tô ' + painted() + ' trên ' + state.parts + ' phần.' : ''; }
+  function setPart(node, val) {
+    state.on[+node.getAttribute('data-i')] = val;
+    node.classList.toggle('on', val);
+    node.setAttribute('aria-pressed', val ? 'true' : 'false');
+    updateStatus();
+  }
+  function render() {
+    var t = current();
+    $('progress').textContent = 'Mức ' + state.level + ' · Bài ' + (state.idx + 1) + '/' + LEVELS[state.level].length;
+    $('task').textContent = state.level === 1 ? 'Tô màu ' + t.n + '/' + t.d + ' hình.'
+      : state.level === 2 ? 'Hình được chia ' + t.parts + ' phần bằng nhau. Tô để phần tô bằng ' + t.n + '/' + t.d + ' hình.'
+      : 'Tự chia hình thành số phần bằng nhau phù hợp, rồi tô ' + t.n + '/' + t.d + ' hình.';
+    $('divide').hidden = state.level !== 3;
+    var wrap = $('shapeWrap');
+    wrap.innerHTML = '';
+    if (state.parts > 0) { var svg = drawShape(t.shape, state.parts, state.on, true); wrap.appendChild(svg); bindShape(svg); }
+    else { var p = document.createElement('p'); p.className = 'note'; p.textContent = 'Nhập số phần rồi bấm "Chia hình".'; wrap.appendChild(p); }
+    updateStatus();
+  }
+  function setup() {
+    state.parts = state.level === 3 ? 0 : current().parts;
+    state.on = []; for (var i = 0; i < state.parts; i++) state.on.push(false);
+    $('msg').innerHTML = '';
+    $('den').value = '';
+    render();
+  }
+  function bindShape(svg) {
+    var dragging = false, mode = true;
+    svg.addEventListener('pointerdown', function (e) {
+      var n = e.target.closest ? e.target.closest('.part') : null;
+      if (!n) return;
+      e.preventDefault();
+      dragging = true;
+      mode = !state.on[+n.getAttribute('data-i')];
+      setPart(n, mode);
+      if (n.focus) n.focus();
+      if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+    });
+    svg.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var n = document.elementFromPoint(e.clientX, e.clientY);
+      if (n && n.classList && n.classList.contains('part') && svg.contains(n) && state.on[+n.getAttribute('data-i')] !== mode) setPart(n, mode);
+    });
+    function stop() { dragging = false; }
+    svg.addEventListener('pointerup', stop);
+    svg.addEventListener('pointercancel', stop);
+    svg.addEventListener('keydown', function (e) {
+      var n = e.target.closest ? e.target.closest('.part') : null;
+      if (!n) return;
+      var list = svg.querySelectorAll('.part'), i = +n.getAttribute('data-i'), j;
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); setPart(n, !state.on[i]); return; }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % list.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + list.length) % list.length;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = list.length - 1;
+      else return;
+      e.preventDefault();
+      n.setAttribute('tabindex', '-1');
+      list[j].setAttribute('tabindex', '0');
+      list[j].focus();
+    });
+  }
+  function syncLevelButtons() {
+    var bs = document.querySelectorAll('[data-level]');
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', String(+bs[i].getAttribute('data-level') === state.level));
+  }
+
+  /* ---------- So sánh phân số ---------- */
+  function compare() {
+    var out = $('eqMsg'), sh = $('eqShapes');
+    sh.innerHTML = '';
+    var f1 = validateFraction($('a').value, $('b').value), f2 = validateFraction($('c').value, $('d').value);
+    if (!f1.ok) return msgTo(out, false, 'Phân số 1: ' + f1.error);
+    if (!f2.ok) return msgTo(out, false, 'Phân số 2: ' + f2.error);
+    var eq = equivalent(f1.n, f1.d, f2.n, f2.d), p1 = f1.n * f2.d, p2 = f2.n * f1.d;
+    msgTo(out, eq, f1.n + '/' + f1.d + (eq ? ' = ' : ' ≠ ') + f2.n + '/' + f2.d + ' vì ' + f1.n + ' × ' + f2.d + ' = ' + p1 + (eq ? ', bằng ' : ', khác ') + f2.n + ' × ' + f1.d + ' = ' + p2 + ' (so sánh tích chéo).');
+    var drawable = true;
+    [f1, f2].forEach(function (f) {
+      if (f.d <= 12 && f.n <= f.d) {
+        var on = []; for (var i = 0; i < f.d; i++) on.push(i < f.n);
+        var s = drawShape('rect', f.d, on, false);
+        s.setAttribute('aria-label', 'Hình chữ nhật chia ' + f.d + ' phần bằng nhau, tô ' + f.n + ' phần');
+        sh.appendChild(s);
+      } else drawable = false;
+    });
+    if (!drawable) { var p = document.createElement('p'); p.className = 'note'; p.textContent = 'Chỉ vẽ hình khi mẫu số không quá 12 và tử số không lớn hơn mẫu số.'; sh.appendChild(p); }
+  }
+
+  /* ---------- Phiếu in ---------- */
+  function buildSheet() {
+    var s = $('sheet'), list = LEVELS[state.level];
+    s.innerHTML = '';
+    var h = document.createElement('h2'); h.textContent = 'Phiếu bài tập phân số – Mức ' + state.level; s.appendChild(h);
+    var who = document.createElement('p'); who.textContent = 'Họ và tên: ……………………………  Lớp: ………  (Tô bằng bút chì.)'; s.appendChild(who);
+    list.forEach(function (t, i) {
+      var p = document.createElement('p');
+      p.textContent = 'Bài ' + (i + 1) + '. ' + (state.level === 1 ? 'Tô ' + t.n + '/' + t.d + ' hình.'
+        : state.level === 2 ? 'Hình có ' + t.parts + ' phần bằng nhau. Tô để được ' + t.n + '/' + t.d + ' hình.'
+        : 'Kẻ chia hình thành các phần bằng nhau, rồi tô ' + t.n + '/' + t.d + ' hình.');
+      s.appendChild(p);
+      s.appendChild(drawShape(t.shape, state.level === 3 ? 1 : t.parts, [], false));
+    });
+    var h3 = document.createElement('h3'); h3.textContent = 'Đáp án cho GV'; s.appendChild(h3);
+    var ol = document.createElement('ol');
+    list.forEach(function (t) {
+      var li = document.createElement('li');
+      li.textContent = state.level === 3 ? 'Số phần là bội của ' + t.d + ' (' + multiples(t.d).join(', ') + '); ví dụ chia ' + t.d + ' phần, tô ' + t.n + ' phần.' : 'Tô ' + (t.n * t.parts / t.d) + ' trên ' + t.parts + ' phần.';
+      ol.appendChild(li);
+    });
+    s.appendChild(ol);
+  }
+
+  /* ---------- Kiểm thử tích hợp ---------- */
+  function runTests() {
+    var T = [];
+    function add(name, pass) { T.push([name, !!pass]); }
+    add('1/2 và 2/4 tương đương', equivalent(1, 2, 2, 4));
+    add('3/4 và 6/8 tương đương', equivalent(3, 4, 6, 8));
+    add('1/2 và 2/3 không tương đương', !equivalent(1, 2, 2, 3));
+    add('Mẫu số 0 bị từ chối ở phần So sánh (1/0)', !validateFraction('1', '0').ok && /Mẫu số không thể bằng 0/.test(validateFraction('1', '0').error));
+    add('Mẫu số 0 bị từ chối ở Mức 3', !validateDivide('0', { n: 3, d: 4 }).ok);
+    add('Ô trống, số âm, số thập phân bị từ chối', !validateFraction('', '4').ok && !validateFraction('-1', '4').ok && !validateFraction('1.5', '4').ok);
+    add('Mức 3: chia 6 phần cho 3/4 bị từ chối, có giải thích 4,5 phần', !validateDivide('6', { n: 3, d: 4 }).ok && validateDivide('6', { n: 3, d: 4 }).error.indexOf('4,5') > -1);
+    add('Mức 3: chia 8 phần cho 3/4 được chấp nhận', validateDivide('8', { n: 3, d: 4 }).ok);
+    add('Mức 1: tô 3 trên 4 phần cho 3/4 là đúng', judge({ n: 3, d: 4 }, 4, 3).ok);
+    add('Mức 2: tô 1 trên 4 phần cho 1/2 là sai, gợi ý tô thêm 1 phần', !judge({ n: 1, d: 2 }, 4, 1).ok && judge({ n: 1, d: 2 }, 4, 1).text.indexOf('tô thêm 1 phần') > -1);
+    add('Mức 2: tô 2 trên 4 phần cho 1/2 là đúng (1/2 = 2/4)', judge({ n: 1, d: 2 }, 4, 2).ok);
+    add('Chưa tô phần nào thì không tính là đúng', !judge({ n: 1, d: 2 }, 2, 0).ok);
+    add('Ngân hàng bài Mức 1–2: số phần là bội của mẫu số, tử số nhỏ hơn mẫu số', [1, 2].every(function (l) { return LEVELS[l].every(function (t) { return t.parts % t.d === 0 && t.n < t.d && t.n > 0; }); }));
+    add('Hình vẽ có đúng số phần (6 phần hình tròn)', drawShape('pie', 6, [], false).querySelectorAll('.part').length === 6);
+    // Ca giao diện: chạy trên bài 1 Mức 2 rồi khôi phục trạng thái
+    var keep = { level: state.level, idx: state.idx };
+    state.level = 2; state.idx = 0; setup();
+    var parts = $('shapeWrap').querySelectorAll('.part');
+    parts[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    parts[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    parts[1].dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+    add('Bàn phím: Enter và Space tô được 2 phần, aria-pressed cập nhật', painted() === 2 && parts[1].getAttribute('aria-pressed') === 'true' && parts[1].getAttribute('tabindex') === '0');
+    $('btnCheck').click();
+    add('Nút Kiểm tra báo đúng khi tô 2/4 cho 1/2', /Đúng/.test($('msg').textContent));
+    $('btnClear').click();
+    add('Nút Xóa phần tô đưa về 0 phần', painted() === 0);
+    state.level = 3; state.idx = 1; setup(); $('den').value = '0'; $('btnDivide').click();
+    add('Giao diện Mức 3: nhập 0 phần hiện thông báo lỗi, không vẽ hình', /Mẫu số không thể bằng 0/.test($('msg').textContent) && !$('shapeWrap').querySelector('.part'));
+    state.level = keep.level; state.idx = keep.idx; syncLevelButtons(); setup();
+    var pass = T.filter(function (x) { return x[1]; }).length;
+    var out = $('testOut');
+    out.innerHTML = '';
+    var sum = document.createElement('p'); sum.id = 'testSummary'; sum.className = 'msg ' + (pass === T.length ? 'ok' : 'bad');
+    sum.textContent = 'Kết quả: ' + pass + '/' + T.length + ' ca đạt.'; out.appendChild(sum);
+    var tb = document.createElement('table'), hr = tb.insertRow(); hr.innerHTML = '<th scope="col">Ca kiểm thử</th><th scope="col">Kết quả</th>';
+    T.forEach(function (x) { var r = tb.insertRow(); r.insertCell().textContent = x[0]; r.insertCell().textContent = x[1] ? 'Đạt' : 'KHÔNG ĐẠT'; });
+    out.appendChild(tb);
+    return { pass: pass, total: T.length };
+  }
+
+  /* ---------- Gắn sự kiện ---------- */
+  var lv = document.querySelectorAll('[data-level]');
+  for (var i = 0; i < lv.length; i++) lv[i].addEventListener('click', function () { state.level = +this.getAttribute('data-level'); state.idx = 0; syncLevelButtons(); setup(); });
+  $('btnCheck').addEventListener('click', function () {
+    if (!state.parts) return msgTo($('msg'), false, 'Chưa chia hình. Nhập số phần rồi bấm "Chia hình".');
+    var r = judge(current(), state.parts, painted()); msgTo($('msg'), r.ok, r.text);
+  });
+  $('btnClear').addEventListener('click', function () { state.on = state.on.map(function () { return false; }); $('msg').innerHTML = ''; render(); });
+  $('btnNext').addEventListener('click', function () { state.idx = (state.idx + 1) % LEVELS[state.level].length; setup(); });
+  $('btnReset').addEventListener('click', function () {
+    state.level = 1; state.idx = 0; syncLevelButtons(); setup();
+    $('a').value = '1'; $('b').value = '2'; $('c').value = '2'; $('d').value = '4';
+    $('eqMsg').innerHTML = ''; $('eqShapes').innerHTML = ''; $('testOut').innerHTML = '';
+  });
+  $('btnDivide').addEventListener('click', function () {
+    var r = validateDivide($('den').value, current());
+    if (!r.ok) { state.parts = 0; state.on = []; render(); return msgTo($('msg'), false, r.error); }
+    state.parts = r.value; state.on = []; for (var k = 0; k < r.value; k++) state.on.push(false);
+    $('msg').innerHTML = ''; render();
+  });
+  $('den').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btnDivide').click(); });
+  $('btnEq').addEventListener('click', compare);
+  $('btnPrint').addEventListener('click', function () { buildSheet(); window.print(); });
+  $('btnTest').addEventListener('click', runTests);
+  setup();
+  if (location.hash === '#tu-kiem') { $('testBox').open = true; runTests(); }
+})();
+</script>
+</body>
+</html>

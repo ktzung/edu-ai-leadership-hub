@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Học sinh lớp 3–4 xếp thẻ mũi tên để dẫn một rô-bốt giấy trên lưới 5 × 5 tránh ô đá tới thư viện, rồi tìm lệnh sai trong một chương trình có lỗi. Bài chạy hoàn toàn &quot;rút phích&quot; bằng thẻ và lưới in; máy tính chỉ là phần mở rộng."><title>Xếp lệnh dẫn robot trên lưới – &quot;Rô-bốt đi đúng đường&quot; · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><span aria-current="page">Xếp lệnh dẫn robot trên lưới – &quot;Rô-bốt đi đúng đường&quot;</span></li></ol></nav><article class="lesson" data-lesson-id="kit-k13-co-ban"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Tiểu học</span><span class="badge muted">Cơ bản</span><span class="badge muted">35 phút</span><span class="badge muted">K13</span></p><h1>Xếp lệnh dẫn robot trên lưới – &quot;Rô-bốt đi đúng đường&quot;</h1><p class="lead">Học sinh lớp 3–4 xếp thẻ mũi tên để dẫn một rô-bốt giấy trên lưới 5 × 5 tránh ô đá tới thư viện, rồi tìm lệnh sai trong một chương trình có lỗi. Bài chạy hoàn toàn &quot;rút phích&quot; bằng thẻ và lưới in; máy tính chỉ là phần mở rộng.</p><dl class="kv"><dt>Dành cho</dt><dd>Giáo viên, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b6/">Buổi 6: AI sư phạm, khảo thí, dashboard và AI Skills</a></dd><dt>Cần có trước</dt><dd>Học sinh phân biệt được trái, phải, lên, xuống trên tờ giấy đặt trước mặt; GV in phiếu lưới A4 và cắt thẻ lệnh trước giờ học</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Học sinh viết được dãy 5–6 thẻ lệnh mũi tên đưa rô-bốt từ ô xuất phát tới đích mà không đi vào ô đá, kiểm chứng bằng cách cho bạn &quot;chạy&quot; từng thẻ</li><li>Học sinh chỉ ra được số thứ tự của lệnh sai đầu tiên trong một chương trình có lỗi và sửa bằng cách đổi chỗ hai thẻ cạnh nhau</li><li>Học sinh nói được câu &quot;máy làm đúng từng lệnh theo thứ tự, không tự đoán ý người viết&quot;</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-k13-cb">p-k13-cb</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Lớp 3A ở <strong>Trường Minh Họa</strong> (trường giả lập) học Tin học tại phòng máy 20 máy cho 34 học sinh. GV A quan sát một tiết lập trình kéo thả: nhóm HS_DEMO_04 và HS_DEMO_05 bấm “chạy” 17 lần, mỗi lần thêm hoặc bớt một khối, cuối cùng nhân vật tới đích. Khi GV hỏi “khối thứ ba làm gì?”, hai em không trả lời được. Ba máy hỏng, sáu em ngồi xem bạn bấm.</p>
+<p>Hệ quả nếu cứ dạy theo cách này:</p>
+<ul>
+<li>Học sinh tưởng lập trình là “bấm thử cho tới khi được”, không hình thành thói quen dự đoán từng bước.</li>
+<li>Khi chương trình sai, các em xóa hết làm lại thay vì tìm lệnh sai đầu tiên.</li>
+<li>Lớp thiếu máy thì một phần ba học sinh không được thực hành.</li>
+</ul>
+<p>Bài này đưa phần cốt lõi ra khỏi màn hình: mỗi nhóm có một lưới giấy, một rô-bốt giấy và một bộ thẻ mũi tên. Dữ liệu và tên trong bài là hư cấu.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p><strong>Chương trình</strong> là một dãy lệnh có thứ tự. Máy (ở đây là “rô-bốt”) làm đúng từng lệnh, từ trái sang phải, không bỏ qua và không tự đoán ý người viết. Ẩn dụ đời thường: chỉ đường cho bạn mới chuyển tới bằng mảnh giấy “đi thẳng 2 nhà, rẽ phải”; nếu viết nhầm một dòng, bạn sẽ đi nhầm dù các dòng khác đúng.</p>
+<p><strong>Khung 4C của bài:</strong></p>
+<ul>
+<li><strong>Context</strong> (bối cảnh): rô-bốt thủ thư của trường cần mang sách từ cổng (ô A5) tới thư viện (ô D2), trên đường có ba ô đá.</li>
+<li><strong>Challenge</strong> (thử thách): viết dãy thẻ ngắn nhất để rô-bốt tới thư viện mà không đâm vào đá; sau đó tìm lỗi trong chương trình của “bạn rô-bốt tập sự”.</li>
+<li><strong>Concept</strong> (khái niệm): lệnh, thứ tự lệnh, chạy thử từng bước, lỗi đầu tiên.</li>
+<li><strong>Conclusion</strong> (kết luận): HS tự nói “đổi thứ tự là đổi đường đi; sửa lỗi bắt đầu từ lệnh sai đầu tiên”.</li>
+</ul>
+<p><strong>Yêu cầu cần đạt</strong> bài hướng tới (diễn đạt của nhóm biên soạn): HS thực hiện được một việc theo đúng trình tự các bước, biểu diễn các bước bằng dãy lệnh đơn giản và nhận ra bước sai. GV đối chiếu nguyên văn trong Chương trình môn Tin học cấp tiểu học thuộc Chương trình GDPT 2018 (TT 32/2018, đã sửa đổi bởi TT 17/2025), mạch nội dung về giải quyết vấn đề với sự trợ giúp của máy tính, đúng lớp mình dạy. Bài không ghi mã yêu cầu vì nhóm biên soạn chưa đối chiếu từng dòng.</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa trong bài</th>
+<th>Dễ nhầm với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lệnh</td>
+<td>Một thẻ mũi tên, rô-bốt đi đúng 1 ô</td>
+<td>Một “bước chân” tùy ý dài ngắn</td>
+</tr>
+<tr>
+<td>Chương trình</td>
+<td>Cả dãy thẻ, đọc từ trái sang phải</td>
+<td>Đích đến</td>
+</tr>
+<tr>
+<td>Lỗi (bug)</td>
+<td>Lệnh làm rô-bốt đi sai, ra khỏi lưới hoặc vào đá</td>
+<td>Cả chương trình hỏng hết</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ đúng: → → → ↑ ↑ ↑ (A5 → D5 → D2). Phản ví dụ: → → ↑ ↑ ↑ → cũng 6 thẻ, cũng “3 phải 3 lên” nhưng lệnh thứ 4 đưa rô-bốt vào ô đá C3.</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Cho HS nhìn hình, đặt ngón tay lên ô R, đi theo đường nét đứt và đếm số ô. Câu hỏi quan sát: “Vì sao đường nét đứt không đi thẳng lên trước?” (vì đi lên từ A5 rồi sang phải sẽ gặp đá B4 hoặc C2).</p>
+<figure class="visual">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="k13cb-fig1-t k13cb-fig1-d" xmlns="http://www.w3.org/2000/svg">
+<title id="k13cb-fig1-t">Lưới 5 × 5 dẫn rô-bốt tới thư viện</title>
+<desc id="k13cb-fig1-d">Lưới 5 cột A đến E, 5 hàng 1 đến 5 tính từ trên xuống. Rô-bốt R ở ô A5 góc dưới trái. Đích thư viện ở ô D2. Ba ô đá có chữ Đá ở B4, C2, C3. Đường nét đứt đi từ A5 sang phải tới D5 rồi lên tới D2, ứng với chương trình phải, phải, phải, lên, lên, lên. Bên phải là bảng 4 thẻ lệnh.</desc>
+<style>.g{fill:#fff;stroke:#1f3a5f;stroke-width:1.5}.r{fill:#d9d9d9;stroke:#1f3a5f;stroke-width:1.5}.l{font:13px system-ui,sans-serif;fill:#10233f}.b{font:700 14px system-ui,sans-serif;fill:#10233f}</style>
+<g transform="translate(40,40)">
+<rect class="g" x="0" y="0" width="44" height="44"/><rect class="g" x="44" y="0" width="44" height="44"/><rect class="g" x="88" y="0" width="44" height="44"/><rect class="g" x="132" y="0" width="44" height="44"/><rect class="g" x="176" y="0" width="44" height="44"/>
+<rect class="g" x="0" y="44" width="44" height="44"/><rect class="g" x="44" y="44" width="44" height="44"/><rect class="r" x="88" y="44" width="44" height="44"/><rect class="g" x="132" y="44" width="44" height="44" stroke-width="3"/><rect class="g" x="176" y="44" width="44" height="44"/>
+<rect class="g" x="0" y="88" width="44" height="44"/><rect class="g" x="44" y="88" width="44" height="44"/><rect class="r" x="88" y="88" width="44" height="44"/><rect class="g" x="132" y="88" width="44" height="44"/><rect class="g" x="176" y="88" width="44" height="44"/>
+<rect class="g" x="0" y="132" width="44" height="44"/><rect class="r" x="44" y="132" width="44" height="44"/><rect class="g" x="88" y="132" width="44" height="44"/><rect class="g" x="132" y="132" width="44" height="44"/><rect class="g" x="176" y="132" width="44" height="44"/>
+<rect class="g" x="0" y="176" width="44" height="44" stroke-width="3"/><rect class="g" x="44" y="176" width="44" height="44"/><rect class="g" x="88" y="176" width="44" height="44"/><rect class="g" x="132" y="176" width="44" height="44"/><rect class="g" x="176" y="176" width="44" height="44"/>
+<text class="l" x="17" y="-8">A</text><text class="l" x="61" y="-8">B</text><text class="l" x="105" y="-8">C</text><text class="l" x="149" y="-8">D</text><text class="l" x="193" y="-8">E</text>
+<text class="l" x="-18" y="27">1</text><text class="l" x="-18" y="71">2</text><text class="l" x="-18" y="115">3</text><text class="l" x="-18" y="159">4</text><text class="l" x="-18" y="203">5</text>
+<text class="b" x="98" y="71">Đá</text><text class="b" x="98" y="115">Đá</text><text class="b" x="54" y="159">Đá</text>
+<text class="b" x="138" y="64">Đích</text><text class="l" x="137" y="80">thư viện</text>
+<text class="b" x="10" y="196">R</text><text class="l" x="4" y="212">xuất phát</text>
+<polyline points="30,198 154,198 154,72" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="7 5"/>
+</g>
+<text class="b" x="330" y="50">Thẻ lệnh (mỗi thẻ đi đúng 1 ô)</text>
+<rect class="g" x="330" y="64" width="160" height="34"/><text class="l" x="342" y="86">→  sang phải 1 ô</text>
+<rect class="g" x="500" y="64" width="160" height="34"/><text class="l" x="512" y="86">←  sang trái 1 ô</text>
+<rect class="g" x="330" y="108" width="160" height="34"/><text class="l" x="342" y="130">↑  lên 1 ô</text>
+<rect class="g" x="500" y="108" width="160" height="34"/><text class="l" x="512" y="130">↓  xuống 1 ô</text>
+<text class="b" x="330" y="180">Đường nét đứt = chương trình</text>
+<text class="l" x="330" y="202">→ → → ↑ ↑ ↑  (A5 → B5 → C5 → D5 → D4 → D3 → D2)</text>
+<text class="l" x="330" y="230">Ô xám có chữ "Đá": rô-bốt không được đi vào.</text>
+<text class="l" x="330" y="250">Ô viền đậm: xuất phát và đích.</text>
+</svg>
+<figcaption>Hình 1. Lưới rô-bốt thủ thư và một chương trình đúng (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI, “rút phích”</td>
+<td>Lưới in, rô-bốt giấy, thẻ mũi tên</td>
+<td>Giấy in, kéo</td>
+<td>GV phải cắt thẻ trước</td>
+<td><strong>Mặc định</strong> cho tiết đầu</td>
+</tr>
+<tr>
+<td>AI chat (GV dùng)</td>
+<td>Nháp thêm lưới và chương trình lỗi theo prompt <code>p-k13-cb</code></td>
+<td>Tùy dịch vụ, kiểm tra trang chính thức</td>
+<td>Có thể ra lưới không có đường đi hoặc đáp án sai; GV phải tự chạy lại</td>
+<td>Cần thêm đề luyện cho nhóm nhanh</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Tạo trang web lưới có kéo thả thẻ</td>
+<td>Cần môi trường Agent được phép</td>
+<td>Phải kiểm thử từng ca; HS không dùng Agent</td>
+<td>Tổ muốn có bản trình chiếu dùng lại</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có</td>
+<td>Môi trường lập trình kéo thả cho trẻ mà trường đang dùng</td>
+<td>Thường miễn phí, kiểm tra trang chính thức</td>
+<td>Dễ quay lại thử–sai</td>
+<td>Tiết sau, khi HS đã quen dự đoán trên giấy</td>
+</tr>
+</tbody>
+</table>
+<p>Lab L13 của khóa có phần thuật toán tìm kiếm, không có lưới rô-bốt, nên bài này dùng đồ dùng thật.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p><strong>Chuẩn bị (trước giờ 15 phút):</strong> mỗi nhóm 3 HS một phiếu lưới A4 (in từ mục 6), một rô-bốt giấy (hình vuông 3 cm có mũi nhọn chỉ hướng), 6 thẻ → , 4 thẻ ↑, 3 thẻ ←, 3 thẻ ↓ cắt từ giấy bìa; một băng giấy dài làm “khay chương trình”. Nếu lớp có sân gạch ô vuông, kẻ phấn lưới 5 × 5 để chơi “rô-bốt người”.</p>
+<p><strong>Bước 1. Khởi động “rô-bốt người” (phút 0–5).</strong> GV đóng vai rô-bốt, HS đọc to lệnh. GV cố tình làm đúng từng chữ: HS nói “đi tới cửa” thì GV hỏi “tới là mấy bước?”.</p>
+<ul>
+<li>Kết quả nhìn thấy: HS bật cười và tự chuyển sang nói “sang phải 1 ô”.</li>
+<li>Lỗi thường gặp: GV “hiểu ý” và làm luôn. Cách sửa: GV chỉ làm khi lệnh có trong 4 thẻ.</li>
+</ul>
+<p><strong>Bước 2. Giới thiệu lưới và luật (phút 5–9).</strong> Chiếu hoặc dán Hình 1 lên bảng. Luật: một thẻ là một ô; đọc thẻ từ trái sang phải; vào ô đá hoặc ra khỏi lưới là chương trình dừng và có lỗi.</p>
+<ul>
+<li>Lỗi thường gặp: HS đếm luôn ô xuất phát là ô thứ nhất. Cách sửa: đặt rô-bốt lên A5, nói “chưa đi bước nào”, rồi mới đặt thẻ đầu.</li>
+</ul>
+<p><strong>Bước 3. Nhóm viết chương trình Bài 1 (phút 9–17).</strong> Mỗi nhóm có ba vai, đổi vai sau mỗi bài: <em>người viết</em> xếp thẻ lên khay, <em>người chạy</em> đẩy rô-bốt theo thẻ và nói tên ô, <em>người kiểm</em> đối chiếu với luật. GV đi quanh, chỉ hỏi “rô-bốt đang ở ô nào?”.</p>
+<ul>
+<li>Kết quả: khay có 6 thẻ; người chạy nói “B5, C5, D5, D4, D3, D2”.</li>
+<li>Lỗi thường gặp: nhóm đặt 7 thẻ vì đi vòng. Gợi ý: “có cách nào bớt một thẻ không?”.</li>
+</ul>
+<p><strong>Bước 4. Bài 2 – đổi đích (phút 17–22).</strong> Rô-bốt xuất phát ở E1 mang sách tới B3. Nhóm viết, đổi phiếu với nhóm bên cạnh để chạy thử.</p>
+<p><strong>Bước 5. Bài 3 – tìm lỗi của rô-bốt tập sự (phút 22–29).</strong> Chương trình dán sẵn trên phiếu: → → ↑ ↑ → ↑. Nhóm chạy từng thẻ, khoanh lệnh sai đầu tiên, sửa bằng cách đổi chỗ <strong>hai thẻ cạnh nhau</strong>.</p>
+<ul>
+<li>Lỗi thường gặp: HS gạch lệnh cuối vì “rô-bốt không tới đích”. Cách sửa: yêu cầu ghi tên ô sau mỗi lệnh vào hàng ô trống dưới chương trình.</li>
+</ul>
+<p><strong>Bước 6. Chốt Conclusion (phút 29–33).</strong> Hai nhóm có cách khác nhau cho Bài 1 lên bảng. GV hỏi: “cùng 6 thẻ, cùng 3 phải 3 lên, sao một cách đúng một cách sai?” HS nói kết luận bằng lời của mình.</p>
+<p><strong>Bước 7. Phiếu thoát (phút 33–35).</strong> Mỗi HS làm câu 4 của phiếu, nộp cho GV.</p>
+<p><strong>Storyboard video</strong> (GV tự quay bằng điện thoại, 60–90 giây, không quay mặt HS, dùng cho HS vắng hoặc tổ khác xem):</p>
+<table>
+<thead>
+<tr>
+<th>Khung</th>
+<th>Hình</th>
+<th>Lời thoại / phụ đề</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Cận cảnh lưới giấy, rô-bốt ở A5</td>
+<td>“Rô-bốt thủ thư cần tới thư viện. Mỗi thẻ là một ô.”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tay GV đặt lần lượt 6 thẻ lên khay</td>
+<td>“Đọc thẻ từ trái sang phải.”</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Rô-bốt đi theo thẻ, chữ tên ô hiện ở góc</td>
+<td>“B5, C5, D5, D4, D3, D2. Tới nơi.”</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Đổi thứ tự thẻ, rô-bốt dừng ở ô đá C3</td>
+<td>“Cùng số thẻ, khác thứ tự: rô-bốt đâm vào đá ở lệnh thứ 4.”</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Màn hình chữ trắng nền xanh</td>
+<td>“Đổi thứ tự là đổi đường đi. Sửa từ lệnh sai đầu tiên.”</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p><strong>Phiếu học tập – Rô-bốt thủ thư</strong> (in A4, dùng lưới như Hình 1; ô đá B4, C2, C3)</p>
+<p>Họ tên hoặc mã nhóm: ………… Lớp: ……</p>
+<ol>
+<li>Rô-bốt ở A5. Xếp thẻ để rô-bốt tới thư viện D2, không vào ô đá, dùng ít thẻ nhất. Vẽ mũi tên vào 6 ô: ☐ ☐ ☐ ☐ ☐ ☐</li>
+<li>Rô-bốt ở E1. Viết chương trình để tới ô B3: ☐ ☐ ☐ ☐ ☐</li>
+<li>Chương trình của rô-bốt tập sự, xuất phát A5, muốn tới D2: → → ↑ ↑ → ↑. Ghi tên ô sau mỗi lệnh: ….. ….. ….. ….. ….. ….. Lệnh sai đầu tiên là lệnh thứ ….. Đổi chỗ hai thẻ cạnh nhau để sửa: …………………</li>
+<li>(Phiếu thoát) Điền vào chỗ trống: “Rô-bốt làm đúng từng lệnh theo ……….., không tự ……….. ý người viết.”</li>
+</ol>
+<p>Câu lệnh cho GV soạn thêm đề: <code>p-k13-cb</code> trong thư viện Prompt, biến <em>lớp</em>, <em>kích thước lưới</em>, <em>vị trí ô đá</em>, <em>số bài</em>. Tự làm: GV dùng prompt tạo một lưới mới, rồi <strong>tự chạy tay</strong> đáp án AI đưa trước khi in. Nhóm xong sớm: viết chương trình cho bạn khác chạy, đích do bạn chọn.</p>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p><strong>Đáp án:</strong></p>
+<ul>
+<li>Câu 1: có đúng hai chương trình 6 lệnh: → → → ↑ ↑ ↑ hoặc → → ↑ → ↑ ↑ (A5, B5, C5, C4, D4, D3, D2). Không có cách nào ít hơn 6 thẻ vì cần 3 ô sang phải và 3 ô lên.</li>
+<li>Câu 2: ← ← ← ↓ ↓ (E1, D1, C1, B1, B2, B3). Đây là cách 5 lệnh duy nhất; đi xuống trước sẽ gặp đá C2 hoặc C3.</li>
+<li>Câu 3: tên ô B5, C5, C4, rồi lệnh thứ 4 (↑) đưa vào C3 là ô đá. Lệnh sai đầu tiên là <strong>lệnh thứ 4</strong>. Sửa: đổi chỗ thẻ 4 và thẻ 5 thành → → ↑ → ↑ ↑ (B5, C5, C4, D4, D3, D2), trùng cách thứ hai của câu 1.</li>
+<li>Câu 4: “thứ tự”, “đoán”.</li>
+</ul>
+<p>Ghi chú cho GV: khi soạn đề lỗi mới, <strong>tự chạy tay</strong> cả chương trình lỗi lẫn bản sửa. Một yêu cầu nghe hợp lý như “sửa đúng một thẻ” có thể không có lời giải trên lưới có nhiều ô đá; nhóm biên soạn đã gặp trường hợp này khi thử chương trình ↑ ↑ → → ↑ → (sai ở lệnh 4, ô C3) và phải đổi đề.</p>
+<p>Checklist trước khi in phiếu:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Mỗi bài có ít nhất một đường đi, đã chạy tay bằng rô-bốt giấy.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Ô đá, xuất phát, đích phân biệt bằng chữ, không chỉ bằng màu (in đen trắng vẫn đọc được).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Đáp án ghi cả dãy tên ô, không chỉ dãy mũi tên.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không dùng tên HS thật trên phiếu mẫu.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Ca kiểm thử</th>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A5: → → → ↑ ↑ ↑</td>
+<td>Tới D2 sau 6 lệnh</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A5: → → ↑ ↑ ↑ →</td>
+<td>Dừng ở lệnh 4, ô đá C3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A5: ↑ ↑ ↑ → → →</td>
+<td>Dừng ở lệnh 5, ô đá C2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>E1: ← ← ← ↓ ↓</td>
+<td>Tới B3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A5: ←</td>
+<td>Ra khỏi lưới ngay lệnh 1</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện HS hiểu sai: HS đúng đáp án nhưng không nói được tên ô sau lệnh thứ 3 là đang chép của nhóm khác.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p><strong>Lớp 3:</strong> giữ lưới 4 × 4, một ô đá, tối đa 4 thẻ; HS chơi “rô-bốt người” trên sân trước khi làm phiếu.</p>
+<p><strong>Lớp 4:</strong> thêm thẻ lặp “× 3” đặt trước một mũi tên: → × 3, ↑ × 3 chạy giống ca 1. HS so sánh số thẻ (2 thẻ lặp thay 6 thẻ đơn). Sau đó chuyển sang môi trường kéo thả của trường, viết lại đúng chương trình đã chạy trên giấy rồi mới bấm chạy.</p>
+<p><strong>Phương án ngoại tuyến/bản in:</strong> toàn bộ bài chạy bằng lưới giấy và thẻ lệnh, không dùng màn hình; mất điện hoặc phòng máy hỏng không ảnh hưởng. Hình 1 in đen trắng vẫn đọc được vì ô đá có chữ. Thiếu giấy bìa: HS vẽ mũi tên lên vở, dùng cục tẩy làm rô-bốt. Lớp đông 40 em: chơi “rô-bốt người” theo dãy bàn, mỗi bàn là một ô.</p>
+<p><strong>Hòa nhập:</strong> HS khó phân biệt trái–phải đeo dây buộc tóc ở tay phải; thẻ có thêm chữ “phải”, “trái”.</p>
+<p><strong>Không dùng AI với HS:</strong> HS tiểu học không vào công cụ AI trong bài này. GV chỉ dùng AI để nháp đề, không nhập tên HS hay kết quả bài làm.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<h3 id="dành-cho-cbql-không-chuyên-môn-môn-này">Dành cho CBQL không chuyên môn môn này</h3>
+<p>Bản chất: bài dạy tư duy “dự đoán trước, chạy sau”, không dạy dùng máy. Dấu hiệu GV làm đúng: HS nói to tên ô khi đẩy rô-bốt; GV hỏi nhiều hơn chỉ; nhóm có ba vai và đổi vai. Dấu hiệu chưa đúng: GV đọc đáp án cho cả lớp chép; HS chỉ đếm “3 phải 3 lên” mà không chạy thử; tiết học chờ sửa máy. Ba câu hỏi để trao đổi với GV sau dự giờ: (1) “Em nào sai ở Bài 3, và em đã sửa từ lệnh thứ mấy?” (2) “Thầy cô đã chạy tay đáp án trước khi in chưa, có bài nào không có lời giải không?” (3) “Tiết sau trên máy, thầy cô làm gì để HS không quay lại bấm thử–sai?”</p>
+<h3 id="kịch-bản-ttcm-tập-huấn-tổ-35-phút">Kịch bản TTCM tập huấn tổ (35 phút)</h3>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–4</td>
+<td>TTCM đóng rô-bốt người, GV trong tổ ra lệnh mơ hồ</td>
+<td>“Vì sao rô-bốt không làm theo ý mình?”</td>
+</tr>
+<tr>
+<td>4–12</td>
+<td>GV tự giải Bài 1–3 trên phiếu, không xem đáp án</td>
+<td>“Câu 1 có mấy cách 6 lệnh?”</td>
+</tr>
+<tr>
+<td>12–20</td>
+<td>Đổi phiếu chạy thử chéo, tìm ca sai trong bảng mục 7</td>
+<td>“Bài 3 sai từ lệnh thứ mấy?”</td>
+</tr>
+<tr>
+<td>20–28</td>
+<td>Mỗi GV dùng prompt <code>p-k13-cb</code> nháp một lưới mới và tự chạy đáp án</td>
+<td>“Đáp án AI có đi qua ô đá không?”</td>
+</tr>
+<tr>
+<td>28–35</td>
+<td>Thống nhất lịch dạy, chọn người dạy mẫu, phiếu dự giờ dùng rubric</td>
+<td>“Khi nào không cần máy tính?”</td>
+</tr>
+</tbody>
+</table>
+<p>Hoạt động đồng đẳng: hai GV đổi lưới tự tạo, mỗi người chạy đề của người kia. Hỗ trợ 1:1: GV mới ngồi cùng TTCM dạy thử Bước 3 với 3 HS trong giờ ra chơi.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>GV tự đánh giá theo rubric 3 tiêu chí (0 = chưa thấy, 1 = đang hình thành, 2 = đạt, 3 = tốt) dựa trên phiếu của 5 nhóm ngẫu nhiên. Nhận xét HS bằng lời, ghi điều em làm được và bước tiếp theo, theo Quy định đánh giá học sinh tiểu học (TT 27/2020 đã được sửa đổi bởi TT 89/2026); không chấm điểm số cho phiếu này. Trích dẫn văn bản trong bài chưa qua người duyệt pháp lý.</p>
+<p>Minh chứng nộp vào <strong>P6</strong>: ảnh phiếu đã làm (che tên HS), lưới tự tạo kèm đáp án đã chạy tay, ghi chép 3 câu hỏi CBQL. Hành động tiếp theo: tiết sau chuyển đúng chương trình Bài 1 sang môi trường kéo thả và so sánh số lần bấm chạy với tiết trước.</p>
+<section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="1"><legend>Câu 1. Rô-bốt ở A5, chạy chương trình ↑ ↑ ↑ → → → trên lưới của bài. Điều gì xảy ra?</legend><label class="opt"><input type="radio" name="q-kit-k13-co-ban-0" value="0"> <span>Rô-bốt tới đích D2</span></label><label class="opt"><input type="radio" name="q-kit-k13-co-ban-0" value="1"> <span>Rô-bốt đi A4, A3, A2, B2 rồi lệnh thứ 5 đưa vào ô đá C2</span></label><label class="opt"><input type="radio" name="q-kit-k13-co-ban-0" value="2"> <span>Rô-bốt đi ra ngoài lưới</span></label><div class="feedback" aria-live="polite" hidden></div><template>Ba lệnh lên đưa rô-bốt từ A5 tới A2, lệnh thứ tư tới B2, lệnh thứ năm sang C2 là ô đá. Chương trình sai từ lệnh thứ 5.</template></fieldset><fieldset data-answer="0"><legend>Câu 2. Vì sao không được &quot;đổi chỗ&quot; hai thẻ trong chương trình đúng → → → ↑ ↑ ↑ một cách tùy ý?</legend><label class="opt"><input type="radio" name="q-kit-k13-co-ban-1" value="0"> <span>Vì đổi thứ tự có thể đưa rô-bốt qua ô khác, kể cả ô đá</span></label><label class="opt"><input type="radio" name="q-kit-k13-co-ban-1" value="1"> <span>Vì số thẻ sẽ thay đổi</span></label><label class="opt"><input type="radio" name="q-kit-k13-co-ban-1" value="2"> <span>Vì rô-bốt chỉ hiểu thẻ màu đỏ</span></label><div class="feedback" aria-live="polite" hidden></div><template>Số thẻ không đổi nhưng đường đi đổi. Ví dụ → → ↑ ↑ ↑ → đi qua C3 là ô đá. Thứ tự là một phần của chương trình.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Chương trình đúng</th><td><label class="opt"><input type="radio" name="r-kit-k13-co-ban-0" value="0" data-ri="0"> <span>Chưa xếp được dãy lệnh hoặc rô-bốt đi ra ngoài lưới</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k13-co-ban-0" value="1" data-ri="0"> <span>Rô-bốt tới đích nhưng đi qua ô đá hoặc dư lệnh không cần thiết mà không nhận ra</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k13-co-ban-0" value="2" data-ri="0"> <span>Dãy 6 lệnh tới đích, không qua ô đá, bạn chạy thử xác nhận</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k13-co-ban-0" value="3" data-ri="0"> <span>Như mức 2 và tìm được cách đi thứ hai cũng 6 lệnh</span></label></td></tr><tr><th scope="row">Tìm và sửa lỗi</th><td><label class="opt"><input type="radio" name="r-kit-k13-co-ban-1" value="0" data-ri="1"> <span>Không chỉ ra được lệnh sai</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k13-co-ban-1" value="1" data-ri="1"> <span>Biết chương trình sai nhưng chỉ sai lệnh cuối hoặc viết lại toàn bộ</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k13-co-ban-1" value="2" data-ri="1"> <span>Chỉ đúng lệnh sai đầu tiên (lệnh thứ 4) và sửa bằng cách đổi chỗ thẻ 4 và thẻ 5</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k13-co-ban-1" value="3" data-ri="1"> <span>Như mức 2 và giải thích bằng lời vì sao các lệnh trước đó vẫn đúng</span></label></td></tr><tr><th scope="row">Giải thích bằng lời</th><td><label class="opt"><input type="radio" name="r-kit-k13-co-ban-2" value="0" data-ri="2"> <span>Không nói được</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k13-co-ban-2" value="1" data-ri="2"> <span>Đọc tên mũi tên nhưng không nói rô-bốt đang ở ô nào</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k13-co-ban-2" value="2" data-ri="2"> <span>Vừa chạy vừa nói được tên ô sau mỗi lệnh</span></label></td><td><label class="opt"><input type="radio" name="r-kit-k13-co-ban-2" value="3" data-ri="2"> <span>Nói được rô-bốt làm theo đúng thứ tự và không tự sửa lỗi cho người viết</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-kit-k13-co-ban">Ghi chú riêng cho bài này</label><textarea id="notes-kit-k13-co-ban" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt32-2018"><strong>32/2018/TT-BGDĐT</strong></a> – Chương trình giáo dục phổ thông · <em>Chương trình GDPT 2018, Chương trình môn Tin học (cấp tiểu học)</em><br><span class="badge">Còn hiệu lực, đã được sửa đổi</span><span class="badge muted">Chưa mở bản chính thức</span><span class="badge warn">Chưa có người duyệt pháp lý</span><div class="warn" role="note">Đọc cùng 17/2025/TT-BGDĐT (văn bản sửa đổi).</div></li><li><a href="/edu-ai-leadership-hub/legal/#tt17-2025"><strong>17/2025/TT-BGDĐT</strong></a> – Sửa đổi, bổ sung một số nội dung trong Chương trình giáo dục phổ thông ban hành kèm theo TT 32/2018/TT-BGDĐT · <em>Văn bản sửa đổi, bổ sung Chương trình GDPT 2018</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã khớp số hiệu, ngày trên cổng chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

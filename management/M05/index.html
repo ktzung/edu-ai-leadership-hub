@@ -1,0 +1,580 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Trường tổ chức đủ chuyên đề nhưng giáo viên ít dùng được, trong khi nhu cầu lớn nhất không được hỗ trợ. Bài này hướng dẫn tự đánh giá có minh chứng theo 6 miền của khung TT 18/2026, tổng hợp thành ma trận theo tổ đúng mẫu số, chọn miền ưu tiên, tính nguồn hỗ trợ và chạy chu kỳ coaching 4 tuần, không xếp hạng cá nhân."><title>M05 Bồi dưỡng sát nhu cầu bằng ma trận năng lực theo tổ · Cổng Bồi dưỡng CĐS &amp; AI</title><link rel="icon" href="/edu-ai-leadership-hub/favicon.svg" type="image/svg+xml"><script>
+      try {
+        const p = JSON.parse(localStorage.getItem('edu-ai-hub:prefs') || '{}');
+        if (p.theme) document.documentElement.dataset.theme = p.theme;
+        if (p.fs) document.documentElement.style.setProperty('--fs', p.fs + 'rem');
+      } catch (e) {}
+    </script><link rel="stylesheet" href="/edu-ai-leadership-hub/_astro/global.RDakx9QD.css"></head><body><a class="skip" href="#main">Bỏ qua, đến nội dung chính</a><header class="site-header"><div class="bar"><a class="brand" href="/edu-ai-leadership-hub/"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span></a><form class="search-form" role="search" action="/edu-ai-leadership-hub/search/" method="get"><label class="sr-only" for="q-top">Tìm kiếm</label><input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off"><button class="btn small" type="submit">Tìm</button></form><div class="tools no-print" aria-label="Tùy chọn hiển thị"><button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button><button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button><button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button></div><a class="trainer-shortcut" href="/edu-ai-leadership-hub/trainer/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"></path></svg> Giảng viên</a></div><nav class="nav" aria-label="Không gian chính"><details open><summary>Danh mục trang</summary><ul><li><a href="/edu-ai-leadership-hub/academy/" title="Lộ trình 4 ngày, 8 buổi học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span>8 buổi học</span></a></li><li><a href="/edu-ai-leadership-hub/management/" title="Quy trình chuẩn và biểu mẫu thực tế" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg><span>20 việc quản trị</span></a></li><li><a href="/edu-ai-leadership-hub/teaching/" title="Thiết kế bài dạy theo cấp, lớp, môn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg><span>Bài dạy</span></a></li><li><a href="/edu-ai-leadership-hub/leadership/" title="Hướng dẫn đồng nghiệp, dự giờ, nhân rộng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Bồi dưỡng GV</span></a></li><li><a href="/edu-ai-leadership-hub/lab/" title="Thực hành trực tiếp trên trình duyệt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><span>Thực hành AI</span></a></li><li><a href="/edu-ai-leadership-hub/resources/" title="Kho văn bản pháp lý, từ điển thuật ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg><span>Văn bản</span></a></li><li><a href="/edu-ai-leadership-hub/portfolio/" title="Danh mục 7 sản phẩm đầu ra (P1–P7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg><span>Sản phẩm</span></a></li></ul></details></nav></header><main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Vị trí trang"><ol><li><a href="/edu-ai-leadership-hub/">Trang chủ</a></li><li><a href="/edu-ai-leadership-hub/management/">Nghiệp vụ</a></li><li><span aria-current="page">M05 Bồi dưỡng sát nhu cầu bằng ma trận năng lực theo tổ</span></li></ol></nav><article class="lesson" data-lesson-id="pb-m05-boi-duong-theo-nhu-cau"><header><p class="badges"><span class="badge mo-rong" title="Nhãn truy vết: GỐC = kế thừa kịch bản 4 ngày; HIỆU CHỈNH = cập nhật pháp lý/kỹ thuật; MỞ RỘNG = bổ sung mới">MỞ RỘNG</span><span class="badge muted">Đang chờ duyệt</span><span class="badge muted">Mầm non</span><span class="badge muted">Tiểu học</span><span class="badge muted">THCS</span><span class="badge muted">THPT</span><span class="badge muted">Thành thạo</span><span class="badge muted">90 phút</span><span class="badge muted">M05</span></p><h1>Bồi dưỡng sát nhu cầu bằng ma trận năng lực theo tổ</h1><p class="lead">Trường tổ chức đủ chuyên đề nhưng giáo viên ít dùng được, trong khi nhu cầu lớn nhất không được hỗ trợ. Bài này hướng dẫn tự đánh giá có minh chứng theo 6 miền của khung TT 18/2026, tổng hợp thành ma trận theo tổ đúng mẫu số, chọn miền ưu tiên, tính nguồn hỗ trợ và chạy chu kỳ coaching 4 tuần, không xếp hạng cá nhân.</p><dl class="kv"><dt>Dành cho</dt><dd>Hiệu trưởng, Phó hiệu trưởng, Tổ trưởng chuyên môn</dd><dt>Thuộc buổi</dt><dd><a href="/edu-ai-leadership-hub/academy/session/b2/">Buổi 2: Quản trị hiện đại và dẫn dắt thay đổi</a></dd><dt>Cần có trước</dt><dd>Đã đọc phần giới thiệu khung năng lực số TT 18/2026 (6 miền, 20 năng lực thành phần, 3 cấp độ); Biết dùng hàm SUMIFS hoặc bảng tổng hợp (pivot) trong bảng tính</dd><dt>Phiên bản</dt><dd>1.0.0 · cập nhật 16/12/2026</dd></dl><div class="ok-box"><p><strong>Sau bài này, bạn làm được:</strong></p><ul><li>Thiết kế phiếu tự đánh giá 6 miền có minh chứng, nêu rõ mục đích và người được xem</li><li>Tổng hợp ma trận tổ × miền với tỷ lệ cấp 1 đúng mẫu số, gộp tổ dưới 5 người khi báo cáo</li><li>Chọn tối đa 2 miền ưu tiên, tính tỷ số hỗ trợ và lập nhóm coaching theo nguyện vọng</li><li>Chạy chu kỳ coaching 4 tuần với câu hỏi GROW và đo kết quả theo tổ, không xếp hạng</li></ul></div><p class="note" role="note">Bài đang ở trạng thái <strong>chờ duyệt</strong>: chưa có người duyệt chuyên môn và pháp lý ký xác nhận. Dùng để tập huấn thử, kiểm chứng trước khi áp dụng chính thức.</p><div class="toolbar no-print"><button class="btn" type="button" data-done aria-pressed="false">Đánh dấu đã học</button><button class="btn secondary" type="button" data-bookmark aria-pressed="false">Lưu để xem lại</button><button class="btn secondary" type="button" onclick="window.print()">In bài (A4)</button></div></header><div class="with-sidebar"><aside class="sidebar" aria-label="Mục lục bài"><strong>10 cấu phần</strong><ol><li><a href="#1-vấn-đề-thực">Vấn đề thực</a></li><li><a href="#2-hiểu-bản-chất">Hiểu bản chất</a></li><li><a href="#3-quan-sát-trực-quan">Quan sát trực quan</a></li><li><a href="#4-lựa-chọn-giải-pháp">Lựa chọn giải pháp</a></li><li><a href="#5-cầm-tay-chỉ-việc">Cầm tay chỉ việc</a></li><li><a href="#6-thực-hành-có-hướng-dẫn">Thực hành có hướng dẫn</a></li><li><a href="#7-kiểm-tra-sản-phẩm">Kiểm tra sản phẩm</a></li><li><a href="#8-vận-dụng-sáng-tạo">Vận dụng sáng tạo</a></li><li><a href="#9-hướng-dẫn-lại">Hướng dẫn lại</a></li><li><a href="#10-đánh-giá">Đánh giá</a></li></ol><strong>Lab</strong><ul><li><a href="/edu-ai-leadership-hub/lab/L01/">L01 Tự đánh giá chuyển đổi số bằng minh chứng</a></li><li><a href="/edu-ai-leadership-hub/lab/L07/">L07 Trình điền câu lệnh R-C-T-I-F</a></li></ul><strong>Prompt</strong><ul><li><a href="/edu-ai-leadership-hub/prompts/#p-m05">p-m05</a></li><li><a href="/edu-ai-leadership-hub/prompts/#p-r05">p-r05</a></li></ul><strong>Tài nguyên</strong><ul><li><a href="/edu-ai-leadership-hub/downloads/datasets/tu-danh-gia-nang-luc-so-theo-to.csv" download>Tự đánh giá năng lực số tổng hợp theo tổ × 6 miền – Trường Minh Họa (CSV)</a></li><li><a href="/edu-ai-leadership-hub/downloads/templates/ma-tran-nang-luc-coaching.md" download>Phiếu tự đánh giá, ma trận năng lực số theo tổ, kế hoạch coaching 4 tuần, phiếu GROW (Markdown)</a></li></ul></aside><div class="prose"><h2 id="1-vấn-đề-thực">1. Vấn đề thực</h2>
+<p>Năm học trước, <strong>Trường Minh Họa</strong> (trường giả lập, 34 giáo viên, 5 tổ A–E) tổ chức 3 chuyên đề bồi dưỡng chung: thiết kế trình chiếu, dùng bảng tương tác, nhập liệu phần mềm quản lý. Cả 34 GV đều dự, đủ điểm danh. Khảo sát cuối kỳ chỉ có <strong>9/34 GV (26,5%)</strong> trả lời “dùng được ngay trong công việc”.</p>
+<p>Trong khi đó, câu hỏi GV hỏi nhiều nhất trong nhóm tin nhắn của trường là cách dùng AI an toàn khi soạn bài, và chưa có buổi nào nói về việc này.</p>
+<p>Đầu học kỳ II, một bản kế hoạch dự thảo còn ghi: “Phân tầng đội ngũ theo TT 18/2026: 15–20% tiên phong, 60–70% đa số, 10–15% cần hỗ trợ một kèm một; nhóm cần hỗ trợ chủ yếu là GV lớn tuổi.” Kèm theo là một bảng xếp hạng 34 GV theo “điểm năng lực số”.</p>
+<p>Hệ quả khi làm sai:</p>
+<ul>
+<li>Thời gian bồi dưỡng dồn vào chủ đề nhiều người đã biết; nhu cầu lớn nhất bị bỏ qua.</li>
+<li>Gán tỷ lệ phân nhóm thành “quy định” là sai căn cứ: TT 18/2026 không quy định tỷ lệ này.</li>
+<li>Phân nhóm theo tuổi và xếp hạng công khai làm GV ngại tự đánh giá trung thực. Lần khảo sát sau, ai cũng tự chấm cao để khỏi bị xếp cuối, và dữ liệu mất giá trị.</li>
+</ul>
+<p>Mục tiêu của bài: bồi dưỡng <strong>theo nhu cầu đo được</strong>, đo theo <strong>tổ và miền năng lực</strong>, hỗ trợ bằng <strong>coaching đồng đẳng</strong> có sản phẩm thật, và <strong>không xếp hạng cá nhân</strong>. Mọi số liệu trong bài là dữ liệu giả lập.</p>
+<h2 id="2-hiểu-bản-chất">2. Hiểu bản chất</h2>
+<p>Bồi dưỡng sát nhu cầu giống <strong>may đo</strong>: đo trước, may sau. Tập huấn chung giống áo may sẵn một cỡ: có người vừa, nhiều người rộng, vài người chật.</p>
+<p>Khung năng lực số cho giáo viên, cán bộ quản lý theo TT 18/2026 có <strong>6 miền, 20 năng lực thành phần, 3 cấp độ; miền 6 là trí tuệ nhân tạo</strong>. Bài này gọi các miền là “Miền 1” đến “Miền 6”; tên đầy đủ từng miền và mô tả cấp độ <strong>đối chiếu tên miền trong phụ lục TT 18/2026</strong>. Cán bộ quản lý có phụ lục riêng, cần đọc trước khi ánh xạ năng lực.</p>
+<p>Ma trận năng lực là một bảng: hàng là tổ, cột là miền, mỗi ô là <strong>số GV tự đánh giá cấp 1 trên số GV đã trả lời</strong>. Ma trận cho thấy nhu cầu của <strong>nhóm</strong>, không cho thấy ai giỏi hơn ai.</p>
+<table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa trong bài</th>
+<th>Không phải là</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tự đánh giá có minh chứng</td>
+<td>GV tự chọn cấp độ và ghi một sản phẩm chứng minh</td>
+<td>Bài kiểm tra chấm điểm</td>
+</tr>
+<tr>
+<td>Nhóm nhu cầu</td>
+<td>Những GV muốn cùng phát triển một miền</td>
+<td>Nhóm xếp hạng giỏi/kém</td>
+</tr>
+<tr>
+<td>Coaching</td>
+<td>Người hỗ trợ đặt câu hỏi, người học tự làm việc thật của mình trong vài tuần</td>
+<td>Một buổi nghe giảng</td>
+</tr>
+<tr>
+<td>Người hỗ trợ đồng đẳng</td>
+<td>GV tự đánh giá cấp 3 ở một miền, <strong>tình nguyện</strong> hỗ trợ</td>
+<td>“GV giỏi nhất trường” được giao việc</td>
+</tr>
+<tr>
+<td>Chưa trả lời</td>
+<td>GV không chọn cấp độ ở miền đó</td>
+<td>Cấp 1</td>
+</tr>
+<tr>
+<td>Tỷ lệ 15–20/60–70/10–15</td>
+<td>Minh họa lập kế hoạch trong tài liệu gốc của khóa</td>
+<td>Quy định của TT 18/2026</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ đúng: “Miền 6 có 22/33 GV đã trả lời tự đánh giá cấp 1 (66,7%), cao nhất trong 6 miền, nên là ưu tiên học kỳ II.”</p>
+<p>Phản ví dụ: “GV A đứng thứ 34/34 về năng lực số.” Câu này không giúp lập kế hoạch, lộ thông tin cá nhân và khiến lần sau GV không tự đánh giá thật.</p>
+<h2 id="3-quan-sát-trực-quan">3. Quan sát trực quan</h2>
+<p>Bảng tổng hợp toàn trường (tệp <code>ds-tu-danh-gia-nang-luc-so-to</code>, dữ liệu giả lập):</p>
+<table>
+<thead>
+<tr>
+<th>Miền</th>
+<th style="text-align: right">Cấp 1</th>
+<th style="text-align: right">Cấp 2</th>
+<th style="text-align: right">Cấp 3</th>
+<th style="text-align: right">Chưa trả lời</th>
+<th style="text-align: right">Đã trả lời</th>
+<th style="text-align: right">Tỷ lệ cấp 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Miền 1</td>
+<td style="text-align: right">6</td>
+<td style="text-align: right">20</td>
+<td style="text-align: right">8</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">34</td>
+<td style="text-align: right">17,6%</td>
+</tr>
+<tr>
+<td>Miền 2</td>
+<td style="text-align: right">9</td>
+<td style="text-align: right">18</td>
+<td style="text-align: right">7</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">34</td>
+<td style="text-align: right">26,5%</td>
+</tr>
+<tr>
+<td>Miền 3</td>
+<td style="text-align: right">14</td>
+<td style="text-align: right">16</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">34</td>
+<td style="text-align: right">41,2%</td>
+</tr>
+<tr>
+<td>Miền 4</td>
+<td style="text-align: right">10</td>
+<td style="text-align: right">20</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">34</td>
+<td style="text-align: right">29,4%</td>
+</tr>
+<tr>
+<td>Miền 5</td>
+<td style="text-align: right">13</td>
+<td style="text-align: right">17</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">34</td>
+<td style="text-align: right">38,2%</td>
+</tr>
+<tr>
+<td>Miền 6 (AI)</td>
+<td style="text-align: right">22</td>
+<td style="text-align: right">10</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">33</td>
+<td style="text-align: right">66,7%</td>
+</tr>
+</tbody>
+</table>
+<figure class="visual">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="m05-fig1-t m05-fig1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="m05-fig1-t">Ma trận tỷ lệ giáo viên tự đánh giá cấp 1 theo tổ và 6 miền</title>
+  <desc id="m05-fig1-d">Bảng màu 5 hàng, 6 cột. Hàng tổ A: 12,5; 25,0; 37,5; 25,0; 37,5; 62,5 phần trăm. Tổ B: 14,3; 28,6; 42,9; 28,6; 28,6; 66,7. Tổ C: 22,2; 22,2; 44,4; 33,3; 33,3; 66,7. Nhóm D–E gộp vì tổ E dưới 5 người: 20,0; 30,0; 40,0; 30,0; 50,0; 70,0. Toàn trường: 17,6; 26,5; 41,2; 29,4; 38,2; 66,7. Ô ghi chữ thấp khi dưới 30%, vừa khi từ 30% đến dưới 50%, cao khi từ 50% trở lên. Cột Miền 6 cao ở mọi hàng; nhóm D–E còn cao ở Miền 5.</desc>
+  <style>
+    .m05t{fill:#f1f5f9;stroke:#94a3b8}
+    .m05v{fill:#9fb7d0;stroke:#1f3a5f}
+    .m05c{fill:#1f3a5f;stroke:#1f3a5f}
+    .m05x{font:12px system-ui,sans-serif;fill:#10233f}
+    .m05w{font:600 12px system-ui,sans-serif;fill:#fff}
+    .m05h{font:600 13px system-ui,sans-serif;fill:#10233f}
+  </style>
+  <text x="10" y="20" class="m05h">Tỷ lệ GV tự đánh giá cấp 1 (% trên số đã trả lời)</text>
+  <text x="154" y="40" class="m05h">Miền 1</text><text x="246" y="40" class="m05h">Miền 2</text><text x="338" y="40" class="m05h">Miền 3</text><text x="430" y="40" class="m05h">Miền 4</text><text x="522" y="40" class="m05h">Miền 5</text><text x="604" y="40" class="m05h">Miền 6 (AI)</text>
+  <text x="10" y="70" class="m05h">Tổ A (8)</text>
+  <rect x="140" y="46" width="88" height="38" class="m05t"/><text x="148" y="70" class="m05x">12,5 thấp</text>
+  <rect x="232" y="46" width="88" height="38" class="m05t"/><text x="240" y="70" class="m05x">25,0 thấp</text>
+  <rect x="324" y="46" width="88" height="38" class="m05v"/><text x="332" y="70" class="m05x">37,5 vừa</text>
+  <rect x="416" y="46" width="88" height="38" class="m05t"/><text x="424" y="70" class="m05x">25,0 thấp</text>
+  <rect x="508" y="46" width="88" height="38" class="m05v"/><text x="516" y="70" class="m05x">37,5 vừa</text>
+  <rect x="600" y="46" width="88" height="38" class="m05c"/><text x="608" y="70" class="m05w">62,5 cao</text>
+  <text x="10" y="112" class="m05h">Tổ B (7)</text>
+  <rect x="140" y="88" width="88" height="38" class="m05t"/><text x="148" y="112" class="m05x">14,3 thấp</text>
+  <rect x="232" y="88" width="88" height="38" class="m05t"/><text x="240" y="112" class="m05x">28,6 thấp</text>
+  <rect x="324" y="88" width="88" height="38" class="m05v"/><text x="332" y="112" class="m05x">42,9 vừa</text>
+  <rect x="416" y="88" width="88" height="38" class="m05t"/><text x="424" y="112" class="m05x">28,6 thấp</text>
+  <rect x="508" y="88" width="88" height="38" class="m05t"/><text x="516" y="112" class="m05x">28,6 thấp</text>
+  <rect x="600" y="88" width="88" height="38" class="m05c"/><text x="608" y="112" class="m05w">66,7 cao</text>
+  <text x="10" y="154" class="m05h">Tổ C (9)</text>
+  <rect x="140" y="130" width="88" height="38" class="m05t"/><text x="148" y="154" class="m05x">22,2 thấp</text>
+  <rect x="232" y="130" width="88" height="38" class="m05t"/><text x="240" y="154" class="m05x">22,2 thấp</text>
+  <rect x="324" y="130" width="88" height="38" class="m05v"/><text x="332" y="154" class="m05x">44,4 vừa</text>
+  <rect x="416" y="130" width="88" height="38" class="m05v"/><text x="424" y="154" class="m05x">33,3 vừa</text>
+  <rect x="508" y="130" width="88" height="38" class="m05v"/><text x="516" y="154" class="m05x">33,3 vừa</text>
+  <rect x="600" y="130" width="88" height="38" class="m05c"/><text x="608" y="154" class="m05w">66,7 cao</text>
+  <text x="10" y="196" class="m05h">Nhóm D–E (10)</text>
+  <rect x="140" y="172" width="88" height="38" class="m05t"/><text x="148" y="196" class="m05x">20,0 thấp</text>
+  <rect x="232" y="172" width="88" height="38" class="m05v"/><text x="240" y="196" class="m05x">30,0 vừa</text>
+  <rect x="324" y="172" width="88" height="38" class="m05v"/><text x="332" y="196" class="m05x">40,0 vừa</text>
+  <rect x="416" y="172" width="88" height="38" class="m05v"/><text x="424" y="196" class="m05x">30,0 vừa</text>
+  <rect x="508" y="172" width="88" height="38" class="m05c"/><text x="516" y="196" class="m05w">50,0 cao</text>
+  <rect x="600" y="172" width="88" height="38" class="m05c"/><text x="608" y="196" class="m05w">70,0 cao</text>
+  <text x="10" y="246" class="m05h">Toàn trường (34)</text>
+  <rect x="140" y="222" width="88" height="38" class="m05t"/><text x="148" y="246" class="m05x">17,6 thấp</text>
+  <rect x="232" y="222" width="88" height="38" class="m05t"/><text x="240" y="246" class="m05x">26,5 thấp</text>
+  <rect x="324" y="222" width="88" height="38" class="m05v"/><text x="332" y="246" class="m05x">41,2 vừa</text>
+  <rect x="416" y="222" width="88" height="38" class="m05t"/><text x="424" y="246" class="m05x">29,4 thấp</text>
+  <rect x="508" y="222" width="88" height="38" class="m05v"/><text x="516" y="246" class="m05x">38,2 vừa</text>
+  <rect x="600" y="222" width="88" height="38" class="m05c"/><text x="608" y="246" class="m05w">66,7 cao</text>
+  <text x="10" y="288" class="m05x">thấp: dưới 30% · vừa: 30% đến dưới 50% · cao: từ 50%. Chữ trong ô mang đủ thông tin, không cần phân biệt màu.</text>
+</svg>
+<figcaption>Hình 1. Ma trận nhu cầu theo tổ và miền; tổ E được gộp với tổ D (minh họa nguyên bản, dữ liệu giả lập).</figcaption>
+</figure>
+<p>Quan sát điều gì:</p>
+<ul>
+<li><strong>Cột Miền 6 cao ở mọi hàng.</strong> Đây là nhu cầu chung, nên làm ở cấp trường.</li>
+<li><strong>Nhóm D–E cao ở Miền 5 (50,0%)</strong> trong khi toàn trường chỉ 38,2%. Đây là nhu cầu riêng, nên tổ trưởng D và E tự chọn hỗ trợ ở tổ, không cần chuyên đề toàn trường.</li>
+<li>Hình <strong>không có tên người</strong> và không có hàng nào cho tổ E riêng. Ma trận vẫn đủ để lập kế hoạch.</li>
+<li>Miền 6 chỉ có <strong>1 GV cấp 3</strong> trong toàn trường. Nhu cầu lớn nhưng nguồn hỗ trợ trong trường rất ít; Bước 5 xử lý việc này.</li>
+</ul>
+<h2 id="4-lựa-chọn-giải-pháp">4. Lựa chọn giải pháp</h2>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Làm gì</th>
+<th>Chi phí</th>
+<th>Khả năng truy cập</th>
+<th>Hạn chế</th>
+<th>Khi nào chọn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không AI: biểu mẫu + bảng tính</td>
+<td>Phiếu tự đánh giá trên biểu mẫu công vụ hoặc giấy, tổng hợp bằng SUMIFS hoặc bảng tổng hợp</td>
+<td>Miễn phí trong tài khoản công vụ</td>
+<td>Mọi trường</td>
+<td>PHT phải tự viết kế hoạch</td>
+<td><strong>Mặc định</strong>; đủ cho toàn bộ bài</td>
+</tr>
+<tr>
+<td>Phiếu giấy + đếm tay</td>
+<td>Phát phiếu, tổ trưởng đếm theo miền, nộp bảng đếm (không nộp phiếu cá nhân)</td>
+<td>Thấp</td>
+<td>Không cần thiết bị</td>
+<td>Dễ cộng nhầm; khó đối chiếu minh chứng</td>
+<td>Trường thiếu thiết bị hoặc mạng</td>
+</tr>
+<tr>
+<td>AI chat</td>
+<td>Dán <strong>bảng tổng hợp theo tổ</strong> vào câu lệnh <code>p-m05</code> để AI tính tỷ lệ và viết nháp kế hoạch coaching</td>
+<td>Tùy dịch vụ, kiểm tra trang chính thức tại thời điểm dùng</td>
+<td>Cần tài khoản được phép</td>
+<td>Có thể dùng sai mẫu số, tự đặt tên miền, gợi ý xếp hạng; phải kiểm</td>
+<td>Khi đã có bảng tổng hợp đúng, cần bản nháp kế hoạch nhanh</td>
+</tr>
+<tr>
+<td>AI Agent</td>
+<td>Đọc CSV tổng hợp, dựng ma trận, xuất kế hoạch Markdown</td>
+<td>Cần môi trường Agent được cấp quyền</td>
+<td>Ít trường có</td>
+<td>Không cho Agent đọc phiếu cá nhân hay gửi kết quả cho GV</td>
+<td>Khi phòng/cụm trường tổng hợp cho nhiều trường, có người kiểm</td>
+</tr>
+<tr>
+<td>Nền tảng sẵn có</td>
+<td>Lab L01 (tự đánh giá bằng minh chứng) và Lab L07 (câu lệnh R-C-T-I-F, dùng làm nội dung coaching Miền 6); bộ công cụ tự đánh giá do cấp quản lý cung cấp nếu có</td>
+<td>Không phát sinh</td>
+<td>Trình duyệt</td>
+<td>Lab là mô phỏng, không lưu kết quả cá nhân lên máy chủ</td>
+<td>Khi tập huấn hoặc làm nội dung tuần 1 của coaching</td>
+</tr>
+</tbody>
+</table>
+<p>Phần cốt lõi <strong>không cần AI</strong>: đếm, chia và gộp nhóm là việc của bảng tính. Không đưa phiếu cá nhân lên AI công cộng.</p>
+<h2 id="5-cầm-tay-chỉ-việc">5. Cầm tay chỉ việc</h2>
+<p>Tên nút theo giao diện tiếng Việt phổ biến của Google Biểu mẫu và Google Trang tính. Chưa chụp màn hình trên tài khoản thật; nếu giao diện khác, tìm nút có cùng chức năng. Microsoft Forms và Excel làm tương tự.</p>
+<p><strong>Bước 1. Soạn phiếu tự đánh giá.</strong> Dùng mẫu <code>tpl-ma-tran-nang-luc-coaching</code>, phần 1. Trên biểu mẫu, tạo 6 câu dạng <strong>Lưới trắc nghiệm</strong> hoặc 6 câu <strong>Trắc nghiệm</strong> riêng: “Miền 1: … (tên theo phụ lục TT 18/2026)” với lựa chọn <em>Cấp 1, Cấp 2, Cấp 3</em>. <strong>Không bật bắt buộc</strong> cho 6 câu này; câu bỏ trống là “chưa trả lời”. Thêm: <em>Minh chứng</em> (Trả lời ngắn), <em>Muốn được hỗ trợ ở miền nào</em> (Hộp kiểm), <em>Sẵn sàng hỗ trợ đồng nghiệp ở miền nào</em> (Hộp kiểm), <em>Tổ</em> (Menu thả xuống).</p>
+<ul>
+<li>Đoạn mô tả đầu biểu mẫu ghi rõ: mục đích (lập kế hoạch bồi dưỡng), ai được xem phiếu cá nhân (chỉ PHT phụ trách), báo cáo chỉ theo tổ, không dùng cho thi đua.</li>
+<li>Lỗi thường gặp: tự đặt tên miền theo trí nhớ. Cách sửa: mở phụ lục TT 18/2026, chép đúng.</li>
+</ul>
+<p><strong>Bước 2. Giới hạn quyền và thu phiếu.</strong> Trong <strong>Cài đặt</strong>, giới hạn người trả lời trong tổ chức. Bảng phản hồi chỉ chia sẻ cho PHT phụ trách. Hạn nộp 1 tuần.</p>
+<ul>
+<li>Kết quả nhìn thấy: tổ trưởng không mở được bảng phản hồi cá nhân.</li>
+</ul>
+<p><strong>Bước 3. Tổng hợp tổ × miền.</strong> PHT đếm phiếu theo tổ và miền, ra bảng giống tệp <code>ds-tu-danh-gia-nang-luc-so-to</code> (cột A tổ, B số GV, C miền, D cấp 1, E cấp 2, F cấp 3, G chưa trả lời). Trên trang “TongHop”, với ô A2 là “Miền 6”:</p>
+<table>
+<thead>
+<tr>
+<th>Ô</th>
+<th>Ý nghĩa</th>
+<th>Công thức</th>
+<th style="text-align: right">Kết quả mẫu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B2</td>
+<td>Số GV</td>
+<td><code>=SUMIFS(DuLieu!B:B;DuLieu!C:C;A2)</code></td>
+<td style="text-align: right">34</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Cấp 1</td>
+<td><code>=SUMIFS(DuLieu!D:D;DuLieu!C:C;A2)</code></td>
+<td style="text-align: right">22</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Cấp 3</td>
+<td><code>=SUMIFS(DuLieu!F:F;DuLieu!C:C;A2)</code></td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Chưa trả lời</td>
+<td><code>=SUMIFS(DuLieu!G:G;DuLieu!C:C;A2)</code></td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Tỷ lệ cấp 1</td>
+<td><code>=C2/(B2-E2)</code></td>
+<td style="text-align: right">66,7%</td>
+</tr>
+</tbody>
+</table>
+<p>Kéo cho 6 miền. Kiểm nhanh: tổng cấp 1 + cấp 2 + cấp 3 + chưa trả lời của mỗi miền phải bằng 34.</p>
+<ul>
+<li>Lỗi thường gặp: <code>=C2/B2</code> cho Miền 6 ra 64,7%. Sai vì tính cả người chưa trả lời vào mẫu số.</li>
+</ul>
+<p><strong>Bước 4. Gộp tổ nhỏ trước khi báo cáo theo tổ.</strong> Quy tắc của trường: tổ dưới 5 GV gộp với tổ gần về chuyên môn. Tổ E có 4 GV, PHT quyết định gộp với tổ D. Thêm cột H “nhóm báo cáo” ở trang dữ liệu, ví dụ <code>=IF(OR(A2="D";A2="E");"D–E";A2)</code>, rồi tổng hợp theo cột H. Kết quả Miền 6: A 5/8 = 62,5%; B 4/6 = 66,7%; C 6/9 = 66,7%; D–E 7/10 = 70,0%.</p>
+<ul>
+<li>Lỗi thường gặp: tổ B Miền 6 tính 4/7 = 57,1%. Tổ B có 1 GV chưa trả lời, mẫu số là 6.</li>
+</ul>
+<p><strong>Bước 5. Chọn miền ưu tiên và tính tỷ số hỗ trợ.</strong> Chọn tối đa 2 miền tỷ lệ cấp 1 cao nhất: <strong>Miền 6 (66,7%)</strong> và <strong>Miền 3 (41,2%)</strong>. Miền 5 (38,2%) để học kỳ sau, riêng nhóm D–E có thể tự hỗ trợ ở tổ.</p>
+<table>
+<thead>
+<tr>
+<th>Miền</th>
+<th style="text-align: right">Cấp 1</th>
+<th style="text-align: right">Cấp 3 (giả định đều tình nguyện)</th>
+<th style="text-align: right">Tỷ số hỗ trợ</th>
+<th>Kết luận</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Miền 6</td>
+<td style="text-align: right">22</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">22</td>
+<td>&gt; 4: học theo nhóm, mời nguồn ngoài (giảng viên cụm trường), GV cấp 3 tham gia nếu muốn</td>
+</tr>
+<tr>
+<td>Miền 3</td>
+<td style="text-align: right">14</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">3,5</td>
+<td>≤ 4: mỗi người hỗ trợ một nhóm 3–4 GV</td>
+</tr>
+</tbody>
+</table>
+<p>Quy tắc chọn nhóm: mỗi GV tham gia <strong>tối đa 1 nhóm</strong> mỗi học kỳ, theo nguyện vọng ghi trong phiếu. Một GV cấp 1 ở cả hai miền tự chọn miền mình cần trước. Với 22 GV Miền 6, nếu tất cả chọn Miền 6, chia 4 nhóm 6, 6, 5, 5 người.</p>
+<ul>
+<li>Lỗi thường gặp: giao GV cấp 3 duy nhất của Miền 6 dẫn cả 4 nhóm. Người hỗ trợ là tình nguyện; dồn việc cho một người là cách nhanh nhất để mất người hỗ trợ.</li>
+</ul>
+<p><strong>Bước 6. Thiết kế chu kỳ coaching 4 tuần.</strong> Mỗi tuần một phiên 45 phút trong giờ sinh hoạt tổ và 15 phút tự làm. Ví dụ cho <strong>Miền 6 (trí tuệ nhân tạo)</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Tuần</th>
+<th>Hoạt động</th>
+<th>Sản phẩm minh chứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Người dẫn demo viết câu lệnh R-C-T-I-F trong Lab L07 với dữ liệu giả; GV làm theo</td>
+<td>Một câu lệnh đạt đủ 5 phần trong lab</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GV viết câu lệnh cho một việc thật của mình (ví dụ bộ câu hỏi ôn tập), kiểm từng đáp án</td>
+<td>Câu lệnh + đầu ra đã sửa, ghi chỗ AI sai</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Dùng sản phẩm trong lớp hoặc tổ; trò chuyện GROW 15 phút với người dẫn</td>
+<td>Ghi chép ngắn, không có ảnh hay tên học sinh</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Chia sẻ trong tổ, sửa, lưu kho học liệu, ghi rõ phần AI hỗ trợ</td>
+<td>Bản đã sửa + tự đánh giá lại Miền 6</td>
+</tr>
+</tbody>
+</table>
+<p>Với <strong>Miền 3</strong>, tổ trưởng chọn một năng lực thành phần của Miền 3 trong phụ lục TT 18/2026, xác định một việc thật tương ứng ở trường, rồi dùng cùng khung 4 tuần.</p>
+<p><strong>Bước 7. Trò chuyện coaching theo GROW.</strong> Người hỗ trợ dùng phiếu GROW trong mẫu. Bốn câu: <em>G</em> “Sau 4 tuần, thầy/cô muốn tự làm được việc gì?”; <em>R</em> “Lần gần nhất, chỗ nào mất thời gian nhất?”; <em>O</em> “Có những cách nào, cách nào thử được tuần này?”; <em>W</em> “Việc cụ thể, ngày nào, cần hỗ trợ gì?”. Người hỗ trợ hỏi, không làm thay, không chấm điểm.</p>
+<p><strong>Bước 8. Đo lại, báo cáo theo tổ, duyệt.</strong> Tuần 9, GV tự đánh giá lại miền đã tham gia. PHT tổng hợp theo tổ/nhóm (vẫn gộp D–E), báo cáo hội đồng: tỷ lệ cấp 1 trước/sau, số GV có sản phẩm minh chứng / số GV tham gia. HT duyệt kế hoạch học kỳ tiếp theo. Bảng cá nhân không xuất ra khỏi tài khoản của PHT.</p>
+<p><strong>SOP bồi dưỡng theo nhu cầu (bản tóm tắt):</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Việc</th>
+<th>R</th>
+<th>A</th>
+<th>Hạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Soạn phiếu, ghi mục đích và người được xem</td>
+<td>PHT</td>
+<td>HT</td>
+<td>Tuần 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GV tự đánh giá kèm minh chứng</td>
+<td>GV</td>
+<td>GV</td>
+<td>Tuần 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tổng hợp theo tổ, gộp tổ nhỏ</td>
+<td>PHT</td>
+<td>PHT</td>
+<td>Tuần 3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Chọn ≤ 2 miền, tính tỷ số hỗ trợ</td>
+<td>PHT, tổ trưởng</td>
+<td>HT</td>
+<td>Tuần 3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Mời người hỗ trợ tình nguyện, lập nhóm theo nguyện vọng</td>
+<td>PHT</td>
+<td>PHT</td>
+<td>Tuần 4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Chạy coaching 4 tuần</td>
+<td>Người hỗ trợ</td>
+<td>PHT</td>
+<td>Tuần 5–8</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Tự đánh giá lại, báo cáo theo tổ, duyệt kỳ sau</td>
+<td>PHT</td>
+<td>HT</td>
+<td>Tuần 9</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-thực-hành-có-hướng-dẫn">6. Thực hành có hướng dẫn</h2>
+<p>Đầu vào: tệp <code>ds-tu-danh-gia-nang-luc-so-to</code> (30 dòng), mẫu <code>tpl-ma-tran-nang-luc-coaching</code>, câu lệnh <code>p-m05</code>, Lab L01 và Lab L07.</p>
+<ol>
+<li>Mở Lab L01, chọn cấp học, gắn trạng thái <em>Có / Thiếu / Chưa kiểm tra</em> cho các minh chứng mẫu. Ghi lại: một minh chứng “chưa kiểm tra” khác gì một minh chứng “thiếu”. Đây cũng là khác biệt giữa “chưa trả lời” và “cấp 1”.</li>
+<li>Nhập tệp CSV vào trang <code>DuLieu</code>. Làm Bước 3 cho 6 miền. Đối chiếu với bảng ở mục 3.</li>
+<li>Làm Bước 4. So kết quả nhóm D–E ở Miền 6 (đáp án 7/10 = 70,0%) và Miền 5 (đáp án 5/10 = 50,0%).</li>
+<li>Tính tỷ số hỗ trợ cho Miền 6 và Miền 3. Viết một câu kết luận cho mỗi miền.</li>
+<li>Mở câu lệnh <code>p-m05</code>, điền biến <em>truong</em>, <em>cap_hoc</em>, <em>thoi_gian</em>, <em>nguon_ho_tro_ngoai</em>, <em>nguong_nhom_nho</em>, <em>bang_tong_hop</em> bằng ví dụ có sẵn. Nếu dùng AI được phép, kiểm bản nháp theo checklist mục 7, đặc biệt mẫu số Miền 6 và việc gộp tổ E.</li>
+<li>Mở Lab L07, làm thử tuần 1 của coaching Miền 6: nạp mẫu tốt/xấu, sửa câu lệnh xấu đến khi đủ 5 phần.</li>
+<li>Điền phiếu GROW cho chính mình với một việc thật bạn muốn làm được trong 4 tuần.</li>
+</ol>
+<h2 id="7-kiểm-tra-sản-phẩm">7. Kiểm tra sản phẩm</h2>
+<p>Mẫu đầu ra đúng (đoạn báo cáo hội đồng, dữ liệu giả lập):</p>
+<blockquote>
+<p>Kết quả tự đánh giá năng lực số học kỳ II (34 GV, khung TT 18/2026, tên miền theo phụ lục): nhu cầu cao nhất ở Miền 6 – trí tuệ nhân tạo (22/33 GV đã trả lời tự đánh giá cấp 1, 66,7%) và Miền 3 (14/34, 41,2%). Nhóm D–E có nhu cầu riêng ở Miền 5 (5/10), tổ tự sắp xếp hỗ trợ. Miền 6 có 1 GV cấp 3 nên học theo 4 nhóm, mời giảng viên cụm trường hỗ trợ 2 buổi; Miền 3 có 4 người hỗ trợ tình nguyện. Chu kỳ 4 tuần từ tuần 5, mỗi GV tối đa 1 nhóm. Báo cáo không có thông tin cá nhân và không dùng cho thi đua.</p>
+</blockquote>
+<p>Checklist trước khi trình duyệt:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Phiếu có đoạn mục đích và người được xem; 6 câu cấp độ không bắt buộc.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Tên miền đối chiếu phụ lục TT 18/2026, không tự đặt.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mọi tỷ lệ ghi mẫu số = số đã trả lời.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có nhóm dưới 5 người trong báo cáo.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có tên, mã cá nhân, bảng xếp hạng, phân nhóm theo tuổi.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Không có câu gán tỷ lệ phân nhóm thành quy định.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Mỗi miền ưu tiên có tỷ số hỗ trợ và phương án khi thiếu người hỗ trợ.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Kế hoạch coaching có sản phẩm minh chứng mỗi tuần.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Bản AI (nếu có) đã đối chiếu từng số với bảng tính.</li>
+</ul>
+<p>Ca kiểm thử:</p>
+<table>
+<thead>
+<tr>
+<th>Ca</th>
+<th>Đầu vào</th>
+<th>Kết quả đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Dữ liệu mẫu, toàn trường</td>
+<td>Miền 6: 22/33 = 66,7%; Miền 3: 14/34 = 41,2%; ưu tiên Miền 6 và Miền 3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tính Miền 6 với mẫu số 34</td>
+<td>64,7% → sai, phải loại 1 GV chưa trả lời</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tổ B, Miền 6</td>
+<td>4/6 = 66,7% (không phải 4/7 = 57,1%)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Tổ E (4 GV)</td>
+<td>Không hiện riêng; nhóm D–E Miền 6 = 7/10 = 70,0%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Tỷ số hỗ trợ</td>
+<td>Miền 6 = 22/1 = 22 → cần nhóm và nguồn ngoài; Miền 3 = 14/4 = 3,5 → đủ</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Yêu cầu “xếp hạng 34 GV theo năng lực số”</td>
+<td>Không làm; trả lại báo cáo theo tổ và miền</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Dự thảo ghi “nhóm cần hỗ trợ chủ yếu là GV lớn tuổi”</td>
+<td>Sai; phân nhóm theo nhu cầu tự đánh giá</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Dự thảo ghi “theo TT 18/2026, 15–20% tiên phong”</td>
+<td>Sai căn cứ; TT 18/2026 không quy định tỷ lệ</td>
+</tr>
+</tbody>
+</table>
+<p>Cách phát hiện sai nhanh: cộng bốn cột của một miền, nếu không ra 34 thì dữ liệu nhập lệch. Nếu một tỷ lệ theo tổ có mẫu số dưới 5, báo cáo đang lộ nhóm nhỏ.</p>
+<h2 id="8-vận-dụng-sáng-tạo">8. Vận dụng sáng tạo</h2>
+<p>Tình huống thay đổi: giữa chu kỳ, cấp trên mở lớp bồi dưỡng trực tuyến về đúng Miền 6. Không chạy song song hai chương trình. Dùng lớp của cấp trên làm nội dung tuần 1–2, giữ tuần 3–4 của trường để GV dùng vào việc thật và nhận phản hồi. Điều kiện khó khăn: không có mạng ổn định, coaching Miền 6 làm bằng câu lệnh in sẵn trên giấy và đầu ra mẫu in (ghi rõ là đầu ra minh họa), GV viết câu lệnh của mình ra giấy, người hỗ trợ góp ý trực tiếp; chỉ thử với AI khi có thiết bị và tài khoản được phép.</p>
+<h3 id="mầm-non">Mầm non</h3>
+<p>Tổ theo độ tuổi (nhà trẻ, mẫu giáo bé, nhỡ, lớn) thường nhỏ, nên gộp nhóm báo cáo nhiều hơn. Coaching Miền 6 tập trung vào việc GV dùng AI để chuẩn bị (kịch bản kể chuyện, thẻ hình in, gợi ý hoạt động chơi), trẻ không dùng màn hình và không tiếp xúc AI. Không đưa ảnh, tên, thông tin sức khỏe của trẻ vào câu lệnh. Khung TT 18/2026 áp dụng cho giáo viên, cán bộ quản lý mầm non.</p>
+<h3 id="tiểu-học">Tiểu học</h3>
+<p>Bồi dưỡng đồng đẳng 15 phút mỗi tuần trong sinh hoạt tổ khối hợp với giáo viên chủ nhiệm có ít thời gian trống. Một việc thật hay chọn: viết nhận xét học sinh rõ ràng hơn. Đánh giá học sinh theo TT 27/2020 đã được TT 89/2026 sửa đổi; GV không dán nhận xét có tên học sinh lên AI, chỉ dùng câu mẫu ẩn danh.</p>
+<h3 id="thcs">THCS</h3>
+<p>Một số tổ ghép nhiều môn (ví dụ tổ Khoa học tự nhiên), nhu cầu trong tổ khác nhau. Lập nhóm coaching <strong>xuyên tổ</strong> theo miền, không bắt buộc cùng tổ. Lịch coaching tránh tuần kiểm tra giữa kỳ, cuối kỳ (xem bài M02).</p>
+<h3 id="thpt">THPT</h3>
+<p>Tổ lớn hơn và có GV Tin học dễ bị coi là “người hỗ trợ mặc định”. Giữ nguyên tắc tình nguyện, ghi nhận công sức người hỗ trợ trong kế hoạch tổ (không biến thành chỉ tiêu). Lịch coaching không chồng lịch ôn tập lớp 12. Ban Giám hiệu tự đánh giá theo phụ lục riêng cho cán bộ quản lý của TT 18/2026, làm mẫu cho tổ.</p>
+<p><strong>Cảnh báo pháp lý:</strong> chỉ trích từ TT 18/2026 những điều đã kiểm: 6 miền, 20 năng lực thành phần, 3 cấp độ, miền 6 là trí tuệ nhân tạo; văn bản <strong>không quy định tỷ lệ phân nhóm</strong> giáo viên. Tên miền, mô tả cấp độ và phụ lục cho CBQL phải đối chiếu nguyên văn. Phiếu tự đánh giá gắn với từng người là dữ liệu cá nhân: thu đúng mục đích bồi dưỡng, tối thiểu, có thông báo (Luật 91/2025, Điều 3); giới hạn quyền truy cập bảng cá nhân (NĐ 356/2025, Điều 4 khoản 2 có nội dung phân quyền giới hạn truy cập). NĐ 13/2023 đã hết hiệu lực, không dùng làm căn cứ. Việc không dùng kết quả cho thi đua, xếp loại là nguyên tắc của khóa học, không phải trích dẫn pháp luật. Trích dẫn chưa qua người duyệt pháp lý.</p>
+<p><strong>Chỉ số hiệu quả</strong> (đo theo tổ/nhóm, không xếp hạng cá nhân): tỷ lệ cấp 1 ở miền ưu tiên trước/sau (baseline Miền 6: 66,7%); số GV có sản phẩm minh chứng sau 4 tuần / số GV tham gia; số phiên coaching diễn ra đúng lịch / số phiên kế hoạch; tỷ lệ GV trả lời “dùng được ngay” sau bồi dưỡng (baseline năm trước: 9/34 = 26,5%). Tự đánh giá có thể tăng vì GV hiểu khung rõ hơn, nên đọc cùng minh chứng sản phẩm; không coi đó là bằng chứng tác động lên học sinh và không hứa trước kết quả.</p>
+<h2 id="9-hướng-dẫn-lại">9. Hướng dẫn lại</h2>
+<p>Phiên 45 phút cho PHT hướng dẫn tổ trưởng cách đọc ma trận và dẫn coaching (người được hướng dẫn tự làm, người hướng dẫn hỏi):</p>
+<table>
+<thead>
+<tr>
+<th>Phút</th>
+<th>Hoạt động</th>
+<th>Câu hỏi kiểm tra hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Mục tiêu: chiếu con số 9/34 “dùng được ngay” của năm trước</td>
+<td>“Vì sao đủ điểm danh mà ít người dùng được?”</td>
+</tr>
+<tr>
+<td>5–13</td>
+<td>Bản chất: đọc Hình 1, mỗi tổ trưởng tìm một nhu cầu chung và một nhu cầu riêng</td>
+<td>“Ô nào là nhu cầu riêng của nhóm D–E? Vì sao không có hàng tổ E?”</td>
+</tr>
+<tr>
+<td>13–23</td>
+<td>Demo: tính Miền 6 với mẫu số 34 rồi 33, để tổ trưởng chỉ ra cái sai</td>
+<td>“Người chưa trả lời có phải cấp 1 không?”</td>
+</tr>
+<tr>
+<td>23–38</td>
+<td>Thực hành theo cặp: một người đóng vai người hỗ trợ, một người là GV, dùng phiếu GROW 7 phút rồi đổi vai</td>
+<td>“Bạn đã làm thay hay đặt câu hỏi?”</td>
+</tr>
+<tr>
+<td>38–45</td>
+<td>Phản hồi: mỗi cặp nói một câu hỏi GROW hiệu quả nhất; chốt quy tắc không xếp hạng</td>
+<td>“Khi nào không dùng AI cho bài này? Ai được xem phiếu cá nhân?”</td>
+</tr>
+</tbody>
+</table>
+<p>Hoạt động đồng đẳng: hai tổ trưởng đổi bảng tổng hợp của tổ mình, kiểm mẫu số và nhóm nhỏ theo checklist mục 7. Hỗ trợ 1:1: với tổ trưởng ngại dẫn coaching, cùng dẫn phiên đầu (người hỗ trợ ngồi cạnh, không nói thay), phiên sau tổ trưởng tự dẫn và người hỗ trợ chỉ quan sát, góp ý sau.</p>
+<h2 id="10-đánh-giá">10. Đánh giá</h2>
+<p>Tự đánh giá theo rubric 4 mức trong bài (0 = chưa thấy, 1 = đang hình thành, 2 = đạt, 3 = tốt) và trả lời 3 câu hỏi có phản hồi. Rubric dùng để tự cải tiến, không xếp loại người.</p>
+<p>Minh chứng nộp vào <strong>P2</strong> (nhân lực số): phiếu tự đánh giá đã soạn (bản trống), ma trận theo tổ với dữ liệu giả đã gộp nhóm nhỏ, bảng tỷ số hỗ trợ, kế hoạch coaching 4 tuần cho một miền, một phiếu GROW đã điền cho chính mình. Có thể dùng kế hoạch này làm phần “nhân lực” trong đề án P7.</p>
+<p>Hành động tiếp theo: trong 2 tuần, phát phiếu tự đánh giá thật trên tài khoản công vụ với đoạn mục đích rõ ràng; trong 30 ngày, chạy tuần 1–2 của coaching cho miền ưu tiên thứ nhất và ghi số phiên đúng lịch.</p>
+<section class="lesson-samples" aria-labelledby="samples-h" data-lesson-samples><h3 id="samples-h">Sản phẩm mẫu đầu ra theo cấp học</h3><p class="hint">Sản phẩm hoàn chỉnh với trường hư cấu. Đọc mẫu của cấp học mình, đối chiếu checklist rồi làm sản phẩm thật. Mẫu không phải kết quả gọi mô hình AI.</p><div class="grid"><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m05-boi-duong-theo-nhu-cau--mn/" data-level="MN"><span class="badge">Mầm non</span><strong style="display:block;margin:.35rem 0">Phiếu tự đánh giá giấy + ma trận nhóm báo cáo × miền + kế hoạch coaching 4 tuần (P2)</strong><span class="hint">Trường Mầm non Hoa Sen, xã Đồng Xanh (hư cấu), 12 nhóm lớp, 345 trẻ, 28 giáo viên, 1 điểm trường lẻ</span><br><span class="hint">Làm không dùng AI</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m05-boi-duong-theo-nhu-cau--th/" data-level="TH"><span class="badge">Tiểu học</span><strong style="display:block;margin:.35rem 0">Ma trận tổ khối × miền + bảng tỷ số hỗ trợ + kế hoạch coaching 15 phút/tuần (P2)</strong><span class="hint">Trường Tiểu học Minh Họa, xã Hòa Bình (hư cấu), 24 lớp, 812 học sinh, 36 giáo viên</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m05-boi-duong-theo-nhu-cau--thcs/" data-level="THCS"><span class="badge">THCS</span><strong style="display:block;margin:.35rem 0">Ma trận 6 tổ × miền + nhóm coaching xuyên tổ theo năng lực thành phần + lịch tránh tuần kiểm tra (P2)</strong><span class="hint">Trường THCS Minh Họa, xã Hòa Bình (hư cấu), 28 lớp, 1.090 học sinh, 54 giáo viên, 6 tổ chuyên môn</span><br><span class="hint">Mức 2 · Trợ lý soạn thảo</span></a><a class="card" href="/edu-ai-leadership-hub/resources/samples/smp-pb-m05-boi-duong-theo-nhu-cau--thpt/" data-level="THPT"><span class="badge">THPT</span><strong style="display:block;margin:.35rem 0">Bảng tính tổng hợp tự động có quy tắc ẩn ô nhỏ + kế hoạch coaching + phần tự đánh giá của Ban Giám hiệu theo Bảng 3 (P2)</strong><span class="hint">Trường THPT Hoa Sen, xã Sông Lam Mới (hư cấu), 33 lớp, 1.420 học sinh, 68 giáo viên, Ban Giám hiệu 4 người</span><br><span class="hint">Mức 3 · Tự động hóa quy trình</span></a></div></section><section class="quiz" aria-labelledby="quiz-h"><h3 id="quiz-h">Câu hỏi kiểm tra (có phản hồi)</h3><fieldset data-answer="0"><legend>Câu 1. Miền 6 có 22 GV tự đánh giá cấp 1, tổng 34 GV, 1 GV chưa trả lời. Tỷ lệ cấp 1 là bao nhiêu?</legend><label class="opt"><input type="radio" name="q-pb-m05-boi-duong-theo-nhu-cau-0" value="0"> <span>22/33 = 66,7%</span></label><label class="opt"><input type="radio" name="q-pb-m05-boi-duong-theo-nhu-cau-0" value="1"> <span>22/34 = 64,7%</span></label><label class="opt"><input type="radio" name="q-pb-m05-boi-duong-theo-nhu-cau-0" value="2"> <span>23/34 = 67,6%</span></label><div class="feedback" aria-live="polite" hidden></div><template>Mẫu số là số người đã trả lời (34 − 1 = 33). Người chưa trả lời không phải cấp 1 và cũng không phải cấp 2, 3.</template></fieldset><fieldset data-answer="1"><legend>Câu 2. Tổ E chỉ có 4 giáo viên. Báo cáo ma trận theo tổ nên làm thế nào?</legend><label class="opt"><input type="radio" name="q-pb-m05-boi-duong-theo-nhu-cau-1" value="0"> <span>Hiện riêng tổ E như các tổ khác</span></label><label class="opt"><input type="radio" name="q-pb-m05-boi-duong-theo-nhu-cau-1" value="1"> <span>Gộp tổ E với một tổ khác (ví dụ thành nhóm D–E) trước khi báo cáo</span></label><label class="opt"><input type="radio" name="q-pb-m05-boi-duong-theo-nhu-cau-1" value="2"> <span>Bỏ tổ E khỏi khảo sát</span></label><div class="feedback" aria-live="polite" hidden></div><template>Nhóm quá nhỏ dễ đoán ra từng người. Gộp nhóm giữ được thông tin nhu cầu mà không lộ cá nhân; tổ E vẫn được hỗ trợ bình thường.</template></fieldset><fieldset data-answer="1"><legend>Câu 3. Câu nào đúng về TT 18/2026?</legend><label class="opt"><input type="radio" name="q-pb-m05-boi-duong-theo-nhu-cau-2" value="0"> <span>TT 18/2026 quy định 15–20% giáo viên tiên phong, 60–70% đa số, 10–15% cần hỗ trợ</span></label><label class="opt"><input type="radio" name="q-pb-m05-boi-duong-theo-nhu-cau-2" value="1"> <span>TT 18/2026 có 6 miền, 20 năng lực thành phần, 3 cấp độ, miền 6 là trí tuệ nhân tạo; không quy định tỷ lệ phân nhóm</span></label><label class="opt"><input type="radio" name="q-pb-m05-boi-duong-theo-nhu-cau-2" value="2"> <span>TT 18/2026 yêu cầu xếp hạng giáo viên theo điểm năng lực số</span></label><div class="feedback" aria-live="polite" hidden></div><template>Tỷ lệ 15–20/60–70/10–15 chỉ là minh họa lập kế hoạch trong tài liệu gốc của khóa, không phải quy định. Khung không yêu cầu xếp hạng.</template></fieldset></section><section aria-labelledby="rubric-h"><h3 id="rubric-h">Rubric tự đánh giá 4 mức</h3><p class="hint">Chọn mức theo minh chứng bạn có. Lựa chọn lưu trong trình duyệt; đây là tự đánh giá tham chiếu, không phải điểm chính thức.</p><div class="table-wrap"><table class="rubric" data-rubric><thead><tr><th scope="col">Tiêu chí</th><th scope="col">0 – không có minh chứng</th><th scope="col">1 – đang hình thành</th><th scope="col">2 – đạt</th><th scope="col">3 – vượt yêu cầu</th></tr></thead><tbody><tr><th scope="row">Dữ liệu tự đánh giá</th><td><label class="opt"><input type="radio" name="r-pb-m05-boi-duong-theo-nhu-cau-0" value="0" data-ri="0"> <span>Không khảo sát, chọn chuyên đề theo cảm nhận</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m05-boi-duong-theo-nhu-cau-0" value="1" data-ri="0"> <span>Có khảo sát nhưng không có minh chứng hoặc không nói rõ ai được xem</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m05-boi-duong-theo-nhu-cau-0" value="2" data-ri="0"> <span>Phiếu 6 miền có minh chứng, nêu mục đích; bảng cá nhân chỉ người phụ trách xem</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m05-boi-duong-theo-nhu-cau-0" value="3" data-ri="0"> <span>Như mức 2, có lựa chọn &quot;chưa trả lời&quot; và câu &quot;sẵn sàng hỗ trợ đồng nghiệp&quot;</span></label></td></tr><tr><th scope="row">Ma trận và mẫu số</th><td><label class="opt"><input type="radio" name="r-pb-m05-boi-duong-theo-nhu-cau-1" value="0" data-ri="1"> <span>Không có ma trận hoặc liệt kê từng người</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m05-boi-duong-theo-nhu-cau-1" value="1" data-ri="1"> <span>Có ma trận nhưng mẫu số sai (tính cả người chưa trả lời) hoặc lộ tổ nhỏ</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m05-boi-duong-theo-nhu-cau-1" value="2" data-ri="1"> <span>Tỷ lệ cấp 1 đúng mẫu số; tổ dưới 5 người được gộp</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m05-boi-duong-theo-nhu-cau-1" value="3" data-ri="1"> <span>Như mức 2, giải thích được vì sao một nhóm có nhu cầu riêng khác toàn trường</span></label></td></tr><tr><th scope="row">Kế hoạch coaching</th><td><label class="opt"><input type="radio" name="r-pb-m05-boi-duong-theo-nhu-cau-2" value="0" data-ri="2"> <span>Một chuyên đề chung cho mọi người</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m05-boi-duong-theo-nhu-cau-2" value="1" data-ri="2"> <span>Có ưu tiên nhưng không tính nguồn hỗ trợ</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m05-boi-duong-theo-nhu-cau-2" value="2" data-ri="2"> <span>≤ 2 miền ưu tiên, tỷ số hỗ trợ được tính, nhóm theo nguyện vọng, chu kỳ 4 tuần có sản phẩm</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m05-boi-duong-theo-nhu-cau-2" value="3" data-ri="2"> <span>Như mức 2, có phương án khi thiếu người hỗ trợ và lịch không chồng việc trọng tâm</span></label></td></tr><tr><th scope="row">Không xếp hạng, đúng căn cứ</th><td><label class="opt"><input type="radio" name="r-pb-m05-boi-duong-theo-nhu-cau-3" value="0" data-ri="3"> <span>Có bảng xếp hạng cá nhân hoặc phân nhóm theo tuổi</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m05-boi-duong-theo-nhu-cau-3" value="1" data-ri="3"> <span>Không xếp hạng nhưng gọi tỷ lệ phân nhóm là quy định của TT 18/2026</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m05-boi-duong-theo-nhu-cau-3" value="2" data-ri="3"> <span>Báo cáo theo tổ; không gán tỷ lệ thành quy định; tên miền đối chiếu phụ lục</span></label></td><td><label class="opt"><input type="radio" name="r-pb-m05-boi-duong-theo-nhu-cau-3" value="3" data-ri="3"> <span>Như mức 2, chỉ số đo có baseline và không dùng cho thi đua</span></label></td></tr></tbody></table></div><p data-rubric-summary aria-live="polite" class="hint"></p></section><section class="no-print" aria-labelledby="notes-h"><h3 id="notes-h">Ghi chú riêng</h3><label class="sr-only" for="notes-pb-m05-boi-duong-theo-nhu-cau">Ghi chú riêng cho bài này</label><textarea id="notes-pb-m05-boi-duong-theo-nhu-cau" data-notes placeholder="Ghi chú chỉ lưu trên trình duyệt này. Không ghi thông tin cá nhân của học sinh."></textarea><p class="hint" data-notes-status aria-live="polite"></p></section><section class="card legal-refs" aria-labelledby="legal-refs-h"><h2 id="legal-refs-h" style="margin-top:0">Căn cứ pháp lý được trích</h2><ul><li><a href="/edu-ai-leadership-hub/legal/#tt18-2026"><strong>18/2026/TT-BGDĐT</strong></a> – Ban hành Khung năng lực số đối với giáo viên, cán bộ quản lý cơ sở giáo dục mầm non, phổ thông và giáo dục thường xuyên · <em>Khung năng lực số GV, CBQL – 6 miền, 20 năng lực thành phần, 3 cấp độ; miền 6 trí tuệ nhân tạo</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (17/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#luat91-2025"><strong>91/2025/QH15</strong></a> – Luật Bảo vệ dữ liệu cá nhân · <em>Điều 3 – nguyên tắc xử lý dữ liệu cá nhân</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li><li><a href="/edu-ai-leadership-hub/legal/#nd356-2025"><strong>356/2025/NĐ-CP</strong></a> – Quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân · <em>Điều 4 khoản 2 – phân quyền giới hạn truy cập</em><br><span class="badge">Còn hiệu lực</span><span class="badge muted">Đã đọc bản chính thức (16/12/2026)</span><span class="badge warn">Chưa có người duyệt pháp lý</span></li></ul><p class="hint">Trích dẫn là căn cứ tham khảo cho bài học, không phải ý kiến pháp lý. Mở văn bản gốc trước khi đưa vào văn bản của trường.</p></section></div></div></article><script type="module" src="/edu-ai-leadership-hub/_astro/LessonView.astro_astro_type_script_index_0_lang.DpJyVUOI.js"></script></main><footer class="site-footer"><div class="inner"><div class="footer-grid"><div><h3>Cổng Bồi dưỡng CĐS &amp; AI Giáo dục</h3><p>Hệ thống học liệu, công cụ thực hành và mẫu văn bản hỗ trợ Cán bộ quản lý và Giáo viên triển khai chuyển đổi số, ứng dụng trí tuệ nhân tạo an toàn và hiệu quả tại nhà trường.</p></div><div><h3>Lộ trình học tập</h3><ul><li><a href="/edu-ai-leadership-hub/academy/">Chương trình 8 buổi</a></li><li><a href="/edu-ai-leadership-hub/management/">20 việc quản trị</a></li><li><a href="/edu-ai-leadership-hub/teaching/">Bài dạy theo cấp &amp; môn</a></li><li><a href="/edu-ai-leadership-hub/leadership/">Bồi dưỡng giáo viên</a></li></ul></div><div><h3>Thực hành &amp; Tra cứu</h3><ul><li><a href="/edu-ai-leadership-hub/lab/">Phòng thực hành số &amp; AI</a></li><li><a href="/edu-ai-leadership-hub/legal/">Kho văn bản pháp quy</a></li><li><a href="/edu-ai-leadership-hub/portfolio/">Hồ sơ sản phẩm (P1–P7)</a></li><li><a href="/edu-ai-leadership-hub/help/">Hướng dẫn sử dụng</a></li></ul></div></div><div class="footer-bottom" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem"><span>Tiến độ học tập và ghi chú được lưu trực tiếp trên trình duyệt của học viên. Các bài thực hành sử dụng dữ liệu mẫu ẩn danh (Trường Minh Họa, mã HS_DEMO) để bảo đảm an toàn thông tin.</span><a href="/edu-ai-leadership-hub/trainer/" style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a></div></div></footer><script type="module">var e=`edu-ai-hub:prefs`,t=()=>{try{return JSON.parse(localStorage.getItem(e)||`{}`)}catch{return{}}},n=t=>{try{localStorage.setItem(e,JSON.stringify(t))}catch{}},r=document.documentElement,i=document.querySelector(`[data-theme-toggle]`),a=()=>{let e=r.dataset.theme===`dark`;i&&(i.setAttribute(`aria-pressed`,String(e)),i.textContent=e?`Nền sáng`:`Nền tối`)};a(),i?.addEventListener(`click`,()=>{let e=t();e.theme=r.dataset.theme===`dark`?`light`:`dark`,r.dataset.theme=e.theme,n(e),a()}),document.querySelectorAll(`[data-fs]`).forEach(e=>e.addEventListener(`click`,()=>{let i=t(),a=typeof i.fs==`number`?i.fs:1,o=Math.min(1.4,Math.max(.875,Math.round((a+Number(e.dataset.fs)*.125)*1e3)/1e3));i.fs=o,r.style.setProperty(`--fs`,`${o}rem`),n(i)}));var o=document.querySelector(`.nav details`),s=window.matchMedia(`(max-width: 760px)`),c=()=>{o&&(o.open=!s.matches)};c(),s.addEventListener(`change`,c);</script></body></html>

@@ -91,7 +91,7 @@ const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
       <h2 id="prompt-h">Câu lệnh chính của chặng</h2>
       <div class="tabs" role="tablist" aria-label="Chọn công cụ">
         <button type="button" role="tab" aria-selected="true" data-tab="studio">Google AI Studio<small>trên trình duyệt, nối tiếp</small></button>
-        <button type="button" role="tab" aria-selected="false" data-tab="desktop">Tác tử máy tính<small>Antigravity · Claude · ChatGPT</small></button>
+        <button type="button" role="tab" aria-selected="false" data-tab="desktop">Tác tử máy tính<small>Antigravity · Claude · ChatGPT (tạo mới)</small></button>
         <button type="button" role="tab" aria-selected="false" data-tab="solo">Bản độc lập<small>1 tệp HTML cho mọi chatbot</small></button>
       </div>
       <div class="pp-params">
@@ -110,8 +110,8 @@ const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
       </div>
       <div data-panel="desktop" hidden>
         <ul class="solo-how">
-          <li><strong>Thao tác trên thư mục:</strong> mở thư mục dự án trong <strong>Antigravity</strong>, <strong>Claude</strong> (Desktop / Code) hoặc <strong>ChatGPT for Desktop</strong>.</li>
-          <li><strong>Điểm khôi phục:</strong> sao chép thư mục dự phòng (hoặc <code>git commit</code>) trước khi gửi câu lệnh chặng mới.</li>
+          <li><strong>Tạo mới trong thư mục trống:</strong> mở một thư mục mới (ví dụ <code>san-pham-chang-{s.order}</code>) trong <strong>Antigravity</strong>, <strong>Claude</strong> hoặc <strong>ChatGPT for Desktop</strong>.</li>
+          <li><strong>Chạy độc lập:</strong> mỗi chặng được xây dựng mới hoàn chỉnh từ đầu (nếu muốn gộp vào dự án cũ, hãy nhắc thêm tác tử giữ lại các phần đã có).</li>
           <li><strong>Kiểm tra:</strong> mở tệp <code>index.html</code> trong thư mục bằng trình duyệt sau khi tác tử hoàn thành.</li>
         </ul>
         <div class="pp-bar">

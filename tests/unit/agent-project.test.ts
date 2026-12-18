@@ -52,7 +52,7 @@ describe('Dự án tác tử AI 9 chặng', () => {
     for (const s of STAGES) {
       const d = desktopAgentPrompt(s);
       expect(d).toContain('Antigravity, Claude');
-      expect(d).not.toMatch(/RANG_BUOC/);
+      expect(d).not.toMatch(/RANG_BUOC|Hãy đọc các tệp hiện có|Tiếp tục phát triển/);
       const own = new Set(s.params.map((p) => p.key));
       for (const k of promptKeys(d)) expect(own.has(k) || globals.has(k), `${s.id} desktop: ${k}`).toBe(true);
       for (const p of s.params) expect(d.includes(`{{${p.key}}}`), `${s.id} desktop mất ${p.key}`).toBe(true);

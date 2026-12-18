@@ -134,29 +134,26 @@ ${withRules}`;
 }
 
 export const DESKTOP_AGENT_RULES = `YÊU CẦU DÀNH CHO TÁC TỬ TRÊN MÁY TÍNH (Antigravity, Claude, ChatGPT for Desktop)
-- Làm việc trực tiếp trên thư mục dự án hiện tại của tôi; giữ cấu trúc gọn (ưu tiên HTML, CSS, JavaScript thuần không cần cài đặt thư viện để tôi mở trực tiếp tệp index.html là chạy được).
+- Xây dựng mới hoàn chỉnh từ đầu trong thư mục dự án hiện tại (ưu tiên HTML, CSS, JavaScript thuần, không dùng thư viện ngoài để mở trực tiếp tệp index.html là chạy được ngay).
+- Nếu yêu cầu có nhắc tới website hoặc khu nội bộ của chặng trước, hãy tạo sẵn phiên bản tối giản tương ứng để sản phẩm này chạy độc lập hoàn chỉnh.
 - Toàn bộ giao diện bằng tiếng Việt chuẩn mực; không dùng khẩu ngữ; không pha từ tiếng Anh khi đã có từ tiếng Việt tương đương.
 - Dữ liệu lưu trong bộ nhớ trình duyệt (localStorage); mỗi khu chức năng có nút "Xuất dữ liệu" và "Nhập dữ liệu" dạng tệp JSON; có sẵn dữ liệu mẫu ẩn danh (HS_DEMO_01, GV_DEMO_01).
 - Hiển thị tốt trên điện thoại (390px) và máy tính; cỡ chữ tối thiểu 16px; màu chủ đạo {{mau_chu_dao}}; dùng biểu tượng dạng nét thống nhất.
-- Giữ nguyên toàn bộ chức năng đã có ở các chặng trước; chỉ bổ sung hoặc sửa phần được yêu cầu.
-- Tự kiểm tra cú pháp mã nguồn (và kiểm tra chạy thử nếu môi trường cho phép) trước khi kết thúc; cuối câu trả lời liệt kê các tệp đã tạo/sửa và 3 bước để tôi mở trình duyệt kiểm tra.`;
+- Tự kiểm tra cú pháp mã nguồn (và kiểm tra chạy thử nếu môi trường cho phép) trước khi kết thúc; cuối câu trả lời liệt kê các tệp đã tạo và 3 bước để tôi mở trình duyệt kiểm tra.`;
 
-/** Câu lệnh cho tác tử AI chạy trên máy tính (Antigravity, Claude, ChatGPT for Desktop). */
+/** Câu lệnh cho tác tử AI chạy trên máy tính (Antigravity, Claude, ChatGPT for Desktop) – xây mới độc lập từ đầu. */
 export function desktopAgentPrompt(s: Stage): string {
   const b = STAGE_BRIEF[s.id];
-  const base = s.prompt
+  const body = s.prompt.split('\n').slice(1).join('\n')
     .split('{{RANG_BUOC_CHUNG}}').join(DESKTOP_AGENT_RULES)
-    .split('\n').filter((l) => !l.startsWith('Trước khi viết mã')).join('\n')
+    .split('\n').filter((l) => !l.startsWith('Trước khi viết mã') && !l.startsWith('Sau khi tạo xong')).join('\n')
     .trim();
-  if (s.order === 0) {
-    return `NGỮ CẢNH CÔNG CỤ: Tôi đang mở một thư mục dự án trên máy tính bằng tác tử AI (Antigravity, Claude hoặc ChatGPT for Desktop). Hãy tạo sẵn các tệp trực tiếp trong thư mục này để tôi mở bằng trình duyệt là chạy được ngay.
-${base}
-${DESKTOP_AGENT_RULES}`;
-  }
-  return `NGỮ CẢNH CÔNG CỤ: Tôi đang mở thư mục dự án "Cổng thông tin số của {{ten_truong}}" trên máy tính bằng tác tử AI (Antigravity, Claude hoặc ChatGPT for Desktop). Hãy đọc các tệp hiện có trong thư mục rồi chỉnh sửa/bổ sung trực tiếp.
-Mục tiêu chặng này: ${b.standaloneIntro}.
+  const withRules = body.includes('YÊU CẦU DÀNH CHO TÁC TỬ TRÊN MÁY TÍNH') ? body : `${body}\n\n${DESKTOP_AGENT_RULES}`;
+  return `VAI TRÒ: Bạn là kỹ sư phần mềm kiêm chuyên gia chuyển đổi số giáo dục.
+NHIỆM VỤ: Hãy xây dựng mới hoàn chỉnh từ đầu trong thư mục dự án hiện tại (bằng tác tử AI trên máy tính: Antigravity, Claude hoặc ChatGPT for Desktop): ${b.standaloneIntro}.
+BỐI CẢNH: {{ten_truong}} ({{cap_hoc}}, {{dia_ban}}); khẩu hiệu "{{khau_hieu}}".
 
-${base}`;
+${withRules}`;
 }
 
 export function briefOf(id: string): StageBrief { return STAGE_BRIEF[id]; }

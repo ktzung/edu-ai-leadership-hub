@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khu nội bộ – Trường THCS Minh Họa</title>
+<style>
+:root{--p:#1d4ed8;--pd:#1e3a8a;--pl:#eff6ff;--bg:#f4f7fc;--tx:#0f172a;--mu:#475569;--bd:#dbe3ef;--ok:#15803d;--okl:#dcfce7;--er:#b91c1c;--erl:#fee2e2;--wa:#92400e;--wal:#fef3c7}
+*{box-sizing:border-box}
+html{font-size:16px;scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:16px;line-height:1.5;color:var(--tx);background:var(--bg);overflow-x:hidden}
+a{color:var(--p)}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.top{background:linear-gradient(120deg,#1d4ed8 0%,#1e40af 100%);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(15,23,42,.18)}
+.top .wrap{display:flex;align-items:center;gap:14px;max-width:1320px;margin:0 auto;padding:10px 20px;position:relative}
+.logo{width:48px;height:48px;border-radius:12px;background:#fff;color:var(--p);font-weight:800;display:grid;place-items:center;font-size:18px;letter-spacing:.5px;flex:none;box-shadow:inset 0 0 0 3px #bfdbfe;text-decoration:none}
+.brand{display:flex;flex-direction:column;min-width:0;color:#fff;text-decoration:none}
+.brand b{font-size:20px;line-height:1.2;white-space:nowrap}
+.brand span{font-size:16px;opacity:.9;white-space:nowrap}
+nav.main{margin-left:auto;display:flex;gap:4px;align-items:center}
+nav.main a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:10px;display:flex;align-items:center;gap:8px;font-weight:500}
+nav.main a:hover{background:rgba(255,255,255,.12)}
+nav.main a.active{background:#fff;color:var(--p)}
+.burger{display:none;margin-left:auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:10px;padding:8px 10px;cursor:pointer}
+.burger svg.i{width:24px;height:24px}
+main{min-height:calc(100vh - 200px)}
+.view{display:none}.view.show{display:block}
+#internal.show{display:grid}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;max-width:1320px;margin:0 auto;padding:18px 20px 28px}
+.side{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;position:sticky;top:86px;align-self:start}
+.side h3{margin:4px 8px 10px;font-size:16px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}
+.side nav{display:flex;flex-direction:column;gap:4px}
+.side nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--tx);font-weight:500}
+.side nav a:hover{background:var(--pl)}
+.side nav a.active{background:var(--p);color:#fff}
+.side .tools{border-top:1px solid var(--bd);margin-top:12px;padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.side .tools .btn{justify-content:flex-start}
+.demo-note{background:var(--wal);color:var(--wa);border-radius:10px;padding:8px 10px;margin-top:12px}
+.btn{font:inherit;font-size:16px;padding:8px 14px;border-radius:10px;border:1px solid var(--bd);background:#fff;color:var(--tx);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;line-height:1.3}
+.btn:hover{border-color:var(--p);color:var(--p)}
+.btn.pri{background:var(--p);color:#fff;border-color:var(--p)}
+.btn.pri:hover{background:var(--pd);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.ghost{background:transparent}
+.btn.danger:hover{border-color:var(--er);color:var(--er)}
+.btn.icon{padding:6px 8px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.page-head h1{margin:0;font-size:26px;line-height:1.25}
+.page-head p{margin:2px 0 0;color:var(--mu)}
+.tag{display:inline-block;background:var(--pl);color:var(--p);border-radius:999px;padding:2px 10px;font-weight:600;font-size:16px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card+.card{margin-top:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select,input,textarea{font:inherit;font-size:16px;color:var(--tx)}
+.field{padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:#fff;min-width:0}
+.field:focus,select:focus,input:focus{outline:2px solid #93c5fd;outline-offset:1px}
+/* RACI */
+.alert{border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.alert.bad{background:var(--erl);color:var(--er)}
+.alert.good{background:var(--okl);color:var(--ok)}
+.table-wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%}
+.raci th,.raci td{border-bottom:1px solid var(--bd);padding:8px 6px;text-align:center;vertical-align:middle}
+.raci thead th{background:#f8fafc;font-weight:600;vertical-align:bottom}
+.raci th:first-child,.raci td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1;min-width:250px;border-right:1px solid var(--bd)}
+.raci thead th:first-child{background:#f8fafc}
+.raci tr.bad td:first-child{box-shadow:inset 4px 0 0 var(--er)}
+.raci tr.good td:first-child{box-shadow:inset 4px 0 0 var(--ok)}
+.rolehead{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:72px}
+.rolehead .rn{line-height:1.25}
+.rcount{font-size:16px;border-radius:999px;padding:0 8px;background:#e2e8f0;color:var(--mu);font-weight:600;white-space:nowrap}
+.rcount.over{background:var(--erl);color:var(--er)}
+th.over{background:#fff1f2!important}
+.xbtn{border:none;background:none;color:var(--mu);cursor:pointer;font-size:16px;padding:0 4px;border-radius:6px;line-height:1.2}
+.xbtn:hover{color:var(--er);background:var(--erl)}
+.stepcell{display:flex;gap:6px;align-items:flex-start}
+.stepcell .num{flex:none;width:28px;height:28px;border-radius:8px;background:var(--pl);color:var(--p);display:grid;place-items:center;font-weight:700;margin-top:6px}
+.stepcell .body{flex:1;min-width:0}
+.stepname{width:100%;border:1px solid transparent;border-radius:8px;padding:4px 6px;background:transparent;font:inherit;font-weight:500;line-height:1.35;resize:none;overflow:hidden;display:block}
+.plan textarea.field{resize:none;line-height:1.35;display:block;overflow:hidden}
+.plan select.field{padding-left:6px;padding-right:2px}
+.plan{table-layout:fixed}
+.stepname:hover{border-color:var(--bd)}
+.chk{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 0 4px}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:8px;padding:0 8px;font-size:16px;line-height:1.6}
+.chip.bad{background:var(--erl);color:var(--er)}
+.chip.good{background:var(--okl);color:var(--ok)}
+.chip svg.i{width:16px;height:16px}
+.cell{width:54px;height:42px;border-radius:10px;border:1px solid var(--bd);text-align:center;text-align-last:center;font-weight:800;font-size:18px;cursor:pointer;background:#fff;-webkit-appearance:none;appearance:none;padding:0}
+.v-R{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+.v-A{background:#fde68a;color:#78350f;border-color:#f59e0b}
+.v-C{background:#dcfce7;color:#166534;border-color:#86efac}
+.v-I{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.lg{border-radius:12px;padding:10px 12px;border:1px solid var(--bd);background:#fff;display:flex;gap:10px}
+.lg .k{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:18px}
+.lg b{display:block}
+.lg span{color:var(--mu)}
+.mini-legend{display:flex;gap:8px;flex-wrap:wrap}
+.mini-legend span{display:inline-flex;align-items:center;gap:6px}
+.mini-legend i{font-style:normal;width:26px;height:26px;border-radius:7px;display:inline-grid;place-items:center;font-weight:800}
+/* culture */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rule{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.rule .hd{display:flex;gap:12px;align-items:center}
+.rule .ic{width:46px;height:46px;border-radius:12px;background:var(--pl);color:var(--p);display:grid;place-items:center;flex:none}
+.rule .ic svg.i{width:26px;height:26px}
+.rule h3{margin:0;font-size:18px;line-height:1.3}
+.rule h3 small{display:block;color:var(--mu);font-weight:600;font-size:16px}
+.rule p{margin:0}
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.do,.dont{border-radius:12px;padding:8px 10px}
+.do{background:#f0fdf4;border:1px solid #bbf7d0}
+.dont{background:#fff1f2;border:1px solid #fecdd3}
+.do b{color:var(--ok)}.dont b{color:var(--er)}
+.commit{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:center;background:linear-gradient(120deg,#eff6ff,#fff);border:1px solid #bfdbfe}
+.commit h2{margin:0 0 4px;font-size:20px}
+.commit .row{justify-content:flex-end}
+.commit-done{display:flex;gap:10px;align-items:center;background:var(--okl);color:var(--ok);border-radius:12px;padding:10px 12px;font-weight:600}
+.signers{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.signers span{background:#fff;border:1px solid var(--bd);border-radius:999px;padding:0 10px}
+/* plan */
+.plan-top{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.ring{width:120px;height:120px}
+.bar{height:16px;border-radius:999px;background:#e2e8f0;overflow:hidden}
+.bar>div{height:100%;background:linear-gradient(90deg,#1d4ed8,#22c55e);border-radius:999px;transition:width .4s}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.stat{border-radius:10px;padding:4px 12px;font-weight:600}
+.plan th,.plan td{padding:8px 5px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:middle}
+.plan thead th{background:#f8fafc}
+.plan .field{width:100%}
+.plan tr.late td{background:#fff7ed}
+.st-0{background:#f1f5f9}.st-1{background:var(--wal);color:var(--wa)}.st-2{background:var(--okl);color:var(--ok)}
+/* home */
+.hero{background:linear-gradient(120deg,#1d4ed8,#3b82f6);color:#fff;border-radius:20px;padding:32px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center}
+.hero h1{margin:0 0 8px;font-size:32px;line-height:1.2}
+.hero p{margin:0 0 16px;font-size:18px;opacity:.95}
+.hero .btn{background:#fff;color:var(--p);border-color:#fff;font-weight:600}
+.news{display:flex;flex-direction:column;gap:10px}
+.news .thumb{height:120px;border-radius:12px;display:grid;place-items:center}
+.news h3{margin:0;font-size:18px}
+.news time{color:var(--mu)}
+.container{max-width:1320px;margin:0 auto;padding:20px}
+.login{max-width:460px;margin:40px auto}
+.login h1{margin:0 0 6px;font-size:24px}
+.login label{display:block;font-weight:600;margin:12px 0 4px}
+.login .field{width:100%}
+.err{color:var(--er);min-height:24px;margin-top:6px}
+footer{background:#0f2a6b;color:#e2e8f0;margin-top:20px}
+footer .wrap{max-width:1320px;margin:0 auto;padding:24px 20px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px}
+footer h4{margin:0 0 8px;color:#fff;font-size:18px}
+footer a{color:#bfdbfe;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;padding:12px 20px;color:#cbd5e1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:#0f172a;color:#fff;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:100;max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.muted{color:var(--mu)}
+.hide-sm{}
+@media (max-width:1100px){.legend{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+ .burger{display:flex}
+ nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:var(--pd);flex-direction:column;align-items:stretch;padding:8px 16px 16px}
+ nav.main.open{display:flex}
+ .layout{grid-template-columns:minmax(0,1fr);padding:12px}
+ .side{display:contents}
+ .side h3{display:none}
+ .side nav{flex-direction:row;overflow-x:auto;gap:6px;order:0;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:8px}
+ .content{order:1}
+ .side .tools{order:2;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:10px;margin-top:0}
+ .side nav a{white-space:nowrap;border:1px solid var(--bd)}
+ .side .tools{flex-direction:row;flex-wrap:wrap}
+ .side .tools .btn{flex:1 1 auto;justify-content:center}
+ .grid2,.grid3,.commit,.hero{grid-template-columns:minmax(0,1fr)}
+ footer .wrap{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+ .brand span{display:none}
+ .brand b{font-size:18px}
+ .logo{width:42px;height:42px;font-size:16px}
+ .page-head h1{font-size:22px}
+ .legend{grid-template-columns:1fr}
+ .dodont{grid-template-columns:1fr}
+ .hero{padding:22px}.hero h1{font-size:26px}
+ .raci th:first-child,.raci td:first-child{min-width:190px}
+ .plan-top{grid-template-columns:1fr;justify-items:center}
+ .plan thead{display:none}
+ .plan tr{display:block;border-bottom:2px solid var(--bd);padding:8px 0}
+ .plan td{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;border:none;padding:4px 8px}
+ .plan td::before{content:attr(data-label);font-weight:600;color:var(--mu)}
+}
+@media print{
+ .top,.side,footer,.no-print,.toast{display:none!important}
+ body{background:#fff}
+ .layout{display:block;padding:0}
+ .card{border:none;box-shadow:none;padding:0}
+ .table-wrap{overflow:visible;border:none}
+ .cell{border:1px solid #999}
+ .print-title{display:block!important}
+}
+.print-title{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="brand-logo logo" href="#trang-chu" aria-label="Trang chủ">MH</a>
+  <a class="brand" href="#trang-chu"><b>Trường THCS Minh Họa</b><span>Kỷ cương – Tình thương – Trách nhiệm</span></a>
+  <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <nav class="main" id="mainNav">
+   <a href="#trang-chu" data-nav="trang-chu"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Trang chủ</a>
+   <a href="#raci" data-nav="internal"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Khu nội bộ</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+ <!-- TRANG CHỦ CÔNG KHAI -->
+ <section class="view" id="v-trang-chu">
+  <div class="container">
+   <div class="hero">
+    <div>
+     <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">Xã Minh Họa, tỉnh Nghệ An</span>
+     <h1>Trường THCS Minh Họa</h1>
+     <p>Kỷ cương – Tình thương – Trách nhiệm. Nhà trường đẩy mạnh chuyển đổi số trong quản trị, dạy học và kết nối với cha mẹ học sinh.</p>
+     <a class="btn" href="#raci">Vào khu nội bộ</a>
+    </div>
+    <svg viewBox="0 0 320 200" role="img" aria-label="Hình vẽ ngôi trường" style="width:100%;max-height:220px">
+     <rect x="40" y="70" width="240" height="110" rx="8" fill="#fff" opacity=".95"/>
+     <polygon points="30,75 160,20 290,75" fill="#bfdbfe"/>
+     <rect x="140" y="120" width="40" height="60" rx="4" fill="#1d4ed8"/>
+     <g fill="#93c5fd"><rect x="62" y="92" width="34" height="26" rx="4"/><rect x="62" y="132" width="34" height="26" rx="4"/><rect x="224" y="92" width="34" height="26" rx="4"/><rect x="224" y="132" width="34" height="26" rx="4"/></g>
+     <circle cx="160" cy="58" r="12" fill="#1d4ed8"/><text x="160" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">MH</text>
+     <rect x="0" y="180" width="320" height="8" rx="4" fill="#dbeafe"/>
+    </svg>
+   </div>
+   <h2 style="margin:24px 0 12px">Tin tức mới</h2>
+   <div class="grid3">
+    <article class="card news"><div class="thumb" style="background:#dbeafe"><svg class="i" viewBox="0 0 24 24" style="width:48px;height:48px;color:#1d4ed8"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></div><time>15/12/2026</time><h3>Công khai kết quả tuyển sinh lớp 6 năm học 2026–2027</h3><p class="muted">Danh sách được công bố theo mã hồ sơ ẩn danh, bảo đảm quyền riêng tư của học sinh.</p></article>
+    <article class="card news"><div class="thumb" style="background:#dcfce7"><svg class="i" viewBox="0 0 24 24" style="width:48px;height:48px;color:#15803d"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></div><time>10/12/2026</time><h3>Tập huấn bộ quy tắc văn hóa số cho cán bộ, giáo viên</h3><p class="muted">Toàn thể cán bộ, giáo viên tham gia và ký cam kết thực hiện.</p></article>
+    <article class="card news"><div class="thumb" style="background:#fef3c7"><svg class="i" viewBox="0 0 24 24" style="width:48px;height:48px;color:#92400e"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></div><time>05/12/2026</time><h3>Liên đội phát động phong trào "Học sinh an toàn trên không gian mạng"</h3><p class="muted">Tổng phụ trách Đội phối hợp giáo viên chủ nhiệm triển khai tới các chi đội.</p></article>
+   </div>
+  </div>
+ </section>
+
+ <!-- ĐĂNG NHẬP -->
+ <section class="view" id="v-dang-nhap">
+  <div class="container">
+   <form class="card login" id="loginForm" autocomplete="off">
+    <h1>Đăng nhập khu nội bộ</h1>
+    <p class="muted">Khu nội bộ dành cho cán bộ, giáo viên nhà trường.</p>
+    <label for="pw">Mật khẩu</label>
+    <input class="field" id="pw" type="password" placeholder="Nhập mật khẩu">
+    <div class="demo-note">Mật khẩu minh họa (dùng chung với khu biên tập): <b>minhhoa2026</b>. Chỉ dùng để minh họa, không áp dụng cho hệ thống thật.</div>
+    <div class="err" id="loginErr"></div>
+    <button class="btn pri" type="submit" style="width:100%;justify-content:center">Đăng nhập</button>
+   </form>
+  </div>
+ </section>
+
+ <!-- KHU NỘI BỘ -->
+ <div class="layout view" id="internal">
+  <aside class="side">
+   <h3>Khu nội bộ</h3>
+   <nav id="sideNav">
+    <a href="#raci" data-side="raci"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Ma trận phân công RACI</a>
+    <a href="#van-hoa-so" data-side="van-hoa-so"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Bộ quy tắc văn hóa số</a>
+    <a href="#ke-hoach-30-ngay" data-side="ke-hoach-30-ngay"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 4-4"/></svg>Kế hoạch thắng lợi 30 ngày</a>
+   </nav>
+   <div class="tools">
+    <button class="btn" id="btnExport"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Xuất dữ liệu</button>
+    <button class="btn" id="btnImport"><svg class="i" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Nhập dữ liệu</button>
+    <button class="btn danger" id="btnReset"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Khôi phục dữ liệu mẫu</button>
+    <button class="btn" id="btnLogout"><svg class="i" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Đăng xuất</button>
+    <input type="file" id="fileImport" accept=".json,application/json" hidden>
+   </div>
+  </aside>
+
+  <div class="content" style="min-width:0">
+   <!-- RACI -->
+   <section class="view" id="v-raci">
+    <div class="page-head">
+     <div><span class="tag">Sản phẩm P2</span><h1>Ma trận phân công RACI</h1><p>Rõ người thực hiện, người phê duyệt, người tham vấn, người được thông báo.</p></div>
+     <div class="row no-print">
+      <button class="btn" id="btnPrint"><svg class="i" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>In ma trận</button>
+      <button class="btn pri" id="btnCsv"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Xuất CSV</button>
+     </div>
+    </div>
+    <div class="card">
+     <div class="row no-print" style="justify-content:space-between">
+      <div class="row">
+       <label for="matSel"><b>Hoạt động:</b></label>
+       <select class="field" id="matSel" style="max-width:100%"></select>
+       <button class="btn icon" id="btnAddMat" title="Thêm hoạt động mới"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Hoạt động</button>
+       <button class="btn icon danger" id="btnDelMat" title="Xóa hoạt động đang chọn"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+      </div>
+      <div class="mini-legend">
+       <span><i class="v-R">R</i>Thực hiện</span><span><i class="v-A">A</i>Phê duyệt</span><span><i class="v-C">C</i>Tham vấn</span><span><i class="v-I">I</i>Được thông báo</span>
+      </div>
+     </div>
+     <h2 class="print-title" id="printTitle"></h2>
+     <div id="raciAlert"></div>
+     <div class="table-wrap"><table class="raci" id="raciTable"></table></div>
+     <div class="row no-print" style="margin-top:12px;justify-content:space-between">
+      <div class="row">
+       <button class="btn" id="btnAddStep"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Thêm bước</button>
+       <button class="btn" id="btnAddRole"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M19 8v6M16 11h6"/></svg>Thêm vai trò</button>
+      </div>
+      <label class="row">Số "R" tối đa cho mỗi vai trò: <input class="field" type="number" min="1" max="20" id="maxR" style="width:80px"></label>
+     </div>
+     <div class="legend">
+      <div class="lg"><div class="k v-R">R</div><div><b>Người thực hiện</b><span>Trực tiếp làm công việc. Mỗi bước cần ít nhất 1 người.</span></div></div>
+      <div class="lg"><div class="k v-A">A</div><div><b>Người phê duyệt</b><span>Chịu trách nhiệm cuối cùng. Mỗi bước có đúng 1 người.</span></div></div>
+      <div class="lg"><div class="k v-C">C</div><div><b>Người tham vấn</b><span>Được hỏi ý kiến trước khi làm hoặc quyết định.</span></div></div>
+      <div class="lg"><div class="k v-I">I</div><div><b>Người được thông báo</b><span>Được báo kết quả sau khi hoàn thành.</span></div></div>
+     </div>
+    </div>
+   </section>
+
+   <!-- VĂN HÓA SỐ -->
+   <section class="view" id="v-van-hoa-so">
+    <div class="page-head">
+     <div><span class="tag">Văn hóa số</span><h1>Bộ quy tắc văn hóa số</h1><p>10 quy tắc dành cho cán bộ, giáo viên khi sử dụng các kênh số của nhà trường.</p></div>
+     <button class="btn no-print" onclick="window.print()"><svg class="i" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>In bộ quy tắc</button>
+    </div>
+    <div class="card commit" id="commitBox"></div>
+    <div class="grid2" id="rules" style="margin-top:16px"></div>
+   </section>
+
+   <!-- KẾ HOẠCH 30 NGÀY -->
+   <section class="view" id="v-ke-hoach-30-ngay">
+    <div class="page-head">
+     <div><span class="tag">01/12/2026 – 30/12/2026</span><h1>Kế hoạch thắng lợi 30 ngày</h1><p>Những việc nhỏ, làm được ngay, có minh chứng rõ ràng để tạo đà chuyển đổi số.</p></div>
+     <div class="row no-print">
+      <button class="btn" onclick="window.print()"><svg class="i" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>In kế hoạch</button>
+      <button class="btn pri" id="btnAddTask"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Thêm việc</button>
+     </div>
+    </div>
+    <div class="card plan-top" id="planTop"></div>
+    <div class="card">
+     <div class="table-wrap" style="border:none"><table class="plan" id="planTable"></table></div>
+     <datalist id="roleList"></datalist>
+    </div>
+   </section>
+  </div>
+ </div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div>
+   <h4>Trường THCS Minh Họa</h4>
+   <div>Xã Minh Họa, tỉnh Nghệ An</div>
+   <div>Khẩu hiệu: Kỷ cương – Tình thương – Trách nhiệm</div>
+  </div>
+  <div>
+   <h4>Liên kết</h4>
+   <ul><li><a href="#trang-chu">Trang chủ</a></li><li><a href="#raci">Khu nội bộ</a> (mật khẩu minh họa)</li></ul>
+  </div>
+  <div>
+   <h4>Khu nội bộ</h4>
+   <ul><li><a href="#raci">Ma trận phân công RACI</a></li><li><a href="#van-hoa-so">Bộ quy tắc văn hóa số</a></li><li><a href="#ke-hoach-30-ngay">Kế hoạch thắng lợi 30 ngày</a></li></ul>
+  </div>
+ </div>
+ <div class="copy">© 2026 Trường THCS Minh Họa · Sản phẩm minh họa phục vụ tập huấn, dữ liệu hoàn toàn ẩn danh.</div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var KEY='thcsmh_c2_du_lieu';
+var AUTH='thcsmh_c2_dang_nhap';
+var PASS='minhhoa2026';
+var ROLES=['Hiệu trưởng','Phó hiệu trưởng','Tổ trưởng','Giáo viên chủ nhiệm','Văn thư','Giáo viên Tin học','Tổng phụ trách Đội'];
+var STATUS=['Chưa bắt đầu','Đang thực hiện','Hoàn thành'];
+var ICONS={
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ image:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ book:'<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',
+ heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+ alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+ check:'<path d="M5 12l4 4 10-10"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'
+};
+function ic(n,st){return '<svg class="i" viewBox="0 0 24 24"'+(st?' style="'+st+'"':'')+'>'+ICONS[n]+'</svg>';}
+var RULES=[
+ {ic:'shield',t:'Dùng kênh chính thức cho công việc',c:'Trao đổi công việc qua các kênh do nhà trường quy định như thư điện tử công vụ, nhóm làm việc chính thức của trường và tổ chuyên môn.',d:'Gửi kế hoạch, văn bản qua nhóm làm việc chính thức của tổ.',n:'Gửi tài liệu công việc qua tài khoản cá nhân không do nhà trường quản lý.'},
+ {ic:'lock',t:'Bảo vệ dữ liệu cá nhân của học sinh',c:'Chỉ chia sẻ thông tin học sinh khi cần thiết cho công việc, đúng người, đúng phạm vi.',d:'Dùng mã ẩn danh (ví dụ HS_DEMO_01) khi trao đổi số liệu chung.',n:'Đăng bảng điểm kèm họ tên, ngày sinh học sinh lên nhóm đông thành viên.'},
+ {ic:'chat',t:'Ngôn từ chuẩn mực, tôn trọng',c:'Giao tiếp trên kênh số lịch sự như giao tiếp trực tiếp; câu chữ rõ ràng, đúng chính tả.',d:'Phản hồi cha mẹ học sinh có lời chào, nội dung ngắn gọn, rõ ràng.',n:'Dùng từ ngữ thiếu tôn trọng, viết tắt khó hiểu, biểu tượng cảm xúc tùy tiện.'},
+ {ic:'clock',t:'Tôn trọng thời gian nghỉ ngơi',c:'Gửi thông tin công việc trong khung giờ hợp lý; việc khẩn cấp thì gọi điện trực tiếp.',d:'Gửi tin nhắn công việc trong khoảng 7 giờ – 21 giờ.',n:'Giao việc lúc nửa đêm và yêu cầu phản hồi ngay.'},
+ {ic:'image',t:'Hình ảnh đúng mục đích, có sự đồng ý',c:'Hình ảnh hoạt động có học sinh chỉ được đăng tải khi có sự đồng ý của cha mẹ học sinh.',d:'Chọn ảnh toàn cảnh, không nhận diện rõ khuôn mặt học sinh.',n:'Đăng ảnh cận mặt học sinh khi chưa được cha mẹ đồng ý.'},
+ {ic:'eye',t:'Kiểm chứng trước khi chia sẻ',c:'Chỉ chia sẻ thông tin đã được xác thực từ nguồn chính thống.',d:'Đối chiếu với văn bản chính thức trước khi chuyển tiếp.',n:'Chia sẻ tin đồn, tin chưa kiểm chứng về nhà trường và ngành giáo dục.'},
+ {ic:'key',t:'Bảo mật tài khoản',c:'Mỗi người tự quản lý tài khoản của mình; đặt mật khẩu mạnh và thay đổi định kỳ.',d:'Bật xác thực hai lớp; đăng xuất khi dùng máy tính chung.',n:'Dán mật khẩu lên màn hình máy tính tại phòng làm việc chung.'},
+ {ic:'mail',t:'Phản hồi đúng hạn',c:'Xác nhận đã nhận việc và báo cáo tiến độ đúng thời hạn được giao.',d:'Xác nhận "Đã nhận" trong ngày làm việc khi được giao việc.',n:'Im lặng, không phản hồi khi được giao việc qua kênh số.'},
+ {ic:'book',t:'Lưu trữ khoa học, có minh chứng',c:'Tài liệu được lưu đúng thư mục dùng chung, đặt tên theo quy ước thống nhất.',d:'Đặt tên tệp: Năm học_Tổ_Nội dung_Ngày (ví dụ 2026-2027_ToanTin_KHBD_18-12).',n:'Lưu tài liệu rải rác trên máy cá nhân, đặt tên tệp tùy ý.'},
+ {ic:'heart',t:'Lan tỏa hình ảnh đẹp của nhà trường',c:'Chủ động chia sẻ hoạt động tích cực, gương người tốt việc tốt theo tinh thần "Kỷ cương – Tình thương – Trách nhiệm".',d:'Chia sẻ bài viết chính thức của nhà trường về hoạt động học sinh.',n:'Tranh luận gay gắt, phàn nàn việc nội bộ trên mạng xã hội công khai.'}
+];
+function sample(){
+ return {
+  version:1,
+  active:0,
+  maxR:3,
+  matrices:[
+   {name:'Cập nhật tin tức lên website nhà trường',roles:ROLES.slice(),steps:[
+    {name:'Đề xuất chủ đề, thu thập thông tin sự kiện',cells:['I','A','R','C','','','C']},
+    {name:'Viết bài, chọn ảnh minh họa đã được đồng ý',cells:['','A','R','R','','C','C']},
+    {name:'Rà soát nội dung, chính tả và dữ liệu cá nhân',cells:['','A','C','','R','C','']},
+    {name:'Phê duyệt nội dung đăng tải',cells:['A','R','I','','','I','']},
+    {name:'Đăng bài lên website và kênh chính thức',cells:['I','A','I','I','C','R','I']},
+    {name:'Lưu trữ minh chứng, thống kê lượt xem',cells:['','','I','','R','R','']}
+   ]},
+   {name:'Công khai kết quả tuyển sinh lớp 6',roles:ROLES.slice(),steps:[
+    {name:'Tổng hợp danh sách trúng tuyển theo mã hồ sơ',cells:['I','A','C','','R','R','']},
+    {name:'Kiểm tra, đối chiếu số liệu với hồ sơ gốc',cells:['','A','R','C','R','','']},
+    {name:'Phê duyệt kết quả tuyển sinh',cells:['A','R','I','I','','','I']},
+    {name:'Đăng công khai trên website và bảng tin',cells:['I','A','','I','R','R','I']},
+    {name:'Tiếp nhận phản hồi, giải đáp cha mẹ học sinh',cells:['I','A','C','R','R','','C']}
+   ]}
+  ],
+  commits:[{who:'GV_DEMO_02',at:'2026-12-10T09:15'},{who:'GV_DEMO_03',at:'2026-12-10T09:20'},{who:'GV_DEMO_05',at:'2026-12-11T14:02'}],
+  myCommit:null,
+  plan:[
+   {name:'Ban hành quyết định thành lập nhóm chuyển đổi số',owner:'Hiệu trưởng',due:'2026-12-03',ev:'Quyết định đã ký, lưu thư mục dùng chung',st:2},
+   {name:'Thống nhất ma trận RACI cập nhật tin tức',owner:'Phó hiệu trưởng',due:'2026-12-06',ev:'Bảng RACI đã phê duyệt',st:2},
+   {name:'Tập huấn bộ quy tắc văn hóa số',owner:'Giáo viên Tin học',due:'2026-12-10',ev:'Danh sách cam kết, ảnh buổi tập huấn',st:2},
+   {name:'Đăng 4 tin hoạt động theo quy trình mới',owner:'Tổ trưởng',due:'2026-12-15',ev:'Đường dẫn 4 bài đăng',st:2},
+   {name:'Công khai kết quả tuyển sinh lớp 6 dạng ẩn danh',owner:'Văn thư',due:'2026-12-19',ev:'Trang công khai, biên bản kiểm tra',st:1},
+   {name:'Chuẩn hóa thư mục lưu trữ minh chứng dùng chung',owner:'Văn thư',due:'2026-12-22',ev:'Sơ đồ cây thư mục chuẩn',st:1},
+   {name:'Tuyên truyền an toàn trên không gian mạng cho học sinh',owner:'Tổng phụ trách Đội',due:'2026-12-24',ev:'Kế hoạch, bài tin hoạt động',st:0},
+   {name:'Sơ kết 30 ngày, đánh giá và điều chỉnh',owner:'Hiệu trưởng',due:'2026-12-30',ev:'Biên bản sơ kết',st:0}
+  ]
+ };
+}
+var S=load();
+function load(){
+ try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.matrices)&&d.matrices.length)return normalize(d);}catch(e){}
+ return sample();
+}
+function normalize(d){
+ var s=sample();
+ d.maxR=+d.maxR||3;
+ if(!(d.active>=0&&d.active<d.matrices.length))d.active=0;
+ d.matrices.forEach(function(m){
+  m.roles=Array.isArray(m.roles)?m.roles:[];
+  m.steps=Array.isArray(m.steps)?m.steps:[];
+  m.steps.forEach(function(st){st.cells=Array.isArray(st.cells)?st.cells:[];while(st.cells.length<m.roles.length)st.cells.push('');st.cells.length=m.roles.length;});
+ });
+ if(!Array.isArray(d.commits))d.commits=s.commits;
+ if(!Array.isArray(d.plan))d.plan=s.plan;
+ if(d.myCommit===undefined)d.myCommit=null;
+ return d;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('Không lưu được dữ liệu vào bộ nhớ trình duyệt.');}}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var tt;
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show');},2600);}
+function download(name,text,type){var b=new Blob([text],{type:type});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);}
+function fmtDate(iso){if(!iso)return '';var p=iso.slice(0,10).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso;}
+function fmtDT(iso){if(!iso)return '';return fmtDate(iso)+' lúc '+iso.slice(11,16);}
+function todayISO(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function fit(t){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px';}
+function autosize(sel){document.querySelectorAll(sel).forEach(fit);}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')fit(e.target);});
+window.addEventListener('resize',function(){autosize('main textarea');});
+
+/* ---------- Điều hướng ---------- */
+var VIEWS={'trang-chu':{el:'v-trang-chu'},'dang-nhap':{el:'v-dang-nhap'},'raci':{el:'v-raci',inner:true},'van-hoa-so':{el:'v-van-hoa-so',inner:true},'ke-hoach-30-ngay':{el:'v-ke-hoach-30-ngay',inner:true}};
+var pending='raci';
+function authed(){return localStorage.getItem(AUTH)!=='0';}
+function route(){
+ var h=decodeURIComponent(location.hash.replace(/^#/,''))||'raci';
+ if(!VIEWS[h])h='raci';
+ if(VIEWS[h].inner&&!authed()){pending=h;h='dang-nhap';history.replaceState(null,'','#dang-nhap');}
+ var v=VIEWS[h];
+ document.querySelectorAll('main > .view, #internal .content > .view').forEach(function(x){x.classList.remove('show');});
+ if(v.inner){$('internal').classList.add('show');}
+ $(v.el).classList.add('show');
+ document.querySelectorAll('[data-side]').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-side')===h);});
+ document.querySelectorAll('[data-nav]').forEach(function(a){var n=a.getAttribute('data-nav');a.classList.toggle('active',n===h||(n==='internal'&&(v.inner||h==='dang-nhap')));});
+ $('mainNav').classList.remove('open');$('burger').setAttribute('aria-expanded','false');
+ if(h==='raci')renderRaci();
+ if(h==='van-hoa-so')renderCulture();
+ if(h==='ke-hoach-30-ngay')renderPlan();
+ if(h==='dang-nhap')setTimeout(function(){$('pw').focus();},50);
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+$('burger').addEventListener('click',function(){var o=$('mainNav').classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');});
+$('loginForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ if($('pw').value===PASS){localStorage.setItem(AUTH,'1');$('pw').value='';$('loginErr').textContent='';location.hash='#'+(pending||'raci');toast('Đăng nhập thành công.');}
+ else{$('loginErr').textContent='Mật khẩu chưa đúng. Vui lòng thử lại.';}
+});
+$('btnLogout').addEventListener('click',function(){localStorage.setItem(AUTH,'0');location.hash='#trang-chu';toast('Đã đăng xuất khỏi khu nội bộ.');});
+
+/* ---------- RACI ---------- */
+function cur(){return S.matrices[S.active];}
+function rowIssues(cells){
+ var a=0,r=0;cells.forEach(function(c){if(c==='A')a++;if(c==='R')r++;});
+ var out=[];
+ if(a===0)out.push('Chưa có người phê duyệt (A)');
+ if(a>1)out.push('Có '+a+' người phê duyệt (A), chỉ được 1');
+ if(r===0)out.push('Chưa có người thực hiện (R)');
+ return out;
+}
+function renderRaci(){
+ var sel=$('matSel');
+ sel.innerHTML=S.matrices.map(function(m,i){return '<option value="'+i+'"'+(i===S.active?' selected':'')+'>'+esc(m.name)+'</option>';}).join('');
+ $('maxR').value=S.maxR;
+ var m=cur();
+ $('printTitle').textContent='Ma trận RACI – '+m.name+' – Trường THCS Minh Họa';
+ var rc=m.roles.map(function(_,j){return m.steps.reduce(function(n,s){return n+(s.cells[j]==='R'?1:0);},0);});
+ var h='<thead><tr><th>Bước công việc</th>';
+ m.roles.forEach(function(r,j){
+  var over=rc[j]>S.maxR;
+  h+='<th class="'+(over?'over':'')+'"><div class="rolehead"><span class="rn">'+esc(r)+'</span><span class="rcount'+(over?' over':'')+'" title="Số bước giữ vai trò R">R: '+rc[j]+(over?' – quá tải':'')+'</span><button class="xbtn no-print" data-delrole="'+j+'" title="Xóa vai trò" aria-label="Xóa vai trò '+esc(r)+'">✕ Xóa</button></div></th>';
+ });
+ h+='</tr></thead><tbody>';
+ var bad=0;
+ m.steps.forEach(function(s,i){
+  var iss=rowIssues(s.cells);if(iss.length)bad++;
+  h+='<tr class="'+(iss.length?'bad':'good')+'"><td><div class="stepcell"><span class="num">'+(i+1)+'</span><div class="body"><textarea class="stepname" rows="2" data-step="'+i+'" aria-label="Tên bước '+(i+1)+'">'+esc(s.name)+'</textarea><div class="chk">';
+  if(iss.length)iss.forEach(function(x){h+='<span class="chip bad">'+ic('alert')+esc(x)+'</span>';});
+  else h+='<span class="chip good">'+ic('check')+'Hợp lệ</span>';
+  h+='</div></div><button class="xbtn no-print" data-delstep="'+i+'" title="Xóa bước" aria-label="Xóa bước '+(i+1)+'">'+ic('trash','width:18px;height:18px')+'</button></div></td>';
+  s.cells.forEach(function(c,j){
+   h+='<td><select class="cell'+(c?' v-'+c:'')+'" data-s="'+i+'" data-r="'+j+'" aria-label="'+esc(m.roles[j])+' – bước '+(i+1)+'">'+['','R','A','C','I'].map(function(v){return '<option value="'+v+'"'+(v===c?' selected':'')+'>'+(v||'–')+'</option>';}).join('')+'</select></td>';
+  });
+  h+='</tr>';
+ });
+ if(!m.steps.length)h+='<tr><td colspan="'+(m.roles.length+1)+'" class="muted">Chưa có bước nào. Hãy bấm "Thêm bước".</td></tr>';
+ h+='</tbody>';
+ $('raciTable').innerHTML=h;
+ autosize('#raciTable textarea');
+ var overRoles=m.roles.filter(function(_,j){return rc[j]>S.maxR;});
+ var msg=[];
+ if(bad)msg.push('Có <b>'+bad+'</b> bước chưa hợp lệ (xem cảnh báo trên từng dòng).');
+ if(overRoles.length)msg.push('Vai trò giữ quá '+S.maxR+' "R": <b>'+overRoles.map(esc).join(', ')+'</b> – nên chia sẻ bớt việc.');
+ $('raciAlert').innerHTML=msg.length?'<div class="alert bad">'+ic('alert')+'<div>'+msg.join('<br>')+'</div></div>':'<div class="alert good">'+ic('check')+'<div>Ma trận hợp lệ: mỗi bước có đúng 1 người phê duyệt và ít nhất 1 người thực hiện.</div></div>';
+}
+$('raciTable').addEventListener('change',function(e){
+ var t=e.target;
+ if(t.matches('select.cell')){cur().steps[+t.dataset.s].cells[+t.dataset.r]=t.value;save();renderRaci();}
+});
+$('raciTable').addEventListener('input',function(e){
+ var t=e.target;
+ if(t.matches('.stepname')){cur().steps[+t.dataset.step].name=t.value;save();}
+});
+$('raciTable').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;var m=cur();
+ if(b.dataset.delstep!==undefined){var i=+b.dataset.delstep;if(confirm('Xóa bước "'+m.steps[i].name+'"?')){m.steps.splice(i,1);save();renderRaci();}}
+ if(b.dataset.delrole!==undefined){var j=+b.dataset.delrole;if(m.roles.length<=1){toast('Ma trận cần ít nhất một vai trò.');return;}if(confirm('Xóa vai trò "'+m.roles[j]+'" khỏi ma trận?')){m.roles.splice(j,1);m.steps.forEach(function(s){s.cells.splice(j,1);});save();renderRaci();}}
+});
+$('matSel').addEventListener('change',function(){S.active=+this.value;save();renderRaci();});
+$('maxR').addEventListener('change',function(){var v=parseInt(this.value,10);S.maxR=v>0?v:3;save();renderRaci();});
+$('btnAddStep').addEventListener('click',function(){var m=cur();m.steps.push({name:'Bước mới',cells:m.roles.map(function(){return '';})});save();renderRaci();var ins=document.querySelectorAll('.stepname');var last=ins[ins.length-1];if(last){last.focus();last.select();}});
+$('btnAddRole').addEventListener('click',function(){var n=prompt('Nhập tên vai trò mới:','');if(!n||!n.trim())return;var m=cur();m.roles.push(n.trim());m.steps.forEach(function(s){s.cells.push('');});save();renderRaci();toast('Đã thêm vai trò "'+n.trim()+'".');});
+$('btnAddMat').addEventListener('click',function(){var n=prompt('Nhập tên hoạt động mới:','');if(!n||!n.trim())return;S.matrices.push({name:n.trim(),roles:ROLES.slice(),steps:[{name:'Bước 1',cells:ROLES.map(function(){return '';})}]});S.active=S.matrices.length-1;save();renderRaci();toast('Đã tạo ma trận mới.');});
+$('btnDelMat').addEventListener('click',function(){if(S.matrices.length<=1){toast('Cần giữ lại ít nhất một hoạt động.');return;}if(confirm('Xóa ma trận "'+cur().name+'"?')){S.matrices.splice(S.active,1);S.active=0;save();renderRaci();}});
+$('btnPrint').addEventListener('click',function(){window.print();});
+function csvCell(v){v=String(v==null?'':v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+$('btnCsv').addEventListener('click',function(){
+ var m=cur();var rows=[['STT','Bước công việc'].concat(m.roles).concat(['Kiểm tra'])];
+ m.steps.forEach(function(s,i){var iss=rowIssues(s.cells);rows.push([i+1,s.name].concat(s.cells).concat([iss.length?iss.join('; '):'Hợp lệ']));});
+ rows.push([]);rows.push(['','Chú giải: R = Người thực hiện; A = Người phê duyệt; C = Người tham vấn; I = Người được thông báo']);
+ var csv='\ufeff'+rows.map(function(r){return r.map(csvCell).join(',');}).join('\r\n');
+ download('ma-tran-RACI.csv',csv,'text/csv;charset=utf-8');toast('Đã xuất tệp CSV.');
+});
+
+/* ---------- Văn hóa số ---------- */
+function renderCulture(){
+ var me=S.myCommit;
+ var signers=S.commits.map(function(c){return '<span>'+esc(c.who)+'</span>';}).join('');
+ var right=me?'<div><div class="commit-done">'+ic('check')+'<span>'+esc(me.who)+' đã cam kết thực hiện vào '+fmtDT(me.at)+'</span></div><div class="row" style="margin-top:8px"><button class="btn ghost" id="btnUncommit">Hủy cam kết</button></div></div>'
+ :'<div><label for="who" style="font-weight:600">Mã cán bộ, giáo viên</label><div class="row" style="justify-content:flex-start;margin-top:4px"><input class="field" id="who" value="GV_DEMO_01" style="flex:1;min-width:140px"><button class="btn ok" id="btnCommit">'+ic('check')+'Tôi đã đọc và cam kết thực hiện</button></div></div>';
+ $('commitBox').innerHTML='<div><h2>Cam kết thực hiện văn hóa số</h2><p class="muted" style="margin:0">Đọc kỹ 10 quy tắc dưới đây và xác nhận cam kết. Thông tin được lưu trong bộ nhớ trình duyệt.</p><div class="muted" style="margin-top:8px">Đã có <b>'+S.commits.length+'</b> cán bộ, giáo viên cam kết:</div><div class="signers">'+(signers||'<span>Chưa có</span>')+'</div></div>'+right;
+ $('rules').innerHTML=RULES.map(function(r,i){
+  return '<article class="rule"><div class="hd"><div class="ic">'+ic(r.ic)+'</div><h3><small>Quy tắc '+(i+1)+'</small>'+esc(r.t)+'</h3></div><p>'+esc(r.c)+'</p><div class="dodont"><div class="do"><b>Nên làm:</b> '+esc(r.d)+'</div><div class="dont"><b>Không nên làm:</b> '+esc(r.n)+'</div></div></article>';
+ }).join('');
+}
+$('commitBox').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ if(b.id==='btnCommit'){
+  var who=($('who').value||'').trim()||'GV_DEMO_01';
+  var d=new Date();var at=todayISO()+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  S.myCommit={who:who,at:at};
+  S.commits=S.commits.filter(function(c){return c.who!==who;});S.commits.push({who:who,at:at});
+  save();renderCulture();toast('Cảm ơn! Cam kết của '+who+' đã được ghi nhận.');
+ }
+ if(b.id==='btnUncommit'){
+  var w=S.myCommit&&S.myCommit.who;S.commits=S.commits.filter(function(c){return c.who!==w;});S.myCommit=null;save();renderCulture();toast('Đã hủy cam kết.');
+ }
+});
+
+/* ---------- Kế hoạch 30 ngày ---------- */
+function renderPlanTop(){
+ var n=S.plan.length,done=0,doing=0,late=0,t=todayISO();
+ S.plan.forEach(function(p){if(+p.st===2)done++;else{if(+p.st===1)doing++;if(p.due&&p.due<t)late++;}});
+ var pct=n?Math.round(done*100/n):0;
+ var start=new Date(2026,11,1),now=new Date();var day=Math.floor((now-start)/86400000)+1;day=Math.max(0,Math.min(30,day));
+ var C=2*Math.PI*50,off=C*(1-pct/100);
+ $('planTop').innerHTML='<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Tiến độ '+pct+'%"><circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1d4ed8" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="24" font-weight="800" fill="#0f172a">'+pct+'%</text></svg>'
+ +'<div><h2 style="margin:0 0 6px;font-size:20px">Tiến độ tổng: hoàn thành '+done+'/'+n+' việc</h2><div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><div style="width:'+pct+'%"></div></div>'
+ +'<div class="stats"><span class="stat st-2">Hoàn thành: '+done+'</span><span class="stat st-1">Đang thực hiện: '+doing+'</span><span class="stat st-0">Chưa bắt đầu: '+(n-done-doing)+'</span>'+(late?'<span class="stat" style="background:var(--erl);color:var(--er)">Quá hạn: '+late+'</span>':'')+'<span class="stat" style="background:var(--pl);color:var(--p)">'+(day>0?'Ngày thứ '+day+'/30':'Chưa đến thời gian thực hiện')+'</span></div></div>';
+}
+function renderPlan(){
+ var roles={};S.matrices.forEach(function(m){m.roles.forEach(function(r){roles[r]=1;});});
+ $('roleList').innerHTML=Object.keys(roles).map(function(r){return '<option value="'+esc(r)+'">';}).join('');
+ var t=todayISO();
+ var h='<thead><tr><th style="width:3%">#</th><th style="width:25%">Tên việc</th><th style="width:15%">Người phụ trách</th><th style="width:17%">Hạn</th><th style="width:20%">Minh chứng</th><th style="width:15%">Trạng thái</th><th class="no-print" style="width:5%"></th></tr></thead><tbody>';
+ S.plan.forEach(function(p,i){
+  var late=+p.st!==2&&p.due&&p.due<t;
+  h+='<tr class="'+(late?'late':'')+'"><td data-label="Số thứ tự"><b>'+(i+1)+'</b></td>'
+  +'<td data-label="Tên việc"><textarea class="field" rows="2" data-i="'+i+'" data-f="name">'+esc(p.name)+'</textarea></td>'
+  +'<td data-label="Phụ trách"><input class="field" list="roleList" data-i="'+i+'" data-f="owner" value="'+esc(p.owner)+'"></td>'
+  +'<td data-label="Hạn"><input class="field" type="date" data-i="'+i+'" data-f="due" value="'+esc(p.due)+'"></td>'
+  +'<td data-label="Minh chứng"><textarea class="field" rows="2" data-i="'+i+'" data-f="ev">'+esc(p.ev)+'</textarea></td>'
+  +'<td data-label="Trạng thái"><select class="field st-'+(+p.st)+'" data-i="'+i+'" data-f="st">'+STATUS.map(function(s,k){return '<option value="'+k+'"'+(k===+p.st?' selected':'')+'>'+s+'</option>';}).join('')+'</select></td>'
+  +'<td data-label="Thao tác" class="no-print"><button class="btn icon danger" data-del="'+i+'" title="Xóa việc" aria-label="Xóa việc '+(i+1)+'">'+ic('trash')+'</button></td></tr>';
+ });
+ if(!S.plan.length)h+='<tr><td colspan="7" class="muted">Chưa có việc nào. Hãy bấm "Thêm việc".</td></tr>';
+ $('planTable').innerHTML=h+'</tbody>';
+ autosize('#planTable textarea');
+ renderPlanTop();
+}
+$('planTable').addEventListener('change',function(e){
+ var t=e.target;if(!t.dataset.f)return;var p=S.plan[+t.dataset.i];
+ p[t.dataset.f]=t.dataset.f==='st'?+t.value:t.value;save();
+ if(t.dataset.f==='st'||t.dataset.f==='due')renderPlan();else renderPlanTop();
+});
+$('planTable').addEventListener('click',function(e){var b=e.target.closest('button[data-del]');if(!b)return;var i=+b.dataset.del;if(confirm('Xóa việc "'+S.plan[i].name+'"?')){S.plan.splice(i,1);save();renderPlan();}});
+$('btnAddTask').addEventListener('click',function(){S.plan.push({name:'Việc mới',owner:'',due:todayISO(),ev:'',st:0});save();renderPlan();var ins=document.querySelectorAll('#planTable [data-f="name"]');var l=ins[ins.length-1];if(l){l.focus();l.select();}});
+
+/* ---------- Xuất / nhập dữ liệu ---------- */
+$('btnExport').addEventListener('click',function(){download('du-lieu-khu-noi-bo-THCS-Minh-Hoa.json',JSON.stringify(S,null,2),'application/json');toast('Đã xuất dữ liệu ra tệp JSON.');});
+$('btnImport').addEventListener('click',function(){$('fileImport').click();});
+$('fileImport').addEventListener('change',function(){
+ var f=this.files[0];if(!f)return;var rd=new FileReader();
+ rd.onload=function(){try{var d=JSON.parse(rd.result);if(!d||!Array.isArray(d.matrices)||!d.matrices.length)throw new Error('sai');S=normalize(d);save();route();toast('Đã nhập dữ liệu thành công.');}catch(err){toast('Tệp không hợp lệ. Vui lòng chọn tệp JSON được xuất từ ứng dụng này.');}};
+ rd.readAsText(f);this.value='';
+});
+$('btnReset').addEventListener('click',function(){if(confirm('Khôi phục toàn bộ dữ liệu mẫu? Dữ liệu hiện tại sẽ bị thay thế.')){S=sample();save();route();toast('Đã khôi phục dữ liệu mẫu.');}});
+
+route();
+})();
+</script>
+</body>
+</html>

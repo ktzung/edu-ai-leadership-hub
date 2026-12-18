@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { STAGES, PROJECT_GLOBALS, AUTO_STAGE_KEYS, stagePrompt } from '../../src/lib/agentProject';
 import { promptKeys } from '../../src/lib/schoolSystems';
+import { STAGE_BRIEF, standalonePrompt } from '../../src/lib/agentProjectBrief';
 
 describe('Dự án tác tử AI 9 chặng', () => {
   it('có 9 chặng liên tiếp, chặng 1–8 gắn buổi b1–b8', () => {
@@ -27,6 +28,22 @@ describe('Dự án tác tử AI 9 chặng', () => {
       expect(s.steps.length).toBeGreaterThanOrEqual(3);
       expect(s.acceptance.length).toBeGreaterThanOrEqual(3);
       expect(s.troubles.length).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it('bản độc lập: đủ đầu vào, mục tiêu, đầu ra; giữ mọi tham số; không phụ thuộc chặng trước', () => {
+    const globals = new Set([...PROJECT_GLOBALS.map((p) => p.key), ...AUTO_STAGE_KEYS]);
+    for (const s of STAGES) {
+      const b = STAGE_BRIEF[s.id];
+      expect(b, s.id).toBeTruthy();
+      expect(b.inputs.length && b.objectives.length && b.outputs.length).toBeTruthy();
+      const t = standalonePrompt(s);
+      expect(t).toContain('một tệp HTML duy nhất');
+      expect(t).toContain('CÁCH TRẢ LỜI');
+      expect(t).not.toMatch(/Tiếp tục phát triển|Giữ nguyên toàn bộ chức năng đã có|RANG_BUOC/);
+      const own = new Set(s.params.map((p) => p.key));
+      for (const k of promptKeys(t)) expect(own.has(k) || globals.has(k), `${s.id}: ${k}`).toBe(true);
+      for (const p of s.params) expect(t.includes(`{{${p.key}}}`), `${s.id} mất ${p.key}`).toBe(true);
     }
   });
 });

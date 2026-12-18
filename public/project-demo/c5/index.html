@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thư viện câu lệnh AI quản trị trường học – Trường THCS Minh Họa</title>
+<style>
+:root{
+  --primary:#1d4ed8;--primary-dark:#1e3a8a;--primary-soft:#e8efff;--primary-line:#c7d6fb;
+  --bg:#f4f7fc;--card:#ffffff;--text:#0f172a;--muted:#475569;--line:#e2e8f0;
+  --good:#047857;--good-soft:#ecfdf5;--good-line:#a7f3d0;
+  --bad:#b91c1c;--bad-soft:#fef2f2;--bad-line:#fecaca;
+  --warn:#92400e;--warn-soft:#fffbeb;--warn-line:#fde68a;
+  --radius:14px;--shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:var(--bg);overflow-x:hidden}
+a{color:var(--primary)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* Header */
+.site-header{background:linear-gradient(135deg,var(--primary) 0%,#1e40af 60%,var(--primary-dark) 100%);color:#fff;position:sticky;top:0;z-index:40;box-shadow:0 2px 12px rgba(30,58,138,.35)}
+.header-inner{display:flex;align-items:center;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;min-width:0}
+.logo{flex:0 0 auto;width:48px;height:48px;border-radius:12px;background:#fff;color:var(--primary);display:grid;place-items:center;font-weight:800;font-size:19px;letter-spacing:.5px;box-shadow:inset 0 0 0 3px #bfdbfe}
+.brand-text{min-width:0}
+.brand-name{display:block;font-weight:800;font-size:19px;line-height:1.2;white-space:nowrap}
+.brand-slogan{display:block;font-size:16px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.main-nav{margin-left:auto;display:flex;gap:6px}
+.main-nav a{color:#fff;text-decoration:none;padding:9px 14px;border-radius:10px;font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.main-nav a:hover{background:rgba(255,255,255,.14)}
+.main-nav a.active{background:#fff;color:var(--primary)}
+.main-nav svg{width:18px;height:18px}
+.menu-btn{display:none;margin-left:auto;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;width:46px;height:44px;align-items:center;justify-content:center}
+.menu-btn svg{width:24px;height:24px}
+
+/* Page title */
+.page-head{padding:20px 0 6px}
+.page-head h1{margin:0;font-size:26px;line-height:1.25;color:var(--primary-dark)}
+.page-head p{margin:4px 0 0;color:var(--muted);font-size:16px}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 14px;font-size:16px;color:var(--muted)}
+.stat b{color:var(--primary);font-size:18px;margin-right:4px}
+
+/* Toolbar */
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0 14px}
+.search{position:relative;flex:1 1 280px;max-width:380px}
+.search input{width:100%;padding:10px 14px 10px 42px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.search input:focus,.field input:focus,.field textarea:focus,.field select:focus,select:focus{outline:3px solid #bfdbfe;border-color:var(--primary)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--primary-line);background:#fff;color:var(--primary-dark);border-radius:999px;padding:7px 14px;font-size:16px;font-weight:600}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* Library layout */
+.lib{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;align-items:start;padding-bottom:28px}
+.lib>*{min-width:0}
+.plist .search{max-width:none;margin:2px 2px 8px}
+.plist-mobile .search{max-width:none;margin-bottom:10px}
+.plist{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px;position:sticky;top:88px;max-height:calc(100vh - 104px);overflow:auto}
+.pitem{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:9px 10px}
+.pitem:hover{background:#f1f5ff}
+.pitem.active{background:var(--primary-soft);box-shadow:inset 3px 0 0 var(--primary)}
+.pnum{flex:0 0 auto;width:32px;height:32px;border-radius:9px;background:#eef2ff;color:var(--primary);font-weight:800;display:grid;place-items:center;font-size:16px}
+.pitem.active .pnum{background:var(--primary);color:#fff}
+.ptitle{font-weight:650;font-size:16px;line-height:1.3;display:block}
+.pgroup{font-size:16px;color:var(--muted);display:block}
+.plist-mobile{display:none;margin-bottom:12px}
+.plist-mobile select{width:100%;max-width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600}
+.empty{padding:16px;color:var(--muted);font-size:16px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.detail{padding:20px 22px}
+.detail-head{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.detail-title{display:flex;gap:12px;align-items:center;min-width:0}
+.big-num{width:46px;height:46px;border-radius:12px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;flex:0 0 auto}
+.detail-title h2{margin:0;font-size:23px;line-height:1.25}
+.tag{display:inline-block;background:var(--primary-soft);color:var(--primary-dark);border-radius:999px;padding:2px 12px;font-size:16px;font-weight:600;margin-top:2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:11px;padding:9px 16px;font-weight:650;border:1px solid var(--primary-line);background:#fff;color:var(--primary-dark);font-size:16px;text-decoration:none}
+.btn:hover{background:#f1f5ff}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn-primary:hover{background:#1e40af}
+.btn-danger{color:var(--bad);border-color:var(--bad-line)}
+.btn-danger:hover{background:var(--bad-soft)}
+.btn-run{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.btn-run:hover{background:#6d28d9}
+.notice{display:flex;gap:10px;align-items:flex-start;background:var(--warn-soft);border:1px solid var(--warn-line);color:var(--warn);border-radius:12px;padding:9px 14px;margin:14px 0;font-size:16px;font-weight:600}
+.notice svg{flex:0 0 auto;width:20px;height:20px;margin-top:2px}
+
+.compare{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:14px}
+.pbox{border-radius:12px;padding:14px 16px;border:1px solid}
+.pbox h3{margin:0 0 8px;font-size:17px;display:flex;align-items:center;gap:8px}
+.pbox h3 svg{width:20px;height:20px}
+.pbox.bad{background:var(--bad-soft);border-color:var(--bad-line)}
+.pbox.bad h3{color:var(--bad)}
+.pbox.good{background:var(--good-soft);border-color:var(--good-line)}
+.pbox.good h3{color:var(--good)}
+.bad-text{font-size:18px;font-style:italic;background:#fff;border:1px dashed var(--bad-line);border-radius:10px;padding:12px 14px;margin:0}
+.bad-issues{margin:10px 0 0;padding-left:20px;color:#7f1d1d;font-size:16px}
+.parts{display:grid;gap:8px}
+.part{display:grid;grid-template-columns:128px 1fr;gap:10px;background:#fff;border:1px solid #d1fae5;border-radius:10px;padding:8px 12px}
+.part-label{font-weight:750;color:var(--good);font-size:16px}
+.part-text{font-size:16px}
+mark.param{background:#dbeafe;color:#1e3a8a;border-radius:6px;padding:0 5px;font-weight:650;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.why{margin-top:14px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.why h3{margin:0 0 6px;font-size:17px;color:var(--primary-dark)}
+.why ol{margin:0;padding-left:22px;font-size:16px}
+.params{margin-top:14px;border:1px solid var(--primary-line);background:#f8fbff;border-radius:12px;padding:12px 16px}
+.params-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.params-head h3{margin:0;font-size:17px;color:var(--primary-dark)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-weight:650;font-size:16px;color:var(--muted)}
+.field input,.field textarea,.field select{padding:9px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;width:100%}
+.field textarea{min-height:90px;resize:vertical}
+.check{display:flex;gap:8px;align-items:center;font-size:16px}
+.check input{width:20px;height:20px}
+.run-result{margin-top:14px;border:1px solid #ddd6fe;background:#f5f3ff;border-radius:12px;padding:12px 16px;white-space:pre-wrap;font-size:16px}
+.run-result h3{margin:0 0 6px;font-size:17px;color:#5b21b6;white-space:normal}
+
+/* Handbook */
+.law-banner{display:flex;gap:12px;align-items:flex-start;background:var(--primary-soft);border:1px solid var(--primary-line);color:var(--primary-dark);border-radius:12px;padding:12px 16px;margin:12px 0 16px;font-size:16px}
+.law-banner svg{width:22px;height:22px;flex:0 0 auto;margin-top:1px}
+.law-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:28px}
+.law{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.law-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.law-code{font-weight:800;color:var(--primary);font-size:18px}
+.law-code.missing{color:var(--muted);font-weight:650;font-style:italic}
+.law h3{margin:0;font-size:19px;line-height:1.3}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 12px;font-size:16px;font-weight:700;white-space:nowrap}
+.badge-check{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn-line)}
+.badge-ok{background:var(--good-soft);color:var(--good);border:1px solid var(--good-line)}
+.meta{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:16px;margin:0}
+.meta dt{color:var(--muted);font-weight:650}
+.meta dd{margin:0}
+.law-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+
+/* Data view */
+.data-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:28px}
+.panel{padding:18px 20px}
+.panel h2{margin:0 0 6px;font-size:20px;color:var(--primary-dark);display:flex;gap:10px;align-items:center}
+.panel h2 svg{width:22px;height:22px;color:var(--primary)}
+.panel p{margin:0 0 12px;color:var(--muted);font-size:16px}
+.panel .actions{margin-top:8px}
+.kv{list-style:none;padding:0;margin:0;font-size:16px}
+.kv li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+.kv b{color:var(--primary)}
+.steps{margin:0;padding-left:22px;font-size:16px}
+
+/* Footer */
+.site-footer{background:#0f1f4d;color:#dbe4ff;margin-top:10px}
+.footer-inner{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px;padding:28px 20px}
+.site-footer h4{margin:0 0 8px;color:#fff;font-size:17px}
+.site-footer p,.site-footer li{font-size:16px;margin:0 0 6px}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer a{color:#bfdbfe;text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+.foot-btn{background:none;border:1px solid #3b5bb5;color:#dbe4ff;border-radius:10px;padding:6px 12px;margin:0 6px 6px 0;font-size:16px}
+.foot-btn:hover{background:#1e3a8a}
+.copyright{border-top:1px solid #23387a;text-align:center;padding:12px 20px;font-size:16px;color:#a9b8e8}
+
+/* Modal + toast */
+.modal-back{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:80}
+.modal-back.open{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal h2{margin:0 0 12px;font-size:21px;color:var(--primary-dark)}
+.modal .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal .full{grid-column:1/-1}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:#0f172a;color:#fff;padding:11px 18px;border-radius:12px;font-size:16px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.view{display:none}
+.view.active{display:block}
+
+@media (max-width:1100px){
+  .lib{grid-template-columns:270px 1fr}
+  .compare{grid-template-columns:minmax(0,1fr)}
+  .data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .menu-btn{display:inline-flex}
+  .main-nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--primary-dark);flex-direction:column;padding:10px 16px 14px;gap:4px;box-shadow:0 10px 20px rgba(0,0,0,.2)}
+  .main-nav.open{display:flex}
+  .main-nav a{padding:12px 14px}
+  .lib{grid-template-columns:minmax(0,1fr)}
+  .plist{display:none}
+  .plist-mobile{display:block}
+  .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .chip{flex:0 0 auto}
+  .stats{display:none}
+  .law-grid,.data-grid{grid-template-columns:minmax(0,1fr)}
+  .footer-inner{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .wrap{padding:0 14px}
+  .header-inner{min-height:64px;gap:10px;padding-top:6px;padding-bottom:6px}
+  .logo{width:42px;height:42px;font-size:17px}
+  .brand-name{font-size:17px;white-space:normal}
+  .brand-slogan{display:block;font-size:16px;white-space:normal;line-height:1.25}
+  .page-head h1{font-size:22px}
+  .detail{padding:16px 14px}
+  .detail-title h2{font-size:20px}
+  .part{grid-template-columns:1fr;gap:2px}
+  .meta{grid-template-columns:1fr;gap:0 0}
+  .meta dd{margin-bottom:6px}
+  .modal .fgrid{grid-template-columns:minmax(0,1fr)}
+  .actions .btn{flex:1 1 auto;justify-content:center}
+  .search{max-width:none}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#thu-vien" aria-label="Trang chủ thư viện câu lệnh">
+      <span class="logo" aria-hidden="true">MH</span>
+      <span class="brand-text">
+        <span class="brand-name">Trường THCS Minh Họa</span>
+        <span class="brand-slogan">Kỷ cương – Tình thương – Trách nhiệm</span>
+      </span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Mở danh mục" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Danh mục chính">
+      <a href="#thu-vien" data-view="thu-vien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg>Thư viện câu lệnh</a>
+      <a href="#so-tay" data-view="so-tay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>Sổ tay pháp quy</a>
+      <a href="#du-lieu" data-view="du-lieu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Dữ liệu và cài đặt</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- THƯ VIỆN -->
+  <section class="view" id="view-thu-vien" aria-labelledby="h-lib">
+    <div class="wrap">
+      <div class="page-head head-row">
+        <div>
+          <h1 id="h-lib">Thư viện câu lệnh AI cho công tác quản trị trường học</h1>
+          <p>Cấu trúc 5 phần: Vai trò – Bối cảnh – Nhiệm vụ – Định dạng kết quả – Giới hạn; so sánh ví dụ chưa tốt và tốt.</p>
+        </div>
+        <div class="stats" id="libStats"></div>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="groupChips" role="group" aria-label="Lọc theo nhóm việc"></div>
+      </div>
+      <div class="lib">
+        <aside class="plist" aria-label="Danh sách câu lệnh">
+          <label class="search"><span class="sr-only">Tìm kiếm câu lệnh</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" class="q-input" placeholder="Tìm câu lệnh…">
+          </label>
+          <div id="plist"></div>
+        </aside>
+        <div>
+          <div class="plist-mobile">
+            <label class="search"><span class="sr-only">Tìm kiếm câu lệnh</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="search" class="q-input" placeholder="Tìm câu lệnh…">
+            </label>
+            <label class="sr-only" for="plistSelect">Chọn câu lệnh</label><select id="plistSelect"></select>
+          </div>
+          <article class="card detail" id="detail"></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SỔ TAY -->
+  <section class="view" id="view-so-tay" aria-labelledby="h-law">
+    <div class="wrap">
+      <div class="page-head head-row">
+        <div>
+          <h1 id="h-law">Sổ tay pháp quy</h1>
+          <p>Danh mục văn bản thường dùng khi ứng dụng AI và quản lí dữ liệu trong nhà trường.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="addLaw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Thêm văn bản</button>
+        </div>
+      </div>
+      <div class="law-banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+        <div><b>Nguyên tắc:</b> Tuyệt đối không tự tạo số hiệu hoặc nội dung điều khoản. Thông tin chưa chắc chắn được để trống và gắn nhãn “Cần kiểm tra lại”; đối chiếu với văn bản gốc trên cổng thông tin chính thức trước khi trích dẫn.</div>
+      </div>
+      <div class="toolbar">
+        <label class="search"><span class="sr-only">Tìm văn bản</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="lawQ" placeholder="Tìm theo số hiệu hoặc tên văn bản…">
+        </label>
+      </div>
+      <div class="law-grid" id="lawGrid"></div>
+    </div>
+  </section>
+
+  <!-- DỮ LIỆU -->
+  <section class="view" id="view-du-lieu" aria-labelledby="h-data">
+    <div class="wrap">
+      <div class="page-head">
+        <h1 id="h-data">Dữ liệu và cài đặt</h1>
+        <p>Dữ liệu được lưu trong bộ nhớ trình duyệt của máy này. Hãy xuất tệp JSON định kì để sao lưu.</p>
+      </div>
+      <div class="data-grid" style="margin-top:14px">
+        <div class="card panel">
+          <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Sao lưu dữ liệu</h2>
+          <p>Xuất toàn bộ tham số đã chỉnh, sổ tay pháp quy và thống kê sử dụng thành tệp JSON; nhập lại khi cần.</p>
+          <div class="actions">
+            <button class="btn btn-primary" data-act="export">Xuất dữ liệu</button>
+            <button class="btn" data-act="import">Nhập dữ liệu</button>
+          </div>
+          <div class="actions">
+            <button class="btn btn-danger" id="resetData">Khôi phục dữ liệu mẫu</button>
+          </div>
+        </div>
+        <div class="card panel">
+          <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Thống kê sử dụng</h2>
+          <p>Số lần sao chép từng câu lệnh trên máy này.</p>
+          <ul class="kv" id="usageList"></ul>
+        </div>
+        <div class="card panel">
+          <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>Chạy thử với Gemini (tùy chọn)</h2>
+          <p>Chỉ dùng khi môi trường hỗ trợ Gemini. Khi chưa có khóa truy cập hoặc không kết nối được, nút “Chạy thử” sẽ được ẩn và các chức năng khác vẫn hoạt động bình thường. Khóa chỉ lưu trên máy này, không xuất ra tệp.</p>
+          <div class="field"><label for="apiKey">Khóa truy cập Gemini</label><input type="password" id="apiKey" autocomplete="off" placeholder="Dán khóa truy cập (không bắt buộc)"></div>
+          <div class="actions">
+            <button class="btn btn-primary" id="saveKey">Lưu khóa</button>
+            <button class="btn btn-danger" id="clearKey">Xóa khóa</button>
+          </div>
+          <p id="geminiStatus" style="margin-top:10px"></p>
+        </div>
+        <div class="card panel" style="grid-column:1/-1">
+          <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Ba bước tự kiểm tra</h2>
+          <ol class="steps">
+            <li>Mở “Thư viện câu lệnh”, chọn một việc, sửa ô tham số (ví dụ tên lớp) và kiểm tra phần tô xanh trong câu lệnh tốt thay đổi theo.</li>
+            <li>Bấm “Sao chép câu lệnh”, dán vào trình soạn thảo để kiểm tra đủ 5 phần và tham số đã được thay.</li>
+            <li>Tải lại trang để xác nhận tham số vẫn được giữ; xuất dữ liệu ra tệp JSON rồi nhập lại để kiểm tra sao lưu.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner wrap">
+    <div>
+      <h4>Trường THCS Minh Họa</h4>
+      <p>Xã Minh Họa, tỉnh Nghệ An</p>
+      <p>Kỷ cương – Tình thương – Trách nhiệm</p>
+      <p>Sản phẩm P5: Thư viện câu lệnh AI cho công tác quản trị trường học (dữ liệu mẫu ẩn danh, dùng cho tập huấn).</p>
+    </div>
+    <div>
+      <h4>Danh mục</h4>
+      <ul>
+        <li><a href="#thu-vien">Thư viện câu lệnh</a></li>
+        <li><a href="#so-tay">Sổ tay pháp quy</a></li>
+        <li><a href="#du-lieu">Dữ liệu và cài đặt</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Dữ liệu</h4>
+      <button class="foot-btn" data-act="export">Xuất dữ liệu</button>
+      <button class="foot-btn" data-act="import">Nhập dữ liệu</button>
+      <p style="margin-top:8px">Không nhập dữ liệu cá nhân thật; kiểm tra lại kết quả trước khi sử dụng.</p>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Trường THCS Minh Họa · Tài liệu minh họa phục vụ bồi dưỡng chuyển đổi số</div>
+</footer>
+
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<div class="modal-back" id="lawModal" role="dialog" aria-modal="true" aria-labelledby="lawModalTitle">
+  <form class="modal" id="lawForm">
+    <h2 id="lawModalTitle">Cập nhật văn bản</h2>
+    <div class="fgrid">
+      <div class="field"><label for="fSo">Số hiệu (để trống nếu chưa chắc)</label><input id="fSo"></div>
+      <div class="field"><label for="fHieuLuc">Ngày hiệu lực</label><input id="fHieuLuc" placeholder="ngày/tháng/năm"></div>
+      <div class="field full"><label for="fTen">Tên văn bản</label><input id="fTen" required></div>
+      <div class="field"><label for="fTinhTrang">Tình trạng</label>
+        <select id="fTinhTrang"><option>Còn hiệu lực</option><option>Đã được sửa đổi, bổ sung</option><option>Hết hiệu lực</option><option>Chưa xác định</option></select></div>
+      <div class="field"><label for="fNguon">Liên kết nguồn chính thức</label><input id="fNguon" type="url" placeholder="https://…"></div>
+      <div class="field full"><label for="fDieuKhoan">Điều khoản thường dùng (chỉ ghi khi đã đối chiếu văn bản gốc)</label><textarea id="fDieuKhoan"></textarea></div>
+      <div class="field full"><label for="fGhiChu">Ghi chú</label><input id="fGhiChu"></div>
+      <label class="check full"><input type="checkbox" id="fCheck"> Gắn nhãn “Cần kiểm tra lại”</label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn" data-close>Hủy</button>
+      <button type="submit" class="btn btn-primary">Lưu văn bản</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal-back" id="runModal" role="dialog" aria-modal="true" aria-labelledby="runModalTitle">
+  <div class="modal">
+    <h2 id="runModalTitle">Xác nhận trước khi chạy thử</h2>
+    <div class="notice" style="margin-top:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17.5v.5"/></svg><span>Không nhập dữ liệu cá nhân thật (họ tên, số điện thoại, địa chỉ, điểm số của học sinh, giáo viên, phụ huynh). Câu lệnh sẽ được gửi tới dịch vụ Gemini; kết quả cần được kiểm tra lại trước khi sử dụng.</span></div>
+    <label class="check"><input type="checkbox" id="runAgree"> Tôi xác nhận câu lệnh không chứa dữ liệu cá nhân thật.</label>
+    <div class="modal-actions">
+      <button type="button" class="btn" data-close>Hủy</button>
+      <button type="button" class="btn btn-run" id="runConfirm" disabled>Gửi câu lệnh</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+var STORE_KEY = 'thcs-minh-hoa-p5-thu-vien-v1';
+var KEY_STORE = 'thcs-minh-hoa-p5-gemini-key';
+var REMINDER = 'Không nhập dữ liệu cá nhân thật; kiểm tra lại kết quả trước khi sử dụng.';
+var PART_LABELS = [['vaiTro','Vai trò'],['boiCanh','Bối cảnh'],['nhiemVu','Nhiệm vụ'],['dinhDang','Định dạng kết quả'],['gioiHan','Giới hạn']];
+var TRUONG = {key:'truong', label:'Tên trường', value:'Trường THCS Minh Họa'};
+
+var PROMPTS = [
+{id:'thong-bao-hop-phu-huynh', title:'Soạn thông báo họp phụ huynh', group:'Truyền thông',
+ params:[TRUONG,{key:'lop',label:'Lớp',value:'lớp 8A'},{key:'thoiGian',label:'Thời gian',value:'19 giờ 30, thứ Bảy, ngày 09/01/2027'},{key:'diaDiem',label:'Địa điểm',value:'phòng học lớp 8A'},{key:'noiDung',label:'Nội dung họp',value:'kết quả học kì I và kế hoạch học kì II'}],
+ bad:'Viết thông báo họp phụ huynh.',
+ issues:['Không có thời gian, địa điểm','Không rõ đối tượng, văn phong','Không giới hạn độ dài'],
+ parts:{vaiTro:'Bạn là giáo viên chủ nhiệm có kinh nghiệm phối hợp với cha mẹ học sinh tại {{truong}}.',
+  boiCanh:'Nhà trường tổ chức họp phụ huynh {{lop}} vào {{thoiGian}} tại {{diaDiem}} để trao đổi về {{noiDung}}.',
+  nhiemVu:'Soạn thông báo mời phụ huynh dự họp, nêu rõ mục đích, thời gian, địa điểm, nội dung chính và đề nghị xác nhận tham dự.',
+  dinhDang:'Văn bản dưới 200 chữ gồm: tiêu đề, lời chào, 4 ý chính dạng gạch đầu dòng, lời cảm ơn; văn phong trang trọng, thân thiện.',
+  gioiHan:'Không nêu tên, điểm số hay thông tin riêng của học sinh; không dùng từ ngữ suồng sã; dùng tiếng Việt chuẩn mực.'},
+ why:['Câu lệnh chưa tốt thiếu thời gian, địa điểm và đối tượng nên AI phải tự đoán, dễ tạo thông tin sai.','Câu lệnh tốt nêu rõ vai trò, cấu trúc, độ dài và văn phong nên kết quả dùng được gần như ngay.','Phần giới hạn giúp bảo vệ dữ liệu cá nhân của học sinh.']},
+{id:'tom-tat-cong-van', title:'Tóm tắt công văn', group:'Văn bản hành chính',
+ params:[TRUONG,{key:'loaiVanBan',label:'Loại văn bản',value:'công văn hướng dẫn nhiệm vụ học kì II'},{key:'coQuan',label:'Cơ quan ban hành',value:'Sở Giáo dục và Đào tạo'},{key:'doiTuong',label:'Người nhận phổ biến',value:'các tổ trưởng chuyên môn'}],
+ bad:'Tóm tắt văn bản này giúp tôi.',
+ issues:['Không nêu mục đích tóm tắt','Không quy định hình thức','Không cấm suy diễn'],
+ parts:{vaiTro:'Bạn là chuyên viên văn phòng giúp hiệu trưởng {{truong}} xử lí văn bản đến.',
+  boiCanh:'Nhà trường vừa nhận {{loaiVanBan}} của {{coQuan}}; toàn văn được dán ở cuối câu lệnh này.',
+  nhiemVu:'Tóm tắt các yêu cầu chính, chỉ rõ việc cần làm, bộ phận thực hiện và thời hạn để phổ biến cho {{doiTuong}}.',
+  dinhDang:'Mở đầu bằng 3 câu tóm tắt chung; sau đó là bảng 4 cột: Nội dung yêu cầu – Bộ phận thực hiện – Thời hạn – Ghi chú.',
+  gioiHan:'Chỉ dựa vào văn bản được cung cấp; không suy diễn, không tự thêm số hiệu hay thời hạn; ghi “Không nêu trong văn bản” khi thiếu thông tin.'},
+ why:['Câu lệnh chưa tốt không cho biết tóm tắt để làm gì và cho ai, nên kết quả thường chung chung.','Câu lệnh tốt yêu cầu bảng có bộ phận và thời hạn, thuận tiện cho việc phân công.','Giới hạn “chỉ dựa vào văn bản” hạn chế việc AI tự tạo số hiệu, thời hạn không có thật.']},
+{id:'ke-hoach-thang', title:'Lập kế hoạch tháng', group:'Kế hoạch',
+ params:[TRUONG,{key:'thang',label:'Tháng',value:'tháng 01/2027'},{key:'quyMo',label:'Quy mô trường',value:'12 lớp thuộc 4 khối'},{key:'trongTam',label:'Trọng tâm',value:'sơ kết học kì I và triển khai nhiệm vụ học kì II'}],
+ bad:'Lập kế hoạch tháng cho trường.',
+ issues:['Không rõ tháng nào, trọng tâm gì','Không có cấu trúc bảng','Không quy định cách ghi người phụ trách'],
+ parts:{vaiTro:'Bạn là phó hiệu trưởng phụ trách chuyên môn của {{truong}}.',
+  boiCanh:'Trường có {{quyMo}}; trọng tâm {{thang}} là {{trongTam}}.',
+  nhiemVu:'Xây dựng kế hoạch công tác {{thang}} chia theo tuần, phân công người phụ trách theo chức danh.',
+  dinhDang:'Bảng 4 cột: Tuần – Nội dung công việc – Người phụ trách (chức danh) – Kết quả cần đạt; cuối bảng có mục “Lưu ý”.',
+  gioiHan:'Không nêu họ tên cá nhân; tối đa 15 dòng công việc; ngày tháng phù hợp với lịch năm học; đánh dấu [Cần kiểm tra lại] ở mốc chưa chắc chắn.'},
+ why:['Câu lệnh chưa tốt khiến AI đưa ra kế hoạch mẫu chung chung, không gắn với thời điểm cụ thể.','Câu lệnh tốt cho biết quy mô, trọng tâm và yêu cầu chia theo tuần, dễ đưa vào sử dụng.','Dùng chức danh thay họ tên giúp kế hoạch an toàn khi chia sẻ.']},
+{id:'bien-ban-hop', title:'Soạn biên bản họp', group:'Văn bản hành chính',
+ params:[TRUONG,{key:'cuocHop',label:'Cuộc họp',value:'họp tổ Khoa học tự nhiên'},{key:'thoiGian',label:'Thời gian',value:'14 giờ 00, ngày 05/01/2027'},{key:'thanhPhan',label:'Thành phần',value:'8/9 thành viên, vắng 1 có lí do'},{key:'ghiChep',label:'Ghi chép',value:'[dán ghi chép tóm tắt đã ẩn danh]'}],
+ bad:'Viết biên bản cuộc họp hôm nay.',
+ issues:['AI không có thông tin cuộc họp','Dễ tự tạo ý kiến, số liệu','Không theo thể thức'],
+ parts:{vaiTro:'Bạn là thư kí cuộc họp tại {{truong}}, thành thạo thể thức văn bản hành chính.',
+  boiCanh:'Cuộc {{cuocHop}} diễn ra lúc {{thoiGian}}; thành phần: {{thanhPhan}}. Ghi chép: {{ghiChep}}.',
+  nhiemVu:'Soạn biên bản gồm: thời gian, địa điểm, thành phần, nội dung, ý kiến thảo luận, kết luận và thời gian kết thúc.',
+  dinhDang:'Theo thể thức biên bản hành chính; ý kiến ghi theo mã GV_DEMO_01, GV_DEMO_02…; kết luận đánh số thứ tự.',
+  gioiHan:'Chỉ ghi nội dung có trong ghi chép; không tự thêm ý kiến hoặc số liệu; để trống phần chữ kí.'},
+ why:['Câu lệnh chưa tốt không cung cấp ghi chép nên AI buộc phải bịa nội dung cuộc họp.','Câu lệnh tốt cung cấp đủ dữ kiện, nêu rõ các phần bắt buộc của biên bản.','Ghi ý kiến theo mã giúp ẩn danh khi thử nghiệm với công cụ AI.']},
+{id:'tin-hoat-dong', title:'Viết tin hoạt động', group:'Truyền thông',
+ params:[TRUONG,{key:'hoatDong',label:'Hoạt động',value:'Ngày hội đọc sách'},{key:'thoiGian',label:'Thời gian',value:'sáng ngày 12/12/2026'},{key:'ketQua',label:'Kết quả',value:'450 học sinh tham gia, 12 gian trưng bày của các lớp'},{key:'kenh',label:'Kênh đăng tin',value:'trang thông tin điện tử của trường'}],
+ bad:'Viết bài về hoạt động của trường thật hay, thật hấp dẫn.',
+ issues:['Không có dữ kiện về hoạt động','“Thật hay” không đo được','Dễ phóng đại, sai sự thật'],
+ parts:{vaiTro:'Bạn là cán bộ phụ trách truyền thông của {{truong}}.',
+  boiCanh:'Nhà trường tổ chức {{hoatDong}} vào {{thoiGian}}; kết quả: {{ketQua}}.',
+  nhiemVu:'Viết tin ngắn đăng trên {{kenh}}, nêu mục đích, diễn biến chính, kết quả và ý nghĩa của hoạt động.',
+  dinhDang:'Tiêu đề dưới 15 chữ; thân bài 150–200 chữ, chia 3 đoạn; gợi ý 2 chú thích ảnh không chụp rõ khuôn mặt học sinh.',
+  gioiHan:'Không nêu tên học sinh; chỉ dùng số liệu đã cung cấp, không phóng đại; văn phong báo chí giáo dục, khách quan.'},
+ why:['Yêu cầu “thật hay” không có tiêu chí nên kết quả thường sáo rỗng và có thể thêm chi tiết không có thật.','Câu lệnh tốt cung cấp dữ kiện, độ dài, bố cục cụ thể.','Giới hạn về số liệu và hình ảnh bảo đảm tính trung thực và quyền riêng tư.']},
+{id:'tra-loi-gop-y', title:'Trả lời góp ý phụ huynh', group:'Truyền thông',
+ params:[TRUONG,{key:'kenh',label:'Kênh tiếp nhận',value:'sổ liên lạc điện tử'},{key:'gopY',label:'Nội dung góp ý',value:'đề nghị điều chỉnh giờ tan học buổi chiều để giảm ùn tắc ở cổng trường'},{key:'huongXuLy',label:'Hướng xử lí đã thống nhất',value:'bố trí giáo viên trực cổng và lùi giờ tan học của khối 6 thêm 10 phút'}],
+ bad:'Trả lời phụ huynh đang phàn nàn.',
+ issues:['Không nêu nội dung góp ý','Không có hướng xử lí','Từ “phàn nàn” dễ dẫn tới giọng phòng thủ'],
+ parts:{vaiTro:'Bạn là hiệu trưởng {{truong}}, luôn lắng nghe và tôn trọng ý kiến của cha mẹ học sinh.',
+  boiCanh:'Phụ huynh DEMO gửi góp ý qua {{kenh}}: {{gopY}}. Hướng xử lí của nhà trường: {{huongXuLy}}.',
+  nhiemVu:'Soạn thư phản hồi: cảm ơn góp ý, giải thích hướng xử lí và mời tiếp tục phối hợp.',
+  dinhDang:'Thư 120–180 chữ, 3 đoạn: cảm ơn – thông tin xử lí – lời mời phối hợp.',
+  gioiHan:'Không hứa hẹn ngoài hướng xử lí đã nêu; không đổ lỗi; không nêu thông tin cá nhân của người góp ý.'},
+ why:['Câu lệnh chưa tốt không cho biết vấn đề nên AI trả lời chung chung, thiếu thiện chí.','Câu lệnh tốt cung cấp nội dung góp ý và hướng xử lí đã được nhà trường thống nhất.','Giới hạn “không hứa hẹn ngoài hướng xử lí” giữ quyền quyết định cho con người.']},
+{id:'kiem-tra-noi-bo', title:'Lập kế hoạch kiểm tra nội bộ', group:'Kiểm tra – báo cáo',
+ params:[TRUONG,{key:'namHoc',label:'Năm học',value:'2026–2027'},{key:'thoiGian',label:'Thời gian kiểm tra',value:'học kì II'},{key:'noiDungKT',label:'Nội dung kiểm tra',value:'hoạt động sư phạm của giáo viên, hồ sơ chuyên môn, công tác thu chi'}],
+ bad:'Lập kế hoạch kiểm tra nội bộ năm nay.',
+ issues:['Không nêu nội dung, thời gian','Dễ trích dẫn căn cứ không có thật','Không có cấu trúc văn bản'],
+ parts:{vaiTro:'Bạn là hiệu trưởng {{truong}}, có kinh nghiệm tổ chức kiểm tra nội bộ trường học.',
+  boiCanh:'Năm học {{namHoc}}, nhà trường dự kiến kiểm tra trong {{thoiGian}} các nội dung: {{noiDungKT}}.',
+  nhiemVu:'Xây dựng dự thảo kế hoạch kiểm tra nội bộ gồm: mục đích, yêu cầu, nội dung, hình thức, lực lượng, thời gian, tổ chức thực hiện.',
+  dinhDang:'Văn bản có các mục I, II, III…; lịch kiểm tra trình bày dạng bảng theo tháng.',
+  gioiHan:'Không trích dẫn số hiệu văn bản nếu không được cung cấp; đánh dấu [Cần kiểm tra lại] ở chỗ cần căn cứ pháp lí; dùng chức danh thay họ tên.'},
+ why:['Câu lệnh chưa tốt dễ khiến AI tự “sáng tác” căn cứ pháp lí và số hiệu văn bản.','Câu lệnh tốt quy định đầy đủ các mục của một kế hoạch kiểm tra.','Đánh dấu [Cần kiểm tra lại] nhắc người dùng đối chiếu văn bản gốc.']},
+{id:'soan-quy-trinh', title:'Soạn quy trình', group:'Văn bản hành chính',
+ params:[TRUONG,{key:'quyTrinh',label:'Tên quy trình',value:'tiếp nhận và xử lí đơn xin nghỉ học của học sinh'},{key:'boPhan',label:'Bộ phận liên quan',value:'giáo viên chủ nhiệm, văn phòng, Ban Giám hiệu'}],
+ bad:'Làm quy trình xin nghỉ học.',
+ issues:['Không rõ các bộ phận tham gia','Không có thời hạn từng bước','Không quy định hình thức trình bày'],
+ parts:{vaiTro:'Bạn là chuyên gia cải tiến quy trình quản trị trường học, hỗ trợ {{truong}}.',
+  boiCanh:'Nhà trường cần chuẩn hóa quy trình {{quyTrinh}}; các bộ phận liên quan: {{boPhan}}.',
+  nhiemVu:'Soạn quy trình gồm các bước, người thực hiện, thời hạn từng bước và biểu mẫu kèm theo.',
+  dinhDang:'Bảng 5 cột: Bước – Nội dung – Người thực hiện – Thời hạn – Hồ sơ, biểu mẫu; kèm sơ đồ dạng chữ (Bước 1 → Bước 2 → …).',
+  gioiHan:'Tối đa 7 bước; mỗi bước nêu rõ đầu ra; lưu ý bảo mật thông tin sức khỏe của học sinh.'},
+ why:['Câu lệnh chưa tốt chỉ nêu tên việc, AI không biết ai tham gia và cần chi tiết đến đâu.','Câu lệnh tốt yêu cầu bảng có thời hạn, người thực hiện, biểu mẫu nên áp dụng được ngay.','Giới hạn số bước giúp quy trình gọn, dễ thực hiện.']},
+{id:'tong-hop-bao-cao', title:'Tổng hợp báo cáo', group:'Kiểm tra – báo cáo',
+ params:[TRUONG,{key:'kyBaoCao',label:'Kì báo cáo',value:'sơ kết học kì I năm học 2026–2027'},{key:'noiNhan',label:'Nơi nhận',value:'cơ quan quản lí giáo dục cấp trên'},{key:'soLieu',label:'Số liệu',value:'[dán bảng số liệu tổng hợp đã ẩn danh]'}],
+ bad:'Viết báo cáo học kì cho trường tôi.',
+ issues:['Không có số liệu đầu vào','AI dễ tự tạo số liệu','Không rõ cấu trúc báo cáo'],
+ parts:{vaiTro:'Bạn là thư kí hội đồng trường {{truong}}, có kĩ năng tổng hợp và phân tích số liệu.',
+  boiCanh:'Nhà trường cần báo cáo {{kyBaoCao}} gửi {{noiNhan}}. Số liệu: {{soLieu}}.',
+  nhiemVu:'Tổng hợp thành báo cáo gồm: kết quả đạt được, hạn chế, nguyên nhân, phương hướng; mỗi nhận định có số liệu minh chứng.',
+  dinhDang:'Báo cáo khoảng 2 trang; có bảng số liệu so sánh với cùng kì; tiêu đề các mục in đậm.',
+  gioiHan:'Chỉ dùng số liệu được cung cấp; ghi “Chưa có số liệu” khi thiếu; không nêu tên học sinh, giáo viên.'},
+ why:['Thiếu số liệu đầu vào, AI sẽ tự tạo con số – rủi ro rất lớn với báo cáo chính thức.','Câu lệnh tốt quy định cấu trúc 4 phần và yêu cầu minh chứng bằng số liệu.','Giới hạn “Chưa có số liệu” giúp phát hiện chỗ thiếu thay vì che lấp.']},
+{id:'phieu-khao-sat', title:'Xây dựng phiếu khảo sát', group:'Kiểm tra – báo cáo',
+ params:[TRUONG,{key:'doiTuong',label:'Đối tượng khảo sát',value:'cha mẹ học sinh khối 6'},{key:'chuDe',label:'Chủ đề',value:'mức độ hài lòng về hoạt động bán trú'},{key:'soCau',label:'Số câu hỏi',value:'10'}],
+ bad:'Tạo phiếu khảo sát phụ huynh.',
+ issues:['Không rõ chủ đề, số câu','Có thể hỏi thông tin cá nhân','Câu hỏi dễ mang tính dẫn dắt'],
+ parts:{vaiTro:'Bạn là chuyên gia đánh giá giáo dục hỗ trợ {{truong}}.',
+  boiCanh:'Nhà trường cần khảo sát {{doiTuong}} về {{chuDe}} để cải tiến chất lượng.',
+  nhiemVu:'Xây dựng phiếu khảo sát {{soCau}} câu, gồm câu hỏi theo thang 5 mức và 2 câu hỏi mở.',
+  dinhDang:'Lời giới thiệu 2 câu kèm cam kết bảo mật; danh sách câu hỏi đánh số, mỗi câu có các phương án trả lời.',
+  gioiHan:'Phiếu ẩn danh, không hỏi họ tên, số điện thoại, địa chỉ; câu hỏi trung lập, không dẫn dắt; mỗi câu dưới 25 chữ.'},
+ why:['Câu lệnh chưa tốt không giới hạn chủ đề nên phiếu dài, tản mạn và có thể thu thập dữ liệu cá nhân.','Câu lệnh tốt quy định số câu, loại câu hỏi và thang đo.','Giới hạn ẩn danh, trung lập giúp kết quả khảo sát khách quan và đúng quy định.']},
+{id:'ma-tran-de-kiem-tra', title:'Xây dựng ma trận đề kiểm tra', group:'Chuyên môn THCS', extra:true,
+ params:[TRUONG,{key:'monHoc',label:'Môn học',value:'Toán'},{key:'khoi',label:'Khối lớp',value:'lớp 7'},{key:'kyKT',label:'Kì kiểm tra',value:'kiểm tra cuối học kì I'},{key:'thoiLuong',label:'Thời gian làm bài',value:'90 phút'},{key:'tiLe',label:'Tỉ lệ mức độ',value:'Nhận biết 40% – Thông hiểu 30% – Vận dụng 20% – Vận dụng cao 10%'}],
+ bad:'Làm ma trận đề Toán 7.',
+ issues:['Không nêu kì kiểm tra, thời lượng','Không có tỉ lệ mức độ','Không yêu cầu bản đặc tả'],
+ parts:{vaiTro:'Bạn là tổ trưởng chuyên môn môn {{monHoc}} tại {{truong}}, am hiểu đánh giá theo định hướng phát triển năng lực.',
+  boiCanh:'Tổ chuyên môn chuẩn bị đề {{kyKT}} môn {{monHoc}} {{khoi}}, thời gian làm bài {{thoiLuong}}; tỉ lệ mức độ: {{tiLe}}.',
+  nhiemVu:'Lập ma trận và bản đặc tả đề kiểm tra theo các chủ đề đã học trong học kì.',
+  dinhDang:'Bảng ma trận: Chủ đề – Nội dung – Số câu và điểm theo từng mức độ – Tổng; bảng đặc tả nêu yêu cầu cần đạt cho từng câu.',
+  gioiHan:'Tổng điểm 10; đúng tỉ lệ đã nêu; chủ đề theo chương trình môn học hiện hành, ghi [Cần kiểm tra lại] nếu không chắc; chưa soạn câu hỏi cụ thể.'},
+ why:['Câu lệnh chưa tốt thiếu thông số kĩ thuật nên ma trận dễ sai tỉ lệ, sai tổng điểm.','Câu lệnh tốt nêu đủ kì kiểm tra, thời lượng, tỉ lệ mức độ và yêu cầu bản đặc tả.','Tổ chuyên môn vẫn là người thẩm định và quyết định đề cuối cùng.']},
+{id:'ke-hoach-sinh-hoat-chuyen-mon', title:'Kế hoạch sinh hoạt chuyên môn', group:'Chuyên môn THCS', extra:true,
+ params:[TRUONG,{key:'to',label:'Tổ chuyên môn',value:'Tổ Khoa học xã hội'},{key:'thoiGian',label:'Thời gian',value:'tháng 02/2027'},{key:'chuyenDe',label:'Chuyên đề',value:'dạy học phát triển năng lực tự học qua dự án'},{key:'bai',label:'Bài dạy minh họa',value:'một bài môn Lịch sử và Địa lí lớp 8'}],
+ bad:'Lên kế hoạch sinh hoạt chuyên môn.',
+ issues:['Không có chuyên đề, bài minh họa','Không rõ trọng tâm quan sát','Dễ biến thành đánh giá giáo viên'],
+ parts:{vaiTro:'Bạn là phó hiệu trưởng phụ trách chuyên môn {{truong}}, nắm vững sinh hoạt chuyên môn theo nghiên cứu bài học.',
+  boiCanh:'{{to}} tổ chức sinh hoạt chuyên môn trong {{thoiGian}} với chuyên đề “{{chuyenDe}}”; bài dạy minh họa: {{bai}}.',
+  nhiemVu:'Xây dựng kế hoạch gồm: mục tiêu, chuẩn bị, dạy minh họa, dự giờ, thảo luận và rút kinh nghiệm.',
+  dinhDang:'Bảng tiến trình: Thời gian – Hoạt động – Người thực hiện (mã GV_DEMO) – Sản phẩm; kèm 5 câu hỏi gợi ý thảo luận tập trung vào việc học của học sinh.',
+  gioiHan:'Tập trung quan sát hoạt động học của học sinh, không đánh giá xếp loại giáo viên; không nêu họ tên; tối đa 1 trang.'},
+ why:['Câu lệnh chưa tốt cho ra kế hoạch hình thức, thiếu trọng tâm.','Câu lệnh tốt gắn với chuyên đề, bài minh họa cụ thể và sản phẩm của từng hoạt động.','Giới hạn hướng cuộc sinh hoạt vào việc học của học sinh, đúng tinh thần nghiên cứu bài học.']}
+];
+
+var DEFAULT_HANDBOOK = [
+{id:'dieu-le', so:'', ten:'Điều lệ trường trung học cơ sở, trường trung học phổ thông và trường phổ thông có nhiều cấp học', hieuLuc:'', tinhTrang:'Chưa xác định',
+ dieuKhoan:'Nhóm nội dung thường tra cứu: nhiệm vụ và quyền hạn của nhà trường; tổ chức và quản lí nhà trường; nhiệm vụ của giáo viên; nhiệm vụ của học sinh. Số điều cụ thể: tra cứu trong văn bản gốc.',
+ nguon:'', canKiemTra:true, ghiChu:'Lời nhắc chưa cung cấp số hiệu văn bản; để trống, cần tra cứu văn bản hiện hành trên cổng thông tin chính thức.'},
+{id:'luat-91', so:'91/2025/QH15', ten:'Luật Bảo vệ dữ liệu cá nhân', hieuLuc:'', tinhTrang:'Chưa xác định',
+ dieuKhoan:'Nhóm nội dung thường tra cứu: nguyên tắc bảo vệ dữ liệu cá nhân; sự đồng ý của chủ thể dữ liệu; dữ liệu cá nhân nhạy cảm; bảo vệ dữ liệu cá nhân của trẻ em. Số điều cụ thể: tra cứu trong văn bản gốc.',
+ nguon:'', canKiemTra:true, ghiChu:'Ngày hiệu lực và liên kết nguồn để trống do chưa đối chiếu văn bản gốc.'},
+{id:'nd-356', so:'356/2025/NĐ-CP', ten:'Nghị định số 356/2025/NĐ-CP (liên quan đến bảo vệ dữ liệu cá nhân)', hieuLuc:'', tinhTrang:'Chưa xác định',
+ dieuKhoan:'Chưa ghi điều khoản: cần đối chiếu văn bản gốc trước khi bổ sung.',
+ nguon:'', canKiemTra:true, ghiChu:'Tên đầy đủ, ngày hiệu lực cần kiểm tra lại trên cổng thông tin chính thức.'},
+{id:'tt-09', so:'09/2024/TT-BGDĐT', ten:'Thông tư số 09/2024/TT-BGDĐT về công khai trong hoạt động của các cơ sở giáo dục', hieuLuc:'', tinhTrang:'Chưa xác định',
+ dieuKhoan:'Nhóm nội dung thường tra cứu: nội dung công khai, hình thức và thời điểm công khai đối với cơ sở giáo dục phổ thông. Số điều cụ thể: tra cứu trong văn bản gốc.',
+ nguon:'', canKiemTra:true, ghiChu:'Ngày hiệu lực và liên kết nguồn để trống do chưa đối chiếu văn bản gốc.'}
+];
+
+var GROUPS = ['Tất cả'];
+PROMPTS.forEach(function(p){ if(GROUPS.indexOf(p.group)<0) GROUPS.push(p.group); });
+
+/* ---------- Tiện ích ---------- */
+function $(s,r){return (r||document).querySelector(s);}
+function $all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function pad(n){return n<10?'0'+n:''+n;}
+function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+var toastTimer;
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},2600);}
+var ICON = {
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+  reset:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+  run:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17.5v.5"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>',
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'
+};
+
+/* ---------- Lưu trữ ---------- */
+function freshState(){return {app:'thu-vien-cau-lenh-p5',version:1,params:{},handbook:clone(DEFAULT_HANDBOOK),copies:{},selected:PROMPTS[0].id,updatedAt:new Date().toISOString()};}
+function normalize(s){
+  var f=freshState();
+  if(!s||typeof s!=='object') return f;
+  f.params = (s.params && typeof s.params==='object') ? s.params : {};
+  f.copies = (s.copies && typeof s.copies==='object') ? s.copies : {};
+  if(Array.isArray(s.handbook)){
+    f.handbook = s.handbook.filter(function(h){return h&&typeof h==='object'&&h.ten;}).map(function(h,i){
+      return {id:String(h.id||('vb-'+Date.now()+'-'+i)),so:String(h.so||''),ten:String(h.ten),hieuLuc:String(h.hieuLuc||''),tinhTrang:String(h.tinhTrang||'Chưa xác định'),dieuKhoan:String(h.dieuKhoan||''),nguon:String(h.nguon||''),canKiemTra:!!h.canKiemTra,ghiChu:String(h.ghiChu||'')};
+    });
+  }
+  if(s.selected && findPrompt(s.selected)) f.selected=s.selected;
+  return f;
+}
+function load(){try{var raw=localStorage.getItem(STORE_KEY);if(raw) return normalize(JSON.parse(raw));}catch(e){} return freshState();}
+var state = load();
+var saveTimer;
+function save(){state.updatedAt=new Date().toISOString();try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){toast('Không lưu được vào bộ nhớ trình duyệt.');}}
+function saveSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(save,300);}
+function getKey(){try{return localStorage.getItem(KEY_STORE)||'';}catch(e){return '';}}
+var geminiFailed=false;
+function geminiReady(){return !!getKey() && !geminiFailed;}
+
+/* ---------- Câu lệnh ---------- */
+function findPrompt(id){for(var i=0;i<PROMPTS.length;i++){if(PROMPTS[i].id===id) return PROMPTS[i];}return null;}
+function indexOfPrompt(p){return PROMPTS.indexOf(p)+1;}
+function getParams(p){
+  var saved=state.params[p.id]||{}, out={};
+  p.params.forEach(function(x){out[x.key]=(saved[x.key]!=null && saved[x.key]!=='')?saved[x.key]:x.value;});
+  return out;
+}
+function fill(text,vals,html){
+  if(!html) return text.replace(/\{\{(\w+)\}\}/g,function(m,k){return vals[k]!=null?vals[k]:m;});
+  return esc(text).replace(/\{\{(\w+)\}\}/g,function(m,k){return '<mark class="param" title="Tham số">'+esc(vals[k]!=null?vals[k]:m)+'</mark>';});
+}
+function buildText(p){
+  var v=getParams(p);
+  return PART_LABELS.map(function(l){return l[1]+': '+fill(p.parts[l[0]],v,false);}).join('\n');
+}
+
+var filter={q:'',g:'Tất cả'};
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
+function filtered(){
+  var q=norm(filter.q.trim());
+  return PROMPTS.filter(function(p){
+    if(filter.g!=='Tất cả' && p.group!==filter.g) return false;
+    if(!q) return true;
+    var hay=norm(p.title+' '+p.group+' '+p.bad+' '+PART_LABELS.map(function(l){return p.parts[l[0]];}).join(' '));
+    return hay.indexOf(q)>=0;
+  });
+}
+
+function renderStats(){
+  var groups=GROUPS.length-1, copies=0;
+  Object.keys(state.copies).forEach(function(k){copies+=Number(state.copies[k])||0;});
+  $('#libStats').innerHTML='<span class="stat"><b>'+PROMPTS.length+'</b>câu lệnh</span><span class="stat"><b>'+groups+'</b>nhóm việc</span><span class="stat"><b>'+copies+'</b>lượt sao chép</span>';
+}
+function renderChips(){
+  $('#groupChips').innerHTML=GROUPS.map(function(g){
+    var n=g==='Tất cả'?PROMPTS.length:PROMPTS.filter(function(p){return p.group===g;}).length;
+    return '<button class="chip'+(filter.g===g?' active':'')+'" data-group="'+esc(g)+'" aria-pressed="'+(filter.g===g)+'">'+esc(g)+' ('+n+')</button>';
+  }).join('');
+}
+function renderList(){
+  var list=filtered();
+  if(!list.length){
+    $('#plist').innerHTML='<div class="empty">Không tìm thấy câu lệnh phù hợp. Hãy thử từ khóa khác.</div>';
+    $('#plistSelect').innerHTML='<option>Không tìm thấy câu lệnh phù hợp</option>';
+    return;
+  }
+  $('#plist').innerHTML=list.map(function(p){
+    return '<button class="pitem'+(p.id===state.selected?' active':'')+'" data-id="'+p.id+'"><span class="pnum">'+indexOfPrompt(p)+'</span><span><span class="ptitle">'+esc(p.title)+'</span><span class="pgroup">'+esc(p.group)+'</span></span></button>';
+  }).join('');
+  $('#plistSelect').innerHTML=list.map(function(p){
+    return '<option value="'+p.id+'"'+(p.id===state.selected?' selected':'')+'>'+indexOfPrompt(p)+'. '+esc(p.title)+'</option>';
+  }).join('');
+}
+function goodPartsHtml(p){
+  var v=getParams(p);
+  return PART_LABELS.map(function(l){return '<div class="part"><span class="part-label">'+l[1]+'</span><span class="part-text">'+fill(p.parts[l[0]],v,true)+'</span></div>';}).join('');
+}
+function renderDetail(){
+  var p=findPrompt(state.selected)||PROMPTS[0];
+  var v=getParams(p);
+  var copies=state.copies[p.id]||0;
+  var html='';
+  html+='<div class="detail-head"><div class="detail-title"><span class="big-num">'+indexOfPrompt(p)+'</span><div><h2>'+esc(p.title)+'</h2><span class="tag">'+esc(p.group)+(p.extra?' · Gợi ý theo cấp học':'')+'</span></div></div>';
+  html+='<div class="actions"><button class="btn btn-primary" data-act="copy">'+ICON.copy+'Sao chép câu lệnh</button>';
+  if(geminiReady()) html+='<button class="btn btn-run" data-act="run">'+ICON.run+'Chạy thử</button>';
+  html+='</div></div>';
+  html+='<div class="notice">'+ICON.warn+'<span>'+REMINDER+'</span></div>';
+  html+='<div class="compare">';
+  html+='<section class="pbox bad"><h3>'+ICON.x+'Câu lệnh chưa tốt</h3><p class="bad-text">“'+esc(p.bad)+'”</p><ul class="bad-issues">'+p.issues.map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ul></section>';
+  html+='<section class="pbox good"><h3>'+ICON.ok+'Câu lệnh tốt</h3><div class="parts" id="goodParts">'+goodPartsHtml(p)+'</div></section>';
+  html+='</div>';
+  html+='<div class="why"><h3>Vì sao câu lệnh tốt hiệu quả hơn?</h3><ol>'+p.why.map(function(w){return '<li>'+esc(w)+'</li>';}).join('')+'</ol></div>';
+  html+='<div class="params"><div class="params-head"><h3>Ô tham số – thay đổi để phù hợp với đơn vị</h3><button class="btn" data-act="reset-params">'+ICON.reset+'Khôi phục giá trị mẫu</button></div><div class="pgrid">';
+  p.params.forEach(function(x){
+    html+='<div class="field"><label for="par-'+x.key+'">'+esc(x.label)+'</label><input id="par-'+x.key+'" data-param="'+x.key+'" value="'+esc(v[x.key])+'"></div>';
+  });
+  html+='</div></div>';
+  html+='<p style="margin:12px 0 0;color:var(--muted);font-size:16px">Đã sao chép '+copies+' lần trên máy này. Phần <mark class="param">tô xanh</mark> là tham số đã được thay vào câu lệnh.</p>';
+  html+='<div id="runResult"></div>';
+  $('#detail').innerHTML=html;
+}
+function renderLibrary(){renderStats();renderChips();renderList();renderDetail();}
+
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    return navigator.clipboard.writeText(text).catch(function(){return fallbackCopy(text);});
+  }
+  return fallbackCopy(text);
+}
+function fallbackCopy(text){
+  return new Promise(function(res,rej){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}
+    document.body.removeChild(ta);ok?res():rej(new Error('copy'));
+  });
+}
+
+/* ---------- Sổ tay ---------- */
+function safeUrl(u){u=String(u||'').trim();return /^https?:\/\//i.test(u)?u:'';}
+function renderHandbook(){
+  var q=norm(($('#lawQ').value||'').trim());
+  var list=state.handbook.filter(function(h){return !q||norm(h.so+' '+h.ten+' '+h.dieuKhoan).indexOf(q)>=0;});
+  if(!list.length){$('#lawGrid').innerHTML='<div class="card empty">Chưa có văn bản phù hợp.</div>';return;}
+  $('#lawGrid').innerHTML=list.map(function(h){
+    var url=safeUrl(h.nguon);
+    return '<article class="card law"><div class="law-top"><span class="law-code'+(h.so?'':' missing')+'">'+(h.so?esc(h.so):'Số hiệu: để trống – cần tra cứu')+'</span>'+
+      (h.canKiemTra?'<span class="badge badge-check">'+ICON.warn.replace('<svg','<svg width="18" height="18"')+'Cần kiểm tra lại</span>':'<span class="badge badge-ok">Đã đối chiếu</span>')+'</div>'+
+      '<h3>'+esc(h.ten)+'</h3><dl class="meta">'+
+      '<dt>Ngày hiệu lực</dt><dd>'+(h.hieuLuc?esc(h.hieuLuc):'<i>Để trống – cần kiểm tra lại</i>')+'</dd>'+
+      '<dt>Tình trạng</dt><dd>'+esc(h.tinhTrang)+'</dd>'+
+      '<dt>Điều khoản thường dùng</dt><dd>'+(h.dieuKhoan?esc(h.dieuKhoan):'<i>Chưa ghi</i>')+'</dd>'+
+      '<dt>Nguồn chính thức</dt><dd>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(url)+'</a>':'<i>Để trống do chưa chắc chắn</i>')+'</dd>'+
+      (h.ghiChu?'<dt>Ghi chú</dt><dd>'+esc(h.ghiChu)+'</dd>':'')+
+      '</dl><div class="law-foot"><button class="btn" data-law-edit="'+esc(h.id)+'">'+ICON.edit+'Cập nhật</button>'+
+      '<button class="btn" data-law-copy="'+esc(h.id)+'">'+ICON.copy+'Sao chép trích dẫn</button>'+
+      '<button class="btn btn-danger" data-law-del="'+esc(h.id)+'">'+ICON.trash+'Xóa</button></div></article>';
+  }).join('');
+}
+var editingLaw=null;
+function openLaw(id){
+  var h=null;
+  state.handbook.forEach(function(x){if(x.id===id) h=x;});
+  editingLaw=h?h.id:null;
+  h=h||{so:'',ten:'',hieuLuc:'',tinhTrang:'Chưa xác định',dieuKhoan:'',nguon:'',canKiemTra:true,ghiChu:''};
+  $('#lawModalTitle').textContent=editingLaw?'Cập nhật văn bản':'Thêm văn bản';
+  $('#fSo').value=h.so;$('#fTen').value=h.ten;$('#fHieuLuc').value=h.hieuLuc;$('#fTinhTrang').value=h.tinhTrang;
+  $('#fDieuKhoan').value=h.dieuKhoan;$('#fNguon').value=h.nguon;$('#fCheck').checked=!!h.canKiemTra;$('#fGhiChu').value=h.ghiChu;
+  openModal('#lawModal');setTimeout(function(){$('#fTen').focus();},50);
+}
+function openModal(s){$(s).classList.add('open');}
+function closeModal(s){$(s).classList.remove('open');}
+
+/* ---------- Dữ liệu ---------- */
+function renderData(){
+  $('#usageList').innerHTML=PROMPTS.map(function(p){return '<li><span>'+indexOfPrompt(p)+'. '+esc(p.title)+'</span><b>'+(state.copies[p.id]||0)+'</b></li>';}).join('');
+  var k=getKey();
+  $('#apiKey').value=k;
+  $('#geminiStatus').textContent=!k?'Trạng thái: chưa cấu hình – nút “Chạy thử” đang được ẩn.':(geminiFailed?'Trạng thái: lần gọi gần nhất không thành công – nút “Chạy thử” đang được ẩn. Lưu lại khóa để thử lại.':'Trạng thái: đã cấu hình – nút “Chạy thử” hiển thị trong thư viện.');
+}
+function exportData(){
+  var data={app:'thu-vien-cau-lenh-p5',version:1,truong:'Trường THCS Minh Họa',exportedAt:new Date().toISOString(),params:state.params,handbook:state.handbook,copies:state.copies,selected:state.selected};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='thu-vien-cau-lenh-'+today()+'.json';
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+  toast('Đã xuất dữ liệu ra tệp JSON.');
+}
+function importData(file){
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var obj=JSON.parse(r.result);
+      if(!obj||typeof obj!=='object'||(!obj.params&&!obj.handbook)) throw new Error('format');
+      state=normalize(obj);save();renderAll();toast('Đã nhập dữ liệu thành công.');
+    }catch(e){toast('Tệp không đúng định dạng dữ liệu của thư viện.');}
+  };
+  r.onerror=function(){toast('Không đọc được tệp.');};
+  r.readAsText(file);
+}
+
+/* ---------- Gemini ---------- */
+function runGemini(){
+  var p=findPrompt(state.selected); if(!p) return;
+  var box=$('#runResult');
+  box.innerHTML='<div class="run-result"><h3>Đang gửi câu lệnh tới Gemini…</h3></div>';
+  var url='https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(getKey());
+  fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[{text:buildText(p)}]}]})})
+  .then(function(res){if(!res.ok) throw new Error('HTTP '+res.status);return res.json();})
+  .then(function(data){
+    var text='';
+    try{text=data.candidates[0].content.parts.map(function(x){return x.text||'';}).join('');}catch(e){text='';}
+    if(!text) throw new Error('empty');
+    box.innerHTML='<div class="run-result"><h3>Kết quả chạy thử (cần kiểm tra lại trước khi sử dụng)</h3>'+esc(text)+'</div>';
+  })
+  .catch(function(){
+    geminiFailed=true;
+    box.innerHTML='';
+    renderDetail();renderData();
+    toast('Không gọi được Gemini. Nút “Chạy thử” đã được ẩn; các chức năng khác vẫn hoạt động.');
+  });
+}
+
+/* ---------- Điều hướng ---------- */
+var VIEWS=['thu-vien','so-tay','du-lieu'];
+function route(){
+  var h=(location.hash||'').replace(/^#/,'');
+  var parts=h.split('/');
+  var view=VIEWS.indexOf(parts[0])>=0?parts[0]:'thu-vien';
+  if(view==='thu-vien' && parts[1] && findPrompt(parts[1]) && state.selected!==parts[1]){state.selected=parts[1];saveSoon();}
+  VIEWS.forEach(function(v){$('#view-'+v).classList.toggle('active',v===view);});
+  $all('.main-nav a').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-view')===view);});
+  $('#mainNav').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');
+  if(view==='thu-vien') renderLibrary();
+  if(view==='so-tay') renderHandbook();
+  if(view==='du-lieu') renderData();
+}
+function renderAll(){renderLibrary();renderHandbook();renderData();}
+function selectPrompt(id){
+  state.selected=id;save();
+  if(location.hash!=='#thu-vien/'+id) location.hash='#thu-vien/'+id; else renderLibrary();
+  if(window.innerWidth<=860){var d=$('#detail');if(d) d.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+
+/* ---------- Sự kiện ---------- */
+$('#menuBtn').addEventListener('click',function(){var n=$('#mainNav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',String(o));});
+$all('.q-input').forEach(function(inp){inp.addEventListener('input',function(){filter.q=this.value;$all('.q-input').forEach(function(o){if(o!==inp) o.value=inp.value;});renderList();});});
+$('#groupChips').addEventListener('click',function(e){var b=e.target.closest('[data-group]');if(!b) return;filter.g=b.getAttribute('data-group');renderChips();renderList();
+  var list=filtered();if(list.length && !list.some(function(p){return p.id===state.selected;})) selectPrompt(list[0].id);});
+$('#plist').addEventListener('click',function(e){var b=e.target.closest('[data-id]');if(b) selectPrompt(b.getAttribute('data-id'));});
+$('#plistSelect').addEventListener('change',function(){if(findPrompt(this.value)) selectPrompt(this.value);});
+$('#detail').addEventListener('input',function(e){
+  var inp=e.target.closest('[data-param]');if(!inp) return;
+  var p=findPrompt(state.selected);if(!p) return;
+  if(!state.params[p.id]) state.params[p.id]={};
+  state.params[p.id][inp.getAttribute('data-param')]=inp.value;
+  $('#goodParts').innerHTML=goodPartsHtml(p);saveSoon();
+});
+$('#detail').addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b) return;
+  var p=findPrompt(state.selected);if(!p) return;
+  var act=b.getAttribute('data-act');
+  if(act==='copy'){
+    copyText(buildText(p)).then(function(){state.copies[p.id]=(state.copies[p.id]||0)+1;save();renderStats();renderDetail();toast('Đã sao chép câu lệnh (đã thay tham số).');})
+    .catch(function(){toast('Trình duyệt không cho phép sao chép tự động. Hãy chọn và sao chép thủ công.');});
+  }else if(act==='reset-params'){
+    delete state.params[p.id];save();renderDetail();toast('Đã khôi phục giá trị mẫu của tham số.');
+  }else if(act==='run'){
+    $('#runAgree').checked=false;$('#runConfirm').disabled=true;openModal('#runModal');
+  }
+});
+$('#runAgree').addEventListener('change',function(){$('#runConfirm').disabled=!this.checked;});
+$('#runConfirm').addEventListener('click',function(){closeModal('#runModal');runGemini();});
+$all('.modal-back').forEach(function(m){
+  m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-close]')) m.classList.remove('open');});
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape') $all('.modal-back.open').forEach(function(m){m.classList.remove('open');});});
+
+$('#lawQ').addEventListener('input',renderHandbook);
+$('#addLaw').addEventListener('click',function(){openLaw(null);});
+$('#lawGrid').addEventListener('click',function(e){
+  var ed=e.target.closest('[data-law-edit]'),del=e.target.closest('[data-law-del]'),cp=e.target.closest('[data-law-copy]');
+  if(ed) openLaw(ed.getAttribute('data-law-edit'));
+  if(del){var id=del.getAttribute('data-law-del');if(confirm('Xóa văn bản này khỏi sổ tay?')){state.handbook=state.handbook.filter(function(h){return h.id!==id;});save();renderHandbook();toast('Đã xóa văn bản.');}}
+  if(cp){var h=state.handbook.filter(function(x){return x.id===cp.getAttribute('data-law-copy');})[0];if(h){
+    var t=(h.so?h.so+' – ':'')+h.ten+(h.canKiemTra?' [Cần kiểm tra lại]':'');
+    copyText(t).then(function(){toast('Đã sao chép trích dẫn văn bản.');}).catch(function(){toast('Không sao chép được.');});}}
+});
+$('#lawForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var item={so:$('#fSo').value.trim(),ten:$('#fTen').value.trim(),hieuLuc:$('#fHieuLuc').value.trim(),tinhTrang:$('#fTinhTrang').value,dieuKhoan:$('#fDieuKhoan').value.trim(),nguon:safeUrl($('#fNguon').value),canKiemTra:$('#fCheck').checked,ghiChu:$('#fGhiChu').value.trim()};
+  if(!item.ten){toast('Vui lòng nhập tên văn bản.');return;}
+  if(!item.so||!item.hieuLuc||!item.nguon) item.canKiemTra=item.canKiemTra||!item.so;
+  if(editingLaw){state.handbook=state.handbook.map(function(h){return h.id===editingLaw?Object.assign({id:h.id},item):h;});}
+  else{item.id='vb-'+Date.now();state.handbook.push(item);}
+  save();closeModal('#lawModal');renderHandbook();toast('Đã lưu văn bản vào sổ tay.');
+});
+
+$all('[data-act="export"]').forEach(function(b){if(!b.closest('#detail')) b.addEventListener('click',exportData);});
+$all('[data-act="import"]').forEach(function(b){if(!b.closest('#detail')) b.addEventListener('click',function(){$('#importFile').value='';$('#importFile').click();});});
+$('#importFile').addEventListener('change',function(){if(this.files&&this.files[0]) importData(this.files[0]);});
+$('#resetData').addEventListener('click',function(){if(confirm('Khôi phục dữ liệu mẫu? Các tham số và văn bản đã chỉnh sẽ bị thay thế.')){state=freshState();save();renderAll();toast('Đã khôi phục dữ liệu mẫu.');}});
+$('#saveKey').addEventListener('click',function(){var k=$('#apiKey').value.trim();try{if(k) localStorage.setItem(KEY_STORE,k);else localStorage.removeItem(KEY_STORE);}catch(e){}geminiFailed=false;renderData();renderDetail();toast(k?'Đã lưu khóa. Nút “Chạy thử” đã hiển thị.':'Chưa có khóa; nút “Chạy thử” được ẩn.');});
+$('#clearKey').addEventListener('click',function(){try{localStorage.removeItem(KEY_STORE);}catch(e){}geminiFailed=false;renderData();renderDetail();toast('Đã xóa khóa truy cập.');});
+
+window.addEventListener('hashchange',route);
+save();
+route();
+})();
+</script>
+</body>
+</html>

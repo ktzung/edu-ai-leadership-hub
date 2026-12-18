@@ -15,7 +15,8 @@ function walk(dir) {
   });
 }
 const files = walk(dist);
-const html = files.filter((f) => f.endsWith('.html'));
+// Bản mẫu chạy thử (project-demo) dùng điều hướng bằng dấu # trong JavaScript, không phải neo HTML: bỏ qua khi quét.
+const html = files.filter((f) => f.endsWith('.html') && !f.split(path.sep).includes('project-demo'));
 const idCache = new Map();
 function idsOf(file) {
   if (!idCache.has(file)) {

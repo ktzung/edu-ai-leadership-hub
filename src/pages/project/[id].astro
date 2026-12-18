@@ -4,6 +4,7 @@ import ProjectSettings from '../../components/ProjectSettings.astro';
 import { u } from '../../lib/url';
 import { STAGES, stagePrompt, type Stage } from '../../lib/agentProject';
 import { LEVEL_LABEL } from '../../lib/schoolSystems';
+import { briefOf, standalonePrompt } from '../../lib/agentProjectBrief';
 
 export function getStaticPaths() {
   return STAGES.map((s, i) => ({ params: { id: s.id }, props: { s, prev: STAGES[i - 1], next: STAGES[i + 1] } }));
@@ -11,6 +12,8 @@ export function getStaticPaths() {
 interface Props { s: Stage; prev?: Stage; next?: Stage }
 const { s, prev, next } = Astro.props;
 const prompt = stagePrompt(s);
+const solo = standalonePrompt(s);
+const brief = briefOf(s.id);
 const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
 ---
 <BaseLayout
@@ -34,9 +37,38 @@ const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
     </div>
   </header>
 
-  <section class="modules" aria-label="Thành phần được bổ sung">
-    <strong>Sau chặng này, cổng có thêm:</strong>
-    <ul>{s.modules.map((m) => <li>{m}</li>)}</ul>
+  <section class="vision" aria-labelledby="vision-h">
+    <h2 id="vision-h">Hình dung sản phẩm trước khi làm</h2>
+    <div class="iox">
+      <div class="io in">
+        <h3><span aria-hidden="true">①</span> Đầu vào cần chuẩn bị</h3>
+        <ul>{brief.inputs.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="io goal">
+        <h3><span aria-hidden="true">②</span> Mục tiêu cần đạt</h3>
+        <ul>{brief.objectives.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="io out">
+        <h3><span aria-hidden="true">③</span> Đầu ra: sản phẩm bạn sẽ có</h3>
+        <ul>{brief.outputs.map((o) => <li><strong>{o.name}:</strong> {o.desc}</li>)}</ul>
+      </div>
+    </div>
+
+    <div class="shots">
+      <figure class="shot desk">
+        <div class="frame"><span></span><span></span><span></span></div>
+        <img src={u(`/images/project/${s.id}-desk.jpg`)} alt={`Ảnh chụp kết quả mẫu Chặng ${s.order} trên màn hình máy tính`} loading="lazy" width="1280" height="800" />
+      </figure>
+      <figure class="shot mob">
+        <img src={u(`/images/project/${s.id}-mob.jpg`)} alt={`Ảnh chụp kết quả mẫu Chặng ${s.order} trên điện thoại`} loading="lazy" width="390" height="844" />
+      </figure>
+      <div class="shot-note">
+        <strong>Kết quả mẫu</strong>
+        <p>Ảnh chụp sản phẩm do tác tử AI tạo từ <em>câu lệnh bản độc lập</em> của chặng này với tham số mặc định (cấp THCS, dữ liệu giả lập).</p>
+        <p>Sản phẩm của bạn sẽ khác về bố cục, màu sắc; điều quan trọng là đạt đủ danh sách nghiệm thu.</p>
+        <a class="btn" href={u(`/project-demo/${s.id}/`)} target="_blank" rel="noopener">Mở bản mẫu chạy thử ↗</a>
+      </div>
+    </div>
   </section>
 
   <div class="st-main">
@@ -55,6 +87,10 @@ const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
 
     <section class="prompt-panel" aria-labelledby="prompt-h">
       <h2 id="prompt-h">Câu lệnh chính của chặng</h2>
+      <div class="tabs" role="tablist" aria-label="Chọn công cụ">
+        <button type="button" role="tab" aria-selected="true" data-tab="studio">Google AI Studio<small>dự án nối tiếp qua các chặng</small></button>
+        <button type="button" role="tab" aria-selected="false" data-tab="solo">Bản độc lập<small>mọi chatbot, tác tử AI</small></button>
+      </div>
       <div class="pp-params">
         <strong>Tham số của chặng</strong>
         {s.params.map((p) => (
@@ -62,11 +98,24 @@ const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
         ))}
         <p class="hint">Tên trường, cấp học, khẩu hiệu, màu chủ đạo: sửa ở khung “Thông tin chung” bên dưới.</p>
       </div>
-      <div class="pp-bar">
-        <button type="button" class="btn" id="copy-main">Sao chép câu lệnh</button>
-        <span class="hint">Dán vào ô mô tả của chế độ Build rồi nhấn gửi.</span>
+      <div data-panel="studio">
+        <div class="pp-bar">
+          <button type="button" class="btn" id="copy-main">Sao chép câu lệnh</button>
+          <span class="hint">Dán vào ô mô tả của chế độ Build (tiếp tục dự án của chặng trước) rồi nhấn gửi.</span>
+        </div>
+        <pre class="pp-preview" id="pp-preview" data-raw={prompt} data-notes={JSON.stringify(s.levelNotes)}>{prompt}</pre>
       </div>
-      <pre class="pp-preview" id="pp-preview" data-raw={prompt} data-notes={JSON.stringify(s.levelNotes)}>{prompt}</pre>
+      <div data-panel="solo" hidden>
+        <ul class="solo-how">
+          <li><strong>Tạo được một tệp HTML hoàn chỉnh,</strong> không phụ thuộc các chặng trước.</li>
+          <li><strong>Dán vào:</strong> Gemini (bật Canvas), ChatGPT (Canvas), Claude, Copilot hoặc tác tử lập trình bất kỳ.</li>
+          <li><strong>Nếu công cụ không có khung xem trước:</strong> sao chép khối mã, dán vào Notepad, lưu thành <code>index.html</code>, mở bằng trình duyệt.</li>
+        </ul>
+        <div class="pp-bar">
+          <button type="button" class="btn" id="copy-solo">Sao chép câu lệnh bản độc lập</button>
+        </div>
+        <pre class="pp-preview" id="pp-solo" data-raw={solo}>{solo}</pre>
+      </div>
     </section>
   </div>
 
@@ -131,6 +180,28 @@ const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
   .tag { font-size:.76rem; padding:.15rem .55rem; border-radius:999px; border:1px dashed var(--line); background:var(--paper-soft, #f8fafc); }
   .tag.p { background:#eff6ff; border-color:#93c5fd; color:#1d4ed8; font-weight:700; }
   .mini { font-size:.9rem; margin:.2rem 0 0; }
+  .vision { margin-bottom:1.4rem; }
+  .iox { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:.9rem; }
+  .io { border:1px solid var(--line); border-radius:12px; padding:.85rem 1rem; background:#fff; border-top:4px solid var(--c); }
+  .io.in { --c:#64748b; } .io.goal { --c:#d97706; } .io.out { --c:#0d9488; }
+  .io h3 { margin:0 0 .45rem; font-size:1rem; color:var(--navy); }
+  .io h3 span { color:var(--c); margin-right:.2rem; }
+  .io ul { margin:0; padding-left:1.1rem; font-size:.9rem; }
+  .io li { margin-bottom:.3rem; }
+  .shots { display:grid; grid-template-columns:minmax(0,3fr) minmax(150px,.8fr) minmax(220px,1.1fr); gap:1rem; align-items:start; margin-top:1rem; }
+  .shot { margin:0; border-radius:12px; overflow:hidden; border:1px solid #cbd5e1; background:#f1f5f9; box-shadow:0 8px 24px rgba(15,41,74,.12); }
+  .shot img { display:block; width:100%; height:auto; }
+  .shot .frame { display:flex; gap:6px; padding:8px 10px; background:#e2e8f0; }
+  .shot .frame span { width:10px; height:10px; border-radius:50%; background:#94a3b8; }
+  .shot.mob { border:6px solid #0f172a; border-radius:22px; max-width:200px; justify-self:center; }
+  .shot-note { border:1px dashed var(--line); border-radius:12px; padding:.85rem 1rem; background:var(--paper-soft, #f8fafc); font-size:.9rem; }
+  .shot-note p { margin:.35rem 0; }
+  .tabs { display:grid; grid-template-columns:1fr 1fr; gap:.4rem; margin-bottom:.7rem; }
+  .tabs button { font:inherit; text-align:left; padding:.5rem .7rem; border:1px solid var(--line); border-radius:10px; background:#fff; cursor:pointer; font-weight:700; color:var(--navy); display:flex; flex-direction:column; }
+  .tabs button small { font-weight:400; font-size:.78rem; color:var(--muted, #475569); }
+  .tabs button[aria-selected="true"] { border:2px solid #1d4ed8; background:#eff6ff; }
+  .solo-how { margin:0 0 .5rem; padding-left:1.1rem; font-size:.88rem; }
+  .solo-how li { margin-bottom:.25rem; }
   .modules { border:1px dashed #93c5fd; background:#f5f9ff; border-radius:12px; padding:.7rem 1rem; margin-bottom:1.2rem; }
   .modules ul { list-style:none; padding:0; margin:.4rem 0 0; display:flex; flex-wrap:wrap; gap:.4rem; }
   .modules li { background:#fff; border:1px solid #bfdbfe; border-radius:8px; padding:.2rem .6rem; font-size:.86rem; }
@@ -177,19 +248,21 @@ const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
   .tr-q::before { content:'Sự cố: '; }
   .tr-a::before { content:'Cách xử lý: '; font-weight:700; color:#0f766e; }
   .st-nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem; margin-top:1.4rem; }
-  @media (max-width: 960px) { .st-main, .st-two { grid-template-columns:1fr; } .prompt-panel { position:static; } }
-  @media (max-width: 600px) { .st-head { flex-direction:column; } .st-num { width:48px; height:48px; font-size:1.4rem; } }
+  @media (max-width: 960px) { .st-main, .st-two { grid-template-columns:1fr; } .prompt-panel { position:static; } .iox { grid-template-columns:1fr; } .shots { grid-template-columns:minmax(0,1fr) 150px; } .shot-note { grid-column:1 / -1; } }
+  @media (max-width: 600px) { .st-head { flex-direction:column; } .st-num { width:48px; height:48px; font-size:1.4rem; } .shots { grid-template-columns:1fr; } .shot.mob { max-width:180px; } }
 </style>
 
 <script>
   import { bindSettings, getChecks, setChecks, copyText } from '../../lib/projectClient';
   const pre = document.getElementById('pp-preview') as HTMLElement;
+  const solo = document.getElementById('pp-solo') as HTMLElement;
   const params = Array.from(document.querySelectorAll<HTMLInputElement>('[data-stage-param]'));
   const notes = JSON.parse(pre.dataset.notes || '{}');
   let settings: ReturnType<typeof bindSettings>;
   const render = () => {
     const extra = Object.fromEntries(params.map((p) => [p.dataset.stageParam || '', p.value.trim() || `[${p.dataset.stageParam}]`]));
     pre.textContent = settings.fill(pre.dataset.raw || '', extra, notes);
+    solo.textContent = settings.fill(solo.dataset.raw || '', extra, notes);
     const lv = settings.level();
     document.querySelectorAll<HTMLElement>('.lv').forEach((el) => el.classList.toggle('active', el.dataset.lv === lv));
   };
@@ -198,6 +271,13 @@ const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
   render();
   const main = document.getElementById('copy-main') as HTMLButtonElement;
   main.addEventListener('click', () => copyText(main, pre.textContent || ''));
+  const soloBtn = document.getElementById('copy-solo') as HTMLButtonElement;
+  soloBtn.addEventListener('click', () => copyText(soloBtn, solo.textContent || ''));
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tab]'));
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+    document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== t.dataset.tab; });
+  }));
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', () => copyText(b, b.dataset.copy || '')));
 
   const list = document.querySelector<HTMLElement>('.acc');

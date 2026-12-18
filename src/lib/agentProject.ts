@@ -515,6 +515,7 @@ Trước khi viết mã, hãy hỏi tôi tối đa 3 câu để làm rõ yêu c�
 - Sửa trực tiếp, in thành văn bản gọn.
 
 2. TRANG TỔNG HỢP SẢN PHẨM P1–P7
+- Bảy sản phẩm theo đúng thứ tự: P1 Tự đánh giá chuyển đổi số và kênh kết nối phụ huynh; P2 Ma trận RACI, quy tắc văn hóa số, kế hoạch 30 ngày; P3 Bảng công việc, biểu mẫu báo cáo, quy trình chuẩn, chỉ số trước – sau; P4 Dữ liệu sạch, ma trận phân quyền, quy chế, danh sách kiểm tra sự cố; P5 Thư viện câu lệnh và sổ tay pháp quy; P6 Bảng điều khiển chỉ số và kỹ năng AI; P7 Phiếu dự giờ, lộ trình và đề án 2026–2030.
 - Mỗi sản phẩm một thẻ: tên, mô tả một câu, liên kết đến khu chức năng tương ứng, trạng thái hoàn thành (tự đánh dấu).
 
 3. HOÀN THIỆN TOÀN BỘ

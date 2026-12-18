@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phiếu dự giờ điện tử và lộ trình trường học thông minh – Trường THCS Minh Họa</title>
+<style>
+  :root{
+    --primary:#1d4ed8; --primary-dark:#1e3a8a; --primary-soft:#e8efff; --bg:#f4f7fd;
+    --card:#ffffff; --text:#1f2937; --muted:#5b6474; --line:#dbe3f0;
+    --red:#dc2626; --red-soft:#fde8e8; --amber:#d97706; --amber-soft:#fff3dc; --green:#15803d; --green-soft:#e3f6e8;
+    --radius:14px; --shadow:0 4px 18px rgba(29,78,216,.08);
+  }
+  *{box-sizing:border-box}
+  html{font-size:16px; scroll-behavior:smooth}
+  body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif; font-size:16px; line-height:1.55; color:var(--text); background:var(--bg); overflow-x:hidden}
+  button,input,select,textarea{font:inherit; font-size:16px; color:inherit}
+  h1,h2,h3{line-height:1.3; margin:0}
+  a{color:var(--primary)}
+
+  /* Đầu trang */
+  .site-header{background:linear-gradient(120deg,var(--primary-dark),var(--primary) 60%,#2563eb); color:#fff; position:sticky; top:0; z-index:50; box-shadow:0 2px 12px rgba(0,0,0,.15)}
+  .header-inner{max-width:1240px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; gap:16px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff; min-width:0}
+  .logo{flex:0 0 auto; width:50px; height:50px; border-radius:50%; background:#fff; color:var(--primary); display:grid; place-items:center; font-weight:800; font-size:18px; letter-spacing:.5px; border:3px solid #bfd3ff}
+  .brand-text{min-width:0}
+  .brand-name{font-weight:800; font-size:19px; white-space:nowrap}
+  .brand-sub{font-size:16px; opacity:.9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .main-nav{margin-left:auto; display:flex; align-items:center; gap:6px}
+  .main-nav a{color:#fff; text-decoration:none; padding:9px 14px; border-radius:10px; font-weight:600; white-space:nowrap}
+  .main-nav a:hover{background:rgba(255,255,255,.14)}
+  .main-nav a.active{background:#fff; color:var(--primary)}
+  .nav-tools{display:flex; gap:6px; margin-left:8px; padding-left:12px; border-left:1px solid rgba(255,255,255,.3)}
+  .btn-ghost{background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:10px; padding:8px 12px; cursor:pointer; white-space:nowrap; display:inline-flex; align-items:center; gap:6px}
+  .btn-ghost:hover{background:rgba(255,255,255,.25)}
+  .menu-toggle{display:none; margin-left:auto; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.4); color:#fff; border-radius:10px; width:46px; height:46px; cursor:pointer; align-items:center; justify-content:center}
+
+  /* Bố cục */
+  main{max-width:1240px; margin:0 auto; padding:20px 20px 40px}
+  .view{display:none}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+  .page-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:16px}
+  .page-head h1{font-size:26px; color:var(--primary-dark)}
+  .page-head p{margin:4px 0 0; color:var(--muted)}
+  .actions{display:flex; gap:8px; flex-wrap:wrap}
+  .btn{border:1px solid var(--line); background:#fff; color:var(--text); border-radius:10px; padding:9px 16px; cursor:pointer; font-weight:600; display:inline-flex; align-items:center; gap:8px; text-decoration:none}
+  .btn:hover{border-color:var(--primary); color:var(--primary)}
+  .btn-primary{background:var(--primary); border-color:var(--primary); color:#fff}
+  .btn-primary:hover{background:var(--primary-dark); color:#fff}
+  .btn-danger{color:var(--red)}
+  .btn-danger:hover{border-color:var(--red); color:var(--red)}
+  .btn svg,.btn-ghost svg{width:18px; height:18px; flex:0 0 auto}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px}
+  .card h2{font-size:19px; color:var(--primary-dark); margin-bottom:12px; display:flex; align-items:center; gap:8px}
+  .grid-main{display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:18px; align-items:start}
+  .grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
+  .grid-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+  .stack{display:grid; gap:18px}
+
+  /* Biểu mẫu */
+  .info-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+  .info-grid .wide{grid-column:span 2}
+  .field label{display:block; font-weight:600; margin-bottom:4px; color:#334155}
+  .field{min-width:0}
+  .field input,.field select,.field textarea{width:100%; min-width:0; max-width:100%; border:1px solid #c9d4e6; border-radius:10px; padding:9px 12px; background:#fff}
+  .field textarea{resize:vertical; min-height:76px}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #bfd3ff; border-color:var(--primary)}
+  .banner{display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:var(--primary-soft); border:1px solid #c7d7fe; color:var(--primary-dark); padding:10px 14px; border-radius:12px; margin-bottom:14px}
+  .banner strong{font-weight:700}
+  .progress-line{display:flex; align-items:center; gap:10px; margin:2px 0 12px; color:var(--muted)}
+  .progress-bar{flex:1; height:10px; background:#e5eaf3; border-radius:99px; overflow:hidden}
+  .progress-bar span{display:block; height:100%; background:var(--primary); border-radius:99px; transition:width .3s}
+  .group-title{font-weight:700; color:var(--primary); margin:14px 0 8px; display:flex; align-items:center; gap:8px}
+  .group-title::after{content:""; flex:1; height:1px; background:var(--line)}
+  .crit{border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; background:#fbfcff}
+  .crit-head{display:flex; justify-content:space-between; gap:12px; align-items:flex-start; flex-wrap:wrap}
+  .crit-name{font-weight:700; font-size:17px}
+  .crit-hint{color:var(--muted); margin:2px 0 10px}
+  .levels{display:flex; gap:6px; flex-wrap:wrap}
+  .lv{position:relative; cursor:pointer}
+  .lv input{position:absolute; opacity:0; pointer-events:none}
+  .lv span{display:inline-block; padding:7px 14px; border-radius:99px; border:1.5px solid #c9d4e6; background:#fff; font-weight:600; user-select:none}
+  .lv input:focus-visible + span{outline:3px solid #bfd3ff}
+  .lv0 input:checked + span{background:var(--red-soft); border-color:var(--red); color:var(--red)}
+  .lv1 input:checked + span{background:var(--amber-soft); border-color:var(--amber); color:#a15c00}
+  .lv2 input:checked + span{background:var(--green-soft); border-color:var(--green); color:var(--green)}
+  .evi{display:grid; grid-template-columns:150px minmax(0,1fr) minmax(0,1fr); gap:10px; margin-top:6px}
+  .evi .field label{font-weight:600; color:var(--muted)}
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+  .chip{border:1px dashed #9fb6e8; background:#fff; color:var(--primary-dark); border-radius:99px; padding:5px 12px; cursor:pointer}
+  .chip:hover{background:var(--primary-soft)}
+  .save-bar{position:static; bottom:0; margin-top:14px; background:rgba(255,255,255,.96); border:1px solid var(--line); border-radius:12px; padding:10px 12px; display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; box-shadow:0 -4px 16px rgba(15,23,42,.06)}
+
+  /* Danh sách phiếu */
+  .list{display:grid; gap:10px; max-height:none}
+  .item{border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:#fff; display:grid; gap:4px}
+  .item.current{border-color:var(--primary); box-shadow:0 0 0 2px #c7d7fe}
+  .item-top{display:flex; justify-content:space-between; gap:8px; align-items:center}
+  .item-title{font-weight:700}
+  .item-meta{color:var(--muted)}
+  .item-actions{display:flex; gap:6px; margin-top:4px}
+  .item-actions button{border:1px solid var(--line); background:#fff; border-radius:8px; padding:4px 10px; cursor:pointer}
+  .item-actions button:hover{border-color:var(--primary); color:var(--primary)}
+  .badge{display:inline-block; padding:2px 10px; border-radius:99px; font-weight:700; white-space:nowrap}
+  .b-good{background:var(--green-soft); color:var(--green)}
+  .b-ok{background:var(--amber-soft); color:#a15c00}
+  .b-low{background:var(--red-soft); color:var(--red)}
+  .mini-stats{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px}
+  .mini-stats div{background:var(--primary-soft); border-radius:12px; padding:10px; text-align:center}
+  .mini-stats b{display:block; font-size:24px; color:var(--primary)}
+
+  /* Tổng hợp */
+  .kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:18px}
+  .kpi{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); display:flex; gap:12px; align-items:center}
+  .kpi-icon{width:48px; height:48px; border-radius:12px; display:grid; place-items:center; flex:0 0 auto}
+  .kpi-icon svg{width:26px; height:26px}
+  .kpi b{display:block; font-size:28px; line-height:1.1; color:var(--primary-dark)}
+  .kpi span{color:var(--muted)}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px; color:var(--muted)}
+  .legend i{display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:-2px; margin-right:6px}
+  .bar-row{margin-bottom:12px}
+  .bar-label{display:flex; justify-content:space-between; gap:10px; margin-bottom:4px}
+  .bar-label span:last-child{color:var(--muted); white-space:nowrap}
+  .bar-row svg{display:block; width:100%; height:18px; border-radius:6px}
+  .donut-wrap{display:flex; align-items:center; gap:20px; flex-wrap:wrap}
+  .donut{position:relative; width:180px; height:180px; flex:0 0 auto}
+  .donut svg{width:180px; height:180px; transform:rotate(-90deg)}
+  .donut-center{position:absolute; inset:0; display:grid; place-items:center; text-align:center}
+  .donut-center b{font-size:30px; color:var(--primary-dark); display:block; line-height:1}
+  .donut-legend{display:grid; gap:8px}
+  table{width:100%; border-collapse:collapse}
+  th,td{text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:middle}
+  th{color:var(--muted); font-weight:600}
+  .table-wrap{overflow-x:auto}
+  .score-svg{width:120px; height:14px; display:block}
+  .rank{display:grid; gap:10px; margin:0; padding:0; list-style:none}
+  .rank li{display:grid; grid-template-columns:34px minmax(0,1fr) auto; gap:10px; align-items:center}
+  .rank .no{width:34px; height:34px; border-radius:50%; background:var(--primary-soft); color:var(--primary); font-weight:800; display:grid; place-items:center}
+  .rank li:first-child .no{background:var(--primary); color:#fff}
+  .rank .cnt{font-weight:700; color:var(--primary-dark); white-space:nowrap}
+  .rank svg{display:block; width:100%; height:8px; margin-top:4px}
+  .toolbar{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  .toolbar select{border:1px solid #c9d4e6; border-radius:10px; padding:8px 12px; background:#fff}
+
+  /* Lộ trình */
+  .timeline{position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; padding-top:36px}
+  .timeline::before{content:""; position:absolute; top:16px; left:8%; right:8%; height:4px; background:linear-gradient(90deg,#93c5fd,var(--primary),var(--primary-dark)); border-radius:4px}
+  .stage{position:relative; background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; border-top:5px solid var(--primary)}
+  .stage::before{content:attr(data-no); position:absolute; top:-46px; left:50%; transform:translateX(-50%); width:36px; height:36px; border-radius:50%; background:#fff; border:4px solid var(--primary); color:var(--primary); font-weight:800; display:grid; place-items:center}
+  .stage:nth-child(1){border-top-color:#60a5fa}
+  .stage:nth-child(3){border-top-color:var(--primary-dark)}
+  .stage-time{display:inline-block; background:var(--primary-soft); color:var(--primary-dark); font-weight:800; padding:3px 12px; border-radius:99px}
+  .stage h3{font-size:19px; margin:8px 0 10px; color:var(--primary-dark)}
+  .st-label{font-weight:700; color:var(--primary); margin:12px 0 4px; display:flex; align-items:center; gap:6px}
+  .st-label svg{width:18px; height:18px}
+  [contenteditable]{border-radius:8px; padding:4px 6px; margin:0 -6px; outline:none; white-space:pre-line; transition:background .2s}
+  .editing [contenteditable]{background:#f8faff; box-shadow:inset 0 0 0 1px #c7d7fe}
+  [contenteditable]:focus{background:#fffbea !important; box-shadow:inset 0 0 0 2px #f2c94c !important}
+  .work{display:grid; grid-template-columns:104px minmax(0,1fr); gap:6px 8px; align-items:start}
+  .work dt{font-weight:600; color:#334155; padding-top:4px}
+  .work dd{margin:0}
+  .meta-row{display:grid; gap:6px; margin-top:12px; padding-top:10px; border-top:1px dashed var(--line)}
+  .meta-row div{display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px}
+  .note{color:var(--muted)}
+  .edit-hint{display:none; background:var(--amber-soft); border:1px solid #f6d79c; color:#7a4a00; padding:8px 12px; border-radius:10px; margin-bottom:12px}
+  .editing .edit-hint{display:block}
+
+  /* Chân trang */
+  .site-footer{background:#0f2a6b; color:#dbe6ff; margin-top:10px}
+  .footer-inner{max-width:1240px; margin:0 auto; padding:24px 20px; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:20px}
+  .site-footer h3{color:#fff; font-size:17px; margin-bottom:6px}
+  .site-footer p{margin:2px 0}
+  .site-footer a{color:#fff}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.15); text-align:center; padding:12px 20px}
+
+  .toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(30px); background:#0f172a; color:#fff; padding:11px 18px; border-radius:12px; opacity:0; pointer-events:none; transition:.25s; z-index:100; max-width:90vw; text-align:center}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:1100px){
+    .nav-tools .lbl{display:none}
+  }
+  @media (max-width:980px){
+    .menu-toggle{display:inline-flex}
+    .main-nav{display:none; position:absolute; left:0; right:0; top:100%; background:var(--primary-dark); flex-direction:column; align-items:stretch; padding:10px 16px 16px; gap:4px; box-shadow:0 10px 20px rgba(0,0,0,.2)}
+    .main-nav.open{display:flex}
+    .main-nav a{padding:12px 14px}
+    .nav-tools{margin:8px 0 0; padding:10px 0 0; border-left:0; border-top:1px solid rgba(255,255,255,.25); flex-wrap:wrap}
+    .nav-tools .lbl{display:inline}
+    .header-inner{position:relative}
+    .grid-main{grid-template-columns:minmax(0,1fr)}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .timeline{grid-template-columns:1fr; padding-top:0; padding-left:34px}
+    .timeline::before{top:10px; bottom:10px; left:14px; right:auto; width:4px; height:auto; background:linear-gradient(180deg,#93c5fd,var(--primary),var(--primary-dark))}
+    .stage::before{top:14px; left:-38px; transform:none; width:32px; height:32px}
+    .footer-inner{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:720px){
+    main{padding:14px 12px 30px}
+    .header-inner{padding:10px 12px}
+    .logo{width:44px; height:44px; font-size:16px}
+    .brand-name{font-size:17px}
+    .brand-sub{max-width:62vw; white-space:normal; line-height:1.3}
+    .page-head h1{font-size:22px}
+    .info-grid,.grid-2,.grid-3{grid-template-columns:1fr}
+    .info-grid{grid-template-columns:1fr 1fr}
+    .info-grid .wide{grid-column:1/-1}
+    .evi{grid-template-columns:1fr}
+    .card{padding:14px}
+    .kpi{padding:12px; flex-direction:column; align-items:flex-start; gap:8px}
+    .kpi b{font-size:24px}
+    .footer-inner{grid-template-columns:1fr}
+    .work{grid-template-columns:1fr}
+    .work dt{padding-top:6px}
+    .save-bar{position:sticky}
+    .save-bar .btn{flex:1; justify-content:center}
+  }
+  @media (max-width:420px){
+    .info-grid{grid-template-columns:1fr}
+  }
+  @media print{
+    body{background:#fff}
+    .site-header,.site-footer,.no-print,.save-bar,.toast,.edit-hint,.chips{display:none !important}
+    main{padding:0; max-width:none}
+    .card,.stage,.kpi{box-shadow:none; break-inside:avoid}
+    .grid-main{grid-template-columns:minmax(0,1fr)}
+    .timeline{grid-template-columns:1fr; padding:0}
+    .timeline::before,.stage::before{display:none}
+    [contenteditable]{box-shadow:none !important; background:none !important}
+    .print-title{display:block !important}
+  }
+  .print-title{display:none; text-align:center; margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#phieu-du-gio" aria-label="Trang chính">
+      <div class="logo" aria-hidden="true">MH</div>
+      <div class="brand-text">
+        <div class="brand-name">Trường THCS Minh Họa</div>
+        <div class="brand-sub">Kỷ cương – Tình thương – Trách nhiệm</div>
+      </div>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Mở danh mục" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Danh mục chính">
+      <a href="#phieu-du-gio" data-route="phieu-du-gio">Phiếu dự giờ</a>
+      <a href="#tong-hop" data-route="tong-hop">Tổng hợp dự giờ</a>
+      <a href="#lo-trinh" data-route="lo-trinh">Lộ trình 3 giai đoạn</a>
+      <div class="nav-tools">
+        <button class="btn-ghost" id="btnExport" title="Xuất dữ liệu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span class="lbl">Xuất dữ liệu</span>
+        </button>
+        <button class="btn-ghost" id="btnImport" title="Nhập dữ liệu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 21h16"/></svg><span class="lbl">Nhập dữ liệu</span>
+        </button>
+        <input type="file" id="fileImport" accept=".json,application/json" hidden>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- PHIẾU DỰ GIỜ -->
+  <section class="view" id="view-phieu-du-gio" aria-labelledby="t-phieu">
+    <div class="page-head">
+      <div>
+        <h1 id="t-phieu">Phiếu dự giờ điện tử</h1>
+        <p>Đánh giá việc ứng dụng công nghệ thông tin và trí tuệ nhân tạo (AI) trong tiết dạy</p>
+      </div>
+      <div class="actions no-print">
+        <button class="btn btn-primary" id="btnNew">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Tạo phiếu mới
+        </button>
+        <button class="btn" onclick="window.print()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>In phiếu
+        </button>
+      </div>
+    </div>
+
+    <div class="grid-main">
+      <form class="card" id="phieuForm" autocomplete="off" onsubmit="return false">
+        <div class="print-title"><strong>TRƯỜNG THCS MINH HỌA</strong><br>PHIẾU DỰ GIỜ – ỨNG DỤNG CÔNG NGHỆ THÔNG TIN VÀ AI</div>
+        <div class="banner no-print" id="formBanner"></div>
+        <h2>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          Thông tin tiết dạy
+        </h2>
+        <div class="info-grid" id="infoGrid"></div>
+
+        <div class="group-title" style="margin-top:20px">Tiêu chí đánh giá</div>
+        <div class="progress-line"><span id="progressText">0/8 tiêu chí</span><div class="progress-bar"><span id="progressBar" style="width:0"></span></div></div>
+        <div id="critList"></div>
+
+        <div class="group-title">Góp ý sau tiết dạy</div>
+        <div class="grid-2">
+          <div class="field"><label for="f_diemManh">Điểm mạnh</label><textarea id="f_diemManh" rows="3"></textarea></div>
+          <div class="field"><label for="f_canCaiThien">Điểm cần cải thiện</label><textarea id="f_canCaiThien" rows="3"></textarea></div>
+        </div>
+        <div class="field" style="margin-top:12px">
+          <label for="f_deXuat">Đề xuất (mỗi dòng một đề xuất)</label>
+          <textarea id="f_deXuat" rows="3"></textarea>
+          <div class="chips no-print" id="chipList" aria-label="Đề xuất thường dùng"></div>
+        </div>
+
+        <div class="save-bar">
+          <button type="button" class="btn" id="btnReset">Làm lại</button>
+          <button type="button" class="btn btn-primary" id="btnSave">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Lưu phiếu
+          </button>
+        </div>
+      </form>
+
+      <aside class="stack no-print">
+        <div class="card">
+          <h2>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+            Tóm tắt nhanh
+          </h2>
+          <div class="mini-stats">
+            <div><b id="sTotal">0</b>phiếu đã lưu</div>
+            <div><b id="sGood">0%</b>mức Tốt</div>
+          </div>
+          <a class="btn" href="#tong-hop" style="width:100%; justify-content:center">Xem trang tổng hợp</a>
+        </div>
+        <div class="card">
+          <h2>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+            Phiếu đã lưu
+          </h2>
+          <div class="list" id="phieuList"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TỔNG HỢP -->
+  <section class="view" id="view-tong-hop" aria-labelledby="t-tonghop">
+    <div class="page-head">
+      <div>
+        <h1 id="t-tonghop">Tổng hợp dự giờ</h1>
+        <p>Thống kê mức độ ứng dụng công nghệ thông tin và AI theo tiêu chí và theo tổ chuyên môn</p>
+      </div>
+      <div class="toolbar no-print">
+        <label for="filterTo" style="font-weight:600">Tổ chuyên môn:</label>
+        <select id="filterTo"></select>
+        <button class="btn" onclick="window.print()">In báo cáo</button>
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Mức độ theo tiêu chí</h2>
+        <div class="legend">
+          <span><i style="background:#dc2626"></i>Chưa đạt</span>
+          <span><i style="background:#f59e0b"></i>Đạt</span>
+          <span><i style="background:#16a34a"></i>Tốt</span>
+        </div>
+        <div id="critChart"></div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <h2>Phân bố mức độ chung</h2>
+          <div class="donut-wrap" id="donut"></div>
+        </div>
+        <div class="card">
+          <h2>Đề xuất lặp lại nhiều nhất</h2>
+          <ol class="rank" id="rankList"></ol>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h2>Thống kê theo tổ chuyên môn</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tổ chuyên môn</th><th>Số phiếu</th><th>Tỉ lệ Tốt</th><th>Tỉ lệ Chưa đạt</th><th>Điểm trung bình (thang 3)</th></tr></thead>
+          <tbody id="toTable"></tbody>
+        </table>
+      </div>
+      <p class="note" style="margin:10px 0 0">Quy đổi: Chưa đạt = 1 điểm, Đạt = 2 điểm, Tốt = 3 điểm. Tiêu chí chưa chọn mức không được tính.</p>
+    </div>
+  </section>
+
+  <!-- LỘ TRÌNH -->
+  <section class="view" id="view-lo-trinh" aria-labelledby="t-lotrinh">
+    <div class="page-head">
+      <div>
+        <h1 id="t-lotrinh">Lộ trình 3 giai đoạn xây dựng trường học thông minh</h1>
+        <p>Giai đoạn 2026–2030 · Trường THCS Minh Họa, xã Minh Họa, tỉnh Nghệ An</p>
+      </div>
+      <div class="actions no-print">
+        <button class="btn" id="btnEdit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg><span id="btnEditText">Bật chế độ chỉnh sửa</span>
+        </button>
+        <button class="btn" id="btnResetRoad">Khôi phục nội dung mẫu</button>
+        <button class="btn btn-primary" onclick="window.print()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>In lộ trình
+        </button>
+      </div>
+    </div>
+    <div id="roadWrap">
+      <div class="edit-hint">Chế độ chỉnh sửa đang bật: nhấn vào nội dung bất kỳ để sửa trực tiếp; dữ liệu được lưu tự động.</div>
+      <div class="print-title"><strong>TRƯỜNG THCS MINH HỌA</strong><br>LỘ TRÌNH XÂY DỰNG TRƯỜNG HỌC THÔNG MINH GIAI ĐOẠN 2026–2030</div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h3>Trường THCS Minh Họa</h3>
+      <p>Xã Minh Họa, tỉnh Nghệ An</p>
+      <p>Kỷ cương – Tình thương – Trách nhiệm</p>
+    </div>
+    <div>
+      <h3>Chức năng</h3>
+      <p><a href="#phieu-du-gio">Phiếu dự giờ điện tử</a></p>
+      <p><a href="#tong-hop">Tổng hợp dự giờ</a></p>
+      <p><a href="#lo-trinh">Lộ trình trường học thông minh</a></p>
+    </div>
+    <div>
+      <h3>Lưu ý dữ liệu</h3>
+      <p>Dữ liệu mẫu ẩn danh, lưu trong bộ nhớ trình duyệt của máy đang dùng.</p>
+      <p>Thường xuyên dùng chức năng “Xuất dữ liệu” để sao lưu.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Trường THCS Minh Họa · Ứng dụng chuyên môn phục vụ chuyển đổi số</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var KEY = 'thcsMinhHoa_duGio_v1';
+  var MUC = ['Chưa đạt','Đạt','Tốt'];
+  var TO_LIST = ['Tổ Toán – Tin học','Tổ Khoa học tự nhiên','Tổ Ngữ văn – Khoa học xã hội','Tổ Ngoại ngữ – Nghệ thuật'];
+  var TIEU_CHI = [
+    {id:'mucDich', nhom:'chung', ten:'Mục đích sử dụng công nghệ rõ ràng', goiY:'Công nghệ phục vụ đúng mục tiêu bài học, không mang tính trình diễn.'},
+    {id:'hsThaoTac', nhom:'chung', ten:'Học sinh trực tiếp thao tác', goiY:'Học sinh tự sử dụng thiết bị, phần mềm để học, không chỉ quan sát giáo viên.'},
+    {id:'danhGia', nhom:'chung', ten:'Công nghệ hỗ trợ đánh giá', goiY:'Có công cụ thu thập phản hồi, kiểm tra nhanh, theo dõi sự tiến bộ của học sinh.'},
+    {id:'anToan', nhom:'chung', ten:'An toàn và đạo đức khi dùng AI', goiY:'Hướng dẫn kiểm chứng thông tin, không đưa dữ liệu cá nhân lên công cụ AI, ghi rõ phần có AI hỗ trợ.'},
+    {id:'hieuQua', nhom:'chung', ten:'Hiệu quả so với cách dạy thông thường', goiY:'Tiết kiệm thời gian, tăng mức độ tham gia, kết quả học tập tốt hơn.'},
+    {id:'hocNhom', nhom:'thcs', ten:'Học tập theo nhóm', goiY:'Nhóm phân công rõ vai trò, dùng công cụ số để cộng tác và chia sẻ sản phẩm.'},
+    {id:'thiNghiemAo', nhom:'thcs', ten:'Thí nghiệm ảo', goiY:'Mô phỏng giúp học sinh dự đoán, kiểm chứng và giải thích hiện tượng (nếu phù hợp với môn học).'},
+    {id:'baiTapTuongTac', nhom:'thcs', ten:'Bài tập tương tác', goiY:'Bài tập có phản hồi tức thì, phân hóa theo năng lực học sinh.'}
+  ];
+  var DE_XUAT_MAU = [
+    'Tăng thời gian để học sinh tự thao tác trên thiết bị',
+    'Chuẩn bị phương án dự phòng khi mất kết nối mạng',
+    'Hướng dẫn học sinh kiểm chứng thông tin do AI cung cấp',
+    'Sử dụng phiếu kiểm tra nhanh trực tuyến cuối tiết',
+    'Phân công vai trò rõ ràng trong hoạt động nhóm',
+    'Chia sẻ học liệu số lên kho học liệu của tổ'
+  ];
+  var MINH_CHUNG = {
+    mucDich:['Phút 3–5','Giới thiệu mục tiêu, trình chiếu tình huống mở đầu','Học sinh nêu được nhiệm vụ cần giải quyết'],
+    hsThaoTac:['Phút 10–20','Học sinh dùng máy tính bảng theo nhóm','Các nhóm tự thao tác, ghi kết quả vào phiếu số'],
+    danhGia:['Phút 38–42','Kiểm tra nhanh 5 câu trên phần mềm trắc nghiệm','Giáo viên xem kết quả tức thì, giảng lại câu có tỉ lệ sai cao'],
+    anToan:['Phút 25','Dùng công cụ AI gợi ý ý tưởng','Học sinh đối chiếu với sách giáo khoa, không nhập thông tin cá nhân'],
+    hieuQua:['Cả tiết','So sánh với tiết dạy cùng bài năm trước','Số học sinh phát biểu tăng, hoàn thành nhiệm vụ đúng giờ'],
+    hocNhom:['Phút 12–22','Nhóm 4 học sinh cùng chỉnh sửa một bảng số liệu chung','Có nhóm trưởng, thư kí; các thành viên đều tham gia'],
+    thiNghiemAo:['Phút 15–25','Mô phỏng thí nghiệm trên phần mềm','Học sinh thay đổi thông số, dự đoán và giải thích kết quả'],
+    baiTapTuongTac:['Phút 30–37','Bài tập kéo thả có phản hồi tức thì','Học sinh làm lại câu sai, 90% hoàn thành đúng']
+  };
+
+  function uid(){ return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmtDate(d){ if(!d) return ''; var p = String(d).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : d; }
+
+  function makePhieu(o, levels, fullEvidence){
+    var tc = {};
+    TIEU_CHI.forEach(function(t, i){
+      var m = levels[i];
+      var ev = (fullEvidence || i < 2) && m !== null ? MINH_CHUNG[t.id] : ['','',''];
+      tc[t.id] = {muc:m, thoiDiem:ev[0], hoatDong:ev[1], bieuHien:ev[2]};
+    });
+    return {id:o.id, lop:o.lop, mon:o.mon, bai:o.bai, nguoiDay:o.nguoiDay, to:o.to, nguoiDu:o.nguoiDu, ngay:o.ngay,
+      tieuChi:tc, diemManh:o.diemManh || '', canCaiThien:o.canCaiThien || '', deXuat:o.deXuat || ''};
+  }
+
+  function sampleData(){
+    var D = DE_XUAT_MAU;
+    var phieu = [
+      makePhieu({id:'mau01', lop:'8A1', mon:'Khoa học tự nhiên', bai:'Phản ứng hóa học', nguoiDay:'GV_DEMO_03', to:TO_LIST[1], nguoiDu:'GV_DEMO_01 (Phó Hiệu trưởng)', ngay:'2026-12-15',
+        diemManh:'Thí nghiệm ảo được tổ chức bài bản; học sinh chủ động thao tác, thảo luận sôi nổi; kiểm tra nhanh cuối tiết giúp giáo viên điều chỉnh kịp thời.',
+        canCaiThien:'Bài tập tương tác chưa phân hóa cho học sinh cần hỗ trợ; thời gian chuyển giữa các hoạt động còn dài.',
+        deXuat:[D[0], D[1], D[5]].join('\n')}, [2,2,1,2,2,2,2,1], true),
+      makePhieu({id:'mau02', lop:'7A2', mon:'Toán', bai:'Biểu đồ đoạn thẳng', nguoiDay:'GV_DEMO_05', to:TO_LIST[0], nguoiDu:'GV_DEMO_02 (Tổ trưởng)', ngay:'2026-12-12',
+        diemManh:'Học sinh vẽ biểu đồ trên bảng tính, nhận xét số liệu tốt.', canCaiThien:'Chưa nhắc học sinh kiểm chứng gợi ý của công cụ AI.',
+        deXuat:[D[2], D[3]].join('\n')}, [2,1,2,1,1,2,null,2]),
+      makePhieu({id:'mau03', lop:'9A1', mon:'Tin học', bai:'Thuật toán tìm kiếm tuần tự', nguoiDay:'GV_DEMO_06', to:TO_LIST[0], nguoiDu:'GV_DEMO_02 (Tổ trưởng)', ngay:'2026-12-10',
+        diemManh:'Học sinh lập trình trực quan, tự kiểm thử thuật toán.', canCaiThien:'Hoạt động nhóm có thành viên chưa tham gia.',
+        deXuat:[D[4], D[5]].join('\n')}, [2,2,2,2,2,1,null,2]),
+      makePhieu({id:'mau04', lop:'6A3', mon:'Ngữ văn', bai:'Viết đoạn văn kể lại một trải nghiệm', nguoiDay:'GV_DEMO_08', to:TO_LIST[2], nguoiDu:'GV_DEMO_07 (Tổ trưởng)', ngay:'2026-12-08',
+        diemManh:'Học sinh nhận xét chéo bài viết trên bảng cộng tác trực tuyến.', canCaiThien:'Thời gian học sinh tự thao tác còn ít.',
+        deXuat:[D[0], D[2], D[3]].join('\n')}, [1,1,1,2,1,2,null,1]),
+      makePhieu({id:'mau05', lop:'8A2', mon:'Lịch sử và Địa lí', bai:'Khí hậu Việt Nam', nguoiDay:'GV_DEMO_09', to:TO_LIST[2], nguoiDu:'GV_DEMO_01 (Phó Hiệu trưởng)', ngay:'2026-12-04',
+        diemManh:'Bản đồ số trực quan, thu hút học sinh.', canCaiThien:'Học sinh chủ yếu quan sát, chưa trực tiếp thao tác; mất kết nối mạng 5 phút.',
+        deXuat:[D[0], D[1], D[2]].join('\n')}, [1,0,1,1,1,1,null,1]),
+      makePhieu({id:'mau06', lop:'7A1', mon:'Tiếng Anh', bai:'Bài 5: Thực phẩm và đồ uống', nguoiDay:'GV_DEMO_11', to:TO_LIST[3], nguoiDu:'GV_DEMO_10 (Tổ trưởng)', ngay:'2026-11-27',
+        diemManh:'Trò chơi luyện từ vựng có phản hồi tức thì, học sinh hứng thú.', canCaiThien:'Cần hướng dẫn rõ quy tắc an toàn khi dùng công cụ luyện phát âm có AI.',
+        deXuat:[D[2], D[3], D[1]].join('\n')}, [2,1,2,1,2,2,null,2]),
+      makePhieu({id:'mau07', lop:'9A2', mon:'Khoa học tự nhiên', bai:'Đoạn mạch nối tiếp', nguoiDay:'GV_DEMO_04', to:TO_LIST[1], nguoiDu:'GV_DEMO_12 (Tổ trưởng)', ngay:'2026-11-24',
+        diemManh:'Mô phỏng mạch điện giúp học sinh dự đoán và kiểm chứng tốt.', canCaiThien:'Chưa có công cụ đánh giá kết quả học tập trong tiết.',
+        deXuat:[D[3], D[0], D[1]].join('\n')}, [1,1,0,1,1,1,2,0]),
+      makePhieu({id:'mau08', lop:'6A1', mon:'Mĩ thuật', bai:'Thiết kế áp phích bảo vệ môi trường', nguoiDay:'GV_DEMO_13', to:TO_LIST[3], nguoiDu:'GV_DEMO_10 (Tổ trưởng)', ngay:'2026-11-20',
+        diemManh:'Học sinh thiết kế áp phích trên phần mềm đồ họa theo nhóm.', canCaiThien:'Học sinh dùng hình ảnh do AI tạo nhưng chưa ghi chú nguồn.',
+        deXuat:[D[2], D[4]].join('\n')}, [1,2,1,0,1,2,null,1])
+    ];
+    return {phienBan:1, phieu:phieu, loTrinh:sampleRoad()};
+  }
+
+  function sampleRoad(){
+    return [
+      {thoiGian:'2026–2027', ten:'Giai đoạn 1: Xây nền tảng',
+        mucTieu:'Hoàn thiện hạ tầng cơ bản, thống nhất dữ liệu và trang bị kĩ năng số cho toàn bộ đội ngũ.',
+        haTang:'Phủ sóng mạng không dây toàn trường; 100% phòng học có màn hình hoặc máy chiếu.',
+        duLieu:'Chuẩn hóa hồ sơ học sinh trên hệ thống quản lí; ban hành quy định bảo vệ dữ liệu học sinh.',
+        doiNgu:'100% giáo viên được bồi dưỡng kĩ năng số cơ bản và sử dụng AI an toàn.',
+        dayHoc:'Mỗi tổ xây dựng tối thiểu 10 bài giảng điện tử; áp dụng phiếu dự giờ điện tử.',
+        quanTri:'Số hóa sổ sách chuyên môn; họp và giao việc qua nền tảng trực tuyến.',
+        chiSo:'≥ 80% tiết dự giờ đạt mức Đạt trở lên\n100% hồ sơ học sinh được số hóa\n0 sự cố lộ lọt dữ liệu',
+        nguoi:'Hiệu trưởng; Phó Hiệu trưởng phụ trách chuyên môn; Tổ Toán – Tin học',
+        kinhPhi:'Khoảng 250 triệu đồng (ngân sách chi thường xuyên, xã hội hóa theo quy định)'},
+      {thoiGian:'2027–2028', ten:'Giai đoạn 2: Mở rộng ứng dụng',
+        mucTieu:'Ứng dụng công nghệ và AI thường xuyên trong dạy học, đánh giá và quản trị nhà trường.',
+        haTang:'Trang bị phòng học thông minh cho khối 9; 2 bộ thiết bị thí nghiệm ảo.',
+        duLieu:'Xây dựng bảng điều khiển theo dõi kết quả học tập theo lớp, theo môn.',
+        doiNgu:'Hình thành nhóm giáo viên nòng cốt về AI, mỗi tổ có ít nhất 2 người.',
+        dayHoc:'≥ 50% tiết dạy có học sinh trực tiếp thao tác; dùng bài tập tương tác thường xuyên.',
+        quanTri:'Báo cáo định kì tự động từ dữ liệu; kết nối thông tin với phụ huynh qua một kênh thống nhất.',
+        chiSo:'≥ 50% tiết dự giờ đạt mức Tốt\nGiảm 50% thời gian lập báo cáo\n≥ 90% phụ huynh nhận thông tin qua kênh chính thức',
+        nguoi:'Phó Hiệu trưởng; các tổ trưởng chuyên môn; nhân viên văn phòng',
+        kinhPhi:'Khoảng 400 triệu đồng (ngân sách chi thường xuyên, xã hội hóa theo quy định)'},
+      {thoiGian:'2028–2030', ten:'Giai đoạn 3: Trường học thông minh',
+        mucTieu:'Vận hành đồng bộ trường học thông minh, ra quyết định dựa trên dữ liệu, chia sẻ mô hình.',
+        haTang:'100% phòng học thông minh; hệ thống lưu trữ dữ liệu an toàn, có sao lưu định kì.',
+        duLieu:'Phân tích dữ liệu học tập để cá nhân hóa hỗ trợ học sinh; định kì kiểm tra an toàn dữ liệu.',
+        doiNgu:'100% giáo viên ứng dụng thành thạo công nghệ và AI; chia sẻ kinh nghiệm với trường bạn.',
+        dayHoc:'Kho học liệu số dùng chung toàn trường; giáo dục công dân số cho 100% học sinh.',
+        quanTri:'Quản trị nhà trường trên nền tảng số; đánh giá hiệu quả hằng năm bằng bộ chỉ số.',
+        chiSo:'≥ 70% tiết dự giờ đạt mức Tốt\n100% học sinh hoàn thành nội dung công dân số\nMức độ hài lòng của phụ huynh ≥ 90%',
+        nguoi:'Hội đồng trường; Hiệu trưởng; Ban chuyển đổi số nhà trường',
+        kinhPhi:'Khoảng 600 triệu đồng (ngân sách chi thường xuyên, xã hội hóa theo quy định)'}
+    ];
+  }
+
+  // ---------- Lưu trữ ----------
+  var state;
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(raw){ var d = JSON.parse(raw); if(valid(d)) return d; }
+    }catch(e){}
+    return sampleData();
+  }
+  function valid(d){ return d && Array.isArray(d.phieu) && Array.isArray(d.loTrinh) && d.loTrinh.length === 3; }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){ toast('Không lưu được vào bộ nhớ trình duyệt.'); } }
+  state = load();
+  save();
+
+  var toastTimer;
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  // ---------- Điều hướng ----------
+  var ROUTES = ['phieu-du-gio','tong-hop','lo-trinh'];
+  var nav = document.getElementById('mainNav');
+  var menuBtn = document.getElementById('menuToggle');
+  function route(){
+    var h = (location.hash || '').replace('#','');
+    if(ROUTES.indexOf(h) < 0) h = 'phieu-du-gio';
+    ROUTES.forEach(function(r){ document.getElementById('view-' + r).classList.toggle('active', r === h); });
+    Array.prototype.forEach.call(nav.querySelectorAll('a[data-route]'), function(a){ a.classList.toggle('active', a.getAttribute('data-route') === h); });
+    nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false');
+    if(h === 'tong-hop') renderSummary();
+    if(h === 'lo-trinh') renderRoad();
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', route);
+  menuBtn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // ---------- Phiếu dự giờ ----------
+  var currentId = null;
+  var INFO_FIELDS = [
+    {k:'lop', label:'Lớp', type:'text', ph:'Ví dụ: 8A1'},
+    {k:'mon', label:'Môn học', type:'text', ph:'Ví dụ: Khoa học tự nhiên'},
+    {k:'ngay', label:'Ngày dự', type:'date'},
+    {k:'bai', label:'Tên bài dạy', type:'text', ph:'Ví dụ: Phản ứng hóa học', wide:true},
+    {k:'to', label:'Tổ chuyên môn', type:'select'},
+    {k:'nguoiDay', label:'Người dạy (mã)', type:'text', ph:'GV_DEMO_..'},
+    {k:'nguoiDu', label:'Người dự', type:'text', ph:'GV_DEMO_..', wide:true}
+  ];
+
+  function buildForm(){
+    var g = document.getElementById('infoGrid');
+    g.innerHTML = INFO_FIELDS.map(function(f){
+      var input;
+      if(f.type === 'select'){
+        input = '<select id="f_' + f.k + '">' + TO_LIST.map(function(t){ return '<option>' + esc(t) + '</option>'; }).join('') + '</select>';
+      } else {
+        input = '<input id="f_' + f.k + '" type="' + f.type + '"' + (f.ph ? ' placeholder="' + esc(f.ph) + '"' : '') + '>';
+      }
+      return '<div class="field' + (f.wide ? ' wide' : '') + '"><label for="f_' + f.k + '">' + f.label + '</label>' + input + '</div>';
+    }).join('');
+
+    var html = '', lastGroup = '';
+    TIEU_CHI.forEach(function(t, i){
+      if(t.nhom !== lastGroup){
+        if(t.nhom === 'thcs') html += '<div class="group-title">Tiêu chí riêng cấp trung học cơ sở</div>';
+        lastGroup = t.nhom;
+      }
+      html += '<div class="crit" data-id="' + t.id + '">' +
+        '<div class="crit-head"><div class="crit-name">' + (i + 1) + '. ' + esc(t.ten) + '</div>' +
+        '<div class="levels" role="radiogroup" aria-label="Mức đánh giá: ' + esc(t.ten) + '">' +
+        MUC.map(function(m, j){ return '<label class="lv lv' + j + '"><input type="radio" name="m_' + t.id + '" value="' + j + '"><span>' + m + '</span></label>'; }).join('') +
+        '</div></div>' +
+        '<div class="crit-hint">' + esc(t.goiY) + '</div>' +
+        '<div class="evi">' +
+          '<div class="field"><label for="e1_' + t.id + '">Thời điểm</label><input id="e1_' + t.id + '" placeholder="Phút..."></div>' +
+          '<div class="field"><label for="e2_' + t.id + '">Hoạt động</label><input id="e2_' + t.id + '" placeholder="Hoạt động quan sát được"></div>' +
+          '<div class="field"><label for="e3_' + t.id + '">Biểu hiện của học sinh</label><input id="e3_' + t.id + '" placeholder="Học sinh làm gì, kết quả ra sao"></div>' +
+        '</div></div>';
+    });
+    document.getElementById('critList').innerHTML = html;
+    document.getElementById('critList').addEventListener('change', updateProgress);
+
+    document.getElementById('chipList').innerHTML = DE_XUAT_MAU.map(function(d, i){ return '<button type="button" class="chip" data-i="' + i + '">+ ' + esc(d) + '</button>'; }).join('');
+    document.getElementById('chipList').addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if(!b) return;
+      var txt = DE_XUAT_MAU[+b.getAttribute('data-i')];
+      var ta = document.getElementById('f_deXuat');
+      var lines = ta.value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+      if(lines.indexOf(txt) < 0){ lines.push(txt); ta.value = lines.join('\n'); toast('Đã thêm đề xuất.'); }
+      else toast('Đề xuất này đã có trong phiếu.');
+    });
+  }
+
+  function emptyPhieu(){
+    var tc = {};
+    TIEU_CHI.forEach(function(t){ tc[t.id] = {muc:null, thoiDiem:'', hoatDong:'', bieuHien:''}; });
+    return {id:null, lop:'', mon:'', bai:'', nguoiDay:'', to:TO_LIST[0], nguoiDu:'GV_DEMO_01', ngay:new Date().toISOString().slice(0,10), tieuChi:tc, diemManh:'', canCaiThien:'', deXuat:''};
+  }
+
+  function fillForm(p){
+    currentId = p.id;
+    INFO_FIELDS.forEach(function(f){ document.getElementById('f_' + f.k).value = p[f.k] || ''; });
+    if(!p.to) document.getElementById('f_to').value = TO_LIST[0];
+    TIEU_CHI.forEach(function(t){
+      var c = (p.tieuChi && p.tieuChi[t.id]) || {};
+      Array.prototype.forEach.call(document.getElementsByName('m_' + t.id), function(r){ r.checked = (c.muc !== null && c.muc !== undefined && String(c.muc) === r.value); });
+      document.getElementById('e1_' + t.id).value = c.thoiDiem || '';
+      document.getElementById('e2_' + t.id).value = c.hoatDong || '';
+      document.getElementById('e3_' + t.id).value = c.bieuHien || '';
+    });
+    document.getElementById('f_diemManh').value = p.diemManh || '';
+    document.getElementById('f_canCaiThien').value = p.canCaiThien || '';
+    document.getElementById('f_deXuat').value = p.deXuat || '';
+    var b = document.getElementById('formBanner');
+    if(p.id){
+      b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>' +
+        '<span>Đang xem phiếu: <strong>' + esc(p.lop) + ' – ' + esc(p.mon) + '</strong>, ngày ' + fmtDate(p.ngay) + '. Có thể chỉnh sửa và lưu lại.</span>';
+    } else {
+      b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Phiếu mới: điền thông tin tiết dạy, chọn mức cho từng tiêu chí và ghi minh chứng quan sát được.</span>';
+    }
+    updateProgress();
+    renderList();
+  }
+
+  function readForm(){
+    var p = {id:currentId};
+    INFO_FIELDS.forEach(function(f){ p[f.k] = document.getElementById('f_' + f.k).value.trim(); });
+    p.tieuChi = {};
+    TIEU_CHI.forEach(function(t){
+      var sel = document.querySelector('input[name="m_' + t.id + '"]:checked');
+      p.tieuChi[t.id] = {
+        muc: sel ? +sel.value : null,
+        thoiDiem: document.getElementById('e1_' + t.id).value.trim(),
+        hoatDong: document.getElementById('e2_' + t.id).value.trim(),
+        bieuHien: document.getElementById('e3_' + t.id).value.trim()
+      };
+    });
+    p.diemManh = document.getElementById('f_diemManh').value.trim();
+    p.canCaiThien = document.getElementById('f_canCaiThien').value.trim();
+    p.deXuat = document.getElementById('f_deXuat').value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean).join('\n');
+    return p;
+  }
+
+  function updateProgress(){
+    var n = TIEU_CHI.filter(function(t){ return document.querySelector('input[name="m_' + t.id + '"]:checked'); }).length;
+    document.getElementById('progressText').textContent = 'Đã đánh giá ' + n + '/' + TIEU_CHI.length + ' tiêu chí';
+    document.getElementById('progressBar').style.width = (n / TIEU_CHI.length * 100) + '%';
+  }
+
+  function avgScore(p){
+    var s = 0, n = 0;
+    TIEU_CHI.forEach(function(t){ var c = p.tieuChi && p.tieuChi[t.id]; if(c && c.muc !== null && c.muc !== undefined){ s += c.muc + 1; n++; } });
+    return n ? s / n : 0;
+  }
+  function scoreBadge(v){
+    if(!v) return '<span class="badge b-ok">Chưa đánh giá</span>';
+    var cls = v >= 2.5 ? 'b-good' : (v >= 1.75 ? 'b-ok' : 'b-low');
+    var txt = v >= 2.5 ? 'Tốt' : (v >= 1.75 ? 'Đạt' : 'Cần hỗ trợ');
+    return '<span class="badge ' + cls + '">' + txt + ' · ' + v.toFixed(1).replace('.', ',') + '</span>';
+  }
+  function sortedPhieu(){ return state.phieu.slice().sort(function(a, b){ return (b.ngay || '').localeCompare(a.ngay || ''); }); }
+
+  function renderList(){
+    var list = sortedPhieu();
+    var el = document.getElementById('phieuList');
+    if(!list.length){ el.innerHTML = '<p class="note">Chưa có phiếu nào. Hãy tạo phiếu mới.</p>'; }
+    else el.innerHTML = list.map(function(p){
+      return '<div class="item' + (p.id === currentId ? ' current' : '') + '">' +
+        '<div class="item-top"><span class="item-title">' + esc(p.lop) + ' – ' + esc(p.mon) + '</span>' + scoreBadge(avgScore(p)) + '</div>' +
+        '<div class="item-meta">' + fmtDate(p.ngay) + ' · ' + esc(p.nguoiDay) + '</div>' +
+        '<div class="item-meta">' + esc(p.to) + '</div>' +
+        '<div class="item-actions"><button type="button" data-open="' + esc(p.id) + '">Mở phiếu</button><button type="button" data-del="' + esc(p.id) + '" class="btn-danger">Xóa</button></div></div>';
+    }).join('');
+    var all = 0, good = 0;
+    state.phieu.forEach(function(p){ TIEU_CHI.forEach(function(t){ var c = p.tieuChi[t.id]; if(c && c.muc !== null && c.muc !== undefined){ all++; if(c.muc === 2) good++; } }); });
+    document.getElementById('sTotal').textContent = state.phieu.length;
+    document.getElementById('sGood').textContent = all ? Math.round(good / all * 100) + '%' : '0%';
+  }
+
+  document.getElementById('phieuList').addEventListener('click', function(e){
+    var o = e.target.closest('[data-open]'), d = e.target.closest('[data-del]');
+    if(o){ var p = state.phieu.filter(function(x){ return x.id === o.getAttribute('data-open'); })[0]; if(p){ fillForm(p); document.getElementById('phieuForm').scrollIntoView({behavior:'smooth'}); } }
+    if(d){
+      var id = d.getAttribute('data-del');
+      if(confirm('Xóa phiếu dự giờ này? Thao tác không thể hoàn tác.')){
+        state.phieu = state.phieu.filter(function(x){ return x.id !== id; });
+        save(); toast('Đã xóa phiếu.');
+        if(id === currentId) fillForm(emptyPhieu()); else renderList();
+      }
+    }
+  });
+
+  document.getElementById('btnSave').addEventListener('click', function(){
+    var p = readForm();
+    if(!p.lop || !p.mon || !p.nguoiDay){ toast('Vui lòng nhập đủ lớp, môn học và mã người dạy.'); return; }
+    if(p.id){
+      state.phieu = state.phieu.map(function(x){ return x.id === p.id ? p : x; });
+    } else {
+      p.id = uid(); state.phieu.push(p);
+    }
+    save(); fillForm(p); toast('Đã lưu phiếu dự giờ.');
+  });
+  document.getElementById('btnNew').addEventListener('click', function(){
+    fillForm(emptyPhieu()); document.getElementById('f_lop').focus(); toast('Đã tạo phiếu mới.');
+  });
+  document.getElementById('btnReset').addEventListener('click', function(){
+    var p = currentId ? state.phieu.filter(function(x){ return x.id === currentId; })[0] : null;
+    fillForm(p || emptyPhieu()); toast('Đã khôi phục nội dung phiếu.');
+  });
+
+  // ---------- Tổng hợp ----------
+  var filterTo = document.getElementById('filterTo');
+  filterTo.innerHTML = '<option value="">Tất cả các tổ</option>' + TO_LIST.map(function(t){ return '<option>' + esc(t) + '</option>'; }).join('');
+  filterTo.addEventListener('change', renderSummary);
+
+  function counts(list){
+    var res = {}; var total = [0,0,0];
+    TIEU_CHI.forEach(function(t){ res[t.id] = [0,0,0]; });
+    list.forEach(function(p){ TIEU_CHI.forEach(function(t){ var c = p.tieuChi && p.tieuChi[t.id]; if(c && c.muc !== null && c.muc !== undefined && res[t.id][c.muc] !== undefined){ res[t.id][c.muc]++; total[c.muc]++; } }); });
+    return {byCrit:res, total:total};
+  }
+  var COLORS = ['#dc2626','#f59e0b','#16a34a'];
+  function stackBar(arr){
+    var sum = arr[0] + arr[1] + arr[2];
+    if(!sum) return '<svg viewBox="0 0 100 10" preserveAspectRatio="none"><rect width="100" height="10" fill="#e5eaf3"/></svg>';
+    var x = 0, out = '';
+    arr.forEach(function(v, i){ var w = v / sum * 100; if(w > 0){ out += '<rect x="' + x.toFixed(2) + '" y="0" width="' + w.toFixed(2) + '" height="10" fill="' + COLORS[i] + '"/>'; x += w; } });
+    return '<svg viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label="Chưa đạt ' + arr[0] + ', Đạt ' + arr[1] + ', Tốt ' + arr[2] + '">' + out + '</svg>';
+  }
+  function pct(a, b){ return b ? Math.round(a / b * 100) : 0; }
+  function kpiIcon(color, bg, path){ return '<div class="kpi-icon" style="background:' + bg + ';color:' + color + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg></div>'; }
+
+  function renderSummary(){
+    var f = filterTo.value;
+    var list = state.phieu.filter(function(p){ return !f || p.to === f; });
+    var c = counts(list);
+    var tot = c.total[0] + c.total[1] + c.total[2];
+    var gv = {}; list.forEach(function(p){ if(p.nguoiDay) gv[p.nguoiDay] = 1; });
+    document.getElementById('kpis').innerHTML = [
+      {v:list.length, l:'phiếu dự giờ', i:kpiIcon('#1d4ed8','#e8efff','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>')},
+      {v:Object.keys(gv).length, l:'giáo viên được dự', i:kpiIcon('#7c3aed','#f1eafe','<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>')},
+      {v:pct(c.total[2], tot) + '%', l:'tiêu chí mức Tốt', i:kpiIcon('#15803d','#e3f6e8','<path d="M5 12l5 5 9-10"/>')},
+      {v:pct(c.total[1] + c.total[2], tot) + '%', l:'đạt mức Đạt trở lên', i:kpiIcon('#d97706','#fff3dc','<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>')}
+    ].map(function(k){ return '<div class="kpi">' + k.i + '<div><b>' + k.v + '</b><span>' + k.l + '</span></div></div>'; }).join('');
+
+    document.getElementById('critChart').innerHTML = TIEU_CHI.map(function(t){
+      var a = c.byCrit[t.id], s = a[0] + a[1] + a[2];
+      return '<div class="bar-row"><div class="bar-label"><span>' + esc(t.ten) + '</span><span>' + (s ? pct(a[2], s) + '% Tốt' : 'Chưa có dữ liệu') + '</span></div>' + stackBar(a) + '</div>';
+    }).join('');
+
+    // Biểu đồ vành khuyên
+    var R = 70, C = 2 * Math.PI * R, off = 0, segs = '';
+    c.total.forEach(function(v, i){
+      if(!tot || !v) return;
+      var len = v / tot * C;
+      segs += '<circle cx="90" cy="90" r="' + R + '" fill="none" stroke="' + COLORS[i] + '" stroke-width="26" stroke-dasharray="' + len.toFixed(2) + ' ' + (C - len).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '"/>';
+      off += len;
+    });
+    document.getElementById('donut').innerHTML =
+      '<div class="donut"><svg viewBox="0 0 180 180" role="img" aria-label="Phân bố mức độ"><circle cx="90" cy="90" r="' + R + '" fill="none" stroke="#e5eaf3" stroke-width="26"/>' + segs + '</svg>' +
+      '<div class="donut-center"><div><b>' + tot + '</b>lượt đánh giá</div></div></div>' +
+      '<div class="donut-legend">' + MUC.map(function(m, i){ return '<div><span class="legend"><span><i style="background:' + COLORS[i] + '"></i>' + m + ': <strong>' + c.total[i] + '</strong> (' + pct(c.total[i], tot) + '%)</span></span></div>'; }).join('') + '</div>';
+
+    // Đề xuất lặp lại
+    var freq = {};
+    list.forEach(function(p){
+      var seen = {};
+      String(p.deXuat || '').split('\n').forEach(function(s){
+        var k = s.trim().replace(/[.;]+$/, ''); if(!k) return;
+        var norm = k.toLowerCase(); if(seen[norm]) return; seen[norm] = 1;
+        if(!freq[norm]) freq[norm] = {text:k, n:0};
+        freq[norm].n++;
+      });
+    });
+    var top = Object.keys(freq).map(function(k){ return freq[k]; }).sort(function(a, b){ return b.n - a.n || a.text.localeCompare(b.text, 'vi'); }).slice(0, 5);
+    var max = top.length ? top[0].n : 1;
+    document.getElementById('rankList').innerHTML = top.length ? top.map(function(x, i){
+      return '<li><span class="no">' + (i + 1) + '</span><div>' + esc(x.text) + '<svg viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="100" height="8" rx="4" fill="#e5eaf3"/><rect width="' + (x.n / max * 100).toFixed(1) + '" height="8" rx="4" fill="#1d4ed8"/></svg></div><span class="cnt">' + x.n + ' lần</span></li>';
+    }).join('') : '<li class="note">Chưa có đề xuất.</li>';
+
+    // Theo tổ
+    document.getElementById('toTable').innerHTML = TO_LIST.filter(function(t){ return !f || t === f; }).map(function(t){
+      var pl = state.phieu.filter(function(p){ return p.to === t; });
+      var cc = counts(pl).total, s = cc[0] + cc[1] + cc[2];
+      var avg = s ? (cc[0] * 1 + cc[1] * 2 + cc[2] * 3) / s : 0;
+      var w = avg ? ((avg - 1) / 2 * 100) : 0;
+      var col = avg >= 2.5 ? '#16a34a' : (avg >= 1.75 ? '#f59e0b' : '#dc2626');
+      return '<tr><td><strong>' + esc(t) + '</strong></td><td>' + pl.length + '</td><td>' + pct(cc[2], s) + '%</td><td>' + pct(cc[0], s) + '%</td>' +
+        '<td><div style="display:flex;align-items:center;gap:10px"><svg class="score-svg" viewBox="0 0 100 10" preserveAspectRatio="none"><rect width="100" height="10" rx="5" fill="#e5eaf3"/><rect width="' + Math.max(w, 2).toFixed(1) + '" height="10" rx="5" fill="' + col + '"/></svg><strong>' + (avg ? avg.toFixed(2).replace('.', ',') : '–') + '</strong></div></td></tr>';
+    }).join('');
+  }
+
+  // ---------- Lộ trình ----------
+  var WORK = [['haTang','Hạ tầng'],['duLieu','Dữ liệu'],['doiNgu','Đội ngũ'],['dayHoc','Dạy học'],['quanTri','Quản trị']];
+  var editing = false;
+  var ICON = {
+    target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',
+    list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+    chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>'
+  };
+  function ce(i, k, val){ return '<div ' + (editing ? 'contenteditable="true" ' : '') + 'data-s="' + i + '" data-k="' + k + '">' + esc(val) + '</div>'; }
+  function renderRoad(){
+    document.getElementById('roadWrap').classList.toggle('editing', editing);
+    document.getElementById('btnEditText').textContent = editing ? 'Tắt chế độ chỉnh sửa' : 'Bật chế độ chỉnh sửa';
+    document.getElementById('timeline').innerHTML = state.loTrinh.map(function(s, i){
+      return '<article class="stage" data-no="' + (i + 1) + '">' +
+        '<span class="stage-time">' + esc(s.thoiGian) + '</span>' +
+        '<h3>' + ce(i, 'ten', s.ten) + '</h3>' +
+        '<div class="st-label">' + ICON.target + 'Mục tiêu</div>' + ce(i, 'mucTieu', s.mucTieu) +
+        '<div class="st-label">' + ICON.list + 'Việc chính</div>' +
+        '<dl class="work">' + WORK.map(function(w){ return '<dt>' + w[1] + '</dt><dd>' + ce(i, w[0], s[w[0]]) + '</dd>'; }).join('') + '</dl>' +
+        '<div class="st-label">' + ICON.chart + 'Chỉ số đo được</div>' + ce(i, 'chiSo', s.chiSo) +
+        '<div class="meta-row">' +
+          '<div><strong>Người chịu trách nhiệm:</strong>' + ce(i, 'nguoi', s.nguoi) + '</div>' +
+          '<div><strong>Kinh phí dự kiến:</strong>' + ce(i, 'kinhPhi', s.kinhPhi) + '</div>' +
+        '</div></article>';
+    }).join('');
+  }
+  var saveTimer;
+  document.getElementById('timeline').addEventListener('input', function(e){
+    var el = e.target.closest('[data-k]'); if(!el) return;
+    var i = +el.getAttribute('data-s'), k = el.getAttribute('data-k');
+    state.loTrinh[i][k] = el.innerText.replace(/\n{3,}/g, '\n\n').trim();
+    clearTimeout(saveTimer); saveTimer = setTimeout(save, 400);
+  });
+  document.getElementById('btnEdit').addEventListener('click', function(){
+    editing = !editing; if(!editing) save();
+    renderRoad(); toast(editing ? 'Đã bật chế độ chỉnh sửa.' : 'Đã lưu nội dung lộ trình.');
+  });
+  document.getElementById('btnResetRoad').addEventListener('click', function(){
+    if(confirm('Khôi phục nội dung lộ trình mẫu? Nội dung đã sửa sẽ bị thay thế.')){
+      state.loTrinh = sampleRoad(); save(); renderRoad(); toast('Đã khôi phục lộ trình mẫu.');
+    }
+  });
+
+  // ---------- Xuất / nhập ----------
+  document.getElementById('btnExport').addEventListener('click', function(){
+    var blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'du-lieu-du-gio-THCS-Minh-Hoa-' + new Date().toISOString().slice(0,10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+    toast('Đã xuất dữ liệu ra tệp JSON.');
+  });
+  var fileInput = document.getElementById('fileImport');
+  document.getElementById('btnImport').addEventListener('click', function(){ fileInput.value = ''; fileInput.click(); });
+  fileInput.addEventListener('change', function(){
+    var f = fileInput.files && fileInput.files[0]; if(!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try{
+        var d = JSON.parse(r.result);
+        if(!valid(d)) throw new Error('invalid');
+        state = d; save();
+        var first = sortedPhieu()[0];
+        fillForm(first || emptyPhieu()); renderSummary(); renderRoad();
+        toast('Đã nhập dữ liệu thành công (' + state.phieu.length + ' phiếu).');
+      }catch(e){ toast('Tệp không đúng định dạng dữ liệu của ứng dụng.'); }
+    };
+    r.readAsText(f, 'utf-8');
+  });
+
+  // ---------- Khởi động ----------
+  buildForm();
+  var first = sortedPhieu()[0];
+  fillForm(first || emptyPhieu());
+  renderRoad();
+  route();
+})();
+</script>
+</body>
+</html>

@@ -52,6 +52,28 @@ const rescues = [
     </div>
   </section>
 
+  <section class="iox-all" aria-labelledby="iox-h">
+    <h2 id="iox-h">Toàn cảnh dự án</h2>
+    <div class="iox3">
+      <div class="io in"><h3>Đầu vào</h3><ul>
+        <li>Máy tính có trình duyệt, tài khoản Google; không cần biết lập trình.</li>
+        <li>Thông tin giả lập của trường: tên, cấp học, khẩu hiệu, màu chủ đạo.</li>
+        <li>Nội dung mẫu ẩn danh: tin tức, thông báo, danh sách vai trò, dữ liệu CSV mẫu.</li>
+        <li>Kiến thức của từng buổi học: RACI, quy trình, bảo vệ dữ liệu, câu lệnh, chỉ số, dự giờ, đề án.</li>
+      </ul></div>
+      <div class="io goal"><h3>Mục tiêu</h3><ul>
+        <li>Biến ý tưởng quản trị thành công cụ số chạy được bằng câu lệnh tiếng Việt.</li>
+        <li>Làm việc với tác tử AI có kiểm soát: mô tả rõ, kiểm tra theo nghiệm thu, khôi phục khi lỗi.</li>
+        <li>Bảo đảm an toàn dữ liệu và văn phong chuẩn mực trong mọi sản phẩm.</li>
+      </ul></div>
+      <div class="io out"><h3>Đầu ra</h3><ul>
+        <li><strong>Một cổng thông tin số</strong> gồm website công khai và khu nội bộ 7 nhóm chức năng.</li>
+        <li><strong>Bảy sản phẩm P1–P7</strong> có minh chứng để nộp hồ sơ cuối khóa.</li>
+        <li><strong>Bộ câu lệnh</strong> dùng lại được cho Google AI Studio hoặc bất kỳ chatbot, tác tử AI nào.</li>
+      </ul></div>
+    </div>
+  </section>
+
   <ProjectSettings />
 
   <section aria-labelledby="road-h">
@@ -60,6 +82,7 @@ const rescues = [
       {STAGES.map((s) => (
         <li data-stage={s.id} data-total={String(s.acceptance.length)}>
           <a href={u(`/project/${s.id}`)}>
+            <img class="thumb" src={u(`/images/project/${s.id}-desk.jpg`)} alt={`Kết quả mẫu Chặng ${s.order}`} loading="lazy" width="1280" height="800" />
             <span class="num">{s.order}</span>
             <span class="meta">{s.session ? `Buổi ${s.order}` : 'Trước khóa học'}{s.portfolio ? ` · ${s.portfolio}` : ''} · {s.minutes} phút</span>
             <strong>{s.title}</strong>
@@ -124,6 +147,14 @@ const rescues = [
   .grow-ring a:hover { border-color:#2563eb; }
   .grow-ring b { flex:0 0 auto; font-size:.75rem; background:#eff6ff; color:#1d4ed8; border-radius:6px; padding:.1rem .4rem; }
 
+  .iox-all { margin:0 0 1.2rem; }
+  .iox3 { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:.9rem; }
+  .io { border:1px solid var(--line); border-radius:12px; padding:.85rem 1rem; background:#fff; border-top:4px solid var(--c); }
+  .io.in { --c:#64748b; } .io.goal { --c:#d97706; } .io.out { --c:#0d9488; }
+  .io h3 { margin:0 0 .4rem; font-size:1rem; color:var(--navy); }
+  .io ul { margin:0; padding-left:1.1rem; font-size:.9rem; }
+  .io li { margin-bottom:.3rem; }
+  .thumb { display:block; width:calc(100% + 2rem); max-width:none; margin:-1rem -1rem .6rem; aspect-ratio:16/10; object-fit:cover; object-position:top; border-bottom:1px solid var(--line); border-radius:12px 12px 0 0; background:#f1f5f9; }
   .stage-road { list-style:none; padding:0; margin:.6rem 0 1.4rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap:.8rem; }
   .stage-road a { position:relative; display:flex; flex-direction:column; gap:.25rem; height:100%; padding:1rem 1rem .9rem 1rem; border:1px solid var(--line); border-radius:12px; background:#fff; text-decoration:none; color:var(--ink); transition:border-color .15s, transform .15s; }
   .stage-road a:hover { border-color:#2563eb; transform:translateY(-2px); }
@@ -146,7 +177,7 @@ const rescues = [
   .btn.small { padding:.28rem .65rem; font-size:.8rem; }
   .note-trainer ul { margin:0; padding-left:1.1rem; columns:2 340px; column-gap:2rem; }
   .note-trainer li { margin-bottom:.45rem; break-inside:avoid; }
-  @media (max-width: 900px) { .pj-hero, .pj-two { grid-template-columns:1fr; } .pj-facts { grid-template-columns:1fr; } }
+  @media (max-width: 900px) { .pj-hero, .pj-two { grid-template-columns:1fr; } .pj-facts { grid-template-columns:1fr; } .iox3 { grid-template-columns:1fr; } }
 </style>
 
 <script>

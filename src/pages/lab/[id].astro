@@ -21,7 +21,7 @@ const datasets = (await getCollection('resources')).filter((r) => d.datasetIds.i
   <Badges sourceTag={d.sourceTag} extra={['Ngoại tuyến', 'Dữ liệu giả lập']} />
   <h1>Lab {d.id}: {d.title}</h1>
   <p class="lead">{d.purpose}</p>
-  <div class="grid lab-top">
+  <div class="grid lab-top no-print">
     <section class="card"><h2 style="font-size:1.1rem">Làm theo thứ tự</h2><ol>{d.instructions.map((x) => <li>{x}</li>)}</ol></section>
     <section class="card"><h2 style="font-size:1.1rem">Lab phải đúng các điều kiện</h2><ul>{d.checks.map((x) => <li>{x}</li>)}</ul></section>
     <section class="card lab-related"><h2 style="font-size:1.1rem">Liên quan</h2><ul>
@@ -31,8 +31,48 @@ const datasets = (await getCollection('resources')).filter((r) => d.datasetIds.i
       {datasets.map((r) => <li><a href={u(`/${r.data.localPath}`)} download>Tải {r.data.title}</a></li>)}
     </ul></section>
   </div>
-  <Comp />
+
+  <div class="card lab-export-bar no-print" role="region" aria-label="Xuất sản phẩm thực hành">
+    <div>
+      <strong>Xuất sản phẩm thực hành ({d.id})</strong>
+      <p class="hint" id="lab-export-status" style="margin:.15rem 0 0">Sau khi thao tác xong bên dưới, bấm để tải bản Word (.docx) hoặc xuất PDF nộp vào Hồ sơ sản phẩm.</p>
+    </div>
+    <div class="lab-export-btns">
+      <button type="button" class="btn" id="btn-export-docx" data-lab-id={d.id} data-lab-title={`${d.id}: ${d.title}`}>Xuất Word (.docx)</button>
+      <button type="button" class="btn secondary" id="btn-export-pdf">Xuất / In PDF (.pdf)</button>
+    </div>
+  </div>
+
+  <div id="lab-export-root">
+    <Comp />
+  </div>
 </BaseLayout>
+
+<script>
+  import { downloadDocx } from '../../lib/exportDocx';
+  const btnDocx = document.getElementById('btn-export-docx') as HTMLButtonElement | null;
+  const btnPdf = document.getElementById('btn-export-pdf') as HTMLButtonElement | null;
+  const root = document.getElementById('lab-export-root');
+  const status = document.getElementById('lab-export-status');
+
+  btnDocx?.addEventListener('click', () => {
+    if (!root) return;
+    const id = btnDocx.dataset.labId || 'Lab';
+    const title = btnDocx.dataset.labTitle || id;
+    const today = new Date().toLocaleDateString('vi-VN');
+    downloadDocx(
+      `san-pham-${id.toLowerCase()}.docx`,
+      `Sản phẩm thực hành ${title}`,
+      `Xuất từ Phòng thực hành CĐS & AI · Ngày ${today} · Dữ liệu mẫu ẩn danh`,
+      root
+    );
+    if (status) status.textContent = `Đã tải tệp Word: san-pham-${id.toLowerCase()}.docx`;
+  });
+
+  btnPdf?.addEventListener('click', () => {
+    window.print();
+  });
+</script>
 
 <style>
   .lab-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -40,4 +80,12 @@ const datasets = (await getCollection('resources')).filter((r) => d.datasetIds.i
   .lab-related { grid-column: 1 / -1; }
   .lab-related ul { columns: 3 18rem; column-gap: 2rem; margin: 0; }
   .lab-related li { break-inside: avoid; margin-bottom: .35rem; }
+  .lab-export-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.8rem; margin:1rem 0; border-left:4px solid var(--teal, #0d9488); background:var(--paper-soft, #f8fafc); }
+  .lab-export-btns { display:flex; flex-wrap:wrap; gap:.5rem; }
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    .no-print, header, nav, footer, .breadcrumb, button { display: none !important; }
+    body { background: #fff !important; color: #000 !important; }
+    .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+  }
 </style>

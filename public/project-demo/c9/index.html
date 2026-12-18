@@ -170,7 +170,10 @@
 
   /* Exam Matrix & Generated Codes */
   .grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
-  .matrix-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:12px 0}
+  .matrix-grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin:12px 0}
+  .exam-header-details{margin-top:12px; border:1px solid var(--line); border-radius:10px; background:#f8fafc; padding:8px 12px}
+  .exam-header-details summary{cursor:pointer; font-size:13px; font-weight:700; color:var(--primary); user-select:none}
+  .exam-header-details[open] summary{margin-bottom:10px}
   .matrix-box{background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:10px}
   .matrix-box label{display:block; font-size:13px; font-weight:700; margin-bottom:4px}
   .matrix-avail{font-size:12px; color:var(--muted); margin-top:4px}
@@ -201,6 +204,7 @@
   .a4-student-info{
     display:grid; grid-template-columns:1.4fr 0.8fr 0.8fr; gap:10px; border:1px solid #4b5563; padding:8px 12px; margin-bottom:14px; font-size:11.5pt;
   }
+  .a4-section-title{font-weight:700; text-transform:uppercase; margin:12px 0 8px; font-size:12.5pt; border-bottom:1px solid #d1d5db; padding-bottom:3px}
   .a4-q{margin-bottom:12px; break-inside:avoid}
   .a4-q-stem{margin-bottom:4px}
   .a4-q-opts{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px 16px; padding-left:14px; font-size:12pt}
@@ -394,6 +398,7 @@
             <option value="Đúng / Sai">Đúng / Sai</option>
             <option value="Trả lời ngắn">Trả lời ngắn</option>
             <option value="Tình huống sư phạm">Tình huống sư phạm</option>
+            <option value="Tự luận">Tự luận</option>
           </select>
         </div>
         <div class="field">
@@ -473,6 +478,32 @@
           </div>
         </div>
 
+        <details class="exam-header-details">
+          <summary>Tiêu đề &amp; Tiêu ngữ đề thi (có thể sửa)</summary>
+          <div class="modal-2col">
+            <div class="field">
+              <label for="mDept">Cơ quan chủ quản</label>
+              <input type="text" id="mDept" value="SỞ GIÁO DỤC VÀ ĐÀO TẠO">
+            </div>
+            <div class="field">
+              <label for="mSchool">Tên trường / Đơn vị</label>
+              <input type="text" id="mSchool" value="Trường THCS Minh Họa">
+            </div>
+            <div class="field">
+              <label for="mNation">Quốc hiệu</label>
+              <input type="text" id="mNation" value="CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM">
+            </div>
+            <div class="field">
+              <label for="mMotto">Tiêu ngữ</label>
+              <input type="text" id="mMotto" value="Độc lập - Tự do - Hạnh phúc">
+            </div>
+            <div class="field" style="grid-column:1 / -1">
+              <label for="mYear">Năm học</label>
+              <input type="text" id="mYear" value="NĂM HỌC 2026 – 2027">
+            </div>
+          </div>
+        </details>
+
         <div style="margin-top:12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap">
           <span style="font-size:12.5px; font-weight:600; color:var(--muted)">Mẫu nhanh:</span>
           <button type="button" class="btn btn-sm" data-matrix-preset="15p">Đề 15 phút (8 câu)</button>
@@ -500,6 +531,11 @@
             <label for="mVDC">Vận dụng cao</label>
             <input type="number" id="mVDC" min="0" max="50" value="1" style="width:100%; border:1px solid var(--line); border-radius:8px; padding:6px 8px">
             <div class="matrix-avail" id="availVDC">Khả dụng: 0</div>
+          </div>
+          <div class="matrix-box">
+            <label for="mEssay">Số câu Tự luận</label>
+            <input type="number" id="mEssay" min="0" max="5" value="1" style="width:100%; border:1px solid var(--line); border-radius:8px; padding:6px 8px">
+            <div class="matrix-avail" id="availEssay">Khả dụng: 0</div>
           </div>
         </div>
 
@@ -642,6 +678,7 @@
             <option value="Đúng / Sai">Đúng / Sai</option>
             <option value="Trả lời ngắn">Trả lời ngắn</option>
             <option value="Tình huống sư phạm">Tình huống sư phạm</option>
+            <option value="Tự luận">Tự luận</option>
           </select>
         </div>
       </div>
@@ -651,27 +688,27 @@
         <textarea id="qStem" rows="3" placeholder="Nhập nội dung câu hỏi..."></textarea>
       </div>
 
-      <div class="modal-2col" style="margin-bottom:10px">
-        <div class="field">
-          <label for="qOptA">Đáp án A <span class="req">*</span></label>
-          <input type="text" id="qOptA" placeholder="Lựa chọn A">
+      <div id="qOptionsWrap">
+        <div class="modal-2col" style="margin-bottom:10px">
+          <div class="field">
+            <label for="qOptA">Đáp án A <span class="req">*</span></label>
+            <input type="text" id="qOptA" placeholder="Lựa chọn A">
+          </div>
+          <div class="field">
+            <label for="qOptB">Đáp án B <span class="req">*</span></label>
+            <input type="text" id="qOptB" placeholder="Lựa chọn B">
+          </div>
+          <div class="field">
+            <label for="qOptC">Đáp án C <span class="req">*</span></label>
+            <input type="text" id="qOptC" placeholder="Lựa chọn C">
+          </div>
+          <div class="field">
+            <label for="qOptD">Đáp án D <span class="req">*</span></label>
+            <input type="text" id="qOptD" placeholder="Lựa chọn D">
+          </div>
         </div>
-        <div class="field">
-          <label for="qOptB">Đáp án B <span class="req">*</span></label>
-          <input type="text" id="qOptB" placeholder="Lựa chọn B">
-        </div>
-        <div class="field">
-          <label for="qOptC">Đáp án C <span class="req">*</span></label>
-          <input type="text" id="qOptC" placeholder="Lựa chọn C">
-        </div>
-        <div class="field">
-          <label for="qOptD">Đáp án D <span class="req">*</span></label>
-          <input type="text" id="qOptD" placeholder="Lựa chọn D">
-        </div>
-      </div>
 
-      <div class="modal-2col" style="margin-bottom:10px">
-        <div class="field">
+        <div class="field" style="margin-bottom:10px">
           <label for="qAnswer">Đáp án đúng <span class="req">*</span></label>
           <select id="qAnswer">
             <option value="0">A</option>
@@ -680,17 +717,18 @@
             <option value="3">D</option>
           </select>
         </div>
-        <div class="field">
-          <label for="qStatus">Trạng thái</label>
-          <select id="qStatus">
-            <option value="draft">Nháp (Chờ duyệt)</option>
-            <option value="approved">Đã duyệt</option>
-          </select>
-        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:10px">
+        <label for="qStatus">Trạng thái</label>
+        <select id="qStatus">
+          <option value="draft">Nháp (Chờ duyệt)</option>
+          <option value="approved">Đã duyệt</option>
+        </select>
       </div>
 
       <div class="field">
-        <label for="qExplain">Hướng dẫn giải / Giải thích đáp án</label>
+        <label for="qExplain" id="qExplainLabel">Hướng dẫn giải / Giải thích đáp án</label>
         <textarea id="qExplain" rows="2" placeholder="Ghi chú lời giải ngắn gọn..."></textarea>
       </div>
 
@@ -733,7 +771,7 @@
   var LV_META = {
     MN: {
       code:'MN', name:'Trường Mầm non Hoa Sen', short:'MN',
-      dept:'PHÒNG GIÁO DỤC VÀ ĐÀO TẠO',
+      dept:'SỞ GIÁO DỤC VÀ ĐÀO TẠO',
       sub:'Ngân hàng câu hỏi & Phiếu đánh giá phát triển trẻ',
       subjects:['Phát triển nhận thức','Phát triển ngôn ngữ','Phát triển thể chất','Phát triển thẩm mỹ & TCXH'],
       grades:['Mẫu giáo 3–4 tuổi','Mẫu giáo 4–5 tuổi','Mẫu giáo 5–6 tuổi'],
@@ -741,7 +779,7 @@
     },
     TH: {
       code:'TH', name:'Trường Tiểu học Minh Họa', short:'TH',
-      dept:'PHÒNG GIÁO DỤC VÀ ĐÀO TẠO',
+      dept:'SỞ GIÁO DỤC VÀ ĐÀO TẠO',
       sub:'Ngân hàng câu hỏi & Sinh đề kiểm tra định kỳ Tiểu học',
       subjects:['Toán','Tiếng Việt','Tự nhiên & Xã hội / Khoa học','Tiếng Anh','Tin học & Công nghệ'],
       grades:['Khối 1','Khối 2','Khối 3','Khối 4','Khối 5'],
@@ -749,7 +787,7 @@
     },
     THCS: {
       code:'THCS', name:'Trường THCS Minh Họa', short:'THCS',
-      dept:'PHÒNG GIÁO DỤC VÀ ĐÀO TẠO',
+      dept:'SỞ GIÁO DỤC VÀ ĐÀO TẠO',
       sub:'Hệ thống Ngân hàng câu hỏi & Sinh đề thi nhiều mã',
       subjects:['Toán','Ngữ văn','Khoa học tự nhiên','Lịch sử & Địa lí','Tiếng Anh','Tin học'],
       grades:['Khối 6','Khối 7','Khối 8','Khối 9'],
@@ -2053,6 +2091,96 @@
     return null;
   }
 
+  function generateEssayItems(lv, subject, grade){
+    var gTag = grade;
+    var templates = null;
+    if(lv === 'MN'){
+      if(subject === 'Phát triển nhận thức'){
+        templates = [
+          ['Nhận biết','Quan sát tranh chủ đề gia đình (' + gTag + '), hãy kể tên các thành viên và nêu công việc thường ngày của mỗi người.','Trẻ gọi đúng tên các thành viên (ông, bà, bố, mẹ, anh/chị/em) và mô tả được ít nhất 2 công việc phù hợp.'],
+          ['Thông hiểu','Cho 6 khối hình (tròn, vuông, tam giác) với hai màu đỏ – xanh. Em hãy phân loại theo hình dạng và giải thích cách xếp của mình.','Trẻ phân loại đúng 3 nhóm hình hoặc 2 nhóm màu và diễn đạt rõ lý do phân loại.'],
+          ['Vận dụng','Khi đi dạo sân trường, bé thấy lá rụng và rác nhỏ dưới gốc cây. Bé sẽ làm gì để giữ sân trường sạch đẹp?','Trẻ nêu được hành động nhặt rác bỏ đúng thùng, không ngắt lá bẻ cành và biết rủ bạn cùng làm.'],
+          ['Vận dụng cao','Hãy sắp xếp 4 thẻ tranh theo trình tự quá trình gieo hạt và nảy mầm thành cây xanh, sau đó kể lại bằng lời của bé.','Trẻ xếp đúng trình tự (gieo hạt – tưới nước – nảy mầm – cây lớn) và kể mạch lạc đủ ý.']
+        ];
+      } else if(subject === 'Phát triển ngôn ngữ'){
+        templates = [
+          ['Nhận biết','Hãy đọc lại một đoạn thơ ngắn về cô giáo hoặc mẹ mà bé yêu thích (' + gTag + ') và nêu tên nhân vật trong bài.','Trẻ đọc rõ ràng, diễn cảm đúng nhịp thơ và nói được tên nhân vật chính.'],
+          ['Thông hiểu','Nghe cô kể đoạn đầu câu chuyện "Thỏ con đi học", bé hãy đoán xem bạn Thỏ sẽ làm gì tiếp theo và vì sao?','Trẻ đưa ra dự đoán hợp lý, câu nói trọn vẹn chủ ngữ – vị ngữ, biết giải thích nguyên nhân.'],
+          ['Vận dụng','Khi mượn đồ chơi của bạn trong lớp, bé cần nói lời đề nghị và lời cảm ơn như thế nào cho lễ phép?','Trẻ thực hành nói câu đầy đủ, thái độ nhẹ nhàng, nhìn vào bạn khi giao tiếp.'],
+          ['Vận dụng cao','Dựa vào 3 bức tranh liên hoàn chủ đề ngày Tết, bé hãy tự sáng tác một câu chuyện ngắn 3–4 câu để kể cho cả lớp nghe.','Trẻ liên kết được 3 bức tranh thành câu chuyện có mở đầu – diễn biến – kết thúc tự nhiên.']
+        ];
+      } else if(subject === 'Phát triển thể chất'){
+        templates = [
+          ['Nhận biết','Hãy thực hiện và nêu lại các bước rửa tay đúng cách bằng xà phòng trước khi ăn (' + gTag + ').','Trẻ nêu và thực hiện đủ 6 bước rửa tay cơ bản, biết lau tay bằng khăn sạch.'],
+          ['Thông hiểu','Vì sao bé cần ăn đủ các nhóm thực phẩm (cơm, thịt/cá, rau xanh, hoa quả) trong bữa ăn hàng ngày?','Trẻ giải thích được ăn đủ chất giúp cơ thể khỏe mạnh, cao lớn và ít bị ốm.'],
+          ['Vận dụng','Khi đang chơi ngoài sân và thấy một bạn bị ngã trầy đầu gối, bé cần làm gì để giúp bạn an toàn?','Trẻ biết chạy báo ngay cho cô giáo, an ủi bạn và không tự ý bôi vật lạ lên vết thương.'],
+          ['Vận dụng cao','Hãy đề xuất một trò chơi vận động phối hợp nhóm (bật nhảy, chuyển bóng) và nêu 2 quy tắc an toàn khi chơi.','Trẻ mô tả được cách chơi rõ ràng và nêu được quy tắc không xô đẩy, chờ đến lượt.']
+        ];
+      } else {
+        templates = [
+          ['Nhận biết','Bé hãy hát và vận động minh họa một bài hát vui tươi về trường mầm non (' + gTag + ').','Trẻ hát đúng giai điệu, động tác minh họa nhịp nhàng, gương mặt vui tươi.'],
+          ['Thông hiểu','Khi bạn cùng nhóm làm đổ hộp màu ra bàn, bé sẽ ứng xử và giúp bạn như thế nào?','Trẻ biết động viên bạn và cùng bạn thu dọn bút màu gọn gàng vào hộp.'],
+          ['Vận dụng','Sử dụng giấy màu và vật liệu tái chế (lõi giấy, nắp chai), bé hãy thiết kế một món quà nhỏ tặng mẹ và giới thiệu ý nghĩa.','Trẻ hoàn thành sản phẩm gọn gàng, sạch đẹp và nói được lời chúc tặng mẹ.'],
+          ['Vận dụng cao','Nếu trong lớp có bạn mới còn rụt rè chưa dám tham gia trò chơi, bé và các bạn sẽ làm gì để bạn vui hơn?','Trẻ nêu được cách chủ động làm quen, rủ bạn chơi cùng và chia sẻ đồ chơi với bạn.']
+        ];
+      }
+    } else if(subject === 'Tiếng Việt' || subject === 'Ngữ văn'){
+      templates = [
+        ['Nhận biết','(' + gTag + ') Đọc đoạn văn ngắn về tình cảm gia đình/quê hương và xác định 02 biện pháp tu từ (hoặc từ láy/từ ghép) nổi bật, nêu tác dụng ngắn gọn.','Chỉ đúng 02 phương tiện ngôn ngữ (0,5 điểm); nêu được tác dụng gợi hình, gợi cảm phù hợp ngữ cảnh (0,5 điểm).'],
+        ['Thông hiểu','(' + gTag + ') Viết một đoạn văn (khoảng 6–8 câu đối với Tiểu học; 150–200 chữ đối với THCS/THPT) trình bày cảm nhận về một chi tiết giàu ý nghĩa trong văn bản đã học.','Đảm bảo đúng hình thức đoạn văn, diễn đạt mạch lạc (0,5 điểm); phân tích rõ nét đẹp nội dung và nghệ thuật của chi tiết (1,5 điểm).'],
+        ['Vận dụng','(' + gTag + ') Trình bày suy nghĩ của em về tinh thần trách nhiệm và sự sẻ chia của học sinh trong đời sống học đường hiện nay.','Nêu rõ vấn đề nghị luận (0,5 điểm); lập luận chặt chẽ, có dẫn chứng thực tế phù hợp (1,0 điểm); rút ra bài học nhận thức và hành động (0,5 điểm).'],
+        ['Vận dụng cao','(' + gTag + ') Từ một câu chuyện hoặc bài thơ em yêu thích, hãy viết bài văn ngắn (hoặc đoạn văn mở rộng) nêu thông điệp nhân văn mà tác phẩm gửi gắm cho thế hệ trẻ hôm nay.','Bố cục rõ ràng, sáng tạo, lập luận sâu sắc, liên hệ bản thân thuyết phục; không mắc lỗi chính tả, diễn đạt.']
+      ];
+    } else if(subject === 'Toán' || subject === 'Toán học'){
+      templates = [
+        ['Nhận biết','(' + gTag + ') Thực hiện phép tính và rút gọn biểu thức số học/đại số cơ bản theo đúng thứ tự thực hiện phép tính, trình bày từng bước rõ ràng.','Viết đúng các bước biến đổi trung gian (0,5 điểm); tính đúng kết quả cuối cùng (0,5 điểm).'],
+        ['Thông hiểu','(' + gTag + ') Giải bài toán có lời văn (hoặc phương trình/hệ phương trình) về chuyển động hoặc năng suất làm việc trong thực tế.','Chọn ẩn/đặt điều kiện hoặc lập lời giải đúng (0,5 điểm); thiết lập phép tính/phương trình chính xác (1,0 điểm); kết luận đầy đủ đơn vị (0,5 điểm).'],
+        ['Vận dụng','(' + gTag + ') Cho hình vẽ/bài toán hình học phẳng đặc trưng của chương trình ' + gTag + '. Chứng minh tính chất hình học và tính độ dài đoạn thẳng/diện tích liên quan.','Vẽ hình chính xác (0,25 điểm); chứng minh chặt chẽ theo từng bước logic (1,25 điểm); tính đúng giá trị cần tìm (0,5 điểm).'],
+        ['Vận dụng cao','(' + gTag + ') Một bài toán tối ưu chi phí hoặc tìm giá trị lớn nhất/nhỏ nhất gắn với tình huống thực tế (làm hàng rào, đóng hộp, gửi tiết kiệm). Trình bày lời giải chi tiết.','Mô hình hóa đúng bài toán thực tế (0,75 điểm); biến đổi, đánh giá bất đẳng thức/hàm số chính xác và chỉ ra dấu "=" xảy ra (1,25 điểm).']
+      ];
+    } else if(subject === 'Tiếng Anh'){
+      templates = [
+        ['Nhận biết','(' + gTag + ') Rewrite the following sentences using the given words without changing their original meanings (2 sentences).','Đúng cấu trúc ngữ pháp, chia động từ và chính tả chính xác ở cả 2 câu (0,5 điểm/câu).'],
+        ['Thông hiểu','(' + gTag + ') Read a short passage about school life / technology and answer 2 comprehension questions in complete sentences.','Trả lời đúng thông tin từ bài đọc, câu hoàn chỉnh ngữ pháp (1,0 điểm/câu).'],
+        ['Vận dụng','(' + gTag + ') Write a short paragraph (60–80 words for TH/THCS, 120–150 words for THPT) about how to protect the environment at your school.','Đủ ý (vấn đề, giải pháp cụ thể, lời kêu gọi), từ vựng phong phú, ít lỗi ngữ pháp.'],
+        ['Vận dụng cao','(' + gTag + ') Write an email/paragraph giving advice to a friend on balancing study and healthy hobbies in the digital age.','Bố cục rõ ràng, lập luận tự nhiên, sử dụng linh hoạt các cấu trúc câu khuyên bảo và liên từ.']
+      ];
+    } else if(subject === 'Lịch sử & Địa lí'){
+      templates = [
+        ['Nhận biết','(' + gTag + ') Trình bày tóm tắt nguyên nhân thắng lợi và ý nghĩa lịch sử của một sự kiện tiêu biểu trong chương trình ' + gTag + '.','Nêu đủ các nguyên nhân khách quan, chủ quan (1,0 điểm) và ý nghĩa lịch sử trọng tâm (1,0 điểm).'],
+        ['Thông hiểu','(' + gTag + ') Dựa vào kiến thức Địa lí đã học, hãy giải thích sự phân hóa khí hậu/địa hình và ảnh hưởng của nó đến sản xuất nông nghiệp ở nước ta.','Phân tích đúng đặc điểm tự nhiên (1,0 điểm); liên hệ rõ tác động thuận lợi và khó khăn đối với nông nghiệp (1,0 điểm).'],
+        ['Vận dụng','(' + gTag + ') Phân tích bài học kinh nghiệm từ lịch sử đấu tranh dựng nước và giữ nước đối với công cuộc xây dựng, bảo vệ Tổ quốc hiện nay.','Nêu được ít nhất 2 bài học cốt lõi và liên hệ thực tiễn sinh động, thuyết phục.'],
+        ['Vận dụng cao','(' + gTag + ') Đề xuất 03 giải pháp cụ thể nhằm phát triển kinh tế địa phương gắn với bảo vệ môi trường và ứng phó biến đổi khí hậu.','Giải pháp khả thi, gắn với đặc điểm vùng miền, lập luận logic và có tính thực tiễn cao.']
+      ];
+    } else if(subject === 'Khoa học tự nhiên' || subject === 'Tự nhiên & Xã hội / Khoa học' || subject === 'Vật lí' || subject === 'Hóa học'){
+      templates = [
+        ['Nhận biết','(' + gTag + ' – ' + subject + ') Nêu định nghĩa, viết công thức/phương trình đặc trưng và giải thích ý nghĩa các đại lượng liên quan.','Phát biểu đúng khái niệm (0,5 điểm); viết đúng công thức/phương trình và nêu đúng đơn vị các đại lượng (0,5 điểm).'],
+        ['Thông hiểu','(' + gTag + ' – ' + subject + ') Giải thích một hiện tượng tự nhiên hoặc ứng dụng đời sống dựa trên kiến thức ' + subject + ' đã học.','Xác định đúng bản chất khoa học của hiện tượng (1,0 điểm); diễn đạt mạch lạc, chính xác thuật ngữ (1,0 điểm).'],
+        ['Vận dụng','(' + gTag + ' – ' + subject + ') Giải bài tập định lượng tổng hợp (tính toán đại lượng vật lí/hóa học/khoa học) kèm theo các bước đổi đơn vị chuẩn.','Tóm tắt và đổi đơn vị đúng (0,5 điểm); áp dụng đúng công thức, tính toán chính xác kết quả (1,5 điểm).'],
+        ['Vận dụng cao','(' + gTag + ' – ' + subject + ') Thiết kế phương án thí nghiệm đơn giản kiểm chứng một quy luật khoa học bằng vật liệu dễ tìm và nêu các lưu ý an toàn.','Trình bày đủ mục đích, dụng cụ, các bước tiến hành, cách thu thập kết quả và quy tắc an toàn thí nghiệm.']
+      ];
+    } else {
+      // Tin học / Tin học & Công nghệ
+      templates = [
+        ['Nhận biết','(' + gTag + ' – ' + subject + ') Trình bày khái niệm và nêu ít nhất 02 ví dụ minh họa về ứng dụng công nghệ số an toàn trong học tập.','Nêu đúng khái niệm (0,5 điểm) và lấy được 02 ví dụ thực tế phù hợp (0,5 điểm).'],
+        ['Thông hiểu','(' + gTag + ' – ' + subject + ') Mô tả thuật toán (bằng liệt kê các bước hoặc sơ đồ khối) giải quyết một bài toán xử lý dữ liệu đơn giản.','Xác định đúng đầu vào – đầu ra (0,5 điểm); các bước xử lý logic, đúng trình tự, có điểm dừng (1,5 điểm).'],
+        ['Vận dụng','(' + gTag + ' – ' + subject + ') Phân tích một tình huống mất an toàn thông tin trên mạng và đề xuất quy trình xử lý, phòng tránh cho học sinh.','Nhận diện đúng nguy cơ (0,75 điểm); nêu được các bước xử lý và biện pháp phòng ngừa hiệu quả (1,25 điểm).'],
+        ['Vận dụng cao','(' + gTag + ' – ' + subject + ') Đề xuất ý tưởng thiết kế một sản phẩm số (bảng tính, trang trình chiếu hoặc chương trình nhỏ) hỗ trợ quản lý việc học tập của lớp.','Mô tả rõ mục tiêu, cấu trúc dữ liệu/chức năng chính, cách vận hành và giá trị ứng dụng thực tế.']
+      ];
+    }
+
+    return templates.map(function(t){
+      return {
+        diff: t[0],
+        type: 'Tự luận',
+        stem: t[1],
+        opts: ['Phần tự luận — trình bày bài làm chi tiết'],
+        ans: 0,
+        explain: t[2]
+      };
+    });
+  }
+
   function buildFullBank(lv){
     var list = clone(LV_DATA[lv]);
     var meta = LV_META[lv];
@@ -2073,7 +2201,7 @@
         diffs.forEach(function(diff){
           var existingCount = 0;
           for(var i = 0; i < list.length; i++){
-            if(list[i].subject === subject && list[i].grade === grade && list[i].diff === diff && list[i].status === 'approved'){
+            if(list[i].subject === subject && list[i].grade === grade && list[i].diff === diff && list[i].status === 'approved' && list[i].type !== 'Tự luận'){
               existingCount++;
             }
           }
@@ -2103,6 +2231,37 @@
             existingCount++;
           }
         });
+
+        var existingEssayCount = 0;
+        for(var j = 0; j < list.length; j++){
+          if(list[j].subject === subject && list[j].grade === grade && list[j].status === 'approved' && list[j].type === 'Tự luận'){
+            existingEssayCount++;
+          }
+        }
+        if(existingEssayCount < 4){
+          var essayItems = generateEssayItems(lv, subject, grade);
+          for(var eIdx = 0; eIdx < essayItems.length && existingEssayCount < 4; eIdx++){
+            var es = essayItems[eIdx];
+            if(seenByPair[pairKey][es.stem]) continue;
+            seenByPair[pairKey][es.stem] = true;
+            var eId = meta.short + 'TL' + String(seq).padStart(4, '0');
+            seq++;
+            list.push({
+              id: eId,
+              subject: subject,
+              grade: grade,
+              diff: es.diff,
+              type: 'Tự luận',
+              stem: es.stem,
+              opts: es.opts,
+              ans: 0,
+              explain: es.explain,
+              status: 'approved',
+              author: 'tt_demo'
+            });
+            existingEssayCount++;
+          }
+        }
       });
     });
     return list;
@@ -2156,8 +2315,8 @@
     return false;
   }
 
-  function storageKeyBank(lv){ return 'c9_bank_v3_' + lv; }
-  function storageKeyExam(lv){ return 'c9_exam_v3_' + lv; }
+  function storageKeyBank(lv){ return 'c9_bank_v4_' + lv; }
+  function storageKeyExam(lv){ return 'c9_exam_v4_' + lv; }
 
   function shuffleArray(arr){
     var a = arr.slice();
@@ -2168,7 +2327,7 @@
     return a;
   }
 
-  function buildExamCodeObject(codeStr, pickedQuestions){
+  function buildExamCodeObject(codeStr, pickedQuestions, pickedEssays){
     var shuffledQ = shuffleArray(pickedQuestions);
     var items = shuffledQ.map(function(qItem){
       var indexedOpts = qItem.opts.map(function(txt, idx){
@@ -2190,17 +2349,30 @@
         explain: qItem.explain
       };
     });
-    return { code: String(codeStr), questions: items };
+    var essays = (pickedEssays || []).map(function(eItem){
+      return {
+        id: eItem.id,
+        subject: eItem.subject,
+        grade: eItem.grade,
+        diff: eItem.diff,
+        stem: eItem.stem,
+        opts: ['Phần tự luận — trình bày bài làm chi tiết'],
+        ans: 0,
+        explain: eItem.explain
+      };
+    });
+    return { code: String(codeStr), questions: items, essays: essays };
   }
 
   function createDefaultExamSet(lv, sourceBank){
     var meta = LV_META[lv];
-    var approved = sourceBank.filter(function(item){ return item.status === 'approved'; });
+    var approvedObj = sourceBank.filter(function(item){ return item.status === 'approved' && item.type !== 'Tự luận'; });
+    var approvedEssay = sourceBank.filter(function(item){ return item.status === 'approved' && item.type === 'Tự luận'; });
     var byDiff = {
-      'Nhận biết': approved.filter(function(x){ return x.diff === 'Nhận biết'; }),
-      'Thông hiểu': approved.filter(function(x){ return x.diff === 'Thông hiểu'; }),
-      'Vận dụng': approved.filter(function(x){ return x.diff === 'Vận dụng'; }),
-      'Vận dụng cao': approved.filter(function(x){ return x.diff === 'Vận dụng cao'; })
+      'Nhận biết': approvedObj.filter(function(x){ return x.diff === 'Nhận biết'; }),
+      'Thông hiểu': approvedObj.filter(function(x){ return x.diff === 'Thông hiểu'; }),
+      'Vận dụng': approvedObj.filter(function(x){ return x.diff === 'Vận dụng'; }),
+      'Vận dụng cao': approvedObj.filter(function(x){ return x.diff === 'Vận dụng cao'; })
     };
     var picked = []
       .concat(byDiff['Nhận biết'].slice(0, 4))
@@ -2208,20 +2380,26 @@
       .concat(byDiff['Vận dụng'].slice(0, 2))
       .concat(byDiff['Vận dụng cao'].slice(0, 1));
     if(picked.length === 0){
-      picked = approved.slice(0, Math.min(10, approved.length));
+      picked = approvedObj.slice(0, Math.min(10, approvedObj.length));
     }
+    var pickedEssays = approvedEssay.slice(0, Math.min(1, approvedEssay.length));
     var codes = [];
     for(var i = 0; i < 4; i++){
-      codes.push(buildExamCodeObject(101 + i, picked));
+      codes.push(buildExamCodeObject(101 + i, picked, pickedEssays));
     }
     return {
       title: meta.defaultExamTitle,
       duration: 45,
       subject: 'Tất cả môn/lĩnh vực',
       grade: 'Tất cả khối',
+      dept: meta.dept,
+      school: meta.name,
+      nation: 'CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM',
+      motto: 'Độc lập - Tự do - Hạnh phúc',
+      year: 'NĂM HỌC 2026 – 2027',
       createdAt: '2026-12-18 08:30',
       createdBy: 'ht_demo',
-      counts: { nb: 4, th: 3, vd: 2, vdc: 1 },
+      counts: { nb: 4, th: 3, vd: 2, vdc: 1, essay: pickedEssays.length },
       codes: codes
     };
   }
@@ -2267,6 +2445,11 @@
 
     populateLevelSelects();
     $('mTitle').value = meta.defaultExamTitle;
+    if($('mDept')) $('mDept').value = meta.dept;
+    if($('mSchool')) $('mSchool').value = meta.name;
+    if($('mNation') && !$('mNation').value) $('mNation').value = 'CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM';
+    if($('mMotto') && !$('mMotto').value) $('mMotto').value = 'Độc lập - Tự do - Hạnh phúc';
+    if($('mYear') && !$('mYear').value) $('mYear').value = 'NĂM HỌC 2026 – 2027';
   }
 
   function populateLevelSelects(){
@@ -2383,10 +2566,15 @@
 
     var letters = ['A','B','C','D'];
     tbody.innerHTML = pageItems.map(function(item){
-      var optsHtml = item.opts.map(function(o, idx){
-        var cls = idx === item.ans ? ' class="q-opt-ok"' : '';
-        return '<div'+cls+'>'+letters[idx]+'. '+esc(o)+'</div>';
-      }).join('');
+      var optsHtml = '';
+      if(item.type === 'Tự luận'){
+        optsHtml = '<div class="q-opt-ok" style="grid-column:1/-1"><em>Hướng dẫn chấm:</em> ' + esc(item.explain || 'Trình bày bài làm chi tiết') + '</div>';
+      } else {
+        optsHtml = item.opts.map(function(o, idx){
+          var cls = idx === item.ans ? ' class="q-opt-ok"' : '';
+          return '<div'+cls+'>'+letters[idx]+'. '+esc(o)+'</div>';
+        }).join('');
+      }
       var statusBadge = item.status === 'approved'
         ? '<span class="badge badge-approved">Đã duyệt</span>'
         : '<span class="badge badge-draft">Nháp</span>';
@@ -2422,6 +2610,19 @@
     var grd = $('mGrade').value;
     return bank.filter(function(item){
       if(item.status !== 'approved') return false;
+      if(item.type === 'Tự luận') return false;
+      if(sub && item.subject !== sub) return false;
+      if(grd && item.grade !== grd) return false;
+      return true;
+    });
+  }
+
+  function getEssayPool(){
+    var sub = $('mSubject').value;
+    var grd = $('mGrade').value;
+    return bank.filter(function(item){
+      if(item.status !== 'approved') return false;
+      if(item.type !== 'Tự luận') return false;
       if(sub && item.subject !== sub) return false;
       if(grd && item.grade !== grd) return false;
       return true;
@@ -2430,15 +2631,18 @@
 
   function updateMatrixAvailability(){
     var pool = getMatrixPool();
+    var essayPool = getEssayPool();
     var cNB = pool.filter(function(x){ return x.diff === 'Nhận biết'; }).length;
     var cTH = pool.filter(function(x){ return x.diff === 'Thông hiểu'; }).length;
     var cVD = pool.filter(function(x){ return x.diff === 'Vận dụng'; }).length;
     var cVDC = pool.filter(function(x){ return x.diff === 'Vận dụng cao'; }).length;
+    var cEssay = essayPool.length;
 
     var rNB = parseInt($('mNB').value, 10) || 0;
     var rTH = parseInt($('mTH').value, 10) || 0;
     var rVD = parseInt($('mVD').value, 10) || 0;
     var rVDC = parseInt($('mVDC').value, 10) || 0;
+    var rEssay = parseInt($('mEssay').value, 10) || 0;
 
     $('availNB').textContent = 'Khả dụng: ' + cNB + ' câu';
     $('availNB').className = 'matrix-avail' + (rNB > cNB ? ' low' : '');
@@ -2448,10 +2652,13 @@
     $('availVD').className = 'matrix-avail' + (rVD > cVD ? ' low' : '');
     $('availVDC').textContent = 'Khả dụng: ' + cVDC + ' câu';
     $('availVDC').className = 'matrix-avail' + (rVDC > cVDC ? ' low' : '');
+    $('availEssay').textContent = 'Khả dụng: ' + cEssay + ' câu';
+    $('availEssay').className = 'matrix-avail' + (rEssay > cEssay ? ' low' : '');
 
     var total = rNB + rTH + rVD + rVDC;
-    $('matrixSummaryNote').innerHTML = 'Tổng số câu mỗi đề: <strong>' + total + ' câu</strong> (từ ' + pool.length + ' câu đã duyệt)';
-    return { cNB:cNB, cTH:cTH, cVD:cVD, cVDC:cVDC, rNB:rNB, rTH:rTH, rVD:rVD, rVDC:rVDC, pool:pool, total:total };
+    var totalAll = total + rEssay;
+    $('matrixSummaryNote').innerHTML = 'Tổng số câu mỗi đề: <strong>' + totalAll + ' câu</strong> (' + total + ' trắc nghiệm + ' + rEssay + ' tự luận)';
+    return { cNB:cNB, cTH:cTH, cVD:cVD, cVDC:cVDC, cEssay:cEssay, rNB:rNB, rTH:rTH, rVD:rVD, rVDC:rVDC, rEssay:rEssay, pool:pool, essayPool:essayPool, total:total, totalAll:totalAll };
   }
 
   function renderGeneratedExam(){
@@ -2492,17 +2699,33 @@
     }).join('');
 
     var curCode = examSet.codes[activeCodeIndex];
-    $('examCodePreviewList').innerHTML = curCode.questions.map(function(item, idx){
-      var optsHtml = item.opts.map(function(o, oi){
-        var cls = oi === item.ans ? ' class="q-opt-ok"' : '';
-        return '<div'+cls+'><strong>' + letters[oi] + '.</strong> ' + esc(o) + '</div>';
+    var objHtml = '';
+    if(curCode.questions && curCode.questions.length > 0){
+      objHtml += '<div style="font-weight:700; color:var(--primary); margin:4px 0 8px; font-size:14px">PHẦN I. TRẮC NGHIỆM (' + curCode.questions.length + ' câu)</div>';
+      objHtml += curCode.questions.map(function(item, idx){
+        var optsHtml = item.opts.map(function(o, oi){
+          var cls = oi === item.ans ? ' class="q-opt-ok"' : '';
+          return '<div'+cls+'><strong>' + letters[oi] + '.</strong> ' + esc(o) + '</div>';
+        }).join('');
+        return '<div class="exam-q-item">' +
+          '<div class="exam-q-head"><span><strong>Câu ' + (idx + 1) + '</strong> • Mã gốc: ' + esc(item.id) + ' • ' + esc(item.subject) + '</span><span class="badge ' + diffBadgeClass(item.diff) + '">' + esc(item.diff) + '</span></div>' +
+          '<div class="q-stem">' + esc(item.stem) + '</div>' +
+          '<div class="q-opts">' + optsHtml + '</div>' +
+        '</div>';
       }).join('');
-      return '<div class="exam-q-item">' +
-        '<div class="exam-q-head"><span><strong>Câu ' + (idx + 1) + '</strong> • Mã gốc: ' + esc(item.id) + ' • ' + esc(item.subject) + '</span><span class="badge ' + diffBadgeClass(item.diff) + '">' + esc(item.diff) + '</span></div>' +
-        '<div class="q-stem">' + esc(item.stem) + '</div>' +
-        '<div class="q-opts">' + optsHtml + '</div>' +
-      '</div>';
-    }).join('');
+    }
+    var essayHtml = '';
+    if(curCode.essays && curCode.essays.length > 0){
+      essayHtml += '<div style="font-weight:700; color:var(--primary); margin:14px 0 8px; font-size:14px">PHẦN II. TỰ LUẬN (' + curCode.essays.length + ' câu)</div>';
+      essayHtml += curCode.essays.map(function(item, idx){
+        return '<div class="exam-q-item">' +
+          '<div class="exam-q-head"><span><strong>Câu ' + (idx + 1) + '</strong> • Mã gốc: ' + esc(item.id) + ' • ' + esc(item.subject) + '</span><span class="badge ' + diffBadgeClass(item.diff) + '">' + esc(item.diff) + '</span></div>' +
+          '<div class="q-stem">' + esc(item.stem) + '</div>' +
+          '<div style="font-size:13px; color:#166534; margin-top:6px"><strong>Hướng dẫn chấm:</strong> ' + esc(item.explain || '') + '</div>' +
+        '</div>';
+      }).join('');
+    }
+    $('examCodePreviewList').innerHTML = objHtml + essayHtml;
   }
 
   // Render A4 Print Preview
@@ -2529,6 +2752,11 @@
       return;
     }
     var meta = LV_META[LV];
+    var hDept = examSet.dept || meta.dept;
+    var hSchool = examSet.school || meta.name;
+    var hNation = examSet.nation || 'CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM';
+    var hMotto = examSet.motto || 'Độc lập - Tự do - Hạnh phúc';
+    var hYear = examSet.year || 'NĂM HỌC 2026 – 2027';
     var mode = $('printSelectMode').value || 'code_0';
     var showAns = $('printShowAns').checked;
     var letters = ['A','B','C','D'];
@@ -2542,14 +2770,24 @@
           return '<td><strong>' + letters[c.questions[i].ans] + '</strong></td>';
         }).join('') + '</tr>';
       }
+      var firstEssays = examSet.codes[0].essays || [];
+      var essayKeyHtml = '';
+      if(firstEssays.length > 0){
+        essayKeyHtml = '<div class="a4-section-title" style="margin-top:18px">HƯỚNG DẪN CHẤM PHẦN II. TỰ LUẬN</div>' +
+          firstEssays.map(function(es, ei){
+            return '<div class="a4-q"><div><strong>Câu ' + (ei + 1) + ':</strong> ' + esc(es.stem) + '</div>' +
+              '<div style="margin-top:3px; padding-left:14px; font-size:12pt"><em>Gợi ý đáp án / Biểu điểm:</em> ' + esc(es.explain || '') + '</div></div>';
+          }).join('');
+      }
       container.innerHTML =
         '<div class="a4-sheet">' +
           '<div class="a4-header">' +
-            '<div class="a4-org"><div>' + esc(meta.dept) + '</div><div class="bold">' + esc(meta.name) + '</div><div>──────────</div></div>' +
-            '<div class="a4-exam-meta"><div class="bold">ĐÁP ÁN CHÍNH THỨC</div><div>' + esc(examSet.title) + '</div><div>Môn/Lĩnh vực: ' + esc(examSet.subject) + '</div></div>' +
+            '<div class="a4-org"><div>' + esc(hDept) + '</div><div class="bold">' + esc(hSchool) + '</div><div>──────────</div></div>' +
+            '<div class="a4-exam-meta"><div class="bold" style="font-size:10.5pt">' + esc(hNation) + '</div><div class="bold" style="text-transform:none">' + esc(hMotto) + '</div><div>──────────</div><div class="bold" style="margin-top:4px">ĐÁP ÁN CHÍNH THỨC</div><div>' + esc(examSet.title) + ' – ' + esc(hYear) + '</div><div>Môn/Lĩnh vực: ' + esc(examSet.subject) + '</div></div>' +
           '</div>' +
-          '<h3 style="text-align:center; margin-bottom:12px; font-size:14pt">BẢNG ĐÁP ÁN TỔNG HỢP CÁC MÃ ĐỀ</h3>' +
-          '<table class="a4-key-table"><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table>' +
+          '<h3 style="text-align:center; margin-bottom:10px; font-size:13.5pt">PHẦN I. BẢNG ĐÁP ÁN TRẮC NGHIỆM TỔNG HỢP</h3>' +
+          (numQ > 0 ? '<table class="a4-key-table"><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table>' : '<div style="font-style:italic; text-align:center">Đề thi không có câu hỏi trắc nghiệm.</div>') +
+          essayKeyHtml +
           '<div style="margin-top:24px; display:flex; justify-content:space-between; font-size:11.5pt">' +
             '<div><em>Ghi chú: Đáp án được sinh tự động đồng bộ theo từng mã đề.</em></div>' +
             '<div style="text-align:center"><strong>NGƯỜI DUYỆT ĐỀ</strong><br><br><br><em>(Ký, ghi rõ họ tên)</em></div>' +
@@ -2560,21 +2798,38 @@
 
     var idx = parseInt(mode.replace('code_',''), 10) || 0;
     var codeObj = examSet.codes[idx] || examSet.codes[0];
+    var essays = codeObj.essays || [];
 
-    var qHtml = codeObj.questions.map(function(item, qi){
-      var ansTag = showAns ? '<span class="a4-ans-badge">Đáp án: ' + letters[item.ans] + '</span>' : '';
-      var opts = item.opts.map(function(o, oi){
-        var mark = (showAns && oi === item.ans) ? ' style="font-weight:700; text-decoration:underline"' : '';
-        return '<div' + mark + '><strong>' + letters[oi] + '.</strong> ' + esc(o) + '</div>';
+    var qHtml = '';
+    if(codeObj.questions.length > 0){
+      qHtml += '<div class="a4-section-title">PHẦN I. TRẮC NGHIỆM (' + codeObj.questions.length + ' câu)</div>';
+      qHtml += codeObj.questions.map(function(item, qi){
+        var ansTag = showAns ? '<span class="a4-ans-badge">Đáp án: ' + letters[item.ans] + '</span>' : '';
+        var opts = item.opts.map(function(o, oi){
+          var mark = (showAns && oi === item.ans) ? ' style="font-weight:700; text-decoration:underline"' : '';
+          return '<div' + mark + '><strong>' + letters[oi] + '.</strong> ' + esc(o) + '</div>';
+        }).join('');
+        return '<div class="a4-q"><div class="a4-q-stem"><strong>Câu ' + (qi + 1) + ':</strong> ' + esc(item.stem) + ansTag + '</div><div class="a4-q-opts">' + opts + '</div></div>';
       }).join('');
-      return '<div class="a4-q"><div class="a4-q-stem"><strong>Câu ' + (qi + 1) + ':</strong> ' + esc(item.stem) + ansTag + '</div><div class="a4-q-opts">' + opts + '</div></div>';
-    }).join('');
+    }
+
+    if(essays.length > 0){
+      qHtml += '<div class="a4-section-title">PHẦN II. TỰ LUẬN (' + essays.length + ' câu)</div>';
+      qHtml += essays.map(function(item, ei){
+        var ansNote = showAns ? '<div style="margin-top:4px; padding:4px 8px; background:#f0fdf4; border-left:3px solid #16a34a; font-size:11.5pt"><strong>Hướng dẫn chấm:</strong> ' + esc(item.explain || '') + '</div>' : '';
+        return '<div class="a4-q"><div class="a4-q-stem"><strong>Câu ' + (ei + 1) + ':</strong> ' + esc(item.stem) + '</div>' + ansNote + '</div>';
+      }).join('');
+    }
+
+    var summaryParts = [];
+    if(codeObj.questions.length > 0) summaryParts.push(codeObj.questions.length + ' câu trắc nghiệm');
+    if(essays.length > 0) summaryParts.push(essays.length + ' câu tự luận');
 
     container.innerHTML =
       '<div class="a4-sheet">' +
         '<div class="a4-header">' +
-          '<div class="a4-org"><div>' + esc(meta.dept) + '</div><div class="bold">' + esc(meta.name) + '</div><div>──────────</div><div style="font-size:10.5pt; margin-top:4px"><em>Đề thi gồm ' + codeObj.questions.length + ' câu trắc nghiệm</em></div></div>' +
-          '<div class="a4-exam-meta"><div class="bold">' + esc(examSet.title) + '</div><div>Môn/Lĩnh vực: <strong>' + esc(examSet.subject) + '</strong> – ' + esc(examSet.grade) + '</div><div>Thời gian làm bài: ' + esc(examSet.duration) + ' phút (không kể thời gian phát đề)</div><div class="a4-code-box">MÃ ĐỀ: ' + esc(codeObj.code) + '</div></div>' +
+          '<div class="a4-org"><div>' + esc(hDept) + '</div><div class="bold">' + esc(hSchool) + '</div><div>──────────</div><div class="bold" style="margin-top:4px">' + esc(examSet.title) + '</div><div style="font-size:10.5pt">' + esc(hYear) + '</div><div style="font-size:10.5pt; margin-top:2px"><em>Đề gồm ' + summaryParts.join(' + ') + '</em></div></div>' +
+          '<div class="a4-exam-meta"><div class="bold" style="font-size:10.5pt">' + esc(hNation) + '</div><div class="bold" style="text-transform:none">' + esc(hMotto) + '</div><div>──────────</div><div style="margin-top:4px">Môn/Lĩnh vực: <strong>' + esc(examSet.subject) + '</strong> – ' + esc(examSet.grade) + '</div><div>Thời gian làm bài: ' + esc(examSet.duration) + ' phút (không kể thời gian phát đề)</div><div class="a4-code-box">MÃ ĐỀ: ' + esc(codeObj.code) + '</div></div>' +
         '</div>' +
         '<div class="a4-student-info">' +
           '<div>Họ và tên: ........................................</div>' +
@@ -2702,12 +2957,21 @@
     renderQuestionTable();
   });
 
+  function syncQuestionTypeUI(){
+    var isEssay = $('qType').value === 'Tự luận';
+    $('qOptionsWrap').hidden = isEssay;
+    $('qExplainLabel').textContent = isEssay ? 'Hướng dẫn chấm / Gợi ý đáp án' : 'Hướng dẫn giải / Giải thích đáp án';
+  }
+
+  $('qType').addEventListener('change', syncQuestionTypeUI);
+
   // Add / Edit Question
   $('btnAddQuestion').addEventListener('click', function(){
     if(!canAddQuestion()){ showToast('Bạn không có quyền thêm câu hỏi.', 'error'); return; }
     $('qModalTitle').textContent = 'Thêm câu hỏi mới';
     $('qFormError').hidden = true;
     $('qId').value = '';
+    $('qType').value = 'Trắc nghiệm 4 lựa chọn';
     $('qStem').value = '';
     $('qOptA').value = '';
     $('qOptB').value = '';
@@ -2717,6 +2981,7 @@
     $('qExplain').value = '';
     $('qStatus').value = canManageAll() ? 'approved' : 'draft';
     $('qStatus').disabled = !canManageAll();
+    syncQuestionTypeUI();
     openModal('questionModal');
   });
 
@@ -2754,6 +3019,7 @@
       $('qExplain').value = item.explain || '';
       $('qStatus').value = item.status;
       $('qStatus').disabled = !canManageAll();
+      syncQuestionTypeUI();
       openModal('questionModal');
     } else if(act === 'delete'){
       if(!canManageAll()) return;
@@ -2773,15 +3039,30 @@
   $('questionForm').addEventListener('submit', function(e){
     e.preventDefault();
     var err = $('qFormError');
+    var qTypeVal = $('qType').value;
+    var isEssay = qTypeVal === 'Tự luận';
     var stem = $('qStem').value.trim();
     var oA = $('qOptA').value.trim();
     var oB = $('qOptB').value.trim();
     var oC = $('qOptC').value.trim();
     var oD = $('qOptD').value.trim();
-    if(!stem || !oA || !oB || !oC || !oD){
-      err.textContent = 'Vui lòng điền đầy đủ nội dung câu hỏi và cả 4 lựa chọn A, B, C, D.';
-      err.hidden = false;
-      return;
+    var explainVal = $('qExplain').value.trim();
+
+    if(isEssay){
+      if(!stem){
+        err.textContent = 'Vui lòng nhập nội dung câu hỏi tự luận.';
+        err.hidden = false;
+        return;
+      }
+      if(!explainVal){
+        explainVal = 'Học sinh trình bày bài làm đầy đủ, logic, đúng trọng tâm yêu cầu.';
+      }
+    } else {
+      if(!stem || !oA || !oB || !oC || !oD){
+        err.textContent = 'Vui lòng điền đầy đủ nội dung câu hỏi và cả 4 lựa chọn A, B, C, D.';
+        err.hidden = false;
+        return;
+      }
     }
     err.hidden = true;
     var existingId = $('qId').value;
@@ -2790,11 +3071,11 @@
       subject: $('qSubject').value,
       grade: $('qGrade').value,
       diff: $('qDiff').value,
-      type: $('qType').value,
+      type: qTypeVal,
       stem: stem,
-      opts: [oA, oB, oC, oD],
-      ans: parseInt($('qAnswer').value, 10) || 0,
-      explain: $('qExplain').value.trim(),
+      opts: isEssay ? ['Phần tự luận — trình bày bài làm chi tiết'] : [oA, oB, oC, oD],
+      ans: isEssay ? 0 : (parseInt($('qAnswer').value, 10) || 0),
+      explain: explainVal,
       status: canManageAll() ? $('qStatus').value : 'draft',
       author: currentUser ? currentUser.username : 'gv_demo'
     };
@@ -2882,9 +3163,14 @@
   });
 
   // Matrix events
-  ['mSubject','mGrade','mNB','mTH','mVD','mVDC'].forEach(function(id){
+  ['mSubject','mGrade','mNB','mTH','mVD','mVDC','mEssay'].forEach(function(id){
     $(id).addEventListener('input', updateMatrixAvailability);
     $(id).addEventListener('change', updateMatrixAvailability);
+  });
+  $('mSubject').addEventListener('change', function(){
+    var s = $('mSubject').value;
+    $('mEssay').value = (s === 'Ngữ văn' || s === 'Tiếng Việt') ? 2 : 1;
+    updateMatrixAvailability();
   });
 
   var MATRIX_PRESETS = {
@@ -2925,8 +3211,8 @@
       errEl.hidden = false;
       return;
     }
-    if(info.total <= 0){
-      errEl.textContent = 'Tổng số câu hỏi trong ma trận phải lớn hơn 0.';
+    if(info.totalAll <= 0){
+      errEl.textContent = 'Tổng số câu hỏi trong ma trận (trắc nghiệm + tự luận) phải lớn hơn 0.';
       errEl.hidden = false;
       return;
     }
@@ -2940,6 +3226,7 @@
     if(info.rTH > info.cTH) shortages.push('Thông hiểu (cần ' + info.rTH + ', có ' + info.cTH + ')');
     if(info.rVD > info.cVD) shortages.push('Vận dụng (cần ' + info.rVD + ', có ' + info.cVD + ')');
     if(info.rVDC > info.cVDC) shortages.push('Vận dụng cao (cần ' + info.rVDC + ', có ' + info.cVDC + ')');
+    if(info.rEssay > info.cEssay) shortages.push('Tự luận (cần ' + info.rEssay + ', có ' + info.cEssay + ')');
 
     if(shortages.length > 0){
       errEl.textContent = 'Ngân hàng câu hỏi đã duyệt không đủ theo ma trận: ' + shortages.join('; ') + '.';
@@ -2954,12 +3241,14 @@
     var poolVD = shuffleArray(info.pool.filter(function(x){ return x.diff === 'Vận dụng'; })).slice(0, info.rVD);
     var poolVDC = shuffleArray(info.pool.filter(function(x){ return x.diff === 'Vận dụng cao'; })).slice(0, info.rVDC);
     var selectedBase = poolNB.concat(poolTH, poolVD, poolVDC);
+    var selectedEssays = shuffleArray(info.essayPool).slice(0, info.rEssay);
 
     var codes = [];
     for(var i = 0; i < numCodes; i++){
-      codes.push(buildExamCodeObject(startCode + i, selectedBase));
+      codes.push(buildExamCodeObject(startCode + i, selectedBase, selectedEssays));
     }
 
+    var meta = LV_META[LV];
     var now = new Date();
     var ts = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0') + ' ' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
     examSet = {
@@ -2967,9 +3256,14 @@
       duration: duration,
       subject: $('mSubject').value || 'Tất cả môn/lĩnh vực',
       grade: $('mGrade').value || 'Tất cả khối',
+      dept: ($('mDept') && $('mDept').value.trim()) || meta.dept,
+      school: ($('mSchool') && $('mSchool').value.trim()) || meta.name,
+      nation: ($('mNation') && $('mNation').value.trim()) || 'CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM',
+      motto: ($('mMotto') && $('mMotto').value.trim()) || 'Độc lập - Tự do - Hạnh phúc',
+      year: ($('mYear') && $('mYear').value.trim()) || 'NĂM HỌC 2026 – 2027',
       createdAt: ts,
       createdBy: currentUser.username,
-      counts: { nb: info.rNB, th: info.rTH, vd: info.rVD, vdc: info.rVDC },
+      counts: { nb: info.rNB, th: info.rTH, vd: info.rVD, vdc: info.rVDC, essay: info.rEssay },
       codes: codes
     };
     activeCodeIndex = 0;

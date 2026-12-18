@@ -29,6 +29,8 @@ export function bindSettings(onChange: () => void) {
   const globals = Array.from(document.querySelectorAll<HTMLInputElement>('[data-proj-global]'));
   if (level && state.level) level.value = state.level;
   globals.forEach((g) => { const v = state.globals?.[g.dataset.projGlobal || '']; if (v) g.value = v; });
+  const notifySync = (lv: string) => window.dispatchEvent(new CustomEvent('proj-level-sync', { detail: lv }));
+  notifySync(level?.value || 'THCS');
   const persist = (fromLevelChange = false) => {
     const lv = (level?.value || 'THCS') as LevelKey;
     if (fromLevelChange && LEVEL_DEFAULTS[lv]) {
@@ -42,6 +44,7 @@ export function bindSettings(onChange: () => void) {
     s.level = lv;
     s.globals = Object.fromEntries(globals.map((g) => [g.dataset.projGlobal || '', g.value]));
     saveState(s);
+    notifySync(lv);
     onChange();
   };
   level?.addEventListener('change', () => persist(true));

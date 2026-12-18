@@ -229,6 +229,7 @@ const { compact = false } = Astro.props;
 </style>
 
 <script>
+  import { loadState } from '../lib/projectClient';
   const visBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-vis-lv]'));
   const visPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-vis-panel]'));
   const projSelect = document.querySelector<HTMLSelectElement>('[data-proj-level]');
@@ -244,8 +245,7 @@ const { compact = false } = Astro.props;
       projSelect.dispatchEvent(new Event('change', { bubbles: true }));
     }
   }));
-  if (projSelect) {
-    showVis(projSelect.value || 'THCS');
-    projSelect.addEventListener('change', () => showVis(projSelect.value || 'THCS'));
-  }
+  showVis(loadState().level || projSelect?.value || 'THCS');
+  window.addEventListener('proj-level-sync', (e) => showVis((e as CustomEvent<string>).detail || 'THCS'));
+  projSelect?.addEventListener('change', () => showVis(projSelect.value || 'THCS'));
 </script>

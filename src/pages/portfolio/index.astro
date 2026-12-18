@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { u } from '../../lib/url';
+import { PORTFOLIO_TRACKS, LEVEL_ORDER } from '../../lib/portfolioTracks';
 const sessions = (await getCollection('sessions')).sort((a, b) => a.data.order - b.data.order);
 const P = [
   { id: 'P1', title: 'Tự đánh giá chuyển đổi số + kênh kết nối phụ huynh', tools: [{ label: 'L01 DTI Assessment', href: '/lab/L01' }, { label: 'L15 Digital Competency', href: '/lab/L15' }], checks: ['Tự đánh giá có minh chứng cho từng tiêu chí (mầm non ghi "bộ nội bộ")', 'Kênh kết nối phân loại công khai / nội bộ / riêng tư', 'Có người chịu trách nhiệm cho mỗi kênh', 'Không có thông tin cá nhân trên kênh công khai'] },
@@ -17,6 +18,77 @@ const P = [
   <h1>Hồ sơ sản phẩm đầu ra (P1–P7)</h1>
   <p class="lead">Bảy sản phẩm P1–P7, checklist riêng từng sản phẩm, nơi lưu liên kết minh chứng và phép tính điểm minh bạch. Người có thẩm quyền chấm; Hub chỉ tính toán và lưu trên trình duyệt của bạn.</p>
   <p class="note" role="note">Không dán đường liên kết tới tài liệu chứa thông tin cá nhân của học sinh. Liên kết nên ở chế độ chỉ xem trong tài khoản công vụ.</p>
+
+  <section class="card track-box" aria-labelledby="track-h">
+    <div class="track-top">
+      <div>
+        <h2 id="track-h" style="margin:0 0 .25rem">Phiếu theo dõi nộp sản phẩm theo cấp học</h2>
+        <p class="hint" style="margin:0">Chọn cấp học của bạn để xem yêu cầu chi tiết từng buổi, định dạng tệp nộp chuẩn và các sản phẩm tương đương được chấp nhận.</p>
+      </div>
+      <button type="button" class="btn secondary no-print" id="print-track">In phiếu theo dõi</button>
+    </div>
+
+    <div class="lv-tabs no-print" role="tablist" aria-label="Chọn cấp học">
+      {LEVEL_ORDER.map((lv) => (
+        <button type="button" role="tab" aria-selected={lv === 'THCS' ? 'true' : 'false'} data-track-tab={lv}>
+          {PORTFOLIO_TRACKS[lv].label}
+        </button>
+      ))}
+    </div>
+
+    {LEVEL_ORDER.map((lv) => {
+      const tr = PORTFOLIO_TRACKS[lv];
+      return (
+        <div class="track-panel" data-track-panel={lv} hidden={lv !== 'THCS'}>
+          <div class="track-meta">
+            <h3 style="margin:0 0 .35rem; color:var(--navy)">{tr.title}</h3>
+            <p style="margin:0 0 .3rem; font-size:.9rem"><strong>Căn cứ pháp lý:</strong> {tr.legalBasis}</p>
+            <p style="margin:0; font-size:.9rem"><strong>Trọng tâm cấp học:</strong> {tr.focus}</p>
+          </div>
+          <div class="table-wrap">
+            <table class="track-table">
+              <thead>
+                <tr>
+                  <th scope="col" style="width:11%">Buổi</th>
+                  <th scope="col" style="width:15%">Sản phẩm</th>
+                  <th scope="col" style="width:28%">Yêu cầu theo cấp học</th>
+                  <th scope="col" style="width:20%">Định dạng nộp chuẩn</th>
+                  <th scope="col" style="width:18%">Sản phẩm tương đương</th>
+                  <th scope="col" style="width:8%">Tự kiểm</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tr.rows.map((r) => (
+                  <tr>
+                    <td data-label="Buổi">
+                      <strong>{r.sessionLabel}</strong><br />
+                      <a class="hint no-print" href={u(`/project/${r.projectStage}`)}>Dự án web →</a>
+                    </td>
+                    <td data-label="Sản phẩm">
+                      <span class="badge ok">{r.productCode}</span><br />
+                      <strong style="font-size:.9rem">{r.productName}</strong>
+                    </td>
+                    <td data-label="Yêu cầu theo cấp học" style="font-size:.88rem">{r.requirement}</td>
+                    <td data-label="Định dạng nộp chuẩn" style="font-size:.86rem">{r.standardFormat}</td>
+                    <td data-label="Sản phẩm tương đương" style="font-size:.86rem; color:var(--muted, #475569)">{r.equivalentFormats}</td>
+                    <td data-label="Tự kiểm" style="text-align:center">
+                      <label class="chk-cell">
+                        <input type="checkbox" data-track-check={`${lv}-${r.id}`} aria-label={`Đã nộp ${r.productCode} (${tr.label})`} />
+                        <span>Đã nộp</span>
+                      </label>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hint" style="margin:.6rem 0 0"><strong>Quy tắc quy đổi linh hoạt:</strong> Học viên theo lộ trình văn phòng nộp các tệp <code>.docx/.xlsx/.pdf</code> và liên kết biểu mẫu; học viên theo lộ trình Dự án web (tác tử AI) nộp mã nguồn <code>.zip</code> hoặc tệp <code>.html</code> độc lập kèm ảnh chụp nghiệm thu và bản <code>.docx/.pdf</code> của Đề án SP7.</p>
+        </div>
+      );
+    })}
+  </section>
+
+  <h2>Danh sách kiểm tra &amp; Nơi lưu liên kết minh chứng (P1–P7)</h2>
 
   {P.map((p) => {
     const ss = sessions.filter((s) => s.data.portfolioId === p.id);
@@ -58,9 +130,57 @@ const P = [
   <p data-data-status aria-live="polite" class="hint"></p>
 </BaseLayout>
 
+<style>
+  .track-box { margin:1rem 0 1.6rem; border-top:4px solid var(--teal, #0d9488); }
+  .track-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:.8rem; margin-bottom:.8rem; }
+  .lv-tabs { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:.9rem; }
+  .lv-tabs button { font:inherit; font-weight:700; padding:.45rem 1rem; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--navy); cursor:pointer; }
+  .lv-tabs button[aria-selected="true"] { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .track-meta { border:1px dashed var(--line); border-radius:10px; padding:.75rem .9rem; background:var(--paper-soft, #f8fafc); margin-bottom:.85rem; }
+  .track-table td, .track-table th { vertical-align:top; }
+  .chk-cell { display:inline-flex; flex-direction:column; align-items:center; gap:.2rem; font-size:.78rem; cursor:pointer; }
+  .chk-cell input { width:1.1rem; height:1.1rem; }
+  @media (max-width: 820px) {
+    .track-table thead { display:none; }
+    .track-table, .track-table tbody, .track-table tr, .track-table td { display:block; width:100%; }
+    .track-table tr { border:1px solid var(--line); border-radius:10px; padding:.65rem .75rem; margin-bottom:.75rem; background:#fff; }
+    .track-table td { border:0; padding:.3rem 0; text-align:left !important; }
+    .track-table td::before { content:attr(data-label) ': '; font-weight:700; color:var(--navy); display:block; font-size:.8rem; margin-bottom:.1rem; }
+    .chk-cell { flex-direction:row; gap:.45rem; }
+  }
+</style>
+
 <script>
   import { load, update, exportJson, parseStore, save, clearAll } from '../../lib/storage';
   import { finalScore } from '../../lib/rubric';
+
+  // Phiếu theo dõi theo cấp học
+  const LV_STORE = 'portfolio-track-v1';
+  let trackState: { level?: string; done?: Record<string, boolean> } = {};
+  try { trackState = JSON.parse(localStorage.getItem(LV_STORE) || '{}'); } catch { trackState = {}; }
+  const saveTrack = () => { try { localStorage.setItem(LV_STORE, JSON.stringify(trackState)); } catch {} };
+
+  const lvTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-track-tab]'));
+  const lvPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-track-panel]'));
+  const setLevel = (lv: string) => {
+    lvTabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.trackTab === lv)));
+    lvPanels.forEach((p) => { p.hidden = p.dataset.trackPanel !== lv; });
+    trackState.level = lv;
+    saveTrack();
+  };
+  if (trackState.level && lvPanels.some((p) => p.dataset.trackPanel === trackState.level)) {
+    setLevel(trackState.level);
+  }
+  lvTabs.forEach((b) => b.addEventListener('click', () => setLevel(b.dataset.trackTab || 'THCS')));
+  document.querySelectorAll<HTMLInputElement>('[data-track-check]').forEach((cb) => {
+    const key = cb.dataset.trackCheck || '';
+    cb.checked = !!trackState.done?.[key];
+    cb.addEventListener('change', () => {
+      trackState.done = { ...(trackState.done || {}), [key]: cb.checked };
+      saveTrack();
+    });
+  });
+  document.getElementById('print-track')?.addEventListener('click', () => window.print());
   // Minh chứng từng sản phẩm
   document.querySelectorAll<HTMLElement>('[data-product]').forEach((card) => {
     const id = card.dataset.product!;

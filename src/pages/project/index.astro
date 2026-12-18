@@ -35,7 +35,7 @@ const rescues = [
       <div class="pj-facts">
         <div><strong>{STAGES.length}</strong><span>chặng (1 chặng chuẩn bị và 8 chặng theo 8 buổi)</span></div>
         <div><strong>≈ {Math.round(totalMin / 60)} giờ</strong><span>thực hành có hướng dẫn</span></div>
-        <div><strong>Miễn phí</strong><span>Google AI Studio, chế độ Build, chạy trên trình duyệt</span></div>
+        <div><strong>Linh hoạt</strong><span>Google AI Studio (trên web) hoặc Antigravity, Claude, ChatGPT trên máy tính</span></div>
       </div>
       <div class="pj-cta">
         <a class="btn" href={u('/project/c0')}>Bắt đầu từ Chặng 0</a>
@@ -96,8 +96,40 @@ const rescues = [
   </section>
 
   <section class="card" aria-labelledby="ui-h">
-    <h2 id="ui-h" style="margin-top:0">Làm quen với màn hình làm việc</h2>
-    <StudioDiagram />
+    <h2 id="ui-h" style="margin-top:0">Chọn công cụ và làm quen màn hình làm việc</h2>
+    <div class="tool-tabs" role="tablist" aria-label="Chọn công cụ thực hiện dự án">
+      <button type="button" role="tab" aria-selected="true" data-tool-tab="studio">Google AI Studio (trên trình duyệt) <small>Không cần cài đặt</small></button>
+      <button type="button" role="tab" aria-selected="false" data-tool-tab="desktop">Tác tử trên máy tính <small>Antigravity · Claude · ChatGPT for Desktop</small></button>
+    </div>
+    <div data-tool-panel="studio">
+      <StudioDiagram />
+    </div>
+    <div data-tool-panel="desktop" hidden>
+      <div class="desk-guide">
+        <div class="dg-grid">
+          <div class="dg-card">
+            <h3>1. Tạo thư mục dự án</h3>
+            <p>Tạo một thư mục mới trên máy tính (ví dụ <code>cong-thong-tin-truong</code>) để lưu toàn bộ tệp của 9 chặng. Không đặt chung với thư mục chứa dữ liệu học sinh thật.</p>
+          </div>
+          <div class="dg-card">
+            <h3>2. Mở bằng tác tử AI trên máy tính</h3>
+            <ul>
+              <li><strong>Antigravity:</strong> mở thư mục vừa tạo làm không gian làm việc (Workspace), dán câu lệnh ở tab <em>Tác tử máy tính</em> trong từng chặng.</li>
+              <li><strong>Claude (Claude Desktop / Code):</strong> chọn đúng thư mục dự án, chỉ cấp quyền đọc/ghi trong thư mục này.</li>
+              <li><strong>ChatGPT for Desktop:</strong> kết nối với thư mục làm việc hoặc dùng tab <em>Bản độc lập</em> để lưu tệp <code>index.html</code> vào thư mục.</li>
+            </ul>
+          </div>
+          <div class="dg-card">
+            <h3>3. Tạo điểm khôi phục trước mỗi chặng</h3>
+            <p>Trước khi gửi câu lệnh chặng mới, sao chép thư mục thành bản dự phòng (ví dụ <code>du-phong-sau-c1</code>) hoặc chạy <code>git commit</code> để quay lại ngay nếu sửa bị lỗi.</p>
+          </div>
+          <div class="dg-card">
+            <h3>4. Kiểm tra kết quả trực tiếp</h3>
+            <p>Sau khi tác tử báo hoàn thành, mở tệp <code>index.html</code> trong thư mục bằng Chrome hoặc Edge (nhấn <strong>F12</strong> chọn biểu tượng điện thoại để kiểm tra ở 390px) và đối chiếu Danh sách nghiệm thu.</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <div class="pj-two">
@@ -177,7 +209,17 @@ const rescues = [
   .btn.small { padding:.28rem .65rem; font-size:.8rem; }
   .note-trainer ul { margin:0; padding-left:1.1rem; columns:2 340px; column-gap:2rem; }
   .note-trainer li { margin-bottom:.45rem; break-inside:avoid; }
-  @media (max-width: 900px) { .pj-hero, .pj-two { grid-template-columns:1fr; } .pj-facts { grid-template-columns:1fr; } .iox3 { grid-template-columns:1fr; } }
+  .tool-tabs { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin-bottom:1rem; }
+  .tool-tabs button { font:inherit; font-weight:700; text-align:left; padding:.6rem .85rem; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--navy); cursor:pointer; display:flex; flex-direction:column; gap:.15rem; }
+  .tool-tabs button small { font-weight:400; font-size:.82rem; color:var(--muted, #475569); }
+  .tool-tabs button[aria-selected="true"] { border:2px solid #1d4ed8; background:#eff6ff; }
+  .dg-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:.85rem; }
+  .dg-card { border:1px dashed var(--line); border-radius:10px; padding:.85rem 1rem; background:var(--paper-soft, #f8fafc); }
+  .dg-card h3 { margin:0 0 .35rem; font-size:1rem; color:var(--navy); }
+  .dg-card p, .dg-card ul { margin:0; font-size:.9rem; }
+  .dg-card ul { padding-left:1.1rem; }
+  .dg-card li { margin-bottom:.25rem; }
+  @media (max-width: 900px) { .pj-hero, .pj-two, .tool-tabs { grid-template-columns:1fr; } .pj-facts { grid-template-columns:1fr; } .iox3 { grid-template-columns:1fr; } }
 </style>
 
 <script>
@@ -194,4 +236,10 @@ const rescues = [
     if (total && n >= total) li.classList.add('done');
   });
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', () => copyText(b, b.dataset.copy || '')));
+  const tTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tool-tab]'));
+  tTabs.forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.toolTab || 'studio';
+    tTabs.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    document.querySelectorAll<HTMLElement>('[data-tool-panel]').forEach((p) => { p.hidden = p.dataset.toolPanel !== k; });
+  }));
 </script>

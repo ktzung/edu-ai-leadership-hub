@@ -4,7 +4,7 @@ import ProjectSettings from '../../components/ProjectSettings.astro';
 import { u } from '../../lib/url';
 import { STAGES, stagePrompt, type Stage } from '../../lib/agentProject';
 import { LEVEL_LABEL } from '../../lib/schoolSystems';
-import { briefOf, standalonePrompt } from '../../lib/agentProjectBrief';
+import { briefOf, standalonePrompt, desktopAgentPrompt } from '../../lib/agentProjectBrief';
 
 export function getStaticPaths() {
   return STAGES.map((s, i) => ({ params: { id: s.id }, props: { s, prev: STAGES[i - 1], next: STAGES[i + 1] } }));
@@ -12,6 +12,7 @@ export function getStaticPaths() {
 interface Props { s: Stage; prev?: Stage; next?: Stage }
 const { s, prev, next } = Astro.props;
 const prompt = stagePrompt(s);
+const desktop = desktopAgentPrompt(s);
 const solo = standalonePrompt(s);
 const brief = briefOf(s.id);
 const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
@@ -88,8 +89,9 @@ const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
     <section class="prompt-panel" aria-labelledby="prompt-h">
       <h2 id="prompt-h">Câu lệnh chính của chặng</h2>
       <div class="tabs" role="tablist" aria-label="Chọn công cụ">
-        <button type="button" role="tab" aria-selected="true" data-tab="studio">Google AI Studio<small>dự án nối tiếp qua các chặng</small></button>
-        <button type="button" role="tab" aria-selected="false" data-tab="solo">Bản độc lập<small>mọi chatbot, tác tử AI</small></button>
+        <button type="button" role="tab" aria-selected="true" data-tab="studio">Google AI Studio<small>trên trình duyệt, nối tiếp</small></button>
+        <button type="button" role="tab" aria-selected="false" data-tab="desktop">Tác tử máy tính<small>Antigravity · Claude · ChatGPT</small></button>
+        <button type="button" role="tab" aria-selected="false" data-tab="solo">Bản độc lập<small>1 tệp HTML cho mọi chatbot</small></button>
       </div>
       <div class="pp-params">
         <strong>Tham số của chặng</strong>
@@ -104,6 +106,17 @@ const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
           <span class="hint">Dán vào ô mô tả của chế độ Build (tiếp tục dự án của chặng trước) rồi nhấn gửi.</span>
         </div>
         <pre class="pp-preview" id="pp-preview" data-raw={prompt} data-notes={JSON.stringify(s.levelNotes)}>{prompt}</pre>
+      </div>
+      <div data-panel="desktop" hidden>
+        <ul class="solo-how">
+          <li><strong>Thao tác trên thư mục:</strong> mở thư mục dự án trong <strong>Antigravity</strong>, <strong>Claude</strong> (Desktop / Code) hoặc <strong>ChatGPT for Desktop</strong>.</li>
+          <li><strong>Điểm khôi phục:</strong> sao chép thư mục dự phòng (hoặc <code>git commit</code>) trước khi gửi câu lệnh chặng mới.</li>
+          <li><strong>Kiểm tra:</strong> mở tệp <code>index.html</code> trong thư mục bằng trình duyệt sau khi tác tử hoàn thành.</li>
+        </ul>
+        <div class="pp-bar">
+          <button type="button" class="btn" id="copy-desktop">Sao chép câu lệnh cho tác tử máy tính</button>
+        </div>
+        <pre class="pp-preview" id="pp-desktop" data-raw={desktop} data-notes={JSON.stringify(s.levelNotes)}>{desktop}</pre>
       </div>
       <div data-panel="solo" hidden>
         <ul class="solo-how">
@@ -196,7 +209,7 @@ const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
   .shot.mob { border:6px solid #0f172a; border-radius:22px; max-width:200px; justify-self:center; }
   .shot-note { border:1px dashed var(--line); border-radius:12px; padding:.85rem 1rem; background:var(--paper-soft, #f8fafc); font-size:.9rem; }
   .shot-note p { margin:.35rem 0; }
-  .tabs { display:grid; grid-template-columns:1fr 1fr; gap:.4rem; margin-bottom:.7rem; }
+  .tabs { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:.4rem; margin-bottom:.7rem; }
   .tabs button { font:inherit; text-align:left; padding:.5rem .7rem; border:1px solid var(--line); border-radius:10px; background:#fff; cursor:pointer; font-weight:700; color:var(--navy); display:flex; flex-direction:column; }
   .tabs button small { font-weight:400; font-size:.78rem; color:var(--muted, #475569); }
   .tabs button[aria-selected="true"] { border:2px solid #1d4ed8; background:#eff6ff; }
@@ -249,12 +262,13 @@ const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
   .tr-a::before { content:'Cách xử lý: '; font-weight:700; color:#0f766e; }
   .st-nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem; margin-top:1.4rem; }
   @media (max-width: 960px) { .st-main, .st-two { grid-template-columns:1fr; } .prompt-panel { position:static; } .iox { grid-template-columns:1fr; } .shots { grid-template-columns:minmax(0,1fr) 150px; } .shot-note { grid-column:1 / -1; } }
-  @media (max-width: 600px) { .st-head { flex-direction:column; } .st-num { width:48px; height:48px; font-size:1.4rem; } .shots { grid-template-columns:1fr; } .shot.mob { max-width:180px; } }
+  @media (max-width: 600px) { .st-head { flex-direction:column; } .st-num { width:48px; height:48px; font-size:1.4rem; } .shots { grid-template-columns:1fr; } .shot.mob { max-width:180px; } .tabs { grid-template-columns:1fr; } }
 </style>
 
 <script>
   import { bindSettings, getChecks, setChecks, copyText } from '../../lib/projectClient';
   const pre = document.getElementById('pp-preview') as HTMLElement;
+  const desk = document.getElementById('pp-desktop') as HTMLElement;
   const solo = document.getElementById('pp-solo') as HTMLElement;
   const params = Array.from(document.querySelectorAll<HTMLInputElement>('[data-stage-param]'));
   const notes = JSON.parse(pre.dataset.notes || '{}');
@@ -262,6 +276,7 @@ const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
   const render = () => {
     const extra = Object.fromEntries(params.map((p) => [p.dataset.stageParam || '', p.value.trim() || `[${p.dataset.stageParam}]`]));
     pre.textContent = settings.fill(pre.dataset.raw || '', extra, notes);
+    desk.textContent = settings.fill(desk.dataset.raw || '', extra, notes);
     solo.textContent = settings.fill(solo.dataset.raw || '', extra, notes);
     const lv = settings.level();
     document.querySelectorAll<HTMLElement>('.lv').forEach((el) => el.classList.toggle('active', el.dataset.lv === lv));
@@ -271,13 +286,19 @@ const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
   render();
   const main = document.getElementById('copy-main') as HTMLButtonElement;
   main.addEventListener('click', () => copyText(main, pre.textContent || ''));
+  const deskBtn = document.getElementById('copy-desktop') as HTMLButtonElement;
+  deskBtn.addEventListener('click', () => copyText(deskBtn, desk.textContent || ''));
   const soloBtn = document.getElementById('copy-solo') as HTMLButtonElement;
   soloBtn.addEventListener('click', () => copyText(soloBtn, solo.textContent || ''));
+  const TAB_KEY = 'agent-tool-tab-v1';
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tab]'));
-  tabs.forEach((t) => t.addEventListener('click', () => {
-    tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
-    document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== t.dataset.tab; });
-  }));
+  const setTab = (k: string) => {
+    tabs.forEach((x) => x.setAttribute('aria-selected', String(x.dataset.tab === k)));
+    document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== k; });
+    try { localStorage.setItem(TAB_KEY, k); } catch {}
+  };
+  try { const savedTab = localStorage.getItem(TAB_KEY); if (savedTab && tabs.some((t) => t.dataset.tab === savedTab)) setTab(savedTab); } catch {}
+  tabs.forEach((t) => t.addEventListener('click', () => setTab(t.dataset.tab || 'studio')));
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', () => copyText(b, b.dataset.copy || '')));
 
   const list = document.querySelector<HTMLElement>('.acc');

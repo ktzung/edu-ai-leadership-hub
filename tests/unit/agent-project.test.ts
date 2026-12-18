@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { STAGES, PROJECT_GLOBALS, AUTO_STAGE_KEYS, stagePrompt } from '../../src/lib/agentProject';
 import { promptKeys } from '../../src/lib/schoolSystems';
-import { STAGE_BRIEF, standalonePrompt } from '../../src/lib/agentProjectBrief';
+import { STAGE_BRIEF, standalonePrompt, desktopAgentPrompt } from '../../src/lib/agentProjectBrief';
 
 describe('Dự án tác tử AI 9 chặng', () => {
   it('có 9 chặng liên tiếp, chặng 1–8 gắn buổi b1–b8', () => {
@@ -44,6 +44,18 @@ describe('Dự án tác tử AI 9 chặng', () => {
       const own = new Set(s.params.map((p) => p.key));
       for (const k of promptKeys(t)) expect(own.has(k) || globals.has(k), `${s.id}: ${k}`).toBe(true);
       for (const p of s.params) expect(t.includes(`{{${p.key}}}`), `${s.id} mất ${p.key}`).toBe(true);
+    }
+  });
+
+  it('bản tác tử máy tính (Antigravity, Claude, ChatGPT): đủ 9 chặng và giữ mọi tham số', () => {
+    const globals = new Set([...PROJECT_GLOBALS.map((p) => p.key), ...AUTO_STAGE_KEYS]);
+    for (const s of STAGES) {
+      const d = desktopAgentPrompt(s);
+      expect(d).toContain('Antigravity, Claude');
+      expect(d).not.toMatch(/RANG_BUOC/);
+      const own = new Set(s.params.map((p) => p.key));
+      for (const k of promptKeys(d)) expect(own.has(k) || globals.has(k), `${s.id} desktop: ${k}`).toBe(true);
+      for (const p of s.params) expect(d.includes(`{{${p.key}}}`), `${s.id} desktop mất ${p.key}`).toBe(true);
     }
   });
 });

@@ -40,6 +40,31 @@
   h1,h2,h3{line-height:1.3; margin:0}
   a{color:var(--primary)}
 
+  /* Thanh điều khiển Demo (Cấp học & Vai trò) */
+  .demo-bar{background:#0f172a; color:#e2e8f0; border-bottom:1px solid rgba(255,255,255,.12); font-size:14px}
+  .demo-bar-inner{max-width:1240px; margin:0 auto; padding:6px 20px; display:flex; align-items:center; justify-content:space-between; gap:10px 16px; flex-wrap:wrap}
+  .demo-group{display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0}
+  .demo-lbl{font-weight:700; color:#94a3b8; white-space:nowrap}
+  .lv-switch{display:inline-flex; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:9px; padding:2px; gap:2px; flex-wrap:wrap}
+  .lv-btn{background:transparent; border:0; color:#cbd5e1; padding:4px 10px; border-radius:7px; cursor:pointer; font-size:14px; font-weight:600; white-space:nowrap}
+  .lv-btn:hover{color:#fff; background:rgba(255,255,255,.1)}
+  .lv-btn.active{background:var(--primary); color:#fff}
+  .role-select{background:#1e293b; color:#fff; border:1px solid rgba(255,255,255,.25); border-radius:8px; padding:4px 10px; font-size:14px; font-weight:600; max-width:100%}
+  .role-badge{display:inline-block; background:rgba(255,255,255,.12); color:#fde68a; border:1px solid rgba(253,230,138,.3); border-radius:99px; padding:2px 10px; font-size:13px; font-weight:600; max-width:100%}
+  .demo-btn{background:rgba(255,255,255,.1); color:#f8fafc; border:1px solid rgba(255,255,255,.25); border-radius:8px; padding:4px 10px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap}
+  .demo-btn:hover{background:rgba(255,255,255,.2)}
+  .demo-btn:disabled,.btn:disabled,.item-actions button:disabled{opacity:.45; cursor:not-allowed}
+  .b-draft{background:#f1f5f9; color:#475569}
+  .b-pending{background:var(--amber-soft); color:#a15c00}
+  .b-approved{background:var(--green-soft); color:var(--green)}
+  .rbac-alert{background:#fff7ed; border:1px solid #fdba74; color:#9a3412; padding:8px 12px; border-radius:10px; margin-bottom:12px; font-size:15px}
+  .modal-backdrop{position:fixed; inset:0; background:rgba(15,23,42,.55); display:grid; place-items:center; padding:16px; z-index:120}
+  .modal-backdrop[hidden]{display:none}
+  .modal{background:#fff; border-radius:var(--radius); border:1px solid var(--line); box-shadow:0 20px 45px rgba(15,23,42,.25); width:min(560px,100%); max-height:90vh; overflow-y:auto; padding:20px}
+  .modal-head{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px}
+  .modal-head h2{font-size:19px; color:var(--primary-dark); margin:0}
+  .modal-foot{display:flex; justify-content:flex-end; gap:8px; margin-top:16px; flex-wrap:wrap}
+
   /* Đầu trang */
   .site-header{background:linear-gradient(120deg,var(--primary-dark),var(--primary) 60%,var(--accent)); color:#fff; position:sticky; top:0; z-index:50; box-shadow:0 2px 12px rgba(0,0,0,.15); overflow-x:clip}
   .header-inner{max-width:1240px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; gap:16px; position:relative}
@@ -256,7 +281,7 @@
   }
   @media print{
     body{background:#fff}
-    .site-header,.site-footer,.no-print,.save-bar,.toast,.edit-hint,.chips{display:none !important}
+    .demo-bar,.site-header,.site-footer,.no-print,.save-bar,.toast,.edit-hint,.chips,.modal-backdrop{display:none !important}
     main{padding:0; max-width:none}
     .card,.stage,.kpi{box-shadow:none; break-inside:avoid}
     .grid-main{grid-template-columns:minmax(0,1fr)}
@@ -269,6 +294,31 @@
 </style>
 </head>
 <body>
+
+<div class="demo-bar no-print" id="demoBar" role="region" aria-label="Thanh chuyển cấp học và vai trò">
+  <div class="demo-bar-inner">
+    <div class="demo-group">
+      <span class="demo-lbl">Cấp học:</span>
+      <div class="lv-switch" id="lvSwitch" role="group" aria-label="Chọn cấp học">
+        <button type="button" class="lv-btn" data-lv-btn="MN">Mầm non</button>
+        <button type="button" class="lv-btn" data-lv-btn="TH">Tiểu học</button>
+        <button type="button" class="lv-btn" data-lv-btn="THCS">THCS</button>
+        <button type="button" class="lv-btn" data-lv-btn="THPT">THPT</button>
+      </div>
+    </div>
+    <div class="demo-group">
+      <label class="demo-lbl" for="roleSelect">Vai trò:</label>
+      <select class="role-select" id="roleSelect">
+        <option value="principal">Hiệu trưởng / Quản trị</option>
+        <option value="editor">Tổ trưởng / Biên tập viên</option>
+        <option value="teacher">Giáo viên</option>
+        <option value="parent">Phụ huynh / Khách</option>
+      </select>
+      <span class="role-badge" id="roleBadge"></span>
+      <button type="button" class="demo-btn" id="btnResetAll">Khôi phục dữ liệu mẫu</button>
+    </div>
+  </div>
+</div>
 
 <header class="site-header">
   <div class="header-inner">
@@ -284,6 +334,7 @@
     </button>
     <nav class="main-nav" id="mainNav" aria-label="Danh mục chính">
       <a href="#phieu-du-gio" data-route="phieu-du-gio">Phiếu dự giờ</a>
+      <a href="#tu-phan-anh" data-route="tu-phan-anh">Tự phản ánh GV</a>
       <a href="#tong-hop" data-route="tong-hop">Tổng hợp dự giờ</a>
       <a href="#lo-trinh" data-route="lo-trinh">Lộ trình 3 giai đoạn</a>
       <div class="nav-tools">
@@ -374,6 +425,62 @@
     </div>
   </section>
 
+  <!-- TỰ PHẢN ÁNH GIÁO VIÊN -->
+  <section class="view" id="view-tu-phan-anh" aria-labelledby="t-phananh">
+    <div class="page-head">
+      <div>
+        <h1 id="t-phananh">Tự phản ánh sau tiết dạy của giáo viên</h1>
+        <p id="sub-phananh">Giáo viên tự ghi nhận điểm tâm đắc, khó khăn khi ứng dụng CNTT/AI; Tổ trưởng góp ý và phê duyệt</p>
+      </div>
+      <div class="actions no-print">
+        <button class="btn btn-primary" id="btnNewPA">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Thêm tự phản ánh
+        </button>
+      </div>
+    </div>
+    <div class="grid-main">
+      <form class="card" id="paForm" autocomplete="off" onsubmit="return false">
+        <div class="banner no-print" id="paBanner"></div>
+        <div class="info-grid">
+          <div class="field"><label for="pa_gv">Giáo viên (mã)</label><input id="pa_gv" placeholder="GV_DEMO_.."></div>
+          <div class="field"><label for="pa_lop">Lớp / Nhóm</label><input id="pa_lop" placeholder="Ví dụ: 8A1"></div>
+          <div class="field"><label for="pa_ngay">Ngày dạy</label><input id="pa_ngay" type="date"></div>
+          <div class="field wide"><label for="pa_bai">Tên bài dạy / Hoạt động</label><input id="pa_bai" placeholder="Tên bài dạy"></div>
+          <div class="field"><label for="pa_muc">Tự đánh giá</label><select id="pa_muc"><option>Tốt</option><option>Khá tự tin</option><option>Cần hỗ trợ</option></select></div>
+        </div>
+        <div class="grid-2" style="margin-top:12px">
+          <div class="field"><label for="pa_tamDac">Điều tâm đắc</label><textarea id="pa_tamDac" rows="3" placeholder="Điểm hiệu quả nhất trong tiết dạy..."></textarea></div>
+          <div class="field"><label for="pa_khoKhan">Khó khăn &amp; đề xuất hỗ trợ</label><textarea id="pa_khoKhan" rows="3" placeholder="Vướng mắc kỹ thuật, học liệu..."></textarea></div>
+        </div>
+        <div class="field" style="margin-top:12px">
+          <label for="pa_gopY">Góp ý của Tổ trưởng / Ban giám hiệu</label>
+          <textarea id="pa_gopY" rows="2" placeholder="Nhận xét chuyên môn, hướng hỗ trợ..."></textarea>
+        </div>
+        <div class="save-bar">
+          <button type="button" class="btn" id="btnResetPA">Làm lại</button>
+          <button type="button" class="btn btn-primary" id="btnSavePA">Lưu tự phản ánh</button>
+        </div>
+      </form>
+      <aside class="stack no-print">
+        <div class="card">
+          <h2>Thống kê tự phản ánh</h2>
+          <div class="mini-stats">
+            <div><b id="paTotal">0</b>bài phản ánh</div>
+            <div><b id="paApproved">0</b>đã duyệt</div>
+          </div>
+          <div class="field">
+            <label for="paFilter">Lọc trạng thái</label>
+            <select id="paFilter"><option value="">Tất cả trạng thái</option><option>Mới gửi</option><option>Đã góp ý</option><option>Đã duyệt</option></select>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Danh sách tự phản ánh</h2>
+          <div class="list" id="paList"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
   <!-- TỔNG HỢP -->
   <section class="view" id="view-tong-hop" aria-labelledby="t-tonghop">
     <div class="page-head">
@@ -429,6 +536,9 @@
         <p id="sub-lotrinh">Giai đoạn 2026–2030 · Trường THCS Minh Họa, xã Minh Họa, tỉnh Nghệ An</p>
       </div>
       <div class="actions no-print">
+        <button class="btn btn-primary" id="btnAddRoad">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Thêm giai đoạn
+        </button>
         <button class="btn" id="btnEdit">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg><span id="btnEditText">Bật chế độ chỉnh sửa</span>
         </button>
@@ -470,15 +580,37 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div class="modal-backdrop no-print" id="crudModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle">Chỉnh sửa</h2>
+      <button type="button" class="btn" id="modalClose" aria-label="Đóng">Đóng</button>
+    </div>
+    <div id="modalBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="modalCancel">Hủy</button>
+      <button type="button" class="btn btn-primary" id="modalSave">Lưu</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   'use strict';
-  const _rawLv = (new URLSearchParams(location.search).get('lv') || 'THCS').toUpperCase();
-  const LV = ['MN','TH','THCS','THPT'].indexOf(_rawLv) >= 0 ? _rawLv : 'THCS';
+  var _rawLv = (new URLSearchParams(location.search).get('lv') || 'THCS').toUpperCase();
+  var LV = ['MN','TH','THCS','THPT'].indexOf(_rawLv) >= 0 ? _rawLv : 'THCS';
   document.documentElement.setAttribute('data-lv', LV);
 
   var KEY = 'thcsMinhHoa_duGio_v1_' + LV;
   var MUC = ['Chưa đạt','Đạt','Tốt'];
+  var ROLES = {
+    principal: {label:'Hiệu trưởng / Quản trị', badge:'Toàn quyền: Thêm · Sửa · Duyệt · Xóa · Khôi phục', create:true, edit:true, approve:true, del:true, reset:true, road:true},
+    editor:    {label:'Tổ trưởng / Biên tập viên', badge:'Chuyên môn: Tạo · Sửa · Duyệt · Góp ý', create:true, edit:true, approve:true, del:false, reset:false, road:true},
+    teacher:   {label:'Giáo viên', badge:'Cá nhân: Tạo & sửa phiếu, tự phản ánh của mình', create:true, editOwn:true, approve:false, delOwn:true, reset:false, road:false},
+    parent:    {label:'Phụ huynh / Khách', badge:'Chỉ xem: Thống kê & dữ liệu công khai', create:false, edit:false, approve:false, del:false, reset:false, road:false}
+  };
+  var currentRole = 'principal';
+  function roleCfg(){ return ROLES[currentRole] || ROLES.principal; }
 
   var LV_DATA = {
     MN: {
@@ -950,34 +1082,39 @@
   var DE_XUAT_MAU = CFG.deXuat;
   var MINH_CHUNG = CFG.minhChung;
 
-  // Cập nhật giao diện theo cấp học
-  document.title = CFG.pageTitle;
-  document.getElementById('brandLogo').textContent = CFG.initials;
-  document.getElementById('brandName').textContent = CFG.school;
-  document.getElementById('brandSub').textContent = CFG.slogan;
-  document.getElementById('t-phieu').textContent = CFG.phieuTitle;
-  document.getElementById('sub-phieu').textContent = CFG.phieuSub;
-  document.getElementById('formSecTitle').textContent = CFG.formSecTitle;
-  document.getElementById('sub-lotrinh').textContent = CFG.roadSub;
-  document.getElementById('printPhieuTitle').innerHTML = '<strong>' + esc(CFG.school.toUpperCase()) + '</strong><br>PHIẾU DỰ GIỜ – ỨNG DỤNG CÔNG NGHỆ THÔNG TIN VÀ AI';
-  document.getElementById('printRoadTitle').innerHTML = '<strong>' + esc(CFG.school.toUpperCase()) + '</strong><br>LỘ TRÌNH XÂY DỰNG TRƯỜNG HỌC THÔNG MINH GIAI ĐOẠN 2026–2030';
-  document.getElementById('footSchool').textContent = CFG.school;
-  document.getElementById('footAddr').textContent = CFG.addr;
-  document.getElementById('footSlogan').textContent = CFG.slogan;
-  document.getElementById('footCopy').textContent = '© 2026 ' + CFG.school + ' · Ứng dụng chuyên môn phục vụ chuyển đổi số';
-  var decorEl = document.getElementById('lvDecor');
-  if(CFG.decorSvg){
-    decorEl.hidden = false;
-    decorEl.innerHTML = '<div class="lv-decor-text"><span class="lv-decor-badge">' + esc(CFG.decorBadge) + '</span><div class="lv-decor-title">' + esc(CFG.decorTitle) + '</div><div class="lv-decor-sub">' + esc(CFG.decorSub) + '</div></div>' + CFG.decorSvg;
-  } else {
-    decorEl.hidden = true;
+  function applyBranding(){
+    document.title = CFG.pageTitle;
+    document.getElementById('brandLogo').textContent = CFG.initials;
+    document.getElementById('brandName').textContent = CFG.school;
+    document.getElementById('brandSub').textContent = CFG.slogan;
+    document.getElementById('t-phieu').textContent = CFG.phieuTitle;
+    document.getElementById('sub-phieu').textContent = CFG.phieuSub;
+    document.getElementById('formSecTitle').textContent = CFG.formSecTitle;
+    document.getElementById('sub-lotrinh').textContent = CFG.roadSub;
+    document.getElementById('printPhieuTitle').innerHTML = '<strong>' + esc(CFG.school.toUpperCase()) + '</strong><br>PHIẾU DỰ GIỜ – ỨNG DỤNG CÔNG NGHỆ THÔNG TIN VÀ AI';
+    document.getElementById('printRoadTitle').innerHTML = '<strong>' + esc(CFG.school.toUpperCase()) + '</strong><br>LỘ TRÌNH XÂY DỰNG TRƯỜNG HỌC THÔNG MINH GIAI ĐOẠN 2026–2030';
+    document.getElementById('footSchool').textContent = CFG.school;
+    document.getElementById('footAddr').textContent = CFG.addr;
+    document.getElementById('footSlogan').textContent = CFG.slogan;
+    document.getElementById('footCopy').textContent = '© 2026 ' + CFG.school + ' · Ứng dụng chuyên môn phục vụ chuyển đổi số';
+    var decorEl = document.getElementById('lvDecor');
+    if(CFG.decorSvg){
+      decorEl.hidden = false;
+      decorEl.innerHTML = '<div class="lv-decor-text"><span class="lv-decor-badge">' + esc(CFG.decorBadge) + '</span><div class="lv-decor-title">' + esc(CFG.decorTitle) + '</div><div class="lv-decor-sub">' + esc(CFG.decorSub) + '</div></div>' + CFG.decorSvg;
+    } else {
+      decorEl.hidden = true;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lv-btn]'), function(b){
+      b.classList.toggle('active', b.getAttribute('data-lv-btn') === LV);
+    });
   }
+  applyBranding();
 
   function uid(){ return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function fmtDate(d){ if(!d) return ''; var p = String(d).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : d; }
 
-  function makePhieu(o, levels, fullEvidence){
+  function makePhieu(o, levels, fullEvidence, idx){
     var tc = {};
     TIEU_CHI.forEach(function(t, i){
       var m = levels[i];
@@ -985,14 +1122,33 @@
       tc[t.id] = {muc:m, thoiDiem:ev[0], hoatDong:ev[1], bieuHien:ev[2]};
     });
     return {id:o.id, lop:o.lop, mon:o.mon, bai:o.bai, nguoiDay:o.nguoiDay, to:o.to, nguoiDu:o.nguoiDu, ngay:o.ngay,
+      status: o.status || (idx === 1 ? 'Chờ duyệt' : (idx === 2 ? 'Bản nháp' : 'Đã duyệt')),
       tieuChi:tc, diemManh:o.diemManh || '', canCaiThien:o.canCaiThien || '', deXuat:o.deXuat || ''};
   }
 
+  function samplePhanAnh(){
+    var s = CFG.samplePhieu(TO_LIST, DE_XUAT_MAU);
+    return [
+      {id:'pa01', gv:s[0].o.nguoiDay, lop:s[0].o.lop, bai:s[0].o.bai, ngay:s[0].o.ngay, muc:'Tốt',
+        tamDac:'Học sinh hào hứng thao tác đúng mục tiêu bài học, kết nối thực tế tốt.',
+        khoKhan:'Cần thêm 5 phút để nhóm chậm hoàn thành phiếu số.',
+        gopY:'Tổ chuyên môn ghi nhận sáng kiến phân nhóm linh hoạt.', status:'Đã duyệt'},
+      {id:'pa02', gv:s[1].o.nguoiDay, lop:s[1].o.lop, bai:s[1].o.bai, ngay:s[1].o.ngay, muc:'Khá tự tin',
+        tamDac:'Học liệu trực quan giúp rút ngắn thời gian giảng lý thuyết.',
+        khoKhan:'Mạng trường có lúc chậm khi cả lớp mở cùng lúc.',
+        gopY:'Đề xuất chuẩn bị thêm bản ngoại tuyến dự phòng.', status:'Đã góp ý'},
+      {id:'pa03', gv:s[2].o.nguoiDay, lop:s[2].o.lop, bai:s[2].o.bai, ngay:s[2].o.ngay, muc:'Cần hỗ trợ',
+        tamDac:'Học sinh thích phần khởi động tương tác đầu giờ.',
+        khoKhan:'Chưa quen thao tác tổng hợp nhanh kết quả cuối tiết.',
+        gopY:'', status:'Mới gửi'}
+    ];
+  }
+
   function sampleData(){
-    var phieu = CFG.samplePhieu(TO_LIST, DE_XUAT_MAU).map(function(item){
-      return makePhieu(item.o, item.l, item.full);
+    var phieu = CFG.samplePhieu(TO_LIST, DE_XUAT_MAU).map(function(item, idx){
+      return makePhieu(item.o, item.l, item.full, idx);
     });
-    return {phienBan:1, phieu:phieu, loTrinh:sampleRoad()};
+    return {phienBan:2, phieu:phieu, phanAnh:samplePhanAnh(), loTrinh:sampleRoad()};
   }
 
   function sampleRoad(){
@@ -1001,14 +1157,19 @@
 
   // ---------- Lưu trữ ----------
   var state;
+  function fillState(d){
+    if(!Array.isArray(d.phanAnh)) d.phanAnh = samplePhanAnh();
+    d.phieu.forEach(function(p){ if(!p.status) p.status = 'Đã duyệt'; });
+    return d;
+  }
   function load(){
     try{
       var raw = localStorage.getItem(KEY);
-      if(raw){ var d = JSON.parse(raw); if(valid(d)) return d; }
+      if(raw){ var d = JSON.parse(raw); if(valid(d)) return fillState(d); }
     }catch(e){}
     return sampleData();
   }
-  function valid(d){ return d && Array.isArray(d.phieu) && Array.isArray(d.loTrinh) && d.loTrinh.length === 3; }
+  function valid(d){ return d && Array.isArray(d.phieu) && Array.isArray(d.loTrinh) && d.loTrinh.length >= 1; }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){ toast('Không lưu được vào bộ nhớ trình duyệt.'); } }
   state = load();
   save();
@@ -1021,7 +1182,7 @@
   }
 
   // ---------- Điều hướng ----------
-  var ROUTES = ['phieu-du-gio','tong-hop','lo-trinh'];
+  var ROUTES = ['phieu-du-gio','tu-phan-anh','tong-hop','lo-trinh'];
   var nav = document.getElementById('mainNav');
   var menuBtn = document.getElementById('menuToggle');
   function route(){
@@ -1030,6 +1191,7 @@
     ROUTES.forEach(function(r){ document.getElementById('view-' + r).classList.toggle('active', r === h); });
     Array.prototype.forEach.call(nav.querySelectorAll('a[data-route]'), function(a){ a.classList.toggle('active', a.getAttribute('data-route') === h); });
     nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false');
+    if(h === 'tu-phan-anh') renderPA();
     if(h === 'tong-hop') renderSummary();
     if(h === 'lo-trinh') renderRoad();
     window.scrollTo(0,0);
@@ -1075,23 +1237,23 @@
         '</div></div>';
     });
     document.getElementById('critList').innerHTML = html;
-    document.getElementById('critList').addEventListener('change', updateProgress);
-
     document.getElementById('chipList').innerHTML = DE_XUAT_MAU.map(function(d, i){ return '<button type="button" class="chip" data-i="' + i + '">+ ' + esc(d) + '</button>'; }).join('');
-    document.getElementById('chipList').addEventListener('click', function(e){
-      var b = e.target.closest('.chip'); if(!b) return;
-      var txt = DE_XUAT_MAU[+b.getAttribute('data-i')];
-      var ta = document.getElementById('f_deXuat');
-      var lines = ta.value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
-      if(lines.indexOf(txt) < 0){ lines.push(txt); ta.value = lines.join('\n'); toast('Đã thêm đề xuất.'); }
-      else toast('Đề xuất này đã có trong phiếu.');
-    });
   }
+  document.getElementById('critList').addEventListener('change', updateProgress);
+  document.getElementById('chipList').addEventListener('click', function(e){
+    if(currentRole === 'parent'){ toast('Vai trò Phụ huynh / Khách chỉ được xem.'); return; }
+    var b = e.target.closest('.chip'); if(!b) return;
+    var txt = DE_XUAT_MAU[+b.getAttribute('data-i')];
+    var ta = document.getElementById('f_deXuat');
+    var lines = ta.value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+    if(lines.indexOf(txt) < 0){ lines.push(txt); ta.value = lines.join('\n'); toast('Đã thêm đề xuất.'); }
+    else toast('Đề xuất này đã có trong phiếu.');
+  });
 
   function emptyPhieu(){
     var tc = {};
     TIEU_CHI.forEach(function(t){ tc[t.id] = {muc:null, thoiDiem:'', hoatDong:'', bieuHien:''}; });
-    return {id:null, lop:'', mon:'', bai:'', nguoiDay:'', to:TO_LIST[0], nguoiDu:'GV_DEMO_01', ngay:new Date().toISOString().slice(0,10), tieuChi:tc, diemManh:'', canCaiThien:'', deXuat:''};
+    return {id:null, lop:'', mon:'', bai:'', nguoiDay:'', to:TO_LIST[0], nguoiDu:'GV_DEMO_01', ngay:new Date().toISOString().slice(0,10), status:'Bản nháp', tieuChi:tc, diemManh:'', canCaiThien:'', deXuat:''};
   }
 
   function fillForm(p){
@@ -1157,16 +1319,40 @@
   }
   function sortedPhieu(){ return state.phieu.slice().sort(function(a, b){ return (b.ngay || '').localeCompare(a.ngay || ''); }); }
 
+  function statusBadge(st){
+    var cls = st === 'Đã duyệt' ? 'b-approved' : (st === 'Chờ duyệt' ? 'b-pending' : 'b-draft');
+    return '<span class="badge ' + cls + '">' + esc(st || 'Đã duyệt') + '</span>';
+  }
+  function canEditPhieu(p){
+    var r = roleCfg();
+    if(r.edit) return true;
+    if(r.editOwn) return !p || !p.id || p.status !== 'Đã duyệt';
+    return false;
+  }
+  function canDelPhieu(p){
+    var r = roleCfg();
+    if(r.del) return true;
+    if(r.delOwn) return p && p.status !== 'Đã duyệt';
+    return false;
+  }
+
   function renderList(){
     var list = sortedPhieu();
     var el = document.getElementById('phieuList');
+    var r = roleCfg();
     if(!list.length){ el.innerHTML = '<p class="note">Chưa có phiếu nào. Hãy tạo phiếu mới.</p>'; }
     else el.innerHTML = list.map(function(p){
+      var allowDel = canDelPhieu(p);
+      var allowApp = r.approve && p.status !== 'Đã duyệt';
       return '<div class="item' + (p.id === currentId ? ' current' : '') + '">' +
         '<div class="item-top"><span class="item-title">' + esc(p.lop) + ' – ' + esc(p.mon) + '</span>' + scoreBadge(avgScore(p)) + '</div>' +
-        '<div class="item-meta">' + fmtDate(p.ngay) + ' · ' + esc(p.nguoiDay) + '</div>' +
+        '<div class="item-meta">' + fmtDate(p.ngay) + ' · ' + esc(p.nguoiDay) + ' · ' + statusBadge(p.status) + '</div>' +
         '<div class="item-meta">' + esc(p.to) + '</div>' +
-        '<div class="item-actions"><button type="button" data-open="' + esc(p.id) + '">Mở phiếu</button><button type="button" data-del="' + esc(p.id) + '" class="btn-danger">Xóa</button></div></div>';
+        '<div class="item-actions">' +
+          '<button type="button" data-open="' + esc(p.id) + '">' + (canEditPhieu(p) ? 'Mở / Sửa' : 'Xem') + '</button>' +
+          (allowApp ? '<button type="button" data-approve="' + esc(p.id) + '">Duyệt</button>' : '') +
+          '<button type="button" data-del="' + esc(p.id) + '" class="btn-danger"' + (allowDel ? '' : ' disabled title="Vai trò hiện tại không có quyền xóa"') + '>Xóa</button>' +
+        '</div></div>';
     }).join('');
     var all = 0, good = 0;
     state.phieu.forEach(function(p){ TIEU_CHI.forEach(function(t){ var c = p.tieuChi[t.id]; if(c && c.muc !== null && c.muc !== undefined){ all++; if(c.muc === 2) good++; } }); });
@@ -1175,10 +1361,17 @@
   }
 
   document.getElementById('phieuList').addEventListener('click', function(e){
-    var o = e.target.closest('[data-open]'), d = e.target.closest('[data-del]');
+    var o = e.target.closest('[data-open]'), d = e.target.closest('[data-del]'), ap = e.target.closest('[data-approve]');
     if(o){ var p = state.phieu.filter(function(x){ return x.id === o.getAttribute('data-open'); })[0]; if(p){ fillForm(p); document.getElementById('phieuForm').scrollIntoView({behavior:'smooth'}); } }
+    if(ap){
+      if(!roleCfg().approve){ toast('Vai trò hiện tại không có quyền duyệt.'); return; }
+      var item = state.phieu.filter(function(x){ return x.id === ap.getAttribute('data-approve'); })[0];
+      if(item){ item.status = 'Đã duyệt'; save(); renderList(); if(currentId === item.id) fillForm(item); toast('Đã duyệt phiếu dự giờ.'); }
+    }
     if(d){
       var id = d.getAttribute('data-del');
+      var target = state.phieu.filter(function(x){ return x.id === id; })[0];
+      if(!canDelPhieu(target)){ toast('Vai trò hiện tại không có quyền xóa phiếu này.'); return; }
       if(confirm('Xóa phiếu dự giờ này? Thao tác không thể hoàn tác.')){
         state.phieu = state.phieu.filter(function(x){ return x.id !== id; });
         save(); toast('Đã xóa phiếu.');
@@ -1188,21 +1381,128 @@
   });
 
   document.getElementById('btnSave').addEventListener('click', function(){
+    var existing = currentId ? state.phieu.filter(function(x){ return x.id === currentId; })[0] : null;
+    if(!canEditPhieu(existing)){ toast('Vai trò hiện tại không có quyền lưu/sửa phiếu này.'); return; }
     var p = readForm();
     if(!p.lop || !p.mon || !p.nguoiDay){ toast('Vui lòng nhập đủ lớp, môn học và mã người dạy.'); return; }
     if(p.id){
+      p.status = existing ? existing.status : 'Chờ duyệt';
       state.phieu = state.phieu.map(function(x){ return x.id === p.id ? p : x; });
     } else {
-      p.id = uid(); state.phieu.push(p);
+      p.id = uid();
+      p.status = roleCfg().approve ? 'Đã duyệt' : 'Chờ duyệt';
+      state.phieu.push(p);
     }
     save(); fillForm(p); toast('Đã lưu phiếu dự giờ.');
   });
   document.getElementById('btnNew').addEventListener('click', function(){
+    if(!roleCfg().create){ toast('Vai trò hiện tại chỉ có quyền xem.'); return; }
     fillForm(emptyPhieu()); document.getElementById('f_lop').focus(); toast('Đã tạo phiếu mới.');
   });
   document.getElementById('btnReset').addEventListener('click', function(){
     var p = currentId ? state.phieu.filter(function(x){ return x.id === currentId; })[0] : null;
     fillForm(p || emptyPhieu()); toast('Đã khôi phục nội dung phiếu.');
+  });
+
+  // ---------- Tự phản ánh giáo viên ----------
+  var currentPAId = null;
+  function emptyPA(){
+    return {id:null, gv:'GV_DEMO_01', lop:'', bai:'', ngay:new Date().toISOString().slice(0,10), muc:'Tốt', tamDac:'', khoKhan:'', gopY:'', status:'Mới gửi'};
+  }
+  function fillPAForm(pa){
+    currentPAId = pa.id;
+    document.getElementById('pa_gv').value = pa.gv || '';
+    document.getElementById('pa_lop').value = pa.lop || '';
+    document.getElementById('pa_ngay').value = pa.ngay || '';
+    document.getElementById('pa_bai').value = pa.bai || '';
+    document.getElementById('pa_muc').value = pa.muc || 'Tốt';
+    document.getElementById('pa_tamDac').value = pa.tamDac || '';
+    document.getElementById('pa_khoKhan').value = pa.khoKhan || '';
+    document.getElementById('pa_gopY').value = pa.gopY || '';
+    document.getElementById('pa_gopY').disabled = !roleCfg().approve;
+    var b = document.getElementById('paBanner');
+    b.innerHTML = pa.id
+      ? '<span>Đang xem tự phản ánh: <strong>' + esc(pa.gv) + ' · ' + esc(pa.lop) + '</strong> (' + esc(pa.status) + ')</span>'
+      : '<span>Thêm tự phản ánh mới sau tiết dạy.</span>';
+    renderPAList();
+  }
+  function renderPAList(){
+    var f = document.getElementById('paFilter').value;
+    var r = roleCfg();
+    var list = (state.phanAnh || []).filter(function(x){ return !f || x.status === f; });
+    document.getElementById('paTotal').textContent = (state.phanAnh || []).length;
+    document.getElementById('paApproved').textContent = (state.phanAnh || []).filter(function(x){ return x.status === 'Đã duyệt'; }).length;
+    document.getElementById('paList').innerHTML = list.length ? list.map(function(pa){
+      var cls = pa.status === 'Đã duyệt' ? 'b-approved' : (pa.status === 'Đã góp ý' ? 'b-pending' : 'b-draft');
+      var canDel = r.del || (r.delOwn && pa.status !== 'Đã duyệt');
+      return '<div class="item' + (pa.id === currentPAId ? ' current' : '') + '">' +
+        '<div class="item-top"><span class="item-title">' + esc(pa.gv) + ' – ' + esc(pa.lop) + '</span><span class="badge ' + cls + '">' + esc(pa.status) + '</span></div>' +
+        '<div class="item-meta">' + esc(pa.bai) + ' · ' + fmtDate(pa.ngay) + '</div>' +
+        '<div class="item-actions">' +
+          '<button type="button" data-paopen="' + esc(pa.id) + '">' + (r.create || r.edit ? 'Mở / Sửa' : 'Xem') + '</button>' +
+          (r.approve && pa.status !== 'Đã duyệt' ? '<button type="button" data-paapp="' + esc(pa.id) + '">Duyệt</button>' : '') +
+          '<button type="button" data-padel="' + esc(pa.id) + '" class="btn-danger"' + (canDel ? '' : ' disabled') + '>Xóa</button>' +
+        '</div></div>';
+    }).join('') : '<p class="note">Chưa có bài tự phản ánh phù hợp.</p>';
+  }
+  function renderPA(){
+    if(!currentPAId && state.phanAnh && state.phanAnh.length) fillPAForm(state.phanAnh[0]);
+    else renderPAList();
+  }
+  document.getElementById('paFilter').addEventListener('change', renderPAList);
+  document.getElementById('btnNewPA').addEventListener('click', function(){
+    if(!roleCfg().create){ toast('Vai trò hiện tại chỉ có quyền xem.'); return; }
+    fillPAForm(emptyPA()); document.getElementById('pa_gv').focus();
+  });
+  document.getElementById('btnResetPA').addEventListener('click', function(){
+    var pa = currentPAId ? state.phanAnh.filter(function(x){ return x.id === currentPAId; })[0] : null;
+    fillPAForm(pa || emptyPA());
+  });
+  document.getElementById('btnSavePA').addEventListener('click', function(){
+    var r = roleCfg();
+    var existing = currentPAId ? state.phanAnh.filter(function(x){ return x.id === currentPAId; })[0] : null;
+    if(!r.edit && !(r.editOwn && (!existing || existing.status !== 'Đã duyệt'))){
+      toast('Vai trò hiện tại không có quyền lưu/sửa mục này.'); return;
+    }
+    var gv = document.getElementById('pa_gv').value.trim();
+    var lop = document.getElementById('pa_lop').value.trim();
+    var bai = document.getElementById('pa_bai').value.trim();
+    if(!gv || !lop || !bai){ toast('Vui lòng nhập mã giáo viên, lớp và tên bài dạy.'); return; }
+    var gopY = document.getElementById('pa_gopY').value.trim();
+    var st = existing ? existing.status : 'Mới gửi';
+    if(r.approve && gopY && st === 'Mới gửi') st = 'Đã góp ý';
+    var item = {
+      id: currentPAId || uid(),
+      gv: gv, lop: lop, bai: bai,
+      ngay: document.getElementById('pa_ngay').value || new Date().toISOString().slice(0,10),
+      muc: document.getElementById('pa_muc').value,
+      tamDac: document.getElementById('pa_tamDac').value.trim(),
+      khoKhan: document.getElementById('pa_khoKhan').value.trim(),
+      gopY: gopY,
+      status: st
+    };
+    if(currentPAId) state.phanAnh = state.phanAnh.map(function(x){ return x.id === item.id ? item : x; });
+    else state.phanAnh.unshift(item);
+    save(); fillPAForm(item); toast('Đã lưu tự phản ánh.');
+  });
+  document.getElementById('paList').addEventListener('click', function(e){
+    var o = e.target.closest('[data-paopen]'), a = e.target.closest('[data-paapp]'), d = e.target.closest('[data-padel]');
+    if(o){ var pa = state.phanAnh.filter(function(x){ return x.id === o.getAttribute('data-paopen'); })[0]; if(pa) fillPAForm(pa); }
+    if(a){
+      if(!roleCfg().approve){ toast('Chỉ Tổ trưởng hoặc Hiệu trưởng được duyệt.'); return; }
+      var pa2 = state.phanAnh.filter(function(x){ return x.id === a.getAttribute('data-paapp'); })[0];
+      if(pa2){ pa2.status = 'Đã duyệt'; save(); fillPAForm(pa2); toast('Đã duyệt tự phản ánh.'); }
+    }
+    if(d){
+      var id = d.getAttribute('data-padel');
+      var target = state.phanAnh.filter(function(x){ return x.id === id; })[0];
+      if(!roleCfg().del && !(roleCfg().delOwn && target && target.status !== 'Đã duyệt')){ toast('Không có quyền xóa mục này.'); return; }
+      if(confirm('Xóa bài tự phản ánh này?')){
+        state.phanAnh = state.phanAnh.filter(function(x){ return x.id !== id; });
+        save(); if(currentPAId === id) fillPAForm(emptyPA()); else renderPAList();
+        toast('Đã xóa tự phản ánh.');
+      }
+    }
   });
 
   // ---------- Tổng hợp ----------
@@ -1297,11 +1597,17 @@
   };
   function ce(i, k, val){ return '<div ' + (editing ? 'contenteditable="true" ' : '') + 'data-s="' + i + '" data-k="' + k + '">' + esc(val) + '</div>'; }
   function renderRoad(){
+    var r = roleCfg();
+    if(!r.road) editing = false;
     document.getElementById('roadWrap').classList.toggle('editing', editing);
     document.getElementById('btnEditText').textContent = editing ? 'Tắt chế độ chỉnh sửa' : 'Bật chế độ chỉnh sửa';
     document.getElementById('timeline').innerHTML = state.loTrinh.map(function(s, i){
+      var canDel = r.del && state.loTrinh.length > 1;
       return '<article class="stage" data-no="' + (i + 1) + '">' +
-        '<span class="stage-time">' + esc(s.thoiGian) + '</span>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+          '<span class="stage-time">' + (editing ? '<span contenteditable="true" data-s="' + i + '" data-k="thoiGian">' + esc(s.thoiGian) + '</span>' : esc(s.thoiGian)) + '</span>' +
+          '<button type="button" class="btn btn-danger no-print" style="padding:3px 10px;font-size:13px" data-rdel="' + i + '"' + (canDel ? '' : ' disabled') + '>Xóa</button>' +
+        '</div>' +
         '<h3>' + ce(i, 'ten', s.ten) + '</h3>' +
         '<div class="st-label">' + ICON.target + 'Mục tiêu</div>' + ce(i, 'mucTieu', s.mucTieu) +
         '<div class="st-label">' + ICON.list + 'Việc chính</div>' +
@@ -1320,14 +1626,66 @@
     state.loTrinh[i][k] = el.innerText.replace(/\n{3,}/g, '\n\n').trim();
     clearTimeout(saveTimer); saveTimer = setTimeout(save, 400);
   });
+  document.getElementById('timeline').addEventListener('click', function(e){
+    var d = e.target.closest('[data-rdel]'); if(!d) return;
+    if(!roleCfg().del){ toast('Chỉ Hiệu trưởng / Quản trị được xóa giai đoạn.'); return; }
+    if(state.loTrinh.length <= 1){ toast('Cần giữ lại ít nhất 1 giai đoạn.'); return; }
+    if(confirm('Xóa giai đoạn lộ trình này?')){
+      state.loTrinh.splice(+d.getAttribute('data-rdel'), 1);
+      save(); renderRoad(); toast('Đã xóa giai đoạn.');
+    }
+  });
   document.getElementById('btnEdit').addEventListener('click', function(){
+    if(!roleCfg().road){ toast('Vai trò hiện tại không có quyền chỉnh sửa lộ trình.'); return; }
     editing = !editing; if(!editing) save();
     renderRoad(); toast(editing ? 'Đã bật chế độ chỉnh sửa.' : 'Đã lưu nội dung lộ trình.');
   });
   document.getElementById('btnResetRoad').addEventListener('click', function(){
+    if(!roleCfg().reset){ toast('Chỉ Hiệu trưởng / Quản trị được khôi phục mẫu.'); return; }
     if(confirm('Khôi phục nội dung lộ trình mẫu? Nội dung đã sửa sẽ bị thay thế.')){
       state.loTrinh = sampleRoad(); save(); renderRoad(); toast('Đã khôi phục lộ trình mẫu.');
     }
+  });
+
+  // ---------- Modal Thêm giai đoạn lộ trình ----------
+  var modalEl = document.getElementById('crudModal'), modalOnSave = null;
+  function openModal(title, html, onSave){
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').innerHTML = html;
+    modalOnSave = onSave;
+    modalEl.hidden = false;
+  }
+  function closeModal(){ modalEl.hidden = true; modalOnSave = null; }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalCancel').addEventListener('click', closeModal);
+  document.getElementById('modalSave').addEventListener('click', function(){ if(modalOnSave && modalOnSave() !== false) closeModal(); });
+  document.getElementById('btnAddRoad').addEventListener('click', function(){
+    if(!roleCfg().road){ toast('Vai trò hiện tại không có quyền thêm giai đoạn.'); return; }
+    openModal('Thêm giai đoạn lộ trình',
+      '<div class="stack" style="gap:10px">' +
+      '<div class="field"><label for="mr_tg">Thời gian</label><input id="mr_tg" value="2030–2031" placeholder="Ví dụ: 2030–2031"></div>' +
+      '<div class="field"><label for="mr_ten">Tên giai đoạn</label><input id="mr_ten" placeholder="Ví dụ: Giai đoạn 4: Nhân rộng mô hình"></div>' +
+      '<div class="field"><label for="mr_mt">Mục tiêu</label><textarea id="mr_mt" rows="2"></textarea></div>' +
+      '<div class="field"><label for="mr_cs">Chỉ số đo được</label><textarea id="mr_cs" rows="2"></textarea></div>' +
+      '<div class="field"><label for="mr_ng">Người chịu trách nhiệm</label><input id="mr_ng" value="Ban chuyển đổi số nhà trường"></div>' +
+      '<div class="field"><label for="mr_kp">Kinh phí dự kiến</label><input id="mr_kp" value="Theo dự toán hằng năm"></div>' +
+      '</div>',
+      function(){
+        var ten = document.getElementById('mr_ten').value.trim();
+        if(!ten){ toast('Vui lòng nhập tên giai đoạn.'); return false; }
+        state.loTrinh.push({
+          thoiGian: document.getElementById('mr_tg').value.trim() || '2030–2031',
+          ten: ten,
+          mucTieu: document.getElementById('mr_mt').value.trim() || 'Đang cập nhật mục tiêu.',
+          haTang:'Duy trì và nâng cấp hạ tầng số.', duLieu:'Chuẩn hóa dữ liệu liên thông.',
+          doiNgu:'Bồi dưỡng nâng cao năng lực số.', dayHoc:'Mở rộng học liệu số dùng chung.',
+          quanTri:'Quản trị số tinh gọn.',
+          chiSo: document.getElementById('mr_cs').value.trim() || '≥ 80% tiết dự giờ đạt mức Tốt',
+          nguoi: document.getElementById('mr_ng').value.trim() || 'Ban chuyển đổi số',
+          kinhPhi: document.getElementById('mr_kp').value.trim() || 'Theo dự toán hằng năm'
+        });
+        save(); renderRoad(); toast('Đã thêm giai đoạn mới.');
+      });
   });
 
   // ---------- Xuất / nhập ----------
@@ -1358,11 +1716,76 @@
     r.readAsText(f, 'utf-8');
   });
 
+  // ---------- Chuyển cấp học & Vai trò (RBAC) ----------
+  function applyRoleUI(){
+    var r = roleCfg();
+    document.getElementById('roleSelect').value = currentRole;
+    document.getElementById('roleBadge').textContent = r.badge;
+    document.getElementById('btnNew').disabled = !r.create;
+    document.getElementById('btnSave').disabled = !r.create && !r.edit && !r.editOwn;
+    document.getElementById('btnNewPA').disabled = !r.create;
+    document.getElementById('btnSavePA').disabled = !r.create && !r.edit && !r.editOwn;
+    document.getElementById('btnAddRoad').disabled = !r.road;
+    document.getElementById('btnEdit').disabled = !r.road;
+    document.getElementById('btnResetRoad').disabled = !r.reset;
+    document.getElementById('btnResetAll').disabled = !r.reset;
+    renderList();
+    renderPAList();
+    renderRoad();
+  }
+  function applyLevel(newLv){
+    if(LV_DATA[newLv] === undefined || newLv === LV) return;
+    LV = newLv;
+    document.documentElement.setAttribute('data-lv', LV);
+    try{ history.replaceState(null, '', '?lv=' + LV + location.hash); }catch(e){}
+    KEY = 'thcsMinhHoa_duGio_v1_' + LV;
+    CFG = LV_DATA[LV];
+    TO_LIST = CFG.toList;
+    TIEU_CHI = CFG.tieuChi;
+    DE_XUAT_MAU = CFG.deXuat;
+    MINH_CHUNG = CFG.minhChung;
+    INFO_FIELDS = CFG.infoFields;
+    applyBranding();
+    state = load();
+    save();
+    filterTo.innerHTML = '<option value="">Tất cả các tổ</option>' + TO_LIST.map(function(t){ return '<option>' + esc(t) + '</option>'; }).join('');
+    buildForm();
+    var first = sortedPhieu()[0];
+    fillForm(first || emptyPhieu());
+    currentPAId = null;
+    fillPAForm((state.phanAnh && state.phanAnh[0]) || emptyPA());
+    renderSummary();
+    renderRoad();
+    applyRoleUI();
+    toast('Đã chuyển sang cấp ' + CFG.school + '.');
+  }
+  document.getElementById('lvSwitch').addEventListener('click', function(e){
+    var b = e.target.closest('[data-lv-btn]'); if(!b) return;
+    applyLevel(b.getAttribute('data-lv-btn'));
+  });
+  document.getElementById('roleSelect').addEventListener('change', function(e){
+    currentRole = e.target.value;
+    applyRoleUI();
+    toast('Đã chuyển vai trò: ' + roleCfg().label);
+  });
+  document.getElementById('btnResetAll').addEventListener('click', function(){
+    if(!roleCfg().reset){ toast('Chỉ Hiệu trưởng / Quản trị được khôi phục dữ liệu mẫu.'); return; }
+    if(confirm('Khôi phục toàn bộ dữ liệu mẫu cho ' + CFG.school + '?')){
+      state = sampleData(); save();
+      fillForm(sortedPhieu()[0] || emptyPhieu());
+      fillPAForm((state.phanAnh && state.phanAnh[0]) || emptyPA());
+      renderSummary(); renderRoad(); applyRoleUI();
+      toast('Đã khôi phục dữ liệu mẫu.');
+    }
+  });
+
   // ---------- Khởi động ----------
   buildForm();
   var first = sortedPhieu()[0];
   fillForm(first || emptyPhieu());
+  fillPAForm((state.phanAnh && state.phanAnh[0]) || emptyPA());
   renderRoad();
+  applyRoleUI();
   route();
 })();
 </script>

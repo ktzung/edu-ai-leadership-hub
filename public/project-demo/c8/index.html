@@ -40,6 +40,27 @@
   h1,h2,h3,h4{line-height:1.3; margin:0}
   a{color:var(--primary)}
 
+  /* Thanh điều khiển Demo (Cấp học & Vai trò) */
+  .demo-bar{background:#0f172a; color:#e2e8f0; border-bottom:1px solid rgba(255,255,255,.12); font-size:14px}
+  .demo-bar-inner{max-width:1240px; margin:0 auto; padding:6px 20px; display:flex; align-items:center; justify-content:space-between; gap:10px 16px; flex-wrap:wrap}
+  .demo-group{display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0}
+  .demo-lbl{font-weight:700; color:#94a3b8; white-space:nowrap}
+  .lv-switch{display:inline-flex; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:9px; padding:2px; gap:2px; flex-wrap:wrap}
+  .lv-btn{background:transparent; border:0; color:#cbd5e1; padding:4px 10px; border-radius:7px; cursor:pointer; font-size:14px; font-weight:600; white-space:nowrap}
+  .lv-btn:hover{color:#fff; background:rgba(255,255,255,.1)}
+  .lv-btn.active{background:var(--primary); color:#fff}
+  .role-select{background:#1e293b; color:#fff; border:1px solid rgba(255,255,255,.25); border-radius:8px; padding:4px 10px; font-size:14px; font-weight:600; max-width:100%}
+  .role-badge{display:inline-block; background:rgba(255,255,255,.12); color:#fde68a; border:1px solid rgba(253,230,138,.3); border-radius:99px; padding:2px 10px; font-size:13px; font-weight:600; max-width:100%}
+  .demo-btn{background:rgba(255,255,255,.1); color:#f8fafc; border:1px solid rgba(255,255,255,.25); border-radius:8px; padding:4px 10px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap}
+  .demo-btn:hover{background:rgba(255,255,255,.2)}
+  .demo-btn:disabled,.btn:disabled,.icon-btn:disabled{opacity:.45; cursor:not-allowed}
+  .modal-backdrop{position:fixed; inset:0; background:rgba(15,23,42,.55); display:grid; place-items:center; padding:16px; z-index:120}
+  .modal-backdrop[hidden]{display:none}
+  .modal{background:#fff; border-radius:var(--radius); border:1px solid var(--line); box-shadow:0 20px 45px rgba(15,23,42,.25); width:min(560px,100%); max-height:90vh; overflow-y:auto; padding:20px}
+  .modal-head{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px}
+  .modal-head h2{font-size:19px; color:var(--primary-dark); margin:0}
+  .modal-foot{display:flex; justify-content:flex-end; gap:8px; margin-top:16px; flex-wrap:wrap}
+
   /* Đầu trang */
   .site-header{background:linear-gradient(120deg,var(--primary-dark),var(--primary) 60%,var(--accent)); color:#fff; position:sticky; top:0; z-index:50; box-shadow:0 2px 12px rgba(0,0,0,.15)}
   .header-inner{max-width:1240px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; gap:16px; position:relative}
@@ -319,7 +340,7 @@
   }
   @media print{
     body{background:#fff; font-size:12.5pt; line-height:1.45}
-    .site-header,.site-footer,.no-print,.toast,.edit-hint,.toc,.prio,.hero{display:none !important}
+    .demo-bar,.site-header,.site-footer,.no-print,.toast,.edit-hint,.toc,.prio,.hero,.modal-backdrop{display:none !important}
     main{padding:0; max-width:none}
     .doc-layout{display:block}
     .card{box-shadow:none; border:0; padding:0}
@@ -334,6 +355,31 @@
 </style>
 </head>
 <body>
+
+<div class="demo-bar no-print" id="demoBar" role="region" aria-label="Thanh chuyển cấp học và vai trò">
+  <div class="demo-bar-inner">
+    <div class="demo-group">
+      <span class="demo-lbl">Cấp học:</span>
+      <div class="lv-switch" id="lvSwitch" role="group" aria-label="Chọn cấp học">
+        <button type="button" class="lv-btn" data-lv-btn="MN">Mầm non</button>
+        <button type="button" class="lv-btn" data-lv-btn="TH">Tiểu học</button>
+        <button type="button" class="lv-btn" data-lv-btn="THCS">THCS</button>
+        <button type="button" class="lv-btn" data-lv-btn="THPT">THPT</button>
+      </div>
+    </div>
+    <div class="demo-group">
+      <label class="demo-lbl" for="roleSelect">Vai trò:</label>
+      <select class="role-select" id="roleSelect">
+        <option value="principal">Hiệu trưởng / Quản trị</option>
+        <option value="editor">Tổ trưởng / Biên tập viên</option>
+        <option value="teacher">Giáo viên</option>
+        <option value="parent">Phụ huynh / Khách</option>
+      </select>
+      <span class="role-badge" id="roleBadge"></span>
+      <button type="button" class="demo-btn" id="btnResetAll">Khôi phục dữ liệu mẫu</button>
+    </div>
+  </div>
+</div>
 
 <header class="site-header">
   <div class="header-inner">
@@ -381,10 +427,13 @@
         <p id="heroDesc">Trường THCS Minh Họa, xã Minh Họa, tỉnh Nghệ An – trọng tâm: dạy học số, đánh giá, quản trị dữ liệu học sinh, giáo dục công dân số.</p>
         <div class="hero-meta">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="capNhat">Cập nhật: 18/12/2026</span></span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>10 mục nội dung</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="secCount">10 mục nội dung</span></span>
+          <span class="badge b-warn" id="deAnStatusBadge">Dự thảo</span>
         </div>
       </div>
       <div class="hero-actions">
+        <button class="btn btn-light" id="btnAddSec">+ Thêm mục</button>
+        <button class="btn btn-light" id="btnApproveDeAn">Duyệt đề án</button>
         <button class="btn btn-light" id="btnEdit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg><span id="btnEditText">Chỉnh sửa</span></button>
         <button class="btn btn-light" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>In đề án</button>
         <button class="btn btn-light" id="btnResetDeAn">Khôi phục bản mẫu</button>
@@ -434,7 +483,10 @@
   <section class="view" id="view-tu-danh-gia">
     <div class="page-head"><div><h1><span class="tag">P1</span>Tự đánh giá chuyển đổi số và kênh kết nối phụ huynh</h1><p>Thang 5 mức: 1 – Chưa bắt đầu; 3 – Đang triển khai; 5 – Thành thạo, lan tỏa. Kênh thông báo chính thức thay thế việc gửi tin rời rạc qua nhiều nhóm.</p></div></div>
     <div class="stat-row" id="tdgStats"></div>
-    <div class="card"><h2>Mức độ chuyển đổi số theo lĩnh vực</h2><div id="tdgList"></div></div>
+    <div class="card">
+      <div class="card-head"><h2>Mức độ chuyển đổi số theo lĩnh vực</h2><button class="btn btn-sm btn-primary" id="tdg_add">+ Thêm lĩnh vực</button></div>
+      <div id="tdgList"></div>
+    </div>
     <div class="grid-2 mt">
       <div class="card"><h2>Kênh kết nối phụ huynh – thông báo mới nhất</h2><div id="tbList"></div></div>
       <div class="card">
@@ -455,7 +507,10 @@
   <section class="view" id="view-raci">
     <div class="page-head"><div><h1><span class="tag">P2</span>Ma trận RACI, quy tắc văn hóa số, kế hoạch 30 ngày</h1><p>Phân định vai trò từng bộ phận, thống nhất quy tắc ứng xử số và các việc cần làm trong 30 ngày đầu triển khai</p></div></div>
     <div class="card">
-      <h2>Ma trận phân công RACI</h2>
+      <div class="card-head">
+        <h2>Ma trận phân công RACI</h2>
+        <div class="actions"><button class="btn btn-sm btn-primary" id="raci_addTask">+ Thêm nhiệm vụ</button><button class="btn btn-sm" id="raci_addRole">+ Thêm bộ phận</button></div>
+      </div>
       <div class="raci-legend"><span><b>R</b>Thực hiện</span><span><b>A</b>Chịu trách nhiệm cuối cùng</span><span><b>C</b>Tham vấn</span><span><b>I</b>Được thông báo</span></div>
       <div class="table-wrap"><table class="raci-table" id="raciTable"></table></div>
       <p class="note" style="margin:10px 0 0">Mỗi nhiệm vụ cần có đúng một bộ phận giữ vai trò A. Nhiệm vụ chưa đáp ứng sẽ được đánh dấu.</p>
@@ -489,14 +544,20 @@
       </div>
     </div>
     <div class="grid-2 mt">
-      <div class="card"><h2>Biểu mẫu báo cáo thống nhất</h2><div class="table-wrap"><table><thead><tr><th>Biểu mẫu</th><th>Kì báo cáo</th><th>Nguồn số liệu</th><th>Phụ trách</th></tr></thead><tbody id="bmBody"></tbody></table></div></div>
+      <div class="card">
+        <div class="card-head"><h2>Biểu mẫu báo cáo thống nhất</h2><button class="btn btn-sm btn-primary" id="bm_add">+ Thêm biểu mẫu</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Biểu mẫu</th><th>Kì báo cáo</th><th>Nguồn số liệu</th><th>Phụ trách</th><th></th></tr></thead><tbody id="bmBody"></tbody></table></div>
+      </div>
       <div class="card">
         <h2>Quy trình chuẩn lập báo cáo</h2>
         <ul class="clist" id="l_quyTrinh"></ul>
         <div class="add-row"><input id="a_quyTrinh" placeholder="Nhập bước mới" aria-label="Bước mới"><button class="btn btn-primary" data-ladd="quyTrinh">Thêm</button></div>
       </div>
     </div>
-    <div class="card mt"><h2>Chỉ số trước – sau khi áp dụng</h2><div class="table-wrap"><table><thead><tr><th>Chỉ số</th><th>Trước</th><th>Sau</th><th>Đơn vị</th><th>Mức cải thiện</th></tr></thead><tbody id="tsBody"></tbody></table></div></div>
+    <div class="card mt">
+      <div class="card-head"><h2>Chỉ số trước – sau khi áp dụng</h2><button class="btn btn-sm btn-primary" id="ts_add">+ Thêm chỉ số</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Chỉ số</th><th>Trước</th><th>Sau</th><th>Đơn vị</th><th>Mức cải thiện</th><th></th></tr></thead><tbody id="tsBody"></tbody></table></div>
+    </div>
   </section>
 
   <!-- P4 DỮ LIỆU SẠCH, PHÂN QUYỀN, QUY CHẾ, SỰ CỐ -->
@@ -505,11 +566,11 @@
     <div class="stat-row" id="dlStats"></div>
     <div class="stack">
       <div class="card">
-        <div class="card-head"><h2>Dữ liệu sạch (mẫu ẩn danh)</h2><button class="btn btn-sm" id="dl_add">Thêm bản ghi mẫu</button></div>
-        <div class="table-wrap"><table><thead><tr><th>Mã học sinh</th><th>Lớp</th><th>Tình trạng</th><th>Ghi chú</th></tr></thead><tbody id="dlBody"></tbody></table></div>
+        <div class="card-head"><h2>Dữ liệu sạch (mẫu ẩn danh)</h2><button class="btn btn-sm btn-primary" id="dl_add">+ Thêm bản ghi mẫu</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Mã học sinh</th><th>Lớp</th><th>Tình trạng</th><th>Ghi chú</th><th></th></tr></thead><tbody id="dlBody"></tbody></table></div>
       </div>
       <div class="card">
-        <h2>Ma trận phân quyền truy cập</h2>
+        <div class="card-head"><h2>Ma trận phân quyền truy cập</h2><button class="btn btn-sm btn-primary" id="pq_add">+ Thêm loại dữ liệu</button></div>
         <div class="table-wrap"><table id="pqTable"></table></div>
         <p class="note" style="margin:10px 0 0">Giáo viên chỉ truy cập dữ liệu trong phạm vi lớp, môn được phân công. Thay đổi quyền do Hiệu trưởng phê duyệt.</p>
       </div>
@@ -563,8 +624,8 @@
     <div class="page-head"><div><h1><span class="tag">P6</span>Bảng điều khiển chỉ số và kỹ năng AI</h1><p>Theo dõi tiến độ so với mục tiêu năm 2030; nhập giá trị hiện tại để cập nhật</p></div></div>
     <div class="stat-row" id="csStats"></div>
     <div class="grid-2">
-      <div class="card"><h2>Chỉ số đánh giá đề án</h2><div id="csList"></div></div>
-      <div class="card"><h2>Kỹ năng AI của đội ngũ</h2><p class="note" style="margin:0 0 4px">Tỉ lệ giáo viên đạt mức thành thạo (%), mục tiêu 100% vào năm 2030.</p><div id="kyList"></div></div>
+      <div class="card"><div class="card-head"><h2>Chỉ số đánh giá đề án</h2><button class="btn btn-sm btn-primary" id="cs_add">+ Thêm chỉ số</button></div><div id="csList"></div></div>
+      <div class="card"><div class="card-head"><h2>Kỹ năng AI của đội ngũ</h2><button class="btn btn-sm btn-primary" id="ky_add">+ Thêm kỹ năng</button></div><p class="note" style="margin:0 0 4px">Tỉ lệ giáo viên đạt mức thành thạo (%), mục tiêu 100% vào năm 2030.</p><div id="kyList"></div></div>
     </div>
   </section>
 
@@ -583,7 +644,10 @@
         <button class="btn btn-primary" id="dg_add">Thêm phiếu</button>
       </div>
     </div>
-    <h2 class="mt" style="font-size:20px; color:var(--primary-dark); margin-bottom:12px">Lộ trình 3 giai đoạn</h2>
+    <div class="card-head mt" style="margin-bottom:12px">
+      <h2 style="font-size:20px; color:var(--primary-dark)">Lộ trình 3 giai đoạn</h2>
+      <button class="btn btn-sm btn-primary" id="lt_add">+ Thêm giai đoạn</button>
+    </div>
     <div class="timeline" id="ltList"></div>
   </section>
 
@@ -640,14 +704,36 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div class="modal-backdrop no-print" id="crudModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle">Chỉnh sửa</h2>
+      <button type="button" class="btn btn-sm" id="modalClose" aria-label="Đóng">Đóng</button>
+    </div>
+    <div id="modalBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="modalCancel">Hủy</button>
+      <button type="button" class="btn btn-primary" id="modalSave">Lưu</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   'use strict';
-  const _rawLv = (new URLSearchParams(location.search).get('lv') || 'THCS').toUpperCase();
-  const LV = ['MN','TH','THCS','THPT'].indexOf(_rawLv) >= 0 ? _rawLv : 'THCS';
+  var _rawLv = (new URLSearchParams(location.search).get('lv') || 'THCS').toUpperCase();
+  var LV = ['MN','TH','THCS','THPT'].indexOf(_rawLv) >= 0 ? _rawLv : 'THCS';
   document.documentElement.setAttribute('data-lv', LV);
 
   var KEY = 'thcsMinhHoa_deAn_v2_' + LV;
+  var ROLES = {
+    principal: {label:'Hiệu trưởng / Quản trị', badge:'Toàn quyền: Thêm · Sửa · Duyệt · Xóa · Khôi phục', create:true, edit:true, approve:true, del:true, reset:true, perm:true},
+    editor:    {label:'Tổ trưởng / Biên tập viên', badge:'Chuyên môn: Tạo · Sửa · Cập nhật mục nội bộ', create:true, edit:true, approve:false, del:false, reset:false, perm:false},
+    teacher:   {label:'Giáo viên', badge:'Cá nhân: Thêm & sửa công việc, câu lệnh, dự giờ', create:true, editLimited:true, approve:false, del:false, reset:false, perm:false},
+    parent:    {label:'Phụ huynh / Khách', badge:'Chỉ xem: Đề án, thông báo & thống kê công khai', create:false, edit:false, approve:false, del:false, reset:false, perm:false}
+  };
+  var currentRole = 'principal';
+  function roleCfg(){ return ROLES[currentRole] || ROLES.principal; }
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function fmtDate(d){ var p = String(d || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : (d || ''); }
@@ -1102,20 +1188,26 @@
   };
 
   var CFG = LV_DATA[LV];
-  document.title = 'Đề án chuyển đổi số và AI 2026–2030 – ' + CFG.school;
-  $('brandLogo').textContent = CFG.initials;
-  $('brandName').textContent = CFG.school;
-  $('brandSub').textContent = CFG.slogan;
-  $('heroDesc').textContent = CFG.heroDesc;
-  $('heroDecor').innerHTML = CFG.decorSvg || '';
-  $('printSchool').innerHTML = '<strong>' + esc(CFG.school.toUpperCase()) + '</strong><br>' + esc(CFG.addr);
-  $('footSchool').textContent = CFG.school;
-  $('footAddr').textContent = CFG.addr;
-  $('footSlogan').textContent = CFG.slogan;
-  $('footCopy').textContent = '© 2026 ' + CFG.school + ' · Đề án ứng dụng chuyển đổi số và trí tuệ nhân tạo';
-  $('tb_doiTuong').innerHTML = opts(CFG.doiTuongOpts);
-  $('dg_lop').innerHTML = opts(CFG.lopOpts);
-  $('dg_mon').innerHTML = opts(CFG.monOpts);
+  function applyBranding(){
+    document.title = 'Đề án chuyển đổi số và AI 2026–2030 – ' + CFG.school;
+    $('brandLogo').textContent = CFG.initials;
+    $('brandName').textContent = CFG.school;
+    $('brandSub').textContent = CFG.slogan;
+    $('heroDesc').textContent = CFG.heroDesc;
+    $('heroDecor').innerHTML = CFG.decorSvg || '';
+    $('printSchool').innerHTML = '<strong>' + esc(CFG.school.toUpperCase()) + '</strong><br>' + esc(CFG.addr);
+    $('footSchool').textContent = CFG.school;
+    $('footAddr').textContent = CFG.addr;
+    $('footSlogan').textContent = CFG.slogan;
+    $('footCopy').textContent = '© 2026 ' + CFG.school + ' · Đề án ứng dụng chuyển đổi số và trí tuệ nhân tạo';
+    $('tb_doiTuong').innerHTML = opts(CFG.doiTuongOpts);
+    $('dg_lop').innerHTML = opts(CFG.lopOpts);
+    $('dg_mon').innerHTML = opts(CFG.monOpts);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lv-btn]'), function(b){
+      b.classList.toggle('active', b.getAttribute('data-lv-btn') === LV);
+    });
+  }
+  applyBranding();
 
   var PRODUCTS = [
     {code:'P1', ten:'Tự đánh giá chuyển đổi số và kênh kết nối phụ huynh', menu:'Tự đánh giá và kết nối phụ huynh', moTa:'Đánh giá mức độ chuyển đổi số theo 6 lĩnh vực và vận hành kênh thông báo chính thức với phụ huynh.', route:'tu-danh-gia', mau:'#7c3aed', nhom:'Đánh giá và tổ chức'},
@@ -1164,7 +1256,7 @@
   function sampleData(){
     return {
       phienBan:2,
-      deAn:{sec:sampleSections(), capNhat:'2026-12-18'},
+      deAn:{sec:sampleSections(), sections:SECTIONS.map(function(s){ return {id:s.id, ten:s.ten, custom:false}; }), status:'Dự thảo', capNhat:'2026-12-18'},
       sanPham:{P1:true, P2:true, P3:true, P4:true, P5:true, P6:true, P7:false},
       // P1
       tuDanhGia: CFG.tuDanhGia.slice(),
@@ -1256,13 +1348,15 @@
   }
 
   // ---------- Lưu trữ ----------
-  function valid(d){ return !!(d && d.deAn && d.deAn.sec && d.sanPham && d.raci && Array.isArray(d.raci.viec) && Array.isArray(d.loTrinh) && d.loTrinh.length === 3); }
+  function valid(d){ return !!(d && d.deAn && d.deAn.sec && d.sanPham && d.raci && Array.isArray(d.raci.viec) && Array.isArray(d.loTrinh) && d.loTrinh.length >= 1); }
   function fill(d){
     var s = sampleData();
     Object.keys(s).forEach(function(k){
       if(d[k] === undefined || d[k] === null) d[k] = s[k];
       else if(Array.isArray(s[k]) && !Array.isArray(d[k])) d[k] = s[k];
     });
+    if(!Array.isArray(d.deAn.sections) || !d.deAn.sections.length) d.deAn.sections = SECTIONS.map(function(x){ return {id:x.id, ten:x.ten, custom:false}; });
+    if(!d.deAn.status) d.deAn.status = 'Dự thảo';
     return d;
   }
   function load(){
@@ -1346,30 +1440,70 @@
   }
   function stats(items){ return items.map(function(s){ return '<div class="stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join(''); }
 
+  // Modal dùng chung
+  var modalEl = $('crudModal'), modalOnSave = null;
+  function openModal(title, html, onSave){
+    $('modalTitle').textContent = title;
+    $('modalBody').innerHTML = html;
+    modalOnSave = onSave;
+    modalEl.hidden = false;
+  }
+  function closeModal(){ modalEl.hidden = true; modalOnSave = null; }
+  $('modalClose').addEventListener('click', closeModal);
+  $('modalCancel').addEventListener('click', closeModal);
+  $('modalSave').addEventListener('click', function(){ if(modalOnSave && modalOnSave() !== false) closeModal(); });
+
   // Danh sách văn bản và danh sách kiểm tra dùng chung
   var LIST_KEYS = {vanHoaSo:'list', quyChe:'list', quyTrinh:'list', keHoach30:'check', suCo:'check'};
   function renderList(key){
     var el = $('l_' + key); if(!el) return;
+    var r = roleCfg();
     el.innerHTML = state[key].length ? state[key].map(function(t, i){
-      return '<li><span class="ndot">' + (i + 1) + '</span><span class="txt">' + esc(t) + '</span><button class="icon-btn" data-ldel="' + key + '" data-i="' + i + '">Xóa</button></li>';
+      return '<li><span class="ndot">' + (i + 1) + '</span><span class="txt">' + esc(t) + '</span>' +
+        '<button class="btn btn-sm" data-ledit="' + key + '" data-i="' + i + '"' + (r.edit ? '' : ' disabled') + '>Sửa</button>' +
+        '<button class="icon-btn" data-ldel="' + key + '" data-i="' + i + '"' + (r.del ? '' : ' disabled') + '>Xóa</button></li>';
     }).join('') : '<li class="note">Chưa có nội dung.</li>';
   }
   function renderChecks(key){
     var el = $('l_' + key); if(!el) return;
-    var arr = state[key];
+    var arr = state[key], r = roleCfg();
     el.innerHTML = arr.length ? arr.map(function(c, i){
-      return '<li class="' + (c.xong ? 'done' : '') + '"><input type="checkbox" data-lchk="' + key + '" data-i="' + i + '"' + (c.xong ? ' checked' : '') + ' aria-label="' + esc(c.ten) + '"><span class="txt">' + (c.tuan ? '<strong>' + esc(c.tuan) + ':</strong> ' : '') + esc(c.ten) + '</span><button class="icon-btn" data-ldel="' + key + '" data-i="' + i + '">Xóa</button></li>';
+      return '<li class="' + (c.xong ? 'done' : '') + '"><input type="checkbox" data-lchk="' + key + '" data-i="' + i + '"' + (c.xong ? ' checked' : '') + (r.edit || r.editLimited ? '' : ' disabled') + ' aria-label="' + esc(c.ten) + '"><span class="txt">' + (c.tuan ? '<strong>' + esc(c.tuan) + ':</strong> ' : '') + esc(c.ten) + '</span>' +
+        '<button class="btn btn-sm" data-ledit="' + key + '" data-i="' + i + '"' + (r.edit ? '' : ' disabled') + '>Sửa</button>' +
+        '<button class="icon-btn" data-ldel="' + key + '" data-i="' + i + '"' + (r.del ? '' : ' disabled') + '>Xóa</button></li>';
     }).join('') : '<li class="note">Chưa có nội dung.</li>';
     var p = $('p_' + key); if(p) p.textContent = countDone(arr) + '/' + arr.length + ' đã hoàn thành';
   }
   function rerenderKey(k){ if(LIST_KEYS[k] === 'list') renderList(k); else renderChecks(k); if(current === 'du-lieu') renderDLStats(); }
   document.addEventListener('click', function(e){
-    var d = e.target.closest('[data-ldel]'), a = e.target.closest('[data-ladd]');
+    var d = e.target.closest('[data-ldel]'), a = e.target.closest('[data-ladd]'), ed = e.target.closest('[data-ledit]');
+    if(ed){
+      if(!roleCfg().edit){ toast('Vai trò hiện tại không có quyền sửa mục này.'); return; }
+      var ek = ed.getAttribute('data-ledit'), ei = +ed.getAttribute('data-i');
+      if(LIST_KEYS[ek] === 'list'){
+        openModal('Sửa nội dung', '<div class="field"><label for="m_ltxt">Nội dung</label><textarea id="m_ltxt" rows="3">' + esc(state[ek][ei]) + '</textarea></div>', function(){
+          var v = $('m_ltxt').value.trim(); if(!v){ toast('Không được để trống.'); return false; }
+          state[ek][ei] = v; save(); rerenderKey(ek); toast('Đã cập nhật.');
+        });
+      } else {
+        var cur = state[ek][ei];
+        openModal('Sửa mục kiểm tra',
+          (ek === 'keHoach30' ? '<div class="field" style="margin-bottom:10px"><label for="m_ltuan">Tuần</label><select id="m_ltuan">' + opts(['Tuần 1','Tuần 2','Tuần 3','Tuần 4'], cur.tuan) + '</select></div>' : '') +
+          '<div class="field"><label for="m_lten">Nội dung</label><textarea id="m_lten" rows="3">' + esc(cur.ten) + '</textarea></div>',
+          function(){
+            var v = $('m_lten').value.trim(); if(!v){ toast('Không được để trống.'); return false; }
+            cur.ten = v; if(ek === 'keHoach30') cur.tuan = $('m_ltuan').value;
+            save(); rerenderKey(ek); toast('Đã cập nhật.');
+          });
+      }
+    }
     if(d){
+      if(!roleCfg().del){ toast('Chỉ Hiệu trưởng / Quản trị được xóa.'); return; }
       var k = d.getAttribute('data-ldel');
       if(confirm('Xóa mục này?')){ state[k].splice(+d.getAttribute('data-i'), 1); save(); rerenderKey(k); toast('Đã xóa.'); }
     }
     if(a){
+      if(!roleCfg().create){ toast('Vai trò hiện tại chỉ có quyền xem.'); return; }
       var key = a.getAttribute('data-ladd'), inp = $('a_' + key), v = inp.value.trim();
       if(!v){ toast('Vui lòng nhập nội dung.'); return; }
       if(LIST_KEYS[key] === 'list') state[key].push(v);
@@ -1379,6 +1513,7 @@
   });
   document.addEventListener('change', function(e){
     var k = e.target.getAttribute && e.target.getAttribute('data-lchk'); if(!k) return;
+    if(!roleCfg().edit && !roleCfg().editLimited){ e.target.checked = !e.target.checked; toast('Vai trò hiện tại chỉ có quyền xem.'); return; }
     state[k][+e.target.getAttribute('data-i')].xong = e.target.checked; save(); rerenderKey(k);
   });
 
@@ -1426,15 +1561,26 @@
   }
 
   function renderDeAn(){
+    var r = roleCfg();
+    if(!r.edit) editing = false;
+    var secs = state.deAn.sections || SECTIONS.map(function(s){ return {id:s.id, ten:s.ten, custom:false}; });
     $('prio').innerHTML = PRIO.map(function(p){ return '<a class="prio-card" href="#' + p.route + '" style="border-left-color:' + p.c + '"><div class="prio-ic" style="background:' + p.bg + ';color:' + p.c + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p.p + '</svg></div><div><h3>' + p.t + '<span class="pc-code" style="background:' + p.c + '">' + p.code + '</span></h3><p>' + p.d + '</p></div></a>'; }).join('');
-    $('toc').innerHTML = SECTIONS.map(function(s){ return '<li><a href="#de-an" data-goto="sec-' + s.id + '">' + esc(s.ten) + '</a></li>'; }).join('');
-    $('secList').innerHTML = SECTIONS.map(function(s, i){
-      return '<section class="sec" id="sec-' + s.id + '"><h2><span class="num">' + (i + 1) + '</span>' + esc(s.ten) + '</h2>' +
+    $('toc').innerHTML = secs.map(function(s){ return '<li><a href="#de-an" data-goto="sec-' + s.id + '">' + esc(s.ten) + '</a></li>'; }).join('');
+    $('secList').innerHTML = secs.map(function(s, i){
+      return '<section class="sec" id="sec-' + s.id + '"><h2 style="justify-content:space-between">' +
+        '<span><span class="num">' + (i + 1) + '</span><span' + (editing ? ' contenteditable="true" data-sectitle="' + s.id + '"' : '') + '>' + esc(s.ten) + '</span></span>' +
+        (s.custom ? '<button type="button" class="icon-btn no-print" data-secdel="' + s.id + '"' + (r.del || r.edit ? '' : ' disabled') + '>Xóa mục</button>' : '') +
+        '</h2>' +
         '<div class="sec-body" data-sec="' + s.id + '"' + (editing ? ' contenteditable="true"' : '') + '>' + sanitize(state.deAn.sec[s.id] || '') + '</div>' + dynBlock(s.id) + '</section>';
     }).join('');
     $('doc').classList.toggle('editing', editing);
     $('btnEditText').textContent = editing ? 'Kết thúc chỉnh sửa' : 'Chỉnh sửa';
     $('capNhat').textContent = 'Cập nhật: ' + fmtDate(state.deAn.capNhat);
+    $('secCount').textContent = secs.length + ' mục nội dung';
+    var st = state.deAn.status || 'Dự thảo';
+    var sb = $('deAnStatusBadge');
+    sb.textContent = st;
+    sb.className = 'badge ' + (st === 'Đã phê duyệt' ? 'b-ok' : 'b-warn');
   }
   $('toc').addEventListener('click', function(e){
     var a = e.target.closest('[data-goto]'); if(!a) return;
@@ -1442,18 +1588,64 @@
   });
   var secTimer;
   $('secList').addEventListener('input', function(e){
+    var bt = e.target.closest('[data-sectitle]');
+    if(bt){
+      var sid = bt.getAttribute('data-sectitle');
+      var secObj = (state.deAn.sections || []).filter(function(x){ return x.id === sid; })[0];
+      if(secObj) secObj.ten = bt.innerText.trim() || secObj.ten;
+      clearTimeout(secTimer); secTimer = setTimeout(save, 400);
+      return;
+    }
     var b = e.target.closest('[data-sec]'); if(!b) return;
     state.deAn.sec[b.getAttribute('data-sec')] = b.innerHTML;
     state.deAn.capNhat = today();
     clearTimeout(secTimer); secTimer = setTimeout(save, 400);
   });
+  $('secList').addEventListener('click', function(e){
+    var d = e.target.closest('[data-secdel]'); if(!d) return;
+    if(!roleCfg().del && !roleCfg().edit){ toast('Vai trò hiện tại không có quyền xóa mục.'); return; }
+    var sid = d.getAttribute('data-secdel');
+    if(confirm('Xóa mục phụ này khỏi đề án?')){
+      state.deAn.sections = (state.deAn.sections || []).filter(function(x){ return x.id !== sid; });
+      delete state.deAn.sec[sid];
+      save(); renderDeAn(); toast('Đã xóa mục khỏi đề án.');
+    }
+  });
+  $('btnAddSec').addEventListener('click', function(){
+    if(!roleCfg().edit){ toast('Vai trò hiện tại không có quyền thêm mục đề án.'); return; }
+    openModal('Thêm mục đề án mới',
+      '<div class="stack" style="gap:10px">' +
+      '<div class="field"><label for="m_secten">Tên mục mới</label><input id="m_secten" placeholder="Ví dụ: Phụ lục triển khai theo khối lớp"></div>' +
+      '<div class="field"><label for="m_secnd">Nội dung ban đầu</label><textarea id="m_secnd" rows="4" placeholder="Nhập nội dung mục..."></textarea></div>' +
+      '</div>',
+      function(){
+        var ten = $('m_secten').value.trim(); if(!ten){ toast('Vui lòng nhập tên mục.'); return false; }
+        var id = 'sec_' + Date.now().toString(36);
+        if(!Array.isArray(state.deAn.sections)) state.deAn.sections = SECTIONS.map(function(s){ return {id:s.id, ten:s.ten, custom:false}; });
+        state.deAn.sections.push({id:id, ten:ten, custom:true});
+        state.deAn.sec[id] = '<p>' + esc($('m_secnd').value.trim() || 'Đang cập nhật nội dung.') + '</p>';
+        state.deAn.capNhat = today();
+        save(); renderDeAn(); toast('Đã thêm mục mới vào đề án.');
+      });
+  });
+  $('btnApproveDeAn').addEventListener('click', function(){
+    if(!roleCfg().approve){ toast('Chỉ Hiệu trưởng / Quản trị được phê duyệt đề án.'); return; }
+    var order = ['Dự thảo','Đã trình Hội đồng','Đã phê duyệt'];
+    var cur = order.indexOf(state.deAn.status || 'Dự thảo');
+    state.deAn.status = order[(cur + 1) % order.length];
+    state.deAn.capNhat = today();
+    save(); renderDeAn(); toast('Trạng thái đề án: ' + state.deAn.status);
+  });
   $('btnEdit').addEventListener('click', function(){
+    if(!roleCfg().edit){ toast('Vai trò hiện tại không có quyền chỉnh sửa đề án.'); return; }
     editing = !editing; if(!editing) save();
     renderDeAn(); toast(editing ? 'Đã bật chế độ chỉnh sửa.' : 'Đã lưu nội dung đề án.');
   });
   $('btnResetDeAn').addEventListener('click', function(){
+    if(!roleCfg().reset){ toast('Chỉ Hiệu trưởng / Quản trị được khôi phục bản mẫu.'); return; }
     if(confirm('Khôi phục nội dung đề án mẫu? Nội dung đã sửa sẽ bị thay thế.')){
-      state.deAn = {sec:sampleSections(), capNhat:today()}; save(); renderDeAn(); toast('Đã khôi phục nội dung mẫu.');
+      state.deAn = {sec:sampleSections(), sections:SECTIONS.map(function(s){ return {id:s.id, ten:s.ten, custom:false}; }), status:'Dự thảo', capNhat:today()};
+      save(); renderDeAn(); toast('Đã khôi phục nội dung mẫu.');
     }
   });
 
@@ -1480,30 +1672,76 @@
 
   // ---------- P1: Tự đánh giá và kênh kết nối phụ huynh ----------
   function renderP1(){
-    var list = state.tuDanhGia;
+    var list = state.tuDanhGia, r = roleCfg();
     var low = list.filter(function(d){ return d.diem <= 2; }).length;
     $('tdgStats').innerHTML = stats([[num(avgTDG()) + '/5', 'Điểm tự đánh giá trung bình'], [low, 'Lĩnh vực cần ưu tiên'], [state.thongBao.length, 'Thông báo trên kênh chính thức']]);
     $('tdgList').innerHTML = list.map(function(d, i){
-      return '<div class="domain"><div><strong>' + esc(d.ten) + '</strong>' + svgBar(d.diem / 5 * 100, scoreColor(d.diem)) + '</div>' +
-        '<input type="range" min="1" max="5" step="1" value="' + d.diem + '" data-i="' + i + '" aria-label="Mức điểm ' + esc(d.ten) + '"><b>' + d.diem + '</b></div>';
+      return '<div class="domain"><div><strong>' + esc(d.ten) + '</strong>' + svgBar(d.diem / 5 * 100, scoreColor(d.diem)) +
+        '<div style="display:flex;gap:6px;margin-top:6px"><button type="button" class="btn btn-sm" data-tdgedit="' + i + '"' + (r.edit ? '' : ' disabled') + '>Sửa</button>' +
+        '<button type="button" class="icon-btn" data-tdgdel="' + i + '"' + (r.del && list.length > 1 ? '' : ' disabled') + '>Xóa</button></div></div>' +
+        '<input type="range" min="1" max="5" step="1" value="' + d.diem + '" data-i="' + i + '"' + (r.edit ? '' : ' disabled') + ' aria-label="Mức điểm ' + esc(d.ten) + '"><b>' + d.diem + '</b></div>';
     }).join('');
     if(!$('tb_ngay').value) $('tb_ngay').value = today();
     var tb = state.thongBao.slice().sort(function(a, b){ return (b.ngay || '').localeCompare(a.ngay || ''); });
     $('tbList').innerHTML = tb.length ? tb.map(function(t){
       var p = String(t.ngay || '').split('-');
       var idx = state.thongBao.indexOf(t);
-      return '<div class="notice"><div class="notice-date">' + (p[2] || '') + '<br>Tháng ' + (p[1] ? +p[1] : '') + '</div><div><h3>' + esc(t.tieuDe) + '</h3><p><span class="badge b-ok">' + esc(t.doiTuong) + '</span> ' + esc(t.noiDung) + '</p></div><button class="icon-btn" data-del="' + idx + '">Xóa</button></div>';
+      return '<div class="notice"><div class="notice-date">' + (p[2] || '') + '<br>Tháng ' + (p[1] ? +p[1] : '') + '</div><div><h3>' + esc(t.tieuDe) + '</h3><p><span class="badge b-ok">' + esc(t.doiTuong) + '</span> ' + esc(t.noiDung) + '</p></div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn btn-sm" data-tbedit="' + idx + '"' + (r.edit ? '' : ' disabled') + '>Sửa</button><button class="icon-btn" data-del="' + idx + '"' + (r.del ? '' : ' disabled') + '>Xóa</button></div></div>';
     }).join('') : '<p class="note">Chưa có thông báo.</p>';
   }
+  $('tdg_add').addEventListener('click', function(){
+    if(!roleCfg().create){ toast('Vai trò hiện tại không có quyền thêm.'); return; }
+    openModal('Thêm lĩnh vực tự đánh giá', '<div class="field"><label for="m_tdg">Tên lĩnh vực</label><input id="m_tdg" placeholder="Ví dụ: Học liệu số dùng chung"></div>', function(){
+      var ten = $('m_tdg').value.trim(); if(!ten){ toast('Vui lòng nhập tên lĩnh vực.'); return false; }
+      state.tuDanhGia.push({ten:ten, diem:3}); save(); renderP1(); toast('Đã thêm lĩnh vực.');
+    });
+  });
+  $('tdgList').addEventListener('click', function(e){
+    var ed = e.target.closest('[data-tdgedit]'), dl = e.target.closest('[data-tdgdel]');
+    if(ed){
+      if(!roleCfg().edit){ toast('Không có quyền sửa.'); return; }
+      var i = +ed.getAttribute('data-tdgedit');
+      openModal('Sửa lĩnh vực', '<div class="field"><label for="m_tdg">Tên lĩnh vực</label><input id="m_tdg" value="' + esc(state.tuDanhGia[i].ten) + '"></div>', function(){
+        var ten = $('m_tdg').value.trim(); if(!ten){ toast('Không được để trống.'); return false; }
+        state.tuDanhGia[i].ten = ten; save(); renderP1(); toast('Đã cập nhật lĩnh vực.');
+      });
+    }
+    if(dl){
+      if(!roleCfg().del){ toast('Chỉ Hiệu trưởng được xóa.'); return; }
+      if(confirm('Xóa lĩnh vực này?')){ state.tuDanhGia.splice(+dl.getAttribute('data-tdgdel'), 1); save(); renderP1(); toast('Đã xóa lĩnh vực.'); }
+    }
+  });
   $('tdgList').addEventListener('change', function(e){
     var i = e.target.getAttribute('data-i'); if(i === null) return;
+    if(!roleCfg().edit){ renderP1(); toast('Vai trò hiện tại chỉ có quyền xem.'); return; }
     state.tuDanhGia[+i].diem = +e.target.value; save(); renderP1(); toast('Đã cập nhật kết quả tự đánh giá.');
   });
   $('tbList').addEventListener('click', function(e){
-    var d = e.target.closest('[data-del]'); if(!d) return;
-    if(confirm('Xóa thông báo này?')){ state.thongBao.splice(+d.getAttribute('data-del'), 1); save(); renderP1(); toast('Đã xóa thông báo.'); }
+    var ed = e.target.closest('[data-tbedit]'), d = e.target.closest('[data-del]');
+    if(ed){
+      if(!roleCfg().edit){ toast('Không có quyền sửa thông báo.'); return; }
+      var i = +ed.getAttribute('data-tbedit'), item = state.thongBao[i];
+      openModal('Sửa thông báo',
+        '<div class="stack" style="gap:10px">' +
+        '<div class="field"><label for="m_tbtd">Tiêu đề</label><input id="m_tbtd" value="' + esc(item.tieuDe) + '"></div>' +
+        '<div class="field"><label for="m_tbdt">Đối tượng</label><select id="m_tbdt">' + opts(CFG.doiTuongOpts, item.doiTuong) + '</select></div>' +
+        '<div class="field"><label for="m_tbng">Ngày đăng</label><input id="m_tbng" type="date" value="' + esc(item.ngay) + '"></div>' +
+        '<div class="field"><label for="m_tbnd">Nội dung</label><textarea id="m_tbnd" rows="3">' + esc(item.noiDung) + '</textarea></div>' +
+        '</div>',
+        function(){
+          var td = $('m_tbtd').value.trim(); if(!td){ toast('Không được để trống tiêu đề.'); return false; }
+          item.tieuDe = td; item.doiTuong = $('m_tbdt').value; item.ngay = $('m_tbng').value || today(); item.noiDung = $('m_tbnd').value.trim();
+          save(); renderP1(); toast('Đã cập nhật thông báo.');
+        });
+    }
+    if(d){
+      if(!roleCfg().del){ toast('Chỉ Hiệu trưởng được xóa thông báo.'); return; }
+      if(confirm('Xóa thông báo này?')){ state.thongBao.splice(+d.getAttribute('data-del'), 1); save(); renderP1(); toast('Đã xóa thông báo.'); }
+    }
   });
   $('tb_add').addEventListener('click', function(){
+    if(!roleCfg().create){ toast('Vai trò hiện tại chỉ có quyền xem.'); return; }
     var td = $('tb_tieuDe').value.trim(); if(!td){ toast('Vui lòng nhập tiêu đề thông báo.'); return; }
     state.thongBao.push({tieuDe:td, ngay:$('tb_ngay').value || today(), doiTuong:$('tb_doiTuong').value, noiDung:$('tb_noiDung').value.trim()});
     $('tb_tieuDe').value = ''; $('tb_noiDung').value = ''; save(); renderP1(); toast('Đã đăng thông báo.');
@@ -1511,28 +1749,66 @@
 
   // ---------- P2: RACI, văn hóa số, kế hoạch 30 ngày ----------
   function renderRaci(){
-    var r = state.raci;
-    var head = '<thead><tr><th>Nhiệm vụ</th>' + r.vaiTro.map(function(v){ return '<th>' + esc(v) + '</th>'; }).join('') + '</tr></thead>';
+    var r = state.raci, rc = roleCfg();
+    var head = '<thead><tr><th>Nhiệm vụ</th>' + r.vaiTro.map(function(v, j){ return '<th>' + esc(v) + (rc.del && r.vaiTro.length > 2 ? ' <button type="button" class="icon-btn" style="padding:0 5px;font-size:12px" data-rroledel="' + j + '" title="Xóa bộ phận">×</button>' : '') + '</th>'; }).join('') + '<th></th></tr></thead>';
     var body = '<tbody>' + r.viec.map(function(v, i){
       var nA = (r.o[i] || []).filter(function(x){ return x === 'A'; }).length;
       return '<tr><td>' + esc(v) + (nA !== 1 ? ' <span class="badge b-bad">' + (nA ? 'Nhiều hơn một A' : 'Thiếu A') + '</span>' : '') + '</td>' +
         r.vaiTro.map(function(_, j){
           var val = (r.o[i] && r.o[i][j]) || '-';
-          return '<td><select data-i="' + i + '" data-j="' + j + '" aria-label="' + esc(v) + ' – ' + esc(r.vaiTro[j]) + '">' + ['R','A','C','I','-'].map(function(o){ return '<option value="' + o + '"' + (o === val ? ' selected' : '') + '>' + (o === '-' ? '–' : o) + '</option>'; }).join('') + '</select></td>';
-        }).join('') + '</tr>';
+          return '<td><select data-i="' + i + '" data-j="' + j + '"' + (rc.edit ? '' : ' disabled') + ' aria-label="' + esc(v) + ' – ' + esc(r.vaiTro[j]) + '">' + ['R','A','C','I','-'].map(function(o){ return '<option value="' + o + '"' + (o === val ? ' selected' : '') + '>' + (o === '-' ? '–' : o) + '</option>'; }).join('') + '</select></td>';
+        }).join('') +
+        '<td style="white-space:nowrap"><button type="button" class="btn btn-sm" data-rtaskedit="' + i + '"' + (rc.edit ? '' : ' disabled') + '>Sửa</button> <button type="button" class="icon-btn" data-rtaskdel="' + i + '"' + (rc.del && r.viec.length > 1 ? '' : ' disabled') + '>Xóa</button></td></tr>';
     }).join('') + '</tbody>';
     $('raciTable').innerHTML = head + body;
   }
   function renderP2(){ renderRaci(); renderList('vanHoaSo'); renderChecks('keHoach30'); }
+  $('raci_addTask').addEventListener('click', function(){
+    if(!roleCfg().create){ toast('Không có quyền thêm.'); return; }
+    openModal('Thêm nhiệm vụ RACI', '<div class="field"><label for="m_rt">Tên nhiệm vụ</label><input id="m_rt" placeholder="Ví dụ: Tập huấn an toàn số định kì"></div>', function(){
+      var t = $('m_rt').value.trim(); if(!t){ toast('Vui lòng nhập tên nhiệm vụ.'); return false; }
+      state.raci.viec.push(t);
+      state.raci.o.push(state.raci.vaiTro.map(function(_, idx){ return idx === 0 ? 'A' : (idx === 1 ? 'R' : '-'); }));
+      save(); renderRaci(); toast('Đã thêm nhiệm vụ.');
+    });
+  });
+  $('raci_addRole').addEventListener('click', function(){
+    if(!roleCfg().create){ toast('Không có quyền thêm.'); return; }
+    openModal('Thêm bộ phận / vai trò RACI', '<div class="field"><label for="m_rr">Tên bộ phận</label><input id="m_rr" placeholder="Ví dụ: Đoàn – Đội"></div>', function(){
+      var t = $('m_rr').value.trim(); if(!t){ toast('Vui lòng nhập tên bộ phận.'); return false; }
+      state.raci.vaiTro.push(t);
+      state.raci.o.forEach(function(row){ row.push('I'); });
+      save(); renderRaci(); toast('Đã thêm bộ phận.');
+    });
+  });
+  $('raciTable').addEventListener('click', function(e){
+    var ed = e.target.closest('[data-rtaskedit]'), dl = e.target.closest('[data-rtaskdel]'), rdl = e.target.closest('[data-rroledel]');
+    if(ed){
+      var i = +ed.getAttribute('data-rtaskedit');
+      openModal('Sửa tên nhiệm vụ', '<div class="field"><label for="m_rt">Nhiệm vụ</label><input id="m_rt" value="' + esc(state.raci.viec[i]) + '"></div>', function(){
+        var t = $('m_rt').value.trim(); if(!t){ toast('Không được để trống.'); return false; }
+        state.raci.viec[i] = t; save(); renderRaci(); toast('Đã cập nhật nhiệm vụ.');
+      });
+    }
+    if(dl && confirm('Xóa nhiệm vụ này khỏi ma trận RACI?')){
+      var idx = +dl.getAttribute('data-rtaskdel');
+      state.raci.viec.splice(idx, 1); state.raci.o.splice(idx, 1); save(); renderRaci(); toast('Đã xóa nhiệm vụ.');
+    }
+    if(rdl && confirm('Xóa bộ phận này khỏi ma trận RACI?')){
+      var j = +rdl.getAttribute('data-rroledel');
+      state.raci.vaiTro.splice(j, 1); state.raci.o.forEach(function(row){ row.splice(j, 1); }); save(); renderRaci(); toast('Đã xóa bộ phận.');
+    }
+  });
   $('raciTable').addEventListener('change', function(e){
     var i = e.target.getAttribute('data-i'), j = e.target.getAttribute('data-j'); if(i === null) return;
+    if(!roleCfg().edit){ renderRaci(); toast('Vai trò hiện tại chỉ có quyền xem.'); return; }
     if(!state.raci.o[+i]) state.raci.o[+i] = [];
     state.raci.o[+i][+j] = e.target.value; save(); renderRaci(); toast('Đã cập nhật phân công.');
   });
 
   // ---------- P3: Bảng công việc, biểu mẫu, quy trình, chỉ số trước – sau ----------
   function renderP3(){
-    var cv = state.congViec, td = today();
+    var cv = state.congViec, td = today(), r = roleCfg(), canMod = r.edit || r.editLimited;
     var done = cv.filter(function(c){ return c.tt === 2; }).length;
     var late = cv.filter(function(c){ return c.tt < 2 && c.han && c.han < td; }).length;
     $('cvStats').innerHTML = stats([[cv.length, 'Công việc đang theo dõi'], [done, 'Đã hoàn thành'], [late, 'Quá hạn']]);
@@ -1543,30 +1819,107 @@
         (items.length ? items.map(function(x){
           var c = x.c, isLate = c.tt < 2 && c.han && c.han < td;
           return '<div class="kitem"><strong>' + esc(c.ten) + '</strong><div class="meta">' + esc(c.nguoi) + ' · Hạn ' + fmtDate(c.han) + (isLate ? ' <span class="badge b-bad">Quá hạn</span>' : '') + '</div><div class="row">' +
-            (s > 0 ? '<button class="btn btn-sm" data-cvmove="' + x.i + '" data-d="-1">← Lùi lại</button>' : '') +
-            (s < 2 ? '<button class="btn btn-sm" data-cvmove="' + x.i + '" data-d="1">Chuyển tiếp →</button>' : '') +
-            '<button class="icon-btn" data-cvdel="' + x.i + '">Xóa</button></div></div>';
+            (s > 0 ? '<button class="btn btn-sm" data-cvmove="' + x.i + '" data-d="-1"' + (canMod ? '' : ' disabled') + '>← Lùi lại</button>' : '') +
+            (s < 2 ? '<button class="btn btn-sm" data-cvmove="' + x.i + '" data-d="1"' + (canMod ? '' : ' disabled') + '>Chuyển tiếp →</button>' : '') +
+            '<button class="btn btn-sm" data-cvedit="' + x.i + '"' + (canMod ? '' : ' disabled') + '>Sửa</button>' +
+            '<button class="icon-btn" data-cvdel="' + x.i + '"' + (r.del ? '' : ' disabled') + '>Xóa</button></div></div>';
         }).join('') : '<p class="note" style="margin:0">Không có công việc.</p>') + '</div>';
     }).join('');
-    $('bmBody').innerHTML = state.bieuMau.map(function(b){ return '<tr><td>' + esc(b.ten) + '</td><td>' + esc(b.ky) + '</td><td>' + esc(b.nguon) + '</td><td>' + esc(b.nguoi) + '</td></tr>'; }).join('');
+    $('bmBody').innerHTML = state.bieuMau.map(function(b, i){
+      return '<tr><td>' + esc(b.ten) + '</td><td>' + esc(b.ky) + '</td><td>' + esc(b.nguon) + '</td><td>' + esc(b.nguoi) + '</td>' +
+        '<td style="white-space:nowrap"><button class="btn btn-sm" data-bmedit="' + i + '"' + (r.edit ? '' : ' disabled') + '>Sửa</button> <button class="icon-btn" data-bmdel="' + i + '"' + (r.del ? '' : ' disabled') + '>Xóa</button></td></tr>';
+    }).join('');
     renderList('quyTrinh');
     $('tsBody').innerHTML = state.truocSau.map(function(t, i){
       var base = +t.truoc || 0, after = +t.sau || 0;
       var imp = base ? (t.giam ? (base - after) / base : (after - base) / base) * 100 : 0;
-      return '<tr><td>' + esc(t.ten) + '</td><td><input class="cell-input" type="number" min="0" data-ts="' + i + '" data-f="truoc" value="' + base + '" aria-label="Trước: ' + esc(t.ten) + '"></td>' +
-        '<td><input class="cell-input" type="number" min="0" data-ts="' + i + '" data-f="sau" value="' + after + '" aria-label="Sau: ' + esc(t.ten) + '"></td><td>' + esc(t.donVi) + '</td>' +
-        '<td><span class="badge ' + (imp > 0 ? 'b-ok' : 'b-bad') + '">' + (imp > 0 ? 'Cải thiện ' : 'Chưa cải thiện ') + Math.round(Math.abs(imp)) + '%</span></td></tr>';
+      return '<tr><td>' + esc(t.ten) + '</td><td><input class="cell-input" type="number" min="0" data-ts="' + i + '" data-f="truoc" value="' + base + '"' + (r.edit ? '' : ' disabled') + ' aria-label="Trước: ' + esc(t.ten) + '"></td>' +
+        '<td><input class="cell-input" type="number" min="0" data-ts="' + i + '" data-f="sau" value="' + after + '"' + (r.edit ? '' : ' disabled') + ' aria-label="Sau: ' + esc(t.ten) + '"></td><td>' + esc(t.donVi) + '</td>' +
+        '<td><span class="badge ' + (imp > 0 ? 'b-ok' : 'b-bad') + '">' + (imp > 0 ? 'Cải thiện ' : 'Chưa cải thiện ') + Math.round(Math.abs(imp)) + '%</span></td>' +
+        '<td style="white-space:nowrap"><button class="btn btn-sm" data-tsedit="' + i + '"' + (r.edit ? '' : ' disabled') + '>Sửa</button> <button class="icon-btn" data-tsdel="' + i + '"' + (r.del ? '' : ' disabled') + '>Xóa</button></td></tr>';
     }).join('');
   }
   $('cvBoard').addEventListener('click', function(e){
-    var m = e.target.closest('[data-cvmove]'), d = e.target.closest('[data-cvdel]');
+    var m = e.target.closest('[data-cvmove]'), d = e.target.closest('[data-cvdel]'), ed = e.target.closest('[data-cvedit]');
     if(m){ var c = state.congViec[+m.getAttribute('data-cvmove')]; c.tt = Math.max(0, Math.min(2, c.tt + (+m.getAttribute('data-d')))); save(); renderP3(); toast('Đã chuyển sang “' + TT_CV[c.tt] + '”.'); }
+    if(ed){
+      var idx = +ed.getAttribute('data-cvedit'), item = state.congViec[idx];
+      openModal('Sửa công việc',
+        '<div class="stack" style="gap:10px">' +
+        '<div class="field"><label for="m_cvten">Tên công việc</label><input id="m_cvten" value="' + esc(item.ten) + '"></div>' +
+        '<div class="field"><label for="m_cvng">Người thực hiện</label><input id="m_cvng" value="' + esc(item.nguoi) + '"></div>' +
+        '<div class="field"><label for="m_cvhan">Hạn hoàn thành</label><input id="m_cvhan" type="date" value="' + esc(item.han) + '"></div>' +
+        '</div>',
+        function(){
+          var t = $('m_cvten').value.trim(); if(!t){ toast('Không được để trống.'); return false; }
+          item.ten = t; item.nguoi = $('m_cvng').value.trim() || item.nguoi; item.han = $('m_cvhan').value || item.han;
+          save(); renderP3(); toast('Đã cập nhật công việc.');
+        });
+    }
     if(d && confirm('Xóa công việc này?')){ state.congViec.splice(+d.getAttribute('data-cvdel'), 1); save(); renderP3(); toast('Đã xóa công việc.'); }
   });
   $('cv_add').addEventListener('click', function(){
+    if(!roleCfg().create){ toast('Vai trò hiện tại chỉ có quyền xem.'); return; }
     var t = $('cv_ten').value.trim(); if(!t){ toast('Vui lòng nhập tên công việc.'); return; }
     state.congViec.push({ten:t, nguoi:$('cv_nguoi').value, han:$('cv_han').value || today(), tt:0});
     $('cv_ten').value = ''; save(); renderP3(); toast('Đã thêm công việc.');
+  });
+  $('bm_add').addEventListener('click', function(){
+    if(!roleCfg().create){ toast('Không có quyền thêm.'); return; }
+    openModal('Thêm biểu mẫu báo cáo',
+      '<div class="stack" style="gap:10px"><div class="field"><label for="m_bmten">Tên biểu mẫu</label><input id="m_bmten"></div>' +
+      '<div class="field"><label for="m_bmky">Kì báo cáo</label><input id="m_bmky" value="Hằng tháng"></div>' +
+      '<div class="field"><label for="m_bmng">Nguồn số liệu</label><input id="m_bmng" value="Hệ thống dữ liệu trường"></div>' +
+      '<div class="field"><label for="m_bmp">Phụ trách</label><input id="m_bmp" value="Tổ trưởng chuyên môn"></div></div>',
+      function(){
+        var ten = $('m_bmten').value.trim(); if(!ten){ toast('Nhập tên biểu mẫu.'); return false; }
+        state.bieuMau.push({ten:ten, ky:$('m_bmky').value.trim(), nguon:$('m_bmng').value.trim(), nguoi:$('m_bmp').value.trim()});
+        save(); renderP3(); toast('Đã thêm biểu mẫu.');
+      });
+  });
+  $('bmBody').addEventListener('click', function(e){
+    var ed = e.target.closest('[data-bmedit]'), dl = e.target.closest('[data-bmdel]');
+    if(ed){
+      var b = state.bieuMau[+ed.getAttribute('data-bmedit')];
+      openModal('Sửa biểu mẫu',
+        '<div class="stack" style="gap:10px"><div class="field"><label for="m_bmten">Tên biểu mẫu</label><input id="m_bmten" value="' + esc(b.ten) + '"></div>' +
+        '<div class="field"><label for="m_bmky">Kì báo cáo</label><input id="m_bmky" value="' + esc(b.ky) + '"></div>' +
+        '<div class="field"><label for="m_bmng">Nguồn số liệu</label><input id="m_bmng" value="' + esc(b.nguon) + '"></div>' +
+        '<div class="field"><label for="m_bmp">Phụ trách</label><input id="m_bmp" value="' + esc(b.nguoi) + '"></div></div>',
+        function(){
+          var ten = $('m_bmten').value.trim(); if(!ten){ toast('Không được để trống.'); return false; }
+          b.ten = ten; b.ky = $('m_bmky').value.trim(); b.nguon = $('m_bmng').value.trim(); b.nguoi = $('m_bmp').value.trim();
+          save(); renderP3(); toast('Đã cập nhật biểu mẫu.');
+        });
+    }
+    if(dl && confirm('Xóa biểu mẫu này?')){ state.bieuMau.splice(+dl.getAttribute('data-bmdel'), 1); save(); renderP3(); toast('Đã xóa biểu mẫu.'); }
+  });
+  $('ts_add').addEventListener('click', function(){
+    if(!roleCfg().create){ toast('Không có quyền thêm.'); return; }
+    openModal('Thêm chỉ số trước – sau',
+      '<div class="stack" style="gap:10px"><div class="field"><label for="m_tsten">Tên chỉ số</label><input id="m_tsten"></div>' +
+      '<div class="field"><label for="m_tsdv">Đơn vị</label><input id="m_tsdv" value="%"></div>' +
+      '<div class="grid-2"><div class="field"><label for="m_tst">Trước</label><input id="m_tst" type="number" value="50"></div><div class="field"><label for="m_tss">Sau</label><input id="m_tss" type="number" value="80"></div></div>' +
+      '<div class="field"><label for="m_tsg">Xu hướng tốt</label><select id="m_tsg"><option value="0">Tăng lên là tốt</option><option value="1">Giảm xuống là tốt</option></select></div></div>',
+      function(){
+        var ten = $('m_tsten').value.trim(); if(!ten){ toast('Nhập tên chỉ số.'); return false; }
+        state.truocSau.push({ten:ten, donVi:$('m_tsdv').value.trim() || '%', truoc:+$('m_tst').value || 0, sau:+$('m_tss').value || 0, giam:$('m_tsg').value === '1'});
+        save(); renderP3(); toast('Đã thêm chỉ số.');
+      });
+  });
+  $('tsBody').addEventListener('click', function(e){
+    var ed = e.target.closest('[data-tsedit]'), dl = e.target.closest('[data-tsdel]');
+    if(ed){
+      var t = state.truocSau[+ed.getAttribute('data-tsedit')];
+      openModal('Sửa chỉ số trước – sau',
+        '<div class="stack" style="gap:10px"><div class="field"><label for="m_tsten">Tên chỉ số</label><input id="m_tsten" value="' + esc(t.ten) + '"></div>' +
+        '<div class="field"><label for="m_tsdv">Đơn vị</label><input id="m_tsdv" value="' + esc(t.donVi) + '"></div></div>',
+        function(){
+          var ten = $('m_tsten').value.trim(); if(!ten){ toast('Không được để trống.'); return false; }
+          t.ten = ten; t.donVi = $('m_tsdv').value.trim() || t.donVi; save(); renderP3(); toast('Đã cập nhật chỉ số.');
+        });
+    }
+    if(dl && confirm('Xóa chỉ số này?')){ state.truocSau.splice(+dl.getAttribute('data-tsdel'), 1); save(); renderP3(); toast('Đã xóa chỉ số.'); }
   });
   $('tsBody').addEventListener('change', function(e){
     var i = e.target.getAttribute('data-ts'); if(i === null) return;
@@ -1581,26 +1934,69 @@
   }
   function renderP4(){
     renderDLStats();
+    var r = roleCfg();
     $('dlBody').innerHTML = state.duLieu.map(function(d, i){
-      return '<tr><td><strong>' + esc(d.ma) + '</strong></td><td>' + esc(d.lop) + '</td><td><select class="tbl-select" data-dl="' + i + '" aria-label="Tình trạng ' + esc(d.ma) + '">' + opts(TT_DL, d.tt) + '</select></td><td>' + esc(d.ghiChu || '') + '</td></tr>';
+      return '<tr><td><strong>' + esc(d.ma) + '</strong></td><td>' + esc(d.lop) + '</td><td><select class="tbl-select" data-dl="' + i + '"' + (r.edit ? '' : ' disabled') + ' aria-label="Tình trạng ' + esc(d.ma) + '">' + opts(TT_DL, d.tt) + '</select></td><td>' + esc(d.ghiChu || '') + '</td>' +
+        '<td style="white-space:nowrap"><button class="btn btn-sm" data-dledit="' + i + '"' + (r.edit ? '' : ' disabled') + '>Sửa</button> <button class="icon-btn" data-dldel="' + i + '"' + (r.del ? '' : ' disabled') + '>Xóa</button></td></tr>';
     }).join('');
     var pq = state.phanQuyen;
-    $('pqTable').innerHTML = '<thead><tr><th>Loại dữ liệu</th>' + pq.vaiTro.map(function(v){ return '<th>' + esc(v) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      pq.loai.map(function(l, i){ return '<tr><td><strong>' + esc(l) + '</strong></td>' + pq.vaiTro.map(function(_, j){ return '<td><select class="tbl-select" data-pi="' + i + '" data-pj="' + j + '" aria-label="' + esc(l) + ' – ' + esc(pq.vaiTro[j]) + '">' + opts(MUC_PQ, (pq.o[i] || [])[j] || 'Không') + '</select></td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+    $('pqTable').innerHTML = '<thead><tr><th>Loại dữ liệu</th>' + pq.vaiTro.map(function(v){ return '<th>' + esc(v) + '</th>'; }).join('') + '<th></th></tr></thead><tbody>' +
+      pq.loai.map(function(l, i){
+        return '<tr><td><strong>' + esc(l) + '</strong></td>' + pq.vaiTro.map(function(_, j){
+          return '<td><select class="tbl-select" data-pi="' + i + '" data-pj="' + j + '"' + (r.perm ? '' : ' disabled') + ' aria-label="' + esc(l) + ' – ' + esc(pq.vaiTro[j]) + '">' + opts(MUC_PQ, (pq.o[i] || [])[j] || 'Không') + '</select></td>';
+        }).join('') + '<td><button class="icon-btn" data-pqdel="' + i + '"' + (r.perm && pq.loai.length > 1 ? '' : ' disabled') + '>Xóa</button></td></tr>';
+      }).join('') + '</tbody>';
     renderList('quyChe'); renderChecks('suCo');
   }
   $('dlBody').addEventListener('change', function(e){
     var i = e.target.getAttribute('data-dl'); if(i === null) return;
+    if(!roleCfg().edit){ renderP4(); toast('Không có quyền chỉnh sửa.'); return; }
     state.duLieu[+i].tt = e.target.value; if(e.target.value === 'Đã làm sạch') state.duLieu[+i].ghiChu = 'Đầy đủ thông tin';
     save(); renderP4(); toast('Đã cập nhật tình trạng dữ liệu.');
   });
+  $('dlBody').addEventListener('click', function(e){
+    var ed = e.target.closest('[data-dledit]'), dl = e.target.closest('[data-dldel]');
+    if(ed){
+      var d = state.duLieu[+ed.getAttribute('data-dledit')];
+      openModal('Sửa bản ghi dữ liệu',
+        '<div class="stack" style="gap:10px"><div class="field"><label for="m_dlma">Mã học sinh (ẩn danh)</label><input id="m_dlma" value="' + esc(d.ma) + '"></div>' +
+        '<div class="field"><label for="m_dllop">Lớp</label><input id="m_dllop" value="' + esc(d.lop) + '"></div>' +
+        '<div class="field"><label for="m_dlgc">Ghi chú</label><input id="m_dlgc" value="' + esc(d.ghiChu) + '"></div></div>',
+        function(){
+          var ma = $('m_dlma').value.trim(); if(!ma){ toast('Nhập mã học sinh.'); return false; }
+          d.ma = ma; d.lop = $('m_dllop').value.trim() || d.lop; d.ghiChu = $('m_dlgc').value.trim();
+          save(); renderP4(); toast('Đã cập nhật bản ghi.');
+        });
+    }
+    if(dl && confirm('Xóa bản ghi mẫu này?')){ state.duLieu.splice(+dl.getAttribute('data-dldel'), 1); save(); renderP4(); toast('Đã xóa bản ghi.'); }
+  });
   $('dl_add').addEventListener('click', function(){
+    if(!roleCfg().create){ toast('Không có quyền thêm.'); return; }
     var n = state.duLieu.length + 1;
     state.duLieu.push({ma:'HS_DEMO_' + String(n).padStart(2, '0'), lop:CFG.lopOpts[0], tt:'Thiếu thông tin', ghiChu:'Bản ghi mới, cần rà soát'});
     save(); renderP4(); toast('Đã thêm bản ghi mẫu ẩn danh.');
   });
+  $('pq_add').addEventListener('click', function(){
+    if(!roleCfg().perm){ toast('Chỉ Hiệu trưởng được thay đổi ma trận phân quyền.'); return; }
+    openModal('Thêm loại dữ liệu phân quyền', '<div class="field"><label for="m_pql">Tên loại dữ liệu</label><input id="m_pql" placeholder="Ví dụ: Nhật ký thiết bị lớp"></div>', function(){
+      var l = $('m_pql').value.trim(); if(!l){ toast('Vui lòng nhập tên loại dữ liệu.'); return false; }
+      state.phanQuyen.loai.push(l);
+      state.phanQuyen.o.push(state.phanQuyen.vaiTro.map(function(_, idx){ return idx === 0 ? 'Toàn quyền' : 'Xem'; }));
+      save(); renderP4(); toast('Đã thêm loại dữ liệu.');
+    });
+  });
+  $('pqTable').addEventListener('click', function(e){
+    var dl = e.target.closest('[data-pqdel]'); if(!dl) return;
+    if(!roleCfg().perm){ toast('Chỉ Hiệu trưởng được xóa.'); return; }
+    if(confirm('Xóa loại dữ liệu này?')){
+      var idx = +dl.getAttribute('data-pqdel');
+      state.phanQuyen.loai.splice(idx, 1); state.phanQuyen.o.splice(idx, 1);
+      save(); renderP4(); toast('Đã xóa loại dữ liệu.');
+    }
+  });
   $('pqTable').addEventListener('change', function(e){
     var i = e.target.getAttribute('data-pi'), j = e.target.getAttribute('data-pj'); if(i === null) return;
+    if(!roleCfg().perm){ renderP4(); toast('Thay đổi quyền do Hiệu trưởng phê duyệt.'); return; }
     if(!state.phanQuyen.o[+i]) state.phanQuyen.o[+i] = [];
     state.phanQuyen.o[+i][+j] = e.target.value; save(); toast('Đã cập nhật phân quyền.');
   });
@@ -1609,15 +2005,15 @@
   $('cl_loc').innerHTML = '<option value="">Tất cả nhóm</option>' + opts(NHOM_CL);
   $('cl_nhom').innerHTML = opts(NHOM_CL);
   function renderP5(){
-    var loc = $('cl_loc').value;
+    var loc = $('cl_loc').value, r = roleCfg(), canMod = r.edit || r.editLimited;
     var list = state.cauLenh.map(function(c, i){ return {c:c, i:i}; }).filter(function(x){ return !loc || x.c.nhom === loc; });
     $('clList').innerHTML = list.length ? list.map(function(x){
-      return '<div class="prompt"><span><span class="badge b-ok">' + esc(x.c.nhom) + '</span></span><h3>' + esc(x.c.ten) + '</h3><pre>' + esc(x.c.nd) + '</pre><div class="row"><button class="btn btn-sm" data-copy="' + x.i + '">Sao chép</button><button class="icon-btn" data-cldel="' + x.i + '">Xóa</button></div></div>';
+      return '<div class="prompt"><span><span class="badge b-ok">' + esc(x.c.nhom) + '</span></span><h3>' + esc(x.c.ten) + '</h3><pre>' + esc(x.c.nd) + '</pre><div class="row"><button class="btn btn-sm" data-copy="' + x.i + '">Sao chép</button><button class="btn btn-sm" data-cldup="' + x.i + '"' + (r.create ? '' : ' disabled') + '>Nhân bản</button><button class="btn btn-sm" data-cledit="' + x.i + '"' + (canMod ? '' : ' disabled') + '>Sửa</button><button class="icon-btn" data-cldel="' + x.i + '"' + (r.del ? '' : ' disabled') + '>Xóa</button></div></div>';
     }).join('') : '<p class="note">Chưa có câu lệnh trong nhóm này.</p>';
     $('soTayBody').innerHTML = state.soTay.length ? state.soTay.map(function(s, i){
       return '<tr><td>' + esc(s.ten) + '</td><td>' + (s.so ? esc(s.so) : '<em class="note">Chưa ghi</em>') + '</td><td>' + esc(s.linhVuc || '–') + '</td>' +
-        '<td><button class="badge ' + (s.tt === 'Đã đối chiếu' ? 'b-ok' : 'b-warn') + '" style="border:0;cursor:pointer" data-tg="' + i + '">' + esc(s.tt) + '</button></td>' +
-        '<td><button class="icon-btn" data-del="' + i + '">Xóa</button></td></tr>';
+        '<td><button class="badge ' + (s.tt === 'Đã đối chiếu' ? 'b-ok' : 'b-warn') + '" style="border:0;cursor:pointer" data-tg="' + i + '"' + (r.edit ? '' : ' disabled') + '>' + esc(s.tt) + '</button></td>' +
+        '<td style="white-space:nowrap"><button class="btn btn-sm" data-stedit="' + i + '"' + (r.edit ? '' : ' disabled') + '>Sửa</button> <button class="icon-btn" data-del="' + i + '"' + (r.del ? '' : ' disabled') + '>Xóa</button></td></tr>';
     }).join('') : '<tr><td colspan="5" class="note">Chưa có văn bản.</td></tr>';
   }
   $('cl_loc').addEventListener('change', renderP5);
@@ -1632,22 +2028,54 @@
     else fallback();
   }
   $('clList').addEventListener('click', function(e){
-    var c = e.target.closest('[data-copy]'), d = e.target.closest('[data-cldel]');
+    var c = e.target.closest('[data-copy]'), d = e.target.closest('[data-cldel]'), dp = e.target.closest('[data-cldup]'), ed = e.target.closest('[data-cledit]');
     if(c) copyText(state.cauLenh[+c.getAttribute('data-copy')].nd);
+    if(dp){
+      var orig = state.cauLenh[+dp.getAttribute('data-cldup')];
+      state.cauLenh.push({ten:orig.ten + ' (bản sao)', nhom:orig.nhom, nd:orig.nd});
+      save(); renderP5(); toast('Đã nhân bản câu lệnh.');
+    }
+    if(ed){
+      var item = state.cauLenh[+ed.getAttribute('data-cledit')];
+      openModal('Sửa câu lệnh',
+        '<div class="stack" style="gap:10px"><div class="field"><label for="m_clten">Tên câu lệnh</label><input id="m_clten" value="' + esc(item.ten) + '"></div>' +
+        '<div class="field"><label for="m_clnhom">Nhóm</label><select id="m_clnhom">' + opts(NHOM_CL, item.nhom) + '</select></div>' +
+        '<div class="field"><label for="m_clnd">Nội dung câu lệnh</label><textarea id="m_clnd" rows="4">' + esc(item.nd) + '</textarea></div></div>',
+        function(){
+          var t = $('m_clten').value.trim(), nd = $('m_clnd').value.trim();
+          if(!t || !nd){ toast('Không được để trống.'); return false; }
+          item.ten = t; item.nhom = $('m_clnhom').value; item.nd = nd;
+          save(); renderP5(); toast('Đã cập nhật câu lệnh.');
+        });
+    }
     if(d && confirm('Xóa câu lệnh này?')){ state.cauLenh.splice(+d.getAttribute('data-cldel'), 1); save(); renderP5(); toast('Đã xóa câu lệnh.'); }
   });
   $('cl_add').addEventListener('click', function(){
+    if(!roleCfg().create){ toast('Vai trò hiện tại chỉ có quyền xem.'); return; }
     var t = $('cl_ten').value.trim(), nd = $('cl_nd').value.trim();
     if(!t || !nd){ toast('Vui lòng nhập tên và nội dung câu lệnh.'); return; }
     state.cauLenh.push({ten:t, nhom:$('cl_nhom').value, nd:nd});
     $('cl_ten').value = ''; $('cl_nd').value = ''; save(); renderP5(); toast('Đã thêm câu lệnh vào thư viện.');
   });
   $('soTayBody').addEventListener('click', function(e){
-    var t = e.target.closest('[data-tg]'), d = e.target.closest('[data-del]');
+    var t = e.target.closest('[data-tg]'), d = e.target.closest('[data-del]'), ed = e.target.closest('[data-stedit]');
     if(t){ var s = state.soTay[+t.getAttribute('data-tg')]; s.tt = s.tt === 'Đã đối chiếu' ? 'Cần kiểm tra lại' : 'Đã đối chiếu'; save(); renderP5(); }
+    if(ed){
+      var doc = state.soTay[+ed.getAttribute('data-stedit')];
+      openModal('Sửa văn bản pháp quy',
+        '<div class="stack" style="gap:10px"><div class="field"><label for="m_stten">Tên văn bản</label><input id="m_stten" value="' + esc(doc.ten) + '"></div>' +
+        '<div class="field"><label for="m_stso">Số hiệu</label><input id="m_stso" value="' + esc(doc.so) + '"></div>' +
+        '<div class="field"><label for="m_stlv">Lĩnh vực</label><input id="m_stlv" value="' + esc(doc.linhVuc || '') + '"></div></div>',
+        function(){
+          var ten = $('m_stten').value.trim(); if(!ten){ toast('Không được để trống.'); return false; }
+          doc.ten = ten; doc.so = $('m_stso').value.trim(); doc.linhVuc = $('m_stlv').value.trim() || 'Khác';
+          save(); renderP5(); toast('Đã cập nhật văn bản.');
+        });
+    }
     if(d && confirm('Xóa văn bản này khỏi sổ tay?')){ state.soTay.splice(+d.getAttribute('data-del'), 1); save(); renderP5(); toast('Đã xóa văn bản.'); }
   });
   $('st_add').addEventListener('click', function(){
+    if(!roleCfg().create){ toast('Vai trò hiện tại chỉ có quyền xem.'); return; }
     var ten = $('st_ten').value.trim(); if(!ten){ toast('Vui lòng nhập tên văn bản.'); return; }
     state.soTay.push({ten:ten, so:$('st_so').value.trim(), linhVuc:'Khác', tt:$('st_tt').value});
     $('st_ten').value = ''; $('st_so').value = ''; save(); renderP5(); toast('Đã thêm văn bản vào sổ tay.');
@@ -1655,22 +2083,70 @@
 
   // ---------- P6: Bảng điều khiển chỉ số và kỹ năng AI ----------
   function renderP6(){
-    var list = state.chiSo;
+    var list = state.chiSo, r = roleCfg();
     var avg = list.reduce(function(a, c){ return a + indPct(c); }, 0) / (list.length || 1);
     var ok = list.filter(function(c){ return indPct(c) >= 100; }).length;
     var ky = state.kyNangAI.reduce(function(a, k){ return a + (+k.tiLe || 0); }, 0) / (state.kyNangAI.length || 1);
     $('csStats').innerHTML = stats([[Math.round(avg) + '%', 'Tiến độ trung bình các chỉ số'], [ok + '/' + list.length, 'Chỉ số đã đạt mục tiêu'], [Math.round(ky) + '%', 'Giáo viên thành thạo kỹ năng AI (trung bình)']]);
     $('csList').innerHTML = list.map(function(c, i){
       var p = indPct(c), col = pctColor(p);
-      return '<div class="ind"><span class="ind-name">' + esc(c.ten) + '</span><input type="number" min="0" step="1" value="' + c.hienTai + '" data-i="' + i + '" aria-label="Giá trị hiện tại: ' + esc(c.ten) + '">' + svgBar(p, col) +
-        '<div class="ind-meta"><span>Hiện tại: <strong>' + num(c.hienTai) + ' ' + esc(c.donVi) + '</strong> · Mục tiêu 2030: ' + (c.giam ? '≤ ' : '≥ ') + num(c.mucTieu) + ' ' + esc(c.donVi) + '</span><strong style="color:' + col + '">' + Math.round(p) + '%</strong></div></div>';
+      return '<div class="ind"><span class="ind-name">' + esc(c.ten) + '</span><input type="number" min="0" step="1" value="' + c.hienTai + '" data-i="' + i + '"' + (r.edit ? '' : ' disabled') + ' aria-label="Giá trị hiện tại: ' + esc(c.ten) + '">' + svgBar(p, col) +
+        '<div class="ind-meta"><span>Hiện tại: <strong>' + num(c.hienTai) + ' ' + esc(c.donVi) + '</strong> · Mục tiêu 2030: ' + (c.giam ? '≤ ' : '≥ ') + num(c.mucTieu) + ' ' + esc(c.donVi) + '</span>' +
+        '<span style="display:flex;gap:6px;align-items:center"><strong style="color:' + col + '">' + Math.round(p) + '%</strong>' +
+        '<button class="btn btn-sm" data-csedit="' + i + '"' + (r.edit ? '' : ' disabled') + '>Sửa</button><button class="icon-btn" data-csdel="' + i + '"' + (r.del && list.length > 1 ? '' : ' disabled') + '>Xóa</button></span></div></div>';
     }).join('');
     $('kyList').innerHTML = state.kyNangAI.map(function(k, i){
       var p = Math.max(0, Math.min(100, +k.tiLe || 0)), col = pctColor(p);
-      return '<div class="ind"><span class="ind-name">' + esc(k.ten) + '</span><input type="number" min="0" max="100" step="1" value="' + p + '" data-k="' + i + '" aria-label="Tỉ lệ thành thạo: ' + esc(k.ten) + '">' + svgBar(p, col) +
-        '<div class="ind-meta"><span>Mục tiêu 2030: 100%</span><strong style="color:' + col + '">' + p + '%</strong></div></div>';
+      return '<div class="ind"><span class="ind-name">' + esc(k.ten) + '</span><input type="number" min="0" max="100" step="1" value="' + p + '" data-k="' + i + '"' + (r.edit ? '' : ' disabled') + ' aria-label="Tỉ lệ thành thạo: ' + esc(k.ten) + '">' + svgBar(p, col) +
+        '<div class="ind-meta"><span>Mục tiêu 2030: 100%</span>' +
+        '<span style="display:flex;gap:6px;align-items:center"><strong style="color:' + col + '">' + p + '%</strong>' +
+        '<button class="btn btn-sm" data-kyedit="' + i + '"' + (r.edit ? '' : ' disabled') + '>Sửa</button><button class="icon-btn" data-kydel="' + i + '"' + (r.del && state.kyNangAI.length > 1 ? '' : ' disabled') + '>Xóa</button></span></div></div>';
     }).join('');
   }
+  $('cs_add').addEventListener('click', function(){
+    if(!roleCfg().create){ toast('Không có quyền thêm.'); return; }
+    openModal('Thêm chỉ số đánh giá đề án',
+      '<div class="stack" style="gap:10px"><div class="field"><label for="m_csten">Tên chỉ số</label><input id="m_csten"></div>' +
+      '<div class="grid-3"><div class="field"><label for="m_csdv">Đơn vị</label><input id="m_csdv" value="%"></div><div class="field"><label for="m_csht">Hiện tại</label><input id="m_csht" type="number" value="40"></div><div class="field"><label for="m_csmt">Mục tiêu</label><input id="m_csmt" type="number" value="100"></div></div></div>',
+      function(){
+        var ten = $('m_csten').value.trim(); if(!ten){ toast('Nhập tên chỉ số.'); return false; }
+        state.chiSo.push({ten:ten, donVi:$('m_csdv').value.trim() || '%', hienTai:+$('m_csht').value || 0, mucTieu:+$('m_csmt').value || 100, giam:false});
+        save(); renderP6(); toast('Đã thêm chỉ số.');
+      });
+  });
+  $('csList').addEventListener('click', function(e){
+    var ed = e.target.closest('[data-csedit]'), dl = e.target.closest('[data-csdel]');
+    if(ed){
+      var c = state.chiSo[+ed.getAttribute('data-csedit')];
+      openModal('Sửa chỉ số',
+        '<div class="stack" style="gap:10px"><div class="field"><label for="m_csten">Tên chỉ số</label><input id="m_csten" value="' + esc(c.ten) + '"></div>' +
+        '<div class="grid-2"><div class="field"><label for="m_csdv">Đơn vị</label><input id="m_csdv" value="' + esc(c.donVi) + '"></div><div class="field"><label for="m_csmt">Mục tiêu 2030</label><input id="m_csmt" type="number" value="' + c.mucTieu + '"></div></div></div>',
+        function(){
+          var ten = $('m_csten').value.trim(); if(!ten){ toast('Không được để trống.'); return false; }
+          c.ten = ten; c.donVi = $('m_csdv').value.trim() || c.donVi; c.mucTieu = +$('m_csmt').value || c.mucTieu;
+          save(); renderP6(); toast('Đã cập nhật chỉ số.');
+        });
+    }
+    if(dl && confirm('Xóa chỉ số này?')){ state.chiSo.splice(+dl.getAttribute('data-csdel'), 1); save(); renderP6(); toast('Đã xóa chỉ số.'); }
+  });
+  $('ky_add').addEventListener('click', function(){
+    if(!roleCfg().create){ toast('Không có quyền thêm.'); return; }
+    openModal('Thêm kỹ năng AI', '<div class="field"><label for="m_kyten">Tên kỹ năng</label><input id="m_kyten" placeholder="Ví dụ: Thiết kế bài kiểm tra phân hóa bằng AI"></div>', function(){
+      var ten = $('m_kyten').value.trim(); if(!ten){ toast('Nhập tên kỹ năng.'); return false; }
+      state.kyNangAI.push({ten:ten, tiLe:40}); save(); renderP6(); toast('Đã thêm kỹ năng AI.');
+    });
+  });
+  $('kyList').addEventListener('click', function(e){
+    var ed = e.target.closest('[data-kyedit]'), dl = e.target.closest('[data-kydel]');
+    if(ed){
+      var k = state.kyNangAI[+ed.getAttribute('data-kyedit')];
+      openModal('Sửa kỹ năng AI', '<div class="field"><label for="m_kyten">Tên kỹ năng</label><input id="m_kyten" value="' + esc(k.ten) + '"></div>', function(){
+        var ten = $('m_kyten').value.trim(); if(!ten){ toast('Không được để trống.'); return false; }
+        k.ten = ten; save(); renderP6(); toast('Đã cập nhật kỹ năng.');
+      });
+    }
+    if(dl && confirm('Xóa kỹ năng này?')){ state.kyNangAI.splice(+dl.getAttribute('data-kydel'), 1); save(); renderP6(); toast('Đã xóa kỹ năng.'); }
+  });
   $('csList').addEventListener('change', function(e){
     var i = e.target.getAttribute('data-i'); if(i === null) return;
     var v = parseFloat(e.target.value); if(isNaN(v) || v < 0) v = 0;
@@ -1684,19 +2160,22 @@
 
   // ---------- P7: Phiếu dự giờ, lộ trình ----------
   function renderP7(){
-    var g = dgStat();
+    var g = dgStat(), r = roleCfg(), canMod = r.edit || r.editLimited;
     $('dgStats').innerHTML = stats([[g.n, 'Phiếu dự giờ đã ghi nhận'], [g.tot + '%', 'Tiết đạt mức Tốt (mục tiêu ≥ 70%)'], [g.dat + '%', 'Tiết đạt mức Đạt trở lên']]);
     $('dgBody').innerHTML = state.duGio.length ? state.duGio.map(function(p, i){
       return '<tr><td><strong>' + esc(p.ma) + '</strong></td><td>' + esc(p.gv) + '</td><td>' + esc(p.lop) + '</td><td>' + esc(p.mon) + '</td><td>' + fmtDate(p.ngay) + '</td>' +
-        '<td><select class="tbl-select" data-dg="' + i + '" aria-label="Mức đánh giá ' + esc(p.ma) + '">' + opts(MUC_DG, p.muc) + '</select></td><td><button class="icon-btn" data-dgdel="' + i + '">Xóa</button></td></tr>';
+        '<td><select class="tbl-select" data-dg="' + i + '"' + (canMod ? '' : ' disabled') + ' aria-label="Mức đánh giá ' + esc(p.ma) + '">' + opts(MUC_DG, p.muc) + '</select></td>' +
+        '<td style="white-space:nowrap"><button class="btn btn-sm" data-dgedit="' + i + '"' + (canMod ? '' : ' disabled') + '>Sửa</button> <button class="icon-btn" data-dgdel="' + i + '"' + (r.del ? '' : ' disabled') + '>Xóa</button></td></tr>';
     }).join('') : '<tr><td colspan="7" class="note">Chưa có phiếu dự giờ.</td></tr>';
     $('ltList').innerHTML = state.loTrinh.map(function(s, i){
-      var f = function(k){ return '<div contenteditable="true" data-i="' + i + '" data-k="' + k + '">' + esc(s[k]) + '</div>'; };
-      return '<article class="stage"><span class="badge b-ok">Giai đoạn ' + (i + 1) + ' · ' + esc(s.thoiGian) + '</span><h3>' + f('ten') + '</h3>' +
+      var f = function(k){ return '<div ' + (r.edit ? 'contenteditable="true" ' : '') + 'data-i="' + i + '" data-k="' + k + '">' + esc(s[k]) + '</div>'; };
+      return '<article class="stage"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="badge b-ok">Giai đoạn ' + (i + 1) + ' · ' + esc(s.thoiGian) + '</span>' +
+        '<button type="button" class="icon-btn" data-ltdel="' + i + '"' + (r.del && state.loTrinh.length > 1 ? '' : ' disabled') + '>Xóa</button></div>' +
+        '<h3>' + f('ten') + '</h3>' +
         '<div class="lbl">Mục tiêu</div>' + f('mucTieu') + '<div class="lbl">Việc chính</div>' + f('viec') + '<div class="lbl">Chỉ số đo được</div>' + f('chiSo') +
         '<div class="lbl">Người chịu trách nhiệm</div>' + f('nguoi') +
-        '<div class="lbl">Kinh phí dự kiến (triệu đồng)</div><div class="money"><div class="field"><label for="ns' + i + '">Ngân sách</label><input id="ns' + i + '" type="number" min="0" data-i="' + i + '" data-m="ns" value="' + (+s.ns || 0) + '"></div>' +
-        '<div class="field"><label for="xh' + i + '">Xã hội hóa</label><input id="xh' + i + '" type="number" min="0" data-i="' + i + '" data-m="xhh" value="' + (+s.xhh || 0) + '"></div></div></article>';
+        '<div class="lbl">Kinh phí dự kiến (triệu đồng)</div><div class="money"><div class="field"><label for="ns' + i + '">Ngân sách</label><input id="ns' + i + '" type="number" min="0" data-i="' + i + '" data-m="ns" value="' + (+s.ns || 0) + '"' + (r.edit ? '' : ' disabled') + '></div>' +
+        '<div class="field"><label for="xh' + i + '">Xã hội hóa</label><input id="xh' + i + '" type="number" min="0" data-i="' + i + '" data-m="xhh" value="' + (+s.xhh || 0) + '"' + (r.edit ? '' : ' disabled') + '></div></div></article>';
     }).join('');
   }
   $('dgBody').addEventListener('change', function(e){
@@ -1704,13 +2183,42 @@
     state.duGio[+i].muc = e.target.value; save(); renderP7(); toast('Đã cập nhật phiếu dự giờ.');
   });
   $('dgBody').addEventListener('click', function(e){
-    var d = e.target.closest('[data-dgdel]'); if(!d) return;
-    if(confirm('Xóa phiếu dự giờ này?')){ state.duGio.splice(+d.getAttribute('data-dgdel'), 1); save(); renderP7(); toast('Đã xóa phiếu dự giờ.'); }
+    var d = e.target.closest('[data-dgdel]'), ed = e.target.closest('[data-dgedit]');
+    if(ed){
+      var p = state.duGio[+ed.getAttribute('data-dgedit')];
+      openModal('Sửa phiếu dự giờ',
+        '<div class="stack" style="gap:10px"><div class="field"><label for="m_dggv">Giáo viên</label><input id="m_dggv" value="' + esc(p.gv) + '"></div>' +
+        '<div class="field"><label for="m_dglop">Lớp</label><input id="m_dglop" value="' + esc(p.lop) + '"></div>' +
+        '<div class="field"><label for="m_dgmon">Môn</label><input id="m_dgmon" value="' + esc(p.mon) + '"></div></div>',
+        function(){
+          p.gv = $('m_dggv').value.trim() || p.gv; p.lop = $('m_dglop').value.trim() || p.lop; p.mon = $('m_dgmon').value.trim() || p.mon;
+          save(); renderP7(); toast('Đã cập nhật phiếu dự giờ.');
+        });
+    }
+    if(d && confirm('Xóa phiếu dự giờ này?')){ state.duGio.splice(+d.getAttribute('data-dgdel'), 1); save(); renderP7(); toast('Đã xóa phiếu dự giờ.'); }
   });
   $('dg_add').addEventListener('click', function(){
+    if(!roleCfg().create){ toast('Vai trò hiện tại chỉ có quyền xem.'); return; }
     var max = state.duGio.reduce(function(m, p){ var n = parseInt(String(p.ma).replace(/\D/g, ''), 10); return isNaN(n) ? m : Math.max(m, n); }, 0);
     state.duGio.push({ma:'PDG_DEMO_' + String(max + 1).padStart(2, '0'), gv:$('dg_gv').value, lop:$('dg_lop').value, mon:$('dg_mon').value, ngay:today(), muc:$('dg_muc').value});
     save(); renderP7(); toast('Đã thêm phiếu dự giờ.');
+  });
+  $('lt_add').addEventListener('click', function(){
+    if(!roleCfg().create){ toast('Không có quyền thêm.'); return; }
+    openModal('Thêm giai đoạn lộ trình',
+      '<div class="stack" style="gap:10px"><div class="field"><label for="m_lttg">Thời gian</label><input id="m_lttg" value="2030–2031"></div>' +
+      '<div class="field"><label for="m_ltten">Tên giai đoạn</label><input id="m_ltten" placeholder="Ví dụ: Giai đoạn 4: Nhân rộng mô hình"></div>' +
+      '<div class="field"><label for="m_ltmt">Mục tiêu</label><textarea id="m_ltmt" rows="2"></textarea></div></div>',
+      function(){
+        var ten = $('m_ltten').value.trim(); if(!ten){ toast('Nhập tên giai đoạn.'); return false; }
+        state.loTrinh.push({thoiGian:$('m_lttg').value.trim() || '2030–2031', ten:ten, mucTieu:$('m_ltmt').value.trim() || 'Đang cập nhật.', viec:'Duy trì và mở rộng.', chiSo:'≥ 80% giờ dự Tốt', nguoi:'Ban chuyển đổi số', ns:200, xhh:50});
+        save(); renderP7(); toast('Đã thêm giai đoạn.');
+      });
+  });
+  $('ltList').addEventListener('click', function(e){
+    var dl = e.target.closest('[data-ltdel]'); if(!dl) return;
+    if(!roleCfg().del){ toast('Chỉ Hiệu trưởng được xóa giai đoạn.'); return; }
+    if(confirm('Xóa giai đoạn này?')){ state.loTrinh.splice(+dl.getAttribute('data-ltdel'), 1); save(); renderP7(); toast('Đã xóa giai đoạn.'); }
   });
   var ltTimer;
   $('ltList').addEventListener('input', function(e){
@@ -1795,7 +2303,66 @@
     r.readAsText(f, 'utf-8');
   });
 
+  // ---------- Chuyển cấp học & Vai trò (RBAC) ----------
+  function applyRoleUI(){
+    var r = roleCfg();
+    $('roleSelect').value = currentRole;
+    $('roleBadge').textContent = r.badge;
+    $('btnAddSec').disabled = !r.edit;
+    $('btnApproveDeAn').disabled = !r.approve;
+    $('btnEdit').disabled = !r.edit;
+    $('btnResetDeAn').disabled = !r.reset;
+    $('btnResetAll').disabled = !r.reset;
+    if($('tdg_add')) $('tdg_add').disabled = !r.create;
+    if($('tb_add')) $('tb_add').disabled = !r.create;
+    if($('raci_addTask')) $('raci_addTask').disabled = !r.create;
+    if($('raci_addRole')) $('raci_addRole').disabled = !r.create;
+    if($('cv_add')) $('cv_add').disabled = !r.create;
+    if($('bm_add')) $('bm_add').disabled = !r.create;
+    if($('ts_add')) $('ts_add').disabled = !r.create;
+    if($('dl_add')) $('dl_add').disabled = !r.create;
+    if($('pq_add')) $('pq_add').disabled = !r.perm;
+    if($('cl_add')) $('cl_add').disabled = !r.create;
+    if($('st_add')) $('st_add').disabled = !r.create;
+    if($('cs_add')) $('cs_add').disabled = !r.create;
+    if($('ky_add')) $('ky_add').disabled = !r.create;
+    if($('dg_add')) $('dg_add').disabled = !r.create;
+    if($('lt_add')) $('lt_add').disabled = !r.create;
+    if(RENDER[current]) RENDER[current]();
+  }
+  function applyLevel(newLv){
+    if(LV_DATA[newLv] === undefined || newLv === LV) return;
+    LV = newLv;
+    document.documentElement.setAttribute('data-lv', LV);
+    try{ history.replaceState(null, '', '?lv=' + LV + location.hash); }catch(e){}
+    KEY = 'thcsMinhHoa_deAn_v2_' + LV;
+    CFG = LV_DATA[LV];
+    PRIO = CFG.prio;
+    GUIDES = CFG.guides;
+    applyBranding();
+    state = load();
+    save();
+    applyRoleUI();
+    toast('Đã chuyển sang cấp ' + CFG.school + '.');
+  }
+  $('lvSwitch').addEventListener('click', function(e){
+    var b = e.target.closest('[data-lv-btn]'); if(!b) return;
+    applyLevel(b.getAttribute('data-lv-btn'));
+  });
+  $('roleSelect').addEventListener('change', function(e){
+    currentRole = e.target.value;
+    applyRoleUI();
+    toast('Đã chuyển vai trò: ' + roleCfg().label);
+  });
+  $('btnResetAll').addEventListener('click', function(){
+    if(!roleCfg().reset){ toast('Chỉ Hiệu trưởng / Quản trị được khôi phục dữ liệu mẫu.'); return; }
+    if(confirm('Khôi phục toàn bộ dữ liệu mẫu cho ' + CFG.school + '?')){
+      state = sampleData(); save(); applyRoleUI(); toast('Đã khôi phục dữ liệu mẫu.');
+    }
+  });
+
   route();
+  applyRoleUI();
 })();
 </script>
 </body>

@@ -10,6 +10,22 @@
 html{font-size:16px}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:16px;line-height:1.5;color:var(--tx);background:var(--bg);overflow-x:hidden}
 svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn:disabled,.xbtn:disabled,button:disabled,select:disabled,input:disabled,textarea:disabled{opacity:.52;cursor:not-allowed}
+.demo-bar{background:rgba(15,23,42,.24);border-bottom:1px solid rgba(255,255,255,.16);font-size:14px}
+.demo-wrap{max-width:1360px;margin:0 auto;padding:6px 20px;display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+.demo-grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.demo-lbl{font-weight:600;opacity:.92;white-space:nowrap}
+.lv-pills{display:flex;gap:4px;flex-wrap:wrap}
+.lv-pill{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 10px;cursor:pointer;font:inherit;font-size:14px;font-weight:500;line-height:1.3}
+.lv-pill:hover{background:rgba(255,255,255,.25)}
+.lv-pill.active{background:#fff;color:var(--p);border-color:#fff;font-weight:700}
+.role-sel{background:#fff;color:var(--tx);border:none;border-radius:8px;padding:4px 8px;font:inherit;font-size:14px;font-weight:600;max-width:100%}
+.role-badge{border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;background:rgba(255,255,255,.18);color:#fff;max-width:100%}
+.rbac-note{background:var(--wal);color:var(--wa);border:1px solid #fcd34d;border-radius:12px;padding:8px 12px;margin-bottom:12px;display:flex;align-items:center;gap:8px;font-weight:500}
+.prev td[data-r]{cursor:pointer}
+.prev td[data-r] input.cedit{font:inherit;padding:2px 6px;border:2px solid var(--p);border-radius:6px;width:100%;min-width:90px;background:#fff}
+.inc-txt{width:100%;border:1px solid transparent;border-radius:8px;padding:3px 6px;font:inherit;background:transparent}
+.inc-txt:hover:not(:disabled){border-color:var(--bd);background:#fff}
 .top{background:linear-gradient(120deg,var(--p),var(--pd));color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(15,23,42,.18)}
 .top .wrap{display:flex;align-items:center;gap:14px;max-width:1360px;margin:0 auto;padding:10px 20px;position:relative}
 .logo{width:48px;height:48px;border-radius:12px;background:#fff;color:var(--p);font-weight:800;display:grid;place-items:center;font-size:18px;flex:none;box-shadow:inset 0 0 0 3px var(--pl);text-decoration:none}
@@ -194,6 +210,29 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
 </head>
 <body>
 <header class="top">
+ <div class="demo-bar no-print">
+  <div class="demo-wrap">
+   <div class="demo-grp">
+    <span class="demo-lbl">Cấp học:</span>
+    <div class="lv-pills" id="lvPills" role="group" aria-label="Chọn cấp học">
+     <button type="button" class="lv-pill" data-lv-btn="MN">Mầm non</button>
+     <button type="button" class="lv-pill" data-lv-btn="TH">Tiểu học</button>
+     <button type="button" class="lv-pill" data-lv-btn="THCS">THCS</button>
+     <button type="button" class="lv-pill" data-lv-btn="THPT">THPT</button>
+    </div>
+   </div>
+   <div class="demo-grp">
+    <label class="demo-lbl" for="roleSel">Vai trò:</label>
+    <select class="role-sel" id="roleSel">
+     <option value="admin">Hiệu trưởng / Quản trị</option>
+     <option value="editor">Tổ trưởng / Biên tập viên</option>
+     <option value="teacher">Giáo viên</option>
+     <option value="guest">Phụ huynh / Khách</option>
+    </select>
+    <span class="role-badge" id="roleBadge"></span>
+   </div>
+  </div>
+ </div>
  <div class="wrap">
   <a class="logo" id="hdrLogo" href="#lam-sach" aria-label="Trang chính">MH</a>
   <a class="brand" href="#lam-sach"><b id="hdrName">Trường THCS Minh Họa</b><span>Dữ liệu và an toàn thông tin</span></a>
@@ -220,6 +259,7 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
 </header>
 
 <main class="container">
+ <div id="rbacBanner"></div>
  <!-- LÀM SẠCH DỮ LIỆU -->
  <section class="view" id="v-lam-sach">
   <div class="page-head">
@@ -228,6 +268,7 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
   <div class="privacy"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Toàn bộ xử lý diễn ra ngay trên trình duyệt của bạn.</b> Dữ liệu không được gửi đi bất kỳ đâu, không tải lên máy chủ.</div></div>
   <div class="toolbar">
    <button class="btn pri" id="btnLoadCsv"><svg class="i" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Nạp tệp CSV</button>
+   <button class="btn" id="btnAddRow"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Thêm dòng</button>
    <button class="btn" id="btnGen"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>Tạo tệp mẫu có lỗi</button>
    <button class="btn" id="btnRestore"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Khôi phục dữ liệu gốc</button>
    <button class="btn okb" id="btnCleanAll"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Làm sạch tất cả</button>
@@ -258,6 +299,7 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
    <div><h1>Ma trận phân quyền truy cập dữ liệu</h1><p>Chọn mức quyền cho từng nhóm người dùng; cảnh báo hiển thị ngay khi có cấu hình rủi ro.</p></div>
    <div class="row no-print">
     <button class="btn" onclick="window.print()"><svg class="i" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>In ma trận</button>
+    <button class="btn" id="btnAddGroup"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Thêm nhóm vai trò</button>
     <button class="btn pri" id="btnAddData"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Thêm loại dữ liệu</button>
    </div>
   </div>
@@ -327,7 +369,27 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
 (function(){
 'use strict';
 const RAW_LV=(new URLSearchParams(location.search).get('lv')||'THCS').toUpperCase();
-const LV=['MN','TH','THCS','THPT'].indexOf(RAW_LV)>=0?RAW_LV:'THCS';
+var LV=['MN','TH','THCS','THPT'].indexOf(RAW_LV)>=0?RAW_LV:'THCS';
+var ROLE_KEY='thcsmh_demo_role_c4';
+var ROLE_DEFS={
+ admin:{label:'Hiệu trưởng / Quản trị',badge:'Toàn quyền: thêm, sửa, duyệt, xóa, quản trị dữ liệu'},
+ editor:{label:'Tổ trưởng / Biên tập viên',badge:'Biên tập: thêm/sửa/làm sạch CSV, phân quyền, sự cố; không xóa cấu trúc'},
+ teacher:{label:'Giáo viên',badge:'Thực hiện: thêm/sửa/làm sạch CSV, cập nhật tiến độ sự cố'},
+ guest:{label:'Phụ huynh / Khách',badge:'Chỉ xem: xem công khai & xem trước chỉ đọc'}
+};
+var ROLE=localStorage.getItem(ROLE_KEY)||'admin';
+if(!ROLE_DEFS[ROLE])ROLE='admin';
+function can(act){
+ if(ROLE==='admin')return true;
+ if(ROLE==='guest')return false;
+ if(ROLE==='editor'){
+  return ['csv_add','csv_edit','csv_del','csv_clean','csv_load','perm_edit','perm_add','reg_edit','inc_add','inc_edit','import'].indexOf(act)>=0;
+ }
+ if(ROLE==='teacher'){
+  return ['csv_add','csv_edit','csv_clean','inc_edit'].indexOf(act)>=0;
+ }
+ return false;
+}
 var LV_DATA={
  MN:{
   school:'Trường Mầm non Hoa Sen',initials:'HS',slogan:'An toàn – Yêu thương – Chơi mà học',
@@ -436,7 +498,7 @@ var LV_DATA={
  }
 };
 var L=LV_DATA[LV];
-(function applyLevelTheme(){
+function applyLevelTheme(){
  var r=document.documentElement;
  r.setAttribute('data-lv',LV);
  r.style.setProperty('--p',L.p);
@@ -458,10 +520,10 @@ var L=LV_DATA[LV];
  document.getElementById('ftTitle').textContent=L.school;
  document.getElementById('ftSlogan').textContent='Khẩu hiệu: '+L.slogan;
  document.getElementById('ftCopy').textContent='© 2026 '+L.school+' · Sản phẩm minh họa phục vụ tập huấn.';
-})();
+ document.querySelectorAll('[data-lv-btn]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lv-btn')===LV);});
+}
+applyLevelTheme();
 var KEY='thcsmh_c4_du_lieu_'+LV;
-var GROUPS=L.groups.slice();
-var PH=5;
 var LEVELS=['Không truy cập','Xem','Sửa','Quản trị'];
 var HEADER=L.header.slice();
 var ETYPES=[
@@ -510,44 +572,114 @@ function genSampleRows(){
 function toCSV(header,rows){
  return [header].concat(rows).map(function(r){return r.map(function(v){v=String(v==null?'':v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');}).join('\r\n');
 }
-var DEF_PERM=L.perm;
-var REG=[
- {id:'can-cu',t:'Căn cứ ban hành',h:'<h3>Căn cứ ban hành</h3><ul><li>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15;</li><li>Nghị định số 356/2025/NĐ-CP của Chính phủ;</li><li>Theo đề nghị của Phó hiệu trưởng phụ trách cơ sở vật chất.</li></ul>'},
- {id:'dieu-1',t:'Điều 1. Phạm vi điều chỉnh',h:'<h3>Điều 1. Phạm vi điều chỉnh và đối tượng áp dụng</h3><p>1. Quy chế này quy định việc thu thập, lưu trữ, sử dụng, chia sẻ và xóa dữ liệu cá nhân của học sinh, cha mẹ học sinh, cán bộ, giáo viên và nhân viên tại '+L.school+'.</p><p>2. Quy chế áp dụng đối với toàn thể cán bộ, giáo viên, nhân viên nhà trường và các tổ chức, cá nhân được nhà trường cho phép xử lý dữ liệu cá nhân.</p>'},
- {id:'dieu-2',t:'Điều 2. Nguyên tắc',h:'<h3>Điều 2. Nguyên tắc bảo vệ dữ liệu cá nhân</h3><ol><li>Hợp pháp, minh bạch: chỉ xử lý dữ liệu khi có căn cứ và thông báo rõ mục đích cho chủ thể dữ liệu.</li><li>Đúng mục đích, tối thiểu: chỉ thu thập dữ liệu cần thiết cho hoạt động giáo dục và quản lý.</li><li>Phân quyền theo nhiệm vụ: mỗi nhóm người dùng chỉ được truy cập dữ liệu phục vụ công việc được giao.</li><li>An toàn, bảo mật: áp dụng biện pháp kỹ thuật và quản lý phù hợp để phòng ngừa truy cập trái phép, rò rỉ, mất mát dữ liệu.</li><li>Ưu tiên ẩn danh: dùng mã ẩn danh (ví dụ HS_DEMO_01) khi thống kê, báo cáo, chia sẻ số liệu.</li></ol>'},
- {id:'dieu-3',t:'Điều 3. Loại dữ liệu',h:'<h3>Điều 3. Loại dữ liệu cá nhân được xử lý</h3><ol>'+L.reg3+'</ol>'},
- {id:'dieu-4',t:'Điều 4. Trách nhiệm',h:'<h3>Điều 4. Trách nhiệm</h3><ol><li><b>Hiệu trưởng</b> chịu trách nhiệm chung về bảo vệ dữ liệu cá nhân tại nhà trường; phê duyệt ma trận phân quyền.</li><li><b>Phó hiệu trưởng phụ trách cơ sở vật chất</b> là người phụ trách bảo vệ dữ liệu cá nhân: tổ chức triển khai quy chế, rà soát phân quyền mỗi học kì, đầu mối tiếp nhận và xử lý sự cố.</li><li><b>Tổ trưởng, giáo viên chủ nhiệm, giáo viên bộ môn</b> sử dụng dữ liệu đúng phạm vi được phân quyền; không sao chép dữ liệu học sinh ra thiết bị cá nhân khi chưa được phép.</li><li><b>Văn thư</b> quản lý hồ sơ, văn bản theo quy định; thực hiện lưu trữ và hủy hồ sơ đúng thời hạn.</li><li><b>Giáo viên Tin học</b> hỗ trợ kỹ thuật: quản lý tài khoản, sao lưu, cập nhật phần mềm.</li></ol>'},
- {id:'dieu-5',t:'Điều 5. Lưu trữ và xóa',h:'<h3>Điều 5. Lưu trữ và xóa dữ liệu</h3><ol><li>Dữ liệu được lưu tại hệ thống, thư mục do nhà trường quản lý; sao lưu định kỳ hằng tháng.</li><li>Thời hạn lưu trữ thực hiện theo quy định về hồ sơ trường học; hết thời hạn phải xóa hoặc hủy có biên bản.</li><li>Tài khoản học sinh trên các nền tảng học tập được khóa trong vòng 30 ngày sau khi học sinh chuyển trường hoặc tốt nghiệp.</li><li>Khi cán bộ, giáo viên chuyển công tác, quyền truy cập được thu hồi trong ngày làm việc cuối cùng.</li></ol>'},
- {id:'dieu-6',t:'Điều 6. Xử lý sự cố',h:'<h3>Điều 6. Xử lý sự cố</h3><ol><li>Người phát hiện sự cố phải báo ngay cho Phó hiệu trưởng phụ trách cơ sở vật chất.</li><li>Nhà trường thực hiện danh sách kiểm tra xử lý sự cố theo các mốc: 15 phút đầu, trong ngày, trong 72 giờ và sau sự cố.</li><li>Việc thông báo cho cơ quan có thẩm quyền và chủ thể dữ liệu thực hiện theo quy định của pháp luật hiện hành.</li><li>Mọi sự cố đều được lập biên bản, lưu hồ sơ và họp rút kinh nghiệm.</li></ol>'},
- {id:'dieu-7',t:'Điều 7. Điều khoản thi hành',h:'<h3>Điều 7. Điều khoản thi hành</h3><ol><li>Quy chế có hiệu lực kể từ ngày ký quyết định ban hành.</li><li>Cán bộ, giáo viên, nhân viên có trách nhiệm thực hiện nghiêm túc quy chế này; trường hợp vi phạm sẽ bị xem xét xử lý theo quy định.</li><li>Trong quá trình thực hiện, nếu có vướng mắc, các bộ phận phản ánh về Phó hiệu trưởng phụ trách cơ sở vật chất để tổng hợp, trình Hiệu trưởng sửa đổi, bổ sung.</li></ol>'}
-];
+function buildReg(){
+ return [
+  {id:'can-cu',t:'Căn cứ ban hành',h:'<h3>Căn cứ ban hành</h3><ul><li>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15;</li><li>Nghị định số 356/2025/NĐ-CP của Chính phủ;</li><li>Theo đề nghị của Phó hiệu trưởng phụ trách cơ sở vật chất.</li></ul>'},
+  {id:'dieu-1',t:'Điều 1. Phạm vi điều chỉnh',h:'<h3>Điều 1. Phạm vi điều chỉnh và đối tượng áp dụng</h3><p>1. Quy chế này quy định việc thu thập, lưu trữ, sử dụng, chia sẻ và xóa dữ liệu cá nhân của học sinh, cha mẹ học sinh, cán bộ, giáo viên và nhân viên tại '+L.school+'.</p><p>2. Quy chế áp dụng đối với toàn thể cán bộ, giáo viên, nhân viên nhà trường và các tổ chức, cá nhân được nhà trường cho phép xử lý dữ liệu cá nhân.</p>'},
+  {id:'dieu-2',t:'Điều 2. Nguyên tắc',h:'<h3>Điều 2. Nguyên tắc bảo vệ dữ liệu cá nhân</h3><ol><li>Hợp pháp, minh bạch: chỉ xử lý dữ liệu khi có căn cứ và thông báo rõ mục đích cho chủ thể dữ liệu.</li><li>Đúng mục đích, tối thiểu: chỉ thu thập dữ liệu cần thiết cho hoạt động giáo dục và quản lý.</li><li>Phân quyền theo nhiệm vụ: mỗi nhóm người dùng chỉ được truy cập dữ liệu phục vụ công việc được giao.</li><li>An toàn, bảo mật: áp dụng biện pháp kỹ thuật và quản lý phù hợp để phòng ngừa truy cập trái phép, rò rỉ, mất mát dữ liệu.</li><li>Ưu tiên ẩn danh: dùng mã ẩn danh (ví dụ HS_DEMO_01) khi thống kê, báo cáo, chia sẻ số liệu.</li></ol>'},
+  {id:'dieu-3',t:'Điều 3. Loại dữ liệu',h:'<h3>Điều 3. Loại dữ liệu cá nhân được xử lý</h3><ol>'+L.reg3+'</ol>'},
+  {id:'dieu-4',t:'Điều 4. Trách nhiệm',h:'<h3>Điều 4. Trách nhiệm</h3><ol><li><b>Hiệu trưởng</b> chịu trách nhiệm chung về bảo vệ dữ liệu cá nhân tại nhà trường; phê duyệt ma trận phân quyền.</li><li><b>Phó hiệu trưởng phụ trách cơ sở vật chất</b> là người phụ trách bảo vệ dữ liệu cá nhân: tổ chức triển khai quy chế, rà soát phân quyền mỗi học kì, đầu mối tiếp nhận và xử lý sự cố.</li><li><b>Tổ trưởng, giáo viên chủ nhiệm, giáo viên bộ môn</b> sử dụng dữ liệu đúng phạm vi được phân quyền; không sao chép dữ liệu học sinh ra thiết bị cá nhân khi chưa được phép.</li><li><b>Văn thư</b> quản lý hồ sơ, văn bản theo quy định; thực hiện lưu trữ và hủy hồ sơ đúng thời hạn.</li><li><b>Giáo viên Tin học</b> hỗ trợ kỹ thuật: quản lý tài khoản, sao lưu, cập nhật phần mềm.</li></ol>'},
+  {id:'dieu-5',t:'Điều 5. Lưu trữ và xóa',h:'<h3>Điều 5. Lưu trữ và xóa dữ liệu</h3><ol><li>Dữ liệu được lưu tại hệ thống, thư mục do nhà trường quản lý; sao lưu định kỳ hằng tháng.</li><li>Thời hạn lưu trữ thực hiện theo quy định về hồ sơ trường học; hết thời hạn phải xóa hoặc hủy có biên bản.</li><li>Tài khoản học sinh trên các nền tảng học tập được khóa trong vòng 30 ngày sau khi học sinh chuyển trường hoặc tốt nghiệp.</li><li>Khi cán bộ, giáo viên chuyển công tác, quyền truy cập được thu hồi trong ngày làm việc cuối cùng.</li></ol>'},
+  {id:'dieu-6',t:'Điều 6. Xử lý sự cố',h:'<h3>Điều 6. Xử lý sự cố</h3><ol><li>Người phát hiện sự cố phải báo ngay cho Phó hiệu trưởng phụ trách cơ sở vật chất.</li><li>Nhà trường thực hiện danh sách kiểm tra xử lý sự cố theo các mốc: 15 phút đầu, trong ngày, trong 72 giờ và sau sự cố.</li><li>Việc thông báo cho cơ quan có thẩm quyền và chủ thể dữ liệu thực hiện theo quy định của pháp luật hiện hành.</li><li>Mọi sự cố đều được lập biên bản, lưu hồ sơ và họp rút kinh nghiệm.</li></ol>'},
+  {id:'dieu-7',t:'Điều 7. Điều khoản thi hành',h:'<h3>Điều 7. Điều khoản thi hành</h3><ol><li>Quy chế có hiệu lực kể từ ngày ký quyết định ban hành.</li><li>Cán bộ, giáo viên, nhân viên có trách nhiệm thực hiện nghiêm túc quy chế này; trường hợp vi phạm sẽ bị xem xét xử lý theo quy định.</li><li>Trong quá trình thực hiện, nếu có vướng mắc, các bộ phận phản ánh về Phó hiệu trưởng phụ trách cơ sở vật chất để tổng hợp, trình Hiệu trưởng sửa đổi, bổ sung.</li></ol>'}
+ ];
+}
+var REG=buildReg();
 var PHASES=[
  {name:'15 phút đầu',color:'#b91c1c',items:['Xác nhận sự cố; ghi nhận thời điểm phát hiện và người phát hiện','Ngăn chặn tức thời: thu hồi đường dẫn chia sẻ, khóa tài khoản bị xâm phạm, đổi mật khẩu','Báo ngay Phó hiệu trưởng phụ trách cơ sở vật chất','Giữ nguyên hiện trạng; chụp màn hình, lưu nhật ký làm minh chứng']},
  {name:'Trong ngày',color:'#ea580c',items:['Xác định phạm vi: loại dữ liệu, số học sinh, số tài khoản bị ảnh hưởng (theo mã)','Báo cáo Hiệu trưởng, thống nhất phương án xử lý','Rà soát tài khoản học sinh trên các nền tảng học tập liên quan; đặt lại mật khẩu','Yêu cầu gỡ bỏ nội dung đã bị chia sẻ ra ngoài (nếu có)']},
  {name:'Trong 72 giờ',color:'#1d4ed8',items:['Đánh giá mức độ ảnh hưởng, đặc biệt với dữ liệu nề nếp, kỷ luật','Thông báo cho cơ quan có thẩm quyền theo quy định hiện hành','Thông báo cho cha mẹ học sinh bị ảnh hưởng; hướng dẫn biện pháp phòng ngừa','Lập biên bản sự cố']},
  {name:'Sau sự cố',color:'#15803d',items:['Họp rút kinh nghiệm, xác định nguyên nhân gốc','Cập nhật ma trận phân quyền và quy chế bảo vệ dữ liệu','Tập huấn nhắc lại cho cán bộ, giáo viên, nhân viên','Lưu hồ sơ sự cố theo quy định']}
 ];
+function buildDefaultIncPhases(){
+ var pre=[['PHT_DEMO_01','2026-12-16T08:05'],['GV_DEMO_06','2026-12-16T08:10'],['GV_DEMO_03','2026-12-16T08:12'],['GV_DEMO_06','2026-12-16T08:18'],['PHT_DEMO_01','2026-12-16T10:30'],['HT_DEMO_01','2026-12-16T11:00']];
+ var idx=0;
+ return PHASES.map(function(p){
+  return {
+   name:p.name,
+   color:p.color,
+   items:p.items.map(function(txt){
+    var pr=pre[idx];
+    var obj=pr?{text:txt,done:true,who:pr[0],at:pr[1]}:(idx===6?{text:txt,done:false,who:'GV_DEMO_06',at:''}:{text:txt,done:false,who:'',at:''});
+    idx++;
+    return obj;
+   })
+  };
+ });
+}
 function sample(){
  var rows=genSampleRows();
- var items=[];PHASES.forEach(function(p){p.items.forEach(function(){items.push({done:false,who:'',at:''});});});
- var pre=[['PHT_DEMO_01','2026-12-16T08:05'],['GV_DEMO_06','2026-12-16T08:10'],['GV_DEMO_03','2026-12-16T08:12'],['GV_DEMO_06','2026-12-16T08:18'],['PHT_DEMO_01','2026-12-16T10:30'],['HT_DEMO_01','2026-12-16T11:00']];
- pre.forEach(function(x,i){items[i]={done:true,who:x[0],at:x[1]};});
- items[6]={done:false,who:'GV_DEMO_06',at:''};
- return {version:1,
+ return {version:2,
   clean:{name:'danh-sach-hoc-sinh-mau.csv',header:HEADER.slice(),orig:rows.map(function(r){return r.slice();}),rows:rows,log:[{at:stamp(),msg:'Đã nạp tệp mẫu "danh-sach-hoc-sinh-mau.csv" gồm '+rows.length+' dòng dữ liệu.'}]},
-  perm:JSON.parse(JSON.stringify(DEF_PERM)),maxAdmin:1,
+  groups:L.groups.slice(),
+  perm:JSON.parse(JSON.stringify(L.perm)),maxAdmin:1,
   reg:{},
-  inc:{title:L.incTitle,found:'2026-12-16T08:00',items:items}
+  inc:{title:L.incTitle,found:'2026-12-16T08:00',phases:buildDefaultIncPhases()}
  };
 }
 var S=load();
-function valid(d){return d&&d.clean&&Array.isArray(d.clean.rows)&&Array.isArray(d.perm)&&d.inc&&Array.isArray(d.inc.items);}
-function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(valid(d)){d.reg=d.reg||{};d.maxAdmin=+d.maxAdmin||1;return d;}}catch(e){}return sample();}
+function valid(d){return d&&d.clean&&Array.isArray(d.clean.rows)&&Array.isArray(d.perm)&&d.inc;}
+function normalize(d){
+ d.reg=d.reg||{};
+ d.maxAdmin=+d.maxAdmin||1;
+ if(!Array.isArray(d.groups)||!d.groups.length)d.groups=L.groups.slice();
+ d.perm.forEach(function(r){
+  r.v=Array.isArray(r.v)?r.v:[];
+  while(r.v.length<d.groups.length)r.v.push(0);
+  r.v.length=d.groups.length;
+ });
+ if(!Array.isArray(d.inc.phases)){
+  var oldItems=Array.isArray(d.inc.items)?d.inc.items:[];
+  var idx=0;
+  d.inc.phases=PHASES.map(function(p){
+   return {name:p.name,color:p.color,items:p.items.map(function(txt){var it=oldItems[idx++]||{};return {text:txt,done:!!it.done,who:it.who||'',at:it.at||''};})};
+  });
+ }
+ return d;
+}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(valid(d))return normalize(d);}catch(e){}return sample();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('Không lưu được dữ liệu vào bộ nhớ trình duyệt.');}}
 
-/* ---------- Điều hướng ---------- */
+/* ---------- Điều hướng & Cấp học / Vai trò ---------- */
+function applyRoleUI(){
+ $('roleSel').value=ROLE;
+ $('roleBadge').textContent=ROLE_DEFS[ROLE].badge;
+ var b=$('rbacBanner');
+ if(b){
+  b.innerHTML=ROLE==='guest'
+   ?'<div class="rbac-note no-print"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>Chế độ Chỉ xem (Phụ huynh / Khách):</b> Bạn có thể xem trước dữ liệu, ma trận phân quyền, quy chế và tiến độ sự cố; các nút Thêm, Sửa, Xóa và Làm sạch đang được khóa.</span></div>'
+   :'';
+ }
+ $('btnImport').disabled=!can('import');
+ $('btnReset').disabled=!can('reset');
+}
+function setLevel(lv){
+ if(['MN','TH','THCS','THPT'].indexOf(lv)<0||lv===LV)return;
+ LV=lv;
+ L=LV_DATA[LV];
+ KEY='thcsmh_c4_du_lieu_'+LV;
+ HEADER=L.header.slice();
+ REG=buildReg();
+ try{history.replaceState(null,'','?lv='+LV+(location.hash||''));}catch(e){}
+ applyLevelTheme();
+ S=load();
+ route();
+ toast('Đã chuyển sang '+L.school);
+}
+function setRole(r){
+ if(!ROLE_DEFS[r])return;
+ ROLE=r;
+ try{localStorage.setItem(ROLE_KEY,ROLE);}catch(e){}
+ applyRoleUI();
+ route();
+ toast('Vai trò hiện tại: '+ROLE_DEFS[ROLE].label);
+}
+$('lvPills').addEventListener('click',function(e){var b=e.target.closest('[data-lv-btn]');if(b)setLevel(b.getAttribute('data-lv-btn'));});
+$('roleSel').addEventListener('change',function(){setRole(this.value);});
+
 var VIEWS=['lam-sach','phan-quyen','quy-che','su-co'];
 function route(){
+ applyRoleUI();
  var h=decodeURIComponent(location.hash.replace(/^#/,''))||'lam-sach';
  if(VIEWS.indexOf(h)<0)h='lam-sach';
  document.querySelectorAll('main .view').forEach(function(v){v.classList.toggle('show',v.id==='v-'+h);});
@@ -623,15 +755,21 @@ function showVal(v){
 }
 var TNAME={empty:'Ô trống',space:'Khoảng trắng thừa',date:'Ngày không theo dạng dd/mm/yyyy',id:'Mã không đúng mẫu HS_DEMO_01'};
 function renderClean(){
+ var canLoad=can('csv_load'),canAdd=can('csv_add'),canEdit=can('csv_edit'),canDel=can('csv_del'),canClean=can('csv_clean'),canClrLog=can('csv_clear_log');
+ $('btnLoadCsv').disabled=!canLoad;
+ $('btnAddRow').disabled=!canAdd;
+ $('btnGen').disabled=!canLoad;
+ $('btnRestore').disabled=!canLoad;
+ $('btnClearLog').disabled=!canClrLog;
  var A=analyze(),cl=S.clean;
  $('fname').textContent='Tệp: '+cl.name+' · '+cl.rows.length+' dòng';
  var total=0;for(var k in A.cnt)total+=A.cnt[k];
  $('ecards').innerHTML=ETYPES.map(function(t){var n=A.cnt[t.k];
-  return '<div class="ec e-'+t.k+(n?'':' zero')+'"><div class="hd"><b>'+t.name+'</b><span class="n">'+n+'</span></div><span class="muted">'+(n?n+' '+t.unit+' · ':'Không có lỗi · ')+t.desc+'</span><button class="btn sm" data-fix="'+t.k+'"'+(n?'':' disabled')+'>'+t.btn+'</button></div>';
+  return '<div class="ec e-'+t.k+(n?'':' zero')+'"><div class="hd"><b>'+t.name+'</b><span class="n">'+n+'</span></div><span class="muted">'+(n?n+' '+t.unit+' · ':'Không có lỗi · ')+t.desc+'</span><button class="btn sm" data-fix="'+t.k+'"'+(n&&canClean?'':' disabled')+'>'+t.btn+'</button></div>';
  }).join('');
- $('btnCleanAll').disabled=!total;
+ $('btnCleanAll').disabled=!total||!canClean;
  var only=$('onlyErr').checked;
- var h='<thead><tr><th>Dòng</th>'+cl.header.map(function(x){return '<th>'+esc(x)+'</th>';}).join('')+'</tr></thead><tbody>';
+ var h='<thead><tr><th>Dòng</th>'+cl.header.map(function(x){return '<th>'+esc(x)+'</th>';}).join('')+(canDel?'<th class="no-print">Xóa</th>':'')+'</tr></thead><tbody>';
  var shown=0;
  cl.rows.forEach(function(r,i){
   var isDup=A.dup[i]!==undefined,has=isDup;
@@ -639,14 +777,49 @@ function renderClean(){
   if(only&&!has)return;shown++;
   h+='<tr class="'+(isDup?'dup':'')+'"'+(isDup?' title="Trùng với dòng '+(A.dup[i]+2)+'"':'')+'><td class="ln">'+(i+2)+(isDup?' ⧉':'')+'</td>';
   r.forEach(function(v,j){var t=A.cells[i+','+j]||[];
-   h+='<td class="'+t.map(function(x){return 'x-'+x;}).join(' ')+'"'+(t.length?' title="'+t.map(function(x){return TNAME[x];}).join('; ')+'"':'')+'>'+(String(v).trim()===''?'<i class="muted">(trống)</i>':showVal(v))+'</td>';
+   h+='<td data-r="'+i+'" data-c="'+j+'" class="'+t.map(function(x){return 'x-'+x;}).join(' ')+'" title="'+(t.length?t.map(function(x){return TNAME[x];}).join('; ')+' · ':'')+(canEdit?'Bấm để sửa ô':'Chỉ xem')+'">'+(String(v).trim()===''?'<i class="muted">(trống)</i>':showVal(v))+'</td>';
   });
+  if(canDel)h+='<td class="no-print"><button class="xbtn" data-delrow="'+i+'" title="Xóa dòng '+(i+2)+'" aria-label="Xóa dòng '+(i+2)+'">✕</button></td>';
   h+='</tr>';
  });
- if(!shown)h+='<tr><td colspan="'+(cl.header.length+1)+'" style="text-align:center;color:var(--ok);padding:16px">✔ Không còn dòng nào có lỗi.</td></tr>';
+ if(!shown)h+='<tr><td colspan="'+(cl.header.length+(canDel?2:1))+'" style="text-align:center;color:var(--ok);padding:16px">✔ Không còn dòng nào có lỗi.</td></tr>';
  $('prev').innerHTML=h+'</tbody>';
  $('log').innerHTML=cl.log.length?cl.log.map(function(l){return '<li><time>'+esc(l.at)+'</time>'+esc(l.msg)+'</li>';}).join(''):'<li>Chưa có thay đổi nào.</li>';
 }
+$('prev').addEventListener('click',function(e){
+ var del=e.target.closest('button[data-delrow]');
+ if(del){
+  if(!can('csv_del'))return;
+  var ri=+del.dataset.delrow;
+  if(confirm('Xóa dòng '+(ri+2)+' khỏi bảng dữ liệu?')){
+   var idVal=S.clean.rows[ri][0]||('dòng '+(ri+2));
+   S.clean.rows.splice(ri,1);
+   addLog('Xóa dòng '+(ri+2)+' ('+idVal+').');
+   save();renderClean();toast('Đã xóa dòng.');
+  }
+  return;
+ }
+ if(!can('csv_edit'))return;
+ var td=e.target.closest('td[data-r]');if(!td||td.querySelector('input'))return;
+ var r=+td.dataset.r,c=+td.dataset.c,old=S.clean.rows[r][c];
+ var inp=document.createElement('input');inp.className='cedit';inp.value=old;
+ td.innerHTML='';td.appendChild(inp);inp.focus();inp.select();
+ function doneEdit(){
+  var nv=inp.value;
+  if(nv!==old){S.clean.rows[r][c]=nv;addLog('Sửa ô dòng '+(r+2)+' cột "'+S.clean.header[c]+'": "'+old+'" → "'+nv+'".');save();}
+  renderClean();
+ }
+ inp.addEventListener('blur',doneEdit);
+ inp.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();inp.blur();}if(ev.key==='Escape'){inp.value=old;inp.blur();}});
+});
+$('btnAddRow').addEventListener('click',function(){
+ if(!can('csv_add'))return;
+ var nextNum=S.clean.rows.length+1;
+ var newRow=['HS_DEMO_'+pad(nextNum),L.classes[0],'05/09/'+L.baseYear,'Nam',L.col5(nextNum)];
+ S.clean.rows.push(newRow);
+ addLog('Thêm dòng mới ('+newRow[0]+').');
+ save();renderClean();toast('Đã thêm dòng mới. Bấm vào từng ô để sửa.');
+});
 function fix(k,silent){
  var cl=S.clean,c=cols(),n=0,list=[];
  if(k==='space'){cl.rows.forEach(function(r){r.forEach(function(v,j){var t=String(v).trim().replace(/\s+/g,' ');if(t!==v){r[j]=t;n++;}});});if(n)addLog('Xóa khoảng trắng thừa ở '+n+' ô.');}
@@ -663,15 +836,16 @@ function fix(k,silent){
  if(!silent){save();renderClean();toast(n?'Đã xử lý '+n+' mục.':'Không có mục nào cần xử lý.');}
  return n;
 }
-$('ecards').addEventListener('click',function(e){var b=e.target.closest('button[data-fix]');if(b)fix(b.dataset.fix);});
+$('ecards').addEventListener('click',function(e){if(!can('csv_clean'))return;var b=e.target.closest('button[data-fix]');if(b)fix(b.dataset.fix);});
 $('btnCleanAll').addEventListener('click',function(){
+ if(!can('csv_clean'))return;
  if(!confirm('Làm sạch tất cả các loại lỗi? Các dòng thiếu dữ liệu sẽ được tách ra và ghi vào nhật ký.'))return;
  var n=0;['space','id','date','dup','empty'].forEach(function(k){n+=fix(k,true);});
  save();renderClean();toast('Đã làm sạch '+n+' mục. Xem chi tiết trong nhật ký.');
 });
 $('onlyErr').addEventListener('change',renderClean);
-$('btnRestore').addEventListener('click',function(){S.clean.rows=S.clean.orig.map(function(r){return r.slice();});addLog('Khôi phục dữ liệu gốc của tệp "'+S.clean.name+'".');save();renderClean();toast('Đã khôi phục dữ liệu gốc.');});
-$('btnClearLog').addEventListener('click',function(){S.clean.log=[];save();renderClean();});
+$('btnRestore').addEventListener('click',function(){if(!can('csv_load'))return;S.clean.rows=S.clean.orig.map(function(r){return r.slice();});addLog('Khôi phục dữ liệu gốc của tệp "'+S.clean.name+'".');save();renderClean();toast('Đã khôi phục dữ liệu gốc.');});
+$('btnClearLog').addEventListener('click',function(){if(!can('csv_clear_log'))return;S.clean.log=[];save();renderClean();});
 $('btnDlClean').addEventListener('click',function(){var n=S.clean.name.replace(/\.csv$/i,'');download(n+'-da-lam-sach.csv','\ufeff'+toCSV(S.clean.header,S.clean.rows),'text/csv;charset=utf-8');addLog('Tải tệp đã làm sạch "'+n+'-da-lam-sach.csv" ('+S.clean.rows.length+' dòng).');save();renderClean();});
 function loadData(name,text){
  var rows=parseCSV(text);if(rows.length<2){toast('Tệp không có dữ liệu hoặc sai định dạng CSV.');return;}
@@ -681,9 +855,10 @@ function loadData(name,text){
  addLog('Đã nạp tệp "'+name+'" gồm '+data.length+' dòng dữ liệu, '+w+' cột.');
  save();renderClean();
 }
-$('btnLoadCsv').addEventListener('click',function(){$('fileCsv').click();});
-$('fileCsv').addEventListener('change',function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){loadData(f.name,rd.result);toast('Đã nạp tệp '+f.name+'.');};rd.readAsText(f,'utf-8');this.value='';});
+$('btnLoadCsv').addEventListener('click',function(){if(can('csv_load'))$('fileCsv').click();});
+$('fileCsv').addEventListener('change',function(){if(!can('csv_load'))return;var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){loadData(f.name,rd.result);toast('Đã nạp tệp '+f.name+'.');};rd.readAsText(f,'utf-8');this.value='';});
 $('btnGen').addEventListener('click',function(){
+ if(!can('csv_load'))return;
  var rows=genSampleRows();var csv=toCSV(HEADER,rows);
  loadData('tep-mau-co-loi.csv',csv);
  download('tep-mau-co-loi.csv','\ufeff'+csv,'text/csv;charset=utf-8');
@@ -691,24 +866,38 @@ $('btnGen').addEventListener('click',function(){
 });
 
 /* ---------- Phân quyền ---------- */
+function phIndex(){
+ for(var i=0;i<S.groups.length;i++){if(/phụ huynh|cha mẹ/i.test(S.groups[i]))return i;}
+ return -1;
+}
 function permIssues(r){
- var w=[],p=+r.v[PH];
- if(p>=1&&!r.child)w.push('Phụ huynh được truy cập dữ liệu không gắn với con mình.');
- if(p>=1&&r.child&&!r.own)w.push('Phụ huynh có thể xem dữ liệu của học sinh khác – cần giới hạn "chỉ con mình".');
- if(p>=2)w.push('Phụ huynh không nên có quyền Sửa hoặc Quản trị.');
+ var w=[],ph=phIndex();
+ if(ph>=0){
+  var p=+r.v[ph];
+  if(p>=1&&!r.child)w.push('Phụ huynh được truy cập dữ liệu không gắn với con mình.');
+  if(p>=1&&r.child&&!r.own)w.push('Phụ huynh có thể xem dữ liệu của học sinh khác – cần giới hạn "chỉ con mình".');
+  if(p>=2)w.push('Phụ huynh không nên có quyền Sửa hoặc Quản trị.');
+ }
  var a=r.v.filter(function(x){return +x===3;}).length;
  if(a>S.maxAdmin)w.push('Có '+a+' nhóm giữ quyền Quản trị (tối đa '+S.maxAdmin+').');
  return w;
 }
 function renderPerm(){
+ var canEdit=can('perm_edit'),canAdd=can('perm_add'),canDel=can('perm_del');
+ $('btnAddData').disabled=!canAdd;
+ $('btnAddGroup').disabled=!canAdd;
+ $('maxAdmin').disabled=!canEdit;
  $('maxAdmin').value=S.maxAdmin;
- var h='<thead><tr><th>Loại dữ liệu</th>'+GROUPS.map(function(g){return '<th>'+esc(g)+'</th>';}).join('')+'</tr></thead><tbody>';
+ var ph=phIndex();
+ var h='<thead><tr><th>Loại dữ liệu</th>'+S.groups.map(function(g,j){
+  return '<th><div>'+esc(g)+'</div>'+(canAdd||canDel?'<div class="row no-print" style="justify-content:center;gap:2px;margin-top:2px">'+(canAdd?'<button class="xbtn" data-editgrp="'+j+'" title="Đổi tên nhóm">✎</button>':'')+(canDel?'<button class="xbtn" data-delgrp="'+j+'" title="Xóa nhóm">✕</button>':'')+'</div>':'')+'</th>';
+ }).join('')+'</tr></thead><tbody>';
  var nWarn=0,adminGroups={};
  S.perm.forEach(function(r,i){
   var w=permIssues(r);if(w.length)nWarn++;
-  r.v.forEach(function(x,j){if(+x===3)adminGroups[GROUPS[j]]=1;});
-  h+='<tr class="'+(w.length?'warn':'')+'"><td><div class="row" style="gap:4px;flex-wrap:nowrap"><input class="dname" data-i="'+i+'" data-f="name" value="'+esc(r.name)+'" aria-label="Tên loại dữ liệu"><button class="xbtn no-print" data-del="'+i+'" title="Xóa loại dữ liệu" aria-label="Xóa loại dữ liệu">✕</button></div><label class="row" style="gap:6px;margin:2px 0 0 6px"><input type="checkbox" class="cbx" data-i="'+i+'" data-f="child"'+(r.child?' checked':'')+'> <span class="muted">Gắn với từng học sinh</span></label><div class="wchips">'+(w.length?w.map(function(x){return '<span class="wchip">⚠ '+esc(x)+'</span>';}).join(''):'<span class="okchip">✔ Hợp lý</span>')+'</div></td>';
-  r.v.forEach(function(x,j){h+='<td><select class="lv lv-'+(+x)+'" data-i="'+i+'" data-j="'+j+'" aria-label="'+esc(GROUPS[j])+' – '+esc(r.name)+'">'+LEVELS.map(function(l,k){return '<option value="'+k+'"'+(k===+x?' selected':'')+'>'+l+'</option>';}).join('')+'</select>'+(j===PH?(r.child?'<label class="own"><input type="checkbox" class="cbx" data-i="'+i+'" data-f="own"'+(r.own?' checked':'')+'> Chỉ con mình</label>':'<div class="own muted">Không gắn học sinh</div>'):'')+'</td>';});
+  r.v.forEach(function(x,j){if(+x===3)adminGroups[S.groups[j]]=1;});
+  h+='<tr class="'+(w.length?'warn':'')+'"><td><div class="row" style="gap:4px;flex-wrap:nowrap"><input class="dname" data-i="'+i+'" data-f="name" value="'+esc(r.name)+'" aria-label="Tên loại dữ liệu"'+(canEdit?'':' disabled')+'>'+(canDel?'<button class="xbtn no-print" data-del="'+i+'" title="Xóa loại dữ liệu" aria-label="Xóa loại dữ liệu">✕</button>':'')+'</div><label class="row" style="gap:6px;margin:2px 0 0 6px"><input type="checkbox" class="cbx" data-i="'+i+'" data-f="child"'+(r.child?' checked':'')+(canEdit?'':' disabled')+'> <span class="muted">Gắn với từng học sinh</span></label><div class="wchips">'+(w.length?w.map(function(x){return '<span class="wchip">⚠ '+esc(x)+'</span>';}).join(''):'<span class="okchip">✔ Hợp lý</span>')+'</div></td>';
+  r.v.forEach(function(x,j){h+='<td><select class="lv lv-'+(+x)+'" data-i="'+i+'" data-j="'+j+'" aria-label="'+esc(S.groups[j])+' – '+esc(r.name)+'"'+(canEdit?'':' disabled')+'>'+LEVELS.map(function(l,k){return '<option value="'+k+'"'+(k===+x?' selected':'')+'>'+l+'</option>';}).join('')+'</select>'+(j===ph?(r.child?'<label class="own"><input type="checkbox" class="cbx" data-i="'+i+'" data-f="own"'+(r.own?' checked':'')+(canEdit?'':' disabled')+'> Chỉ con mình</label>':'<div class="own muted">Không gắn học sinh</div>'):'')+'</td>';});
   h+='</tr>';
  });
  $('perm').innerHTML=h+'</tbody>';
@@ -718,65 +907,108 @@ function renderPerm(){
  $('permAlert').innerHTML=msg.length?'<div class="alert bad"><span>⚠</span><div>'+msg.join('<br>')+'</div></div>':'<div class="alert good"><span>✔</span><div>Ma trận phân quyền hợp lý: phụ huynh chỉ xem dữ liệu của con mình, số nhóm quản trị được kiểm soát.</div></div>';
 }
 $('perm').addEventListener('change',function(e){
+ if(!can('perm_edit'))return;
  var t=e.target,i=+t.dataset.i;if(isNaN(i))return;var r=S.perm[i];
  if(t.dataset.j!==undefined)r.v[+t.dataset.j]=+t.value;
  else if(t.dataset.f==='child'||t.dataset.f==='own')r[t.dataset.f]=t.checked;
  else if(t.dataset.f==='name'){r.name=t.value;save();return;}
  save();renderPerm();
 });
-$('perm').addEventListener('click',function(e){var b=e.target.closest('button[data-del]');if(!b)return;var i=+b.dataset.del;if(confirm('Xóa loại dữ liệu "'+S.perm[i].name+'"?')){S.perm.splice(i,1);save();renderPerm();}});
-$('btnAddData').addEventListener('click',function(){S.perm.push({name:'Loại dữ liệu mới',child:true,own:true,v:[3,0,0,0,0,0]});save();renderPerm();var ins=document.querySelectorAll('.dname');var l=ins[ins.length-1];if(l){l.focus();l.select();}});
-$('maxAdmin').addEventListener('change',function(){var v=parseInt(this.value,10);S.maxAdmin=v>0?v:1;save();renderPerm();});
+$('perm').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.del!==undefined){if(!can('perm_del'))return;var i=+b.dataset.del;if(confirm('Xóa loại dữ liệu "'+S.perm[i].name+'"?')){S.perm.splice(i,1);save();renderPerm();}}
+ if(b.dataset.editgrp!==undefined){if(!can('perm_add'))return;var j=+b.dataset.editgrp;var ng=prompt('Đổi tên nhóm vai trò:',S.groups[j]);if(ng&&ng.trim()){S.groups[j]=ng.trim();save();renderPerm();toast('Đã đổi tên nhóm.');}}
+ if(b.dataset.delgrp!==undefined){
+  if(!can('perm_del'))return;
+  var j2=+b.dataset.delgrp;
+  if(S.groups.length<=1){toast('Cần giữ lại ít nhất một nhóm vai trò.');return;}
+  if(confirm('Xóa nhóm vai trò "'+S.groups[j2]+'"?')){S.groups.splice(j2,1);S.perm.forEach(function(r){r.v.splice(j2,1);});save();renderPerm();toast('Đã xóa nhóm vai trò.');}
+ }
+});
+$('btnAddData').addEventListener('click',function(){if(!can('perm_add'))return;S.perm.push({name:'Loại dữ liệu mới',child:true,own:true,v:S.groups.map(function(_,idx){return idx===0?3:0;})});save();renderPerm();var ins=document.querySelectorAll('.dname');var l=ins[ins.length-1];if(l){l.focus();l.select();}});
+$('btnAddGroup').addEventListener('click',function(){if(!can('perm_add'))return;var n=prompt('Nhập tên nhóm vai trò mới:','');if(!n||!n.trim())return;S.groups.push(n.trim());S.perm.forEach(function(r){r.v.push(0);});save();renderPerm();toast('Đã thêm nhóm "'+n.trim()+'".');});
+$('maxAdmin').addEventListener('change',function(){if(!can('perm_edit'))return;var v=parseInt(this.value,10);S.maxAdmin=v>0?v:1;save();renderPerm();});
 
 /* ---------- Quy chế ---------- */
 var regTimer;
 function renderReg(){
+ var canEdit=can('reg_edit'),canReset=can('reg_reset');
+ $('btnRegReset').disabled=!canReset;
  $('toc').innerHTML='<b style="display:block;margin:0 10px 6px">Mục lục</b>'+REG.map(function(s){return '<a href="#quy-che" data-go="'+s.id+'">'+esc(s.t)+'</a>';}).join('');
- $('regBody').innerHTML=REG.map(function(s){return '<div class="sec" id="sec-'+s.id+'" contenteditable="true" spellcheck="false" data-id="'+s.id+'">'+(S.reg[s.id]||s.h)+'</div>';}).join('')+
+ $('regBody').innerHTML=REG.map(function(s){return '<div class="sec" id="sec-'+s.id+'" contenteditable="'+(canEdit?'true':'false')+'" spellcheck="false" data-id="'+s.id+'">'+(S.reg[s.id]||s.h)+'</div>';}).join('')+
   '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px;text-align:center"><div></div><div><b>HIỆU TRƯỞNG</b><div class="muted" style="margin-top:56px">(Ký, ghi rõ họ tên, đóng dấu)</div></div></div>';
 }
 $('toc').addEventListener('click',function(e){var a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();var el=$('sec-'+a.dataset.go);if(el){var y=el.getBoundingClientRect().top+window.scrollY-90;window.scrollTo({top:y,behavior:'smooth'});}});
 $('regBody').addEventListener('input',function(e){
+ if(!can('reg_edit'))return;
  var s=e.target.closest('.sec');if(!s)return;
  clearTimeout(regTimer);regTimer=setTimeout(function(){S.reg[s.dataset.id]=s.innerHTML;save();$('regSaved').textContent='✔ Đã lưu lúc '+stamp().slice(0,8);},400);
 });
-$('btnRegReset').addEventListener('click',function(){if(confirm('Khôi phục toàn bộ nội dung dự thảo về bản mẫu?')){S.reg={};save();renderReg();$('regSaved').textContent='';toast('Đã khôi phục bản mẫu.');}});
+$('btnRegReset').addEventListener('click',function(){if(!can('reg_reset'))return;if(confirm('Khôi phục toàn bộ nội dung dự thảo về bản mẫu?')){S.reg={};save();renderReg();$('regSaved').textContent='';toast('Đã khôi phục bản mẫu.');}});
 
 /* ---------- Sự cố ---------- */
 function renderInc(){
+ var canAdd=can('inc_add'),canEdit=can('inc_edit'),canDel=can('inc_del'),canNew=can('inc_new');
+ $('btnNewInc').disabled=!canNew;
+ $('incTitle').disabled=!canEdit;$('incFound').disabled=!canEdit;
  var inc=S.inc;$('incTitle').value=inc.title||'';$('incFound').value=inc.found||'';
- var idx=0,h='';
- PHASES.forEach(function(p){
-  var start=idx,done=0;var body='';
-  p.items.forEach(function(t){var it=inc.items[idx]||{done:false,who:'',at:''};inc.items[idx]=it;if(it.done)done++;
-   body+='<div class="item'+(it.done?' done':'')+'"><input type="checkbox" class="cbx" id="it'+idx+'" data-k="'+idx+'" data-f="done"'+(it.done?' checked':'')+'><label class="txt" for="it'+idx+'">'+esc(t)+'</label><div class="meta"><input class="field" placeholder="Người thực hiện" data-k="'+idx+'" data-f="who" value="'+esc(it.who)+'" aria-label="Người thực hiện"><input class="field" type="datetime-local" data-k="'+idx+'" data-f="at" value="'+esc(it.at)+'" aria-label="Thời điểm thực hiện"></div></div>';
-   idx++;});
-  h+='<section class="phase"><div class="ph" style="background:'+p.color+'"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h2>'+esc(p.name)+'</h2><span class="cnt" id="cnt'+start+'">'+done+'/'+p.items.length+'</span></div>'+body+'</section>';
+ var h='';
+ inc.phases.forEach(function(p,pi){
+  var done=0;var body='';
+  p.items.forEach(function(it,ii){
+   if(it.done)done++;
+   body+='<div class="item'+(it.done?' done':'')+'"><input type="checkbox" class="cbx" id="it'+pi+'_'+ii+'" data-p="'+pi+'" data-i="'+ii+'" data-f="done"'+(it.done?' checked':'')+(canEdit?'':' disabled')+'><div style="min-width:0"><div class="row" style="gap:4px;flex-wrap:nowrap"><input class="inc-txt txt" data-p="'+pi+'" data-i="'+ii+'" data-f="text" value="'+esc(it.text)+'" aria-label="Nội dung bước"'+(canEdit?'':' disabled')+'>'+(canDel?'<button class="xbtn no-print" data-delinc="'+pi+','+ii+'" title="Xóa mục">✕</button>':'')+'</div></div><div class="meta"><input class="field" placeholder="Người thực hiện" data-p="'+pi+'" data-i="'+ii+'" data-f="who" value="'+esc(it.who)+'" aria-label="Người thực hiện"'+(canEdit?'':' disabled')+'><input class="field" type="datetime-local" data-p="'+pi+'" data-i="'+ii+'" data-f="at" value="'+esc(it.at)+'" aria-label="Thời điểm thực hiện"'+(canEdit?'':' disabled')+'></div></div>';
+  });
+  h+='<section class="phase"><div class="ph" style="background:'+p.color+'"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h2>'+esc(p.name)+'</h2><span class="cnt">'+done+'/'+p.items.length+'</span>'+(canAdd?'<button class="btn sm no-print" data-addinc="'+pi+'" style="background:rgba(255,255,255,.22);color:#fff;border-color:rgba(255,255,255,.4)">+ Mục</button>':'')+'</div>'+body+'</section>';
  });
  $('phases').innerHTML=h;updateIncBar();
 }
 function updateIncBar(){
- var n=S.inc.items.length,d=S.inc.items.filter(function(x){return x.done;}).length,pct=n?Math.round(d*100/n):0;
+ var n=0,d=0;
+ S.inc.phases.forEach(function(p){p.items.forEach(function(x){n++;if(x.done)d++;});});
+ var pct=n?Math.round(d*100/n):0;
  $('incBar').style.width=pct+'%';$('incPct').textContent=d+'/'+n+' việc ('+pct+'%)';
 }
 $('phases').addEventListener('change',function(e){
- var t=e.target,k=+t.dataset.k;if(isNaN(k))return;var it=S.inc.items[k];
+ if(!can('inc_edit'))return;
+ var t=e.target,pi=+t.dataset.p,ii=+t.dataset.i;if(isNaN(pi)||isNaN(ii))return;
+ var it=S.inc.phases[pi].items[ii];
  if(t.dataset.f==='done'){it.done=t.checked;if(it.done&&!it.at)it.at=nowLocal();if(it.done&&!it.who)it.who='GV_DEMO_01';save();renderInc();return;}
  it[t.dataset.f]=t.value;save();
 });
-$('incTitle').addEventListener('input',function(){S.inc.title=this.value;save();});
-$('incFound').addEventListener('change',function(){S.inc.found=this.value;save();});
-$('btnNewInc').addEventListener('click',function(){if(!confirm('Bắt đầu ghi nhận sự cố mới? Toàn bộ đánh dấu hiện tại sẽ được xóa.'))return;S.inc={title:'',found:nowLocal(),items:S.inc.items.map(function(){return {done:false,who:'',at:''};})};save();renderInc();$('incTitle').focus();});
+$('phases').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.addinc!==undefined){
+  if(!can('inc_add'))return;
+  var pi=+b.dataset.addinc;
+  S.inc.phases[pi].items.push({text:'Mục kiểm tra mới',done:false,who:'',at:''});
+  save();renderInc();toast('Đã thêm mục kiểm tra.');
+ }
+ if(b.dataset.delinc!==undefined){
+  if(!can('inc_del'))return;
+  var parts=b.dataset.delinc.split(','),p2=+parts[0],i2=+parts[1];
+  if(confirm('Xóa mục kiểm tra này?')){S.inc.phases[p2].items.splice(i2,1);save();renderInc();toast('Đã xóa mục.');}
+ }
+});
+$('incTitle').addEventListener('input',function(){if(!can('inc_edit'))return;S.inc.title=this.value;save();});
+$('incFound').addEventListener('change',function(){if(!can('inc_edit'))return;S.inc.found=this.value;save();});
+$('btnNewInc').addEventListener('click',function(){
+ if(!can('inc_new'))return;
+ if(!confirm('Bắt đầu ghi nhận sự cố mới? Toàn bộ đánh dấu hiện tại sẽ được xóa.'))return;
+ S.inc={title:'',found:nowLocal(),phases:S.inc.phases.map(function(p){return {name:p.name,color:p.color,items:p.items.map(function(it){return {text:it.text,done:false,who:'',at:''};})};})};
+ save();renderInc();$('incTitle').focus();
+});
 
 /* ---------- Xuất / nhập ---------- */
 $('btnExport').addEventListener('click',function(){$('dd').classList.remove('open');download('du-lieu-an-toan-thong-tin-'+LV+'.json',JSON.stringify(S,null,2),'application/json');toast('Đã xuất dữ liệu ra tệp JSON.');});
-$('btnImport').addEventListener('click',function(){$('dd').classList.remove('open');$('fileImport').click();});
+$('btnImport').addEventListener('click',function(){if(!can('import'))return;$('dd').classList.remove('open');$('fileImport').click();});
 $('fileImport').addEventListener('change',function(){
+ if(!can('import'))return;
  var f=this.files[0];if(!f)return;var rd=new FileReader();
- rd.onload=function(){try{var d=JSON.parse(rd.result);if(!valid(d))throw new Error('sai');d.reg=d.reg||{};d.maxAdmin=+d.maxAdmin||1;S=d;save();route();toast('Đã nhập dữ liệu thành công.');}catch(err){toast('Tệp không hợp lệ. Vui lòng chọn tệp JSON được xuất từ ứng dụng này.');}};
+ rd.onload=function(){try{var d=JSON.parse(rd.result);if(!valid(d))throw new Error('sai');S=normalize(d);save();route();toast('Đã nhập dữ liệu thành công.');}catch(err){toast('Tệp không hợp lệ. Vui lòng chọn tệp JSON được xuất từ ứng dụng này.');}};
  rd.readAsText(f);this.value='';
 });
-$('btnReset').addEventListener('click',function(){$('dd').classList.remove('open');if(confirm('Khôi phục toàn bộ dữ liệu mẫu? Dữ liệu hiện tại sẽ bị thay thế.')){S=sample();save();route();toast('Đã khôi phục dữ liệu mẫu.');}});
+$('btnReset').addEventListener('click',function(){if(!can('reset'))return;$('dd').classList.remove('open');if(confirm('Khôi phục toàn bộ dữ liệu mẫu? Dữ liệu hiện tại sẽ bị thay thế.')){S=sample();save();route();toast('Đã khôi phục dữ liệu mẫu.');}});
 
 route();
 })();

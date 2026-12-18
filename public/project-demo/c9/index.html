@@ -427,6 +427,11 @@
           <tbody id="questionTbody"></tbody>
         </table>
       </div>
+      <div id="bankPager" style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-top:1px solid var(--line); background:#f8fafc; flex-wrap:wrap">
+        <button type="button" class="btn btn-sm" id="btnPrevPage">&larr; Trang trước</button>
+        <span id="pagerInfo" style="font-size:13.5px; color:var(--muted); font-weight:500">Trang 1 / 1 · Hiển thị 0–0 / 0 câu</span>
+        <button type="button" class="btn btn-sm" id="btnNextPage">Trang sau &rarr;</button>
+      </div>
     </div>
   </section>
 
@@ -1034,6 +1039,1075 @@
     ]
   };
 
+  // Deterministic Question Bank Generator (ensures >= 100 approved / (subject, grade), >= 25 per diff)
+  function makeOpts(correct, d1, d2, d3, seed){
+    var raw = [String(correct), String(d1), String(d2), String(d3)];
+    var seen = {};
+    var unique = [];
+    for(var i = 0; i < raw.length; i++){
+      var s = raw[i];
+      var suffix = 1;
+      while(seen[s]){
+        s = raw[i] + ' (' + suffix + ')';
+        suffix++;
+      }
+      seen[s] = true;
+      unique.push(s);
+    }
+    var ans = ((seed % 4) + 4) % 4;
+    var opts = unique.slice();
+    if(ans !== 0){
+      var tmp = opts[0];
+      opts[0] = opts[ans];
+      opts[ans] = tmp;
+    }
+    return { opts: opts, ans: ans };
+  }
+
+  function pickType(diff, k, allowScenario){
+    var types = allowScenario
+      ? ['Trắc nghiệm 4 lựa chọn', 'Đúng / Sai', 'Trả lời ngắn', 'Tình huống sư phạm']
+      : ['Trắc nghiệm 4 lựa chọn', 'Trắc nghiệm 4 lựa chọn', 'Đúng / Sai', 'Trả lời ngắn'];
+    if(diff === 'Vận dụng cao' && allowScenario && k % 2 === 0) return 'Tình huống sư phạm';
+    return types[k % types.length];
+  }
+
+  function gradeNum(grade){
+    var m = String(grade).match(/\d+/);
+    return m ? parseInt(m[0], 10) : 1;
+  }
+
+  function genFromPool(pool, diff, k, gradeLabel, allowScenario){
+    var item = pool[k % pool.length];
+    var cycle = Math.floor(k / pool.length);
+    var stem = cycle === 0 ? item[0] : (item[0] + ' [' + gradeLabel + ' - biến thể ' + (cycle + 1) + ']');
+    var mo = makeOpts(item[1], item[2], item[3], item[4], k);
+    return {
+      type: item[6] || pickType(diff, k, allowScenario),
+      stem: stem,
+      opts: mo.opts,
+      ans: mo.ans,
+      explain: item[5]
+    };
+  }
+
+  function genMathTH(grade, diff, k){
+    var g = gradeNum(grade);
+    var t = k % 5;
+    var n = Math.floor(k / 5) + 1;
+    var a, b, c, ansVal, stem, explain, d1, d2, d3, type;
+    if(g === 1){
+      if(diff === 'Nhận biết'){
+        a = 2 + (k % 9); b = 1 + ((k * 3) % 9);
+        if(t === 0){ ansVal = a + b; stem = 'Kết quả của phép cộng ' + a + ' + ' + b + ' là:'; explain = a + ' + ' + b + ' = ' + ansVal + '.'; type = 'Trả lời ngắn'; }
+        else if(t === 1){ a = 10 + (k % 9); b = 1 + (k % 8); ansVal = a - b; stem = 'Kết quả của phép trừ ' + a + ' - ' + b + ' là:'; explain = a + ' - ' + b + ' = ' + ansVal + '.'; type = 'Trả lời ngắn'; }
+        else if(t === 2){ a = 5 + k; ansVal = a + 1; stem = 'Số liền sau của số ' + a + ' là:'; explain = 'Đếm tiếp sau ' + a + ' là ' + ansVal + '.'; type = 'Trắc nghiệm 4 lựa chọn'; }
+        else if(t === 3){ a = 4 + k; ansVal = a - 1; stem = 'Số liền trước của số ' + a + ' là:'; explain = 'Số đứng ngay trước ' + a + ' là ' + ansVal + '.'; type = 'Trắc nghiệm 4 lựa chọn'; }
+        else { a = 10 + n; b = a + 3 + (k % 4); ansVal = b; stem = 'Trong các số ' + a + ', ' + (a-2) + ', ' + b + ', ' + (a+1) + ', số lớn nhất là:'; explain = b + ' lớn nhất trong bốn số đã cho.'; type = 'Đúng / Sai'; }
+      } else if(diff === 'Thông hiểu'){
+        a = 3 + (k % 8); b = 11 + (k % 9); c = b - a;
+        if(t % 2 === 0){ ansVal = c; stem = 'Tìm số thích hợp điền vào ô trống: ' + a + ' + [ ? ] = ' + b + '.'; explain = b + ' - ' + a + ' = ' + c + '.'; type = 'Trả lời ngắn'; }
+        else { ansVal = a + (k % 5) - 2; var x = 6 + (k % 7), y = 3 + (k % 5), z = 2 + (k % 4); ansVal = x + y - z; stem = 'Tính giá trị biểu thức: ' + x + ' + ' + y + ' - ' + z + '.'; explain = x + ' + ' + y + ' = ' + (x+y) + ', trừ ' + z + ' bằng ' + ansVal + '.'; type = 'Trắc nghiệm 4 lựa chọn'; }
+      } else if(diff === 'Vận dụng'){
+        a = 2 + Math.floor(k / 5); b = 1 + (k % 5); ansVal = a + b;
+        var items = ['quả táo', 'bông hoa', 'viên bi', 'chiếc kẹo', 'quyển vở'];
+        var it = items[k % items.length];
+        stem = 'Lan có ' + a + ' ' + it + ', Minh cho Lan thêm ' + b + ' ' + it + '. Hỏi Lan có tất cả bao nhiêu ' + it + '?';
+        explain = 'Số ' + it + ' Lan có tất cả là: ' + a + ' + ' + b + ' = ' + ansVal + '.';
+        type = 'Trả lời ngắn';
+      } else {
+        a = 1 + Math.floor(k / 5); c = 1 + (k % 5); ansVal = a + 4 * c;
+        stem = 'Cho dãy số theo quy luật: ' + a + ', ' + (a+c) + ', ' + (a+2*c) + ', ' + (a+3*c) + ', ... Số hạng thứ 5 của dãy là:';
+        explain = 'Mỗi số tăng thêm ' + c + ' đơn vị nên số thứ 5 là ' + (a+3*c) + ' + ' + c + ' = ' + ansVal + '.';
+        type = 'Trắc nghiệm 4 lựa chọn';
+      }
+      var mo1 = makeOpts(ansVal, ansVal + 1, Math.max(0, ansVal - 1), ansVal + 2, k);
+      return { type: type, stem: stem, opts: mo1.opts, ans: mo1.ans, explain: explain };
+    }
+
+    if(g === 2){
+      if(diff === 'Nhận biết'){
+        if(t % 2 === 0){ a = 18 + k * 2; b = 15 + (k % 19); ansVal = a + b; stem = 'Kết quả của phép tính ' + a + ' + ' + b + ' là:'; explain = a + ' + ' + b + ' = ' + ansVal + '.'; type = 'Trả lời ngắn'; }
+        else { a = 2 + (k % 4); b = 3 + (k % 7); ansVal = a * b; stem = 'Tích của phép nhân ' + a + ' × ' + b + ' bằng:'; explain = a + ' × ' + b + ' = ' + ansVal + '.'; type = 'Trắc nghiệm 4 lựa chọn'; }
+      } else if(diff === 'Thông hiểu'){
+        a = 2 + (k % 4); b = 4 + (k % 7); c = a * b;
+        if(t % 2 === 0){ ansVal = b; stem = 'Tìm x biết: x × ' + a + ' = ' + c + '.'; explain = 'x = ' + c + ' : ' + a + ' = ' + b + '.'; type = 'Trả lời ngắn'; }
+        else { ansVal = (k % 8) + 2; var dm = ansVal * 10; stem = 'Đổi đơn vị đo: ' + ansVal + ' m = ... dm?'; explain = '1 m = 10 dm nên ' + ansVal + ' m = ' + dm + ' dm.'; ansVal = dm; type = 'Trắc nghiệm 4 lựa chọn'; }
+      } else if(diff === 'Vận dụng'){
+        a = 5 + (k % 10); b = 6 + (k % 9); c = 7 + (k % 8); ansVal = a + b + c;
+        stem = 'Tính chu vi hình tam giác có độ dài ba cạnh lần lượt là ' + a + ' cm, ' + b + ' cm và ' + c + ' cm.';
+        explain = 'Chu vi hình tam giác = ' + a + ' + ' + b + ' + ' + c + ' = ' + ansVal + ' cm.';
+        type = 'Trắc nghiệm 4 lựa chọn';
+      } else {
+        a = 20 + k; b = 5 + (k % 6); ansVal = 2 * a + b;
+        stem = 'Thùng thứ nhất có ' + a + ' lít dầu, thùng thứ hai có nhiều hơn thùng thứ nhất ' + b + ' lít dầu. Cả hai thùng có tất cả bao nhiêu lít dầu?';
+        explain = 'Thùng hai có ' + (a+b) + ' lít; cả hai thùng có ' + a + ' + ' + (a+b) + ' = ' + ansVal + ' lít.';
+        type = 'Trả lời ngắn';
+      }
+      var mo2 = makeOpts(ansVal, ansVal + 2, Math.max(1, ansVal - 2), ansVal + 5, k);
+      return { type: type, stem: stem, opts: mo2.opts, ans: mo2.ans, explain: explain };
+    }
+
+    if(g === 3){
+      if(diff === 'Nhận biết'){
+        a = 120 + k * 15; b = 45 + (k % 25); ansVal = a + b;
+        stem = 'Giá trị của phép tính ' + a + ' + ' + b + ' là:';
+        explain = a + ' + ' + b + ' = ' + ansVal + '.';
+        type = 'Trả lời ngắn';
+      } else if(diff === 'Thông hiểu'){
+        a = 6 + (k % 15); ansVal = a * 4;
+        if(t % 2 === 0){ stem = 'Chu vi hình vuông có cạnh dài ' + a + ' cm là:'; explain = 'Chu vi = cạnh × 4 = ' + a + ' × 4 = ' + ansVal + ' cm.'; }
+        else { b = 4 + (k % 9); ansVal = (a + b) * 2; stem = 'Chu vi hình chữ nhật có chiều dài ' + (a+b) + ' cm và chiều rộng ' + b + ' cm là:'; ansVal = (a + 2*b) * 2; explain = 'Chu vi = (' + (a+b) + ' + ' + b + ') × 2 = ' + ansVal + ' cm.'; }
+        type = 'Trắc nghiệm 4 lựa chọn';
+      } else if(diff === 'Vận dụng'){
+        a = 3 + (k % 5); b = 8 + (k % 7); c = a + 2 + (k % 4); ansVal = b * c;
+        stem = 'Có ' + a + ' hộp bánh giống nhau chứa tất cả ' + (a*b) + ' cái bánh. Hỏi ' + c + ' hộp như thế có bao nhiêu cái bánh?';
+        explain = 'Mỗi hộp có ' + (a*b) + ' : ' + a + ' = ' + b + ' cái; ' + c + ' hộp có ' + b + ' × ' + c + ' = ' + ansVal + ' cái.';
+        type = 'Trả lời ngắn';
+      } else {
+        a = 3 + Math.floor(k / 5); b = 3 + (k % 5);
+        var rem = b - 1; ansVal = a * b + rem;
+        stem = 'Một số khi chia cho ' + b + ' được thương là ' + a + ' và số dư lớn nhất có thể. Số bị chia là:';
+        explain = 'Số dư lớn nhất khi chia cho ' + b + ' là ' + rem + '. Số bị chia = ' + a + ' × ' + b + ' + ' + rem + ' = ' + ansVal + '.';
+        type = 'Trắc nghiệm 4 lựa chọn';
+      }
+      var mo3 = makeOpts(ansVal, ansVal + 4, Math.max(1, ansVal - 3), ansVal + 8, k);
+      return { type: type, stem: stem, opts: mo3.opts, ans: mo3.ans, explain: explain };
+    }
+
+    if(g === 4){
+      if(diff === 'Nhận biết'){
+        a = 10 + k; b = 2 + (k % 5);
+        stem = 'Trong các số sau, số nào chia hết cho cả 2 và 5?';
+        ansVal = a * 10;
+        var mo4a = makeOpts(ansVal, ansVal + 2, ansVal + 5, ansVal + 3, k);
+        return { type: 'Trắc nghiệm 4 lựa chọn', stem: 'Trong các số ' + mo4a.opts.join(', ') + ', số nào chia hết cho cả 2 và 5?', opts: mo4a.opts, ans: mo4a.ans, explain: 'Số chia hết cho cả 2 và 5 có chữ số tận cùng là 0 (' + ansVal + ').' };
+      } else if(diff === 'Thông hiểu'){
+        a = 12 + k; b = a + 4; c = a + 8; ansVal = b;
+        stem = 'Trung bình cộng của ba số ' + a + ', ' + b + ' và ' + c + ' là:';
+        explain = '(' + a + ' + ' + b + ' + ' + c + ') : 3 = ' + ansVal + '.';
+        type = 'Trả lời ngắn';
+      } else if(diff === 'Vận dụng'){
+        a = 20 + k * 2; b = 6 + (k % 8) * 2;
+        var lon = (a + b) / 2; var be = (a - b) / 2; ansVal = lon;
+        stem = 'Tổng của hai số là ' + a + ', hiệu của hai số đó là ' + b + '. Số lớn là:';
+        explain = 'Số lớn = (Tổng + Hiệu) : 2 = (' + a + ' + ' + b + ') : 2 = ' + lon + '.';
+        type = 'Trắc nghiệm 4 lựa chọn';
+      } else {
+        var diffSide = 2 + (k % 5) * 2;
+        var cr = 4 + Math.floor(k / 5) * 2;
+        var cd = cr + diffSide;
+        var p = 2 * (cd + cr);
+        ansVal = cd * cr;
+        stem = 'Một hình chữ nhật có chu vi ' + p + ' m, chiều dài hơn chiều rộng ' + diffSide + ' m. Diện tích hình chữ nhật đó là (m²):';
+        explain = 'Nửa chu vi = ' + (p/2) + ' m; dài = ' + cd + ' m, rộng = ' + cr + ' m; Diện tích = ' + ansVal + ' m².';
+        type = 'Trả lời ngắn';
+      }
+      var mo4 = makeOpts(ansVal, ansVal + 4, Math.max(1, ansVal - 4), ansVal + 10, k);
+      return { type: type, stem: stem, opts: mo4.opts, ans: mo4.ans, explain: explain };
+    }
+
+    // Khối 5
+    if(diff === 'Nhận biết'){
+      a = 1 + (k % 9); b = 1 + ((k * 3) % 8);
+      var dec = a + ',' + (b < 10 ? '0' + b : b);
+      var mo5a = makeOpts('Chữ số ' + b + ' thuộc hàng phần trăm', 'Chữ số ' + b + ' thuộc hàng phần mười', 'Chữ số ' + a + ' thuộc hàng chục', 'Giá trị của số nhỏ hơn ' + a, k);
+      return { type: 'Đúng / Sai', stem: 'Chọn khẳng định ĐÚNG về số thập phân ' + dec + ':', opts: mo5a.opts, ans: mo5a.ans, explain: 'Trong số ' + dec + ', chữ số ' + b + ' đứng ở vị trí thứ hai sau dấu phẩy nên thuộc hàng phần trăm.' };
+    } else if(diff === 'Thông hiểu'){
+      a = 1 + Math.floor(k / 5); b = 5 + (k % 5) * 10; ansVal = a * 60 + b;
+      stem = 'Đổi thời gian: ' + a + ' giờ ' + b + ' phút bằng bao nhiêu phút?';
+      explain = a + ' × 60 + ' + b + ' = ' + ansVal + ' phút.';
+      type = 'Trả lời ngắn';
+    } else if(diff === 'Vận dụng'){
+      var v = 30 + Math.floor(k / 4) * 6; var tHours = 1.5 + (k % 4) * 0.5; ansVal = v * tHours;
+      stem = 'Một ô tô đi với vận tốc ' + v + ' km/giờ trong ' + String(tHours).replace('.', ',') + ' giờ. Quãng đường đi được là (km):';
+      explain = 'S = v × t = ' + v + ' × ' + String(tHours).replace('.', ',') + ' = ' + ansVal + ' km.';
+      type = 'Trắc nghiệm 4 lựa chọn';
+    } else {
+      var v1 = 35 + Math.floor(k / 4) * 5; var v2 = 25 + (k % 4) * 5; var hrs = 2 + (k % 3); var dist = (v1 + v2) * hrs; ansVal = hrs;
+      stem = 'Hai xe khởi hành cùng lúc đi ngược chiều nhau trên quãng đường dài ' + dist + ' km với vận tốc lần lượt là ' + v1 + ' km/giờ và ' + v2 + ' km/giờ. Sau mấy giờ hai xe gặp nhau?';
+      explain = 'Tổng vận tốc = ' + (v1+v2) + ' km/giờ. Thời gian gặp nhau = ' + dist + ' : ' + (v1+v2) + ' = ' + hrs + ' giờ.';
+      type = 'Trả lời ngắn';
+    }
+    var mo5 = makeOpts(ansVal, ansVal + 5, Math.max(1, ansVal - 5), ansVal + 12, k);
+    return { type: type, stem: stem, opts: mo5.opts, ans: mo5.ans, explain: explain };
+  }
+
+  function genMathTHCS(grade, diff, k){
+    var g = gradeNum(grade);
+    var a = 2 + (k % 9), b = 3 + ((k * 2) % 8), c = 1 + (k % 7);
+    var ansVal, stem, explain, type;
+    if(g === 6){
+      if(diff === 'Nhận biết'){
+        var primes = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
+        var p = primes[k % primes.length];
+        var comp1 = p + 1 + (k % 2 === 0 ? 1 : 3); if(comp1 % 2 !== 0 && comp1 % 3 !== 0) comp1 = 15 + (k % 5) * 6;
+        var mo6 = makeOpts(p, 15 + k * 2, 21 + k * 2, 27 + k * 2, k);
+        return { type: 'Trắc nghiệm 4 lựa chọn', stem: 'Trong các số ' + mo6.opts.join(', ') + ', số nào là số nguyên tố?', opts: mo6.opts, ans: mo6.ans, explain: p + ' chỉ có đúng hai ước dương là 1 và ' + p + '.' };
+      } else if(diff === 'Thông hiểu'){
+        var m = 2 + Math.floor(k / 5); var x1 = m * (2 + (k % 3)); var x2 = m * (3 + (k % 5));
+        function gcd(u, v){ while(v){ var tmp = u % v; u = v; v = tmp; } return u; }
+        ansVal = gcd(x1, x2);
+        stem = 'Tìm ƯCLN(' + x1 + ', ' + x2 + '):';
+        explain = 'Ước chung lớn nhất của ' + x1 + ' và ' + x2 + ' là ' + ansVal + '.';
+        type = 'Trả lời ngắn';
+      } else if(diff === 'Vận dụng'){
+        var d = 2 + Math.floor(k / 5); var p1 = d * (3 + (k % 5)); var p2 = d * (4 + (k % 4));
+        function gcd2(u, v){ while(v){ var tmp = u % v; u = v; v = tmp; } return u; }
+        ansVal = gcd2(p1, p2);
+        stem = 'Cô giáo muốn chia đều ' + p1 + ' quyển vở và ' + p2 + ' chiếc bút bi thành các phần thưởng như nhau. Số phần thưởng nhiều nhất có thể chia được là:';
+        explain = 'Số phần thưởng nhiều nhất là ƯCLN(' + p1 + ', ' + p2 + ') = ' + ansVal + '.';
+        type = 'Trắc nghiệm 4 lựa chọn';
+      } else {
+        var nEnd = 2 + k;
+        ansVal = nEnd + '/' + (nEnd + 1);
+        stem = 'Tính tổng S = 1/(1×2) + 1/(2×3) + ... + 1/(' + nEnd + '×' + (nEnd+1) + ').';
+        explain = 'Tách mỗi hạng tử 1/(k(k+1)) = 1/k - 1/(k+1), rút gọn được 1 - 1/' + (nEnd+1) + ' = ' + ansVal + '.';
+        var mo6d = makeOpts(ansVal, '1/' + (nEnd+1), (nEnd-1) + '/' + nEnd, (nEnd+1) + '/' + (nEnd+2), k);
+        return { type: 'Trắc nghiệm 4 lựa chọn', stem: stem, opts: mo6d.opts, ans: mo6d.ans, explain: explain };
+      }
+      var mo6b = makeOpts(ansVal, ansVal + 2, Math.max(1, ansVal - 1), ansVal + 5, k);
+      return { type: type, stem: stem, opts: mo6b.opts, ans: mo6b.ans, explain: explain };
+    }
+
+    if(g === 7){
+      if(diff === 'Nhận biết'){
+        var g1 = 35 + k; var g2 = 45 + (k % 25); ansVal = 180 - g1 - g2;
+        stem = 'Một tam giác có hai góc bằng ' + g1 + '° và ' + g2 + '°. Số đo góc thứ ba là:';
+        explain = 'Tổng ba góc tam giác bằng 180° nên góc thứ ba = 180° - ' + g1 + '° - ' + g2 + '° = ' + ansVal + '°.';
+        var mo7a = makeOpts(ansVal + '°', (ansVal+10) + '°', (ansVal-10) + '°', (180-g1) + '°', k);
+        return { type: 'Trả lời ngắn', stem: stem, opts: mo7a.opts, ans: mo7a.ans, explain: explain };
+      } else if(diff === 'Thông hiểu'){
+        var kVal = 2 + (k % 6); var den = 3 + (k % 5); var num = kVal * den; var y = 4 + (k % 7); ansVal = kVal * y;
+        stem = 'Tìm x biết tỉ lệ thức x / ' + y + ' = ' + num + ' / ' + den + '.';
+        explain = 'x = (' + y + ' × ' + num + ') / ' + den + ' = ' + ansVal + '.';
+        type = 'Trắc nghiệm 4 lựa chọn';
+      } else if(diff === 'Vận dụng'){
+        var r1 = 2 + (k % 3), r2 = 3 + (k % 4), r3 = 4 + (k % 5);
+        var mult = 2 + Math.floor(k / 5); var sumParts = (r1 + r2 + r3) * mult; ansVal = r3 * mult;
+        stem = 'Số học sinh giỏi của ba lớp 7A, 7B, 7C tỉ lệ với ' + r1 + ' : ' + r2 + ' : ' + r3 + '. Biết tổng số học sinh giỏi của cả ba lớp là ' + sumParts + ' em. Số học sinh giỏi lớp 7C là:';
+        explain = 'Áp dụng tính chất dãy tỉ số bằng nhau: mỗi phần = ' + sumParts + ' / ' + (r1+r2+r3) + ' = ' + mult + ', suy ra lớp 7C có ' + ansVal + ' em.';
+        type = 'Trắc nghiệm 4 lựa chọn';
+      } else {
+        var shift = 1 + (k % 8); var base = 2 + (k % 10); ansVal = base;
+        stem = 'Tìm giá trị nhỏ nhất của biểu thức A = |x - ' + shift + '| + ' + base + ' với mọi số thực x.';
+        explain = 'Vì |x - ' + shift + '| ≥ 0 với mọi x nên A ≥ ' + base + '. Dấu "=" xảy ra khi x = ' + shift + '.';
+        type = 'Trả lời ngắn';
+      }
+      var mo7 = makeOpts(ansVal, ansVal + 3, Math.max(1, ansVal - 2), ansVal + 6, k);
+      return { type: type, stem: stem, opts: mo7.opts, ans: mo7.ans, explain: explain };
+    }
+
+    if(g === 8){
+      if(diff === 'Nhận biết'){
+        var cVal = 2 + k;
+        stem = 'Khai triển hằng đẳng thức (x + ' + cVal + ')² ta được:';
+        var mo8a = makeOpts('x² + ' + (2*cVal) + 'x + ' + (cVal*cVal), 'x² + ' + cVal + 'x + ' + (cVal*cVal), 'x² - ' + (2*cVal) + 'x + ' + (cVal*cVal), 'x² + ' + (cVal*cVal), k);
+        return { type: 'Trắc nghiệm 4 lựa chọn', stem: stem, opts: mo8a.opts, ans: mo8a.ans, explain: 'Áp dụng (A + B)² = A² + 2AB + B².' };
+      } else if(diff === 'Thông hiểu'){
+        var coef = 2 + (k % 6); var root = 2 + (k % 10) + Math.floor(k / 6); ansVal = root;
+        stem = 'Nghiệm của phương trình ' + coef + 'x - ' + (coef * root) + ' = 0 là x = ?';
+        explain = coef + 'x = ' + (coef * root) + ' <=> x = ' + root + '.';
+        type = 'Trả lời ngắn';
+      } else if(diff === 'Vận dụng'){
+        var d1 = 4 + (k % 8) * 2; var d2 = 6 + ((k + 1) % 7) * 2; ansVal = (d1 * d2) / 2;
+        stem = 'Một hình thoi có độ dài hai đường chéo lần lượt là ' + d1 + ' cm và ' + d2 + ' cm. Diện tích hình thoi đó bằng (cm²):';
+        explain = 'S = (' + d1 + ' × ' + d2 + ') / 2 = ' + ansVal + ' cm².';
+        type = 'Trắc nghiệm 4 lựa chọn';
+      } else {
+        var h = 1 + (k % 7); var minV = 2 + (k % 9); var B = -2 * h; var C = h * h + minV; ansVal = minV;
+        stem = 'Giá trị nhỏ nhất của đa thức P = x² ' + B + 'x + ' + C + ' là:';
+        explain = 'P = (x - ' + h + ')² + ' + minV + ' ≥ ' + minV + ' với mọi x.';
+        type = 'Trả lời ngắn';
+      }
+      var mo8 = makeOpts(ansVal, ansVal + 3, Math.max(1, ansVal - 2), ansVal + 7, k);
+      return { type: type, stem: stem, opts: mo8.opts, ans: mo8.ans, explain: explain };
+    }
+
+    // Khối 9
+    if(diff === 'Nhận biết'){
+      var r = 1 + k;
+      var mo9a = makeOpts('x ≥ ' + r, 'x > ' + r, 'x ≤ ' + r, 'x ≠ ' + r, k);
+      return { type: 'Trắc nghiệm 4 lựa chọn', stem: 'Điều kiện xác định của căn thức √(x - ' + r + ') là:', opts: mo9a.opts, ans: mo9a.ans, explain: 'x - ' + r + ' ≥ 0 <=> x ≥ ' + r + '.' };
+    } else if(diff === 'Thông hiểu'){
+      var x0 = 2 + Math.floor(k / 5), y0 = 1 + (k % 5);
+      var sSum = x0 + y0, sDiff = x0 - y0;
+      var mo9b = makeOpts('(x = ' + x0 + '; y = ' + y0 + ')', '(x = ' + y0 + '; y = ' + x0 + ')', '(x = ' + (x0+1) + '; y = ' + (y0-1) + ')', '(x = ' + (x0-1) + '; y = ' + (y0+2) + ')', k);
+      return { type: 'Trắc nghiệm 4 lựa chọn', stem: 'Nghiệm của hệ phương trình { x + y = ' + sSum + '; x - y = ' + sDiff + ' } là:', opts: mo9b.opts, ans: mo9b.ans, explain: 'Cộng hai phương trình: 2x = ' + (2*x0) + ' => x = ' + x0 + ', y = ' + y0 + '.' };
+    } else if(diff === 'Vận dụng'){
+      var triples = [[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20]];
+      var tr = triples[k % triples.length]; var scale = 1 + Math.floor(k / triples.length);
+      var ab = tr[0]*scale, ac = tr[1]*scale, bc = tr[2]*scale;
+      ansVal = bc;
+      stem = 'Cho tam giác ABC vuông tại A có AB = ' + ab + ' cm, AC = ' + ac + ' cm. Độ dài cạnh huyền BC là (cm):';
+      explain = 'Theo định lí Pythagore: BC = √(' + ab + '² + ' + ac + '²) = ' + bc + ' cm.';
+      type = 'Trả lời ngắn';
+    } else {
+      var rA = 1 + (k % 6), rB = rA + 1 + (k % 5);
+      var sumR = rA + rB, prodR = rA * rB;
+      ansVal = rA * rA + rB * rB;
+      stem = 'Phương trình x² - ' + sumR + 'x + ' + prodR + ' = 0 có hai nghiệm x₁, x₂. Giá trị của x₁² + x₂² là:';
+      explain = 'Theo Vi-ét: x₁ + x₂ = ' + sumR + ', x₁x₂ = ' + prodR + ' => x₁² + x₂² = ' + sumR + '² - 2×' + prodR + ' = ' + ansVal + '.';
+      type = 'Trả lời ngắn';
+    }
+    var mo9 = makeOpts(ansVal, ansVal + 4, Math.max(1, ansVal - 3), ansVal + 9, k);
+    return { type: type, stem: stem, opts: mo9.opts, ans: mo9.ans, explain: explain };
+  }
+
+  function genMathTHPT(grade, diff, k){
+    var g = gradeNum(grade);
+    var ansVal, stem, explain, type;
+    if(g === 10){
+      if(diff === 'Nhận biết'){
+        var h = 1 + (k % 9); var c0 = 2 + (k % 7);
+        var mo10a = makeOpts('x = ' + h, 'x = -' + h, 'x = ' + (2*h), 'x = ' + c0, k);
+        return { type: 'Trắc nghiệm 4 lựa chọn', stem: 'Trục đối xứng của parabol y = x² - ' + (2*h) + 'x + ' + c0 + ' là đường thẳng:', opts: mo10a.opts, ans: mo10a.ans, explain: 'Trục đối xứng x = -b/(2a) = ' + (2*h) + '/2 = ' + h + '.' };
+      } else if(diff === 'Thông hiểu'){
+        var x1 = 1 + (k % 6), y1 = 2 + (k % 5), x2 = 2 + (k % 4), y2 = 3 + ((k+1) % 5);
+        ansVal = x1 * x2 + y1 * y2;
+        stem = 'Trong mặt phẳng Oxy, cho u = (' + x1 + '; ' + y1 + ') và v = (' + x2 + '; ' + y2 + '). Tích vô hướng u·v bằng:';
+        explain = 'u·v = ' + x1 + '×' + x2 + ' + ' + y1 + '×' + y2 + ' = ' + ansVal + '.';
+        type = 'Trả lời ngắn';
+      } else if(diff === 'Vận dụng'){
+        var nItem = 5 + Math.floor(k / 3); var rItem = 2 + (k % 3);
+        function comb(n, r){ var res = 1; for(var i=0;i<r;i++){ res = res*(n-i)/(i+1); } return Math.round(res); }
+        ansVal = comb(nItem, rItem);
+        stem = 'Một tổ có ' + nItem + ' học sinh. Số cách chọn ra ' + rItem + ' học sinh để trực nhật là:';
+        explain = 'Số cách chọn = C(' + nItem + ', ' + rItem + ') = ' + ansVal + '.';
+        type = 'Trắc nghiệm 4 lựa chọn';
+      } else {
+        var m = 1 + Math.floor(k / 3); var n = 4 + (k % 3);
+        // (x + m)^n, hệ số của x^(n-2) = C(n,2)*m^2
+        var c2 = (n * (n - 1)) / 2; ansVal = c2 * m * m;
+        stem = 'Hệ số của số hạng chứa x^' + (n-2) + ' trong khai triển (x + ' + m + ')^' + n + ' là:';
+        explain = 'Số hạng chứa x^' + (n-2) + ' là C(' + n + ',2)·x^' + (n-2) + '·' + m + '² = ' + c2 + '×' + (m*m) + ' = ' + ansVal + '.';
+        type = 'Trả lời ngắn';
+      }
+      var mo10 = makeOpts(ansVal, ansVal + 3, Math.max(1, ansVal - 2), ansVal + 8, k);
+      return { type: type, stem: stem, opts: mo10.opts, ans: mo10.ans, explain: explain };
+    }
+
+    if(g === 11){
+      if(diff === 'Nhận biết'){
+        var u1 = 2 + (k % 7), d = 3 + (k % 5), nPos = 5 + (k % 6);
+        ansVal = u1 + (nPos - 1) * d;
+        stem = 'Cho cấp số cộng (uₙ) có u₁ = ' + u1 + ' và công sai d = ' + d + '. Giá trị của u_' + nPos + ' là:';
+        explain = 'u_' + nPos + ' = u₁ + (' + nPos + ' - 1)d = ' + u1 + ' + ' + (nPos-1) + '×' + d + ' = ' + ansVal + '.';
+        type = 'Trả lời ngắn';
+      } else if(diff === 'Thông hiểu'){
+        var aLim = 2 + k;
+        ansVal = 2 * aLim;
+        stem = 'Tính giới hạn lim(x → ' + aLim + ') (x² - ' + (aLim*aLim) + ') / (x - ' + aLim + '):';
+        explain = 'Rút gọn (x - ' + aLim + ')(x + ' + aLim + ')/(x - ' + aLim + ') = x + ' + aLim + ' → ' + ansVal + '.';
+        type = 'Trắc nghiệm 4 lựa chọn';
+      } else if(diff === 'Vận dụng'){
+        var cCoef = 1 + Math.floor(k / 5); var x0 = 1 + (k % 5);
+        ansVal = 3 * cCoef * x0 * x0 + 2;
+        stem = 'Hệ số góc của tiếp tuyến đồ thị hàm số y = ' + cCoef + 'x³ + 2x - 1 tại điểm có hoành độ x₀ = ' + x0 + ' là:';
+        explain = 'y\' = ' + (3*cCoef) + 'x² + 2 => y\'(' + x0 + ') = ' + ansVal + '.';
+        type = 'Trắc nghiệm 4 lựa chọn';
+      } else {
+        var nQ = 2 + (k % 5); var uStart = 3 + Math.floor(k / 5) * nQ;
+        // Tổng CSN lùi vô hạn S = u1 / (1 - 1/nQ) = uStart * nQ / (nQ - 1)
+        var sNum = uStart * nQ, sDen = nQ - 1;
+        ansVal = (sNum % sDen === 0) ? String(sNum / sDen) : (sNum + '/' + sDen);
+        stem = 'Tính tổng của cấp số nhân lùi vô hạn có số hạng đầu u₁ = ' + uStart + ' và công bội q = 1/' + nQ + '.';
+        explain = 'S = u₁ / (1 - q) = ' + uStart + ' / (1 - 1/' + nQ + ') = ' + ansVal + '.';
+        var mo11d = makeOpts(ansVal, String(uStart), String(uStart * 2), (sNum + 1) + '/' + sDen, k);
+        return { type: 'Trắc nghiệm 4 lựa chọn', stem: stem, opts: mo11d.opts, ans: mo11d.ans, explain: explain };
+      }
+      var mo11 = makeOpts(ansVal, ansVal + 2, Math.max(1, ansVal - 2), ansVal + 6, k);
+      return { type: type, stem: stem, opts: mo11.opts, ans: mo11.ans, explain: explain };
+    }
+
+    // Khối 12
+    if(diff === 'Nhận biết'){
+      var a3 = 1 + (k % 5), b2 = 2 + (k % 6);
+      var mo12a = makeOpts(a3 + 'x³ + ' + b2 + 'x + C', (3*a3) + 'x³ + ' + b2 + 'x + C', (6*a3) + 'x + C', a3 + 'x³ + C', k);
+      return { type: 'Trắc nghiệm 4 lựa chọn', stem: 'Họ nguyên hàm của hàm số f(x) = ' + (3*a3) + 'x² + ' + b2 + ' là:', opts: mo12a.opts, ans: mo12a.ans, explain: '∫(' + (3*a3) + 'x² + ' + b2 + ')dx = ' + a3 + 'x³ + ' + b2 + 'x + C.' };
+    } else if(diff === 'Thông hiểu'){
+      var kUp = 1 + Math.floor(k / 5); var cAdd = 1 + (k % 5);
+      ansVal = kUp * kUp * kUp + cAdd * kUp;
+      stem = 'Tính tích phân I = ∫₀^' + kUp + ' (3x² + ' + cAdd + ')dx:';
+      explain = 'I = [x³ + ' + cAdd + 'x]₀^' + kUp + ' = ' + (kUp*kUp*kUp) + ' + ' + (cAdd*kUp) + ' = ' + ansVal + '.';
+      type = 'Trả lời ngắn';
+    } else if(diff === 'Vận dụng'){
+      var px = 1 + Math.floor(k / 5), py = 2, pz = 1;
+      var distNum = 3 * (1 + (k % 5));
+      var dConst = distNum - (2*px + 2*py + 1*pz);
+      ansVal = distNum / 3;
+      stem = 'Trong không gian Oxyz, khoảng cách từ điểm M(' + px + '; ' + py + '; ' + pz + ') đến mặt phẳng (P): 2x + 2y + z ' + (dConst >= 0 ? '+ ' + dConst : '- ' + Math.abs(dConst)) + ' = 0 bằng:';
+      explain = 'd(M,(P)) = |2×' + px + ' + 2×' + py + ' + ' + pz + ' + (' + dConst + ')| / √(2²+2²+1²) = ' + distNum + '/3 = ' + ansVal + '.';
+      type = 'Trắc nghiệm 4 lựa chọn';
+    } else {
+      var mCrit = 1 + k;
+      ansVal = -4 * mCrit * mCrit * mCrit + 1;
+      stem = 'Cho hàm số bậc ba y = x³ - ' + (3*mCrit) + 'x² + 1. Giá trị cực tiểu của hàm số bằng:';
+      explain = 'y\' = 3x² - ' + (6*mCrit) + 'x = 0 <=> x = 0 (CĐ) hoặc x = ' + (2*mCrit) + ' (CT). y(' + (2*mCrit) + ') = ' + ansVal + '.';
+      type = 'Trả lời ngắn';
+    }
+    var mo12 = makeOpts(ansVal, ansVal + 2, ansVal - 3, ansVal + 5, k);
+    return { type: type, stem: stem, opts: mo12.opts, ans: mo12.ans, explain: explain };
+  }
+
+  function genPhysicsTHPT(grade, diff, k){
+    var g = gradeNum(grade);
+    var ansVal, stem, explain, type;
+    if(g === 10){
+      if(diff === 'Nhận biết'){
+        var m = 2 + (k % 10), a = 1 + (k % 6); ansVal = m * a;
+        stem = 'Một vật có khối lượng ' + m + ' kg chuyển động với gia tốc ' + a + ' m/s². Độ lớn hợp lực tác dụng lên vật là (N):';
+        explain = 'Theo định luật II Newton: F = m·a = ' + m + ' × ' + a + ' = ' + ansVal + ' N.';
+        type = 'Trả lời ngắn';
+      } else if(diff === 'Thông hiểu'){
+        var t = 2 + k; ansVal = 5 * t * t;
+        stem = 'Một vật rơi tự do không vận tốc đầu tại nơi có g = 10 m/s². Quãng đường vật rơi được sau ' + t + ' giây là (m):';
+        explain = 'h = ½ g t² = 0,5 × 10 × ' + t + '² = ' + ansVal + ' m.';
+        type = 'Trắc nghiệm 4 lựa chọn';
+      } else if(diff === 'Vận dụng'){
+        var m2 = 2 + Math.floor(k / 5), v = 4 + (k % 5) * 2; ansVal = 0.5 * m2 * v * v;
+        stem = 'Một vật khối lượng ' + m2 + ' kg chuyển động với tốc độ ' + v + ' m/s. Động năng của vật là (J):';
+        explain = 'Wđ = ½ m v² = 0,5 × ' + m2 + ' × ' + v + '² = ' + ansVal + ' J.';
+        type = 'Trắc nghiệm 4 lựa chọn';
+      } else {
+        var F = 20 + Math.floor(k / 4) * 10, s = 5 + (k % 4) * 2, tTime = 2 + (k % 4); ansVal = (F * s) / tTime;
+        stem = 'Một lực kéo F = ' + F + ' N không đổi cùng hướng chuyển động làm vật dịch chuyển ' + s + ' m trong ' + tTime + ' giây. Công suất trung bình của lực là (W):';
+        explain = 'P = A / t = (F · s) / t = (' + F + ' × ' + s + ') / ' + tTime + ' = ' + ansVal + ' W.';
+        type = 'Trả lời ngắn';
+      }
+      var mop10 = makeOpts(ansVal, ansVal + 10, Math.max(1, ansVal - 5), ansVal * 2, k);
+      return { type: type, stem: stem, opts: mop10.opts, ans: mop10.ans, explain: explain };
+    }
+    if(g === 11){
+      if(diff === 'Nhận biết'){
+        var om = 2 + (k % 8); var A = 3 + (k % 7); ansVal = om * A;
+        stem = 'Một chất điểm dao động điều hòa với phương trình x = ' + A + 'cos(' + om + 't) (cm). Tốc độ cực đại của chất điểm là (cm/s):';
+        explain = 'v_max = ω·A = ' + om + ' × ' + A + ' = ' + ansVal + ' cm/s.';
+        type = 'Trắc nghiệm 4 lựa chọn';
+      } else if(diff === 'Thông hiểu'){
+        var vS = 10 + (k % 6) * 5; var f = 5 + (k % 5); ansVal = vS / f;
+        stem = 'Một sóng cơ truyền với tốc độ ' + vS + ' m/s và tần số ' + f + ' Hz. Bước sóng λ bằng (m):';
+        explain = 'λ = v / f = ' + vS + ' / ' + f + ' = ' + ansVal + ' m.';
+        type = 'Trả lời ngắn';
+      } else if(diff === 'Vận dụng'){
+        var E = 6 + (k % 6) * 3; var R = 2 + (k % 5); var r = 1; ansVal = E / (R + r);
+        stem = 'Mắc điện trở R = ' + R + ' Ω vào nguồn điện có suất điện động E = ' + E + ' V và điện trở trong r = 1 Ω. Cường độ dòng điện qua mạch là (A):';
+        explain = 'I = E / (R + r) = ' + E + ' / (' + R + ' + 1) = ' + ansVal + ' A.';
+        type = 'Trắc nghiệm 4 lựa chọn';
+      } else {
+        var om2 = 4 + (k % 6), A2 = 2 + (k % 5); ansVal = om2 * om2 * A2;
+        stem = 'Một vật dao động điều hòa với tần số góc ω = ' + om2 + ' rad/s và biên độ A = ' + A2 + ' cm. Gia tốc cực đại của vật có độ lớn (cm/s²):';
+        explain = 'a_max = ω²·A = ' + om2 + '² × ' + A2 + ' = ' + ansVal + ' cm/s².';
+        type = 'Trả lời ngắn';
+      }
+      var mop11 = makeOpts(ansVal, ansVal + 4, Math.max(1, ansVal - 2), ansVal + 10, k);
+      return { type: type, stem: stem, opts: mop11.opts, ans: mop11.ans, explain: explain };
+    }
+    // Khối 12
+    if(diff === 'Nhận biết'){
+      var tC = 20 + k * 2; ansVal = tC + 273;
+      stem = 'Nhiệt độ ' + tC + ' °C tương ứng với bao nhiêu Kelvin (K) trong thang nhiệt độ tuyệt đối?';
+      explain = 'T(K) = t(°C) + 273 = ' + tC + ' + 273 = ' + ansVal + ' K.';
+      type = 'Trả lời ngắn';
+    } else if(diff === 'Thông hiểu'){
+      var mW = 1 + (k % 5); var dT = 10 + (k % 6) * 5; ansVal = mW * 4200 * dT;
+      stem = 'Nhiệt lượng cần thiết để đun nóng ' + mW + ' kg nước (c = 4200 J/kg.K) tăng thêm ' + dT + ' °C là (J):';
+      explain = 'Q = m·c·ΔT = ' + mW + ' × 4200 × ' + dT + ' = ' + ansVal + ' J.';
+      type = 'Trắc nghiệm 4 lựa chọn';
+    } else if(diff === 'Vận dụng'){
+      var p1 = 1 + Math.floor(k / 5); var v1 = 4 + (k % 5) * 2; var v2 = 2; ansVal = (p1 * v1) / v2;
+      stem = 'Nén đẳng nhiệt một khối khí lí tưởng từ thể tích ' + v1 + ' lít, áp suất ' + p1 + ' atm xuống còn thể tích ' + v2 + ' lít. Áp suất mới của khí là (atm):';
+      explain = 'Theo định luật Boyle: p₁V₁ = p₂V₂ => p₂ = (' + p1 + '×' + v1 + ')/' + v2 + ' = ' + ansVal + ' atm.';
+      type = 'Trắc nghiệm 4 lựa chọn';
+    } else {
+      var nHalf = 1 + (k % 4); var N0 = 16 * (1 + Math.floor(k / 4)); ansVal = N0 / Math.pow(2, nHalf);
+      stem = 'Một mẫu chất phóng xạ ban đầu có ' + N0 + ' mg, chu kỳ bán rã T = 5 ngày. Sau thời gian ' + (5 * nHalf) + ' ngày, khối lượng chất phóng xạ còn lại là (mg):';
+      explain = 'm = m₀ · 2^(-t/T) = ' + N0 + ' · 2^(-' + nHalf + ') = ' + ansVal + ' mg.';
+      type = 'Trả lời ngắn';
+    }
+    var mop12 = makeOpts(ansVal, ansVal + 15, Math.max(1, ansVal - 10), ansVal * 2, k);
+    return { type: type, stem: stem, opts: mop12.opts, ans: mop12.ans, explain: explain };
+  }
+
+  function genChemTHPT(grade, diff, k){
+    var g = gradeNum(grade);
+    var ansVal, stem, explain, type;
+    if(g === 10){
+      var elems = [
+        ['Natri (Na)', 11, 12], ['Magie (Mg)', 12, 12], ['Nhôm (Al)', 13, 14], ['Silic (Si)', 14, 14],
+        ['Photpho (P)', 15, 16], ['Lưu huỳnh (S)', 16, 16], ['Clo (Cl)', 17, 18], ['Kali (K)', 19, 20],
+        ['Canxi (Ca)', 20, 20], ['Cacbon (C)', 6, 6], ['Nitơ (N)', 7, 7], ['Oxi (O)', 8, 8], ['Flo (F)', 9, 10]
+      ];
+      var el = elems[k % elems.length];
+      var v = Math.floor(k / elems.length);
+      if(diff === 'Nhận biết'){
+        ansVal = el[1] + el[2];
+        stem = 'Nguyên tử ' + el[0] + ' có số proton Z = ' + el[1] + ' và số neutron N = ' + el[2] + '. Số khối A của nguyên tử đó là:' + (v > 0 ? ' (Lần ôn ' + (v+1) + ')' : '');
+        explain = 'Số khối A = Z + N = ' + el[1] + ' + ' + el[2] + ' = ' + ansVal + '.';
+        type = 'Trả lời ngắn';
+      } else if(diff === 'Thông hiểu'){
+        ansVal = el[1] <= 10 ? 2 : (el[1] <= 18 ? 3 : 4);
+        stem = 'Nguyên tử ' + el[0] + ' (Z = ' + el[1] + ') có bao nhiêu lớp electron ở trạng thái cơ bản?' + (v > 0 ? ' (Mẫu ' + (v+1) + ')' : '');
+        explain = 'Dựa vào cấu hình electron của Z = ' + el[1] + ', nguyên tử có ' + ansVal + ' lớp electron.';
+        type = 'Trắc nghiệm 4 lựa chọn';
+      } else if(diff === 'Vận dụng'){
+        var nFe = 1 + k; ansVal = nFe;
+        stem = 'Cho ' + (nFe * 56) + ' gam Fe tác dụng hoàn toàn với dung dịch HCl dư. Số mol khí H₂ thu được là (Fe = 56):';
+        explain = 'n(Fe) = ' + (nFe*56) + '/56 = ' + nFe + ' mol. Fe + 2HCl → FeCl₂ + H₂ => n(H₂) = ' + nFe + ' mol.';
+        type = 'Trả lời ngắn';
+      } else {
+        var mCu = 32 * (1 + k); ansVal = mCu / 64;
+        stem = 'Hòa tan hoàn toàn ' + mCu + ' gam Cu trong dung dịch H₂SO₄ đặc, nóng dư. Số mol SO₂ (sản phẩm khử duy nhất) sinh ra là (Cu = 64):';
+        explain = 'Bảo toàn electron: 2n(Cu) = 2n(SO₂) => n(SO₂) = n(Cu) = ' + (mCu/64) + ' mol.';
+        ansVal = mCu / 64;
+        type = 'Trắc nghiệm 4 lựa chọn';
+      }
+      var moc10 = makeOpts(ansVal, ansVal + 1, Math.max(0.5, ansVal - 0.5), ansVal + 2, k);
+      return { type: type, stem: stem, opts: moc10.opts, ans: moc10.ans, explain: explain };
+    }
+    if(g === 11){
+      if(diff === 'Nhận biết'){
+        var pHVal = 1 + (k % 6);
+        var rep = Math.floor(k / 6);
+        stem = 'Dung dịch axit mạnh có nồng độ [H⁺] = 10^(-' + pHVal + ') M thì có giá trị pH bằng:' + (rep > 0 ? ' (Mẫu ' + (rep + 1) + ')' : '');
+        ansVal = pHVal;
+        explain = 'pH = -lg[H⁺] = ' + pHVal + '.';
+        type = 'Trả lời ngắn';
+      } else if(diff === 'Thông hiểu'){
+        var cAnkan = 1 + (k % 6); var nAnkan = 1 + Math.floor(k / 6);
+        ansVal = cAnkan * nAnkan;
+        stem = 'Đốt cháy hoàn toàn ' + nAnkan + ' mol ankan C' + (cAnkan === 1 ? '' : cAnkan) + 'H' + (2*cAnkan+2) + ' thu được bao nhiêu mol CO₂?';
+        explain = 'Bảo toàn nguyên tố C: n(CO₂) = ' + cAnkan + ' × n(ankan) = ' + ansVal + ' mol.';
+        type = 'Trắc nghiệm 4 lựa chọn';
+      } else if(diff === 'Vận dụng'){
+        var mNH3 = 17 * (1 + k);
+        ansVal = (mNH3 / 17) * 49;
+        stem = 'Trung hòa hoàn toàn ' + mNH3 + ' gam NH₃ bằng dung dịch H₂SO₄ vừa đủ thu được muối (NH₄)₂SO₄. Khối lượng H₂SO₄ đã phản ứng là (gam, N=14, H=1, S=32, O=16):';
+        explain = '2NH₃ + H₂SO₄ → (NH₄)₂SO₄. n(H₂SO₄) = ½ n(NH₃) = ' + (mNH3/34) + ' mol => m = ' + ansVal + ' g.';
+        type = 'Trắc nghiệm 4 lựa chọn';
+      } else {
+        var nEtilen = 1 + k; ansVal = nEtilen * 160;
+        stem = 'Sục ' + nEtilen + ' mol khí etilen (C₂H₄) vào dung dịch Br₂ dư. Khối lượng Br₂ đã tham gia phản ứng cộng là (gam, Br = 80):';
+        explain = 'C₂H₄ + Br₂ → C₂H₄Br₂ => n(Br₂) = ' + nEtilen + ' mol => m = ' + nEtilen + ' × 160 = ' + ansVal + ' g.';
+        type = 'Trả lời ngắn';
+      }
+      var moc11 = makeOpts(ansVal, ansVal + 2, Math.max(1, ansVal - 1), ansVal + 5, k);
+      return { type: type, stem: stem, opts: moc11.opts, ans: moc11.ans, explain: explain };
+    }
+    // Khối 12
+    if(diff === 'Nhận biết'){
+      var esters = [
+        ['metyl axetat', 'CH₃COOCH₃'], ['etyl axetat', 'CH₃COOC₂H₅'], ['metyl fomat', 'HCOOCH₃'],
+        ['etyl fomat', 'HCOOC₂H₅'], ['metyl propionat', 'C₂H₅COOCH₃'], ['vinyl axetat', 'CH₃COOCH=CH₂'],
+        ['propyl axetat', 'CH₃COOC₃H₇'], ['metyl acrylat', 'CH₂=CHCOOCH₃']
+      ];
+      var es = esters[k % esters.length]; var cyc = Math.floor(k / esters.length);
+      var mo12e = makeOpts(es[1], 'CH₃COOH', 'C₂H₅OH', 'CH₃CHO', k);
+      return { type: 'Trắc nghiệm 4 lựa chọn', stem: 'Công thức cấu tạo thu gọn của este ' + es[0] + ' là:' + (cyc > 0 ? ' (Câu ' + (cyc+1) + ')' : ''), opts: mo12e.opts, ans: mo12e.ans, explain: 'Este ' + es[0] + ' có công thức ' + es[1] + '.' };
+    } else if(diff === 'Thông hiểu'){
+      var nEst = 1 + k; ansVal = nEst * 82;
+      stem = 'Thủy phân hoàn toàn ' + (nEst * 88) + ' gam etyl axetat (CH₃COOC₂H₅, M = 88) bằng dung dịch NaOH vừa đủ. Khối lượng muối CH₃COONa (M = 82) thu được là (gam):';
+      explain = 'n(este) = ' + nEst + ' mol => m(CH₃COONa) = ' + nEst + ' × 82 = ' + ansVal + ' g.';
+      type = 'Trả lời ngắn';
+    } else if(diff === 'Vận dụng'){
+      var mGlu = 180 * (1 + k); ansVal = (mGlu / 180) * 2 * 46;
+      stem = 'Lên men hoàn toàn ' + mGlu + ' gam glucozơ (C₆H₁₂O₆, M = 180) thành ancol etylic (C₂H₅OH, M = 46) với hiệu suất 100%. Khối lượng ancol etylic thu được là (gam):';
+      explain = 'C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ => n(ancol) = 2×' + (mGlu/180) + ' mol => m = ' + ansVal + ' g.';
+      type = 'Trắc nghiệm 4 lựa chọn';
+    } else {
+      var nGly = 1 + k; ansVal = nGly * 97;
+      stem = 'Cho ' + (nGly * 75) + ' gam glyxin (H₂N-CH₂-COOH, M = 75) tác dụng vừa đủ với dung dịch NaOH. Khối lượng muối H₂N-CH₂-COONa (M = 97) thu được là (gam):';
+      explain = 'n(Gly) = ' + nGly + ' mol => m(muối) = ' + nGly + ' × 97 = ' + ansVal + ' g.';
+      type = 'Trả lời ngắn';
+    }
+    var moc12 = makeOpts(ansVal, ansVal + 10, Math.max(1, ansVal - 8), ansVal + 20, k);
+    return { type: type, stem: stem, opts: moc12.opts, ans: moc12.ans, explain: explain };
+  }
+
+  function genScienceTHCS(grade, diff, k){
+    var g = gradeNum(grade);
+    var ansVal, stem, explain, type;
+    if(g === 6){
+      var pool6 = [
+        ['Đơn vị đo chiều dài hợp pháp trong hệ SI là:', 'Mét (m)', 'Lít (l)', 'Kilôgam (kg)', 'Giây (s)', 'Mét (m) là đơn vị cơ bản đo chiều dài trong hệ SI.'],
+        ['Dụng cụ nào dùng để đo khối lượng của một vật?', 'Cân', 'Thước kẻ', 'Nhiệt kế', 'Đồng hồ bấm giây', 'Cân dùng để đo khối lượng.'],
+        ['Quá trình chất chuyển từ thể lỏng sang thể hơi gọi là:', 'Sự bay hơi', 'Sự đông đặc', 'Sự nóng chảy', 'Sự ngưng tụ', 'Lỏng chuyển sang hơi gọi là sự bay hơi.'],
+        ['Thành phần cơ bản có ở mọi tế bào nhân thực gồm:', 'Màng tế bào, chất tế bào, nhân tế bào', 'Chỉ có thành tế bào', 'Chỉ có không bào', 'Chỉ có lục lạp', 'Mọi tế bào nhân thực đều có màng, chất tế bào và nhân.'],
+        ['Lực cản trở chuyển động của một vật trượt trên bề mặt gọi là:', 'Lực ma sát trượt', 'Trọng lực', 'Lực đẩy Ác-si-mét', 'Lực đàn hồi', 'Lực ma sát xuất hiện tại bề mặt tiếp xúc cản trở chuyển động.'],
+        ['Nguồn năng lượng nào sau đây là năng lượng tái tạo?', 'Năng lượng mặt trời', 'Than đá', 'Dầu mỏ', 'Khí đốt tự nhiên', 'Năng lượng mặt trời là năng lượng tái tạo sạch.']
+      ];
+      if(k < pool6.length && diff === 'Nhận biết') return genFromPool(pool6, diff, k, grade, false);
+      var m = 2 + k; ansVal = m * 10;
+      stem = 'Một vật có khối lượng ' + m + ' kg. Trọng lượng của vật đó gần đúng là bao nhiêu Newton (lấy g = 10 N/kg)?';
+      explain = 'P = 10 × m = 10 × ' + m + ' = ' + ansVal + ' N.';
+      var mo6s = makeOpts(ansVal + ' N', (ansVal + 10) + ' N', (m) + ' N', (ansVal * 2) + ' N', k);
+      return { type: pickType(diff, k, false), stem: stem, opts: mo6s.opts, ans: mo6s.ans, explain: explain };
+    }
+    if(g === 7){
+      var v = 4 + Math.floor(k / 5); var t = 3 + (k % 5); ansVal = v * t;
+      if(diff === 'Nhận biết' || diff === 'Thông hiểu'){
+        stem = 'Một người đi xe đạp với tốc độ không đổi ' + v + ' m/s trong thời gian ' + t + ' giây. Quãng đường đi được là (m):';
+        explain = 's = v × t = ' + v + ' × ' + t + ' = ' + ansVal + ' m.';
+      } else {
+        var tHr = 2 + (k % 4); var spd = 12 + Math.floor(k / 4) * 3; var sKm = spd * tHr; ansVal = spd;
+        stem = 'Một ô tô đi quãng đường ' + sKm + ' km hết ' + tHr + ' giờ. Tốc độ trung bình của ô tô là (km/giờ):';
+        explain = 'v = s / t = ' + sKm + ' / ' + tHr + ' = ' + ansVal + ' km/giờ.';
+      }
+      var mo7s = makeOpts(ansVal, ansVal + 4, Math.max(1, ansVal - 3), ansVal + 9, k);
+      return { type: pickType(diff, k, false), stem: stem, opts: mo7s.opts, ans: mo7s.ans, explain: explain };
+    }
+    if(g === 8){
+      if(diff === 'Nhận biết' || diff === 'Thông hiểu'){
+        var F = 100 * (1 + Math.floor(k / 4)); var S = 2 + (k % 4); ansVal = F / S;
+        stem = 'Một vật tác dụng áp lực ' + F + ' N vuông góc lên diện tích bị ép ' + S + ' m². Áp suất tác dụng lên mặt bị ép là (Pa):';
+        explain = 'p = F / S = ' + F + ' / ' + S + ' = ' + ansVal + ' Pa.';
+      } else {
+        var mSalt = 10 + (k % 5) * 5; var mSol = 100 * (1 + Math.floor(k / 5)); var mWater = mSol - mSalt;
+        ansVal = (mSalt / mSol) * 100;
+        stem = 'Hòa tan ' + mSalt + ' gam muối ăn vào ' + mWater + ' gam nước thu được dung dịch có nồng độ phần trăm C% là (%):';
+        explain = 'm(dd) = ' + mSalt + ' + ' + mWater + ' = ' + mSol + ' g; C% = (' + mSalt + '/' + mSol + ')×100% = ' + ansVal + '%.';
+      }
+      var mo8s = makeOpts(ansVal, ansVal + 5, Math.max(1, ansVal - 5), ansVal + 12, k);
+      return { type: pickType(diff, k, false), stem: stem, opts: mo8s.opts, ans: mo8s.ans, explain: explain };
+    }
+    // Khối 9
+    if(diff === 'Nhận biết' || diff === 'Thông hiểu'){
+      var R = 2 + (k % 5); var cur = 1 + Math.floor(k / 5); var U = R * cur; ansVal = cur;
+      stem = 'Đặt hiệu điện thế U = ' + U + ' V vào hai đầu điện trở R = ' + R + ' Ω. Cường độ dòng điện chạy qua điện trở là (A):';
+      explain = 'Theo định luật Ôm: I = U / R = ' + U + ' / ' + R + ' = ' + ansVal + ' A.';
+    } else {
+      var mObj = 2 + Math.floor(k / 5); var vObj = 4 + (k % 5) * 2; ansVal = 0.5 * mObj * vObj * vObj;
+      stem = 'Một vật có khối lượng ' + mObj + ' kg chuyển động với tốc độ ' + vObj + ' m/s. Động năng của vật bằng (J):';
+      explain = 'Wđ = ½ m v² = 0,5 × ' + mObj + ' × ' + vObj + '² = ' + ansVal + ' J.';
+    }
+    var mo9s = makeOpts(ansVal, ansVal + 3, Math.max(1, ansVal - 2), ansVal + 7, k);
+    return { type: pickType(diff, k, false), stem: stem, opts: mo9s.opts, ans: mo9s.ans, explain: explain };
+  }
+
+  function genScienceTH(grade, diff, k){
+    var pool = [
+      ['Cơ quan nào giúp cơ thể người hô hấp, trao đổi khí ô-xi và khí các-bô-níc?', 'Phổi', 'Dạ dày', 'Tim', 'Thận', 'Phổi thực hiện chức năng trao đổi khí.'],
+      ['Nguồn năng lượng chính giúp cây xanh thực hiện quang hợp là:', 'Ánh sáng mặt trời', 'Tiếng ồn', 'Gió mạnh', 'Ánh trăng', 'Ánh sáng mặt trời cung cấp năng lượng cho quang hợp.'],
+      ['Nước ở nhiệt độ 100 °C (áp suất chuẩn) xảy ra hiện tượng gì?', 'Sôi và bay hơi mạnh', 'Đóng băng thành nước đá', 'Biến thành kim loại', 'Không thay đổi gì', 'Nước tinh khiết sôi ở 100 °C.'],
+      ['Nhóm chất dinh dưỡng nào cung cấp năng lượng chủ yếu cho hoạt động hằng ngày?', 'Chất bột đường (Gluxit)', 'Nước lọc', 'Muối khoáng', 'Vitamin C', 'Chất bột đường là nguồn năng lượng chính.'],
+      ['Biện pháp nào giúp bảo vệ mắt khi học bài buổi tối?', 'Ngồi đúng tư thế nơi đủ ánh sáng, không cúi sát vở', 'Tắt hết đèn chỉ bật màn hình điện thoại', 'Nằm sấp đọc sách trên giường', 'Nhìn trực tiếp vào bóng đèn sáng', 'Đủ ánh sáng và đúng tư thế giúp phòng cận thị.'],
+      ['Vật nào sau đây tự phát sáng?', 'Mặt Trời và ngọn nến đang cháy', 'Mặt Trăng', 'Quyển sách', 'Tấm gương phẳng', 'Mặt Trời và ngọn nến đang cháy là nguồn sáng tự phát sáng.'],
+      ['Để phòng tránh tai nạn đuối nước, học sinh cần:', 'Chỉ bơi ở nơi an toàn có người lớn giám sát và mặc áo phao', 'Tự ý rủ bạn ra sông sâu tắm', 'Bơi ngay sau khi ăn no', 'Nhảy xuống ao khi không biết bơi', 'Tuân thủ an toàn bơi lội giúp phòng tránh đuối nước.'],
+      ['Chất nào sau đây KHÔNG tan trong nước?', 'Dầu ăn', 'Muối ăn', 'Đường trắng', 'Giấm ăn', 'Dầu ăn nhẹ hơn nước và không tan trong nước.'],
+      ['Loại rác thải nào có thể tái chế thành sản phẩm mới?', 'Chai nhựa sạch, giấy báo cũ, lon nhôm', 'Thức ăn thừa bị ôi thiu', 'Pin hỏng bỏ lẫn rác sinh hoạt', 'Khẩu trang y tế đã qua sử dụng', 'Nhựa, giấy, kim loại sạch có thể tái chế.'],
+      ['Khi có giông sét ngoài trời, em nên làm gì để đảm bảo an toàn?', 'Tìm nơi trú ẩn an toàn trong nhà, tránh xa cây cao và cột điện', 'Đứng dưới gốc cây to giữa đồng', 'Chơi thả diều ngoài sân trống', 'Cầm ô có cán kim loại đi ngoài đường', 'Tránh cây cao và vật dẫn điện khi có sấm sét.']
+    ];
+    if(k < pool.length){
+      return genFromPool(pool, diff, k, grade, true);
+    }
+    // Parameterized science questions for TH (temperature, water, food chains, time)
+    var k2 = k - pool.length;
+    var t1 = 15 + Math.floor(k2 / 5) * 2; var dt = 2 + (k2 % 5) * 2;
+    var ansVal = t1 + dt;
+    var stem = '[' + grade + ' - ' + diff + '] Buổi sáng nhiệt kế chỉ ' + t1 + ' °C, đến trưa nhiệt độ tăng thêm ' + dt + ' °C. Nhiệt độ buổi trưa là bao nhiêu °C?';
+    var explain = t1 + ' + ' + dt + ' = ' + ansVal + ' °C.';
+    var mo = makeOpts(ansVal + ' °C', (ansVal + 4) + ' °C', (ansVal - 3) + ' °C', (ansVal + 8) + ' °C', k);
+    return { type: pickType(diff, k, true), stem: stem, opts: mo.opts, ans: mo.ans, explain: explain };
+  }
+
+  function genCS(lv, grade, diff, k){
+    var g = gradeNum(grade);
+    if(lv === 'TH'){
+      if(diff === 'Vận dụng' || diff === 'Vận dụng cao' || k >= 10){
+        var steps = 10 + Math.floor(k / 5) * 5; var reps = 2 + (k % 5); var ansVal = steps * reps;
+        var stem = '[' + grade + ' - ' + diff + '] Trong Scratch, nếu đặt khối lệnh "Di chuyển ' + steps + ' bước" vào trong vòng lặp "Lặp lại ' + reps + ' lần", nhân vật sẽ đi được tổng cộng bao nhiêu bước?';
+        var mo = makeOpts(ansVal + ' bước', (steps + reps) + ' bước', (ansVal + steps) + ' bước', steps + ' bước', k);
+        return { type: pickType(diff, k, true), stem: stem, opts: mo.opts, ans: mo.ans, explain: 'Tổng số bước = ' + steps + ' × ' + reps + ' = ' + ansVal + ' bước.' };
+      }
+      var poolTH = [
+        ['Thiết bị nào dùng để nhập chữ và số vào máy tính?', 'Bàn phím', 'Màn hình', 'Máy in', 'Loa', 'Bàn phím là thiết bị vào dùng để nhập ký tự.'],
+        ['Tổ hợp phím Ctrl + V trong soạn thảo văn bản dùng để:', 'Dán nội dung đã sao chép', 'Xóa tệp tin', 'Tắt máy tính', 'In văn bản', 'Ctrl + V là lệnh Paste (Dán).'],
+        ['Phím nào dùng để tạo khoảng trắng giữa các từ khi gõ văn bản?', 'Phím Space (phím cách)', 'Phím Enter', 'Phím Shift', 'Phím Esc', 'Phím Space tạo khoảng cách giữa các từ.'],
+        ['Để bảo vệ mật khẩu tài khoản học tập trực tuyến, em nên:', 'Giữ bí mật, không chia sẻ cho người lạ', 'Viết lên bảng lớp', 'Đặt mật khẩu là 123456', 'Gửi cho mọi người trên mạng', 'Bảo mật mật khẩu giúp an toàn thông tin cá nhân.'],
+        ['Trong PowerPoint, phím F5 thường dùng để:', 'Bắt đầu trình chiếu từ trang đầu tiên', 'Xóa trang chiếu', 'Đóng phần mềm', 'Lưu tệp mới', 'F5 khởi chạy chế độ trình chiếu Slide Show.'],
+        ['Thư mục (Folder) trên máy tính dùng để làm gì?', 'Lưu trữ và sắp xếp các tệp tin gọn gàng', 'Tăng tốc độ mạng Internet', 'Làm mát máy tính', 'Chụp ảnh màn hình', 'Thư mục giúp tổ chức dữ liệu khoa học.'],
+        ['Trong Scratch, khối lệnh "Khi bấm vào lá cờ xanh" thuộc nhóm nào?', 'Sự kiện (Events)', 'Chuyển động (Motion)', 'Âm thanh (Sound)', 'Cảm biến (Sensing)', 'Khối lệnh lá cờ xanh thuộc nhóm Sự kiện.'],
+        ['Tư thế ngồi học máy tính đúng là:', 'Lưng thẳng, mắt cách màn hình 50–80 cm', 'Cúi sát màn hình 15 cm', 'Nằm trên ghế khi gõ phím', 'Đặt màn hình lệch hẳn sang một bên', 'Tư thế đúng giúp bảo vệ mắt và cột sống.'],
+        ['Phần mềm nào dùng để soạn thảo văn bản phổ biến?', 'Microsoft Word', 'Paint', 'Calculator', 'Windows Media Player', 'Microsoft Word là phần mềm soạn thảo văn bản.'],
+        ['Khi nhận được tin nhắn lạ hứa tặng quà nếu bấm vào đường link, em nên:', 'Không bấm vào link và báo cho người lớn', 'Bấm ngay để nhận quà', 'Nhập mật khẩu của bố mẹ', 'Chia sẻ cho bạn bè cùng bấm', 'Tránh đường link lạ để phòng chống lừa đảo mạng.']
+      ];
+      return genFromPool(poolTH, diff, k, grade, true);
+    }
+
+    if(lv === 'THCS'){
+      if(k % 2 === 0){
+        var kb = 1 + (k % 16); var ansB = kb * 1024;
+        var stem = '[' + grade + '] Đổi đơn vị dung lượng nhớ: ' + kb + ' KB bằng bao nhiêu Byte?';
+        var mo = makeOpts(ansB + ' Byte', (kb * 1000) + ' Byte', (kb * 8) + ' Byte', (kb * 512) + ' Byte', k);
+        return { type: pickType(diff, k, false), stem: stem, opts: mo.opts, ans: mo.ans, explain: '1 KB = 1024 Byte nên ' + kb + ' KB = ' + ansB + ' Byte.' };
+      }
+      var x = 4 + (k % 8), y = 6 + (k % 7), z = 8 + (k % 9);
+      var sum = x + y + z;
+      var stem2 = '[' + grade + '] Trong bảng tính Excel, ô A1=' + x + ', A2=' + y + ', A3=' + z + '. Công thức `=SUM(A1:A3)` trả về kết quả là:';
+      var mo2 = makeOpts(sum, sum + 2, Math.max(1, sum - 2), x * y, k);
+      return { type: pickType(diff, k, false), stem: stem2, opts: mo2.opts, ans: mo2.ans, explain: 'Hàm SUM(A1:A3) tính tổng ' + x + ' + ' + y + ' + ' + z + ' = ' + sum + '.' };
+    }
+
+    // THPT Tin học
+    if(g === 10 || k % 3 === 0){
+      var a = 11 + k * 2, b = 3 + (k % 5);
+      var res = Math.floor(a / b) + (a % b);
+      var stemP = '[' + grade + '] Trong Python, biểu thức `' + a + ' // ' + b + ' + ' + a + ' % ' + b + '` cho kết quả bằng:';
+      var moP = makeOpts(res, res + 1, Math.max(0, res - 1), Math.floor(a / b), k);
+      return { type: pickType(diff, k, false), stem: stemP, opts: moP.opts, ans: moP.ans, explain: a + ' // ' + b + ' = ' + Math.floor(a/b) + ', ' + a + ' % ' + b + ' = ' + (a%b) + '; tổng = ' + res + '.' };
+    }
+    var nStart = 1 + Math.floor(k / 5), nStop = nStart + 3 + (k % 5);
+    var sumLoop = 0; for(var idx = nStart; idx < nStop; idx++) sumLoop += idx;
+    var stemL = '[' + grade + '] Trong Python, kết quả của `sum(range(' + nStart + ', ' + nStop + '))` là:';
+    var moL = makeOpts(sumLoop, sumLoop + nStop, Math.max(1, sumLoop - nStart), sumLoop + 2, k);
+    return { type: pickType(diff, k, false), stem: stemL, opts: moL.opts, ans: moL.ans, explain: 'range(' + nStart + ', ' + nStop + ') sinh các số từ ' + nStart + ' đến ' + (nStop-1) + ', tổng bằng ' + sumLoop + '.' };
+  }
+
+  function genEnglish(lv, grade, diff, k){
+    var pool = [
+      ['Choose the correct verb form: "She ____ to school by bike every day."', 'goes', 'go', 'going', 'went', 'Chủ ngữ ngôi thứ 3 số ít ở hiện tại đơn dùng "goes".'],
+      ['Choose the correct word: "How ____ students are there in your class?"', 'many', 'much', 'old', 'tall', '"students" là danh từ đếm được số nhiều nên dùng "How many".'],
+      ['Select the opposite of "expensive":', 'cheap', 'rich', 'large', 'heavy', '"cheap" (rẻ) trái nghĩa với "expensive" (đắt).'],
+      ['Choose the correct preposition: "My birthday is ____ May 15th."', 'on', 'in', 'at', 'by', 'Dùng giới từ "on" trước ngày tháng cụ thể.'],
+      ['"I am interested ____ learning English and AI."', 'in', 'on', 'at', 'for', 'Cấu trúc: be interested in + V-ing/N.'],
+      ['Choose the correct past form: "Yesterday, we ____ a very interesting film."', 'watched', 'watch', 'watching', 'watches', '"Yesterday" là dấu hiệu thì quá khứ đơn.'],
+      ['Which word is a countable noun?', 'Book', 'Water', 'Milk', 'Sugar', '"Book" là danh từ đếm được.'],
+      ['Complete the sentence: "This exercise is ____ than the previous one."', 'easier', 'easy', 'easiest', 'more easy', 'So sánh hơn của tính từ ngắn tận cùng -y là "easier".'],
+      ['Choose the correct modal verb: "Students ____ wear uniforms at school on Mondays."', 'must', 'can\'t', 'mustn\'t', 'shouldn\'t', '"must" diễn tả quy định bắt buộc.'],
+      ['What is the synonym of "intelligent"?', 'smart', 'lazy', 'weak', 'slow', '"smart" đồng nghĩa với "intelligent" (thông minh).'],
+      ['Choose the correct sentence in Present Continuous:', 'They are playing football in the yard.', 'They is playing football in the yard.', 'They are play football in the yard.', 'They playing football in the yard.', 'Present Continuous: S + am/is/are + V-ing.'],
+      ['"If it rains tomorrow, we ____ at home."', 'will stay', 'stayed', 'staying', 'would stayed', 'Câu điều kiện loại 1: If + S + V(s/es), S + will + V.'],
+      ['Choose the odd one out:', 'Banana', 'Monday', 'Friday', 'Sunday', '"Banana" là tên quả, các từ còn lại là thứ trong tuần.'],
+      ['"Would you like ____ a cup of tea?"', 'to have', 'having', 'have', 'had', 'Cấu trúc: Would you like + to V?'],
+      ['Choose the correct question tag: "Lan is a good student, ____?"', 'isn\'t she', 'is she', 'doesn\'t she', 'aren\'t she', 'Mệnh đề chính khẳng định với "is" -> câu hỏi đuôi "isn\'t she".'],
+      ['"The book ____ by Nguyen Nhat Anh is very popular."', 'written', 'writing', 'wrote', 'writes', 'Rút gọn mệnh đề quan hệ bị động dùng quá khứ phân từ "written".'],
+      ['"Despite ____ tired, he finished his homework on time."', 'being', 'be', 'was', 'to be', 'Sau "Despite" dùng V-ing hoặc danh từ.'],
+      ['Choose the closest meaning to "protect":', 'safeguard', 'destroy', 'ignore', 'pollute', '"safeguard" đồng nghĩa với "protect" (bảo vệ).'],
+      ['"She asked me where I ____ from."', 'came', 'come', 'coming', 'will come', 'Câu tường thuật lùi thì về quá khứ đơn.'],
+      ['"Neither Tom nor his friends ____ ready for the trip."', 'are', 'is', 'was', 'has been', 'Cấu trúc Neither A nor B chia động từ theo chủ ngữ B (số nhiều "friends").'],
+      ['Choose the correct article: "He wants to become ____ engineer in the future."', 'an', 'a', 'the', 'no article', '"engineer" bắt đầu bằng nguyên âm nên dùng "an".'],
+      ['"Hardly ____ arrived when the rain started."', 'had we', 'we had', 'did we', 'we did', 'Đảo ngữ với "Hardly ... when": Hardly + had + S + P2.'],
+      ['"The more we practice, ____ we become."', 'the more confident', 'more confident', 'the most confident', 'confident', 'So sánh kép: The + comparative ..., the + comparative ....'],
+      ['"It is essential that everyone ____ traffic rules."', 'follow', 'follows', 'followed', 'following', 'Thức giả định: It is essential that + S + V(bare).'],
+      ['"My father has worked in this factory ____ 2015."', 'since', 'for', 'in', 'ago', 'Dùng "since" trước mốc thời gian cụ thể với thì hiện tại hoàn thành.'],
+      ['"Could you please turn ____ the lights before leaving the room?"', 'off', 'on', 'up', 'into', '"turn off" nghĩa là tắt đèn.']
+    ];
+    return genFromPool(pool, diff, k, grade, true);
+  }
+
+  function genVietLit(lv, grade, diff, k){
+    var poolTH = [
+      ['Từ nào dưới đây viết đúng chính tả?', 'Chân thành', 'Trân thành', 'Chân thàn', 'Trân thàn', '"Chân thành" viết đúng chính tả với âm đầu ch.'],
+      ['Trong câu "Chú mèo mướp nằm sưởi nắng trên hiên nhà", từ nào là động từ?', 'Nằm, sưởi', 'Chú mèo', 'Hiên nhà', 'Nắng', '"Nằm" và "sưởi" là động từ chỉ trạng thái, hoạt động.'],
+      ['Từ đồng nghĩa với "siêng năng" là:', 'Chăm chỉ', 'Lười biếng', 'Nhút nhát', 'Nóng nảy', '"Chăm chỉ" đồng nghĩa với "siêng năng".'],
+      ['Từ trái nghĩa với "đoàn kết" là:', 'Chia rẽ', 'Yêu thương', 'Gắn bó', 'Hòa thuận', '"Chia rẽ" trái nghĩa với "đoàn kết".'],
+      ['Dấu câu nào dùng để kết thúc câu hỏi?', 'Dấu chấm hỏi (?)', 'Dấu chấm (.)', 'Dấu phẩy (,)', 'Dấu gạch ngang (-)', 'Câu nghi vấn kết thúc bằng dấu chấm hỏi.'],
+      ['Câu "Dòng sông uốn lượn như một dải lụa mềm" sử dụng biện pháp nghệ thuật gì?', 'So sánh', 'Điệp ngữ', 'Nói quá', 'Chơi chữ', 'So sánh dòng sông với dải lụa qua từ "như".'],
+      ['Từ nào sau đây là từ láy?', 'Lung linh', 'Bàn ghế', 'Quần áo', 'Sách vở', '"Lung linh" là từ láy âm đầu l.'],
+      ['Thành ngữ nào khuyên chúng ta biết ơn người đi trước?', 'Uống nước nhớ nguồn', 'Nước đổ lá khoai', 'Đứng núi này trông núi nọ', 'Bắt cá hai tay', '"Uống nước nhớ nguồn" thể hiện lòng biết ơn.'],
+      ['Trong câu "Mùa xuân, cây cối đâm chồi nảy lộc", bộ phận "Mùa xuân" là:', 'Trạng ngữ chỉ thời gian', 'Chủ ngữ', 'Vị ngữ', 'Định ngữ', '"Mùa xuân" xác định thời gian diễn ra sự việc.'],
+      ['Cặp quan hệ từ "Vì ... nên ..." biểu thị quan hệ gì?', 'Nguyên nhân – Kết quả', 'Tương phản', 'Điều kiện – Kết quả', 'Tăng tiến', '"Vì ... nên ..." nối vế nguyên nhân và kết quả.'],
+      ['Từ "xuân" trong "Tuổi xuân phơi phới" được dùng theo nghĩa nào?', 'Nghĩa chuyển', 'Nghĩa gốc', 'Từ địa phương', 'Từ mượn', '"Tuổi xuân" chỉ tuổi trẻ, là nghĩa chuyển.'],
+      ['Câu nào là câu khiến?', 'Em hãy giữ gìn sách vở cẩn thận nhé!', 'Hôm nay trời nắng đẹp.', 'Bạn đã làm bài tập chưa?', 'Ôi, bông hoa đẹp quá!', 'Câu khiến dùng để nêu yêu cầu, đề nghị.'],
+      ['Từ nào chỉ tính chất của sự vật?', 'Xanh biếc', 'Chạy nhảy', 'Ngôi trường', 'Quyển sách', '"Xanh biếc" là tính từ chỉ màu sắc.'],
+      ['Khi viết đoạn văn tả một đồ vật gắn bó với em, cần chú ý điều gì?', 'Tả bao quát rồi tả chi tiết các bộ phận và nêu tình cảm với đồ vật', 'Chỉ chép tên đồ vật một dòng', 'Kể tên tất cả đồ vật trong siêu thị', 'Không cần dấu chấm câu', 'Bố cục miêu tả hợp lý giúp đoạn văn sinh động.'],
+      ['Chọn từ thích hợp điền vào chỗ trống: "Lá lành đùm lá ____."', 'rách', 'xanh', 'vàng', 'tươi', 'Tục ngữ: "Lá lành đùm lá rách".'],
+      ['Từ nào viết đúng chính tả?', 'Rực rỡ', 'Dực dỡ', 'Giực giỡ', 'Rực dỡ', '"Rực rỡ" viết đúng với âm r.'],
+      ['Trong bài văn kể chuyện, yếu tố nào không thể thiếu?', 'Nhân vật và chuỗi sự việc có ý nghĩa', 'Bảng công thức toán học', 'Danh sách số điện thoại', 'Bản đồ địa lý', 'Truyện kể cần nhân vật và cốt truyện rõ ràng.'],
+      ['Câu "Chị gió dạo chơi trên ngọn tre" sử dụng biện pháp gì?', 'Nhân hóa', 'So sánh', 'Đảo ngữ', 'Hoán dụ', 'Gọi gió là "chị" và dùng hoạt động "dạo chơi" là nhân hóa.'],
+      ['Từ ghép tổng hợp nào sau đây chỉ đồ dùng học tập?', 'Bút thước', 'Xanh xanh', 'Chậm chạp', 'Lấp lánh', '"Bút thước" là từ ghép tổng hợp.'],
+      ['Dấu phẩy trong câu "Em thích đọc sách, vẽ tranh và chơi cờ vua." dùng để:', 'Ngăn cách các bộ phận cùng chức vụ trong câu', 'Kết thúc đoạn văn', 'Đánh dấu lời nói trực tiếp', 'Báo hiệu câu cảm thán', 'Dấu phẩy ngăn cách các cụm động từ đồng chức năng.'],
+      ['Thành ngữ nào ca ngợi sự kiên trì?', 'Có công mài sắt, có ngày nên kim', 'Chân cứng đá mềm', 'Đi một ngày đàng, học một sàng khôn', 'Ăn quả nhớ kẻ trồng cây', '"Có công mài sắt, có ngày nên kim" đề cao sự bền bỉ.'],
+      ['Từ "ngọt" trong "Lời nói ngọt ngào" mang nghĩa gì?', 'Nghĩa chuyển', 'Nghĩa gốc', 'Từ tượng thanh', 'Từ tượng hình', 'Nghĩa gốc của "ngọt" chỉ vị giác; ở đây là nghĩa chuyển.'],
+      ['Bộ phận vị ngữ trong câu "Những chú chim sẻ hót líu lo trên cành." là:', 'hót líu lo trên cành', 'Những chú chim sẻ', 'trên cành', 'chim sẻ', 'Vị ngữ trả lời câu hỏi "Làm gì?".'],
+      ['Từ nào đồng nghĩa với "bảo vệ"?', 'Gìn giữ', 'Phá hoại', 'Bỏ mặc', 'Lãng phí', '"Gìn giữ" gần nghĩa với "bảo vệ".'],
+      ['Khi viết thư thăm hỏi người thân, phần đầu thư thường có:', 'Địa điểm, thời gian viết thư và lời thưa gửi', 'Lời chúc cuối thư', 'Chữ ký người viết', 'Danh mục tài liệu tham khảo', 'Cấu trúc chuẩn của một bức thư.'],
+      ['Câu cảm thán thường kết thúc bằng dấu nào?', 'Dấu chấm than (!)', 'Dấu chấm (.)', 'Dấu chấm phẩy (;)', 'Dấu ba chấm (...)', 'Câu cảm thán bộc lộ cảm xúc kết thúc bằng dấu chấm than.']
+    ];
+    if(lv === 'TH') return genFromPool(poolTH, diff, k, grade, true);
+
+    var poolSecondary = [
+      ['Thể thơ lục bát truyền thống của dân tộc Việt Nam có đặc điểm:', 'Một cặp gồm câu 6 tiếng và câu 8 tiếng xen kẽ', 'Mỗi câu đều có 7 tiếng', 'Mỗi bài chỉ có đúng 4 câu', 'Không cần gieo vần', 'Lục bát là thể thơ dân tộc gồm cặp câu 6–8.'],
+      ['Biện pháp tu từ ẩn dụ được hiểu là:', 'Gọi tên sự vật, hiện tượng này bằng tên sự vật, hiện tượng khác có nét tương đồng', 'So sánh hai sự vật bằng từ "như"', 'Lặp lại một từ nhiều lần', 'Phóng đại quy mô sự vật', 'Ẩn dụ dựa trên quan hệ tương đồng.'],
+      ['Biện pháp tu từ hoán dụ dựa trên mối quan hệ nào giữa các sự vật?', 'Quan hệ gần gũi (tương cận)', 'Quan hệ tương đồng', 'Quan hệ đối lập hoàn toàn', 'Quan hệ ngẫu nhiên', 'Hoán dụ dựa trên liên tưởng gần gũi (bộ phận – toàn thể, vật chứa – vật bị chứa).'],
+      ['Yếu tố cốt lõi nhất của văn bản nghị luận là:', 'Luận điểm rõ ràng, lí lẽ sắc bén và bằng chứng xác thực', 'Cốt truyện ly kỳ, phép màu', 'Nhân vật có yếu tố thần kỳ', 'Vần điệu nhịp nhàng', 'Nghị luận thuyết phục bằng luận điểm, lí lẽ, dẫn chứng.'],
+      ['Trong văn bản tự sự, ngôi kể thứ nhất thường xưng là:', 'Tôi (hoặc chúng tôi)', 'Anh ấy, chị ấy', 'Họ, các bạn ấy', 'Người dẫn chuyện giấu mặt', 'Ngôi thứ nhất xưng "tôi" trực tiếp tham gia hoặc chứng kiến.'],
+      ['Chức năng chính của trạng ngữ trong câu là:', 'Bổ sung thông tin về thời gian, nơi chốn, nguyên nhân, mục đích...', 'Làm chủ thể chính của hành động', 'Thay thế cho toàn bộ vị ngữ', 'Kết thúc đoạn văn', 'Trạng ngữ bổ sung hoàn cảnh diễn ra sự việc.'],
+      ['Từ Hán Việt "nhân dân" có yếu tố "nhân" nghĩa là:', 'Người', 'Lòng thương', 'Nguyên nhân', 'Hạt giống', '"Nhân" trong "nhân dân", "nhân loại" nghĩa là người.'],
+      ['Khi tóm tắt một văn bản thông tin, yêu cầu quan trọng nhất là:', 'Giữ được các ý chính, số liệu cốt lõi và trung thực với văn bản gốc', 'Thêm nhiều chi tiết tưởng tượng cá nhân', 'Chép lại nguyên văn toàn bộ bài', 'Chỉ viết lại tiêu đề', 'Tóm tắt cần ngắn gọn, chính xác và đầy đủ ý chính.'],
+      ['Biện pháp điệp ngữ có tác dụng nghệ thuật gì?', 'Nhấn mạnh ý, tạo nhịp điệu và tăng sức biểu cảm', 'Làm câu văn khó hiểu hơn', 'Thay thế dấu câu', 'Rút ngắn độ dài từ ngữ', 'Điệp ngữ lặp lại có chủ ý để nhấn mạnh và tạo nhạc tính.'],
+      ['Phép liên kết lặp từ ngữ trong đoạn văn là:', 'Lặp lại ở câu sau từ ngữ đã xuất hiện ở câu trước để tạo mạch lạc', 'Dùng từ trái nghĩa ở hai đoạn khác nhau', 'Bỏ bớt chủ ngữ ở mọi câu', 'Dùng chữ số thay cho chữ viết', 'Phép lặp giúp liên kết chặt chẽ các câu trong đoạn.'],
+      ['Khi đọc hiểu một bài thơ hiện đại theo Chương trình GDPT 2018, học sinh cần chú ý:', 'Hình ảnh thơ, nhịp điệu, biện pháp tu từ và cảm xúc chủ đạo', 'Chỉ đếm số chữ trong bài', 'Chỉ học thuộc năm sinh tác giả', 'Bỏ qua nhan đề bài thơ', 'Đọc hiểu thơ cần phân tích hình ảnh, ngôn ngữ và cảm hứng.'],
+      ['Câu rút gọn là câu:', 'Lược bỏ một số thành phần câu (như chủ ngữ hoặc vị ngữ) khi đã rõ ngữ cảnh', 'Câu không có ý nghĩa', 'Câu có 5 mệnh đề ghép lại', 'Câu chỉ gồm các dấu câu', 'Câu rút gọn giúp diễn đạt ngắn gọn, tránh lặp từ.'],
+      ['Thành phần biệt lập tình thái trong câu dùng để:', 'Thể hiện cách nhìn, độ tin cậy của người nói đối với sự việc', 'Gọi đáp trực tiếp', 'Nêu thời gian sự việc', 'Chỉ địa điểm hành động', 'Thành phần tình thái (chắc chắn, có lẽ, dường như...) biểu thị đánh giá của người nói.'],
+      ['Phong cách ngôn ngữ báo chí có đặc trưng nổi bật là:', 'Tính thời sự, tính chân thực và tính ngắn gọn, sinh động', 'Tính hư cấu kỳ ảo', 'Tính cá thể hóa tuyệt đối', 'Chỉ dùng trong thơ ca', 'Báo chí đề cao tính thời sự, chính xác và hấp dẫn.'],
+      ['Thao tác lập luận bác bỏ trong bài văn nghị luận nhằm mục đích:', 'Dùng lí lẽ và dẫn chứng để chỉ ra chỗ sai lệch, thiếu thuyết phục của một ý kiến', 'Kể lại một câu chuyện cổ tích', 'Miêu tả cảnh đẹp thiên nhiên', 'Đồng tình hoàn toàn với mọi quan điểm', 'Bác bỏ giúp bảo vệ chân lý và làm sắc nét lập luận.'],
+      ['Trong truyện ngắn hiện đại, "chi tiết nghệ thuật đắt giá" có vai trò:', 'Tô đậm tính cách nhân vật, thúc đẩy cốt truyện và hàm chứa tư tưởng sâu sắc', 'Làm trang sách dày hơn', 'Thay thế hoàn toàn lời thoại', 'Chỉ dùng để trang trí mở đầu', 'Chi tiết nghệ thuật giàu sức gợi tạo chiều sâu cho tác phẩm.'],
+      ['Khi viết bài văn nghị luận xã hội, phần dẫn chứng cần đảm bảo tiêu chí nào?', 'Tiêu biểu, xác thực, phù hợp với vấn đề bàn luận', 'Bịa đặt cho hấp dẫn', 'Càng dài dòng càng tốt dù không liên quan', 'Chỉ lấy trong truyện thần thoại', 'Dẫn chứng xác thực tăng sức thuyết phục cho lập luận.'],
+      ['Câu ghép chính phụ là câu có:', 'Hai hoặc nhiều vế câu có quan hệ phụ thuộc về nghĩa (nguyên nhân, điều kiện, tương phản...)', 'Chỉ một cụm chủ - vị duy nhất', 'Các vế hoàn toàn không liên quan nhau', 'Không có động từ', 'Câu ghép chính phụ nối các vế bằng cặp quan hệ từ.'],
+      ['Yếu tố "biểu cảm" trong văn bản nghị luận giúp bài viết:', 'Tăng sức lay động lòng người bên cạnh lí lẽ chặt chẽ', 'Mất đi tính logic', 'Biến thành bài thơ lục bát', 'Không cần luận điểm nữa', 'Kết hợp lí lẽ và cảm xúc giúp bài nghị luận giàu sức truyền cảm.'],
+      ['Truyện truyền kỳ trung đại thường có đặc điểm:', 'Kết hợp giữa yếu tố hiện thực lịch sử và yếu tố kỳ ảo', 'Chỉ viết về máy móc hiện đại', 'Hoàn toàn là văn xuôi khoa học', 'Không có nhân vật con người', 'Yếu tố kỳ ảo phản ánh hiện thực và quan niệm nhân sinh.'],
+      ['Biện pháp nói giảm nói tránh thường được dùng khi nào?', 'Khi muốn tránh gây cảm giác đau buồn, nặng nề hoặc thiếu lịch sự', 'Khi muốn phóng đại sự việc lên gấp trăm lần', 'Khi tính toán số học', 'Khi viết công thức hóa học', 'Nói giảm nói tránh thể hiện sự tế nhị, lịch sự.'],
+      ['Khi phản biện một ý kiến trong thảo luận nhóm, thái độ phù hợp nhất là:', 'Lắng nghe, tôn trọng người nói và đưa ra lí lẽ có căn cứ', 'Ngắt lời ngay lập tức', 'Chỉ trích cá nhân bạn nói', 'Im lặng không tham gia', 'Tranh luận văn minh dựa trên tôn trọng và lập luận.'],
+      ['Trong văn bản thuyết minh giải thích một hiện tượng tự nhiên, cần ưu tiên:', 'Thông tin khoa học chính xác, trình bày mạch lạc theo trình tự hợp lý', 'Cảm xúc buồn bã cá nhân', 'Yếu tố ma mị huyền bí', 'Ngôn ngữ suồng sã đời thường', 'Văn bản thuyết minh đòi hỏi tính khách quan, khoa học.'],
+      ['Cụm từ "cánh buồm giương to như mảnh hồn làng" (Tế Hanh) thể hiện:', 'Sự kết hợp giữa quan sát tinh tế và liên tưởng lãng mạn, gắn bó quê hương', 'Miêu tả khô khan thuần túy', 'Thái độ thờ ơ với biển cả', 'Lời chỉ dẫn kỹ thuật đóng thuyền', 'Hình ảnh so sánh giàu chất thơ và tình yêu quê hương.'],
+      ['Khi đánh giá bài viết nghị luận theo ngữ liệu mới ngoài sách giáo khoa, điều quan trọng nhất là:', 'Khả năng đọc hiểu trực tiếp văn bản và lập luận độc lập, sáng tạo', 'Học thuộc bài văn mẫu từ trước', 'Viết càng dài càng tốt bất kể lạc đề', 'Chỉ chép lại nguyên văn ngữ liệu', 'Chương trình 2018 đánh giá năng lực đọc hiểu và tạo lập văn bản thực chất.'],
+      ['Phép thế trong liên kết câu là:', 'Dùng đại từ hoặc từ ngữ đồng nghĩa ở câu sau để thay thế cho từ ngữ ở câu trước', 'Xóa bỏ hoàn toàn dấu câu', 'Viết hoa toàn bộ đoạn văn', 'Đổi sang ngôn ngữ khác', 'Phép thế giúp tránh lặp từ và giữ mạch liên kết.']
+    ];
+    return genFromPool(poolSecondary, diff, k, grade, true);
+  }
+
+  function genHistGeoTHCS(grade, diff, k){
+    var pool = [
+      ['Kinh tuyến gốc (0°) đi qua đài thiên văn nào sau đây?', 'Grin-uých (Anh)', 'Pa-ri (Pháp)', 'Hà Nội (Việt Nam)', 'Tô-ky-ô (Nhật Bản)', 'Kinh tuyến 0° đi qua đài thiên văn Greenwich (Luân Đôn, Anh).'],
+      ['Đường xích đạo chia Trái Đất thành hai bán cầu nào?', 'Bán cầu Bắc và Bán cầu Nam', 'Bán cầu Đông và Bán cầu Tây', 'Châu Á và Châu Âu', 'Đại Tây Dương và Thái Bình Dương', 'Xích đạo là vĩ tuyến 0° chia hai bán cầu Bắc và Nam.'],
+      ['Trái Đất tự quay quanh trục theo hướng nào?', 'Từ Tây sang Đông', 'Từ Đông sang Tây', 'Từ Bắc xuống Nam', 'Từ Nam lên Bắc', 'Trái Đất tự quay quanh trục từ Tây sang Đông.'],
+      ['Thời gian Trái Đất chuyển động một vòng quanh Mặt Trời là khoảng:', '365 ngày 6 giờ', '24 giờ', '30 ngày', '12 giờ', 'Chu kỳ quay quanh Mặt Trời tạo nên năm thiên văn.'],
+      ['Cuộc khởi nghĩa Hai Bà Trưng bùng nổ vào năm nào?', 'Năm 40', 'Năm 248', 'Năm 542', 'Năm 938', 'Hai Bà Trưng khởi nghĩa năm 40 chống ách đô hộ nhà Đông Hán.'],
+      ['Chiến thắng Bạch Đằng năm 938 do ai lãnh đạo, mở ra kỷ nguyên độc lập lâu dài?', 'Ngô Quyền', 'Lý Thường Kiệt', 'Trần Hưng Đạo', 'Lê Lợi', 'Ngô Quyền đánh tan quân Nam Hán trên sông Bạch Đằng năm 938.'],
+      ['Triều đại nào đã dời đô từ Hoa Lư về Thăng Long năm 1010?', 'Nhà Lý (Lý Công Uẩn)', 'Nhà Đinh', 'Nhà Tiền Lê', 'Nhà Trần', 'Năm 1010, Lý Thái Tổ ban Chiếu dời đô về Thăng Long.'],
+      ['Ba lần kháng chiến chống quân xâm lược Mông – Nguyên diễn ra dưới triều đại nào?', 'Nhà Trần', 'Nhà Lý', 'Nhà Hồ', 'Nhà Nguyễn', 'Quân dân nhà Trần ba lần đánh bại quân Mông – Nguyên thế kỷ XIII.'],
+      ['Khí hậu Việt Nam mang tính chất chung là:', 'Nhiệt đới ẩm gió mùa', 'Ôn đới hải dương', 'Hàn đới khắc nghiệt', 'Hoang mạc khô hạn', 'Việt Nam nằm trong vùng nội chí tuyến gió mùa ẩm.'],
+      ['Dãy núi nào được coi là ranh giới tự nhiên giữa miền Bắc và miền Trung với khí hậu khác biệt?', 'Dãy Bạch Mã', 'Dãy Hoàng Liên Sơn', 'Dãy Trường Sơn Bắc', 'Đỉnh Phan-xi-păng', 'Dãy Bạch Mã chắn gió mùa Đông Bắc tạo sự khác biệt khí hậu hai miền.'],
+      ['Sông Mê Kông chảy vào lãnh thổ Việt Nam tạo nên đồng bằng nào?', 'Đồng bằng sông Cửu Long', 'Đồng bằng sông Hồng', 'Đồng bằng Thanh Hóa', 'Đồng bằng duyên hải miền Trung', 'Hệ thống sông Tiền, sông Hậu bồi đắp Đồng bằng sông Cửu Long.'],
+      ['Cuộc khởi nghĩa Lam Sơn (1418–1427) do ai lãnh đạo thắng lợi?', 'Lê Lợi', 'Nguyễn Huệ', 'Trần Quốc Tuấn', 'Phan Đình Phùng', 'Lê Lợi và Nguyễn Trãi lãnh đạo khởi nghĩa Lam Sơn thắng lợi.'],
+      ['Chiến thắng Ngọc Hồi – Đống Đa (1789) gắn liền với tên tuổi vị anh hùng nào?', 'Quang Trung (Nguyễn Huệ)', 'Đinh Bộ Lĩnh', 'Lý Thường Kiệt', 'Phùng Hưng', 'Vua Quang Trung đại phá 29 vạn quân Thanh mùa xuân 1789.'],
+      ['Đỉnh núi cao nhất Việt Nam và Đông Dương là:', 'Phan-xi-păng (3.143 m)', 'Ngọc Linh', 'Bà Đen', 'Tam Đảo', 'Phan-xi-păng thuộc dãy Hoàng Liên Sơn.'],
+      ['Trong lịch sử thế giới cổ đại, chữ viết tượng hình xuất hiện sớm ở quốc gia nào?', 'Ai Cập cổ đại', 'Anh hiện đại', 'Úc', 'Ca-na-đa', 'Người Ai Cập cổ đại sáng tạo chữ tượng hình trên giấy papyrus.'],
+      ['Cách mạng công nghiệp lần thứ nhất (cuối thế kỷ XVIII) khởi phát đầu tiên ở nước nào?', 'Nước Anh', 'Nước Nga', 'Trung Quốc', 'Ấn Độ', 'Cách mạng công nghiệp bắt đầu ở Anh với máy hơi nước.'],
+      ['Hiệp ước nào đánh dấu việc triều đình nhà Nguyễn chính thức thừa nhận quyền bảo hộ của Pháp trên toàn cõi Việt Nam?', 'Hiệp ước Pa-tơ-nốt (1884)', 'Hiệp ước Giáp Tuất (1874)', 'Hiệp ước Nhâm Tuất (1862)', 'Hiệp ước Véc-xai', 'Hiệp ước Pa-tơ-nốt năm 1884.'],
+      ['Biển Đông có vai trò quan trọng đối với Việt Nam về:', 'Giao thông hàng hải, tài nguyên hải sản, dầu khí và quốc phòng an ninh', 'Chỉ để ngắm cảnh du lịch', 'Không có tài nguyên gì', 'Là hồ nước ngọt nội địa', 'Biển Đông mang giá trị chiến lược toàn diện về kinh tế và an ninh.']
+    ];
+    if(k < pool.length && (diff === 'Nhận biết' || diff === 'Thông hiểu')){
+      return genFromPool(pool, diff, k, grade, false);
+    }
+    // Parameterized map scale / time zone / population density / century calculations
+    var mode = k % 4;
+    var vIdx = Math.floor(k / 4);
+    if(mode === 0){
+      var cm = 2 + vIdx; var scaleK = 1 + (k % 5);
+      var ansKm = cm * scaleK;
+      var stem = '[' + grade + '] Trên bản đồ tỉ lệ 1 : ' + (scaleK * 100000) + ', khoảng cách giữa hai địa điểm đo được là ' + cm + ' cm. Khoảng cách thực tế ngoài thực địa là (km):';
+      var mo = makeOpts(ansKm + ' km', (ansKm + 2) + ' km', (ansKm * 10) + ' km', Math.max(1, ansKm - 1) + ' km', k);
+      return { type: pickType(diff, k, false), stem: stem, opts: mo.opts, ans: mo.ans, explain: '1 cm ứng với ' + scaleK + ' km => ' + cm + ' cm ứng với ' + ansKm + ' km.' };
+    } else if(mode === 1){
+      var hrGmt = 1 + vIdx; var ansHn = (hrGmt + 7) % 24;
+      var stem2 = '[' + grade + '] Khi ở Luân Đôn (múi giờ 0) đang là ' + hrGmt + ' giờ, thì tại Hà Nội (múi giờ +7) là mấy giờ cùng ngày?';
+      var mo2 = makeOpts(ansHn + ' giờ', ((ansHn + 2) % 24) + ' giờ', ((hrGmt + 5) % 24) + ' giờ', ((hrGmt + 9) % 24) + ' giờ', k);
+      return { type: pickType(diff, k, false), stem: stem2, opts: mo2.opts, ans: mo2.ans, explain: 'Hà Nội đi trước Luân Đôn 7 múi giờ: ' + hrGmt + ' + 7 = ' + ansHn + ' giờ.' };
+    } else if(mode === 2){
+      var area = 100 * (1 + vIdx); var dens = 150 + (k % 6) * 50; var pop = area * dens;
+      var stem3 = '[' + grade + '] Một địa phương có diện tích ' + area + ' km² và dân số ' + pop + ' người. Mật độ dân số của địa phương đó là (người/km²):';
+      var mo3 = makeOpts(dens, dens + 50, Math.max(50, dens - 50), dens * 2, k);
+      return { type: pickType(diff, k, false), stem: stem3, opts: mo3.opts, ans: mo3.ans, explain: 'Mật độ dân số = Dân số / Diện tích = ' + pop + ' / ' + area + ' = ' + dens + ' người/km².' };
+    } else {
+      var yr = 938 + k * 29; if(yr > 2020) yr = 1010 + vIdx * 95 + (k % 17);
+      var cent = Math.ceil(yr / 100);
+      var stem4 = '[' + grade + '] Sự kiện lịch sử diễn ra vào năm ' + yr + ' thuộc thế kỷ nào?';
+      var mo4 = makeOpts('Thế kỷ ' + cent, 'Thế kỷ ' + (cent - 1), 'Thế kỷ ' + (cent + 1), 'Thế kỷ ' + (cent + 2), k);
+      return { type: pickType(diff, k, false), stem: stem4, opts: mo4.opts, ans: mo4.ans, explain: 'Năm ' + yr + ' thuộc thế kỷ ' + cent + '.' };
+    }
+  }
+
+  function genMN(subject, grade, diff, k){
+    if(subject === 'Phát triển nhận thức'){
+      if(diff === 'Thông hiểu' || diff === 'Vận dụng' || diff === 'Vận dụng cao' || k >= 10){
+        var objs = ['quả táo', 'bông hoa', 'viên kẹo', 'chiếc lá', 'khối gỗ', 'bút chì', 'quả bóng', 'con cá giấy'];
+        var ob = objs[k % objs.length];
+        var a = 1 + (k % 5); var b = 1 + ((k * 2) % 4);
+        if(diff === 'Vận dụng' || diff === 'Vận dụng cao'){
+          var total = a + b + 2; var give = 1 + (k % 3); var left = total - give;
+          var stemS = '[' + grade + '] Bé có ' + total + ' ' + ob + ', bé chia cho bạn ' + give + ' ' + ob + '. Hỏi bé còn lại mấy ' + ob + '?';
+          var moS = makeOpts(left + ' ' + ob, (left + 1) + ' ' + ob, Math.max(0, left - 1) + ' ' + ob, (left + 2) + ' ' + ob, k);
+          return { type: pickType(diff, k, true), stem: stemS, opts: moS.opts, ans: moS.ans, explain: total + ' bớt ' + give + ' còn ' + left + ' ' + ob + '.' };
+        }
+        var sum = a + b;
+        var stemA = '[' + grade + '] Bé có ' + a + ' ' + ob + ', cô tặng thêm ' + b + ' ' + ob + '. Bé có tất cả bao nhiêu ' + ob + '?';
+        var moA = makeOpts(sum + ' ' + ob, (sum + 1) + ' ' + ob, Math.max(1, sum - 1) + ' ' + ob, (sum + 2) + ' ' + ob, k);
+        return { type: pickType(diff, k, true), stem: stemA, opts: moA.opts, ans: moA.ans, explain: a + ' thêm ' + b + ' bằng ' + sum + ' ' + ob + '.' };
+      }
+      var poolCog = [
+        ['Hình vuông có đặc điểm nào sau đây?', 'Có 4 cạnh bằng nhau và 4 góc vuông', 'Không có cạnh nào', 'Có 3 cạnh', 'Có 5 góc nhọn', 'Hình vuông có 4 cạnh bằng nhau.'],
+        ['Hình tam giác có mấy cạnh?', '3 cạnh', '4 cạnh', '2 cạnh', '5 cạnh', 'Tam giác có 3 cạnh và 3 góc.'],
+        ['Đèn giao thông màu xanh báo hiệu điều gì?', 'Được phép đi', 'Phải dừng lại', 'Cấm đi vào', 'Quay đầu xe', 'Đèn xanh cho phép các phương tiện di chuyển.'],
+        ['Con vật nào sống dưới nước và thở bằng mang?', 'Con cá', 'Con gà', 'Con mèo', 'Con thỏ', 'Cá sống dưới nước và hô hấp bằng mang.'],
+        ['Bộ phận nào của cây hút nước từ đất?', 'Rễ cây', 'Ngọn lá', 'Cánh hoa', 'Quả chín', 'Rễ cây hút nước và muối khoáng nuôi cây.'],
+        ['Mùa nào trong năm thời tiết thường nóng bức, có nhiều ánh nắng?', 'Mùa hè', 'Mùa đông', 'Mùa thu', 'Đêm khuya', 'Mùa hè có nắng nóng.'],
+        ['Phương tiện nào di chuyển trên đường sắt?', 'Tàu hỏa', 'Xe đạp', 'Thuyền buồm', 'Máy bay', 'Tàu hỏa chạy trên đường ray sắt.'],
+        ['Con vật nào sau đây là động vật ăn cỏ?', 'Con bò', 'Con hổ', 'Con sư tử', 'Con cá sấu', 'Bò ăn cỏ và thực vật.'],
+        ['Khi trời mưa to, bé nhìn thấy gì trên bầu trời khi nắng hửng lên?', 'Cầu vồng nhiều màu sắc', 'Bông tuyết rơi', 'Ánh trăng tròn', 'Ngôi sao băng', 'Cầu vồng xuất hiện sau mưa khi có ánh nắng.'],
+        ['Số đứng ngay sau số 4 là số nào?', 'Số 5', 'Số 3', 'Số 6', 'Số 2', 'Đếm tiếp sau 4 là 5.']
+      ];
+      return genFromPool(poolCog, diff, k, grade, true);
+    }
+
+    if(subject === 'Phát triển ngôn ngữ'){
+      var poolLang = [
+        ['Tiếng kêu "meo meo" là của con vật nào?', 'Con mèo', 'Con chó', 'Con vịt', 'Con bò', 'Con mèo kêu meo meo.'],
+        ['Tiếng kêu "quạc quạc" là của con vật nào?', 'Con vịt', 'Con gà trống', 'Con lợn', 'Con ngựa', 'Con vịt kêu quạc quạc.'],
+        ['Chữ cái nào có nét cong tròn khép kín?', 'Chữ O', 'Chữ I', 'Chữ T', 'Chữ L', 'Chữ O có một nét cong tròn khép kín.'],
+        ['Khi gặp cô giáo vào buổi sáng đến lớp, bé nên nói gì?', 'Cháu chào cô ạ!', 'Cháu đi về đây!', 'Đưa cặp cho cháu!', 'Không nói gì cả', 'Lễ phép chào hỏi người lớn.'],
+        ['Khi lỡ làm phiền bạn, bé cần nói câu gì?', 'Tớ xin lỗi bạn nhé!', 'Kệ bạn chứ!', 'Tại bạn đấy!', 'Tớ không quan tâm', 'Biết nói lời xin lỗi khi mắc lỗi.'],
+        ['Từ nào chỉ đồ dùng học tập của bé?', 'Bút chì màu', 'Cái bát', 'Cái gối', 'Đôi dép', 'Bút chì màu là đồ dùng học tập.'],
+        ['Trong câu "Bé đang tưới cây", từ nào chỉ tên người?', 'Bé', 'Tưới', 'Cây', 'Đang', '"Bé" là từ chỉ người.'],
+        ['Khi bạn kể chuyện trong giờ học, bé nên làm gì?', 'Chú ý lắng nghe và không ngắt lời', 'Nói chuyện riêng thật to', 'Chạy ra ngoài sân', 'Che tai lại', 'Lắng nghe là phép lịch sự khi giao tiếp.'],
+        ['Trong truyện "Ba chú lợn con", ngôi nhà nào vững chắc nhất?', 'Ngôi nhà xây bằng gạch', 'Ngôi nhà bằng rơm', 'Ngôi nhà bằng cành cây khô', 'Ngôi nhà bằng giấy', 'Nhà gạch vững chắc chống lại được chó sói.'],
+        ['Chữ "ă" khác chữ "a" ở điểm nào?', 'Có dấu trăng khuyết ở trên đầu', 'Có dấu mũ nhọn', 'Có dấu râu bên phải', 'Không có nét cong', 'Chữ ă có dấu á (trăng khuyết) phía trên.'],
+        ['Từ nào chỉ người thân trong gia đình?', 'Bố mẹ', 'Cái tủ', 'Con đường', 'Đám mây', 'Bố mẹ là người thân trong gia đình.'],
+        ['Khi muốn nhờ cô giáo buộc lại dây giày, bé nói thế nào?', 'Cô ơi, nhờ cô buộc giúp cháu dây giày ạ!', 'Cô buộc giày cho cháu mau!', 'Cháu tự vứt giày đi', 'Không nói với cô', 'Giao tiếp lễ phép, rõ ràng với cô giáo.'],
+        ['Tiếng nào có vần giống với tiếng "bàn"?', 'Đàn', 'Ghế', 'Sách', 'Vở', '"Bàn" và "đàn" đều có vần "an".'],
+        ['Sắp xếp thành câu đúng: "bé / ngoan / rất / em"', 'Em bé rất ngoan', 'Rất em bé ngoan', 'Ngoan bé em rất', 'Bé rất em ngoan', 'Câu đúng: "Em bé rất ngoan".'],
+        ['Khi nhận đồ bằng hai tay từ ông bà, bé nên nói gì?', 'Cháu xin ông bà, cháu cảm ơn ạ!', 'Đưa đây!', 'Cháu không cần', 'Ông bà đi đi', 'Nhận bằng hai tay và cảm ơn thể hiện lễ phép.'],
+        ['Từ nào chỉ hoạt động vui chơi?', 'Nhảy dây', 'Cái bàn', 'Màu đỏ', 'Bông hoa', '"Nhảy dây" là từ chỉ hoạt động.'],
+        ['Trong truyện "Tấm Cám", nhân vật nào hiền lành chăm chỉ?', 'Cô Tấm', 'Mẹ con Cám', 'Lão nhà giàu', 'Con quạ', 'Cô Tấm hiền lành, chăm chỉ.'],
+        ['Khi bạn tặng bé một bức tranh, bé nên đáp lại thế nào?', 'Cảm ơn bạn, tranh bạn vẽ đẹp quá!', 'Tranh xấu lắm!', 'Tớ vứt đi đây', 'Không thèm nhận', 'Khen ngợi và cảm ơn bạn giúp gắn kết tình bạn.'],
+        ['Tiếng "mèo" và tiếng "trèo" giống nhau ở phần nào?', 'Phần vần "eo"', 'Âm đầu', 'Dấu nặng', 'Không giống gì', 'Cả hai đều có vần "eo".'],
+        ['Để giữ sách truyện luôn sạch đẹp, bé nên làm gì?', 'Lật giở từng trang nhẹ nhàng, không vẽ bậy lên sách', 'Xé tranh trong sách', 'Vẽ nguệch ngoạc lên bìa', 'Vứt sách xuống sàn', 'Giữ gìn sách vở là thói quen tốt.'],
+        ['Khi thấy bạn khóc vì nhớ mẹ, bé nên nói câu gì để an ủi?', 'Bạn đừng buồn nữa, lại đây chơi cùng tớ nhé!', 'Cậu khóc nhè xấu lắm!', 'Tớ không chơi với cậu', 'Mặc kệ cậu', 'Lời an ủi dịu dàng giúp bạn vui hơn.'],
+        ['Chữ cái nào đứng liền sau chữ A trong bảng chữ cái Tiếng Việt?', 'Chữ Ă', 'Chữ B', 'Chữ C', 'Chữ D', 'Thứ tự bảng chữ cái Tiếng Việt: A, Ă, Â, B...'],
+        ['Khi trả lời câu hỏi của cô giáo, bé nên nói với âm lượng thế nào?', 'Nói rõ ràng, đủ nghe và lễ phép', 'Nói lí nhí không ai nghe thấy', 'La hét thật to', 'Quay mặt vào tường nói', 'Nói rõ ràng, tự tin và lễ phép.'],
+        ['Từ nào chỉ thời tiết buổi sáng sớm?', 'Mát mẻ, trong lành', 'Tối mịt', 'Nửa đêm', 'Bão tuyết', 'Buổi sáng sớm không khí mát mẻ, trong lành.'],
+        ['Câu nào thể hiện lời mời lịch sự?', 'Mời bạn cùng chơi xếp hình với tớ nhé!', 'Tránh ra chỗ khác!', 'Đồ chơi này chỉ của tớ', 'Cậu không được lại gần', 'Biết mời bạn cùng chơi.'],
+        ['Khi kết thúc giờ kể chuyện, bé có thể làm gì để nhớ câu chuyện lâu hơn?', 'Kể lại nội dung chính theo tranh minh họa', 'Quên ngay lập tức', 'Chỉ nhìn bìa sách', 'Gấp sách lại không xem', 'Kể chuyện theo tranh phát triển ngôn ngữ mạch lạc.']
+      ];
+      return genFromPool(poolLang, diff, k, grade, true);
+    }
+
+    if(subject === 'Phát triển thể chất'){
+      var poolPhys = [
+        ['Trước khi ăn cơm, bé cần làm gì để giữ vệ sinh?', 'Rửa tay sạch bằng xà phòng và nước sạch', 'Chạy nhảy quanh bàn ăn', 'Chạm tay vào đất cát', 'Không cần rửa tay', 'Rửa tay phòng ngừa vi khuẩn gây bệnh tiêu hóa.'],
+        ['Mỗi ngày bé cần uống đủ nước như thế nào?', 'Uống nước lọc đun sôi để nguội đều đặn trong ngày', 'Chỉ uống nước ngọt có ga', 'Không uống nước cả ngày', 'Uống nước lã chưa đun', 'Nước lọc sạch rất cần thiết cho cơ thể trẻ.'],
+        ['Thực phẩm nào giúp bé có đôi mắt sáng khỏe?', 'Cà rốt, bí đỏ, rau xanh đậm', 'Kẹo dẻo nhiều phẩm màu', 'Khoai tây chiên mặn', 'Nước tăng lực', 'Cà rốt và rau xanh giàu vitamin A tốt cho mắt.'],
+        ['Tư thế ngồi học và tô màu đúng là:', 'Ngồi ngay ngắn, lưng thẳng, không cúi sát mặt bàn', 'Nằm bò ra sàn nhà', 'Nghiêng hẳn người sang một bên', 'Gác chân lên bàn', 'Ngồi đúng tư thế giúp bảo vệ cột sống và thị lực.'],
+        ['Khi tham gia trò chơi vận động ngoài sân, bé cần:', 'Mang giày/dép vừa chân và tuân theo hiệu lệnh của cô', 'Xô đẩy các bạn chạy trước', 'Đi chân đất trên sỏi nhọn', 'Chạy ra ngoài cổng trường', 'Tuân thủ quy tắc an toàn khi vận động.'],
+        ['Nếu tay bị dính bẩn sau khi chơi đất nặn, bé cần:', 'Đi rửa tay ngay bằng xà phòng', 'Quệt tay vào quần áo bạn', 'Đưa tay lên dụi mắt', 'Cầm bánh ăn luôn', 'Rửa tay sạch tránh vi khuẩn vào miệng, mắt.'],
+        ['Đồ vật nào bé KHÔNG được tự ý nghịch ở nhà?', 'Dao, kéo sắc nhọn, phích nước nóng và ổ điện', 'Gấu bông mềm', 'Khối xếp hình nhựa', 'Bóng cao su nhẹ', 'Dao kéo, nước nóng, ổ điện rất nguy hiểm với trẻ.'],
+        ['Khi đi qua đường cùng bố mẹ, bé cần làm gì?', 'Nắm chặt tay người lớn và đi đúng vạch kẻ sang đường', 'Tự ý chạy thật nhanh qua đường', 'Đứng giữa lòng đường chơi', 'Không nhìn xe cộ', 'Tuân thủ an toàn giao thông cho trẻ em.'],
+        ['Lợi ích của việc tập thể dục buổi sáng là gì?', 'Giúp cơ thể khỏe mạnh, dẻo dai và tinh thần vui vẻ', 'Làm bé mệt lả cả ngày', 'Khiến bé lười ăn hơn', 'Không có tác dụng gì', 'Vận động buổi sáng tăng cường sức khỏe thể chất.'],
+        ['Khi ho hoặc hắt hơi, bé cần làm gì để giữ vệ sinh cho mọi người?', 'Che miệng bằng khuỷu tay hoặc khăn giấy rồi rửa tay', 'Ho thẳng vào mặt bạn', 'Không cần che miệng', 'Chạy lại gần nhiều bạn để ho', 'Che miệng khi ho giúp phòng lây lan bệnh hô hấp.'],
+        ['Thức ăn nào nên hạn chế ăn nhiều vào buổi tối trước khi đi ngủ?', 'Bánh kẹo ngọt và đồ chiên nhiều dầu mỡ', 'Sữa ấm vừa đủ', 'Nước lọc', 'Cơm mềm dễ tiêu', 'Hạn chế đồ ngọt buổi tối giúp bảo vệ răng và dễ ngủ.'],
+        ['Khi chơi cầu trượt ở sân trường, hành động nào là an toàn?', 'Xếp hàng lần lượt, trượt từ trên xuống đúng tư thế', 'Trèo ngược từ dưới máng trượt lên', 'Đẩy bạn ngồi phía trước', 'Đứng trên đỉnh cầu trượt nhảy xuống', 'Chơi đúng cách tránh té ngã.'],
+        ['Nếu thấy sàn nhà tắm bị ướt trơn, bé nên:', 'Đi cẩn thận và báo người lớn lau khô', 'Chạy thật nhanh trên sàn ướt', 'Trượt chân đùa nghịch', 'Rủ thêm bạn chạy vào', 'Phòng tránh tai nạn trượt ngã.'],
+        ['Khi đội mũ bảo hiểm ngồi sau xe máy của bố mẹ, bé cần:', 'Đội mũ vừa đầu và cài quai chắc chắn', 'Chỉ đặt mũ lên đầu không cài quai', 'Tháo mũ ra cầm ở tay', 'Đội mũ ngược ra sau', 'Cài quai mũ bảo hiểm đúng quy cách bảo vệ an toàn.'],
+        ['Giấc ngủ trưa ở trường mầm non giúp bé:', 'Phục hồi sức khỏe, phát triển chiều cao và trí não', 'Làm bé bị ốm', 'Quên hết bài học buổi sáng', 'Không cần thiết', 'Ngủ đủ giấc rất quan trọng với lứa tuổi mầm non.'],
+        ['Để đôi chân khỏe mạnh khi bật nhảy tại chỗ, bé tiếp đất bằng:', 'Hai nửa bàn chân trước rồi chùng nhẹ đầu gối', 'Gót chân đập mạnh xuống nền cứng', 'Một chân nghiêng hẳn sang bên', 'Ngã ngồi xuống sàn', 'Tiếp đất đúng kỹ thuật giảm chấn động khớp gối.'],
+        ['Khi phát hiện bạn bị chảy máu cam hoặc sưng tay, bé làm gì?', 'Báo ngay cho cô giáo để cô sơ cứu kịp thời', 'Tự ý bôi thuốc lạ cho bạn', 'Đứng cười bạn', 'Bỏ đi chỗ khác', 'Báo cô giáo xử lý y tế an toàn.'],
+        ['Chất nào giúp xương và răng của bé chắc khỏe?', 'Canxi có nhiều trong sữa, tôm, cua, cá', 'Đường hóa học trong kẹo', 'Nước đá lạnh', 'Muối ớt cay', 'Canxi cần thiết cho sự phát triển xương và răng.'],
+        ['Khi đi bơi cùng gia đình, bé luôn phải:', 'Có người lớn đi kèm và mặc áo phao đúng cỡ', 'Tự nhảy xuống bể sâu một mình', 'Chạy quanh thành bể trơn', 'Bơi ra xa khỏi tầm nhìn bố mẹ', 'Phòng chống đuối nước ở trẻ em.'],
+        ['Trong giờ ăn, nếu bé bị ho sặc, bé cần:', 'Ngồi yên, cúi nhẹ và báo cô giáo giúp đỡ', 'Tiếp tục nhai vội thêm thức ăn', 'Chạy quanh lớp', 'Cười đùa lớn tiếng', 'Xử lý an toàn khi ăn uống.'],
+        ['Đánh răng đúng cách cần chải:', 'Đều các mặt răng, chải nhẹ theo chiều dọc hoặc xoay tròn', 'Chỉ chải hai răng cửa', 'Chải thật mạnh làm chảy máu lợi', 'Không dùng kem đánh răng dành cho trẻ', 'Chải răng đúng cách giúp làm sạch mảng bám hiệu quả.'],
+        ['Khi trời chuyển lạnh đột ngột, bé cần:', 'Mặc đủ ấm, giữ ấm cổ, ngực và bàn chân', 'Mặc áo ngắn tay ra gió', 'Uống nhiều nước đá', 'Cởi bớt áo khoác ngoài sân', 'Giữ ấm cơ thể phòng cảm lạnh.'],
+        ['Trò chơi "Đi thăng bằng trên vạch thẳng" giúp bé rèn kỹ năng gì?', 'Giữ thăng bằng và phối hợp vận động chân mắt', 'Kỹ năng nín thở', 'Kỹ năng ngủ nhanh', 'Kỹ năng nói lớn tiếng', 'Rèn luyện vận động thô và sự khéo léo.'],
+        ['Khi có người lạ cho bánh kẹo và rủ bé đi chơi riêng, bé phải:', 'Nói không, không nhận và chạy ngay về phía cô giáo hoặc bố mẹ', 'Đi theo xem có gì vui', 'Cầm bánh ăn ngay', 'Giấu cô giáo đi cùng', 'Kỹ năng tự bảo vệ bản thân an toàn.'],
+        ['Thực đơn bữa chính cân đối cho trẻ mầm non cần có:', 'Đủ 4 nhóm: bột đường, đạm, béo, vitamin và khoáng chất', 'Chỉ ăn cơm trắng với đường', 'Chỉ ăn xúc xích rán', 'Chỉ uống sữa thay mọi bữa', 'Dinh dưỡng đa dạng giúp trẻ phát triển toàn diện.'],
+        ['Sau khi đi vệ sinh xong, bước quan trọng nhất bé cần nhớ là:', 'Xả nước sạch sẽ và rửa tay bằng xà phòng', 'Chạy ngay ra sân chơi', 'Không cần xả nước', 'Lau tay vào tường', 'Giữ vệ sinh cá nhân và môi trường lớp học.']
+      ];
+      return genFromPool(poolPhys, diff, k, grade, true);
+    }
+
+    // Phát triển thẩm mỹ & TCXH
+    var poolArt = [
+      ['Khi pha màu xanh lam với màu vàng, ta được màu gì?', 'Màu xanh lá cây', 'Màu tím', 'Màu cam', 'Màu đỏ', 'Xanh lam + Vàng = Xanh lá cây.'],
+      ['Khi pha màu đỏ với màu xanh lam, ta được màu gì?', 'Màu tím', 'Màu cam', 'Màu xanh lá', 'Màu vàng', 'Đỏ + Xanh lam = Tím.'],
+      ['Ngày Quốc tế Thiếu nhi hàng năm là ngày nào?', '01/06', '20/11', '08/03', '02/09', '01/06 là Ngày Quốc tế Thiếu nhi.'],
+      ['Ngày Quốc tế Phụ nữ là ngày nào?', '08/03', '01/06', '20/11', '22/12', '08/03 là Ngày Quốc tế Phụ nữ.'],
+      ['Để nặn một chiếc vòng tay bằng đất nặn, kỹ năng chính bé dùng là:', 'Lăn dài đất rồi uốn cong nối hai đầu', 'Ấn dẹt thành hình vuông', 'Xé vụn đất ra', 'Bóp nát đất', 'Kỹ năng lăn dọc và uốn cong tạo hình.'],
+      ['Khi hát một bài hát vui tươi về trường mầm non, bé nên thể hiện:', 'Gương mặt rạng rỡ, nhịp nhàng theo giai điệu', 'Cau có khó chịu', 'Hét thật to mất nhịp', 'Quay lưng lại', 'Biểu cảm phù hợp tính chất vui tươi của bài hát.'],
+      ['Sau khi vẽ tranh xong, bé cần làm gì với bút sáp màu?', 'Xếp gọn vào hộp đúng chỗ và đậy nắp', 'Vứt vương vãi trên sàn', 'Bẻ gãy bút màu', 'Vẽ lên bàn học', 'Giữ gìn đồ dùng học tập ngăn nắp.'],
+      ['Khi thấy bạn làm rơi quyển vở xuống đất, bé nên:', 'Nhặt giúp bạn và đưa lại bằng hai tay', 'Giẫm lên quyển vở', 'Cười trêu bạn', 'Đá vở sang góc lớp', 'Biết quan tâm, giúp đỡ bạn bè.'],
+      ['Trong công viên có biển báo "Không giẫm lên cỏ", bé cần:', 'Đi trên lối đi quy định, không giẫm lên thảm cỏ', 'Chạy nhảy lên bãi cỏ', 'Nhổ hoa mang về', 'Vứt rác xuống cỏ', 'Tuân thủ quy định nơi công cộng và bảo vệ thiên nhiên.'],
+      ['Nhạc cụ nào giúp bé gõ đệm giữ nhịp trong giờ âm nhạc?', 'Phách tre hoặc xắc xô', 'Cái kéo cắt giấy', 'Bình tưới cây', 'Cái thước kẻ sắt', 'Phách tre và xắc xô là nhạc cụ gõ mầm non.'],
+      ['Khi tham gia hoạt động nhóm làm thiệp tặng mẹ, các bạn trong nhóm nên:', 'Cùng bàn bạc, chia sẻ bút màu và hỗ trợ nhau', 'Giành hết giấy màu về mình', 'Không cho bạn khác làm cùng', 'Xé thiệp của bạn', 'Tinh thần hợp tác, chia sẻ trong tập thể.'],
+      ['Khi nghe quốc ca trong lễ chào cờ đầu tuần, bé cần:', 'Đứng nghiêm trang, mắt hướng về lá cờ Tổ quốc', 'Chạy nhảy đùa nghịch', 'Nói chuyện riêng', 'Ngồi xuống đất chơi', 'Thể hiện lòng yêu nước và sự tôn nghiêm.'],
+      ['Vật liệu tái chế nào bé có thể dùng để làm đồ chơi sáng tạo an toàn?', 'Lõi giấy vệ sinh, bìa các-tông sạch, cốc giấy', 'Mảnh thủy tinh vỡ', 'Pin cũ bị chảy nước', 'Vỏ lon sắc nhọn chưa xử lý', 'Chọn vật liệu tái chế an toàn, thân thiện.'],
+      ['Khi bạn hát hoặc múa biểu diễn trước lớp, bé nên làm gì?', 'Chú ý xem và vỗ tay cổ vũ bạn', 'Chê bai bạn hát dở', 'Làm ồn để bạn mất tập trung', 'Bỏ đi chỗ khác', 'Tôn trọng và khích lệ bạn bè.'],
+      ['Bức tranh vẽ cảnh ngày Tết thường có những hình ảnh đẹp nào?', 'Hoa đào, hoa mai, bánh chưng, đèn lồng đỏ', 'Tuyết rơi dày đặc ở Bắc Cực', 'Tàu ngầm chiến đấu', 'Bãi rác công nghiệp', 'Gắn với nét đẹp văn hóa truyền thống dân tộc.'],
+      ['Nếu vô tình làm rách trang sách của bạn, bé nên:', 'Xin lỗi bạn và nhờ cô giáo dán lại giúp bạn', 'Giấu sách đi không nhận', 'Đổ lỗi cho bạn ngồi cạnh', 'Xé tiếp cho rách hẳn', 'Trung thực nhận lỗi và khắc phục.'],
+      ['Khi bố mẹ đi làm về mệt, bé có thể thể hiện tình cảm bằng cách:', 'Chạy ra chào hỏi, lấy nước mời hoặc bóp vai giúp bố mẹ', 'Đòi mua đồ chơi ngay lập tức', 'Làm ồn ầm ĩ', 'Vứt đồ chơi bừa bãi', 'Biết quan tâm, yêu thương người thân.'],
+      ['Khi đi dã ngoại cùng lớp, vỏ bánh kẹo ăn xong bé cần:', 'Bỏ vào thùng rác đúng nơi quy định hoặc túi đựng rác', 'Vứt xuống bụi cây', 'Thả xuống hồ nước', 'Đưa cho bạn vứt bừa', 'Giữ gìn vệ sinh môi trường xanh – sạch – đẹp.'],
+      ['Động tác vỗ tay theo tiết tấu chậm gồm mấy phách chính thường dùng?', 'Vỗ theo nhịp 1–2–3 nghỉ', 'Đập mạnh liên tục không ngừng', 'Không vỗ tay theo nhạc', 'Vỗ lệch hoàn toàn nhạc', 'Cảm thụ nhịp điệu âm nhạc cơ bản.'],
+      ['Khi xếp hàng chờ đến lượt rửa tay, bé cần:', 'Đứng ngay ngắn theo hàng, không chen lấn xô đẩy', 'Chen lên đứng đầu hàng', 'Đẩy bạn phía trước', 'Chạy vòng quanh bồn nước', 'Rèn nếp sống văn minh, biết chờ đợi đến lượt.'],
+      ['Màu nào tạo cảm giác ấm áp, rực rỡ trong tranh vẽ mặt trời?', 'Màu đỏ, cam, vàng', 'Màu xám, đen', 'Màu xanh đen', 'Màu nâu đất tối', 'Gam màu nóng tạo cảm giác ấm áp, tươi vui.'],
+      ['Khi thấy một bạn mới vào lớp còn rụt rè chưa dám chơi, bé nên:', 'Mỉm cười làm quen và rủ bạn tham gia trò chơi cùng', 'Chỉ trỏ bàn tán về bạn', 'Đuổi bạn ra góc lớp', 'Không nói chuyện với bạn', 'Thân thiện, hòa đồng giúp bạn mới nhanh hòa nhập.'],
+      ['Trong giờ tạo hình xé dán, để tạo hình tán lá cây xum xuê, bé dùng kỹ năng:', 'Xé bấm nhiều mảnh giấy màu xanh và dán xen kẽ', 'Cắt một đường thẳng duy nhất', 'Vò nát tờ giấy thành cục', 'Chỉ tô một chấm nhỏ', 'Kỹ năng xé dán tạo hình sáng tạo.'],
+      ['Bài hát "Cả nhà thương nhau" nói về điều gì?', 'Tình cảm yêu thương, gắn bó giữa ba, mẹ và con', 'Chuyện đi siêu thị mua sắm', 'Các loại phương tiện giao thông', 'Cách nấu món ăn cay', 'Giáo dục tình cảm gia đình ấm áp.'],
+      ['Khi cô giáo khen ngợi sản phẩm vẽ của bạn khác, bé nên:', 'Vui vẻ chúc mừng bạn và học hỏi điểm hay từ tranh bạn', 'Ghen tị xé tranh của mình', 'Nói xấu tranh của bạn', 'Khóc òa lên đòi cô khen mình', 'Biết trân trọng cái đẹp và thành công của người khác.'],
+      ['Để góc thiên nhiên của lớp luôn xanh tươi, bé có thể làm gì?', 'Cùng cô tưới nước vừa đủ và nhặt lá úa cho cây', 'Nhổ cây lên xem rễ hàng ngày', 'Đổ nước ngọt vào chậu cây', 'Ngắt hết lá non của cây', 'Yêu thiên nhiên và biết chăm sóc cây xanh.']
+    ];
+    return genFromPool(poolArt, diff, k, grade, true);
+  }
+
+  function generateQuestionItem(lv, subject, grade, diff, k){
+    if(lv === 'MN') return genMN(subject, grade, diff, k);
+    if(subject === 'Toán' && lv === 'TH') return genMathTH(grade, diff, k);
+    if(subject === 'Toán' && lv === 'THCS') return genMathTHCS(grade, diff, k);
+    if(subject === 'Toán học' && lv === 'THPT') return genMathTHPT(grade, diff, k);
+    if(subject === 'Vật lí') return genPhysicsTHPT(grade, diff, k);
+    if(subject === 'Hóa học') return genChemTHPT(grade, diff, k);
+    if(subject === 'Khoa học tự nhiên') return genScienceTHCS(grade, diff, k);
+    if(subject === 'Tự nhiên & Xã hội / Khoa học') return genScienceTH(grade, diff, k);
+    if(subject === 'Tin học & Công nghệ' || subject === 'Tin học') return genCS(lv, grade, diff, k);
+    if(subject === 'Tiếng Anh') return genEnglish(lv, grade, diff, k);
+    if(subject === 'Tiếng Việt' || subject === 'Ngữ văn') return genVietLit(lv, grade, diff, k);
+    if(subject === 'Lịch sử & Địa lí') return genHistGeoTHCS(grade, diff, k);
+    return null;
+  }
+
+  function buildFullBank(lv){
+    var list = clone(LV_DATA[lv]);
+    var meta = LV_META[lv];
+    var diffs = ['Nhận biết', 'Thông hiểu', 'Vận dụng', 'Vận dụng cao'];
+    var seq = 1;
+    var seenByPair = {};
+
+    list.forEach(function(item){
+      var key = item.subject + '||' + item.grade;
+      if(!seenByPair[key]) seenByPair[key] = {};
+      seenByPair[key][item.stem] = true;
+    });
+
+    meta.subjects.forEach(function(subject){
+      meta.grades.forEach(function(grade){
+        var pairKey = subject + '||' + grade;
+        if(!seenByPair[pairKey]) seenByPair[pairKey] = {};
+        diffs.forEach(function(diff){
+          var existingCount = 0;
+          for(var i = 0; i < list.length; i++){
+            if(list[i].subject === subject && list[i].grade === grade && list[i].diff === diff && list[i].status === 'approved'){
+              existingCount++;
+            }
+          }
+          var k = 0;
+          var guard = 0;
+          while(existingCount < 25 && guard < 200){
+            guard++;
+            var gen = generateQuestionItem(lv, subject, grade, diff, k);
+            k++;
+            if(!gen || seenByPair[pairKey][gen.stem]) continue;
+            seenByPair[pairKey][gen.stem] = true;
+            var id = meta.short + 'G' + String(seq).padStart(4, '0');
+            seq++;
+            list.push({
+              id: id,
+              subject: subject,
+              grade: grade,
+              diff: diff,
+              type: gen.type,
+              stem: gen.stem,
+              opts: gen.opts,
+              ans: gen.ans,
+              explain: gen.explain,
+              status: 'approved',
+              author: (seq % 3 === 0) ? 'ht_demo' : 'tt_demo'
+            });
+            existingCount++;
+          }
+        });
+      });
+    });
+    return list;
+  }
+
   // App State
   var LV = window.__LV || 'THCS';
   var currentUser = ACCOUNTS.ht_demo;
@@ -1041,6 +2115,8 @@
   var examSet = null;
   var activeCodeIndex = 0;
   var pendingConfirmAction = null;
+  var bankPage = 1;
+  var BANK_PAGE_SIZE = 25;
 
   // Helpers
   function $(id){ return document.getElementById(id); }
@@ -1080,8 +2156,8 @@
     return false;
   }
 
-  function storageKeyBank(lv){ return 'c9_bank_v2_' + lv; }
-  function storageKeyExam(lv){ return 'c9_exam_v2_' + lv; }
+  function storageKeyBank(lv){ return 'c9_bank_v3_' + lv; }
+  function storageKeyExam(lv){ return 'c9_exam_v3_' + lv; }
 
   function shuffleArray(arr){
     var a = arr.slice();
@@ -1153,9 +2229,9 @@
   function loadLevelData(lv){
     try{
       var rawBank = localStorage.getItem(storageKeyBank(lv));
-      bank = rawBank ? JSON.parse(rawBank) : clone(LV_DATA[lv]);
+      bank = rawBank ? JSON.parse(rawBank) : buildFullBank(lv);
     }catch(e){
-      bank = clone(LV_DATA[lv]);
+      bank = buildFullBank(lv);
     }
     try{
       var rawExam = localStorage.getItem(storageKeyExam(lv));
@@ -1164,6 +2240,7 @@
       examSet = createDefaultExamSet(lv, bank);
     }
     activeCodeIndex = 0;
+    bankPage = 1;
   }
 
   function saveBank(){
@@ -1279,13 +2356,33 @@
   function renderQuestionTable(){
     renderKPIs();
     var list = getFilteredQuestions();
+    var total = list.length;
+    var totalPages = Math.max(1, Math.ceil(total / BANK_PAGE_SIZE));
+    if(bankPage > totalPages) bankPage = totalPages;
+    if(bankPage < 1) bankPage = 1;
+
     var tbody = $('questionTbody');
-    if(list.length === 0){
+    var pagerInfo = $('pagerInfo');
+    var btnPrev = $('btnPrevPage');
+    var btnNext = $('btnNextPage');
+
+    if(total === 0){
+      if(pagerInfo) pagerInfo.textContent = 'Trang 1 / 1 · Hiển thị 0 / 0 câu';
+      if(btnPrev) btnPrev.disabled = true;
+      if(btnNext) btnNext.disabled = true;
       tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--muted)">Không tìm thấy câu hỏi phù hợp với bộ lọc hiện tại.</td></tr>';
       return;
     }
+
+    var startIdx = (bankPage - 1) * BANK_PAGE_SIZE;
+    var endIdx = Math.min(total, startIdx + BANK_PAGE_SIZE);
+    var pageItems = list.slice(startIdx, endIdx);
+    if(pagerInfo) pagerInfo.textContent = 'Trang ' + bankPage + ' / ' + totalPages + ' · Hiển thị ' + (startIdx + 1) + '–' + endIdx + ' / ' + total + ' câu';
+    if(btnPrev) btnPrev.disabled = bankPage <= 1;
+    if(btnNext) btnNext.disabled = bankPage >= totalPages;
+
     var letters = ['A','B','C','D'];
-    tbody.innerHTML = list.map(function(item){
+    tbody.innerHTML = pageItems.map(function(item){
       var optsHtml = item.opts.map(function(o, idx){
         var cls = idx === item.ans ? ' class="q-opt-ok"' : '';
         return '<div'+cls+'>'+letters[idx]+'. '+esc(o)+'</div>';
@@ -1592,11 +2689,18 @@
     showToast('Đăng nhập thành công: ' + acc.label, 'success');
   });
 
-  // Filters
+  // Filters & Pagination
   ['fSubject','fGrade','fDiff','fType','fStatus'].forEach(function(id){
-    $(id).addEventListener('change', renderQuestionTable);
+    $(id).addEventListener('change', function(){ bankPage = 1; renderQuestionTable(); });
   });
-  $('fSearch').addEventListener('input', renderQuestionTable);
+  $('fSearch').addEventListener('input', function(){ bankPage = 1; renderQuestionTable(); });
+  $('btnPrevPage').addEventListener('click', function(){
+    if(bankPage > 1){ bankPage--; renderQuestionTable(); }
+  });
+  $('btnNextPage').addEventListener('click', function(){
+    bankPage++;
+    renderQuestionTable();
+  });
 
   // Add / Edit Question
   $('btnAddQuestion').addEventListener('click', function(){
@@ -1704,6 +2808,7 @@
       showToast('Đã cập nhật câu hỏi ' + payload.id, 'success');
     } else {
       bank.unshift(payload);
+      bankPage = 1;
       showToast('Đã thêm câu hỏi mới ' + payload.id, 'success');
     }
     saveBank();
@@ -1745,6 +2850,7 @@
         var parsed = JSON.parse(reader.result);
         if(!Array.isArray(parsed) || parsed.length === 0) throw new Error('Invalid');
         bank = parsed;
+        bankPage = 1;
         saveBank();
         renderQuestionTable();
         updateMatrixAvailability();

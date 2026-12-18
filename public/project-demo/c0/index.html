@@ -6,10 +6,42 @@
 <title>Đồng hồ thảo luận nhóm – Trường THCS Minh Họa</title>
 <style>
 :root{
-  --c:#1d4ed8;--c2:#1e3a8a;--c3:#dbeafe;--c4:#eff6ff;
+  --primary:#1d4ed8;--accent:#1e3a8a;
+  --c:var(--primary);--c2:var(--accent);--c3:#dbeafe;--c4:#eff6ff;
   --bg:#f5f8ff;--txt:#0f172a;--mut:#475569;--bd:#e2e8f0;
   --ok:#15803d;--warn:#d97706;--bad:#dc2626;--r:14px;
 }
+html[data-lv="MN"]{
+  --primary:#ea580c;--accent:#16a34a;
+  --c:var(--primary);--c2:#c2410c;--c3:#fed7aa;--c4:#fff7ed;
+  --bg:#fffbeb;--bd:#fde68a;--r:18px;
+}
+html[data-lv="TH"]{
+  --primary:#0d9488;--accent:#d97706;
+  --c:var(--primary);--c2:#115e59;--c3:#ccfbf1;--c4:#f0fdfa;
+  --bg:#f0fdfa;--bd:#99f6e4;--r:16px;
+}
+html[data-lv="THPT"]{
+  --primary:#312e81;--accent:#0284c7;
+  --c:var(--primary);--c2:#1e1b4b;--c3:#e0e7ff;--c4:#eef2ff;
+  --bg:#f8fafc;--bd:#cbd5e1;--r:12px;
+}
+html[data-lv="MN"] .nut,html[data-lv="MN"] .ds-phien li,html[data-lv="MN"] .o-so,html[data-lv="MN"] .nhap-phut input,html[data-lv="MN"] .o input,html[data-lv="MN"] .o textarea{border-radius:18px}
+html[data-lv="MN"] .dau-trang{box-shadow:0 4px 18px rgba(234,88,12,.22)}
+html[data-lv="MN"] .bieu-trung{border-color:#fed7aa}
+html[data-lv="MN"] .chan-trang{background:#9a3412;color:#ffedd5}
+html[data-lv="TH"] .dau-trang{box-shadow:0 4px 18px rgba(13,148,136,.22)}
+html[data-lv="TH"] .bieu-trung{border-color:#99f6e4}
+html[data-lv="TH"] .chan-trang{background:#115e59;color:#ccfbf1}
+html[data-lv="THPT"] .dau-trang{box-shadow:0 4px 18px rgba(49,46,129,.28)}
+html[data-lv="THPT"] .bieu-trung{border-color:#7dd3fc}
+html[data-lv="THPT"] .the{transition:transform .22s ease,box-shadow .22s ease}
+html[data-lv="THPT"] .the:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(49,46,129,.09)}
+@keyframes ptPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.18);opacity:1}}
+@keyframes ptWave{0%{transform:translateX(0)}50%{transform:translateX(-6px)}100%{transform:translateX(0)}}
+.pt-node{transform-box:fill-box;transform-origin:center;animation:ptPulse 3s ease-in-out infinite}
+.pt-wave{animation:ptWave 5s ease-in-out infinite}
+.lv-accent{display:inline-flex;align-items:center;flex:0 0 auto}
 *{box-sizing:border-box}
 html{font-size:16px;scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:16px;line-height:1.55;color:var(--txt);background:var(--bg);transition:background-color .6s;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
@@ -146,6 +178,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
   .menu a{padding:12px 14px}
   .dau-trang .wrap{position:relative;min-height:68px}
   .ten-truong span{display:none}
+  .lv-accent{display:none}
   .ten-truong b{font-size:18px}
   .bieu-trung{width:46px;height:46px;font-size:18px}
   .wrap{padding:0 14px}
@@ -169,11 +202,12 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
 
 <header class="dau-trang">
   <div class="wrap">
-    <div class="bieu-trung" aria-hidden="true">MH</div>
+    <div class="bieu-trung" id="bieuTrung" aria-hidden="true">MH</div>
     <div class="ten-truong">
-      <b>Trường THCS Minh Họa</b>
-      <span>Kỷ cương – Tình thương – Trách nhiệm</span>
+      <b id="tenTruong">Trường THCS Minh Họa</b>
+      <span id="khauHieuTruong">Kỷ cương – Tình thương – Trách nhiệm</span>
     </div>
+    <span class="lv-accent" id="lvAccent" aria-hidden="true"></span>
     <button class="nut-menu" id="nutMenu" aria-label="Mở danh mục" aria-expanded="false">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -195,7 +229,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
         <div class="the dong-ho">
           <span class="nhan-phien">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.5 1.5-4.5 4-4.5s3.5 1.5 3.5 4"/></svg>
-            Buổi tập huấn – Thảo luận nhóm
+            <span id="nhanPhienText">Buổi tập huấn – Thảo luận nhóm</span>
           </span>
           <div class="ten-phien" id="tenPhien">Thảo luận nhóm</div>
           <div class="trang-thai" id="trangThai">Sẵn sàng</div>
@@ -324,9 +358,9 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
   <div class="wrap">
     <div class="luoi3">
       <div>
-        <b>Trường THCS Minh Họa</b>
+        <b id="footerTruong">Trường THCS Minh Họa</b>
         <div>Xã Minh Họa, tỉnh Nghệ An</div>
-        <div>Kỷ cương – Tình thương – Trách nhiệm</div>
+        <div id="footerKhauHieu">Kỷ cương – Tình thương – Trách nhiệm</div>
       </div>
       <div>
         <b>Liên kết nhanh</b>
@@ -344,7 +378,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
         </div>
       </div>
     </div>
-    <div class="ban-quyen">© 2026 Trường THCS Minh Họa · Ứng dụng minh họa phục vụ tập huấn</div>
+    <div class="ban-quyen" id="footerBanQuyen">© 2026 Trường THCS Minh Họa · Ứng dụng minh họa phục vụ tập huấn</div>
   </div>
 </footer>
 
@@ -366,25 +400,123 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
 <script>
 (function () {
   'use strict';
-  var KHOA = 'dongho_thaoluan_thcs_minhhoa_v1';
-  var MAU = {
-    phienBan: 1,
-    caiDat: { amBao: true, chonId: 'kb2' },
-    kichBan: [
-      { id: 'kb1', ten: 'Khởi động: chia sẻ kinh nghiệm', phut: 5, ghiChu: 'Mỗi nhóm nêu một khó khăn thường gặp' },
-      { id: 'kb2', ten: 'Rà soát kế hoạch chuyển đổi số của tổ', phut: 15, ghiChu: 'Ghi kết quả vào phiếu học tập số 1' },
-      { id: 'kb3', ten: 'Xây dựng sản phẩm của nhóm', phut: 20, ghiChu: 'Hoàn thành sơ đồ trên giấy khổ lớn' },
-      { id: 'kb4', ten: 'Trình bày sản phẩm của nhóm', phut: 7, ghiChu: 'Mỗi nhóm cử một đại diện' },
-      { id: 'kb5', ten: 'Góp ý chéo giữa các nhóm', phut: 10, ghiChu: 'Ghi góp ý trên phiếu màu' },
-      { id: 'kb6', ten: 'Tổng kết và phản hồi', phut: 5, ghiChu: '' }
-    ],
-    nhatKy: [
-      { thoiDiem: '2026-12-17T08:05:00', ten: 'Khởi động: chia sẻ kinh nghiệm', phut: 5, ketQua: 'Hoàn thành' },
-      { thoiDiem: '2026-12-17T08:12:00', ten: 'Rà soát kế hoạch chuyển đổi số của tổ', phut: 15, ketQua: 'Hoàn thành' },
-      { thoiDiem: '2026-12-17T08:30:00', ten: 'Xây dựng sản phẩm của nhóm', phut: 20, ketQua: 'Hoàn thành' },
-      { thoiDiem: '2026-12-17T08:55:00', ten: 'Trình bày sản phẩm của nhóm', phut: 7, ketQua: 'Đặt lại trước khi hết giờ' }
-    ]
+  var rawLv = (new URLSearchParams(location.search).get('lv') || 'THCS').toUpperCase();
+  var LV = ['MN', 'TH', 'THCS', 'THPT'].indexOf(rawLv) >= 0 ? rawLv : 'THCS';
+  document.documentElement.setAttribute('data-lv', LV);
+
+  var LV_DATA = {
+    MN: {
+      school: 'Trường Mầm non Hoa Sen',
+      initials: 'HS',
+      slogan: 'An toàn – Yêu thương – Chơi mà học',
+      badge: 'Sinh hoạt chuyên môn – Chăm sóc & Giáo dục trẻ',
+      defaultTitle: 'Thảo luận tổ mẫu giáo',
+      accentSvg: '<svg width="44" height="36" viewBox="0 0 44 36" fill="none"><path d="M6 30a16 16 0 0 1 32 0" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30a12 12 0 0 1 24 0" stroke="#86efac" stroke-width="3.5" stroke-linecap="round"/><circle cx="34" cy="10" r="6" fill="#fde047"/><circle cx="32" cy="9" r="1" fill="#9a3412"/><circle cx="36" cy="9" r="1" fill="#9a3412"/><path d="M32 11.5c1 .9 3 .9 4 0" stroke="#9a3412" stroke-width="1.2" stroke-linecap="round"/></svg>',
+      mau: {
+        phienBan: 1,
+        caiDat: { amBao: true, chonId: 'kb1' },
+        kichBan: [
+          { id: 'kb1', ten: 'Rà soát thực đơn bán trú & dị ứng trẻ', phut: 10, ghiChu: 'Kiểm tra khẩu phần và danh sách trẻ dị ứng/sức khỏe' },
+          { id: 'kb2', ten: 'Thiết kế hoạt động bé: Khám phá vườn hoa', phut: 15, ghiChu: 'Hoạt động góc và chơi mà học lớp Mẫu giáo' },
+          { id: 'kb3', ten: 'Cập nhật góc cha mẹ & giờ đón trả trẻ', phut: 10, ghiChu: 'Thống nhất thông báo giấc ngủ, sức khỏe hằng ngày' },
+          { id: 'kb4', ten: 'Xử lý tình huống dị ứng thực phẩm', phut: 12, ghiChu: 'Quy trình phối hợp giáo viên – y tế học đường' },
+          { id: 'kb5', ten: 'Chia sẻ đồ chơi tự tạo an toàn cho bé', phut: 8, ghiChu: 'Sử dụng vật liệu thân thiện với trẻ mầm non' }
+        ],
+        nhatKy: [
+          { thoiDiem: '2026-12-17T08:10:00', ten: 'Rà soát thực đơn bán trú & dị ứng trẻ', phut: 10, ketQua: 'Hoàn thành' },
+          { thoiDiem: '2026-12-17T08:25:00', ten: 'Thiết kế hoạt động bé: Khám phá vườn hoa', phut: 15, ketQua: 'Hoàn thành' },
+          { thoiDiem: '2026-12-17T08:45:00', ten: 'Cập nhật góc cha mẹ & giờ đón trả trẻ', phut: 10, ketQua: 'Đặt lại trước khi hết giờ' }
+        ]
+      }
+    },
+    TH: {
+      school: 'Trường Tiểu học Minh Họa',
+      initials: 'TH',
+      slogan: 'Học vui – Sáng tạo – Thân thiện',
+      badge: 'Tập huấn chuyên môn – Học bạ số & CLB 4C',
+      defaultTitle: 'Thảo luận tổ tiểu học',
+      accentSvg: '<svg width="44" height="36" viewBox="0 0 44 36" fill="none"><path d="M8 26c6-3 10-3 14 0V11c-4-3-8-3-14 0z" fill="#fff" opacity=".92"/><path d="M36 26c-6-3-10-3-14 0V11c4-3 8-3 14 0z" fill="#ccfbf1"/><path d="M22 11v15" stroke="#0d9488" stroke-width="2"/><path d="m34 5 1.4 3 3.3.4-2.5 2.2.7 3.2-2.9-1.6-2.9 1.6.7-3.2-2.5-2.2 3.3-.4z" fill="#fbbf24"/></svg>',
+      mau: {
+        phienBan: 1,
+        caiDat: { amBao: true, chonId: 'kb1' },
+        kichBan: [
+          { id: 'kb1', ten: 'Rà soát Học bạ số theo TT 27/2020', phut: 15, ghiChu: 'Thống nhất nhận xét thường xuyên và đánh giá định kỳ' },
+          { id: 'kb2', ten: 'Thiết kế sinh hoạt CLB 4C cuối tuần', phut: 15, ghiChu: 'Phát triển Giao tiếp – Hợp tác – Tư duy – Sáng tạo' },
+          { id: 'kb3', ten: 'Thống nhất quy ước GV–PH trên nhóm lớp', phut: 10, ghiChu: 'Khung giờ trao đổi và nguyên tắc bảo mật thông tin' },
+          { id: 'kb4', ten: 'Xây dựng phiếu học tập phân hóa lớp 3–5', phut: 12, ghiChu: 'Phù hợp nhịp độ tiếp thu của từng nhóm học sinh' },
+          { id: 'kb5', ten: 'Phản hồi tiết dạy minh họa nghiên cứu bài học', phut: 8, ghiChu: 'Tập trung vào hoạt động học của học sinh' }
+        ],
+        nhatKy: [
+          { thoiDiem: '2026-12-17T08:05:00', ten: 'Rà soát Học bạ số theo TT 27/2020', phut: 15, ketQua: 'Hoàn thành' },
+          { thoiDiem: '2026-12-17T08:22:00', ten: 'Thiết kế sinh hoạt CLB 4C cuối tuần', phut: 15, ketQua: 'Hoàn thành' },
+          { thoiDiem: '2026-12-17T08:40:00', ten: 'Thống nhất quy ước GV–PH trên nhóm lớp', phut: 10, ketQua: 'Đặt lại trước khi hết giờ' }
+        ]
+      }
+    },
+    THCS: {
+      school: 'Trường THCS Minh Họa',
+      initials: 'MH',
+      slogan: 'Kỷ cương – Tình thương – Trách nhiệm',
+      badge: 'Buổi tập huấn – Thảo luận nhóm',
+      defaultTitle: 'Thảo luận nhóm',
+      accentSvg: '',
+      mau: {
+        phienBan: 1,
+        caiDat: { amBao: true, chonId: 'kb2' },
+        kichBan: [
+          { id: 'kb1', ten: 'Khởi động: chia sẻ kinh nghiệm', phut: 5, ghiChu: 'Mỗi nhóm nêu một khó khăn thường gặp' },
+          { id: 'kb2', ten: 'Rà soát kế hoạch chuyển đổi số của tổ', phut: 15, ghiChu: 'Ghi kết quả vào phiếu học tập số 1' },
+          { id: 'kb3', ten: 'Xây dựng sản phẩm của nhóm', phut: 20, ghiChu: 'Hoàn thành sơ đồ trên giấy khổ lớn' },
+          { id: 'kb4', ten: 'Trình bày sản phẩm của nhóm', phut: 7, ghiChu: 'Mỗi nhóm cử một đại diện' },
+          { id: 'kb5', ten: 'Góp ý chéo giữa các nhóm', phut: 10, ghiChu: 'Ghi góp ý trên phiếu màu' },
+          { id: 'kb6', ten: 'Tổng kết và phản hồi', phut: 5, ghiChu: '' }
+        ],
+        nhatKy: [
+          { thoiDiem: '2026-12-17T08:05:00', ten: 'Khởi động: chia sẻ kinh nghiệm', phut: 5, ketQua: 'Hoàn thành' },
+          { thoiDiem: '2026-12-17T08:12:00', ten: 'Rà soát kế hoạch chuyển đổi số của tổ', phut: 15, ketQua: 'Hoàn thành' },
+          { thoiDiem: '2026-12-17T08:30:00', ten: 'Xây dựng sản phẩm của nhóm', phut: 20, ketQua: 'Hoàn thành' },
+          { thoiDiem: '2026-12-17T08:55:00', ten: 'Trình bày sản phẩm của nhóm', phut: 7, ketQua: 'Đặt lại trước khi hết giờ' }
+        ]
+      }
+    },
+    THPT: {
+      school: 'Trường THPT Minh Họa',
+      initials: 'PT',
+      slogan: 'Tri thức – Bản lĩnh – Hội nhập',
+      badge: 'Hội thảo chuyên môn – Dữ liệu & Hướng nghiệp',
+      defaultTitle: 'Thảo luận chuyên đề THPT',
+      accentSvg: '<svg width="52" height="36" viewBox="0 0 52 36" fill="none"><path class="pt-wave" d="M4 26c8-8 14 2 22-6s14 2 22-8" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/><circle class="pt-node" cx="12" cy="22" r="3" fill="#fff"/><circle class="pt-node" cx="26" cy="20" r="3.5" fill="#7dd3fc" style="animation-delay:.7s"/><circle class="pt-node" cx="42" cy="14" r="3" fill="#fff" style="animation-delay:1.4s"/></svg>',
+      mau: {
+        phienBan: 1,
+        caiDat: { amBao: true, chonId: 'kb1' },
+        kichBan: [
+          { id: 'kb1', ten: 'Phân tích phổ điểm thi thử tốt nghiệp THPT', phut: 15, ghiChu: 'Xác định ngưỡng phân hóa và nhóm học sinh cần phụ đạo' },
+          { id: 'kb2', ten: 'Rà soát phương án tuyển sinh lớp 10', phut: 12, ghiChu: 'Tư vấn tổ hợp môn lựa chọn và chỉ tiêu phân luồng' },
+          { id: 'kb3', ten: 'Thiết kế chuyên đề hướng nghiệp khối 12', phut: 15, ghiChu: 'Gắn kết năng lực cá nhân và xu hướng nghề nghiệp' },
+          { id: 'kb4', ten: 'Thực hành quy trình eOffice & chữ ký số', phut: 10, ghiChu: 'Ký duyệt giáo án và hồ sơ chuyên môn điện tử' },
+          { id: 'kb5', ten: 'Thống nhất ma trận đề kiểm tra định kỳ', phut: 10, ghiChu: 'Đáp ứng định hướng đánh giá năng lực học sinh' }
+        ],
+        nhatKy: [
+          { thoiDiem: '2026-12-17T08:05:00', ten: 'Phân tích phổ điểm thi thử tốt nghiệp THPT', phut: 15, ketQua: 'Hoàn thành' },
+          { thoiDiem: '2026-12-17T08:25:00', ten: 'Rà soát phương án tuyển sinh lớp 10', phut: 12, ketQua: 'Hoàn thành' },
+          { thoiDiem: '2026-12-17T08:42:00', ten: 'Thực hành quy trình eOffice & chữ ký số', phut: 10, ketQua: 'Đặt lại trước khi hết giờ' }
+        ]
+      }
+    }
   };
+
+  var CFG = LV_DATA[LV];
+  var KHOA = 'dongho_thaoluan_minhhoa_v1_' + LV;
+  var MAU = CFG.mau;
+
+  $('bieuTrung').textContent = CFG.initials;
+  $('tenTruong').textContent = CFG.school;
+  $('khauHieuTruong').textContent = CFG.slogan;
+  $('lvAccent').innerHTML = CFG.accentSvg;
+  $('nhanPhienText').textContent = CFG.badge;
+  $('footerTruong').textContent = CFG.school;
+  $('footerKhauHieu').textContent = CFG.slogan;
+  $('footerBanQuyen').textContent = '© 2026 ' + CFG.school + ' · Ứng dụng minh họa phục vụ tập huấn';
 
   function saoChep(o) { return JSON.parse(JSON.stringify(o)); }
   function $(id) { return document.getElementById(id); }
@@ -433,7 +565,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
 
   /* ---------- Đồng hồ ---------- */
   var CHU_VI = 2 * Math.PI * 88;
-  var T = { tong: 900, conLai: 900, trangThai: 'cho', ketThuc: 0, ten: 'Thảo luận nhóm', hen: null };
+  var T = { tong: 900, conLai: 900, trangThai: 'cho', ketThuc: 0, ten: CFG.defaultTitle, hen: null };
   $('vongTien').setAttribute('stroke-dasharray', CHU_VI.toFixed(2));
 
   function dinhDang(giay) {
@@ -458,7 +590,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
     $('nutBatDau').disabled = T.trangThai === 'chay';
     $('nutBatDau').lastChild.textContent = T.trangThai === 'dung' ? 'Tiếp tục' : 'Bắt đầu';
     $('nutTamDung').disabled = T.trangThai !== 'chay';
-    document.title = (T.trangThai === 'chay' ? dinhDang(T.conLai) + ' – ' : '') + 'Đồng hồ thảo luận nhóm – Trường THCS Minh Họa';
+    document.title = (T.trangThai === 'chay' ? dinhDang(T.conLai) + ' – ' : '') + 'Đồng hồ thảo luận nhóm – ' + CFG.school;
   }
   function dungHen() { if (T.hen) { clearInterval(T.hen); T.hen = null; } }
   function anHetGio() {
@@ -547,7 +679,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
   $('nutTamDung').addEventListener('click', tamDung);
   $('nutDatLai').addEventListener('click', datLai);
   $('nutApDung').addEventListener('click', function () {
-    if (datThoiGian($('oPhut').value, 'Thảo luận nhóm')) { db.caiDat.chonId = null; luu(); veDanhSachNhanh(); bao('Đã đặt thời gian ' + $('oPhut').value + ' phút.'); }
+    if (datThoiGian($('oPhut').value, CFG.defaultTitle)) { db.caiDat.chonId = null; luu(); veDanhSachNhanh(); bao('Đã đặt thời gian ' + $('oPhut').value + ' phút.'); }
   });
   $('oPhut').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('nutApDung').click(); } });
   $('nutDongHet').addEventListener('click', function () { $('lopHetGio').classList.remove('on'); });
@@ -556,7 +688,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
   [3, 5, 10, 15, 20, 30].forEach(function (p) {
     var b = document.createElement('button');
     b.className = 'chip'; b.type = 'button'; b.textContent = p + ' phút';
-    b.addEventListener('click', function () { datThoiGian(p, 'Thảo luận nhóm'); db.caiDat.chonId = null; luu(); veDanhSachNhanh(); });
+    b.addEventListener('click', function () { datThoiGian(p, CFG.defaultTitle); db.caiDat.chonId = null; luu(); veDanhSachNhanh(); });
     $('chipHang').appendChild(b);
   });
 
@@ -651,7 +783,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
   /* ---------- Xuất / nhập ---------- */
   function xuat() {
     var d = new Date();
-    var ten = 'dong-ho-thao-luan-' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '.json';
+    var ten = 'dong-ho-thao-luan-' + LV.toLowerCase() + '-' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '.json';
     var blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = ten;
@@ -698,7 +830,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
 
   function khoiDongDongHo() {
     var k = db.kichBan.filter(function (x) { return x.id === db.caiDat.chonId; })[0];
-    if (k) datThoiGian(k.phut, k.ten); else datThoiGian(15, 'Thảo luận nhóm');
+    if (k) datThoiGian(k.phut, k.ten); else datThoiGian(15, CFG.defaultTitle);
   }
   function veTatCa() { veDanhSachNhanh(); veBangKichBan(); veNhatKy(); $('oAmBao').checked = !!db.caiDat.amBao; }
 

@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Điều hành nội bộ – Trường THCS Minh Họa</title>
 <style>
-:root{--p:#1d4ed8;--pd:#1e3a8a;--pl:#eff6ff;--bg:#f4f7fc;--tx:#0f172a;--mu:#475569;--bd:#dbe3ef;--ok:#15803d;--okl:#dcfce7;--er:#b91c1c;--erl:#fee2e2;--wa:#92400e;--wal:#fef3c7}
+:root{--p:#1d4ed8;--pd:#1e3a8a;--pl:#eff6ff;--bg:#f4f7fc;--accent:#22c55e;--ft:#0f2a6b;--colbg:#eaf0fa;--tx:#0f172a;--mu:#475569;--bd:#dbe3ef;--ok:#15803d;--okl:#dcfce7;--er:#b91c1c;--erl:#fee2e2;--wa:#92400e;--wal:#fef3c7}
 *{box-sizing:border-box}
 html{font-size:16px}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:16px;line-height:1.5;color:var(--tx);background:var(--bg);overflow-x:hidden}
 svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.top{background:linear-gradient(120deg,#1d4ed8,#1e40af);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(15,23,42,.18)}
+.top{background:linear-gradient(120deg,var(--p),var(--pd));color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(15,23,42,.18)}
 .top .wrap{display:flex;align-items:center;gap:14px;max-width:1360px;margin:0 auto;padding:10px 20px;position:relative}
-.logo{width:48px;height:48px;border-radius:12px;background:#fff;color:var(--p);font-weight:800;display:grid;place-items:center;font-size:18px;flex:none;box-shadow:inset 0 0 0 3px #bfdbfe;text-decoration:none}
+.logo{width:48px;height:48px;border-radius:12px;background:#fff;color:var(--p);font-weight:800;display:grid;place-items:center;font-size:18px;flex:none;box-shadow:inset 0 0 0 3px var(--pl);text-decoration:none}
+.lv-accent{display:inline-flex;align-items:center;flex:none;opacity:.95}
+@media (max-width:480px){.lv-accent{display:none}}
 .brand{display:flex;flex-direction:column;min-width:0;color:#fff;text-decoration:none}
 .brand b{font-size:20px;line-height:1.2;white-space:nowrap}
 .brand span{font-size:16px;opacity:.9;white-space:nowrap}
@@ -54,8 +56,8 @@ textarea.field{width:100%;resize:vertical;min-height:72px}
 .filters .sum{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .pill{border-radius:999px;padding:2px 10px;font-weight:600;white-space:nowrap}
 .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
-.col{background:#eaf0fa;border-radius:16px;padding:10px;min-height:200px;transition:background .2s,box-shadow .2s}
-.col.over{background:#dbeafe;box-shadow:inset 0 0 0 2px var(--p)}
+.col{background:var(--colbg);border-radius:16px;padding:10px;min-height:200px;transition:background .2s,box-shadow .2s}
+.col.over{background:var(--pl);box-shadow:inset 0 0 0 2px var(--p)}
 .col h2{margin:2px 4px 10px;font-size:18px;display:flex;align-items:center;gap:8px}
 .col h2 .dot{width:12px;height:12px;border-radius:50%}
 .col h2 .n{margin-left:auto;background:#fff;border-radius:999px;padding:0 10px;font-size:16px;color:var(--mu)}
@@ -105,7 +107,7 @@ textarea.field{width:100%;resize:vertical;min-height:72px}
 .scroll{overflow-x:auto}
 /* Quy trình */
 .flow{display:flex;align-items:stretch;gap:0;margin:8px 0 4px}
-.fnode{flex:1;background:#fff;border:2px solid #bfdbfe;border-radius:14px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;min-width:0}
+.fnode{flex:1;background:#fff;border:2px solid var(--pl);border-radius:14px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;min-width:0}
 .fnode .ico{width:44px;height:44px;border-radius:12px;background:var(--p);color:#fff;display:grid;place-items:center}
 .fnode b{line-height:1.3}
 .fnode span{color:var(--mu);line-height:1.35}
@@ -127,7 +129,7 @@ textarea.field{width:100%;resize:vertical;min-height:72px}
 .source{margin-top:16px;background:#f8fafc;border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
 .source h3{margin:0 0 6px;font-size:18px}
 .source ul{margin:0;padding-left:20px}
-footer{background:#0f2a6b;color:#e2e8f0;margin-top:20px}
+footer{background:var(--ft);color:#e2e8f0;margin-top:20px}
 footer .wrap{max-width:1360px;margin:0 auto;padding:24px 20px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px}
 footer h4{margin:0 0 8px;color:#fff;font-size:18px}
 footer a{color:#bfdbfe;text-decoration:none}
@@ -179,13 +181,23 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
  .print-only{display:block!important}
 }
 .print-only{display:none}
+[data-lv="MN"] .card,[data-lv="MN"] .col,[data-lv="MN"] .kcard,[data-lv="MN"] .filters,[data-lv="MN"] .team,[data-lv="MN"] .fnode{border-radius:18px}
+[data-lv="MN"] .logo{border-radius:16px}
+[data-lv="THPT"] .card,[data-lv="THPT"] .kcard{transition:transform .2s ease,box-shadow .2s ease}
+[data-lv="THPT"] .kcard:hover,[data-lv="THPT"] .card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(49,46,129,.08)}
+@keyframes thptPulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.18)}}
+@keyframes thptWave{0%{transform:translateX(0)}100%{transform:translateX(-24px)}}
+.thpt-node{transform-origin:center;animation:thptPulse 3s ease-in-out infinite}
+.thpt-node.d2{animation-delay:1s}.thpt-node.d3{animation-delay:2s}
+.thpt-wave{animation:thptWave 6s linear infinite}
 </style>
 </head>
 <body>
 <header class="top">
  <div class="wrap">
-  <a class="logo" href="#bang-cong-viec" aria-label="Trang chính">MH</a>
-  <a class="brand" href="#bang-cong-viec"><b>Trường THCS Minh Họa</b><span>Điều hành nội bộ</span></a>
+  <a class="logo" id="hdrLogo" href="#bang-cong-viec" aria-label="Trang chính">MH</a>
+  <a class="brand" href="#bang-cong-viec"><b id="hdrName">Trường THCS Minh Họa</b><span id="hdrSlogan">Điều hành nội bộ</span></a>
+  <span class="lv-accent" id="hdrAccent" aria-hidden="true"></span>
   <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <nav class="main" id="mainNav">
    <a href="#bang-cong-viec" data-nav="bang-cong-viec"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/></svg>Bảng công việc</a>
@@ -291,7 +303,7 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
   <div class="card">
    <div class="scroll"><table class="stbl mtbl" id="mTable"></table></div>
    <div class="charts" id="charts"></div>
-   <div class="legend"><span><i style="background:#94a3b8"></i>Trước khi áp dụng</span><span><i style="background:#1d4ed8"></i>Sau khi áp dụng</span></div>
+   <div class="legend"><span><i style="background:#94a3b8"></i>Trước khi áp dụng</span><span><i id="chartLegendAfter" style="background:#1d4ed8"></i>Sau khi áp dụng</span></div>
    <div class="source">
     <h3>Nguồn số liệu và cách tính</h3>
     <ul>
@@ -330,53 +342,171 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
 
 <footer>
  <div class="wrap">
-  <div><h4>Trường THCS Minh Họa</h4><div>Xã Minh Họa, tỉnh Nghệ An</div><div>Khẩu hiệu: Kỷ cương – Tình thương – Trách nhiệm</div></div>
+  <div><h4 id="ftTitle">Trường THCS Minh Họa</h4><div>Xã Minh Họa, tỉnh Nghệ An</div><div id="ftSlogan">Khẩu hiệu: Kỷ cương – Tình thương – Trách nhiệm</div></div>
   <div><h4>Chức năng</h4><ul><li><a href="#bang-cong-viec">Bảng công việc</a></li><li><a href="#bao-cao-tuan">Báo cáo tuần</a></li><li><a href="#quy-trinh">Quy trình chuẩn</a></li><li><a href="#chi-so">Chỉ số trước – sau</a></li></ul></div>
   <div><h4>Lưu ý</h4><div>Ứng dụng nội bộ minh họa. Dữ liệu ẩn danh, chỉ lưu trong trình duyệt của người dùng.</div></div>
  </div>
- <div class="copy">© 2026 Trường THCS Minh Họa · Sản phẩm minh họa phục vụ tập huấn.</div>
+ <div class="copy" id="ftCopy">© 2026 Trường THCS Minh Họa · Sản phẩm minh họa phục vụ tập huấn.</div>
 </footer>
 <div class="toast" id="toast"></div>
 
 <script>
 (function(){
 'use strict';
-var KEY='thcsmh_c3_du_lieu';
-var COLS=[{id:'todo',name:'Cần làm',color:'#64748b'},{id:'doing',name:'Đang làm',color:'#1d4ed8'},{id:'review',name:'Chờ nghiệm thu',color:'#f59e0b'},{id:'done',name:'Hoàn thành',color:'#16a34a'}];
-var TEAMS=['Tổ Toán – Tin','Tổ Ngữ văn','Tổ Khoa học tự nhiên','Tổ Xã hội','Tổ Văn phòng'];
+const RAW_LV=(new URLSearchParams(location.search).get('lv')||'THCS').toUpperCase();
+const LV=['MN','TH','THCS','THPT'].indexOf(RAW_LV)>=0?RAW_LV:'THCS';
+function rep(team,week,at,prog,plan,disc,done,hard,prop){return {team:team,week:week,at:at,prog:prog,plan:plan,disc:disc,done:done,hard:hard,prop:prop};}
+var LV_DATA={
+ MN:{
+  school:'Trường Mầm non Hoa Sen',initials:'HS',slogan:'An toàn – Yêu thương – Chơi mà học',
+  p:'#ea580c',pd:'#c2410c',pl:'#ffedd5',bg:'#fffbeb',accent:'#16a34a',ft:'#9a3412',colbg:'#fef3c7',
+  hdrSvg:'<svg viewBox="0 0 40 40" width="34" height="34"><circle cx="20" cy="20" r="10" fill="#fde047"/><path d="M16 19a1.2 1.2 0 1 0 0 .1M24 19a1.2 1.2 0 1 0 0 .1" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/><path d="M16 23c1.5 2 6.5 2 8 0" fill="none" stroke="#9a3412" stroke-width="1.8" stroke-linecap="round"/><path d="M20 4v4M20 32v4M4 20h4M32 20h4M9 9l3 3M28 28l3 3M31 9l-3 3M12 28l-3 3" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  teams:['Tổ Nhà trẻ','Tổ Mẫu giáo bé','Tổ Mẫu giáo nhỡ','Tổ Mẫu giáo lớn','Tổ Nuôi dưỡng – Văn phòng'],
+  draftTeam:'Tổ Mẫu giáo lớn',
+  draft:{prog:92,plan:10,disc:9.5,done:'Hoàn thành chủ đề Gia đình; cập nhật nhật ký hoạt động bé trên góc cha mẹ.',hard:'Một số trẻ mới đi học còn rụt rè giờ ăn trưa.',prop:'Bổ sung đồ dùng góc phân vai cho lớp Mẫu giáo lớn A.'},
+  cards:[
+   {id:'c1',title:'Công khai thực đơn bán trú tuần 16 lên góc cha mẹ',doer:'NV_DEMO_01',owner:'PHT_DEMO_01',due:'2026-12-16',out:'Thực đơn tuần 16 kèm định lượng dinh dưỡng',pri:'cao',team:'Tổ Nuôi dưỡng – Văn phòng',col:'doing'},
+   {id:'c2',title:'Rà soát danh sách trẻ dị ứng thực phẩm và chế độ ăn riêng',doer:'GV_DEMO_01',owner:'NV_DEMO_02',due:'2026-12-18',out:'Phiếu theo dõi dị ứng theo mã HS_DEMO',pri:'cao',team:'Tổ Nhà trẻ',col:'todo'},
+   {id:'c3',title:'Cập nhật nhật ký hoạt động bé bằng ảnh toàn cảnh',doer:'GV_DEMO_02',owner:'TT_DEMO_01',due:'2026-12-18',out:'Album ảnh tuần 15 đã xin phép cha mẹ',pri:'tb',team:'Tổ Mẫu giáo bé',col:'doing'},
+   {id:'c4',title:'Chuẩn bị góc chơi "Chợ Tết quê em" cho hoạt động trải nghiệm',doer:'GV_DEMO_03',owner:'TT_DEMO_02',due:'2026-12-22',out:'Kế hoạch và đồ dùng góc chơi',pri:'cao',team:'Tổ Mẫu giáo lớn',col:'todo'},
+   {id:'c5',title:'Kiểm tra an toàn đồ chơi ngoài trời và sàn chống trượt',doer:'NV_DEMO_03',owner:'PHT_DEMO_02',due:'2026-12-17',out:'Biên bản kiểm tra an toàn sân chơi',pri:'cao',team:'Tổ Nuôi dưỡng – Văn phòng',col:'review'},
+   {id:'c6',title:'Tổng hợp cân nặng, chiều cao trẻ quý IV theo mã ẩn danh',doer:'NV_DEMO_02',owner:'PHT_DEMO_01',due:'2026-12-23',out:'Biểu đồ dinh dưỡng khối Mẫu giáo',pri:'tb',team:'Tổ Mẫu giáo nhỡ',col:'review'},
+   {id:'c7',title:'Thống nhất quy ước trao đổi giờ đón trả trẻ trên kênh số',doer:'GV_DEMO_04',owner:'PHT_DEMO_01',due:'2026-12-10',out:'Quy ước gửi tới 100% cha mẹ',pri:'cao',team:'Tổ Mẫu giáo lớn',col:'done'},
+   {id:'c8',title:'Lưu mẫu thức ăn và sổ kiểm thực 3 bước tuần 15',doer:'NV_DEMO_01',owner:'PHT_DEMO_02',due:'2026-12-12',out:'Sổ kiểm thực 3 bước đầy đủ chữ ký',pri:'tb',team:'Tổ Nuôi dưỡng – Văn phòng',col:'done'}
+  ],
+  reports:[
+   rep('Tổ Nhà trẻ','T14','2026-12-11T10:15',94,10,9.5,'Chăm sóc tốt bữa ăn, giấc ngủ cho trẻ 24–36 tháng.','',''),
+   rep('Tổ Mẫu giáo bé','T14','2026-12-11T14:20',92,11,9.3,'Tổ chức hoạt động nhận biết màu sắc, hình khối.','',''),
+   rep('Tổ Mẫu giáo nhỡ','T14','2026-12-11T15:30',90,12,9.2,'Thực hiện chuyên đề giáo dục lấy trẻ làm trung tâm.','Thiếu thảm xốp cho góc vận động.','Đề nghị bổ sung 10 tấm thảm xốp.'),
+   rep('Tổ Mẫu giáo lớn','T14','2026-12-12T08:30',93,12,9.4,'Rèn kỹ năng tự phục vụ và chuẩn bị tâm thế vào lớp 1.','',''),
+   rep('Tổ Nuôi dưỡng – Văn phòng','T14','2026-12-11T11:00',100,0,9.6,'Thực hiện nghiêm kiểm thực 3 bước, công khai thực đơn tuần 14.','',''),
+   rep('Tổ Nhà trẻ','T15','2026-12-18T09:20',95,10,9.6,'100% trẻ ăn hết suất, không có trường hợp dị ứng bất thường.','',''),
+   rep('Tổ Mẫu giáo bé','T15','2026-12-18T11:30',93,11,9.4,'Cập nhật hoạt động bé lên góc cha mẹ đúng quy ước.','Một số cha mẹ chưa cài đặt ứng dụng thông báo.','Hướng dẫn cha mẹ tại giờ đón trẻ.'),
+   rep('Tổ Nuôi dưỡng – Văn phòng','T15','2026-12-18T14:50',100,0,9.6,'Công khai thực đơn bán trú tuần 16 và định lượng calo.','','')
+  ]
+ },
+ TH:{
+  school:'Trường Tiểu học Minh Họa',initials:'TH',slogan:'Học vui – Sáng tạo – Thân thiện',
+  p:'#0d9488',pd:'#115e59',pl:'#ccfbf1',bg:'#f0fdfa',accent:'#d97706',ft:'#134e4a',colbg:'#e6fffa',
+  hdrSvg:'<svg viewBox="0 0 40 40" width="34" height="34"><path d="M8 10h10a2 2 0 0 1 2 2v17a2 2 0 0 0-2-2H8zM32 10H22a2 2 0 0 0-2 2v17a2 2 0 0 1 2-2h10z" fill="#fff" opacity=".92"/><path d="M20 4l1.5 3 3.3.5-2.4 2.3.6 3.2-3-1.6-3 1.6.6-3.2-2.4-2.3 3.3-.5z" fill="#fbbf24"/></svg>',
+  teams:['Tổ Khối 1','Tổ Khối 2 – 3','Tổ Khối 4 – 5','Tổ Chuyên biệt','Tổ Văn phòng'],
+  draftTeam:'Tổ Khối 4 – 5',
+  draft:{prog:91,plan:14,disc:9.2,done:'Hoàn thành nhập nhận xét thường xuyên học bạ số TT 27/2020; sinh hoạt CLB 4C.',hard:'Một số học sinh lớp 4 còn lúng túng khi trình bày nhóm.',prop:'Tăng cường hoạt động cặp đôi trong giờ Tiếng Việt.'},
+  cards:[
+   {id:'c1',title:'Nhập nhận xét thường xuyên học bạ số theo Thông tư 27/2020',doer:'GV_DEMO_01',owner:'TT_DEMO_01',due:'2026-12-16',out:'Dữ liệu học bạ số khối 4–5 đã cập nhật',pri:'cao',team:'Tổ Khối 4 – 5',col:'doing'},
+   {id:'c2',title:'Tổ chức sinh hoạt Câu lạc bộ 4C chủ đề "Em yêu quê hương"',doer:'GV_DEMO_02',owner:'TPT_DEMO_01',due:'2026-12-19',out:'Sản phẩm vẽ tranh và thuyết trình nhóm',pri:'cao',team:'Tổ Khối 2 – 3',col:'todo'},
+   {id:'c3',title:'Rà soát thực hiện quy ước giáo viên – phụ huynh trên kênh số',doer:'GV_DEMO_03',owner:'PHT_DEMO_01',due:'2026-12-18',out:'Báo cáo rà soát 100% lớp',pri:'tb',team:'Tổ Khối 1',col:'doing'},
+   {id:'c4',title:'Chuẩn bị ma trận đề kiểm tra định kì cuối học kì I',doer:'GV_DEMO_04',owner:'TT_DEMO_02',due:'2026-12-22',out:'Đề kiểm tra theo Thông tư 27/2020',pri:'cao',team:'Tổ Khối 4 – 5',col:'todo'},
+   {id:'c5',title:'Cập nhật danh sách học sinh cần hỗ trợ đọc viết theo mã HS_DEMO',doer:'GV_DEMO_05',owner:'PHT_DEMO_01',due:'2026-12-17',out:'Danh sách hỗ trợ theo mã ẩn danh',pri:'tb',team:'Tổ Khối 1',col:'review'},
+   {id:'c6',title:'Kiểm tra thiết bị phòng Tin học và máy chiếu các lớp',doer:'GV_DEMO_06',owner:'PHT_DEMO_02',due:'2026-12-23',out:'Biên bản kiểm tra thiết bị',pri:'thap',team:'Tổ Chuyên biệt',col:'review'},
+   {id:'c7',title:'Tập huấn ký số học bạ điện tử cho giáo viên chủ nhiệm',doer:'GV_DEMO_06',owner:'PHT_DEMO_01',due:'2026-12-10',out:'Tài liệu hướng dẫn 1 trang',pri:'cao',team:'Tổ Chuyên biệt',col:'done'},
+   {id:'c8',title:'Ban hành quy ước GV–PH đầu học kì tới tất cả các lớp',doer:'NV_DEMO_01',owner:'HT_DEMO_01',due:'2026-12-12',out:'Bản quy ước đã phát hành',st:2,pri:'tb',team:'Tổ Văn phòng',col:'done'}
+  ],
+  reports:[
+   rep('Tổ Khối 1','T14','2026-12-11T10:20',92,12,9.3,'Rèn nền nếp giữ vở sạch chữ đẹp và đọc trơn.','',''),
+   rep('Tổ Khối 2 – 3','T14','2026-12-11T14:05',90,14,9.1,'Tổ chức tiết đọc thư viện thân thiện ngoài trời.','',''),
+   rep('Tổ Khối 4 – 5','T14','2026-12-11T15:40',89,15,9.0,'Triển khai Câu lạc bộ 4C cho 100% lớp khối 4–5.','Máy chiếu lớp 5B bị mờ.','Kiểm tra và thay bóng đèn máy chiếu.'),
+   rep('Tổ Chuyên biệt','T14','2026-12-12T08:30',91,11,9.2,'Hoàn thành hội thi Tiếng Anh giao tiếp tiểu học cấp trường.','',''),
+   rep('Tổ Văn phòng','T14','2026-12-11T11:00',100,0,9.5,'Đồng bộ dữ liệu học bạ số Thông tư 27/2020.','',''),
+   rep('Tổ Khối 1','T15','2026-12-18T09:15',94,12,9.4,'Hoàn thành ôn tập học vần tuần 15.','',''),
+   rep('Tổ Khối 2 – 3','T15','2026-12-18T11:40',92,14,9.2,'Nhập nhận xét thường xuyên trên học bạ số đúng tiến độ.','Một số phụ huynh hỏi bài ngoài giờ quy định.','Nhắc lại khung giờ quy ước GV–PH.'),
+   rep('Tổ Văn phòng','T15','2026-12-18T15:10',100,0,9.5,'Lưu trữ hồ sơ kiểm tra định kì theo thư mục chuẩn.','','')
+  ]
+ },
+ THCS:{
+  school:'Trường THCS Minh Họa',initials:'MH',slogan:'Kỷ cương – Tình thương – Trách nhiệm',
+  p:'#1d4ed8',pd:'#1e3a8a',pl:'#eff6ff',bg:'#f4f7fc',accent:'#22c55e',ft:'#0f2a6b',colbg:'#eaf0fa',
+  hdrSvg:'',
+  teams:['Tổ Toán – Tin','Tổ Ngữ văn','Tổ Khoa học tự nhiên','Tổ Xã hội','Tổ Văn phòng'],
+  draftTeam:'Tổ Xã hội',
+  draft:{prog:89,plan:12,disc:9.0,done:'Hoàn thành chương trình tuần 15; tổ chức ngoại khóa Lịch sử địa phương cho khối 8.',hard:'Thiếu bản đồ treo tường cho môn Lịch sử và Địa lí.',prop:'Đề nghị bổ sung 2 bộ bản đồ trong học kì II.'},
+  cards:[
+   {id:'c1',title:'Rà soát tiến độ chương trình học kì I khối 9',doer:'GV_DEMO_01',owner:'TT_DEMO_01',due:'2026-12-16',out:'Bảng tiến độ chương trình khối 9',pri:'cao',team:'Tổ Toán – Tin',col:'doing'},
+   {id:'c2',title:'Duyệt kế hoạch bài dạy tuần 16',doer:'TT_DEMO_02',owner:'PHT_DEMO_01',due:'2026-12-19',out:'Danh sách kế hoạch bài dạy đã duyệt',pri:'cao',team:'Tổ Ngữ văn',col:'todo'},
+   {id:'c3',title:'Tổng hợp điểm nề nếp các lớp tuần 15',doer:'GV_DEMO_04',owner:'TPT_DEMO_01',due:'2026-12-18',out:'Bảng điểm nề nếp tuần 15',pri:'tb',team:'Tổ Xã hội',col:'doing'},
+   {id:'c4',title:'Chuẩn bị đề kiểm tra cuối học kì I môn Khoa học tự nhiên',doer:'GV_DEMO_03',owner:'TT_DEMO_03',due:'2026-12-22',out:'Đề kiểm tra và hướng dẫn chấm',pri:'cao',team:'Tổ Khoa học tự nhiên',col:'todo'},
+   {id:'c5',title:'Cập nhật hồ sơ chuyên môn lên thư mục dùng chung',doer:'GV_DEMO_06',owner:'TT_DEMO_01',due:'2026-12-15',out:'Thư mục hồ sơ đầy đủ theo quy ước',pri:'tb',team:'Tổ Toán – Tin',col:'todo'},
+   {id:'c6',title:'Biên soạn tài liệu ôn tập môn Ngữ văn lớp 9',doer:'GV_DEMO_02',owner:'TT_DEMO_02',due:'2026-12-17',out:'Bộ tài liệu ôn tập 20 trang',pri:'tb',team:'Tổ Ngữ văn',col:'review'},
+   {id:'c7',title:'Lập danh sách học sinh cần hỗ trợ học tập',doer:'GV_DEMO_05',owner:'PHT_DEMO_01',due:'2026-12-23',out:'Danh sách theo mã HS_DEMO',pri:'thap',team:'Tổ Xã hội',col:'review'},
+   {id:'c8',title:'Kiểm kê thiết bị phòng thực hành',doer:'NV_DEMO_01',owner:'PHT_DEMO_02',due:'2026-12-26',out:'Biên bản kiểm kê thiết bị',pri:'thap',team:'Tổ Văn phòng',col:'todo'},
+   {id:'c9',title:'Hướng dẫn các tổ sử dụng biểu mẫu báo cáo tuần',doer:'GV_DEMO_06',owner:'PHT_DEMO_01',due:'2026-12-10',out:'Tài liệu hướng dẫn một trang',pri:'cao',team:'Tổ Toán – Tin',col:'done'},
+   {id:'c10',title:'Thống nhất mẫu kế hoạch bài dạy trong tổ',doer:'TT_DEMO_03',owner:'PHT_DEMO_01',due:'2026-12-12',out:'Mẫu kế hoạch bài dạy thống nhất',pri:'tb',team:'Tổ Khoa học tự nhiên',col:'done'},
+   {id:'c11',title:'Lưu trữ biên bản giao ban tuần 15',doer:'NV_DEMO_02',owner:'PHT_DEMO_02',due:'2026-12-21',out:'Hồ sơ giao ban được lưu trữ',pri:'thap',team:'Tổ Văn phòng',col:'doing'}
+  ],
+  reports:[
+   rep('Tổ Toán – Tin','T14','2026-12-11T10:20',92,14,9.2,'Hoàn thành chương trình tuần 14; dự giờ 2 tiết.','',''),
+   rep('Tổ Ngữ văn','T14','2026-12-11T14:05',90,12,9.0,'Sinh hoạt chuyên môn theo nghiên cứu bài học.','',''),
+   rep('Tổ Khoa học tự nhiên','T14','2026-12-11T15:40',88,13,8.9,'Hoàn thành thí nghiệm thực hành lớp 8.','Thiếu hóa chất thực hành.','Bổ sung hóa chất trước tuần 16.'),
+   rep('Tổ Xã hội','T14','2026-12-12T08:30',91,11,9.1,'Tổ chức hoạt động trải nghiệm lịch sử địa phương.','',''),
+   rep('Tổ Văn phòng','T14','2026-12-11T11:00',100,0,9.5,'Cập nhật hồ sơ học sinh theo mã ẩn danh.','',''),
+   rep('Tổ Toán – Tin','T15','2026-12-18T09:15',95,15,9.3,'Hoàn thành chương trình tuần 15; tổ chức ôn tập khối 9.','Phòng máy tính có 3 máy hỏng.','Đề nghị sửa chữa máy tính phòng Tin học số 2.'),
+   rep('Tổ Ngữ văn','T15','2026-12-18T11:40',93,14,9.1,'Duyệt đủ kế hoạch bài dạy; dự giờ thăm lớp 3 tiết.','Một số học sinh lớp 6 đọc hiểu còn chậm.','Tổ chức phụ đạo đọc hiểu vào chiều thứ Tư.'),
+   rep('Tổ Khoa học tự nhiên','T15','2026-12-18T15:30',91,13,9.0,'Hoàn thành chuyên đề Năng lượng tái tạo.','Lịch thực hành trùng với lịch kiểm tra.','Điều chỉnh thời khóa biểu tuần 16.')
+  ]
+ },
+ THPT:{
+  school:'Trường THPT Minh Họa',initials:'PT',slogan:'Tri thức – Bản lĩnh – Hội nhập',
+  p:'#312e81',pd:'#1e1b4b',pl:'#e0e7ff',bg:'#f8fafc',accent:'#0284c7',ft:'#0f172a',colbg:'#eef2ff',
+  hdrSvg:'<svg viewBox="0 0 44 36" width="38" height="32"><path d="M4 24 C12 12, 20 30, 28 16 S38 10, 42 14" fill="none" stroke="#38bdf8" stroke-width="2" class="thpt-wave"/><circle cx="10" cy="18" r="3" fill="#a5b4fc" class="thpt-node"/><circle cx="24" cy="20" r="3.5" fill="#38bdf8" class="thpt-node d2"/><circle cx="36" cy="12" r="3" fill="#e0e7ff" class="thpt-node d3"/></svg>',
+  teams:['Tổ Toán – Tin','Tổ Ngữ văn – Sử – Địa','Tổ Vật lí – Hóa – Sinh','Tổ Ngoại ngữ – GDCD','Tổ Văn phòng'],
+  draftTeam:'Tổ Vật lí – Hóa – Sinh',
+  draft:{prog:92,plan:16,disc:9.1,done:'Hoàn thành chấm thi thử tốt nghiệp THPT đợt 1; phân tích phổ điểm theo tổ hợp.',hard:'Một số học sinh khối 12 còn yếu phần bài tập vận dụng cao.',prop:'Mở thêm 2 chuyên đề ôn tập theo nhóm năng lực.'},
+  cards:[
+   {id:'c1',title:'Phân tích phổ điểm thi thử tốt nghiệp THPT đợt 1 khối 12',doer:'GV_DEMO_01',owner:'PHT_DEMO_01',due:'2026-12-16',out:'Báo cáo phổ điểm theo mã HS_DEMO',pri:'cao',team:'Tổ Toán – Tin',col:'doing'},
+   {id:'c2',title:'Xây dựng phương án tuyển sinh lớp 10 và tổ hợp môn lựa chọn',doer:'TT_DEMO_02',owner:'HT_DEMO_01',due:'2026-12-19',out:'Dự thảo phương án tuyển sinh lớp 10',pri:'cao',team:'Tổ Văn phòng',col:'todo'},
+   {id:'c3',title:'Trình ký số kế hoạch ôn thi học kì I trên eOffice',doer:'NV_DEMO_01',owner:'PHT_DEMO_01',due:'2026-12-18',out:'Văn bản đã ký số trên eOffice',pri:'tb',team:'Tổ Văn phòng',col:'doing'},
+   {id:'c4',title:'Tổ chức ngày hội tư vấn hướng nghiệp – tuyển sinh đại học',doer:'GV_DEMO_04',owner:'PHT_DEMO_02',due:'2026-12-22',out:'Kế hoạch và tài liệu hướng nghiệp khối 12',pri:'cao',team:'Tổ Ngoại ngữ – GDCD',col:'todo'},
+   {id:'c5',title:'Cập nhật ngân hàng câu hỏi trắc nghiệm môn Vật lí – Hóa',doer:'GV_DEMO_03',owner:'TT_DEMO_03',due:'2026-12-17',out:'Bộ đề ôn tập theo cấu trúc mới',pri:'tb',team:'Tổ Vật lí – Hóa – Sinh',col:'review'},
+   {id:'c6',title:'Tổng hợp nguyện vọng đăng ký tổ hợp môn khối 10',doer:'GV_DEMO_05',owner:'PHT_DEMO_01',due:'2026-12-23',out:'Bảng thống kê ẩn danh theo mã HS_DEMO',pri:'thap',team:'Tổ Ngữ văn – Sử – Địa',col:'review'},
+   {id:'c7',title:'Tập huấn ký số văn bản điều hành trên eOffice',doer:'GV_DEMO_06',owner:'PHT_DEMO_01',due:'2026-12-10',out:'100% tổ trưởng thực hiện ký số thành thạo',pri:'cao',team:'Tổ Toán – Tin',col:'done'},
+   {id:'c8',title:'Ban hành quy trình xử lý văn bản đi – đến trên eOffice',doer:'NV_DEMO_01',owner:'HT_DEMO_01',due:'2026-12-12',out:'Quy trình chuẩn đã phát hành',pri:'tb',team:'Tổ Văn phòng',col:'done'}
+  ],
+  reports:[
+   rep('Tổ Toán – Tin','T14','2026-12-11T10:20',93,15,9.3,'Hoàn thành ôn tập học kì I; trình ký kế hoạch trên eOffice.','',''),
+   rep('Tổ Ngữ văn – Sử – Địa','T14','2026-12-11T14:05',91,14,9.1,'Tổ chức chuyên đề đọc hiểu văn bản nghị luận khối 12.','',''),
+   rep('Tổ Vật lí – Hóa – Sinh','T14','2026-12-11T15:40',89,14,9.0,'Chuẩn bị đề thi thử tốt nghiệp THPT đợt 1.','Phòng thí nghiệm Hóa thiếu dụng cụ đo pH.','Bổ sung thiết bị thực hành trước học kì II.'),
+   rep('Tổ Ngoại ngữ – GDCD','T14','2026-12-12T08:30',92,13,9.2,'Triển khai câu lạc bộ Ngoại ngữ và tư vấn hướng nghiệp.','',''),
+   rep('Tổ Văn phòng','T14','2026-12-11T11:00',100,0,9.5,'100% văn bản đi – đến được xử lý qua eOffice chữ ký số.','',''),
+   rep('Tổ Toán – Tin','T15','2026-12-18T09:15',95,16,9.4,'Xuất phổ điểm thi thử tốt nghiệp THPT môn Toán đợt 1.','',''),
+   rep('Tổ Ngữ văn – Sử – Địa','T15','2026-12-18T11:40',93,15,9.2,'Phân tích phổ điểm tổ hợp KHXH cho học sinh khối 12.','Một số học sinh chưa nắm rõ quy chế thi mới.','Tổ chức buổi phổ biến quy chế và hướng nghiệp.'),
+   rep('Tổ Văn phòng','T15','2026-12-18T15:20',100,0,9.6,'Tổng hợp hồ sơ dự kiến tuyển sinh lớp 10 năm 2026–2027.','','')
+  ]
+ }
+};
+var L=LV_DATA[LV];
+(function applyLevelTheme(){
+ var r=document.documentElement;
+ r.setAttribute('data-lv',LV);
+ r.style.setProperty('--p',L.p);
+ r.style.setProperty('--pd',L.pd);
+ r.style.setProperty('--pl',L.pl);
+ r.style.setProperty('--bg',L.bg);
+ r.style.setProperty('--accent',L.accent);
+ r.style.setProperty('--ft',L.ft);
+ r.style.setProperty('--colbg',L.colbg);
+ document.title='Điều hành nội bộ – '+L.school;
+ document.getElementById('hdrLogo').textContent=L.initials;
+ document.getElementById('hdrName').textContent=L.school;
+ document.getElementById('hdrAccent').innerHTML=L.hdrSvg;
+ document.getElementById('chartLegendAfter').style.background=L.p;
+ document.getElementById('ftTitle').textContent=L.school;
+ document.getElementById('ftSlogan').textContent='Khẩu hiệu: '+L.slogan;
+ document.getElementById('ftCopy').textContent='© 2026 '+L.school+' · Sản phẩm minh họa phục vụ tập huấn.';
+})();
+var KEY='thcsmh_c3_du_lieu_'+LV;
+var COLS=[{id:'todo',name:'Cần làm',color:'#64748b'},{id:'doing',name:'Đang làm',color:L.p},{id:'review',name:'Chờ nghiệm thu',color:'#f59e0b'},{id:'done',name:'Hoàn thành',color:'#16a34a'}];
+var TEAMS=L.teams.slice();
 var PRI={cao:'Ưu tiên cao',tb:'Ưu tiên trung bình',thap:'Ưu tiên thấp'};
 var WEEKS=[{id:'T14',name:'Tuần 14 (07/12 – 13/12/2026)',fri:'2026-12-11'},{id:'T15',name:'Tuần 15 (14/12 – 20/12/2026)',fri:'2026-12-18'},{id:'T16',name:'Tuần 16 (21/12 – 27/12/2026)',fri:'2026-12-25'}];
 function sample(){
  return {version:1,
- cards:[
-  {id:'c1',title:'Rà soát tiến độ chương trình học kì I khối 9',doer:'GV_DEMO_01',owner:'TT_DEMO_01',due:'2026-12-16',out:'Bảng tiến độ chương trình khối 9',pri:'cao',team:'Tổ Toán – Tin',col:'doing'},
-  {id:'c2',title:'Duyệt kế hoạch bài dạy tuần 16',doer:'TT_DEMO_02',owner:'PHT_DEMO_01',due:'2026-12-19',out:'Danh sách kế hoạch bài dạy đã duyệt',pri:'cao',team:'Tổ Ngữ văn',col:'todo'},
-  {id:'c3',title:'Tổng hợp điểm nề nếp các lớp tuần 15',doer:'GV_DEMO_04',owner:'TPT_DEMO_01',due:'2026-12-18',out:'Bảng điểm nề nếp tuần 15',pri:'tb',team:'Tổ Xã hội',col:'doing'},
-  {id:'c4',title:'Chuẩn bị đề kiểm tra cuối học kì I môn Khoa học tự nhiên',doer:'GV_DEMO_03',owner:'TT_DEMO_03',due:'2026-12-22',out:'Đề kiểm tra và hướng dẫn chấm',pri:'cao',team:'Tổ Khoa học tự nhiên',col:'todo'},
-  {id:'c5',title:'Cập nhật hồ sơ chuyên môn lên thư mục dùng chung',doer:'GV_DEMO_06',owner:'TT_DEMO_01',due:'2026-12-15',out:'Thư mục hồ sơ đầy đủ theo quy ước',pri:'tb',team:'Tổ Toán – Tin',col:'todo'},
-  {id:'c6',title:'Biên soạn tài liệu ôn tập môn Ngữ văn lớp 9',doer:'GV_DEMO_02',owner:'TT_DEMO_02',due:'2026-12-17',out:'Bộ tài liệu ôn tập 20 trang',pri:'tb',team:'Tổ Ngữ văn',col:'review'},
-  {id:'c7',title:'Lập danh sách học sinh cần hỗ trợ học tập',doer:'GV_DEMO_05',owner:'PHT_DEMO_01',due:'2026-12-23',out:'Danh sách theo mã HS_DEMO',pri:'thap',team:'Tổ Xã hội',col:'review'},
-  {id:'c8',title:'Kiểm kê thiết bị phòng thực hành',doer:'NV_DEMO_01',owner:'PHT_DEMO_02',due:'2026-12-26',out:'Biên bản kiểm kê thiết bị',pri:'thap',team:'Tổ Văn phòng',col:'todo'},
-  {id:'c9',title:'Hướng dẫn các tổ sử dụng biểu mẫu báo cáo tuần',doer:'GV_DEMO_06',owner:'PHT_DEMO_01',due:'2026-12-10',out:'Tài liệu hướng dẫn một trang',pri:'cao',team:'Tổ Toán – Tin',col:'done'},
-  {id:'c10',title:'Thống nhất mẫu kế hoạch bài dạy trong tổ',doer:'TT_DEMO_03',owner:'PHT_DEMO_01',due:'2026-12-12',out:'Mẫu kế hoạch bài dạy thống nhất',pri:'tb',team:'Tổ Khoa học tự nhiên',col:'done'},
-  {id:'c11',title:'Lưu trữ biên bản giao ban tuần 15',doer:'NV_DEMO_02',owner:'PHT_DEMO_02',due:'2026-12-21',out:'Hồ sơ giao ban được lưu trữ',pri:'thap',team:'Tổ Văn phòng',col:'doing'}
- ],
- reports:[
-  r('Tổ Toán – Tin','T14','2026-12-11T10:20',92,14,9.2,'Hoàn thành chương trình tuần 14; dự giờ 2 tiết.','',''),
-  r('Tổ Ngữ văn','T14','2026-12-11T14:05',90,12,9.0,'Sinh hoạt chuyên môn theo nghiên cứu bài học.','',''),
-  r('Tổ Khoa học tự nhiên','T14','2026-12-11T15:40',88,13,8.9,'Hoàn thành thí nghiệm thực hành lớp 8.','Thiếu hóa chất thực hành.','Bổ sung hóa chất trước tuần 16.'),
-  r('Tổ Xã hội','T14','2026-12-12T08:30',91,11,9.1,'Tổ chức hoạt động trải nghiệm lịch sử địa phương.','',''),
-  r('Tổ Văn phòng','T14','2026-12-11T11:00',100,0,9.5,'Cập nhật hồ sơ học sinh theo mã ẩn danh.','',''),
-  r('Tổ Toán – Tin','T15','2026-12-18T09:15',95,15,9.3,'Hoàn thành chương trình tuần 15; tổ chức ôn tập khối 9.','Phòng máy tính có 3 máy hỏng.','Đề nghị sửa chữa máy tính phòng Tin học số 2.'),
-  r('Tổ Ngữ văn','T15','2026-12-18T11:40',93,14,9.1,'Duyệt đủ kế hoạch bài dạy; dự giờ thăm lớp 3 tiết.','Một số học sinh lớp 6 đọc hiểu còn chậm.','Tổ chức phụ đạo đọc hiểu vào chiều thứ Tư.'),
-  r('Tổ Khoa học tự nhiên','T15','2026-12-18T15:30',91,13,9.0,'Hoàn thành chuyên đề Năng lượng tái tạo.','Lịch thực hành trùng với lịch kiểm tra.','Điều chỉnh thời khóa biểu tuần 16.')
- ],
+ cards:JSON.parse(JSON.stringify(L.cards)),
+ reports:JSON.parse(JSON.stringify(L.reports)),
  metrics:[
   {name:'Thời gian tổng hợp',unit:'giờ/tuần',before:6,after:1.5,lower:true},
   {name:'Số báo cáo nộp đúng hạn',unit:'báo cáo/tuần',before:2.5,after:4.5,lower:false},
   {name:'Số lần nhắc nộp',unit:'lần/tuần',before:8,after:2,lower:true}
  ]};
- function r(team,week,at,prog,plan,disc,done,hard,prop){return {team:team,week:week,at:at,prog:prog,plan:plan,disc:disc,done:done,hard:hard,prop:prop};}
 }
 var S=load();
 var F={person:'',team:''};
@@ -494,10 +624,10 @@ function fillRepSelects(){
 }
 fillRepSelects();
 function resetForm(draft){
- $('rTeam').value='Tổ Xã hội';$('rWeek').value=sumWeek;
+ $('rTeam').value=L.draftTeam;$('rWeek').value=sumWeek;
  ['rProg','rPlan','rDisc','rDone','rHard','rProp'].forEach(function(i){$(i).value='';});
- if(draft){$('rProg').value=89;$('rPlan').value=12;$('rDisc').value=9.0;$('rDone').value='Hoàn thành chương trình tuần 15; tổ chức ngoại khóa Lịch sử địa phương cho khối 8.';$('rHard').value='Thiếu bản đồ treo tường cho môn Lịch sử và Địa lí.';$('rProp').value='Đề nghị bổ sung 2 bộ bản đồ trong học kì II.';}
- $('formTitle').textContent=draft?'Nộp báo cáo tuần (bản nháp của Tổ Xã hội)':'Nộp báo cáo tuần';
+ if(draft){$('rProg').value=L.draft.prog;$('rPlan').value=L.draft.plan;$('rDisc').value=L.draft.disc;$('rDone').value=L.draft.done;$('rHard').value=L.draft.hard;$('rProp').value=L.draft.prop;}
+ $('formTitle').textContent=draft?'Nộp báo cáo tuần (bản nháp của '+L.draftTeam+')':'Nộp báo cáo tuần';
 }
 function renderReports(){
  $('sWeek').value=sumWeek;
@@ -505,7 +635,7 @@ function renderReports(){
  var reps=S.reports.filter(function(r){return r.week===sumWeek;});
  var byTeam={};reps.forEach(function(r){byTeam[r.team]=r;});
  var n=reps.length;
- $('printHead').innerHTML='<h2 style="margin:6px 0">Trường THCS Minh Họa – Tổng hợp báo cáo tuần</h2><div>'+esc(w.name)+'</div>';
+ $('printHead').innerHTML='<h2 style="margin:6px 0">'+esc(L.school)+' – Tổng hợp báo cáo tuần</h2><div>'+esc(w.name)+'</div>';
  var h='<p style="margin:8px 0 0"><b>'+esc(w.name)+'</b> · Đã nộp <b style="color:var(--ok)">'+n+'/'+TEAMS.length+'</b> tổ'+(n<TEAMS.length?' · Chưa nộp <b style="color:var(--er)">'+(TEAMS.length-n)+'</b> tổ':'')+'</p>';
  h+='<div class="teamlist">'+TEAMS.map(function(t){var r=byTeam[t];
   return r?'<div class="team ok"><b>'+esc(t)+'</b><span style="color:var(--ok)">✔ Đã nộp '+fd(r.at)+' '+r.at.slice(11,16)+'</span><br><span class="muted">'+(onTime(r)?'Đúng hạn':'Nộp muộn')+'</span> <button class="btn sm no-print" data-edit="'+esc(t)+'" style="float:right">Sửa</button></div>'
@@ -580,9 +710,9 @@ function updateMetrics(){
   return '<div class="card chartcard"><h3>'+esc(m.name)+'</h3><div class="muted">Đơn vị: '+esc(m.unit)+'</div><svg viewBox="0 0 280 220" role="img" aria-label="Biểu đồ '+esc(m.name)+': trước '+fmtNum(m.before)+', sau '+fmtNum(m.after)+'">'+
    '<line x1="20" y1="'+base+'" x2="260" y2="'+base+'" stroke="#cbd5e1" stroke-width="2"/>'+
    '<rect x="50" y="'+(base-hb)+'" width="'+bw+'" height="'+hb+'" rx="6" fill="#94a3b8"/>'+
-   '<rect x="160" y="'+(base-ha)+'" width="'+bw+'" height="'+ha+'" rx="6" fill="#1d4ed8"/>'+
+   '<rect x="160" y="'+(base-ha)+'" width="'+bw+'" height="'+ha+'" rx="6" fill="'+L.p+'"/>'+
    '<text x="85" y="'+(base-hb-8)+'" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">'+fmtNum(m.before)+'</text>'+
-   '<text x="195" y="'+(base-ha-8)+'" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">'+fmtNum(m.after)+'</text>'+
+   '<text x="195" y="'+(base-ha-8)+'" text-anchor="middle" font-size="18" font-weight="700" fill="'+L.p+'">'+fmtNum(m.after)+'</text>'+
    '<text x="85" y="205" text-anchor="middle" font-size="16" fill="#475569">Trước</text><text x="195" y="205" text-anchor="middle" font-size="16" fill="#475569">Sau</text>'+
    '</svg><div class="chg '+(good?'good':'bad')+'">'+(c===null?'':'Thay đổi: '+(c>0?'+':'')+fmtNum(c)+'%')+'</div></div>';
  }).join('');
@@ -590,7 +720,7 @@ function updateMetrics(){
 $('mTable').addEventListener('input',function(e){var t=e.target;if(!t.dataset.f)return;var v=parseFloat(t.value);S.metrics[+t.dataset.i][t.dataset.f]=isNaN(v)||v<0?0:v;save();updateMetrics();});
 
 /* ---------- Xuất / nhập ---------- */
-$('btnExport').addEventListener('click',function(){download('du-lieu-dieu-hanh-THCS-Minh-Hoa.json',JSON.stringify(S,null,2),'application/json');$('dd').classList.remove('open');toast('Đã xuất dữ liệu ra tệp JSON.');});
+$('btnExport').addEventListener('click',function(){download('du-lieu-dieu-hanh-'+LV+'.json',JSON.stringify(S,null,2),'application/json');$('dd').classList.remove('open');toast('Đã xuất dữ liệu ra tệp JSON.');});
 $('btnImport').addEventListener('click',function(){$('dd').classList.remove('open');$('fileImport').click();});
 $('fileImport').addEventListener('change',function(){
  var f=this.files[0];if(!f)return;var rd=new FileReader();

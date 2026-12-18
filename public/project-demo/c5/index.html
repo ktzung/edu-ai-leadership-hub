@@ -4,14 +4,41 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thư viện câu lệnh AI quản trị trường học – Trường THCS Minh Họa</title>
+<script>
+(function(){var l=(new URLSearchParams(location.search).get('lv')||'THCS').toUpperCase();document.documentElement.setAttribute('data-lv',['MN','TH','THCS','THPT'].indexOf(l)>=0?l:'THCS');})();
+</script>
 <style>
 :root{
-  --primary:#1d4ed8;--primary-dark:#1e3a8a;--primary-soft:#e8efff;--primary-line:#c7d6fb;
+  --primary:#1d4ed8;--primary-dark:#1e3a8a;--primary-soft:#e8efff;--primary-line:#c7d6fb;--accent:#2563eb;
   --bg:#f4f7fc;--card:#ffffff;--text:#0f172a;--muted:#475569;--line:#e2e8f0;
   --good:#047857;--good-soft:#ecfdf5;--good-line:#a7f3d0;
   --bad:#b91c1c;--bad-soft:#fef2f2;--bad-line:#fecaca;
   --warn:#92400e;--warn-soft:#fffbeb;--warn-line:#fde68a;
   --radius:14px;--shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --header-bg:linear-gradient(135deg,var(--primary) 0%,#1e40af 60%,var(--primary-dark) 100%);
+  --logo-ring:#bfdbfe;--hover-soft:#f1f5ff;--focus-ring:#bfdbfe;--mark-bg:#dbeafe;--mark-fg:#1e3a8a;
+  --footer-bg:#0f1f4d;--footer-fg:#dbe4ff;--footer-link:#bfdbfe;--footer-btn-line:#3b5bb5;--footer-copy-line:#23387a;--footer-copy-fg:#a9b8e8;
+}
+html[data-lv="MN"]{
+  --primary:#ea580c;--primary-dark:#9a3412;--primary-soft:#ffedd5;--primary-line:#fed7aa;--accent:#16a34a;
+  --bg:#fffbeb;--radius:18px;
+  --header-bg:linear-gradient(135deg,#ea580c 0%,#dc4c09 55%,#9a3412 100%);
+  --logo-ring:#fed7aa;--hover-soft:#fff7ed;--focus-ring:#fed7aa;--mark-bg:#ffedd5;--mark-fg:#9a3412;
+  --footer-bg:#7c2d12;--footer-fg:#ffedd5;--footer-link:#fed7aa;--footer-btn-line:#c2410c;--footer-copy-line:#9a3412;--footer-copy-fg:#fed7aa;
+}
+html[data-lv="TH"]{
+  --primary:#0d9488;--primary-dark:#115e59;--primary-soft:#ccfbf1;--primary-line:#99f6e4;--accent:#d97706;
+  --bg:#f0fdfa;
+  --header-bg:linear-gradient(135deg,#0d9488 0%,#0f766e 60%,#115e59 100%);
+  --logo-ring:#99f6e4;--hover-soft:#f0fdfa;--focus-ring:#99f6e4;--mark-bg:#ccfbf1;--mark-fg:#115e59;
+  --footer-bg:#134e4a;--footer-fg:#ccfbf1;--footer-link:#99f6e4;--footer-btn-line:#0f766e;--footer-copy-line:#115e59;--footer-copy-fg:#99f6e4;
+}
+html[data-lv="THPT"]{
+  --primary:#312e81;--primary-dark:#1e1b4b;--primary-soft:#e0e7ff;--primary-line:#c7d2fe;--accent:#0284c7;
+  --bg:#f8fafc;
+  --header-bg:linear-gradient(135deg,#312e81 0%,#1e293b 65%,#1e1b4b 100%);
+  --logo-ring:#bae6fd;--hover-soft:#eef2ff;--focus-ring:#bae6fd;--mark-bg:#e0e7ff;--mark-fg:#1e1b4b;
+  --footer-bg:#0f172a;--footer-fg:#e2e8f0;--footer-link:#bae6fd;--footer-btn-line:#334155;--footer-copy-line:#1e293b;--footer-copy-fg:#94a3b8;
 }
 *{box-sizing:border-box}
 html{font-size:16px;-webkit-text-size-adjust:100%}
@@ -23,10 +50,10 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 
 /* Header */
-.site-header{background:linear-gradient(135deg,var(--primary) 0%,#1e40af 60%,var(--primary-dark) 100%);color:#fff;position:sticky;top:0;z-index:40;box-shadow:0 2px 12px rgba(30,58,138,.35)}
+.site-header{background:var(--header-bg);color:#fff;position:sticky;top:0;z-index:40;box-shadow:0 2px 12px rgba(15,23,42,.28)}
 .header-inner{display:flex;align-items:center;gap:16px;min-height:72px}
 .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;min-width:0}
-.logo{flex:0 0 auto;width:48px;height:48px;border-radius:12px;background:#fff;color:var(--primary);display:grid;place-items:center;font-weight:800;font-size:19px;letter-spacing:.5px;box-shadow:inset 0 0 0 3px #bfdbfe}
+.logo{flex:0 0 auto;width:48px;height:48px;border-radius:var(--radius);background:#fff;color:var(--primary);display:grid;place-items:center;font-weight:800;font-size:19px;letter-spacing:.5px;box-shadow:inset 0 0 0 3px var(--logo-ring)}
 .brand-text{min-width:0}
 .brand-name{display:block;font-weight:800;font-size:19px;line-height:1.2;white-space:nowrap}
 .brand-slogan{display:block;font-size:16px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -51,7 +78,7 @@ button{cursor:pointer}
 .toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0 14px}
 .search{position:relative;flex:1 1 280px;max-width:380px}
 .search input{width:100%;padding:10px 14px 10px 42px;border:1px solid var(--line);border-radius:12px;background:#fff}
-.search input:focus,.field input:focus,.field textarea:focus,.field select:focus,select:focus{outline:3px solid #bfdbfe;border-color:var(--primary)}
+.search input:focus,.field input:focus,.field textarea:focus,.field select:focus,select:focus{outline:3px solid var(--focus-ring);border-color:var(--primary)}
 .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1px solid var(--primary-line);background:#fff;color:var(--primary-dark);border-radius:999px;padding:7px 14px;font-size:16px;font-weight:600}
@@ -64,9 +91,9 @@ button{cursor:pointer}
 .plist-mobile .search{max-width:none;margin-bottom:10px}
 .plist{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px;position:sticky;top:88px;max-height:calc(100vh - 104px);overflow:auto}
 .pitem{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:9px 10px}
-.pitem:hover{background:#f1f5ff}
+.pitem:hover{background:var(--hover-soft)}
 .pitem.active{background:var(--primary-soft);box-shadow:inset 3px 0 0 var(--primary)}
-.pnum{flex:0 0 auto;width:32px;height:32px;border-radius:9px;background:#eef2ff;color:var(--primary);font-weight:800;display:grid;place-items:center;font-size:16px}
+.pnum{flex:0 0 auto;width:32px;height:32px;border-radius:9px;background:var(--primary-soft);color:var(--primary);font-weight:800;display:grid;place-items:center;font-size:16px}
 .pitem.active .pnum{background:var(--primary);color:#fff}
 .ptitle{font-weight:650;font-size:16px;line-height:1.3;display:block}
 .pgroup{font-size:16px;color:var(--muted);display:block}
@@ -74,7 +101,15 @@ button{cursor:pointer}
 .plist-mobile select{width:100%;max-width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600}
 .empty{padding:16px;color:var(--muted);font-size:16px}
 
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+html[data-lv="THPT"] .card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(30,27,75,.10)}
+.hero-title-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-accent{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
+.hero-accent svg{display:block;max-width:100%;height:auto}
+@keyframes thptPulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.14)}}
+@keyframes thptWave{0%{stroke-dashoffset:48}100%{stroke-dashoffset:0}}
+.thpt-node{transform-box:fill-box;transform-origin:center;animation:thptPulse 3s ease-in-out infinite}
+.thpt-wave{stroke-dasharray:48;animation:thptWave 3.5s linear infinite}
 .detail{padding:20px 22px}
 .detail-head{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .detail-title{display:flex;gap:12px;align-items:center;min-width:0}
@@ -83,10 +118,10 @@ button{cursor:pointer}
 .tag{display:inline-block;background:var(--primary-soft);color:var(--primary-dark);border-radius:999px;padding:2px 12px;font-size:16px;font-weight:600;margin-top:2px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:11px;padding:9px 16px;font-weight:650;border:1px solid var(--primary-line);background:#fff;color:var(--primary-dark);font-size:16px;text-decoration:none}
-.btn:hover{background:#f1f5ff}
+.btn:hover{background:var(--hover-soft)}
 .btn svg{width:18px;height:18px}
 .btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}
-.btn-primary:hover{background:#1e40af}
+.btn-primary:hover{background:var(--primary-dark)}
 .btn-danger{color:var(--bad);border-color:var(--bad-line)}
 .btn-danger:hover{background:var(--bad-soft)}
 .btn-run{background:#7c3aed;border-color:#7c3aed;color:#fff}
@@ -108,7 +143,7 @@ button{cursor:pointer}
 .part{display:grid;grid-template-columns:128px 1fr;gap:10px;background:#fff;border:1px solid #d1fae5;border-radius:10px;padding:8px 12px}
 .part-label{font-weight:750;color:var(--good);font-size:16px}
 .part-text{font-size:16px}
-mark.param{background:#dbeafe;color:#1e3a8a;border-radius:6px;padding:0 5px;font-weight:650;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark.param{background:var(--mark-bg);color:var(--mark-fg);border-radius:6px;padding:0 5px;font-weight:650;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .why{margin-top:14px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
 .why h3{margin:0 0 6px;font-size:17px;color:var(--primary-dark)}
 .why ol{margin:0;padding-left:22px;font-size:16px}
@@ -155,16 +190,16 @@ mark.param{background:#dbeafe;color:#1e3a8a;border-radius:6px;padding:0 5px;font
 .steps{margin:0;padding-left:22px;font-size:16px}
 
 /* Footer */
-.site-footer{background:#0f1f4d;color:#dbe4ff;margin-top:10px}
+.site-footer{background:var(--footer-bg);color:var(--footer-fg);margin-top:10px}
 .footer-inner{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px;padding:28px 20px}
 .site-footer h4{margin:0 0 8px;color:#fff;font-size:17px}
 .site-footer p,.site-footer li{font-size:16px;margin:0 0 6px}
 .site-footer ul{list-style:none;padding:0;margin:0}
-.site-footer a{color:#bfdbfe;text-decoration:none}
+.site-footer a{color:var(--footer-link);text-decoration:none}
 .site-footer a:hover{text-decoration:underline}
-.foot-btn{background:none;border:1px solid #3b5bb5;color:#dbe4ff;border-radius:10px;padding:6px 12px;margin:0 6px 6px 0;font-size:16px}
-.foot-btn:hover{background:#1e3a8a}
-.copyright{border-top:1px solid #23387a;text-align:center;padding:12px 20px;font-size:16px;color:#a9b8e8}
+.foot-btn{background:none;border:1px solid var(--footer-btn-line);color:var(--footer-fg);border-radius:10px;padding:6px 12px;margin:0 6px 6px 0;font-size:16px}
+.foot-btn:hover{background:var(--primary-dark)}
+.copyright{border-top:1px solid var(--footer-copy-line);text-align:center;padding:12px 20px;font-size:16px;color:var(--footer-copy-fg)}
 
 /* Modal + toast */
 .modal-back{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:80}
@@ -243,8 +278,11 @@ mark.param{background:#dbeafe;color:#1e3a8a;border-radius:6px;padding:0 5px;font
     <div class="wrap">
       <div class="page-head head-row">
         <div>
-          <h1 id="h-lib">Thư viện câu lệnh AI cho công tác quản trị trường học</h1>
-          <p>Cấu trúc 5 phần: Vai trò – Bối cảnh – Nhiệm vụ – Định dạng kết quả – Giới hạn; so sánh ví dụ chưa tốt và tốt.</p>
+          <div class="hero-title-row">
+            <span class="hero-accent" id="heroAccent" aria-hidden="true"></span>
+            <h1 id="h-lib">Thư viện câu lệnh AI cho công tác quản trị trường học</h1>
+          </div>
+          <p id="libDesc">Cấu trúc 5 phần: Vai trò – Bối cảnh – Nhiệm vụ – Định dạng kết quả – Giới hạn; so sánh ví dụ chưa tốt và tốt.</p>
         </div>
         <div class="stats" id="libStats"></div>
       </div>
@@ -349,10 +387,10 @@ mark.param{background:#dbeafe;color:#1e3a8a;border-radius:6px;padding:0 5px;font
 <footer class="site-footer">
   <div class="footer-inner wrap">
     <div>
-      <h4>Trường THCS Minh Họa</h4>
-      <p>Xã Minh Họa, tỉnh Nghệ An</p>
-      <p>Kỷ cương – Tình thương – Trách nhiệm</p>
-      <p>Sản phẩm P5: Thư viện câu lệnh AI cho công tác quản trị trường học (dữ liệu mẫu ẩn danh, dùng cho tập huấn).</p>
+      <h4 id="footerSchool">Trường THCS Minh Họa</h4>
+      <p id="footerLoc">Xã Minh Họa, tỉnh Nghệ An</p>
+      <p id="footerSlogan">Kỷ cương – Tình thương – Trách nhiệm</p>
+      <p id="footerDesc">Sản phẩm P5: Thư viện câu lệnh AI cho công tác quản trị trường học (dữ liệu mẫu ẩn danh, dùng cho tập huấn).</p>
     </div>
     <div>
       <h4>Danh mục</h4>
@@ -369,7 +407,7 @@ mark.param{background:#dbeafe;color:#1e3a8a;border-radius:6px;padding:0 5px;font
       <p style="margin-top:8px">Không nhập dữ liệu cá nhân thật; kiểm tra lại kết quả trước khi sử dụng.</p>
     </div>
   </div>
-  <div class="copyright">© 2026 Trường THCS Minh Họa · Tài liệu minh họa phục vụ bồi dưỡng chuyển đổi số</div>
+  <div class="copyright" id="footerCopy">© 2026 Trường THCS Minh Họa · Tài liệu minh họa phục vụ bồi dưỡng chuyển đổi số</div>
 </footer>
 
 <input type="file" id="importFile" accept="application/json,.json" hidden>
@@ -413,13 +451,17 @@ mark.param{background:#dbeafe;color:#1e3a8a;border-radius:6px;padding:0 5px;font
 (function(){
 'use strict';
 
-var STORE_KEY = 'thcs-minh-hoa-p5-thu-vien-v1';
+const LV = (function(){
+  var v = (new URLSearchParams(location.search).get('lv') || 'THCS').toUpperCase();
+  return ['MN','TH','THCS','THPT'].indexOf(v) >= 0 ? v : 'THCS';
+})();
+
+var STORE_KEY = 'thcs-minh-hoa-p5-thu-vien-v1_' + LV;
 var KEY_STORE = 'thcs-minh-hoa-p5-gemini-key';
 var REMINDER = 'Không nhập dữ liệu cá nhân thật; kiểm tra lại kết quả trước khi sử dụng.';
 var PART_LABELS = [['vaiTro','Vai trò'],['boiCanh','Bối cảnh'],['nhiemVu','Nhiệm vụ'],['dinhDang','Định dạng kết quả'],['gioiHan','Giới hạn']];
-var TRUONG = {key:'truong', label:'Tên trường', value:'Trường THCS Minh Họa'};
 
-var PROMPTS = [
+var THCS_PROMPTS = [
 {id:'thong-bao-hop-phu-huynh', title:'Soạn thông báo họp phụ huynh', group:'Truyền thông',
  params:[TRUONG,{key:'lop',label:'Lớp',value:'lớp 8A'},{key:'thoiGian',label:'Thời gian',value:'19 giờ 30, thứ Bảy, ngày 09/01/2027'},{key:'diaDiem',label:'Địa điểm',value:'phòng học lớp 8A'},{key:'noiDung',label:'Nội dung họp',value:'kết quả học kì I và kế hoạch học kì II'}],
  bad:'Viết thông báo họp phụ huynh.',
@@ -542,7 +584,7 @@ var PROMPTS = [
  why:['Câu lệnh chưa tốt cho ra kế hoạch hình thức, thiếu trọng tâm.','Câu lệnh tốt gắn với chuyên đề, bài minh họa cụ thể và sản phẩm của từng hoạt động.','Giới hạn hướng cuộc sinh hoạt vào việc học của học sinh, đúng tinh thần nghiên cứu bài học.']}
 ];
 
-var DEFAULT_HANDBOOK = [
+var THCS_HANDBOOK = [
 {id:'dieu-le', so:'', ten:'Điều lệ trường trung học cơ sở, trường trung học phổ thông và trường phổ thông có nhiều cấp học', hieuLuc:'', tinhTrang:'Chưa xác định',
  dieuKhoan:'Nhóm nội dung thường tra cứu: nhiệm vụ và quyền hạn của nhà trường; tổ chức và quản lí nhà trường; nhiệm vụ của giáo viên; nhiệm vụ của học sinh. Số điều cụ thể: tra cứu trong văn bản gốc.',
  nguon:'', canKiemTra:true, ghiChu:'Lời nhắc chưa cung cấp số hiệu văn bản; để trống, cần tra cứu văn bản hiện hành trên cổng thông tin chính thức.'},
@@ -556,6 +598,422 @@ var DEFAULT_HANDBOOK = [
  dieuKhoan:'Nhóm nội dung thường tra cứu: nội dung công khai, hình thức và thời điểm công khai đối với cơ sở giáo dục phổ thông. Số điều cụ thể: tra cứu trong văn bản gốc.',
  nguon:'', canKiemTra:true, ghiChu:'Ngày hiệu lực và liên kết nguồn để trống do chưa đối chiếu văn bản gốc.'}
 ];
+
+function mkTruong(name){ return {key:'truong', label:'Tên trường', value:name}; }
+var TRUONG_MN = mkTruong('Trường Mầm non Hoa Sen');
+var TRUONG_TH = mkTruong('Trường Tiểu học Minh Họa');
+var TRUONG = mkTruong('Trường THCS Minh Họa');
+var TRUONG_THPT = mkTruong('Trường THPT Minh Họa');
+
+var LV_DATA = {
+  MN: {
+    school: 'Trường Mầm non Hoa Sen',
+    initials: 'HS',
+    slogan: 'An toàn – Yêu thương – Chơi mà học',
+    location: 'Xã Minh Họa, tỉnh Nghệ An',
+    heroTitle: 'Thư viện câu lệnh AI cho công tác quản trị trường Mầm non',
+    heroDesc: 'Cấu trúc 5 phần: Vai trò – Bối cảnh – Nhiệm vụ – Định dạng kết quả – Giới hạn; phù hợp chăm sóc, nuôi dưỡng và phối hợp góc cha mẹ.',
+    footerDesc: 'Sản phẩm P5: Thư viện câu lệnh AI cho công tác quản trị trường Mầm non (dữ liệu mẫu ẩn danh, dùng cho tập huấn).',
+    heroSvg: '<svg width="54" height="38" viewBox="0 0 54 38" fill="none"><path d="M8 31a19 19 0 0 1 38 0" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/><path d="M13 31a14 14 0 0 1 28 0" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/><path d="M18 31a9 9 0 0 1 18 0" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/><circle cx="44" cy="10" r="6" fill="#fde047" stroke="#ea580c" stroke-width="1.5"/><circle cx="42" cy="9" r="1" fill="#9a3412"/><circle cx="46" cy="9" r="1" fill="#9a3412"/><path d="M42 12c1.2 1.2 2.8 1.2 4 0" stroke="#9a3412" stroke-width="1.2" stroke-linecap="round"/></svg>',
+    prompts: [
+      {id:'thuc-don-ban-tru', title:'Soạn thực đơn bán trú & công khai dinh dưỡng', group:'Chăm sóc – Nuôi dưỡng', extra:true,
+       params:[TRUONG_MN,{key:'nhomTuoi',label:'Nhóm tuổi',value:'trẻ mẫu giáo 3–5 tuổi'},{key:'tuan',label:'Thời gian áp dụng',value:'tuần 2 tháng 01/2027'},{key:'luuYDiUng',label:'Lưu ý dị ứng (ẩn danh)',value:'trẻ mã HS_DEMO_02 dị ứng hải sản, thay thế bằng thịt nạc'}],
+       bad:'Lập thực đơn bán trú cho trẻ mầm non tuần tới.',
+       issues:['Không rõ nhóm tuổi và định mức bữa','Không nhắc lưu ý dị ứng thực phẩm','Thiếu thông tin công khai cho cha mẹ'],
+       parts:{vaiTro:'Bạn là phó hiệu trưởng phụ trách bán trú phối hợp nhân viên nuôi dưỡng tại {{truong}}.',
+        boiCanh:'Nhà trường xây dựng thực đơn bán trú cho {{nhomTuoi}} trong {{tuan}}; lưu ý sức khỏe: {{luuYDiUng}}.',
+        nhiemVu:'Soạn bảng thực đơn 5 ngày (sáng – trưa – xế) cân đối nhóm chất, kèm ghi chú món thay thế cho trẻ có nguy cơ dị ứng.',
+        dinhDang:'Bảng 4 cột: Thứ – Bữa sáng – Bữa trưa – Bữa xế; phía dưới có mục “Thông tin công khai góc cha mẹ” dưới 80 chữ.',
+        gioiHan:'Không nêu họ tên trẻ; chỉ ghi mã ẩn danh khi cần theo dõi; đánh dấu [Cần kiểm tra lại] ở định lượng calo để nhân viên y tế đối chiếu.'},
+       why:['Câu lệnh chưa tốt bỏ qua nhóm tuổi và trường hợp dị ứng, dễ gây rủi ro an toàn thực phẩm.','Câu lệnh tốt tách rõ 3 bữa/ngày và có phần công khai tại góc cha mẹ.','Dùng mã ẩn danh HS_DEMO_02 bảo vệ thông tin sức khỏe cá nhân của trẻ.']},
+      {id:'goc-cha-me-hoat-dong-be', title:'Viết bản tin góc cha mẹ & hoạt động bé', group:'Góc cha mẹ', extra:true,
+       params:[TRUONG_MN,{key:'lop',label:'Lớp',value:'Lớp Chồi 1'},{key:'chuDe',label:'Chủ đề tuần',value:'Bé vui đón Tết và làm bánh chưng'},{key:'siSo',label:'Số trẻ tham gia',value:'28 trẻ'}],
+       bad:'Viết bài về hoạt động lớp Chồi để gửi phụ huynh.',
+       issues:['Không có chủ đề và số liệu hoạt động','Dễ nêu tên riêng hoặc ảnh cận mặt trẻ','Không phù hợp văn phong ấm áp của Mầm non'],
+       parts:{vaiTro:'Bạn là giáo viên chủ nhiệm {{lop}} tại {{truong}}, luôn ân cần và gần gũi với cha mẹ trẻ.',
+        boiCanh:'Tuần này lớp tổ chức hoạt động trải nghiệm chủ đề “{{chuDe}}” với {{siSo}} tham gia hào hứng.',
+        nhiemVu:'Viết bản tin ngắn đăng góc cha mẹ, tóm tắt hoạt động bé đã trải nghiệm và gợi ý 2 việc cha mẹ có thể cùng bé thực hiện ở nhà.',
+        dinhDang:'Tiêu đề thân thiện; 3 đoạn ngắn (tối đa 160 chữ); có mục “Gợi ý cuối tuần cùng bé”.',
+        gioiHan:'Không nêu họ tên trẻ; không dùng ảnh chụp rõ khuôn mặt trẻ nếu chưa có sự đồng ý; văn phong ấm áp, tích cực.'},
+       why:['Câu lệnh chưa tốt thiếu chủ đề nên nội dung chung chung.','Câu lệnh tốt kết nối hoạt động trên lớp với gợi ý tại nhà cho cha mẹ.','Giới hạn bảo vệ hình ảnh và danh tính trẻ theo quy định bảo vệ dữ liệu trẻ em.']},
+      {id:'theo-doi-suc-khoe-di-ung', title:'Tổng hợp theo dõi sức khỏe & dị ứng trẻ', group:'An toàn – Sức khỏe', extra:true,
+       params:[TRUONG_MN,{key:'thang',label:'Tháng',value:'tháng 01/2027'},{key:'soLieu',label:'Số liệu ẩn danh',value:'HS_DEMO_01 (theo dõi cân nặng), HS_DEMO_02 (dị ứng tôm cua)'}],
+       bad:'Tổng hợp danh sách trẻ bị dị ứng và suy dinh dưỡng.',
+       issues:['Nguy cơ lộ thông tin sức khỏe nhạy cảm của trẻ','Không có cấu trúc theo dõi','Không quy định người được xem'],
+       parts:{vaiTro:'Bạn là nhân viên y tế học đường hỗ trợ Ban Giám hiệu {{truong}}.',
+        boiCanh:'Nhà trường rà soát hồ sơ theo dõi sức khỏe {{thang}} bằng mã ẩn danh: {{soLieu}}.',
+        nhiemVu:'Lập bảng tổng hợp biện pháp phối hợp chăm sóc tại lớp và bếp ăn bán trú cho từng mã trẻ.',
+        dinhDang:'Bảng 4 cột: Mã trẻ – Nhóm theo dõi – Biện pháp tại lớp/bếp ăn – Người phụ trách (chức danh).',
+        gioiHan:'Tuyệt đối chỉ dùng mã HS_DEMO_…; không ghi họ tên, ngày sinh hay số điện thoại phụ huynh; ghi chú “Tài liệu lưu hành nội bộ”.'},
+       why:['Thông tin sức khỏe trẻ em là dữ liệu cá nhân nhạy cảm, không được đưa nguyên văn vào AI công cộng.','Câu lệnh tốt chuẩn hóa bảng phối hợp giữa y tế, bếp ăn và giáo viên lớp.','Gắn nhãn lưu hành nội bộ giúp kiểm soát phạm vi chia sẻ.']},
+      {id:'thong-bao-hop-cha-me-mn', title:'Soạn thông báo họp cha mẹ trẻ', group:'Góc cha mẹ',
+       params:[TRUONG_MN,{key:'lop',label:'Lớp',value:'Lớp Lá 2 (5–6 tuổi)'},{key:'thoiGian',label:'Thời gian',value:'08 giờ 00, thứ Bảy, ngày 10/01/2027'},{key:'diaDiem',label:'Địa điểm',value:'phòng học Lớp Lá 2'},{key:'noiDung',label:'Nội dung',value:'chuẩn bị tâm thế cho trẻ 5 tuổi sẵn sàng vào lớp 1'}],
+       bad:'Viết giấy mời họp phụ huynh mầm non.',
+       issues:['Thiếu thời gian, địa điểm','Không rõ trọng tâm lứa tuổi','Văn phong chưa thân thiện'],
+       parts:{vaiTro:'Bạn là giáo viên {{lop}} tại {{truong}}.',
+        boiCanh:'Lớp tổ chức buổi trao đổi với cha mẹ trẻ vào {{thoiGian}} tại {{diaDiem}} về {{noiDung}}.',
+        nhiemVu:'Soạn thông báo mời cha mẹ tham dự, nêu rõ mục đích, thời gian, địa điểm và lưu ý sắp xếp người trông trẻ nếu cần.',
+        dinhDang:'Dưới 180 chữ gồm lời chào ấm áp, 3 gạch đầu dòng nội dung chính và lời cảm ơn.',
+        gioiHan:'Không nêu tên trẻ hay nhận xét riêng từng bé; ngôn từ nhẹ nhàng, khích lệ.'},
+       why:['Câu lệnh chưa tốt thiếu thông tin tổ chức và nội dung trao đổi.','Câu lệnh tốt phù hợp đặc thù tâm lí lứa tuổi Mầm non.','Giới hạn giữ tính riêng tư cho từng trẻ.']},
+      {id:'ke-hoach-tuan-choi-ma-hoc', title:'Lập kế hoạch tuần “Chơi mà học”', group:'Chăm sóc – Nuôi dưỡng',
+       params:[TRUONG_MN,{key:'nhomLop',label:'Khối lớp',value:'Khối Mẫu giáo lớn (5–6 tuổi)'},{key:'chuDe',label:'Chủ đề',value:'Thế giới thực vật quanh bé'},{key:'tuan',label:'Tuần',value:'tuần 3 tháng 01/2027'}],
+       bad:'Lập kế hoạch tuần cho lớp mẫu giáo.',
+       issues:['Không có chủ đề và độ tuổi','Thiếu hoạt động ngoài trời và góc chơi','Không phân công giáo viên'],
+       parts:{vaiTro:'Bạn là tổ trưởng chuyên môn {{nhomLop}} tại {{truong}}.',
+        boiCanh:'Tổ xây dựng kế hoạch tuần {{tuan}} theo chủ đề “{{chuDe}}”, tinh thần “Chơi mà học”.',
+        nhiemVu:'Thiết kế lịch hoạt động 5 ngày gồm: đón trẻ – thể dục sáng – hoạt động học – hoạt động góc – hoạt động ngoài trời.',
+        dinhDang:'Bảng 5 ngày × 4 khung hoạt động; nêu rõ đồ dùng an toàn cần chuẩn bị.',
+        gioiHan:'Ưu tiên học liệu thân thiện, an toàn cho trẻ; không yêu cầu trẻ làm bài tập viết trước lớp 1; tối đa 1 trang.'},
+       why:['Câu lệnh chưa tốt dễ tạo giáo án nặng kiến thức, không phù hợp triết lí Mầm non.','Câu lệnh tốt bám sát chế độ sinh hoạt một ngày của trẻ.','Giới hạn giúp bảo đảm an toàn học liệu và phát triển tự nhiên.']},
+      {id:'quy-trinh-don-tra-tre', title:'Chuẩn hóa quy trình đón – trả trẻ an toàn', group:'An toàn – Sức khỏe',
+       params:[TRUONG_MN,{key:'boPhan',label:'Bộ phận liên quan',value:'bảo vệ cổng trường, giáo viên đứng lớp, Ban Giám hiệu'}],
+       bad:'Viết quy trình đón trả trẻ mầm non.',
+       issues:['Không nêu xử lí khi người lạ đón hộ','Thiếu bước kiểm tra sĩ số','Không rõ trách nhiệm từng vị trí'],
+       parts:{vaiTro:'Bạn là hiệu trưởng {{truong}}, đặt an toàn của trẻ lên hàng đầu.',
+        boiCanh:'Nhà trường chuẩn hóa quy trình đón – trả trẻ hằng ngày với sự tham gia của {{boPhan}}.',
+        nhiemVu:'Soạn quy trình gồm các bước đón trẻ buổi sáng, điểm danh, bàn giao và trả trẻ buổi chiều (kể cả trường hợp đón hộ).',
+        dinhDang:'Bảng 5 cột: Bước – Nội dung – Người thực hiện – Thời điểm – Ghi nhận sổ theo dõi.',
+        gioiHan:'Tối đa 7 bước; bắt buộc có bước xác minh người đón hộ qua tin nhắn/giấy ủy quyền của cha mẹ; không lưu số điện thoại công khai.'},
+       why:['Câu lệnh chưa tốt dễ bỏ sót khâu xác minh người đón hộ.','Câu lệnh tốt phân định rõ trách nhiệm bảo vệ và giáo viên.','Giới hạn bảo vệ thông tin liên lạc của gia đình.']},
+      {id:'tom-tat-cong-van-mn', title:'Tóm tắt công văn an toàn thực phẩm & phòng dịch', group:'Văn bản hành chính',
+       params:[TRUONG_MN,{key:'loaiVanBan',label:'Văn bản',value:'công văn tăng cường an toàn thực phẩm bếp ăn bán trú'},{key:'coQuan',label:'Cơ quan ban hành',value:'Sở Giáo dục và Đào tạo'}],
+       bad:'Tóm tắt công văn này.',
+       issues:['Không rõ việc bếp ăn cần làm','Không có thời hạn thực hiện','Dễ suy diễn quy định'],
+       parts:{vaiTro:'Bạn là nhân viên văn phòng hỗ trợ hiệu trưởng {{truong}}.',
+        boiCanh:'Trường vừa nhận {{loaiVanBan}} từ {{coQuan}}; nội dung văn bản được dán bên dưới.',
+        nhiemVu:'Tóm tắt các yêu cầu bắt buộc đối với bếp ăn bán trú, y tế và giáo viên lớp.',
+        dinhDang:'3 câu tóm tắt mở đầu + bảng 4 cột: Yêu cầu – Bộ phận thực hiện – Thời hạn – Ghi chú.',
+        gioiHan:'Chỉ dựa vào văn bản được dán; không tự thêm số hiệu hay mốc thời gian; ghi “Không nêu trong văn bản” nếu thiếu.'},
+       why:['Câu lệnh tốt giúp triển khai nhanh tới tổ nuôi dưỡng và giáo viên.','Giới hạn tránh bịa đặt số hiệu văn bản.']},
+      {id:'bien-ban-sinh-hoat-to-mn', title:'Soạn biên bản sinh hoạt tổ chuyên môn', group:'Văn bản hành chính',
+       params:[TRUONG_MN,{key:'cuocHop',label:'Cuộc họp',value:'sinh hoạt tổ Mẫu giáo lớn'},{key:'thoiGian',label:'Thời gian',value:'11 giờ 45, ngày 07/01/2027'},{key:'ghiChep',label:'Ghi chép',value:'[dán ghi chép tóm tắt đã ẩn danh]'}],
+       bad:'Viết biên bản họp tổ mầm non.',
+       issues:['AI không có ghi chép thật','Dễ bịa ý kiến giáo viên'],
+       parts:{vaiTro:'Bạn là thư kí cuộc họp tại {{truong}}.',
+        boiCanh:'Cuộc {{cuocHop}} diễn ra lúc {{thoiGian}}. Ghi chép: {{ghiChep}}.',
+        nhiemVu:'Soạn biên bản đúng thể thức gồm thành phần, nội dung trao đổi, kết luận và phân công.',
+        dinhDang:'Thể thức biên bản hành chính; ý kiến dùng mã GV_DEMO_01, GV_DEMO_02…; để trống phần chữ kí.',
+        gioiHan:'Chỉ dùng thông tin trong ghi chép; không tự thêm số liệu hay ý kiến.'},
+       why:['Ẩn danh mã GV_DEMO giúp thử nghiệm an toàn trước khi hoàn thiện bản chính thức.']},
+      {id:'kiem-tra-ve-sinh-bep-an', title:'Lập bảng kiểm tra vệ sinh bếp ăn bán trú', group:'Kiểm tra – báo cáo',
+       params:[TRUONG_MN,{key:'namHoc',label:'Năm học',value:'2026–2027'},{key:'noiDung',label:'Nội dung',value:'lưu mẫu thức ăn, nguồn gốc thực phẩm, vệ sinh dụng cụ chế biến'}],
+       bad:'Làm bảng kiểm tra bếp ăn.',
+       issues:['Không có tiêu chí chấm Đạt/Chưa đạt','Thiếu bước kiểm tra lưu mẫu 24 giờ'],
+       parts:{vaiTro:'Bạn là hiệu trưởng {{truong}} phụ trách công tác kiểm tra nội bộ.',
+        boiCanh:'Năm học {{namHoc}}, nhà trường kiểm tra định kỳ các nội dung: {{noiDung}}.',
+        nhiemVu:'Xây dựng phiếu kiểm tra gồm các tiêu chí quan sát trực tiếp, mức đánh giá và kiến nghị khắc phục.',
+        dinhDang:'Bảng 4 cột: Tiêu chí kiểm tra – Đạt/Chưa đạt – Minh chứng – Biện pháp khắc phục.',
+        gioiHan:'Tối đa 12 tiêu chí; dùng chức danh người kiểm tra; ghi [Cần kiểm tra lại] nếu cần đối chiếu quy định y tế hiện hành.'},
+       why:['Bảng kiểm tra rõ tiêu chí giúp tổ kiểm tra đánh giá khách quan, nhanh gọn.']},
+      {id:'phieu-khao-sat-cha-me-mn', title:'Xây dựng phiếu khảo sát cha mẹ về bán trú', group:'Kiểm tra – báo cáo',
+       params:[TRUONG_MN,{key:'doiTuong',label:'Đối tượng',value:'cha mẹ trẻ toàn trường'},{key:'chuDe',label:'Chủ đề',value:'chất lượng bữa ăn bán trú và hoạt động chăm sóc trẻ'},{key:'soCau',label:'Số câu',value:'8'}],
+       bad:'Tạo khảo sát phụ huynh mầm non.',
+       issues:['Dễ hỏi thông tin cá nhân','Câu hỏi dài, khó trả lời trên điện thoại'],
+       parts:{vaiTro:'Bạn là chuyên viên đánh giá chất lượng giáo dục hỗ trợ {{truong}}.',
+        boiCanh:'Nhà trường khảo sát {{doiTuong}} về {{chuDe}}.',
+        nhiemVu:'Soạn {{soCau}} câu hỏi ngắn gọn theo thang 5 mức hài lòng và 2 câu góp ý mở.',
+        dinhDang:'Lời mở đầu 2 câu cam kết ẩn danh; danh sách câu hỏi ngắn dưới 20 chữ mỗi câu.',
+        gioiHan:'Không hỏi họ tên trẻ, họ tên cha mẹ hay số điện thoại; câu hỏi trung lập.'},
+       why:['Phiếu ngắn, ẩn danh giúp cha mẹ phản hồi trung thực và dễ thao tác trên điện thoại.']}
+    ],
+    handbook: [
+      {id:'dieu-le-mn', so:'', ten:'Điều lệ trường mầm non (văn bản hợp nhất / thông tư hiện hành)', hieuLuc:'', tinhTrang:'Chưa xác định',
+       dieuKhoan:'Nhóm nội dung thường tra cứu: nhiệm vụ và quyền hạn của trường mầm non; tổ chức nhóm trẻ, lớp mẫu giáo; công tác nuôi dưỡng, chăm sóc, giáo dục trẻ.',
+       nguon:'', canKiemTra:true, ghiChu:'Số hiệu và hiệu lực để trống để đối chiếu văn bản gốc trên cổng thông tin chính thức.'},
+      {id:'luat-91', so:'91/2025/QH15', ten:'Luật Bảo vệ dữ liệu cá nhân', hieuLuc:'', tinhTrang:'Chưa xác định',
+       dieuKhoan:'Nhóm nội dung thường tra cứu: bảo vệ dữ liệu cá nhân của trẻ em; dữ liệu sức khỏe nhạy cảm; sự đồng ý của cha mẹ, người giám hộ.',
+       nguon:'', canKiemTra:true, ghiChu:'Đặc biệt lưu ý khi dùng ảnh trẻ em và hồ sơ sức khỏe/dị ứng.'},
+      {id:'tt-09', so:'09/2024/TT-BGDĐT', ten:'Thông tư số 09/2024/TT-BGDĐT về công khai trong hoạt động của các cơ sở giáo dục', hieuLuc:'', tinhTrang:'Chưa xác định',
+       dieuKhoan:'Nội dung công khai về cơ sở vật chất, thực đơn, chế độ chăm sóc trẻ và thu chi theo quy định.',
+       nguon:'', canKiemTra:true, ghiChu:'Cần đối chiếu văn bản gốc trước khi trích dẫn điều khoản.'},
+      {id:'attp-mn', so:'', ten:'Quy định về bảo đảm an toàn thực phẩm và phòng chống tai nạn thương tích trong trường mầm non', hieuLuc:'', tinhTrang:'Chưa xác định',
+       dieuKhoan:'Chưa ghi điều khoản cụ thể; đối chiếu quy định liên ngành Y tế – Giáo dục hiện hành.',
+       nguon:'', canKiemTra:true, ghiChu:'Để trống số hiệu do chưa xác minh bản gốc.'}
+    ]
+  },
+  TH: {
+    school: 'Trường Tiểu học Minh Họa',
+    initials: 'TH',
+    slogan: 'Học vui – Sáng tạo – Thân thiện',
+    location: 'Xã Minh Họa, tỉnh Nghệ An',
+    heroTitle: 'Thư viện câu lệnh AI cho công tác quản trị trường Tiểu học',
+    heroDesc: 'Cấu trúc 5 phần chuẩn mực: hỗ trợ nhận xét học bạ số TT 27/2020, CLB 4C và quy ước phối hợp GV – PH.',
+    footerDesc: 'Sản phẩm P5: Thư viện câu lệnh AI cho công tác quản trị trường Tiểu học (dữ liệu mẫu ẩn danh, dùng cho tập huấn).',
+    heroSvg: '<svg width="52" height="38" viewBox="0 0 52 38" fill="none"><path d="M6 10c6-3 13-3 18 1 5-4 12-4 18-1v20c-6-3-13-3-18 1-5-4-12-4-18-1V10z" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" stroke-linejoin="round"/><path d="M24 11v20" stroke="#0d9488" stroke-width="2"/><path d="M44 6l1.7 3.8 4.1.5-3 2.8.8 4.1-3.6-2-3.6 2 .8-4.1-3-2.8 4.1-.5z" fill="#f59e0b" stroke="#d97706" stroke-width="1.2"/></svg>',
+    prompts: [
+      {id:'nhan-xet-hoc-ba-so', title:'Gợi ý nhận xét học bạ số theo TT 27/2020', group:'Chuyên môn Tiểu học', extra:true,
+       params:[TRUONG_TH,{key:'lop',label:'Lớp',value:'lớp 4A'},{key:'maHS',label:'Mã học sinh',value:'HS_DEMO_01'},{key:'bieuHien',label:'Biểu hiện quan sát (ẩn danh)',value:'đọc lưu loát, tích cực phát biểu nhóm, cần rèn thêm trình bày vở sạch'}],
+       bad:'Viết nhận xét học bạ cho học sinh lớp 4.',
+       issues:['Không bám quy định đánh giá bằng nhận xét của TT 27/2020','Dễ dùng từ ngữ xếp hạng, so sánh','Nguy cơ nhập họ tên thật của học sinh'],
+       parts:{vaiTro:'Bạn là giáo viên chủ nhiệm {{lop}} tại {{truong}}, am hiểu đánh giá học sinh tiểu học theo Thông tư 27/2020/TT-BGDĐT.',
+        boiCanh:'Giáo viên cần soạn nhận xét học bạ số cho học sinh mã {{maHS}} với các biểu hiện quan sát được: {{bieuHien}}.',
+        nhiemVu:'Viết 2 phương án nhận xét mang tính khích lệ, chỉ rõ điểm mạnh và gợi ý 1 hướng rèn luyện nhẹ nhàng.',
+        dinhDang:'Mỗi phương án 25–40 chữ, văn phong sư phạm tích cực, không dùng từ ngữ chê bai.',
+        gioiHan:'Không nêu họ tên thật; không xếp hạng thứ tự học sinh; không tự bịa điểm số ngoài thông tin đã cung cấp.'},
+       why:['Câu lệnh chưa tốt dễ sinh nhận xét sáo rỗng hoặc trái tinh thần động viên của TT 27/2020.','Câu lệnh tốt gắn với biểu hiện quan sát thực tế và dùng mã ẩn danh HS_DEMO_01.','Giáo viên vẫn là người rà soát và quyết định nội dung ghi vào học bạ số.']},
+      {id:'ke-hoach-clb-4c', title:'Lập kế hoạch CLB 4C (Giao tiếp – Hợp tác – Sáng tạo – Phản biện)', group:'Hoạt động giáo dục', extra:true,
+       params:[TRUONG_TH,{key:'khoi',label:'Khối lớp',value:'Khối 4 và Khối 5'},{key:'chuDe',label:'Chủ đề tháng',value:'Tái chế xanh & kể chuyện sáng tạo'},{key:'thoiGian',label:'Thời gian',value:'chiều thứ Sáu hằng tuần trong tháng 01/2027'}],
+       bad:'Lập kế hoạch câu lạc bộ 4C cho học sinh tiểu học.',
+       issues:['Không rõ khối lớp và chủ đề','Chưa gắn 4 năng lực 4C vào hoạt động cụ thể','Thiếu sản phẩm đầu ra'],
+       parts:{vaiTro:'Bạn là tổng phụ trách Đội phối hợp tổ trưởng chuyên môn {{khoi}} tại {{truong}}.',
+        boiCanh:'Nhà trường triển khai CLB 4C cho {{khoi}} vào {{thoiGian}} với chủ đề “{{chuDe}}”.',
+        nhiemVu:'Xây dựng kế hoạch 4 buổi sinh hoạt, mỗi buổi thể hiện rõ 4 năng lực: Giao tiếp – Hợp tác – Sáng tạo – Tư duy phản biện.',
+        dinhDang:'Bảng 5 cột: Buổi – Hoạt động chính – Năng lực 4C rèn luyện – Đồ dùng an toàn – Sản phẩm của học sinh.',
+        gioiHan:'Hoạt động nhẹ nhàng, vui tươi, không gây áp lực thành tích; phân công theo mã GV_DEMO hoặc chức danh.'},
+       why:['Câu lệnh tốt biến 4 chữ C thành hoạt động cụ thể, đo được qua sản phẩm của học sinh.','Giới hạn giúp giữ đúng tinh thần “Học vui – Sáng tạo – Thân thiện”.']},
+      {id:'quy-uoc-phoi-hop-gv-ph', title:'Soạn quy ước phối hợp Giáo viên – Phụ huynh', group:'Truyền thông', extra:true,
+       params:[TRUONG_TH,{key:'lop',label:'Lớp',value:'lớp 3B'},{key:'khungGio',label:'Khung giờ liên lạc',value:'17h00–20h30 các ngày làm việc (trừ trường hợp khẩn cấp)'},{key:'kenh',label:'Kênh chính thức',value:'sổ liên lạc điện tử và nhóm thông báo một chiều của lớp'}],
+       bad:'Viết nội quy nhóm Zalo phụ huynh lớp 3.',
+       issues:['Giọng điệu dễ cứng nhắc, thiếu hợp tác','Thiếu quy định bảo mật ảnh và thông tin học sinh'],
+       parts:{vaiTro:'Bạn là giáo viên chủ nhiệm {{lop}} tại {{truong}}, coi trọng sự đồng hành tôn trọng giữa gia đình và nhà trường.',
+        boiCanh:'Đầu học kỳ, giáo viên thống nhất quy ước phối hợp với cha mẹ học sinh qua {{kenh}}, khung giờ trao đổi {{khungGio}}.',
+        nhiemVu:'Soạn bản quy ước 6 điểm ngắn gọn về cách trao đổi thông tin, tôn trọng riêng tư và phối hợp hỗ trợ học sinh.',
+        dinhDang:'Tiêu đề thân thiện; 6 gạch đầu dòng rõ ràng, dưới 180 chữ.',
+        gioiHan:'Văn phong lịch sự, hợp tác; nhấn mạnh không chia sẻ ảnh hoặc nhận xét riêng của trẻ khác lên nhóm chung.'},
+       why:['Quy ước rõ khung giờ và nguyên tắc riêng tư giúp giảm hiểu lầm và bảo vệ học sinh tiểu học.']},
+      {id:'thong-bao-hop-phu-huynh-th', title:'Soạn thông báo họp phụ huynh', group:'Truyền thông',
+       params:[TRUONG_TH,{key:'lop',label:'Lớp',value:'lớp 5A'},{key:'thoiGian',label:'Thời gian',value:'08 giờ 30, Chủ nhật, ngày 10/01/2027'},{key:'diaDiem',label:'Địa điểm',value:'phòng học lớp 5A'},{key:'noiDung',label:'Nội dung',value:'sơ kết học kì I theo TT 27/2020 và phối hợp chuẩn bị chuyển cấp'}],
+       bad:'Viết thông báo họp phụ huynh tiểu học.',
+       issues:['Thiếu thời gian, địa điểm','Không nêu nội dung trọng tâm'],
+       parts:{vaiTro:'Bạn là giáo viên chủ nhiệm {{lop}} tại {{truong}}.',
+        boiCanh:'Nhà trường tổ chức họp phụ huynh {{lop}} vào {{thoiGian}} tại {{diaDiem}} để trao đổi về {{noiDung}}.',
+        nhiemVu:'Soạn giấy mời họp phụ huynh nêu rõ mục đích, thời gian, địa điểm và đề nghị xác nhận tham dự.',
+        dinhDang:'Dưới 180 chữ gồm tiêu đề, lời chào, 4 ý chính và lời cảm ơn.',
+        gioiHan:'Không nêu tên hay kết quả đánh giá riêng của bất kì học sinh nào.'},
+       why:['Thông báo gọn, rõ mục tiêu giúp phụ huynh sắp xếp thời gian tham dự đầy đủ.']},
+      {id:'ke-hoach-thang-th', title:'Lập kế hoạch tháng trường Tiểu học', group:'Kế hoạch',
+       params:[TRUONG_TH,{key:'thang',label:'Tháng',value:'tháng 01/2027'},{key:'quyMo',label:'Quy mô',value:'15 lớp thuộc 5 khối'},{key:'trongTam',label:'Trọng tâm',value:'hoàn thành đánh giá học kì I và ngày hội đọc sách'}],
+       bad:'Lập kế hoạch tháng cho trường tiểu học.',
+       issues:['Không rõ quy mô, trọng tâm','Không chia theo tuần'],
+       parts:{vaiTro:'Bạn là phó hiệu trưởng {{truong}}.',
+        boiCanh:'Trường có {{quyMo}}; trọng tâm {{thang}} là {{trongTam}}.',
+        nhiemVu:'Xây dựng kế hoạch công tác {{thang}} theo từng tuần, phân công theo chức danh.',
+        dinhDang:'Bảng 4 cột: Tuần – Công việc – Người phụ trách (chức danh) – Kết quả cần đạt.',
+        gioiHan:'Không nêu họ tên cá nhân; tối đa 15 dòng; đánh dấu [Cần kiểm tra lại] ở mốc chưa chắc chắn.'},
+       why:['Chia theo tuần và chức danh giúp tổ khối dễ theo dõi và thực hiện.']},
+      {id:'tom-tat-cong-van-th', title:'Tóm tắt công văn chuyên môn Tiểu học', group:'Văn bản hành chính',
+       params:[TRUONG_TH,{key:'loaiVanBan',label:'Loại văn bản',value:'công văn hướng dẫn triển khai học bạ số'},{key:'coQuan',label:'Cơ quan ban hành',value:'Sở Giáo dục và Đào tạo'}],
+       bad:'Tóm tắt công văn này.',
+       issues:['Không có bảng phân công','Dễ tự thêm mốc thời gian'],
+       parts:{vaiTro:'Bạn là chuyên viên văn phòng {{truong}}.',
+        boiCanh:'Nhà trường nhận {{loaiVanBan}} của {{coQuan}}; văn bản được dán ở cuối.',
+        nhiemVu:'Tóm tắt yêu cầu chính, bộ phận thực hiện và thời hạn.',
+        dinhDang:'3 câu tóm tắt + bảng 4 cột: Yêu cầu – Bộ phận – Thời hạn – Ghi chú.',
+        gioiHan:'Chỉ dựa vào văn bản đã dán; ghi “Không nêu trong văn bản” khi thiếu thông tin.'},
+       why:['Hạn chế AI suy diễn số hiệu hoặc thời hạn không có trong văn bản gốc.']},
+      {id:'bien-ban-hop-th', title:'Soạn biên bản họp tổ khối chuyên môn', group:'Văn bản hành chính',
+       params:[TRUONG_TH,{key:'cuocHop',label:'Cuộc họp',value:'họp tổ Khối 1–2–3'},{key:'thoiGian',label:'Thời gian',value:'16 giờ 00, ngày 06/01/2027'},{key:'ghiChep',label:'Ghi chép',value:'[dán ghi chép tóm tắt đã ẩn danh]'}],
+       bad:'Viết biên bản họp tổ khối.',
+       issues:['Không có dữ liệu cuộc họp','Dễ bịa ý kiến'],
+       parts:{vaiTro:'Bạn là thư kí cuộc họp tại {{truong}}.',
+        boiCanh:'Cuộc {{cuocHop}} lúc {{thoiGian}}. Ghi chép: {{ghiChep}}.',
+        nhiemVu:'Soạn biên bản đúng thể thức hành chính.',
+        dinhDang:'Ý kiến ghi theo mã GV_DEMO_01, GV_DEMO_02…; để trống phần chữ kí.',
+        gioiHan:'Chỉ ghi nội dung có trong ghi chép.'},
+       why:['Bảo đảm tính trung thực và ẩn danh khi dùng AI hỗ trợ soạn thảo.']},
+      {id:'tin-hoat-dong-th', title:'Viết tin Ngày hội đọc sách & CLB 4C', group:'Truyền thông',
+       params:[TRUONG_TH,{key:'hoatDong',label:'Hoạt động',value:'Ngày hội đọc sách & giao lưu CLB 4C'},{key:'thoiGian',label:'Thời gian',value:'sáng ngày 15/12/2026'},{key:'ketQua',label:'Kết quả',value:'520 học sinh tham gia, 15 góc trưng bày sách theo lớp'}],
+       bad:'Viết bài về ngày hội đọc sách thật hay.',
+       issues:['Không có số liệu','Dễ phóng đại thành tích'],
+       parts:{vaiTro:'Bạn là cán bộ truyền thông của {{truong}}.',
+        boiCanh:'Trường tổ chức {{hoatDong}} vào {{thoiGian}}; kết quả: {{ketQua}}.',
+        nhiemVu:'Viết tin ngắn đăng cổng thông tin trường.',
+        dinhDang:'Tiêu đề dưới 15 chữ; thân bài 150 chữ; gợi ý 2 chú thích ảnh không chụp cận mặt học sinh.',
+        gioiHan:'Không nêu tên học sinh; chỉ dùng số liệu đã cung cấp.'},
+       why:['Giữ văn phong trung thực và tôn trọng quyền riêng tư hình ảnh học sinh tiểu học.']},
+      {id:'quy-trinh-ban-tru-th', title:'Chuẩn hóa quy trình bán trú Tiểu học', group:'Văn bản hành chính',
+       params:[TRUONG_TH,{key:'boPhan',label:'Bộ phận liên quan',value:'giáo viên chủ nhiệm, nhân viên bán trú, y tế, Ban Giám hiệu'}],
+       bad:'Làm quy trình bán trú cho trường tiểu học.',
+       issues:['Thiếu phân công giữ trật tự và điểm danh sau giờ nghỉ trưa'],
+       parts:{vaiTro:'Bạn là phó hiệu trưởng {{truong}}.',
+        boiCanh:'Nhà trường chuẩn hóa quy trình tổ chức ăn – ngủ trưa cho học sinh với sự phối hợp của {{boPhan}}.',
+        nhiemVu:'Soạn quy trình các bước từ khi kết thúc tiết sáng đến lúc vào tiết chiều.',
+        dinhDang:'Bảng 5 cột: Bước – Nội dung – Người thực hiện – Thời gian – Hồ sơ theo dõi.',
+        gioiHan:'Tối đa 7 bước; có bước điểm danh lại đầu giờ chiều; bảo mật thông tin sức khỏe học sinh.'},
+       why:['Điểm danh đầu giờ chiều và phân công rõ giúp bảo đảm an toàn học sinh bán trú.']},
+      {id:'phieu-khao-sat-th', title:'Xây dựng phiếu khảo sát ngoại khóa & bán trú', group:'Kiểm tra – báo cáo',
+       params:[TRUONG_TH,{key:'doiTuong',label:'Đối tượng',value:'cha mẹ học sinh khối 1–5'},{key:'chuDe',label:'Chủ đề',value:'mức độ hài lòng về CLB 4C và bán trú'}],
+       bad:'Tạo phiếu khảo sát phụ huynh.',
+       issues:['Có thể hỏi thông tin cá nhân'],
+       parts:{vaiTro:'Bạn là chuyên viên đánh giá giáo dục hỗ trợ {{truong}}.',
+        boiCanh:'Trường khảo sát {{doiTuong}} về {{chuDe}}.',
+        nhiemVu:'Xây dựng 8 câu hỏi thang 5 mức và 2 câu mở.',
+        dinhDang:'Cam kết ẩn danh ở đầu phiếu; câu hỏi ngắn gọn dưới 22 chữ.',
+        gioiHan:'Không hỏi họ tên, lớp cụ thể hay số điện thoại.'},
+       why:['Giúp thu thập phản hồi khách quan mà không làm lộ danh tính phụ huynh.']}
+    ],
+    handbook: [
+      {id:'tt-27', so:'27/2020/TT-BGDĐT', ten:'Thông tư số 27/2020/TT-BGDĐT ban hành Quy định đánh giá học sinh tiểu học', hieuLuc:'', tinhTrang:'Chưa xác định',
+       dieuKhoan:'Nhóm nội dung thường tra cứu: đánh giá thường xuyên bằng nhận xét; đánh giá định kỳ; khen thưởng học sinh; sử dụng học bạ. Số điều cụ thể: tra cứu trong văn bản gốc.',
+       nguon:'', canKiemTra:true, ghiChu:'Ngày hiệu lực và liên kết nguồn để trống để đối chiếu văn bản gốc.'},
+      {id:'dieu-le-th', so:'', ten:'Điều lệ trường tiểu học (thông tư hiện hành)', hieuLuc:'', tinhTrang:'Chưa xác định',
+       dieuKhoan:'Nhiệm vụ và quyền hạn của trường tiểu học; tổ chức lớp học; nhiệm vụ của giáo viên và học sinh.',
+       nguon:'', canKiemTra:true, ghiChu:'Số hiệu văn bản để trống để kiểm tra bản hợp nhất mới nhất.'},
+      {id:'luat-91', so:'91/2025/QH15', ten:'Luật Bảo vệ dữ liệu cá nhân', hieuLuc:'', tinhTrang:'Chưa xác định',
+       dieuKhoan:'Nguyên tắc bảo vệ dữ liệu cá nhân và bảo vệ dữ liệu cá nhân của trẻ em trong trường học.',
+       nguon:'', canKiemTra:true, ghiChu:'Đối chiếu văn bản gốc trước khi trích dẫn.'},
+      {id:'tt-09', so:'09/2024/TT-BGDĐT', ten:'Thông tư số 09/2024/TT-BGDĐT về công khai trong hoạt động của các cơ sở giáo dục', hieuLuc:'', tinhTrang:'Chưa xác định',
+       dieuKhoan:'Nội dung công khai đối với cơ sở giáo dục phổ thông.',
+       nguon:'', canKiemTra:true, ghiChu:'Đối chiếu văn bản gốc trên cổng thông tin chính thức.'}
+    ]
+  },
+  THCS: {
+    school: 'Trường THCS Minh Họa',
+    initials: 'MH',
+    slogan: 'Kỷ cương – Tình thương – Trách nhiệm',
+    location: 'Xã Minh Họa, tỉnh Nghệ An',
+    heroTitle: 'Thư viện câu lệnh AI cho công tác quản trị trường học',
+    heroDesc: 'Cấu trúc 5 phần: Vai trò – Bối cảnh – Nhiệm vụ – Định dạng kết quả – Giới hạn; so sánh ví dụ chưa tốt và tốt.',
+    footerDesc: 'Sản phẩm P5: Thư viện câu lệnh AI cho công tác quản trị trường học (dữ liệu mẫu ẩn danh, dùng cho tập huấn).',
+    heroSvg: '',
+    prompts: THCS_PROMPTS,
+    handbook: THCS_HANDBOOK
+  },
+  THPT: {
+    school: 'Trường THPT Minh Họa',
+    initials: 'PT',
+    slogan: 'Tri thức – Bản lĩnh – Hội nhập',
+    location: 'Phường Minh Họa, tỉnh Nghệ An',
+    heroTitle: 'Thư viện câu lệnh AI cho công tác quản trị trường THPT',
+    heroDesc: 'Cấu trúc 5 phần: hỗ trợ tuyển sinh lớp 10, phân tích phổ điểm thi thử tốt nghiệp, hướng nghiệp và eOffice chữ ký số.',
+    footerDesc: 'Sản phẩm P5: Thư viện câu lệnh AI cho công tác quản trị trường THPT (dữ liệu mẫu ẩn danh, dùng cho tập huấn).',
+    heroSvg: '<svg width="56" height="38" viewBox="0 0 56 38" fill="none"><path class="thpt-wave" d="M4 28C14 14 24 32 34 16c6-9 12-6 18-10" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/><circle class="thpt-node" cx="12" cy="21" r="3.5" fill="#312e81"/><circle class="thpt-node" style="animation-delay:.8s" cx="28" cy="22" r="3.5" fill="#0284c7"/><circle class="thpt-node" style="animation-delay:1.6s" cx="44" cy="11" r="4" fill="#312e81" stroke="#bae6fd" stroke-width="2"/></svg>',
+    prompts: [
+      {id:'tuyen-sinh-lop-10', title:'Soạn thông báo & tư vấn tuyển sinh lớp 10', group:'Tuyển sinh – Hướng nghiệp', extra:true,
+       params:[TRUONG_THPT,{key:'namHoc',label:'Năm học',value:'2027–2028'},{key:'chiTieu',label:'Chỉ tiêu & tổ hợp (mẫu)',value:'10 lớp 10 (420 học sinh), 4 tổ hợp môn lựa chọn theo CT GDPT 2018'},{key:'mocThoiGian',label:'Thời gian nhận hồ sơ',value:'từ 05/07 đến 12/07/2027 [Cần kiểm tra lại theo lịch Sở GDĐT]'}],
+       bad:'Viết thông báo tuyển sinh lớp 10 cho trường THPT.',
+       issues:['Thiếu thông tin tổ hợp môn lựa chọn CT 2018','Dễ tự đặt chỉ tiêu hoặc ngày nộp hồ sơ','Không có lưu ý đối chiếu lịch chính thức của Sở GDĐT'],
+       parts:{vaiTro:'Bạn là phó hiệu trưởng phụ trách tuyển sinh của {{truong}}.',
+        boiCanh:'Nhà trường chuẩn bị công tác tuyển sinh lớp 10 năm học {{namHoc}} với quy mô: {{chiTieu}}; dự kiến nhận hồ sơ {{mocThoiGian}}.',
+        nhiemVu:'Soạn thông báo hướng dẫn phụ huynh và học sinh lớp 9 tìm hiểu tổ hợp môn lựa chọn, hồ sơ cần chuẩn bị và kênh tư vấn.',
+        dinhDang:'Văn bản rõ ràng dưới 250 chữ gồm: tiêu đề, 3 mục chính (Quy mô & tổ hợp – Hồ sơ – Kênh tư vấn) và lưu ý đối chiếu thông báo chính thức.',
+        gioiHan:'Chỉ dùng số liệu được cung cấp; không cam kết trúng tuyển; đánh dấu [Cần kiểm tra lại] ở các mốc thời gian chờ quyết định của Sở GDĐT.'},
+       why:['Câu lệnh chưa tốt dễ khiến AI bịa chỉ tiêu và lịch thi tuyển sinh.','Câu lệnh tốt làm rõ tổ hợp môn lựa chọn theo CT GDPT 2018 để học sinh định hướng sớm.','Đánh dấu [Cần kiểm tra lại] giúp tránh công bố sai lịch chính thức.']},
+      {id:'pho-diem-thi-thu', title:'Phân tích phổ điểm thi thử tốt nghiệp THPT', group:'Chuyên môn THPT', extra:true,
+       params:[TRUONG_THPT,{key:'dotThi',label:'Đợt thi thử',value:'Đợt 1 – tháng 01/2027'},{key:'mon',label:'Môn / Tổ hợp',value:'Toán, Ngữ văn, Tiếng Anh và tổ hợp tự chọn'},{key:'soLieu',label:'Bảng số liệu ẩn danh',value:'[dán bảng thống kê số lượng bài theo các dải điểm, không chứa tên học sinh]'}],
+       bad:'Phân tích kết quả thi thử tốt nghiệp của khối 12.',
+       issues:['Không có bảng số liệu đầu vào','AI sẽ tự bịa tỷ lệ đỗ và điểm trung bình','Nguy cơ dán danh sách kèm tên học sinh'],
+       parts:{vaiTro:'Bạn là tổ trưởng chuyên môn hỗ trợ Ban Giám hiệu {{truong}} phân tích dữ liệu khảo sát chất lượng.',
+        boiCanh:'Trường vừa hoàn thành thi thử tốt nghiệp {{dotThi}} các môn {{mon}}. Số liệu tổng hợp ẩn danh: {{soLieu}}.',
+        nhiemVu:'Phân tích đặc điểm phổ điểm, chỉ ra dải điểm cần tập trung phụ đạo và đề xuất 3 giải pháp ôn tập phân hóa.',
+        dinhDang:'Tóm tắt 4 ý chính + bảng đề xuất nhóm ôn tập (Nhóm mức điểm – Mục tiêu – Giải pháp – Phụ trách theo chức danh).',
+        gioiHan:'Chỉ phân tích dựa trên số liệu được dán; ghi “Chưa có số liệu” nếu thiếu; tuyệt đối không nhập họ tên hay SBD thật của học sinh.'},
+       why:['Phân tích phổ điểm giúp nhà trường phân hóa ôn tập hiệu quả thay vì dạy dàn trải.','Giới hạn ẩn danh bảo vệ dữ liệu điểm số cá nhân của học sinh lớp 12.']},
+      {id:'tu-van-huong-nghiep', title:'Lập kế hoạch tư vấn hướng nghiệp khối 12', group:'Tuyển sinh – Hướng nghiệp', extra:true,
+       params:[TRUONG_THPT,{key:'thoiGian',label:'Thời gian',value:'học kì II năm học 2026–2027'},{key:'noiDung',label:'Trọng tâm',value:'chọn ngành nghề phù hợp năng lực, định hướng xét tuyển đại học và giáo dục nghề nghiệp'}],
+       bad:'Lập kế hoạch hướng nghiệp cho học sinh cấp 3.',
+       issues:['Không phân biệt khối lớp','Thường thiên lệch về đại học, bỏ qua giáo dục nghề nghiệp'],
+       parts:{vaiTro:'Bạn là cán bộ phụ trách công tác hướng nghiệp tại {{truong}}.',
+        boiCanh:'Trong {{thoiGian}}, nhà trường tổ chức chuỗi hoạt động tư vấn cho khối 12 với trọng tâm: {{noiDung}}.',
+        nhiemVu:'Xây dựng kế hoạch gồm mục tiêu, các chuyên đề theo tháng, hình thức phối hợp phụ huynh và chỉ số đánh giá.',
+        dinhDang:'Bảng 4 cột: Thời gian – Chuyên đề – Hình thức tổ chức – Đơn vị phối hợp (chức danh).',
+        gioiHan:'Tư vấn khách quan cả đại học và nghề nghiệp; không quảng bá cơ sở đào tạo cụ thể; không thu thập thông tin cá nhân học sinh.'},
+       why:['Kế hoạch cân đối giúp học sinh có lựa chọn thực tế, phù hợp năng lực và điều kiện gia đình.']},
+      {id:'eoffice-chu-ky-so', title:'Chuẩn hóa quy trình eOffice & chữ ký số', group:'Văn bản hành chính', extra:true,
+       params:[TRUONG_THPT,{key:'quyTrinh',label:'Luồng xử lý',value:'trình ký điện tử kế hoạch, học bạ số và văn bản đi trên hệ thống eOffice'},{key:'boPhan',label:'Thành phần tham gia',value:'văn thư, tổ trưởng chuyên môn, Phó Hiệu trưởng, Hiệu trưởng'}],
+       bad:'Viết quy trình dùng chữ ký số ở trường.',
+       issues:['Không rõ vai trò văn thư và lãnh đạo','Thiếu bước kiểm tra thể thức trước khi ký số'],
+       parts:{vaiTro:'Bạn là chuyên viên cải cách hành chính và chuyển đổi số tại {{truong}}.',
+        boiCanh:'Nhà trường chuẩn hóa {{quyTrinh}} với sự tham gia của {{boPhan}}.',
+        nhiemVu:'Thiết kế quy trình từ bước tạo dự thảo, kiểm tra thể thức, trình ký số đến phát hành và lưu trữ điện tử.',
+        dinhDang:'Bảng 5 cột: Bước – Nội dung – Người thực hiện (chức danh) – Thời hạn xử lý – Trạng thái trên eOffice.',
+        gioiHan:'Tối đa 7 bước; nhấn mạnh nguyên tắc bảo mật thiết bị ký số cá nhân, không dùng chung tài khoản.'},
+       why:['Chuẩn hóa luồng eOffice giúp giảm thời gian luân chuyển văn bản giấy và tránh sai sót thể thức.']},
+      {id:'ke-hoach-thang-thpt', title:'Lập kế hoạch tháng trường THPT', group:'Kế hoạch',
+       params:[TRUONG_THPT,{key:'thang',label:'Tháng',value:'tháng 01/2027'},{key:'quyMo',label:'Quy mô',value:'24 lớp thuộc 3 khối 10–11–12'},{key:'trongTam',label:'Trọng tâm',value:'sơ kết học kì I, thi thử tốt nghiệp đợt 1 và tư vấn hướng nghiệp'}],
+       bad:'Lập kế hoạch tháng cho trường THPT.',
+       issues:['Chung chung, không gắn kì thi và phân luồng'],
+       parts:{vaiTro:'Bạn là phó hiệu trưởng {{truong}}.',
+        boiCanh:'Trường có {{quyMo}}; trọng tâm {{thang}} là {{trongTam}}.',
+        nhiemVu:'Xây dựng kế hoạch công tác {{thang}} theo từng tuần.',
+        dinhDang:'Bảng 4 cột: Tuần – Nội dung công việc – Người phụ trách (chức danh) – Kết quả cần đạt.',
+        gioiHan:'Không nêu họ tên cá nhân; tối đa 15 dòng; đánh dấu [Cần kiểm tra lại] ở mốc chưa xác nhận.'},
+       why:['Gắn rõ các mốc thi thử và sơ kết giúp các tổ bộ môn chủ động tiến độ.']},
+      {id:'thong-bao-phu-huynh-thpt', title:'Soạn thông báo họp phụ huynh khối 12', group:'Truyền thông',
+       params:[TRUONG_THPT,{key:'lop',label:'Lớp',value:'lớp 12A1'},{key:'thoiGian',label:'Thời gian',value:'14 giờ 00, Chủ nhật, ngày 10/01/2027'},{key:'diaDiem',label:'Địa điểm',value:'phòng học lớp 12A1'},{key:'noiDung',label:'Nội dung',value:'kết quả học kì I, kế hoạch ôn thi tốt nghiệp và định hướng xét tuyển'}],
+       bad:'Viết thông báo họp phụ huynh lớp 12.',
+       issues:['Thiếu thời gian, địa điểm','Không nêu nội dung ôn thi và xét tuyển'],
+       parts:{vaiTro:'Bạn là giáo viên chủ nhiệm {{lop}} tại {{truong}}.',
+        boiCanh:'Lớp tổ chức họp cha mẹ học sinh vào {{thoiGian}} tại {{diaDiem}} để trao đổi về {{noiDung}}.',
+        nhiemVu:'Soạn thư mời họp trang trọng, súc tích, đề nghị xác nhận tham dự.',
+        dinhDang:'Dưới 190 chữ gồm tiêu đề, lời chào, 4 gạch đầu dòng và lời cảm ơn.',
+        gioiHan:'Không nêu điểm số hay tên riêng học sinh.'},
+       why:['Thư mời rõ trọng tâm giúp phụ huynh chuẩn bị câu hỏi phối hợp cùng giáo viên chủ nhiệm.']},
+      {id:'tom-tat-cong-van-thpt', title:'Tóm tắt công văn quy chế thi & tuyển sinh', group:'Văn bản hành chính',
+       params:[TRUONG_THPT,{key:'loaiVanBan',label:'Loại văn bản',value:'công văn hướng dẫn tổ chức kỳ thi tốt nghiệp THPT'},{key:'coQuan',label:'Cơ quan ban hành',value:'Bộ / Sở Giáo dục và Đào tạo'}],
+       bad:'Tóm tắt văn bản thi tốt nghiệp.',
+       issues:['Dễ suy diễn quy chế mới/cũ','Không phân công bộ phận thực hiện'],
+       parts:{vaiTro:'Bạn là chuyên viên văn phòng {{truong}}.',
+        boiCanh:'Nhà trường nhận {{loaiVanBan}} của {{coQuan}}; toàn văn được dán bên dưới.',
+        nhiemVu:'Tóm tắt điểm cần lưu ý, bộ phận thực hiện và thời hạn.',
+        dinhDang:'3 câu mở đầu + bảng 4 cột: Nội dung yêu cầu – Bộ phận – Thời hạn – Ghi chú.',
+        gioiHan:'Chỉ dựa vào văn bản được cung cấp; ghi “Không nêu trong văn bản” khi thiếu; không tự thêm số hiệu.'},
+       why:['Hạn chế tối đa rủi ro nhầm lẫn quy chế thi cử.']},
+      {id:'ma-tran-de-thpt', title:'Xây dựng ma trận & bản đặc tả đề kiểm tra THPT', group:'Chuyên môn THPT',
+       params:[TRUONG_THPT,{key:'monHoc',label:'Môn học',value:'Vật lí'},{key:'khoi',label:'Khối lớp',value:'lớp 11'},{key:'thoiLuong',label:'Thời gian',value:'50 phút'},{key:'tiLe',label:'Tỉ lệ mức độ',value:'Nhận biết 40% – Thông hiểu 30% – Vận dụng 20% – Vận dụng cao 10%'}],
+       bad:'Làm ma trận đề Lí 11.',
+       issues:['Thiếu thời lượng, tỉ lệ mức độ và bản đặc tả'],
+       parts:{vaiTro:'Bạn là tổ trưởng chuyên môn môn {{monHoc}} tại {{truong}}.',
+        boiCanh:'Tổ xây dựng đề kiểm tra định kỳ môn {{monHoc}} {{khoi}}, thời lượng {{thoiLuong}}, tỉ lệ {{tiLe}}.',
+        nhiemVu:'Lập bảng ma trận và bản đặc tả yêu cầu cần đạt theo chủ đề.',
+        dinhDang:'Bảng ma trận + bảng đặc tả theo dạng câu hỏi (trắc nghiệm nhiều lựa chọn, đúng/sai, trả lời ngắn nếu có).',
+        gioiHan:'Tổng điểm 10; đúng tỉ lệ; ghi [Cần kiểm tra lại] nếu cần đối chiếu cấu trúc đề minh họa hiện hành.'},
+       why:['Bám sát cấu trúc đề đánh giá năng lực giúp tổ chuyên môn thẩm định nhanh.']},
+      {id:'bien-ban-hop-thpt', title:'Soạn biên bản họp tổ chuyên môn THPT', group:'Văn bản hành chính',
+       params:[TRUONG_THPT,{key:'cuocHop',label:'Cuộc họp',value:'họp tổ Toán – Tin'},{key:'thoiGian',label:'Thời gian',value:'14 giờ 30, ngày 06/01/2027'},{key:'ghiChep',label:'Ghi chép',value:'[dán ghi chép tóm tắt đã ẩn danh]'}],
+       bad:'Viết biên bản họp tổ.',
+       issues:['Không có dữ liệu cuộc họp'],
+       parts:{vaiTro:'Bạn là thư kí cuộc họp tại {{truong}}.',
+        boiCanh:'Cuộc {{cuocHop}} lúc {{thoiGian}}. Ghi chép: {{ghiChep}}.',
+        nhiemVu:'Soạn biên bản đúng thể thức hành chính.',
+        dinhDang:'Ý kiến ghi theo mã GV_DEMO_01, GV_DEMO_02…; để trống phần chữ kí.',
+        gioiHan:'Chỉ ghi nội dung có trong ghi chép.'},
+       why:['Bảo đảm tính xác thực và bảo mật nhân sự khi thử nghiệm AI.']},
+      {id:'tong-hop-bao-cao-thpt', title:'Tổng hợp báo cáo chất lượng học kỳ', group:'Kiểm tra – báo cáo',
+       params:[TRUONG_THPT,{key:'kyBaoCao',label:'Kì báo cáo',value:'sơ kết học kì I năm học 2026–2027'},{key:'soLieu',label:'Số liệu',value:'[dán bảng số liệu tổng hợp đã ẩn danh]'}],
+       bad:'Viết báo cáo sơ kết trường THPT.',
+       issues:['Không có số liệu đầu vào'],
+       parts:{vaiTro:'Bạn là thư kí hội đồng trường {{truong}}.',
+        boiCanh:'Trường tổng hợp báo cáo {{kyBaoCao}}. Số liệu: {{soLieu}}.',
+        nhiemVu:'Tổng hợp kết quả, hạn chế, nguyên nhân và giải pháp học kì II.',
+        dinhDang:'Báo cáo khoảng 2 trang kèm bảng so sánh.',
+        gioiHan:'Chỉ dùng số liệu được cung cấp; ghi “Chưa có số liệu” khi thiếu; không nêu tên cá nhân.'},
+       why:['Giữ tính khách quan và độ tin cậy cho báo cáo gửi cấp trên.']}
+    ],
+    handbook: [
+      {id:'dieu-le-thpt', so:'', ten:'Điều lệ trường trung học cơ sở, trường trung học phổ thông và trường phổ thông có nhiều cấp học', hieuLuc:'', tinhTrang:'Chưa xác định',
+       dieuKhoan:'Nhiệm vụ và quyền hạn của nhà trường; tổ chức quản lí; nhiệm vụ của giáo viên và học sinh THPT.',
+       nguon:'', canKiemTra:true, ghiChu:'Để trống số hiệu để đối chiếu văn bản hiện hành trên cổng thông tin chính thức.'},
+      {id:'quy-che-thi-thpt', so:'', ten:'Quy chế thi tốt nghiệp trung học phổ thông (văn bản hiện hành)', hieuLuc:'', tinhTrang:'Chưa xác định',
+       dieuKhoan:'Các quy định về đối tượng, điều kiện dự thi, môn thi, bảo mật đề thi và chấm thi.',
+       nguon:'', canKiemTra:true, ghiChu:'Cần kiểm tra văn bản hợp nhất/thông tư sửa đổi mới nhất trước kỳ thi.'},
+      {id:'luat-91', so:'91/2025/QH15', ten:'Luật Bảo vệ dữ liệu cá nhân', hieuLuc:'', tinhTrang:'Chưa xác định',
+       dieuKhoan:'Nguyên tắc bảo vệ dữ liệu cá nhân, điểm số và hồ sơ học sinh khi sử dụng công cụ số.',
+       nguon:'', canKiemTra:true, ghiChu:'Đối chiếu văn bản gốc trước khi trích dẫn.'},
+      {id:'tt-09', so:'09/2024/TT-BGDĐT', ten:'Thông tư số 09/2024/TT-BGDĐT về công khai trong hoạt động của các cơ sở giáo dục', hieuLuc:'', tinhTrang:'Chưa xác định',
+       dieuKhoan:'Nội dung công khai tuyển sinh, chất lượng giáo dục và điều kiện bảo đảm chất lượng.',
+       nguon:'', canKiemTra:true, ghiChu:'Đối chiếu văn bản gốc trên cổng thông tin chính thức.'}
+    ]
+  }
+};
+
+var CUR_LV = LV_DATA[LV];
+var PROMPTS = CUR_LV.prompts;
+var DEFAULT_HANDBOOK = CUR_LV.handbook;
+
+document.title = 'Thư viện câu lệnh AI quản trị trường học – ' + CUR_LV.school;
+var elLogo = $('.logo'); if(elLogo) elLogo.textContent = CUR_LV.initials;
+var elBN = $('.brand-name'); if(elBN) elBN.textContent = CUR_LV.school;
+var elBS = $('.brand-slogan'); if(elBS) elBS.textContent = CUR_LV.slogan;
+var elHL = $('#h-lib'); if(elHL) elHL.textContent = CUR_LV.heroTitle;
+var elLD = $('#libDesc'); if(elLD) elLD.textContent = CUR_LV.heroDesc;
+var elHA = $('#heroAccent'); if(elHA){ if(CUR_LV.heroSvg){ elHA.innerHTML = CUR_LV.heroSvg; elHA.style.display=''; } else { elHA.style.display='none'; } }
+var elFS = $('#footerSchool'); if(elFS) elFS.textContent = CUR_LV.school;
+var elFL = $('#footerLoc'); if(elFL) elFL.textContent = CUR_LV.location;
+var elFSl = $('#footerSlogan'); if(elFSl) elFSl.textContent = CUR_LV.slogan;
+var elFD = $('#footerDesc'); if(elFD) elFD.textContent = CUR_LV.footerDesc;
+var elFC = $('#footerCopy'); if(elFC) elFC.textContent = '© 2026 ' + CUR_LV.school + ' · Tài liệu minh họa phục vụ bồi dưỡng chuyển đổi số';
 
 var GROUPS = ['Tất cả'];
 PROMPTS.forEach(function(p){ if(GROUPS.indexOf(p.group)<0) GROUPS.push(p.group); });
@@ -746,7 +1204,7 @@ function renderData(){
   $('#geminiStatus').textContent=!k?'Trạng thái: chưa cấu hình – nút “Chạy thử” đang được ẩn.':(geminiFailed?'Trạng thái: lần gọi gần nhất không thành công – nút “Chạy thử” đang được ẩn. Lưu lại khóa để thử lại.':'Trạng thái: đã cấu hình – nút “Chạy thử” hiển thị trong thư viện.');
 }
 function exportData(){
-  var data={app:'thu-vien-cau-lenh-p5',version:1,truong:'Trường THCS Minh Họa',exportedAt:new Date().toISOString(),params:state.params,handbook:state.handbook,copies:state.copies,selected:state.selected};
+  var data={app:'thu-vien-cau-lenh-p5',lv:LV,version:1,truong:CUR_LV.school,exportedAt:new Date().toISOString(),params:state.params,handbook:state.handbook,copies:state.copies,selected:state.selected};
   var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='thu-vien-cau-lenh-'+today()+'.json';
   document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);

@@ -42,6 +42,62 @@ export const PROJECT_GLOBALS: StageParam[] = [
 
 export const LEVEL_TEXT: Record<LevelKey, string> = { MN: 'cấp Mầm non', TH: 'cấp Tiểu học', THCS: 'cấp THCS', THPT: 'cấp THPT' };
 
+export const LEVEL_DEFAULTS: Record<LevelKey, { ten_truong: string; khau_hieu: string; mau_chu_dao: string }> = {
+  MN: { ten_truong: 'Trường Mầm non Hoa Sen', khau_hieu: 'An toàn – Yêu thương – Chơi mà học', mau_chu_dao: 'cam ấm (#ea580c), xanh lá non và trắng' },
+  TH: { ten_truong: 'Trường Tiểu học Minh Họa', khau_hieu: 'Học vui – Sáng tạo – Thân thiện', mau_chu_dao: 'xanh ngọc (#0d9488), vàng ấm và trắng' },
+  THCS: { ten_truong: 'Trường THCS Minh Họa', khau_hieu: 'Kỷ cương – Tình thương – Trách nhiệm', mau_chu_dao: 'xanh dương đậm (#1d4ed8) và trắng' },
+  THPT: { ten_truong: 'Trường THPT Minh Họa', khau_hieu: 'Tri thức – Bản lĩnh – Hội nhập', mau_chu_dao: 'xanh chàm (#312e81), xanh dương và trắng' },
+};
+
+/** Ghi đè tham số riêng của từng chặng theo cấp học khi đổi cấp học. */
+export const STAGE_LEVEL_PARAMS: Record<string, Partial<Record<LevelKey, Record<string, string>>>> = {
+  c0: {
+    MN: { ung_dung_thu: 'đồng hồ đếm ngược hoạt động góc cho trẻ và giáo viên' },
+    TH: { ung_dung_thu: 'đồng hồ đếm ngược trò chơi học tập 4C trên lớp' },
+    THPT: { ung_dung_thu: 'đồng hồ đếm ngược thảo luận nhóm và thuyết trình dự án' },
+  },
+  c1: {
+    MN: { chuyen_muc_dac_thu: 'Thực đơn tuần; Chơi mà học; Góc cha mẹ', kenh_ket_noi: 'website, Zalo OA lớp, sổ liên lạc điện tử, đón trả trẻ, hộp thư góp ý' },
+    TH: { chuyen_muc_dac_thu: 'Thời khóa biểu; Câu lạc bộ 4C; Bán trú', kenh_ket_noi: 'website, nhóm Zalo lớp theo quy ước giờ, sổ liên lạc điện tử, họp phụ huynh' },
+    THPT: { chuyen_muc_dac_thu: 'Tuyển sinh lớp 10; Tư vấn hướng nghiệp; Lịch thi tốt nghiệp', kenh_ket_noi: 'website, cổng thông tin học sinh, Zalo OA trường, tư vấn 1-1' },
+  },
+  c2: {
+    MN: { hoat_dong_raci: 'Quản lý khẩu phần ăn bán trú và thu học phí không tiền mặt', vai_tro: 'Hiệu trưởng, Phó hiệu trưởng, Kế toán, Y tế, Nhân viên bếp, Giáo viên mầm non' },
+    TH: { hoat_dong_raci: 'Triển khai Học bạ số và nhận xét định kỳ theo Thông tư 27/2020', vai_tro: 'Hiệu trưởng, Phó hiệu trưởng, Tổ trưởng, Giáo viên chủ nhiệm, Giáo viên bộ môn, Văn thư' },
+    THPT: { hoat_dong_raci: 'Quản lý hồ sơ tuyển sinh lớp 10 và học bạ số liên thông', vai_tro: 'Hiệu trưởng, Phó hiệu trưởng, Tổ trưởng, Giáo viên chủ nhiệm, Văn thư, Tổ Công nghệ số' },
+  },
+  c3: {
+    MN: { quy_trinh: 'báo cáo sĩ số ăn bán trú và kiểm thực hằng ngày của các nhóm lớp', danh_sach_to: 'Nhóm Nhà trẻ, Mẫu giáo Bé, Mẫu giáo Nhỡ, Mẫu giáo Lớn, Tổ Nuôi dưỡng', chi_so: 'thời gian chốt suất ăn (phút/ngày), tỷ lệ báo ăn đúng giờ, số sai sót khẩu phần' },
+    TH: { quy_trinh: 'báo cáo tuần và tiến độ nhập nhận xét Học bạ số của 5 khối lớp', danh_sach_to: 'Khối 1, Khối 2, Khối 3, Khối 4, Khối 5, Tổ Văn phòng', chi_so: 'thời gian tổng hợp (giờ/tuần), tỷ lệ hoàn thành nhận xét đúng hạn, số lần nhắc' },
+    THPT: { quy_trinh: 'trình ký kế hoạch dạy học và tổng hợp kết quả ôn thi tốt nghiệp', danh_sach_to: 'Tổ Toán – Tin, Tổ Vật lí – KTCN, Tổ Hóa – Sinh, Tổ Ngữ văn, Tổ Xã hội, Tổ Ngoại ngữ', chi_so: 'thời gian duyệt hồ sơ (giờ), tỷ lệ ký số đúng hạn, số lượt trả lại sửa' },
+  },
+  c4: {
+    MN: { loai_du_lieu: 'danh sách trẻ ẩn danh: mã trẻ, nhóm lớp, dị ứng thực phẩm, lịch tiêm chủng', nhom_nguoi_dung: 'Ban giám hiệu, Y tế, Kế toán, Nhân viên bếp, Giáo viên mầm non, Cha mẹ trẻ', nguoi_phu_trach: 'Phó hiệu trưởng phụ trách bán trú' },
+    TH: { loai_du_lieu: 'danh sách học sinh ẩn danh: mã học sinh, lớp, ngày sinh, bán trú, SĐT phụ huynh', nhom_nguoi_dung: 'Ban giám hiệu, Tổ trưởng, Giáo viên chủ nhiệm, Văn thư, Y tế, Phụ huynh' },
+    THPT: { loai_du_lieu: 'danh sách học sinh lớp 12 ẩn danh: mã học sinh, tổ hợp môn, đăng ký thi tốt nghiệp', nhom_nguoi_dung: 'Ban giám hiệu, Tổ trưởng, Giáo viên chủ nhiệm, Khảo thí, Văn thư, Phụ huynh' },
+  },
+  c5: {
+    MN: { viec_quan_tri: 'soạn thực đơn tuần; thông báo dặn dò cha mẹ; kế hoạch ngày hội bé đến trường; biên bản họp phụ huynh; viết tin hoạt động; trả lời góp ý; kiểm tra VSATTP; quy trình đón trả trẻ; báo cáo tháng; phiếu khảo sát hài lòng', van_ban_so_tay: 'Điều lệ trường mầm non (TT 51/2020), QĐ 1904/QĐ-BGDĐT, Quy định VSATTP, Luật 91/2025/QH15' },
+    TH: { viec_quan_tri: 'soạn thông báo họp phụ huynh; viết nhận xét học bạ tích cực; kế hoạch bồi dưỡng đồng đẳng; biên bản họp khối; viết tin trải nghiệm; quy ước trao đổi phụ huynh; tổng hợp kiểm tra nội bộ; lập SOP; báo cáo sơ kết; phiếu khảo sát', van_ban_so_tay: 'Điều lệ trường Tiểu học, TT 27/2020/TT-BGDĐT, TT 70/2026/TT-BGDĐT, TT 18/2026/TT-BGDĐT, QĐ 4725/QĐ-BGDĐT' },
+    THPT: { viec_quan_tri: 'phân tích SWOT báo cáo năm học; thông báo tuyển sinh lớp 10; kế hoạch ôn thi tốt nghiệp; biên bản hội đồng; tư vấn chọn tổ hợp môn; trả lời góp ý; kiểm tra nội bộ; lập SOP eOffice; báo cáo chất lượng; phiếu khảo sát hướng nghiệp', van_ban_so_tay: 'TT 15/2026/TT-BGDĐT, TT 22/2021/TT-BGDĐT, Quy chế thi Tốt nghiệp THPT, TT 18/2026/TT-BGDĐT, Luật 91/2025/QH15' },
+  },
+  c6: {
+    MN: { chi_so_dashboard: 'tỷ lệ trẻ đi học chuyên cần; tỷ lệ theo dõi tăng trưởng; số suất ăn bán trú; sự cố an toàn', ky_nang_ai: 'tư vấn thủ tục nhập học mầm non và gợi ý hoạt động Chơi mà học không màn hình' },
+    TH: { chi_so_dashboard: 'tỷ lệ chuyên cần theo lớp; phổ điểm Toán – Tiếng Việt cuối kỳ; tiến độ học bạ số; tỷ lệ phụ huynh đã đọc', ky_nang_ai: 'hỗ trợ viết nhận xét học bạ tích cực theo TT 27/2020 và gợi ý trò chơi 4C' },
+    THPT: { chi_so_dashboard: 'phổ điểm thi thử tốt nghiệp theo tổ hợp môn; học sinh cần hỗ trợ ôn tập; tiến độ ký số hồ sơ; tỷ lệ tư vấn hướng nghiệp', ky_nang_ai: 'tư vấn tuyển sinh lớp 10 và chọn tổ hợp môn theo năng lực, sở thích' },
+  },
+  c7: {
+    MN: { tieu_chi: 'an toàn thể chất và cảm xúc; trẻ chủ động chơi mà học; không lạm dụng thiết bị màn hình; đồ dùng trực quan phù hợp lứa tuổi; tương tác cô – trẻ ấm áp' },
+    TH: { tieu_chi: 'mục tiêu bài học rõ ràng; học liệu số trực quan sinh động; học sinh tham gia trò chơi 4C; phản hồi phân hóa kịp thời; an toàn thiết bị' },
+    THPT: { tieu_chi: 'nhiệm vụ nghiên cứu hoặc dự án có dữ liệu; trực quan hóa kiến thức hiệu quả; học sinh tự đánh giá và kiểm chứng nguồn AI; phát triển năng lực tự học' },
+  },
+  c8: {
+    MN: { van_de_uu_tien: 'quản lý bán trú – dinh dưỡng thủ công; kênh liên lạc phụ huynh chưa thống nhất; thiếu kho học liệu Chơi mà học không màn hình' },
+    TH: { van_de_uu_tien: 'áp lực tin nhắn ngoài giờ cho GVCN; nhập nhận xét học bạ điện tử mất nhiều thời gian; thiếu học liệu trực quan 4C' },
+    THPT: { van_de_uu_tien: 'phân tích phổ điểm thi thử còn thủ công; duyệt hồ sơ giấy tốn thời gian; cần thư viện Kỹ năng AI dùng chung và bảo mật dữ liệu lớp 12' },
+  },
+};
+
 /** Ràng buộc chung được nối vào cuối mọi câu lệnh chính. */
 export const COMMON_RULES = `RÀNG BUỘC CHUNG (áp dụng cho mọi lần chỉnh sửa)
 - Toàn bộ giao diện bằng tiếng Việt chuẩn mực; không dùng khẩu ngữ; không pha từ tiếng Anh khi đã có từ tiếng Việt tương đương.

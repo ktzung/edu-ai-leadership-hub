@@ -85,7 +85,7 @@ const rescues = [
       {STAGES.map((s) => (
         <li data-stage={s.id} data-total={String(s.acceptance.length)}>
           <a href={u(`/project/${s.id}`)}>
-            <img class="thumb" src={u(`/images/project/${s.id}-desk.jpg`)} alt={`Kết quả mẫu Chặng ${s.order}`} loading="lazy" width="1280" height="800" />
+            <img class="thumb" data-stage-thumb={s.id} data-base={u(`/images/project/${s.id}-desk.jpg`).replace(/\.jpg$/, '')} src={u(`/images/project/${s.id}-desk.jpg`)} alt={`Kết quả mẫu Chặng ${s.order}`} loading="lazy" width="1280" height="800" />
             <span class="num">{s.order}</span>
             <span class="meta">{s.session ? `Buổi ${s.order}` : 'Trước khóa học'}{s.portfolio ? ` · ${s.portfolio}` : ''} · {s.minutes} phút</span>
             <strong>{s.title}</strong>
@@ -227,7 +227,15 @@ const rescues = [
 
 <script>
   import { bindSettings, getChecks, copyText } from '../../lib/projectClient';
-  bindSettings(() => {});
+  const updateThumbs = () => {
+    const lv = (document.querySelector<HTMLSelectElement>('[data-proj-level]')?.value || 'THCS').toLowerCase();
+    const suf = lv === 'thcs' ? '.jpg' : `-${lv}.jpg`;
+    document.querySelectorAll<HTMLImageElement>('img[data-stage-thumb]').forEach((img) => {
+      img.src = (img.dataset.base || '') + suf;
+    });
+  };
+  bindSettings(updateThumbs);
+  updateThumbs();
   document.querySelectorAll<HTMLLIElement>('.stage-road li').forEach((li) => {
     const total = Number(li.dataset.total || 0);
     const n = getChecks(li.dataset.stage || '').length;

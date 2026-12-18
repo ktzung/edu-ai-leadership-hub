@@ -6,10 +6,52 @@
 <title>Trường THCS Minh Họa – Trang thông tin điện tử</title>
 <style>
 :root{
-  --c:#1d4ed8;--c2:#1e3a8a;--c3:#dbeafe;--c4:#eff6ff;
+  --primary:#1d4ed8;--accent:#1e3a8a;
+  --c:var(--primary);--c2:var(--accent);--c3:#dbeafe;--c4:#eff6ff;
   --bg:#f6f8fc;--txt:#0f172a;--mut:#475569;--bd:#e2e8f0;
   --xanh:#15803d;--vang:#b45309;--do:#dc2626;--tim:#a21caf;--r:14px;
 }
+html[data-lv="MN"]{
+  --primary:#ea580c;--accent:#16a34a;
+  --c:var(--primary);--c2:#c2410c;--c3:#fed7aa;--c4:#fff7ed;
+  --bg:#fffbeb;--bd:#fde68a;--r:18px;
+}
+html[data-lv="TH"]{
+  --primary:#0d9488;--accent:#d97706;
+  --c:var(--primary);--c2:#115e59;--c3:#ccfbf1;--c4:#f0fdfa;
+  --bg:#f0fdfa;--bd:#99f6e4;--r:16px;
+}
+html[data-lv="THPT"]{
+  --primary:#312e81;--accent:#0284c7;
+  --c:var(--primary);--c2:#1e1b4b;--c3:#e0e7ff;--c4:#eef2ff;
+  --bg:#f8fafc;--bd:#cbd5e1;--r:12px;
+}
+html[data-lv="MN"] .dau-trang{box-shadow:0 4px 18px rgba(234,88,12,.22)}
+html[data-lv="MN"] .bieu-trung{border-color:#fed7aa}
+html[data-lv="MN"] .hero{background:linear-gradient(135deg,#fff7ed 0%,#fed7aa 100%);border-color:#fdba74;border-radius:24px}
+html[data-lv="MN"] .dau-muc{background:linear-gradient(120deg,#ea580c,#f97316)}
+html[data-lv="MN"] .nut,html[data-lv="MN"] .o-so,html[data-lv="MN"] .tb-ngay,html[data-lv="MN"] .o input,html[data-lv="MN"] .o select,html[data-lv="MN"] .o textarea{border-radius:18px}
+html[data-lv="MN"] .chan-trang{background:#9a3412;color:#ffedd5}
+html[data-lv="MN"] .chan-trang a{color:#ffedd5}
+html[data-lv="TH"] .dau-trang{box-shadow:0 4px 18px rgba(13,148,136,.22)}
+html[data-lv="TH"] .bieu-trung{border-color:#99f6e4}
+html[data-lv="TH"] .hero{background:linear-gradient(135deg,#f0fdfa 0%,#ccfbf1 100%);border-color:#5eead4}
+html[data-lv="TH"] .dau-muc{background:linear-gradient(120deg,#0d9488,#14b8a6)}
+html[data-lv="TH"] .chan-trang{background:#115e59;color:#ccfbf1}
+html[data-lv="TH"] .chan-trang a{color:#ccfbf1}
+html[data-lv="THPT"] .dau-trang{box-shadow:0 4px 18px rgba(49,46,129,.28)}
+html[data-lv="THPT"] .bieu-trung{border-color:#7dd3fc}
+html[data-lv="THPT"] .hero{background:linear-gradient(135deg,#eef2ff 0%,#e0f2fe 100%);border-color:#c7d2fe}
+html[data-lv="THPT"] .dau-muc{background:linear-gradient(120deg,#312e81,#0284c7)}
+html[data-lv="THPT"] .chan-trang{background:#1e1b4b;color:#e0e7ff}
+html[data-lv="THPT"] .chan-trang a{color:#e0e7ff}
+html[data-lv="THPT"] .the{transition:transform .22s ease,box-shadow .22s ease}
+html[data-lv="THPT"] .the:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(49,46,129,.09)}
+@keyframes ptPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.18);opacity:1}}
+@keyframes ptWave{0%{transform:translateX(0)}50%{transform:translateX(-6px)}100%{transform:translateX(0)}}
+.pt-node{transform-box:fill-box;transform-origin:center;animation:ptPulse 3s ease-in-out infinite}
+.pt-wave{animation:ptWave 5s ease-in-out infinite}
+.lv-accent{display:inline-flex;align-items:center;flex:0 0 auto}
 *{box-sizing:border-box}
 html{font-size:16px}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:16px;line-height:1.6;color:var(--txt);background:var(--bg);overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
@@ -228,6 +270,7 @@ main{flex:1;padding:24px 0 40px}
   .bieu-trung{width:46px;height:46px;font-size:18px}
   .ten-truong b{font-size:19px}
   .ten-truong span{display:none}
+  .lv-accent{display:none}
   .hang-2{display:none;position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 68px);overflow-y:auto;box-shadow:0 14px 24px rgba(0,0,0,.2)}
   .hang-2.mo-ra{display:block}
   .menu{flex-direction:column;align-items:stretch;padding:8px 0 14px}
@@ -265,11 +308,12 @@ main{flex:1;padding:24px 0 40px}
 <header class="dau-trang">
   <div class="hang-1">
     <div class="wrap">
-      <a class="bieu-trung" href="#trang-chu" aria-label="Về trang chủ">MH</a>
+      <a class="bieu-trung" id="bieuTrung" href="#trang-chu" aria-label="Về trang chủ">MH</a>
       <a class="ten-truong" href="#trang-chu">
-        <b>Trường THCS Minh Họa</b>
-        <span>Kỷ cương – Tình thương – Trách nhiệm</span>
+        <b id="tenTruong">Trường THCS Minh Họa</b>
+        <span id="khauHieuTruong">Kỷ cương – Tình thương – Trách nhiệm</span>
       </a>
+      <span class="lv-accent" id="lvAccent" aria-hidden="true"></span>
       <span class="nam-hoc">Năm học 2026–2027</span>
       <button class="nut-menu" id="nutMenu" aria-label="Mở danh mục" aria-expanded="false">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -287,7 +331,7 @@ main{flex:1;padding:24px 0 40px}
         <a href="#ket-noi-phu-huynh" data-nav="ket-noi-phu-huynh">Kết nối phụ huynh</a>
         <div class="menu-con" id="menuCon">
           <button class="nut-cm" type="button" data-act="mo-cm" aria-expanded="false">Chuyên mục <span class="mui" aria-hidden="true">▾</span></button>
-          <div class="ds-cm">
+          <div class="ds-cm" id="navCm">
             <a href="#tuyen-sinh" data-nav="tuyen-sinh">Tuyển sinh lớp 6</a>
             <a href="#cau-lac-bo" data-nav="cau-lac-bo">Câu lạc bộ</a>
             <a href="#guong-sang" data-nav="guong-sang">Gương sáng học đường</a>
@@ -309,8 +353,8 @@ main{flex:1;padding:24px 0 40px}
   <div class="wrap">
     <div class="luoi-4">
       <div>
-        <div class="logo-chan"><span class="bieu-trung">MH</span><b>Trường THCS Minh Họa</b></div>
-        <p>Kỷ cương – Tình thương – Trách nhiệm</p>
+        <div class="logo-chan"><span class="bieu-trung" id="footerBieuTrung">MH</span><b id="footerTruong">Trường THCS Minh Họa</b></div>
+        <p id="footerKhauHieu">Kỷ cương – Tình thương – Trách nhiệm</p>
         <p>Địa chỉ: xã Minh Họa, tỉnh Nghệ An</p>
       </div>
       <div>
@@ -325,7 +369,7 @@ main{flex:1;padding:24px 0 40px}
       </div>
       <div>
         <h3>Chuyên mục</h3>
-        <ul>
+        <ul id="footerCm">
           <li><a href="#tuyen-sinh">Tuyển sinh lớp 6</a></li>
           <li><a href="#tin-tuc/kiem-tra">Lịch kiểm tra định kỳ</a></li>
           <li><a href="#tin-tuc/doi">Hoạt động Đội</a></li>
@@ -335,7 +379,7 @@ main{flex:1;padding:24px 0 40px}
       </div>
       <div>
         <h3>Liên hệ</h3>
-        <p>Điện thoại: (số minh họa)<br>Thư điện tử: lienhe@thcsminhhoa.example</p>
+        <p>Điện thoại: (số minh họa)<br>Thư điện tử: <span id="footerEmail">lienhe@thcsminhhoa.example</span></p>
         <div class="hang-nut">
           <a class="nut trang nho" href="#bien-tap">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Khu biên tập
@@ -346,7 +390,7 @@ main{flex:1;padding:24px 0 40px}
       </div>
     </div>
     <div class="ban-quyen">
-      <span>© 2026 Trường THCS Minh Họa. Bảo lưu mọi quyền.</span>
+      <span id="footerBanQuyen">© 2026 Trường THCS Minh Họa. Bảo lưu mọi quyền.</span>
       <span>Trang thông tin minh họa phục vụ tập huấn – dữ liệu mẫu ẩn danh.</span>
     </div>
   </div>
@@ -364,20 +408,16 @@ main{flex:1;padding:24px 0 40px}
 <script>
 (function () {
   'use strict';
-  var KHOA = 'web_thcs_minhhoa_v1';
+  var rawLv = (new URLSearchParams(location.search).get('lv') || 'THCS').toUpperCase();
+  var LV = ['MN', 'TH', 'THCS', 'THPT'].indexOf(rawLv) >= 0 ? rawLv : 'THCS';
+  document.documentElement.setAttribute('data-lv', LV);
+
+  var KHOA = 'web_minhhoa_v1_' + LV;
   var MAT_KHAU = 'bientap2026';
 
-  var CHUYEN_MUC = [
-    { id: 'hoat-dong', ten: 'Tin hoạt động' },
-    { id: 'tuyen-sinh', ten: 'Tuyển sinh lớp 6' },
-    { id: 'kiem-tra', ten: 'Lịch kiểm tra định kỳ' },
-    { id: 'doi', ten: 'Hoạt động Đội' },
-    { id: 'guong-sang', ten: 'Gương sáng học đường' },
-    { id: 'cau-lac-bo', ten: 'Câu lạc bộ' }
-  ];
   var LOAI_HINH = [
-    { id: 'truong', ten: 'Ngôi trường' }, { id: 'lich', ten: 'Lịch' }, { id: 'co', ten: 'Hội trại' },
-    { id: 'cup', ten: 'Cúp thành tích' }, { id: 'stem', ten: 'Khoa học – kĩ thuật' }, { id: 'hoa', ten: 'Sách và hoa' },
+    { id: 'truong', ten: 'Ngôi trường' }, { id: 'lich', ten: 'Lịch' }, { id: 'co', ten: 'Hội trại / Sự kiện' },
+    { id: 'cup', ten: 'Cúp thành tích' }, { id: 'stem', ten: 'Khoa học – Sáng tạo' }, { id: 'hoa', ten: 'Sách và hoa' },
     { id: 'loa', ten: 'Loa thông báo' }
   ];
   var MAU_CM = {
@@ -385,41 +425,592 @@ main{flex:1;padding:24px 0 40px}
     'doi': ['#fee2e2', '#dc2626'], 'guong-sang': ['#fae8ff', '#a21caf'], 'cau-lac-bo': ['#e0f2fe', '#0369a1']
   };
 
-  var MAU = {
-    phienBan: 1,
-    tinTuc: [
-      { id: 't6', tieuDe: 'Lịch kiểm tra định kỳ cuối học kì I năm học 2026–2027', chuyenMuc: 'kiem-tra', ngay: '2026-12-15', hinh: 'lich', dongY: false,
-        tomTat: 'Kiểm tra cuối học kì I diễn ra từ ngày 28/12/2026 đến ngày 08/01/2027 đối với các môn học đánh giá bằng điểm số.',
-        noiDung: 'Nhà trường thông báo lịch kiểm tra định kỳ cuối học kì I năm học 2026–2027 như sau:\n– Khối 6 và khối 7: từ ngày 28/12/2026 đến ngày 06/01/2027.\n– Khối 8 và khối 9: từ ngày 29/12/2026 đến ngày 08/01/2027.\nGiáo viên bộ môn hướng dẫn học sinh ôn tập theo ma trận và bản đặc tả đã thống nhất trong tổ chuyên môn. Đề nghị cha mẹ học sinh phối hợp nhắc nhở các em ôn tập đều đặn và giữ gìn sức khỏe.' },
-      { id: 't5', tieuDe: 'Liên đội tổ chức hội trại chào mừng Ngày thành lập Quân đội nhân dân Việt Nam', chuyenMuc: 'doi', ngay: '2026-12-12', hinh: 'co', dongY: false,
-        tomTat: 'Hội trại với chủ đề “Tiếp bước cha anh” thu hút 18 chi đội tham gia cùng nhiều hoạt động bổ ích.',
-        noiDung: 'Chào mừng kỷ niệm 82 năm Ngày thành lập Quân đội nhân dân Việt Nam (22/12/1944 – 22/12/2026), Liên đội Trường THCS Minh Họa tổ chức hội trại với chủ đề “Tiếp bước cha anh”.\nCác chi đội tham gia dựng trại, thi nghi thức Đội, trò chơi dân gian và tìm hiểu truyền thống Quân đội nhân dân Việt Nam. Ban Tổ chức đã trao giải cho các chi đội có trại đẹp và phần thi xuất sắc.\nHoạt động góp phần giáo dục truyền thống, rèn luyện kĩ năng làm việc nhóm cho đội viên.' },
-      { id: 't4', tieuDe: 'HS_DEMO_07 đạt giải Nhất học sinh giỏi môn Toán lớp 9 cấp tỉnh', chuyenMuc: 'guong-sang', ngay: '2026-12-08', hinh: 'cup', dongY: true,
-        tomTat: 'Bài viết được đăng sau khi nhà trường nhận được sự đồng ý bằng văn bản của cha mẹ học sinh.',
-        noiDung: 'Em HS_DEMO_07, học sinh lớp 9A, đã xuất sắc đạt giải Nhất kì thi chọn học sinh giỏi môn Toán lớp 9 cấp tỉnh năm học 2026–2027.\nEm luôn chăm chỉ, chủ động tự học và tích cực giúp đỡ bạn bè trong lớp. Thành tích của em là niềm tự hào của tập thể lớp 9A và nhà trường.\nNhà trường đăng tin sau khi có sự đồng ý của cha mẹ học sinh; bài viết chỉ sử dụng mã ẩn danh và không sử dụng hình ảnh cá nhân.' },
-      { id: 't3', tieuDe: 'Câu lạc bộ STEM giới thiệu mô hình tưới cây tự động', chuyenMuc: 'cau-lac-bo', ngay: '2026-11-28', hinh: 'stem', dongY: false,
-        tomTat: 'Sản phẩm do nhóm học sinh khối 8 thực hiện, ứng dụng cảm biến độ ẩm để tiết kiệm nước cho vườn trường.',
-        noiDung: 'Sau 6 tuần thực hiện, nhóm học sinh khối 8 thuộc Câu lạc bộ STEM (HS_DEMO_15, HS_DEMO_16, HS_DEMO_18) đã hoàn thành mô hình tưới cây tự động sử dụng cảm biến độ ẩm đất.\nMô hình được lắp đặt thử nghiệm tại vườn trường, giúp giảm khoảng 30% lượng nước tưới so với tưới thủ công. Giáo viên phụ trách GV_DEMO_04 cho biết câu lạc bộ sẽ tiếp tục hoàn thiện sản phẩm để tham gia cuộc thi khoa học kĩ thuật.\nCâu lạc bộ sinh hoạt vào chiều thứ Năm hằng tuần, chào đón các học sinh yêu thích khoa học tham gia.' },
-      { id: 't2', tieuDe: 'Thông tin dự kiến về tuyển sinh lớp 6 năm học 2027–2028', chuyenMuc: 'tuyen-sinh', ngay: '2026-11-25', hinh: 'truong', dongY: false,
-        tomTat: 'Nhà trường cung cấp thông tin dự kiến để cha mẹ học sinh lớp 5 trên địa bàn chủ động chuẩn bị.',
-        noiDung: 'Năm học 2027–2028, nhà trường dự kiến tuyển 6 lớp 6 với khoảng 240 học sinh; đối tượng là học sinh hoàn thành chương trình tiểu học cư trú trên địa bàn xã Minh Họa.\nPhương thức tuyển sinh dự kiến là xét tuyển. Hồ sơ có thể nộp trực tuyến hoặc trực tiếp tại văn phòng nhà trường theo thời gian quy định trong kế hoạch chính thức.\nThông tin trên là dự kiến, mang tính tham khảo. Kế hoạch chính thức sẽ được nhà trường công bố sau khi được cấp có thẩm quyền phê duyệt.' },
-      { id: 't1', tieuDe: 'Sôi nổi các hoạt động chào mừng Ngày Nhà giáo Việt Nam 20/11', chuyenMuc: 'hoat-dong', ngay: '2026-11-20', hinh: 'hoa', dongY: false,
-        tomTat: 'Chuỗi hoạt động thi đua, văn nghệ và hội giảng diễn ra trong tháng 11, góp phần tôn vinh đội ngũ nhà giáo.',
-        noiDung: 'Hướng tới kỷ niệm Ngày Nhà giáo Việt Nam 20/11, nhà trường đã phát động đợt thi đua “Hoa điểm tốt” trong toàn thể học sinh từ ngày 01/11 đến ngày 18/11/2026.\nTrong đợt thi đua, các lớp đã đăng ký nhiều tiết học tốt, thực hiện báo tường và tham gia hội diễn văn nghệ. Tổ Khoa học xã hội và Tổ Khoa học tự nhiên tổ chức 12 tiết hội giảng ứng dụng công nghệ thông tin trong dạy học.\nLễ kỷ niệm diễn ra trang trọng vào sáng ngày 20/11/2026 với sự tham dự của đại diện Ban đại diện cha mẹ học sinh và toàn thể cán bộ, giáo viên, nhân viên, học sinh nhà trường.' }
-    ],
-    thongBao: [
-      { id: 'n5', tieuDe: 'Lịch nghỉ Tết Dương lịch năm 2027', ngay: '2026-12-16', quanTrong: true,
-        noiDung: 'Học sinh toàn trường nghỉ học ngày 01/01/2027 (thứ Sáu). Các lớp đi học trở lại vào thứ Hai, ngày 04/01/2027.' },
-      { id: 'n4', tieuDe: 'Họp cha mẹ học sinh cuối học kì I', ngay: '2026-12-14', quanTrong: true,
-        noiDung: 'Thời gian: 07 giờ 30, Chủ nhật ngày 17/01/2027, tại các phòng học. Nội dung: thông báo kết quả học kì I và kế hoạch học kì II.' },
-      { id: 'n3', tieuDe: 'Kế hoạch ôn tập cuối học kì I đối với khối 9', ngay: '2026-12-10', quanTrong: false,
-        noiDung: 'Các lớp khối 9 ôn tập vào buổi chiều thứ Ba và thứ Năm, bắt đầu từ ngày 15/12/2026. Giáo viên chủ nhiệm thông báo lịch chi tiết tới cha mẹ học sinh.' },
-      { id: 'n2', tieuDe: 'Hưởng ứng tháng an toàn giao thông', ngay: '2026-12-05', quanTrong: false,
-        noiDung: 'Đề nghị học sinh đội mũ bảo hiểm đúng quy cách khi ngồi trên xe mô tô, xe gắn máy, xe đạp điện; không đi xe dàn hàng ngang.' },
-      { id: 'n1', tieuDe: 'Lịch tiếp nhận ý kiến của cha mẹ học sinh tháng 12', ngay: '2026-12-01', quanTrong: false,
-        noiDung: 'Văn phòng nhà trường tiếp nhận ý kiến vào sáng thứ Hai và thứ Năm hằng tuần, từ 07 giờ 30 đến 11 giờ 00.' }
-    ]
+  var LV_DATA = {
+    MN: {
+      school: 'Trường Mầm non Hoa Sen',
+      initials: 'HS',
+      slogan: 'An toàn – Yêu thương – Chơi mà học',
+      email: 'lienhe@mamnonhoasen.example',
+      accentSvg: '<svg width="46" height="36" viewBox="0 0 46 36" fill="none"><path d="M6 30a16 16 0 0 1 32 0" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/><path d="M10 30a12 12 0 0 1 24 0" stroke="#86efac" stroke-width="3.5" stroke-linecap="round"/><circle cx="35" cy="10" r="6" fill="#fde047"/><circle cx="33" cy="9" r="1" fill="#9a3412"/><circle cx="37" cy="9" r="1" fill="#9a3412"/><path d="M33 11.5c1 .9 3 .9 4 0" stroke="#9a3412" stroke-width="1.2" stroke-linecap="round"/></svg>',
+      heroDesc: 'Ngôi nhà thứ hai ấm áp của bé, nơi trẻ được chăm sóc dinh dưỡng bán trú khoa học, theo dõi sức khỏe và vui chơi trải nghiệm tại xã Minh Họa, tỉnh Nghệ An.',
+      heroBtn1: 'Hoạt động bé',
+      heroBtn2: 'Thực đơn bán trú',
+      heroBtn2Href: '#tuyen-sinh',
+      heroSvg: '<svg viewBox="0 0 480 270" role="img" aria-label="Hình minh họa Trường Mầm non Hoa Sen">' +
+        '<defs><linearGradient id="gTroiMN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fed7aa"/><stop offset="1" stop-color="#fffbeb"/></linearGradient></defs>' +
+        '<rect width="480" height="270" fill="url(#gTroiMN)"/>' +
+        '<path d="M70 140a110 110 0 0 1 220 0" fill="none" stroke="#f97316" stroke-width="10" opacity=".45"/>' +
+        '<path d="M84 140a96 96 0 0 1 192 0" fill="none" stroke="#facc15" stroke-width="10" opacity=".55"/>' +
+        '<path d="M98 140a82 82 0 0 1 164 0" fill="none" stroke="#4ade80" stroke-width="10" opacity=".55"/>' +
+        '<circle cx="404" cy="58" r="30" fill="#fde047"/><circle cx="395" cy="54" r="2.5" fill="#9a3412"/><circle cx="413" cy="54" r="2.5" fill="#9a3412"/><path d="M396 64c4 5 12 5 16 0" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<rect y="220" width="480" height="50" fill="#86efac"/>' +
+        '<rect x="115" y="122" width="250" height="100" rx="14" fill="#fff"/><polygon points="100,126 240,66 380,126" fill="#ea580c"/>' +
+        '<rect x="210" y="90" width="60" height="24" rx="12" fill="#fff"/><text x="240" y="107" text-anchor="middle" font-size="14" font-weight="800" fill="#ea580c" font-family="Arial, sans-serif">HS</text>' +
+        '<rect x="142" y="144" width="34" height="30" rx="8" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><rect x="304" y="144" width="34" height="30" rx="8" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>' +
+        '<rect x="218" y="164" width="44" height="58" rx="10" fill="#16a34a"/>' +
+        '<circle cx="62" cy="212" r="14" fill="#f472b6"/><circle cx="62" cy="212" r="5" fill="#fde047"/><rect x="60" y="224" width="4" height="16" fill="#16a34a"/>' +
+        '<circle cx="422" cy="212" r="14" fill="#fb923c"/><circle cx="422" cy="212" r="5" fill="#fde047"/><rect x="420" y="224" width="4" height="16" fill="#16a34a"/></svg>',
+      chuyenMuc: [
+        { id: 'hoat-dong', ten: 'Hoạt động bé' },
+        { id: 'tuyen-sinh', ten: 'Thực đơn bán trú' },
+        { id: 'kiem-tra', ten: 'Dị ứng & Sức khỏe' },
+        { id: 'doi', ten: 'Góc cha mẹ' },
+        { id: 'guong-sang', ten: 'Bé ngoan tiêu biểu' },
+        { id: 'cau-lac-bo', ten: 'Góc trải nghiệm' }
+      ],
+      navCm: [
+        { href: '#tuyen-sinh', nav: 'tuyen-sinh', label: 'Thực đơn & Tuyển sinh' },
+        { href: '#cau-lac-bo', nav: 'cau-lac-bo', label: 'Góc trải nghiệm' },
+        { href: '#guong-sang', nav: 'guong-sang', label: 'Bé ngoan tiêu biểu' },
+        { href: '#tin-tuc/kiem-tra', nav: 'tin-tuc/kiem-tra', label: 'Dị ứng & Sức khỏe' },
+        { href: '#tin-tuc/doi', nav: 'tin-tuc/doi', label: 'Góc cha mẹ' }
+      ],
+      stats: [['12', 'nhóm, lớp'], ['320', 'trẻ mầm non'], ['34', 'CB, giáo viên, cô nuôi'], ['100%', 'theo dõi dị ứng & bán trú']],
+      chart: [['Nhà trẻ', 48], ['Mầm 3T', 84], ['Chồi 4T', 92], ['Lá 5T', 96]],
+      chartMax: 110,
+      chartColors: ['#ea580c', '#fb923c'],
+      chartCaption: 'Số trẻ theo độ tuổi, năm học 2026–2027 (dữ liệu mẫu).',
+      specCards: [
+        { href: '#tuyen-sinh', icon: 'truong', cm: 'tuyen-sinh', title: 'Thực đơn bán trú & Tuyển sinh', desc: 'Thực đơn tuần cân đối dinh dưỡng và kế hoạch nhận trẻ.' },
+        { href: '#cau-lac-bo', icon: 'stem', cm: 'cau-lac-bo', title: 'Góc trải nghiệm của bé', desc: '6 góc chơi mà học: tạo hình, vận động, âm nhạc, làm quen chữ cái.' },
+        { href: '#guong-sang', icon: 'cup', cm: 'guong-sang', title: 'Bé ngoan tiêu biểu', desc: 'Chỉ đăng khi có sự đồng ý của cha mẹ học sinh.' }
+      ],
+      kenhBannerTitle: 'Góc cha mẹ & Kênh kết nối',
+      kenhBannerDesc: 'Phối hợp chăm sóc sức khỏe, theo dõi dị ứng thực phẩm và trao đổi hằng ngày giữa cô giáo và gia đình.',
+      kenhBannerBtn: 'Xem quy ước góc cha mẹ',
+      tuyenSinh: {
+        title: 'Thực đơn bán trú & Tuyển sinh',
+        navLabel: 'Thực đơn & Tuyển sinh',
+        desc: 'Thông tin thực đơn bán trú tuần và kế hoạch nhận trẻ năm học 2027–2028 (dữ liệu mẫu).',
+        chiTieu: '4 lớp',
+        chiTieuSub: 'Khoảng 100 trẻ mới (Nhà trẻ – Mẫu giáo)',
+        doiTuong: 'Trẻ từ 18 tháng đến 5 tuổi cư trú trên địa bàn xã Minh Họa.',
+        phuongThuc: 'Nộp hồ sơ trực tuyến hoặc trực tiếp; kiểm tra sức khỏe và khai báo dị ứng ban đầu.',
+        buoc: [['Thứ Hai – Thứ Sáu', 'Thực đơn bán trú 3 bữa/ngày (sáng, trưa, phụ chiều) công khai tại bảng tin'], ['Hằng tuần', 'Rà soát danh sách trẻ dị ứng thực phẩm và khẩu phần riêng'], ['Tháng 6/2027', 'Tiếp nhận hồ sơ tuyển sinh trẻ mới năm học 2027–2028'], ['Tháng 8/2027', 'Tổ chức tuần làm quen cho bé trước khi vào năm học']],
+        hoSo: ['Đơn xin nhập học (kèm phiếu khai báo tiền sử dị ứng/sức khỏe)', 'Bản sao giấy khai sinh', 'Bản sao sổ tiêm chủng của trẻ', 'Giấy xác nhận nơi cư trú (nếu có yêu cầu)']
+      },
+      clbTitle: 'Góc trải nghiệm của bé',
+      clbDesc: 'Các góc hoạt động giúp trẻ phát triển thể chất, ngôn ngữ, thẩm mỹ và kỹ năng xã hội.',
+      clb: [
+        { ten: 'Góc Tạo hình – Nặn vẽ', lich: 'Sáng thứ Hai, Tư', gv: 'GV_DEMO_01', tv: 26, icon: 'hoa', cm: 'guong-sang' },
+        { ten: 'Góc Khám phá thiên nhiên', lich: 'Sáng thứ Ba', gv: 'GV_DEMO_02', tv: 28, icon: 'stem', cm: 'cau-lac-bo' },
+        { ten: 'Góc Âm nhạc – Vận động', lich: 'Chiều thứ Tư', gv: 'GV_DEMO_03', tv: 30, icon: 'co', cm: 'doi' },
+        { ten: 'Góc Thư viện tranh truyện', lich: 'Sáng thứ Năm', gv: 'GV_DEMO_04', tv: 25, icon: 'hoa', cm: 'hoat-dong' },
+        { ten: 'Góc Bé làm nội trợ', lich: 'Chiều thứ Sáu', gv: 'GV_DEMO_05', tv: 24, icon: 'lich', cm: 'tuyen-sinh' },
+        { ten: 'Góc Trò chơi dân gian', lich: 'Sáng thứ Sáu', gv: 'GV_DEMO_06', tv: 32, icon: 'cup', cm: 'kiem-tra' }
+      ],
+      guongTitle: 'Bé ngoan tiêu biểu',
+      guongDesc: 'Ghi nhận những thói quen tốt, sự lễ phép và tiến bộ của các bé.',
+      guong: [
+        { ma: 'HS_DEMO_01', lop: 'Lá 1', nd: 'Biết tự giác cất đồ chơi và giúp đỡ bạn trong giờ ăn bán trú.' },
+        { ma: 'HS_DEMO_02', lop: 'Chồi 2', nd: 'Chăm chỉ tập thể dục buổi sáng, lễ phép chào hỏi cô giáo.' },
+        { ma: 'HS_DEMO_03', lop: 'Mầm 1', nd: 'Mạnh dạn kể chuyện tranh trước lớp và chia sẻ đồ chơi với bạn.' },
+        { ma: 'HS_DEMO_04', lop: 'Lá 2', nd: 'Hoàn thành sản phẩm vẽ tranh chủ đề “Gia đình của bé”.' }
+      ],
+      kenh: [
+        { ten: 'Trang thông tin điện tử của trường', muc: 'cong-khai', mucDich: 'Công bố thực đơn bán trú tuần, hoạt động bé và thông báo chung.',
+          duoc: ['Thực đơn bán trú hằng tuần', 'Tin hoạt động bé', 'Thông báo sức khỏe, tiêm chủng chung'],
+          khong: ['Hồ sơ dị ứng, bệnh lý riêng của trẻ', 'Hình ảnh cá nhân trẻ chưa được cha mẹ đồng ý'],
+          nguoi: 'Phó Hiệu trưởng phụ trách nuôi dưỡng – truyền thông', phanHoi: 'Trong 2 ngày làm việc' },
+        { ten: 'Nhóm Zalo lớp mẫu giáo', muc: 'noi-bo', mucDich: 'Trao đổi nhanh lịch sinh hoạt, dặn dò giờ đón trả trẻ và thông báo chung của lớp.',
+          duoc: ['Nhắc nhở trang phục, đồ dùng của bé', 'Ảnh hoạt động chung của cả lớp (đã che/không lộ thông tin nhạy cảm)'],
+          khong: ['Công khai tình trạng dị ứng hoặc sức khỏe riêng của từng bé', 'So sánh các bé trước tập thể'],
+          nguoi: 'Giáo viên chủ nhiệm lớp', phanHoi: 'Trong 2 giờ (trong giờ làm việc)' },
+        { ten: 'Nhật ký sức khỏe & Sổ bé ngoan điện tử', muc: 'rieng-tu', mucDich: 'Trao đổi riêng về khẩu phần ăn, giấc ngủ, dị ứng và sức khỏe của từng trẻ.',
+          duoc: ['Ghi chú dị ứng thực phẩm, thuốc', 'Tình hình ăn, ngủ, cân nặng của bé', 'Trao đổi riêng với cha mẹ'],
+          khong: ['Thông tin của trẻ khác'],
+          nguoi: 'Giáo viên chủ nhiệm, nhân viên y tế', phanHoi: 'Trong ngày' },
+        { ten: 'Góc cha mẹ tại cửa lớp', muc: 'noi-bo', mucDich: 'Bảng tin trực tiếp giúp cha mẹ nắm hoạt động tuần và thực đơn bán trú khi đưa đón bé.',
+          duoc: ['Thực đơn ngày/tuần', 'Chủ đề chơi mà học trong tuần', 'Lưu ý thời tiết, phòng dịch'],
+          khong: ['Danh sách thông tin cá nhân, số điện thoại phụ huynh'],
+          nguoi: 'Giáo viên đứng lớp', phanHoi: 'Trực tiếp giờ đón – trả trẻ' },
+        { ten: 'Hộp thư góp ý nhà trường', muc: 'rieng-tu', mucDich: 'Tiếp nhận góp ý về công tác nuôi dưỡng, bán trú và chăm sóc trẻ.',
+          duoc: ['Góp ý thực đơn, vệ sinh an toàn thực phẩm', 'Đề xuất cải thiện cơ sở vật chất'],
+          khong: ['Công khai danh tính người góp ý'],
+          nguoi: 'Hiệu trưởng phân công tiếp nhận', phanHoi: 'Trong 3 ngày làm việc' }
+      ],
+      gioiThieu: '<p>Trường Mầm non Hoa Sen được thành lập nhằm đáp ứng nhu cầu nuôi dưỡng, chăm sóc và giáo dục trẻ mầm non trên địa bàn xã Minh Họa. Nhà trường hiện có 12 nhóm, lớp với bếp ăn bán trú một chiều đạt chuẩn an toàn thực phẩm.</p><p>Mỗi ngày đến trường của bé là một ngày vui với phương châm “An toàn – Yêu thương – Chơi mà học”, kết hợp chặt chẽ giữa chế độ dinh dưỡng khoa học và các góc trải nghiệm sáng tạo.</p>',
+      orgUnits: ['Tổ Mẫu giáo Nhớn – Chồi', 'Tổ Mầm – Nhà trẻ', 'Tổ Nuôi dưỡng – Y tế'],
+      mau: {
+        phienBan: 1,
+        tinTuc: [
+          { id: 't6', tieuDe: 'Thực đơn bán trú tuần 3 tháng 12 và quy trình kiểm thực 3 bước', chuyenMuc: 'tuyen-sinh', ngay: '2026-12-15', hinh: 'lich', dongY: false,
+            tomTat: 'Công khai thực đơn bán trú đủ 4 nhóm chất dinh dưỡng và khẩu phần thay thế riêng cho trẻ có dị ứng thực phẩm.',
+            noiDung: 'Nhà trường công khai thực đơn bán trú tuần 3 tháng 12 năm 2026 với đầy đủ 3 bữa: ăn sáng, bữa trưa và bữa phụ chiều.\nThực phẩm đầu vào được kiểm tra nguồn gốc, lưu mẫu 24 giờ theo quy trình kiểm thực 3 bước. Đối với các bé có ghi nhận dị ứng hải sản hoặc đạm sữa bò, bộ phận nuôi dưỡng chuẩn bị suất ăn thay thế riêng theo hồ sơ sức khỏe đã thống nhất với cha mẹ.' },
+          { id: 't5', tieuDe: 'Hoạt động bé: Ngày hội “Bé khéo tay – Chơi mà học” cuối học kỳ I', chuyenMuc: 'hoat-dong', ngay: '2026-12-12', hinh: 'hoa', dongY: false,
+            tomTat: 'Các bé khối Mầm – Chồi – Lá hào hứng tham gia nặn hoa, xếp hình và trò chơi vận động ngoài trời.',
+            noiDung: 'Sáng ngày 12/12/2026, Trường Mầm non Hoa Sen tổ chức ngày hội “Bé khéo tay – Chơi mà học” tại sân trường.\nCác bé được tự tay làm thiệp hoa giấy, tham gia trò chơi vận động nhẹ nhàng và giao lưu văn nghệ. Hoạt động giúp trẻ rèn luyện vận động tinh, sự tự tin và niềm vui khi đến lớp.' },
+          { id: 't4', tieuDe: 'Góc cha mẹ: Phối hợp theo dõi sức khỏe, dị ứng và giữ ấm mùa đông cho bé', chuyenMuc: 'doi', ngay: '2026-12-10', hinh: 'loa', dongY: false,
+            tomTat: 'Hướng dẫn cha mẹ cập nhật thông tin dị ứng thời tiết, thực phẩm và lịch tiêm chủng định kỳ cho trẻ.',
+            noiDung: 'Khi thời tiết chuyển lạnh, nhà trường khuyến nghị cha mẹ mặc đủ ấm cho bé khi đến lớp và ghi rõ tên lớp trên áo khoác, mũ len.\nNếu bé có biểu hiện ho, sốt hoặc mới phát sinh dị ứng thực phẩm, cha mẹ vui lòng nhắn riêng qua Nhật ký sức khỏe hoặc báo trực tiếp cho giáo viên chủ nhiệm vào giờ đón trẻ để nhà trường phối hợp chăm sóc kịp thời.' },
+          { id: 't3', tieuDe: 'Kiểm tra sức khỏe định kỳ và rà soát hồ sơ dị ứng học kỳ I', chuyenMuc: 'kiem-tra', ngay: '2026-12-06', hinh: 'stem', dongY: false,
+            tomTat: '100% trẻ được cân đo, theo dõi biểu đồ tăng trưởng và cập nhật bảng cảnh báo dị ứng tại bếp ăn.',
+            noiDung: 'Trong tuần đầu tháng 12, nhân viên y tế nhà trường đã phối hợp với giáo viên các lớp hoàn thành cân đo, theo dõi chiều cao, cân nặng cho 320 trẻ.\nDanh sách trẻ cần chế độ dinh dưỡng đặc biệt hoặc dị ứng thực phẩm được cập nhật kín đáo tại bếp ăn bán trú và lớp học, đảm bảo tuyệt đối an toàn cho trẻ.' },
+          { id: 't2', tieuDe: 'HS_DEMO_01 đạt danh hiệu Bé ngoan tiêu biểu tháng 12', chuyenMuc: 'guong-sang', ngay: '2026-12-04', hinh: 'cup', dongY: true,
+            tomTat: 'Bài viết sử dụng mã ẩn danh và chỉ đăng sau khi có sự đồng ý của cha mẹ học sinh.',
+            noiDung: 'Bé HS_DEMO_01, lớp Lá 1, luôn lễ phép với cô giáo, tự giác thu dọn đồ chơi sau giờ hoạt động góc và tích cực ăn hết suất bán trú.\nNhà trường biểu dương bé bằng mã ẩn danh sau khi có sự đồng ý của cha mẹ học sinh.' },
+          { id: 't1', tieuDe: 'Ra mắt Góc trải nghiệm “Vườn rau sạch của bé”', chuyenMuc: 'cau-lac-bo', ngay: '2026-11-26', hinh: 'truong', dongY: false,
+            tomTat: 'Các bé lớp Chồi và Lá được tự tay tưới cây, quan sát lá non và học cách bảo vệ thiên nhiên.',
+            noiDung: 'Góc trải nghiệm “Vườn rau sạch của bé” đã hoàn thiện với các luống rau cải, xà lách an toàn. Mỗi tuần, giáo viên hướng dẫn trẻ quan sát sự phát triển của cây xanh và hình thành thói quen yêu thiên nhiên.' }
+        ],
+        thongBao: [
+          { id: 'n5', tieuDe: 'Rà soát danh sách trẻ dị ứng thực phẩm & thực đơn bán trú tuần mới', ngay: '2026-12-16', quanTrong: true,
+            noiDung: 'Đề nghị cha mẹ kiểm tra lại thông tin dị ứng của bé (nếu có thay đổi) trước 16 giờ thứ Sáu để bộ phận nuôi dưỡng sắp xếp suất ăn phù hợp.' },
+          { id: 'n4', tieuDe: 'Lịch nghỉ Tết Dương lịch năm 2027', ngay: '2026-12-15', quanTrong: true,
+            noiDung: 'Các bé nghỉ học ngày 01/01/2027 (thứ Sáu) và đi học trở lại vào thứ Hai, ngày 04/01/2027.' },
+          { id: 'n3', tieuDe: 'Tuyên truyền phòng chống bệnh đường hô hấp mùa đông cho trẻ', ngay: '2026-12-10', quanTrong: false,
+            noiDung: 'Nhà trường thực hiện khử khuẩn đồ chơi hằng tuần và sử dụng nước ấm trong sinh hoạt bán trú.' },
+          { id: 'n2', tieuDe: 'Góc cha mẹ: Lịch trao đổi định kỳ cuối học kỳ I', ngay: '2026-12-05', quanTrong: false,
+            noiDung: 'Giáo viên chủ nhiệm các lớp trao đổi trực tiếp tình hình phát triển của trẻ với cha mẹ vào tuần thứ 3 tháng 1/2027.' },
+          { id: 'n1', tieuDe: 'Quy định giờ đón trả trẻ đảm bảo an toàn cổng trường', ngay: '2026-12-01', quanTrong: false,
+            noiDung: 'Cha mẹ vui lòng đỗ xe đúng khu vực quy định và ký nhận khi đón bé sớm.' }
+        ]
+      }
+    },
+    TH: {
+      school: 'Trường Tiểu học Minh Họa',
+      initials: 'TH',
+      slogan: 'Học vui – Sáng tạo – Thân thiện',
+      email: 'lienhe@thminhhoa.example',
+      accentSvg: '<svg width="46" height="36" viewBox="0 0 46 36" fill="none"><path d="M8 26c6-3 10-3 14 0V11c-4-3-8-3-14 0z" fill="#fff" opacity=".92"/><path d="M36 26c-6-3-10-3-14 0V11c4-3 8-3 14 0z" fill="#ccfbf1"/><path d="M22 11v15" stroke="#0d9488" stroke-width="2"/><path d="m35 5 1.4 3 3.3.4-2.5 2.2.7 3.2-2.9-1.6-2.9 1.6.7-3.2-2.5-2.2 3.3-.4z" fill="#fbbf24"/></svg>',
+      heroDesc: 'Môi trường tiểu học thân thiện, triển khai Học bạ số theo Thông tư 27/2020/TT-BGDĐT, phát triển CLB 4C và thực hiện minh bạch quy ước GV–PH tại xã Minh Họa, tỉnh Nghệ An.',
+      heroBtn1: 'Tin tức – Sự kiện',
+      heroBtn2: 'Tuyển sinh lớp 1',
+      heroBtn2Href: '#tuyen-sinh',
+      heroSvg: '<svg viewBox="0 0 480 270" role="img" aria-label="Hình minh họa Trường Tiểu học Minh Họa">' +
+        '<defs><linearGradient id="gTroiTH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#99f6e4"/><stop offset="1" stop-color="#f0fdfa"/></linearGradient></defs>' +
+        '<rect width="480" height="270" fill="url(#gTroiTH)"/><circle cx="404" cy="58" r="28" fill="#fbbf24"/>' +
+        '<rect y="222" width="480" height="48" fill="#86efac"/>' +
+        '<rect x="120" y="118" width="240" height="106" fill="#fff"/><polygon points="104,122 240,62 376,122" fill="#0d9488"/>' +
+        '<rect x="214" y="88" width="52" height="24" rx="5" fill="#fff"/><text x="240" y="105" text-anchor="middle" font-size="15" font-weight="700" fill="#0d9488" font-family="Arial, sans-serif">TH</text>' +
+        '<rect x="138" y="138" width="26" height="22" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><rect x="172" y="138" width="26" height="22" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>' +
+        '<rect x="282" y="138" width="26" height="22" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><rect x="316" y="138" width="26" height="22" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>' +
+        '<rect x="220" y="166" width="40" height="58" rx="3" fill="#0d9488"/>' +
+        '<path d="M56 174c14-6 24-6 34 0v-28c-10-6-20-6-34 0z" fill="#fff" stroke="#0d9488" stroke-width="2"/><path d="M124 174c-14-6-24-6-34 0v-28c10-6 20-6 34 0z" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>' +
+        '<path d="m74 78 4 8.5 9.5 1.2-7 6.5 1.8 9.3-8.3-4.6-8.3 4.6 1.8-9.3-7-6.5 9.5-1.2z" fill="#d97706"/></svg>',
+      chuyenMuc: [
+        { id: 'hoat-dong', ten: 'Tin hoạt động' },
+        { id: 'tuyen-sinh', ten: 'Tuyển sinh lớp 1' },
+        { id: 'kiem-tra', ten: 'Học bạ số TT 27/2020' },
+        { id: 'doi', ten: 'Sao Nhi đồng & Đội' },
+        { id: 'guong-sang', ten: 'Gương sáng học đường' },
+        { id: 'cau-lac-bo', ten: 'CLB 4C' }
+      ],
+      navCm: [
+        { href: '#tuyen-sinh', nav: 'tuyen-sinh', label: 'Tuyển sinh lớp 1' },
+        { href: '#cau-lac-bo', nav: 'cau-lac-bo', label: 'CLB 4C & Năng khiếu' },
+        { href: '#guong-sang', nav: 'guong-sang', label: 'Gương sáng học đường' },
+        { href: '#tin-tuc/kiem-tra', nav: 'tin-tuc/kiem-tra', label: 'Học bạ số TT 27/2020' },
+        { href: '#tin-tuc/doi', nav: 'tin-tuc/doi', label: 'Sao Nhi đồng & Đội' }
+      ],
+      stats: [['15', 'lớp học'], ['510', 'học sinh tiểu học'], ['32', 'CB, giáo viên, nhân viên'], ['6', 'CLB 4C']],
+      chart: [['Khối 1', 104], ['Khối 2', 102], ['Khối 3', 100], ['Khối 4', 103], ['Khối 5', 101]],
+      chartMax: 120,
+      chartColors: ['#0d9488', '#5eead4'],
+      chartCaption: 'Số học sinh theo khối, năm học 2026–2027 (dữ liệu mẫu).',
+      specCards: [
+        { href: '#tuyen-sinh', icon: 'truong', cm: 'tuyen-sinh', title: 'Tuyển sinh lớp 1', desc: 'Kế hoạch, hồ sơ và lịch làm quen trường cho trẻ 6 tuổi.' },
+        { href: '#cau-lac-bo', icon: 'stem', cm: 'cau-lac-bo', title: 'CLB 4C & Năng khiếu', desc: 'Phát triển Giao tiếp – Hợp tác – Tư duy phản biện – Sáng tạo.' },
+        { href: '#guong-sang', icon: 'cup', cm: 'guong-sang', title: 'Gương sáng học đường', desc: 'Chỉ đăng khi có sự đồng ý của cha mẹ học sinh.' }
+      ],
+      kenhBannerTitle: 'Quy ước GV–PH & Kênh kết nối',
+      kenhBannerDesc: 'Quy ước rõ khung giờ trao đổi, nguyên tắc bảo mật Học bạ số TT 27/2020 và thời gian phản hồi giữa giáo viên và phụ huynh.',
+      kenhBannerBtn: 'Xem quy ước GV–PH',
+      tuyenSinh: {
+        title: 'Tuyển sinh lớp 1 năm học 2027–2028',
+        navLabel: 'Tuyển sinh lớp 1',
+        desc: 'Thông tin dự kiến tuyển sinh trẻ 6 tuổi vào lớp 1 (dữ liệu mẫu).',
+        chiTieu: '3 lớp',
+        chiTieuSub: 'Khoảng 105 học sinh lớp 1',
+        doiTuong: 'Trẻ em 6 tuổi (sinh năm 2021) cư trú trên địa bàn xã Minh Họa.',
+        phuongThuc: 'Xét tuyển theo tuyến; đăng ký trực tuyến hoặc trực tiếp tại văn phòng nhà trường.',
+        buoc: [['Tháng 5/2027', 'Công bố chỉ tiêu và kế hoạch tuyển sinh lớp 1'], ['Tháng 6/2027', 'Tiếp nhận hồ sơ trực tuyến và trực tiếp'], ['Tháng 7/2027', 'Công bố danh sách lớp 1 và giáo viên chủ nhiệm'], ['Tháng 8/2027', 'Tuần lễ “Em vui vào lớp 1” làm quen nề nếp']],
+        hoSo: ['Đơn xin học lớp 1 (theo mẫu)', 'Bản sao giấy khai sinh hợp lệ', 'Giấy xác nhận hoàn thành chương trình giáo dục mầm non 5 tuổi', 'Thông tin cư trú theo quy định hiện hành']
+      },
+      clbTitle: 'Câu lạc bộ 4C & Năng khiếu',
+      clbDesc: 'Mô hình CLB 4C giúp học sinh tiểu học rèn luyện Giao tiếp, Hợp tác, Tư duy và Sáng tạo.',
+      clb: [
+        { ten: 'CLB 4C – Đọc sách & Kể chuyện', lich: 'Chiều thứ Ba', gv: 'GV_DEMO_01', tv: 30, icon: 'hoa', cm: 'hoat-dong' },
+        { ten: 'CLB 4C – Em yêu Toán & STEM', lich: 'Chiều thứ Năm', gv: 'GV_DEMO_04', tv: 28, icon: 'stem', cm: 'cau-lac-bo' },
+        { ten: 'CLB Tiếng Anh vui nhộn', lich: 'Chiều thứ Tư', gv: 'GV_DEMO_06', tv: 34, icon: 'loa', cm: 'tuyen-sinh' },
+        { ten: 'CLB Mỹ thuật & Thủ công', lich: 'Sáng thứ Bảy', gv: 'GV_DEMO_03', tv: 24, icon: 'co', cm: 'guong-sang' },
+        { ten: 'CLB Cờ vua tiểu học', lich: 'Chiều thứ Hai', gv: 'GV_DEMO_05', tv: 22, icon: 'lich', cm: 'kiem-tra' },
+        { ten: 'CLB Bóng đá nhi đồng', lich: 'Chiều thứ Sáu', gv: 'GV_DEMO_08', tv: 32, icon: 'cup', cm: 'doi' }
+      ],
+      guongTitle: 'Gương sáng học đường',
+      guongDesc: 'Tôn vinh những tấm gương chăm ngoan, sáng tạo của học sinh tiểu học.',
+      guong: [
+        { ma: 'HS_DEMO_05', lop: '5A', nd: 'Đạt giải Nhất Giao lưu An toàn giao thông cấp huyện.' },
+        { ma: 'HS_DEMO_09', lop: '4B', nd: 'Nhặt được đồ dùng học tập và trả lại bạn cùng lớp.' },
+        { ma: 'HS_DEMO_14', lop: '3C', nd: 'Tích cực tham gia CLB 4C và giúp đỡ bạn tiến bộ môn Tiếng Việt.' },
+        { ma: 'HS_DEMO_19', lop: '2A', nd: 'Viết chữ đẹp và giữ vở sạch tiêu biểu học kỳ I.' }
+      ],
+      kenh: [
+        { ten: 'Trang thông tin điện tử của trường', muc: 'cong-khai', mucDich: 'Công bố tin hoạt động, lịch học và các nội dung công khai.',
+          duoc: ['Tin hoạt động CLB 4C', 'Thông báo chung, lịch nghỉ lễ', 'Thông tin tuyển sinh lớp 1'],
+          khong: ['Thông tin cá nhân học sinh', 'Kết quả đánh giá riêng theo TT 27/2020'],
+          nguoi: 'Phó Hiệu trưởng phụ trách chuyên môn', phanHoi: 'Trong 2 ngày làm việc' },
+        { ten: 'Nhóm Zalo lớp (Quy ước GV–PH)', muc: 'noi-bo', mucDich: 'Trao đổi thông tin chung của lớp theo đúng quy ước GV–PH (khung giờ 07:00–20:00).',
+          duoc: ['Lịch học, nhắc nhở đồ dùng học tập', 'Thông báo họp phụ huynh, hoạt động ngoại khóa'],
+          khong: ['Đăng nhận xét học bạ số của từng em', 'Nhắn tin làm phiền ngoài khung giờ quy ước'],
+          nguoi: 'Giáo viên chủ nhiệm', phanHoi: 'Trong 24 giờ (ngày làm việc)' },
+        { ten: 'Học bạ số & Sổ liên lạc điện tử (TT 27/2020)', muc: 'rieng-tu', mucDich: 'Cập nhật nhận xét thường xuyên, định kỳ theo Thông tư 27/2020/TT-BGDĐT riêng cho từng gia đình.',
+          duoc: ['Nhận xét phẩm chất, năng lực và môn học của học sinh', 'Trao đổi riêng giữa GVCN và cha mẹ'],
+          khong: ['So sánh hay chia sẻ dữ liệu của học sinh khác'],
+          nguoi: 'Giáo viên chủ nhiệm, giáo viên bộ môn', phanHoi: 'Trong 2 ngày làm việc' },
+        { ten: 'Họp cha mẹ học sinh', muc: 'noi-bo', mucDich: 'Thống nhất quy ước GV–PH và báo cáo tình hình chung của lớp.',
+          duoc: ['Kế hoạch giáo dục, hoạt động CLB 4C', 'Định hướng hỗ trợ học sinh tại nhà'],
+          khong: ['Nêu tên phê bình học sinh trước tập thể'],
+          nguoi: 'Hiệu trưởng; giáo viên chủ nhiệm', phanHoi: 'Tại buổi họp' },
+        { ten: 'Hộp thư góp ý', muc: 'rieng-tu', mucDich: 'Tiếp nhận ý kiến đóng góp của cha mẹ học sinh và người dân.',
+          duoc: ['Góp ý về bán trú, CLB 4C, quy ước GV–PH'],
+          khong: ['Công khai danh tính người gửi'],
+          nguoi: 'Ban tiếp nhận nhà trường', phanHoi: 'Trong 3 ngày làm việc' }
+      ],
+      gioiThieu: '<p>Trường Tiểu học Minh Họa được xây dựng khang trang với 15 phòng học, thư viện thân thiện và sân chơi an toàn cho học sinh tiểu học.</p><p>Nhà trường tiên phong áp dụng Học bạ số theo Thông tư 27/2020/TT-BGDĐT, phát triển mô hình CLB 4C và thực hiện chặt chẽ quy ước GV–PH nhằm tạo môi trường “Học vui – Sáng tạo – Thân thiện”.</p>',
+      orgUnits: ['Tổ Khối 1 – 2 – 3', 'Tổ Khối 4 – 5', 'Tổ Văn phòng'],
+      mau: {
+        phienBan: 1,
+        tinTuc: [
+          { id: 't6', tieuDe: 'Triển khai Học bạ số và đánh giá cuối kỳ I theo Thông tư 27/2020', chuyenMuc: 'kiem-tra', ngay: '2026-12-15', hinh: 'lich', dongY: false,
+            tomTat: 'Giáo viên cập nhật nhận xét thường xuyên và mức độ đạt được trên hệ thống Học bạ số bảo mật cho từng gia đình.',
+            noiDung: 'Thực hiện Thông tư 27/2020/TT-BGDĐT về đánh giá học sinh tiểu học, Trường Tiểu học Minh Họa triển khai đồng bộ Học bạ số từ khối 1 đến khối 5.\nViệc đánh giá tập trung vào sự tiến bộ của từng em thông qua nhận xét thường xuyên kết hợp bài kiểm tra định kỳ cuối học kỳ I. Cha mẹ học sinh tra cứu kết quả riêng tư bằng tài khoản được cấp.' },
+          { id: 't5', tieuDe: 'CLB 4C tổ chức ngày hội đọc sách và sáng tạo “Góc học vui”', chuyenMuc: 'cau-lac-bo', ngay: '2026-12-12', hinh: 'stem', dongY: false,
+            tomTat: 'Học sinh các khối lớp tham gia hoạt động nhóm theo 4 kỹ năng: Giao tiếp, Hợp tác, Tư duy và Sáng tạo.',
+            noiDung: 'Chiều thứ Năm vừa qua, CLB 4C Trường Tiểu học Minh Họa đã tổ chức ngày hội đọc sách và lắp ghép mô hình sáng tạo.\nCác em học sinh làm việc theo nhóm 4 người, cùng thảo luận ý tưởng, trình bày sản phẩm và lắng nghe góp ý từ bạn bè. Hoạt động góp phần hình thành thói quen đọc sách và kỹ năng hợp tác ngay từ bậc tiểu học.' },
+          { id: 't4', tieuDe: 'Thống nhất quy ước GV–PH trong phối hợp giáo dục học sinh', chuyenMuc: 'hoat-dong', ngay: '2026-12-09', hinh: 'loa', dongY: false,
+            tomTat: 'Quy ước rõ khung giờ trao đổi, cách phản hồi tích cực và nguyên tắc bảo mật thông tin học sinh trên nhóm lớp.',
+            noiDung: 'Đầu học kỳ I, 15/15 lớp học đã thống nhất Quy ước phối hợp giữa giáo viên và phụ huynh (GV–PH).\nTheo quy ước, thông tin chung của lớp được gửi vào khung giờ 07:00–20:00; mọi trao đổi về kết quả học tập, rèn luyện của từng em được thực hiện qua kênh riêng tư nhằm tôn trọng và bảo vệ học sinh.' },
+          { id: 't3', tieuDe: 'HS_DEMO_05 đạt giải Nhất Giao lưu An toàn giao thông cấp huyện', chuyenMuc: 'guong-sang', ngay: '2026-12-06', hinh: 'cup', dongY: true,
+            tomTat: 'Bài viết sử dụng mã ẩn danh và được đăng sau khi có sự đồng ý của cha mẹ học sinh.',
+            noiDung: 'Em HS_DEMO_05, học sinh lớp 5A, đã xuất sắc đạt giải Nhất phần thi tìm hiểu Luật Giao thông đường bộ.\nNhà trường đăng tin chúc mừng bằng mã ẩn danh sau khi có sự đồng ý của cha mẹ học sinh.' },
+          { id: 't2', tieuDe: 'Thông tin dự kiến tuyển sinh lớp 1 năm học 2027–2028', chuyenMuc: 'tuyen-sinh', ngay: '2026-11-28', hinh: 'truong', dongY: false,
+            tomTat: 'Cung cấp sớm mốc thời gian và hồ sơ dự kiến để cha mẹ có con sinh năm 2021 chủ động chuẩn bị.',
+            noiDung: 'Năm học 2027–2028, Trường Tiểu học Minh Họa dự kiến tuyển 3 lớp 1 với khoảng 105 học sinh trên địa bàn xã Minh Họa.\nHồ sơ dự kiến tiếp nhận từ tháng 6/2027 theo hình thức trực tuyến hoặc trực tiếp.' },
+          { id: 't1', tieuDe: 'Sao Nhi đồng & Liên đội phát động phong trào “Nghìn việc tốt”', chuyenMuc: 'doi', ngay: '2026-11-20', hinh: 'co', dongY: false,
+            tomTat: 'Học sinh các khối thi đua nhặt được của rơi trả người mất, giữ gìn trường lớp xanh – sạch – đẹp.',
+            noiDung: 'Liên đội và các lớp Sao Nhi đồng phát động phong trào “Nghìn việc tốt”, tạo không khí thi đua sôi nổi chào mừng các ngày lễ lớn trong năm học.' }
+        ],
+        thongBao: [
+          { id: 'n5', tieuDe: 'Hướng dẫn cha mẹ tra cứu Học bạ số cuối học kỳ I theo TT 27/2020', ngay: '2026-12-16', quanTrong: true,
+            noiDung: 'Cha mẹ học sinh đăng nhập sổ liên lạc điện tử để xem nhận xét Học bạ số từ ngày 18/01/2027. Mọi thắc mắc xin liên hệ GVCN theo đúng quy ước GV–PH.' },
+          { id: 'n4', tieuDe: 'Lịch nghỉ Tết Dương lịch năm 2027', ngay: '2026-12-15', quanTrong: true,
+            noiDung: 'Học sinh nghỉ học ngày 01/01/2027 (thứ Sáu) và đi học lại bình thường vào thứ Hai, ngày 04/01/2027.' },
+          { id: 'n3', tieuDe: 'Lịch sinh hoạt CLB 4C tháng 12', ngay: '2026-12-10', quanTrong: false,
+            noiDung: 'Các CLB 4C sinh hoạt vào buổi chiều thứ Hai đến thứ Sáu theo lịch đã đăng ký.' },
+          { id: 'n2', tieuDe: 'Nhắc nhở thực hiện quy ước GV–PH trên nhóm Zalo lớp', ngay: '2026-12-05', quanTrong: false,
+            noiDung: 'Đề nghị phụ huynh không đăng tải bảng điểm hoặc hình ảnh riêng tư của học sinh lên nhóm chung.' },
+          { id: 'n1', tieuDe: 'Đảm bảo an toàn cổng trường giờ tan học', ngay: '2026-12-01', quanTrong: false,
+            noiDung: 'Phụ huynh đón con đứng đúng vạch quy định, không tập trung dưới lòng đường.' }
+        ]
+      }
+    },
+    THCS: {
+      school: 'Trường THCS Minh Họa',
+      initials: 'MH',
+      slogan: 'Kỷ cương – Tình thương – Trách nhiệm',
+      email: 'lienhe@thcsminhhoa.example',
+      accentSvg: '',
+      heroDesc: 'Nơi mỗi học sinh được học tập trong môi trường an toàn, thân thiện và được khơi dậy tiềm năng. Trang thông tin chính thức của nhà trường tại xã Minh Họa, tỉnh Nghệ An.',
+      heroBtn1: 'Tin tức – Sự kiện',
+      heroBtn2: 'Tuyển sinh lớp 6',
+      heroBtn2Href: '#tuyen-sinh',
+      heroSvg: '<svg viewBox="0 0 480 270" role="img" aria-label="Hình minh họa ngôi trường">' +
+        '<defs><linearGradient id="gTroi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#eff6ff"/></linearGradient></defs>' +
+        '<rect width="480" height="270" fill="url(#gTroi)"/><circle cx="404" cy="58" r="30" fill="#fde68a"/>' +
+        '<g fill="#fff"><ellipse cx="110" cy="52" rx="40" ry="14"/><ellipse cx="140" cy="44" rx="26" ry="14"/><ellipse cx="320" cy="80" rx="32" ry="11"/></g>' +
+        '<rect y="222" width="480" height="48" fill="#86efac"/><polygon points="222,222 258,222 292,270 188,270" fill="#fef3c7"/>' +
+        '<rect x="120" y="118" width="240" height="106" fill="#fff"/><polygon points="104,122 240,62 376,122" fill="#1d4ed8"/>' +
+        '<rect x="214" y="88" width="52" height="24" rx="5" fill="#fff"/><text x="240" y="105" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8" font-family="Arial, sans-serif">MH</text>' +
+        [136, 170, 284, 318].map(function (x) { return [136, 176].map(function (y) { return '<rect x="' + x + '" y="' + y + '" width="26" height="22" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>'; }).join(''); }).join('') +
+        '<rect x="220" y="166" width="40" height="58" rx="3" fill="#1d4ed8"/><circle cx="252" cy="196" r="2.5" fill="#fde68a"/>' +
+        '<line x1="64" y1="88" x2="64" y2="224" stroke="#64748b" stroke-width="4"/><rect x="66" y="88" width="46" height="30" fill="#dc2626"/>' +
+        '<path d="M89 94L91.6 99.3L97.6 100.2L93.3 104.4L94.3 110.3L89 107.5L83.7 110.3L84.7 104.4L80.4 100.2L86.4 99.3Z" fill="#facc15"/>' +
+        '<rect x="416" y="188" width="8" height="36" fill="#92400e"/><circle cx="420" cy="176" r="28" fill="#22c55e"/><circle cx="452" cy="200" r="16" fill="#16a34a"/>' +
+        '<rect x="26" y="196" width="6" height="28" fill="#92400e"/><circle cx="29" cy="186" r="18" fill="#16a34a"/></svg>',
+      chuyenMuc: [
+        { id: 'hoat-dong', ten: 'Tin hoạt động' },
+        { id: 'tuyen-sinh', ten: 'Tuyển sinh lớp 6' },
+        { id: 'kiem-tra', ten: 'Lịch kiểm tra định kỳ' },
+        { id: 'doi', ten: 'Hoạt động Đội' },
+        { id: 'guong-sang', ten: 'Gương sáng học đường' },
+        { id: 'cau-lac-bo', ten: 'Câu lạc bộ' }
+      ],
+      navCm: [
+        { href: '#tuyen-sinh', nav: 'tuyen-sinh', label: 'Tuyển sinh lớp 6' },
+        { href: '#cau-lac-bo', nav: 'cau-lac-bo', label: 'Câu lạc bộ' },
+        { href: '#guong-sang', nav: 'guong-sang', label: 'Gương sáng học đường' },
+        { href: '#tin-tuc/kiem-tra', nav: 'tin-tuc/kiem-tra', label: 'Lịch kiểm tra định kỳ' },
+        { href: '#tin-tuc/doi', nav: 'tin-tuc/doi', label: 'Hoạt động Đội' }
+      ],
+      stats: [['18', 'lớp học'], ['642', 'học sinh'], ['41', 'cán bộ, giáo viên, nhân viên'], ['8', 'câu lạc bộ']],
+      chart: [['Khối 6', 172], ['Khối 7', 165], ['Khối 8', 158], ['Khối 9', 147]],
+      chartMax: 180,
+      chartColors: ['#1d4ed8', '#60a5fa'],
+      chartCaption: 'Số học sinh theo khối, năm học 2026–2027 (dữ liệu mẫu).',
+      specCards: [
+        { href: '#tuyen-sinh', icon: 'truong', cm: 'tuyen-sinh', title: 'Tuyển sinh lớp 6', desc: 'Kế hoạch, hồ sơ và mốc thời gian tuyển sinh dự kiến.' },
+        { href: '#cau-lac-bo', icon: 'stem', cm: 'cau-lac-bo', title: 'Câu lạc bộ', desc: '8 câu lạc bộ học thuật, thể thao và nghệ thuật.' },
+        { href: '#guong-sang', icon: 'cup', cm: 'guong-sang', title: 'Gương sáng học đường', desc: 'Chỉ đăng khi có sự đồng ý của cha mẹ học sinh.' }
+      ],
+      kenhBannerTitle: 'Kênh kết nối phụ huynh',
+      kenhBannerDesc: 'Quy định rõ mục đích, mức độ và thời gian phản hồi của từng kênh liên lạc giữa nhà trường và gia đình.',
+      kenhBannerBtn: 'Xem quy định các kênh',
+      tuyenSinh: {
+        title: 'Tuyển sinh lớp 6 năm học 2027–2028',
+        navLabel: 'Tuyển sinh lớp 6',
+        desc: 'Thông tin dự kiến (dữ liệu mẫu), sẽ cập nhật theo kế hoạch chính thức được phê duyệt.',
+        chiTieu: '6 lớp',
+        chiTieuSub: 'Khoảng 240 học sinh',
+        doiTuong: 'Học sinh hoàn thành chương trình tiểu học, cư trú trên địa bàn xã Minh Họa.',
+        phuongThuc: 'Xét tuyển; nộp hồ sơ trực tuyến hoặc trực tiếp tại văn phòng nhà trường.',
+        buoc: [['Tháng 5/2027', 'Công bố kế hoạch tuyển sinh chính thức'], ['Tháng 6/2027', 'Nhận hồ sơ trực tuyến và trực tiếp'], ['Tháng 7/2027', 'Công bố danh sách trúng tuyển'], ['Tháng 8/2027', 'Học sinh tựu trường, ổn định lớp']],
+        hoSo: ['Đơn đăng ký dự tuyển (theo mẫu của nhà trường)', 'Bản sao giấy khai sinh', 'Học bạ hoặc giấy xác nhận hoàn thành chương trình tiểu học', 'Giấy tờ xác nhận nơi cư trú (nếu có yêu cầu)']
+      },
+      clbTitle: 'Câu lạc bộ',
+      clbDesc: 'Sân chơi học thuật, thể thao và nghệ thuật giúp học sinh phát triển năng khiếu, kĩ năng.',
+      clb: [
+        { ten: 'Câu lạc bộ STEM', lich: 'Chiều thứ Năm', gv: 'GV_DEMO_04', tv: 32, icon: 'stem', cm: 'cau-lac-bo' },
+        { ten: 'Câu lạc bộ Tiếng Anh', lich: 'Chiều thứ Ba', gv: 'GV_DEMO_06', tv: 40, icon: 'loa', cm: 'hoat-dong' },
+        { ten: 'Câu lạc bộ Văn học – Đọc sách', lich: 'Chiều thứ Tư', gv: 'GV_DEMO_02', tv: 28, icon: 'hoa', cm: 'guong-sang' },
+        { ten: 'Câu lạc bộ Bóng đá', lich: 'Chiều thứ Sáu', gv: 'GV_DEMO_08', tv: 36, icon: 'cup', cm: 'doi' },
+        { ten: 'Câu lạc bộ Cờ vua', lich: 'Chiều thứ Hai', gv: 'GV_DEMO_05', tv: 24, icon: 'lich', cm: 'kiem-tra' },
+        { ten: 'Câu lạc bộ Mĩ thuật', lich: 'Sáng thứ Bảy', gv: 'GV_DEMO_03', tv: 22, icon: 'co', cm: 'tuyen-sinh' }
+      ],
+      guongTitle: 'Gương sáng học đường',
+      guongDesc: 'Tôn vinh những tấm gương học tập, rèn luyện tiêu biểu của học sinh.',
+      guong: [
+        { ma: 'HS_DEMO_07', lop: '9A', nd: 'Giải Nhất học sinh giỏi môn Toán lớp 9 cấp tỉnh.' },
+        { ma: 'HS_DEMO_12', lop: '8B', nd: 'Nhặt được ví tiền, chủ động trả lại người đánh rơi.' },
+        { ma: 'HS_DEMO_03', lop: '7C', nd: 'Vượt khó vươn lên, đạt danh hiệu Học sinh Xuất sắc.' },
+        { ma: 'HS_DEMO_21', lop: '6A', nd: 'Huy chương Bạc môn điền kinh tại Hội khỏe Phù Đổng cấp trường.' }
+      ],
+      kenh: [
+        { ten: 'Trang thông tin điện tử của trường (website)', muc: 'cong-khai', mucDich: 'Công bố tin tức, thông báo chung và các nội dung công khai của nhà trường.',
+          duoc: ['Tin hoạt động, sự kiện', 'Thông báo chung, kế hoạch', 'Nội dung công khai', 'Gương sáng khi có đồng ý của cha mẹ'],
+          khong: ['Thông tin cá nhân của học sinh', 'Điểm số, nhận xét cá nhân', 'Hình ảnh chưa được đồng ý'],
+          nguoi: 'Phó Hiệu trưởng phụ trách truyền thông', phanHoi: 'Trong 2 ngày làm việc' },
+        { ten: 'Nhóm Zalo lớp', muc: 'noi-bo', mucDich: 'Trao đổi nhanh các thông tin chung của lớp giữa giáo viên chủ nhiệm và cha mẹ học sinh.',
+          duoc: ['Lịch học, lịch hoạt động của lớp', 'Nhắc nhở chung', 'Thông báo của nhà trường'],
+          khong: ['Điểm số, nhận xét từng học sinh', 'Phê bình học sinh trước tập thể', 'Quảng cáo, nội dung không liên quan'],
+          nguoi: 'Giáo viên chủ nhiệm', phanHoi: 'Trong 24 giờ (ngày làm việc)' },
+        { ten: 'Sổ liên lạc điện tử', muc: 'rieng-tu', mucDich: 'Trao đổi riêng về kết quả học tập, rèn luyện của từng học sinh với gia đình.',
+          duoc: ['Điểm số, nhận xét của học sinh', 'Tình hình chuyên cần', 'Trao đổi riêng với cha mẹ'],
+          khong: ['Thông tin của học sinh khác', 'Nội dung không thuộc phạm vi học tập'],
+          nguoi: 'Giáo viên chủ nhiệm, giáo viên bộ môn', phanHoi: 'Trong 2 ngày làm việc' },
+        { ten: 'Họp phụ huynh', muc: 'noi-bo', mucDich: 'Trao đổi trực tiếp về kế hoạch, kết quả giáo dục chung của lớp và nhà trường.',
+          duoc: ['Tình hình chung của lớp', 'Kế hoạch học kì, năm học', 'Các nội dung cần cha mẹ phối hợp'],
+          khong: ['Nêu tên phê bình học sinh trước tập thể', 'Công bố thông tin riêng của gia đình'],
+          nguoi: 'Hiệu trưởng; giáo viên chủ nhiệm', phanHoi: 'Tại buổi họp hoặc trong 3 ngày làm việc' },
+        { ten: 'Hộp thư góp ý', muc: 'rieng-tu', mucDich: 'Tiếp nhận ý kiến, phản ánh, kiến nghị của cha mẹ học sinh và người dân.',
+          duoc: ['Góp ý, đề xuất', 'Phản ánh, kiến nghị'],
+          khong: ['Công khai danh tính người góp ý', 'Chuyển tiếp nội dung cho người không có trách nhiệm'],
+          nguoi: 'Bộ phận tiếp nhận do Hiệu trưởng phân công', phanHoi: 'Trong 5 ngày làm việc' }
+      ],
+      gioiThieu: '<p>Trường THCS Minh Họa được thành lập năm 1978 trên cơ sở tách từ trường phổ thông cơ sở của địa phương. Từ những lớp học tranh tre ban đầu, đến nay nhà trường có khuôn viên khang trang với 18 phòng học, các phòng học bộ môn, thư viện và sân tập thể thao.</p><p>Trải qua gần 50 năm xây dựng và phát triển, nhiều thế hệ học sinh đã trưởng thành, đóng góp cho quê hương. Nhà trường được công nhận đạt chuẩn quốc gia và liên tục giữ vững danh hiệu tập thể lao động tiên tiến (thông tin mẫu).</p>',
+      orgUnits: ['Tổ Khoa học tự nhiên', 'Tổ Khoa học xã hội', 'Tổ Văn phòng'],
+      mau: {
+        phienBan: 1,
+        tinTuc: [
+          { id: 't6', tieuDe: 'Lịch kiểm tra định kỳ cuối học kì I năm học 2026–2027', chuyenMuc: 'kiem-tra', ngay: '2026-12-15', hinh: 'lich', dongY: false,
+            tomTat: 'Kiểm tra cuối học kì I diễn ra từ ngày 28/12/2026 đến ngày 08/01/2027 đối với các môn học đánh giá bằng điểm số.',
+            noiDung: 'Nhà trường thông báo lịch kiểm tra định kỳ cuối học kì I năm học 2026–2027 như sau:\n– Khối 6 và khối 7: từ ngày 28/12/2026 đến ngày 06/01/2027.\n– Khối 8 và khối 9: từ ngày 29/12/2026 đến ngày 08/01/2027.\nGiáo viên bộ môn hướng dẫn học sinh ôn tập theo ma trận và bản đặc tả đã thống nhất trong tổ chuyên môn. Đề nghị cha mẹ học sinh phối hợp nhắc nhở các em ôn tập đều đặn và giữ gìn sức khỏe.' },
+          { id: 't5', tieuDe: 'Liên đội tổ chức hội trại chào mừng Ngày thành lập Quân đội nhân dân Việt Nam', chuyenMuc: 'doi', ngay: '2026-12-12', hinh: 'co', dongY: false,
+            tomTat: 'Hội trại với chủ đề “Tiếp bước cha anh” thu hút 18 chi đội tham gia cùng nhiều hoạt động bổ ích.',
+            noiDung: 'Chào mừng kỷ niệm 82 năm Ngày thành lập Quân đội nhân dân Việt Nam (22/12/1944 – 22/12/2026), Liên đội Trường THCS Minh Họa tổ chức hội trại với chủ đề “Tiếp bước cha anh”.\nCác chi đội tham gia dựng trại, thi nghi thức Đội, trò chơi dân gian và tìm hiểu truyền thống Quân đội nhân dân Việt Nam. Ban Tổ chức đã trao giải cho các chi đội có trại đẹp và phần thi xuất sắc.\nHoạt động góp phần giáo dục truyền thống, rèn luyện kĩ năng làm việc nhóm cho đội viên.' },
+          { id: 't4', tieuDe: 'HS_DEMO_07 đạt giải Nhất học sinh giỏi môn Toán lớp 9 cấp tỉnh', chuyenMuc: 'guong-sang', ngay: '2026-12-08', hinh: 'cup', dongY: true,
+            tomTat: 'Bài viết được đăng sau khi nhà trường nhận được sự đồng ý bằng văn bản của cha mẹ học sinh.',
+            noiDung: 'Em HS_DEMO_07, học sinh lớp 9A, đã xuất sắc đạt giải Nhất kì thi chọn học sinh giỏi môn Toán lớp 9 cấp tỉnh năm học 2026–2027.\nEm luôn chăm chỉ, chủ động tự học và tích cực giúp đỡ bạn bè trong lớp. Thành tích của em là niềm tự hào của tập thể lớp 9A và nhà trường.\nNhà trường đăng tin sau khi có sự đồng ý của cha mẹ học sinh; bài viết chỉ sử dụng mã ẩn danh và không sử dụng hình ảnh cá nhân.' },
+          { id: 't3', tieuDe: 'Câu lạc bộ STEM giới thiệu mô hình tưới cây tự động', chuyenMuc: 'cau-lac-bo', ngay: '2026-11-28', hinh: 'stem', dongY: false,
+            tomTat: 'Sản phẩm do nhóm học sinh khối 8 thực hiện, ứng dụng cảm biến độ ẩm để tiết kiệm nước cho vườn trường.',
+            noiDung: 'Sau 6 tuần thực hiện, nhóm học sinh khối 8 thuộc Câu lạc bộ STEM (HS_DEMO_15, HS_DEMO_16, HS_DEMO_18) đã hoàn thành mô hình tưới cây tự động sử dụng cảm biến độ ẩm đất.\nMô hình được lắp đặt thử nghiệm tại vườn trường, giúp giảm khoảng 30% lượng nước tưới so với tưới thủ công. Giáo viên phụ trách GV_DEMO_04 cho biết câu lạc bộ sẽ tiếp tục hoàn thiện sản phẩm để tham gia cuộc thi khoa học kĩ thuật.\nCâu lạc bộ sinh hoạt vào chiều thứ Năm hằng tuần, chào đón các học sinh yêu thích khoa học tham gia.' },
+          { id: 't2', tieuDe: 'Thông tin dự kiến về tuyển sinh lớp 6 năm học 2027–2028', chuyenMuc: 'tuyen-sinh', ngay: '2026-11-25', hinh: 'truong', dongY: false,
+            tomTat: 'Nhà trường cung cấp thông tin dự kiến để cha mẹ học sinh lớp 5 trên địa bàn chủ động chuẩn bị.',
+            noiDung: 'Năm học 2027–2028, nhà trường dự kiến tuyển 6 lớp 6 với khoảng 240 học sinh; đối tượng là học sinh hoàn thành chương trình tiểu học cư trú trên địa bàn xã Minh Họa.\nPhương thức tuyển sinh dự kiến là xét tuyển. Hồ sơ có thể nộp trực tuyến hoặc trực tiếp tại văn phòng nhà trường theo thời gian quy định trong kế hoạch chính thức.\nThông tin trên là dự kiến, mang tính tham khảo. Kế hoạch chính thức sẽ được nhà trường công bố sau khi được cấp có thẩm quyền phê duyệt.' },
+          { id: 't1', tieuDe: 'Sôi nổi các hoạt động chào mừng Ngày Nhà giáo Việt Nam 20/11', chuyenMuc: 'hoat-dong', ngay: '2026-11-20', hinh: 'hoa', dongY: false,
+            tomTat: 'Chuỗi hoạt động thi đua, văn nghệ và hội giảng diễn ra trong tháng 11, góp phần tôn vinh đội ngũ nhà giáo.',
+            noiDung: 'Hướng tới kỷ niệm Ngày Nhà giáo Việt Nam 20/11, nhà trường đã phát động đợt thi đua “Hoa điểm tốt” trong toàn thể học sinh từ ngày 01/11 đến ngày 18/11/2026.\nTrong đợt thi đua, các lớp đã đăng ký nhiều tiết học tốt, thực hiện báo tường và tham gia hội diễn văn nghệ. Tổ Khoa học xã hội và Tổ Khoa học tự nhiên tổ chức 12 tiết hội giảng ứng dụng công nghệ thông tin trong dạy học.\nLễ kỷ niệm diễn ra trang trọng vào sáng ngày 20/11/2026 với sự tham dự của đại diện Ban đại diện cha mẹ học sinh và toàn thể cán bộ, giáo viên, nhân viên, học sinh nhà trường.' }
+        ],
+        thongBao: [
+          { id: 'n5', tieuDe: 'Lịch nghỉ Tết Dương lịch năm 2027', ngay: '2026-12-16', quanTrong: true,
+            noiDung: 'Học sinh toàn trường nghỉ học ngày 01/01/2027 (thứ Sáu). Các lớp đi học trở lại vào thứ Hai, ngày 04/01/2027.' },
+          { id: 'n4', tieuDe: 'Họp cha mẹ học sinh cuối học kì I', ngay: '2026-12-14', quanTrong: true,
+            noiDung: 'Thời gian: 07 giờ 30, Chủ nhật ngày 17/01/2027, tại các phòng học. Nội dung: thông báo kết quả học kì I và kế hoạch học kì II.' },
+          { id: 'n3', tieuDe: 'Kế hoạch ôn tập cuối học kì I đối với khối 9', ngay: '2026-12-10', quanTrong: false,
+            noiDung: 'Các lớp khối 9 ôn tập vào buổi chiều thứ Ba và thứ Năm, bắt đầu từ ngày 15/12/2026. Giáo viên chủ nhiệm thông báo lịch chi tiết tới cha mẹ học sinh.' },
+          { id: 'n2', tieuDe: 'Hưởng ứng tháng an toàn giao thông', ngay: '2026-12-05', quanTrong: false,
+            noiDung: 'Đề nghị học sinh đội mũ bảo hiểm đúng quy cách khi ngồi trên xe mô tô, xe gắn máy, xe đạp điện; không đi xe dàn hàng ngang.' },
+          { id: 'n1', tieuDe: 'Lịch tiếp nhận ý kiến của cha mẹ học sinh tháng 12', ngay: '2026-12-01', quanTrong: false,
+            noiDung: 'Văn phòng nhà trường tiếp nhận ý kiến vào sáng thứ Hai và thứ Năm hằng tuần, từ 07 giờ 30 đến 11 giờ 00.' }
+        ]
+      }
+    },
+    THPT: {
+      school: 'Trường THPT Minh Họa',
+      initials: 'PT',
+      slogan: 'Tri thức – Bản lĩnh – Hội nhập',
+      email: 'lienhe@thptminhhoa.example',
+      accentSvg: '<svg width="52" height="36" viewBox="0 0 52 36" fill="none"><path class="pt-wave" d="M4 26c8-8 14 2 22-6s14 2 22-8" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/><circle class="pt-node" cx="12" cy="22" r="3" fill="#fff"/><circle class="pt-node" cx="26" cy="20" r="3.5" fill="#7dd3fc" style="animation-delay:.7s"/><circle class="pt-node" cx="42" cy="14" r="3" fill="#fff" style="animation-delay:1.4s"/></svg>',
+      heroDesc: 'Đổi mới dạy học gắn với phân tích phổ điểm thi thử tốt nghiệp THPT, tư vấn hướng nghiệp, tuyển sinh lớp 10 và vận hành quản trị số eOffice chữ ký số tại xã Minh Họa, tỉnh Nghệ An.',
+      heroBtn1: 'Tin tức – Sự kiện',
+      heroBtn2: 'Tuyển sinh lớp 10',
+      heroBtn2Href: '#tuyen-sinh',
+      heroSvg: '<svg viewBox="0 0 480 270" role="img" aria-label="Hình minh họa Trường THPT Minh Họa">' +
+        '<defs><linearGradient id="gTroiPT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#312e81"/><stop offset="1" stop-color="#0284c7"/></linearGradient></defs>' +
+        '<rect width="480" height="270" fill="url(#gTroiPT)"/>' +
+        '<path class="pt-wave" d="M0 210 Q120 175 240 205 T480 185 L480 270 L0 270 Z" fill="#1e1b4b" opacity=".55"/>' +
+        '<path class="pt-wave" d="M0 225 Q140 195 280 220 T480 205" fill="none" stroke="#38bdf8" stroke-width="3" opacity=".8"/>' +
+        '<line x1="70" y1="70" x2="140" y2="48" stroke="#7dd3fc" stroke-width="1.5" opacity=".5"/><line x1="140" y1="48" x2="210" y2="76" stroke="#7dd3fc" stroke-width="1.5" opacity=".5"/>' +
+        '<line x1="330" y1="62" x2="405" y2="45" stroke="#7dd3fc" stroke-width="1.5" opacity=".5"/><line x1="405" y1="45" x2="430" y2="100" stroke="#7dd3fc" stroke-width="1.5" opacity=".5"/>' +
+        '<circle class="pt-node" cx="70" cy="70" r="5" fill="#7dd3fc"/><circle class="pt-node" cx="140" cy="48" r="6" fill="#fff" style="animation-delay:.5s"/><circle class="pt-node" cx="210" cy="76" r="4" fill="#38bdf8" style="animation-delay:1s"/>' +
+        '<circle class="pt-node" cx="330" cy="62" r="5" fill="#fff" style="animation-delay:.7s"/><circle class="pt-node" cx="405" cy="45" r="6" fill="#38bdf8" style="animation-delay:1.2s"/><circle class="pt-node" cx="430" cy="100" r="4" fill="#7dd3fc" style="animation-delay:1.6s"/>' +
+        '<rect x="130" y="114" width="220" height="108" rx="6" fill="#fff"/><polygon points="116,118 240,66 364,118" fill="#0284c7"/>' +
+        '<rect x="214" y="88" width="52" height="22" rx="4" fill="#fff"/><text x="240" y="104" text-anchor="middle" font-size="14" font-weight="800" fill="#312e81" font-family="Arial, sans-serif">PT</text>' +
+        '<rect x="150" y="136" width="26" height="24" rx="3" fill="#e0e7ff" stroke="#312e81" stroke-width="2"/><rect x="186" y="136" width="26" height="24" rx="3" fill="#e0e7ff" stroke="#312e81" stroke-width="2"/>' +
+        '<rect x="268" y="136" width="26" height="24" rx="3" fill="#e0e7ff" stroke="#312e81" stroke-width="2"/><rect x="304" y="136" width="26" height="24" rx="3" fill="#e0e7ff" stroke="#312e81" stroke-width="2"/>' +
+        '<rect x="220" y="168" width="40" height="54" rx="3" fill="#312e81"/></svg>',
+      chuyenMuc: [
+        { id: 'hoat-dong', ten: 'eOffice & Chữ ký số' },
+        { id: 'tuyen-sinh', ten: 'Tuyển sinh lớp 10' },
+        { id: 'kiem-tra', ten: 'Phổ điểm thi thử TN' },
+        { id: 'doi', ten: 'Hướng nghiệp & Đoàn trường' },
+        { id: 'guong-sang', ten: 'Gương sáng học đường' },
+        { id: 'cau-lac-bo', ten: 'CLB Học thuật & STEM' }
+      ],
+      navCm: [
+        { href: '#tuyen-sinh', nav: 'tuyen-sinh', label: 'Tuyển sinh lớp 10' },
+        { href: '#cau-lac-bo', nav: 'cau-lac-bo', label: 'CLB Học thuật & STEM' },
+        { href: '#guong-sang', nav: 'guong-sang', label: 'Gương sáng học đường' },
+        { href: '#tin-tuc/kiem-tra', nav: 'tin-tuc/kiem-tra', label: 'Phổ điểm thi thử TN' },
+        { href: '#tin-tuc/doi', nav: 'tin-tuc/doi', label: 'Hướng nghiệp & Đoàn' }
+      ],
+      stats: [['24', 'lớp học'], ['960', 'học sinh THPT'], ['68', 'CB, giáo viên, nhân viên'], ['100%', 'eOffice chữ ký số']],
+      chart: [['Khối 10', 330], ['Khối 11', 320], ['Khối 12', 310]],
+      chartMax: 360,
+      chartColors: ['#312e81', '#0284c7'],
+      chartCaption: 'Số học sinh theo khối, năm học 2026–2027 (dữ liệu mẫu).',
+      specCards: [
+        { href: '#tuyen-sinh', icon: 'truong', cm: 'tuyen-sinh', title: 'Tuyển sinh lớp 10', desc: 'Chỉ tiêu, tổ hợp môn lựa chọn và mốc thời gian dự kiến.' },
+        { href: '#cau-lac-bo', icon: 'stem', cm: 'cau-lac-bo', title: 'CLB Học thuật & Hướng nghiệp', desc: '6 câu lạc bộ nghiên cứu khoa học, tin học và kỹ năng nghề nghiệp.' },
+        { href: '#guong-sang', icon: 'cup', cm: 'guong-sang', title: 'Gương sáng học đường', desc: 'Chỉ đăng khi có sự đồng ý của cha mẹ học sinh.' }
+      ],
+      kenhBannerTitle: 'Kênh kết nối phụ huynh & Quản trị số',
+      kenhBannerDesc: 'Công bố minh bạch phổ điểm thi thử tốt nghiệp, tư vấn hướng nghiệp và quy định liên lạc giữa nhà trường với gia đình.',
+      kenhBannerBtn: 'Xem quy định các kênh',
+      tuyenSinh: {
+        title: 'Tuyển sinh lớp 10 năm học 2027–2028',
+        navLabel: 'Tuyển sinh lớp 10',
+        desc: 'Thông tin dự kiến tuyển sinh lớp 10 và định hướng tổ hợp môn lựa chọn (dữ liệu mẫu).',
+        chiTieu: '8 lớp',
+        chiTieuSub: 'Khoảng 330 học sinh lớp 10',
+        doiTuong: 'Học sinh tốt nghiệp THCS trong độ tuổi quy định, đăng ký dự tuyển theo kế hoạch của Sở GD&ĐT.',
+        phuongThuc: 'Thi tuyển kết hợp tư vấn chọn tổ hợp môn lựa chọn Chương trình GDPT 2018.',
+        buoc: [['Tháng 5/2027', 'Công bố chỉ tiêu tuyển sinh lớp 10 và các tổ hợp môn lựa chọn'], ['Tháng 6/2027', 'Tổ chức kỳ thi tuyển sinh vào lớp 10 THPT'], ['Tháng 7/2027', 'Công bố điểm chuẩn, danh sách trúng tuyển và nhận hồ sơ nhập học'], ['Tháng 8/2027', 'Tư vấn hướng nghiệp, phân lớp theo tổ hợp môn']],
+        hoSo: ['Phiếu đăng ký dự tuyển lớp 10 (trực tuyến trên cổng tuyển sinh)', 'Học bạ THCS (bản chính) và Giấy chứng nhận tốt nghiệp THCS tạm thời', 'Bản sao giấy khai sinh', 'Giấy xác nhận chế độ ưu tiên (nếu có)']
+      },
+      clbTitle: 'CLB Học thuật & Hướng nghiệp',
+      clbDesc: 'Môi trường nghiên cứu khoa học, rèn luyện bản lĩnh và định hướng nghề nghiệp cho học sinh THPT.',
+      clb: [
+        { ten: 'CLB Nghiên cứu khoa học – STEM', lich: 'Chiều thứ Năm', gv: 'GV_DEMO_04', tv: 38, icon: 'stem', cm: 'cau-lac-bo' },
+        { ten: 'CLB Tin học & Chuyển đổi số', lich: 'Chiều thứ Ba', gv: 'GV_DEMO_07', tv: 34, icon: 'lich', cm: 'hoat-dong' },
+        { ten: 'CLB Hướng nghiệp – Khởi nghiệp', lich: 'Chiều thứ Tư', gv: 'GV_DEMO_02', tv: 45, icon: 'loa', cm: 'doi' },
+        { ten: 'CLB Tiếng Anh & Hùng biện', lich: 'Chiều thứ Sáu', gv: 'GV_DEMO_06', tv: 42, icon: 'hoa', cm: 'tuyen-sinh' },
+        { ten: 'CLB Thể thao – Bóng chuyền', lich: 'Chiều thứ Hai', gv: 'GV_DEMO_08', tv: 36, icon: 'cup', cm: 'guong-sang' },
+        { ten: 'CLB Truyền thông học đường', lich: 'Sáng thứ Bảy', gv: 'GV_DEMO_03', tv: 26, icon: 'co', cm: 'kiem-tra' }
+      ],
+      guongTitle: 'Gương sáng học đường',
+      guongDesc: 'Tôn vinh học sinh tiêu biểu trong học tập, nghiên cứu khoa học và hoạt động xã hội.',
+      guong: [
+        { ma: 'HS_DEMO_10', lop: '12A1', nd: 'Đạt giải Nhất kỳ thi Học sinh giỏi môn Vật lý lớp 12 cấp tỉnh.' },
+        { ma: 'HS_DEMO_15', lop: '11A3', nd: 'Đạt giải Nhì Cuộc thi Khoa học kỹ thuật cấp tỉnh.' },
+        { ma: 'HS_DEMO_22', lop: '10A2', nd: 'Thủ khoa đầu vào kỳ thi tuyển sinh lớp 10 của trường.' },
+        { ma: 'HS_DEMO_08', lop: '12A4', nd: 'Đoàn viên tiêu biểu dẫn dắt chiến dịch Hoa phượng đỏ.' }
+      ],
+      kenh: [
+        { ten: 'Trang thông tin điện tử & Cổng eOffice', muc: 'cong-khai', mucDich: 'Công bố tin hoạt động, phổ điểm thi thử tốt nghiệp chung và văn bản điều hành qua eOffice chữ ký số.',
+          duoc: ['Thông tin tuyển sinh lớp 10', 'Phổ điểm chung thi thử tốt nghiệp THPT', 'Lịch tư vấn hướng nghiệp'],
+          khong: ['Bảng điểm cá nhân theo họ tên', 'Thông tin đời tư của học sinh'],
+          nguoi: 'Phó Hiệu trưởng phụ trách chuyển đổi số', phanHoi: 'Trong 2 ngày làm việc' },
+        { ten: 'Nhóm Zalo lớp THPT', muc: 'noi-bo', mucDich: 'Thông báo lịch học, lịch thi thử, chuyên đề hướng nghiệp giữa GVCN và phụ huynh/học sinh.',
+          duoc: ['Lịch ôn tập, lịch thi thử', 'Thông báo thủ tục hồ sơ tuyển sinh, hướng nghiệp'],
+          khong: ['Công khai điểm thi thử của từng học sinh', 'Phê bình cá nhân trước tập thể'],
+          nguoi: 'Giáo viên chủ nhiệm', phanHoi: 'Trong 24 giờ (ngày làm việc)' },
+        { ten: 'Sổ điểm điện tử & Học bạ số (chữ ký số)', muc: 'rieng-tu', mucDich: 'Cung cấp kết quả học tập, kết quả thi thử riêng tư cho từng học sinh và gia đình.',
+          duoc: ['Điểm số, nhận xét năng lực của từng học sinh', 'Tư vấn chọn tổ hợp môn và hướng nghiệp cá nhân'],
+          khong: ['Thông tin điểm số của học sinh khác'],
+          nguoi: 'Giáo viên chủ nhiệm, giáo viên bộ môn', phanHoi: 'Trong 2 ngày làm việc' },
+        { ten: 'Họp phụ huynh & Tư vấn hướng nghiệp', muc: 'noi-bo', mucDich: 'Trao đổi kế hoạch ôn thi tốt nghiệp THPT, tuyển sinh đại học – cao đẳng và phân luồng nghề.',
+          duoc: ['Phổ điểm chung khối 12', 'Định hướng ngành nghề phù hợp'],
+          khong: ['So sánh, gây áp lực công khai trước tập thể'],
+          nguoi: 'Hiệu trưởng; giáo viên chủ nhiệm', phanHoi: 'Tại buổi họp' },
+        { ten: 'Hộp thư góp ý', muc: 'rieng-tu', mucDich: 'Tiếp nhận phản ánh, kiến nghị về dạy học, hướng nghiệp và dịch vụ công.',
+          duoc: ['Góp ý, đề xuất cải tiến chất lượng'],
+          khong: ['Công khai danh tính người góp ý'],
+          nguoi: 'Tổ tiếp nhận nhà trường', phanHoi: 'Trong 3 ngày làm việc' }
+      ],
+      gioiThieu: '<p>Trường THPT Minh Họa có quy mô 24 lớp học với gần 1.000 học sinh, đội ngũ 68 cán bộ, giáo viên đạt chuẩn và trên chuẩn. Nhà trường đầu tư đồng bộ phòng học thông minh, phòng thí nghiệm và hạ tầng quản trị số.</p><p>100% quy trình duyệt kế hoạch bài dạy, sổ điểm và văn bản điều hành được thực hiện trên nền tảng eOffice gắn chữ ký số, giúp nâng cao hiệu quả quản lý, phân tích phổ điểm thi thử tốt nghiệp THPT và hỗ trợ tư vấn hướng nghiệp sát thực tế.</p>',
+      orgUnits: ['Tổ Toán – Tin', 'Tổ Lý – Hóa – Sinh', 'Tổ Ngữ văn – Sử – Địa – Ngoại ngữ'],
+      mau: {
+        phienBan: 1,
+        tinTuc: [
+          { id: 't6', tieuDe: 'Phân tích phổ điểm thi thử tốt nghiệp THPT lần 1 năm học 2026–2027', chuyenMuc: 'kiem-tra', ngay: '2026-12-15', hinh: 'lich', dongY: false,
+            tomTat: 'Tổ chuyên môn rà soát phổ điểm các môn thi thử tốt nghiệp THPT để điều chỉnh kế hoạch ôn tập phân hóa theo nhóm năng lực.',
+            noiDung: 'Sau đợt thi thử tốt nghiệp THPT lần 1 dành cho khối 12, Hội đồng chuyên môn Trường THPT Minh Họa đã tổng hợp phổ điểm chung (dữ liệu ẩn danh).\nKết quả cho thấy tỷ lệ bài thi đạt từ 5,0 điểm trở lên ở môn Toán và Ngữ văn tăng 4,5% so với cùng kỳ năm trước. Các tổ chuyên môn tiếp tục phân nhóm học sinh để hỗ trợ phụ đạo kịp thời, không công bố điểm số cá nhân công khai.' },
+          { id: 't5', tieuDe: 'Thông tin dự kiến tuyển sinh lớp 10 và tư vấn chọn tổ hợp môn năm học 2027–2028', chuyenMuc: 'tuyen-sinh', ngay: '2026-12-12', hinh: 'truong', dongY: false,
+            tomTat: 'Dự kiến tuyển 8 lớp 10 với 4 nhóm tổ hợp môn lựa chọn gắn với định hướng khối thi đại học và nghề nghiệp.',
+            noiDung: 'Chuẩn bị cho kỳ tuyển sinh lớp 10 năm học 2027–2028, Trường THPT Minh Họa công bố sớm các tổ hợp môn lựa chọn theo Chương trình GDPT 2018.\nNhà trường sẽ tổ chức buổi tư vấn trực tiếp giúp học sinh lớp 9 và cha mẹ lựa chọn tổ hợp phù hợp với sở trường và định hướng hướng nghiệp lâu dài.' },
+          { id: 't4', tieuDe: 'Vận hành đồng bộ eOffice chữ ký số trong quản lý chuyên môn', chuyenMuc: 'hoat-dong', ngay: '2026-12-09', hinh: 'stem', dongY: false,
+            tomTat: '100% giáo án, hồ sơ tổ chuyên môn và văn bản hành chính được ký duyệt điện tử qua hệ thống eOffice chữ ký số.',
+            noiDung: 'Từ đầu năm học 2026–2027, Trường THPT Minh Họa đưa vào vận hành quy trình eOffice chữ ký số cho toàn thể cán bộ, giáo viên.\nViệc ký duyệt kế hoạch bài dạy và sổ điểm điện tử giúp giảm giấy tờ hành chính, bảo đảm tính pháp lý và tiết kiệm thời gian cho giáo viên tập trung vào chuyên môn.' },
+          { id: 't3', tieuDe: 'Ngày hội Hướng nghiệp “Chọn đúng ngành – Vững tương lai” cho khối 11, 12', chuyenMuc: 'doi', ngay: '2026-12-05', hinh: 'loa', dongY: false,
+            tomTat: 'Cung cấp thông tin thị trường lao động, tuyển sinh đại học – cao đẳng và kỹ năng chọn nghề phù hợp năng lực.',
+            noiDung: 'Đoàn trường phối hợp với Ban Tư vấn hướng nghiệp tổ chức chuyên đề “Chọn đúng ngành – Vững tương lai”.\nHọc sinh được trải nghiệm bài trắc nghiệm sở thích nghề nghiệp và giải đáp thắc mắc về các phương thức xét tuyển đại học, cao đẳng, học nghề.' },
+          { id: 't2', tieuDe: 'HS_DEMO_10 đạt giải Nhất Học sinh giỏi môn Vật lý cấp tỉnh', chuyenMuc: 'guong-sang', ngay: '2026-12-02', hinh: 'cup', dongY: true,
+            tomTat: 'Bài viết sử dụng mã ẩn danh và được đăng sau khi có sự đồng ý của cha mẹ học sinh.',
+            noiDung: 'Em HS_DEMO_10, lớp 12A1, đã xuất sắc đạt giải Nhất môn Vật lý trong kỳ thi chọn học sinh giỏi cấp tỉnh.\nNhà trường chúc mừng thành tích của em bằng mã ẩn danh sau khi nhận được sự đồng ý của cha mẹ học sinh.' },
+          { id: 't1', tieuDe: 'CLB Nghiên cứu khoa học giới thiệu dự án phân tích dữ liệu học tập', chuyenMuc: 'cau-lac-bo', ngay: '2026-11-24', hinh: 'hoa', dongY: false,
+            tomTat: 'Nhóm học sinh khối 11 trình bày đề tài ứng dụng công cụ số hỗ trợ tự học và ôn luyện trắc nghiệm.',
+            noiDung: 'CLB Nghiên cứu khoa học – STEM tổ chức buổi báo cáo đề tài của nhóm học sinh khối 11 dưới sự hướng dẫn của GV_DEMO_04.' }
+        ],
+        thongBao: [
+          { id: 'n5', tieuDe: 'Công bố phổ điểm thi thử tốt nghiệp THPT lần 1 và lịch tư vấn hướng nghiệp', ngay: '2026-12-16', quanTrong: true,
+            noiDung: 'Phổ điểm chung đã được tổng hợp theo từng môn. Cha mẹ và học sinh khối 12 xem điểm chi tiết trên Sổ điểm điện tử bằng tài khoản riêng.' },
+          { id: 'n4', tieuDe: 'Lịch nghỉ Tết Dương lịch năm 2027', ngay: '2026-12-15', quanTrong: true,
+            noiDung: 'Học sinh toàn trường nghỉ học ngày 01/01/2027 (thứ Sáu) và đi học trở lại vào thứ Hai, ngày 04/01/2027.' },
+          { id: 'n3', tieuDe: 'Nhắc nhở hoàn tất ký số giáo án tháng 12 trên eOffice', ngay: '2026-12-10', quanTrong: false,
+            noiDung: 'Tổ trưởng chuyên môn kiểm tra và ký duyệt hồ sơ trên eOffice chữ ký số trước ngày 25/12/2026.' },
+          { id: 'n2', tieuDe: 'Lịch tư vấn tuyển sinh lớp 10 và chọn tổ hợp môn', ngay: '2026-12-06', quanTrong: false,
+            noiDung: 'Nhà trường mở chuyên mục giải đáp trực tuyến về tổ hợp môn lớp 10 từ tháng 01/2027.' },
+          { id: 'n1', tieuDe: 'An toàn giao thông học đường đối với học sinh đi xe gắn máy, xe đạp điện', ngay: '2026-12-01', quanTrong: false,
+            noiDung: 'Đề nghị học sinh chấp hành nghiêm quy định đội mũ bảo hiểm và không điều khiển xe phân khối lớn khi chưa đủ tuổi.' }
+        ]
+      }
+    }
   };
+
+  var CFG = LV_DATA[LV];
+  var CHUYEN_MUC = CFG.chuyenMuc;
+  var MAU = CFG.mau;
+  var KENH = CFG.kenh;
+  var CLB = CFG.clb;
+  var GUONG = CFG.guong;
+  var HERO_SVG = CFG.heroSvg;
+
+  $('bieuTrung').textContent = CFG.initials;
+  $('tenTruong').textContent = CFG.school;
+  $('khauHieuTruong').textContent = CFG.slogan;
+  $('lvAccent').innerHTML = CFG.accentSvg;
+  $('footerBieuTrung').textContent = CFG.initials;
+  $('footerTruong').textContent = CFG.school;
+  $('footerKhauHieu').textContent = CFG.slogan;
+  $('footerEmail').textContent = CFG.email;
+  $('footerBanQuyen').textContent = '© 2026 ' + CFG.school + '. Bảo lưu mọi quyền.';
+  $('navCm').innerHTML = CFG.navCm.map(function (c) {
+    return '<a href="' + c.href + '" data-nav="' + c.nav + '">' + esc(c.label) + '</a>';
+  }).join('');
+  $('footerCm').innerHTML = CFG.navCm.map(function (c) {
+    return '<li><a href="' + c.href + '">' + esc(c.label) + '</a></li>';
+  }).join('');
 
   var CONG_KHAI = [
     { ten: 'Thông tin chung về cơ sở giáo dục', namHoc: '2026–2027', capNhat: '2026-09-10' },
@@ -432,44 +1023,7 @@ main{flex:1;padding:24px 0 40px}
     { ten: 'Kết quả kiểm định chất lượng giáo dục', namHoc: '2025–2026', capNhat: '2026-06-30' }
   ];
 
-  var KENH = [
-    { ten: 'Trang thông tin điện tử của trường (website)', muc: 'cong-khai', mucDich: 'Công bố tin tức, thông báo chung và các nội dung công khai của nhà trường.',
-      duoc: ['Tin hoạt động, sự kiện', 'Thông báo chung, kế hoạch', 'Nội dung công khai', 'Gương sáng khi có đồng ý của cha mẹ'],
-      khong: ['Thông tin cá nhân của học sinh', 'Điểm số, nhận xét cá nhân', 'Hình ảnh chưa được đồng ý'],
-      nguoi: 'Phó Hiệu trưởng phụ trách truyền thông', phanHoi: 'Trong 2 ngày làm việc' },
-    { ten: 'Nhóm Zalo lớp', muc: 'noi-bo', mucDich: 'Trao đổi nhanh các thông tin chung của lớp giữa giáo viên chủ nhiệm và cha mẹ học sinh.',
-      duoc: ['Lịch học, lịch hoạt động của lớp', 'Nhắc nhở chung', 'Thông báo của nhà trường'],
-      khong: ['Điểm số, nhận xét từng học sinh', 'Phê bình học sinh trước tập thể', 'Quảng cáo, nội dung không liên quan'],
-      nguoi: 'Giáo viên chủ nhiệm', phanHoi: 'Trong 24 giờ (ngày làm việc)' },
-    { ten: 'Sổ liên lạc điện tử', muc: 'rieng-tu', mucDich: 'Trao đổi riêng về kết quả học tập, rèn luyện của từng học sinh với gia đình.',
-      duoc: ['Điểm số, nhận xét của học sinh', 'Tình hình chuyên cần', 'Trao đổi riêng với cha mẹ'],
-      khong: ['Thông tin của học sinh khác', 'Nội dung không thuộc phạm vi học tập'],
-      nguoi: 'Giáo viên chủ nhiệm, giáo viên bộ môn', phanHoi: 'Trong 2 ngày làm việc' },
-    { ten: 'Họp phụ huynh', muc: 'noi-bo', mucDich: 'Trao đổi trực tiếp về kế hoạch, kết quả giáo dục chung của lớp và nhà trường.',
-      duoc: ['Tình hình chung của lớp', 'Kế hoạch học kì, năm học', 'Các nội dung cần cha mẹ phối hợp'],
-      khong: ['Nêu tên phê bình học sinh trước tập thể', 'Công bố thông tin riêng của gia đình'],
-      nguoi: 'Hiệu trưởng; giáo viên chủ nhiệm', phanHoi: 'Tại buổi họp hoặc trong 3 ngày làm việc' },
-    { ten: 'Hộp thư góp ý', muc: 'rieng-tu', mucDich: 'Tiếp nhận ý kiến, phản ánh, kiến nghị của cha mẹ học sinh và người dân.',
-      duoc: ['Góp ý, đề xuất', 'Phản ánh, kiến nghị'],
-      khong: ['Công khai danh tính người góp ý', 'Chuyển tiếp nội dung cho người không có trách nhiệm'],
-      nguoi: 'Bộ phận tiếp nhận do Hiệu trưởng phân công', phanHoi: 'Trong 5 ngày làm việc' }
-  ];
   var TEN_MUC = { 'cong-khai': 'Công khai', 'noi-bo': 'Nội bộ', 'rieng-tu': 'Riêng tư' };
-
-  var CLB = [
-    { ten: 'Câu lạc bộ STEM', lich: 'Chiều thứ Năm', gv: 'GV_DEMO_04', tv: 32, icon: 'stem', cm: 'cau-lac-bo' },
-    { ten: 'Câu lạc bộ Tiếng Anh', lich: 'Chiều thứ Ba', gv: 'GV_DEMO_06', tv: 40, icon: 'loa', cm: 'hoat-dong' },
-    { ten: 'Câu lạc bộ Văn học – Đọc sách', lich: 'Chiều thứ Tư', gv: 'GV_DEMO_02', tv: 28, icon: 'hoa', cm: 'guong-sang' },
-    { ten: 'Câu lạc bộ Bóng đá', lich: 'Chiều thứ Sáu', gv: 'GV_DEMO_08', tv: 36, icon: 'cup', cm: 'doi' },
-    { ten: 'Câu lạc bộ Cờ vua', lich: 'Chiều thứ Hai', gv: 'GV_DEMO_05', tv: 24, icon: 'lich', cm: 'kiem-tra' },
-    { ten: 'Câu lạc bộ Mĩ thuật', lich: 'Sáng thứ Bảy', gv: 'GV_DEMO_03', tv: 22, icon: 'co', cm: 'tuyen-sinh' }
-  ];
-  var GUONG = [
-    { ma: 'HS_DEMO_07', lop: '9A', nd: 'Giải Nhất học sinh giỏi môn Toán lớp 9 cấp tỉnh.' },
-    { ma: 'HS_DEMO_12', lop: '8B', nd: 'Nhặt được ví tiền, chủ động trả lại người đánh rơi.' },
-    { ma: 'HS_DEMO_03', lop: '7C', nd: 'Vượt khó vươn lên, đạt danh hiệu Học sinh Xuất sắc.' },
-    { ma: 'HS_DEMO_21', lop: '6A', nd: 'Huy chương Bạc môn điền kinh tại Hội khỏe Phù Đổng cấp trường.' }
-  ];
 
   /* ---------- Tiện ích ---------- */
   function $(id) { return document.getElementById(id); }
@@ -588,18 +1142,6 @@ main{flex:1;padding:24px 0 40px}
     var m = MAU_CM[cm] || MAU_CM['hoat-dong'];
     return '<div class="bieu-tuong" style="background:' + m[0] + ';width:' + kt + 'px;height:' + kt + 'px;overflow:hidden"><svg viewBox="70 20 180 140" width="100%" height="100%" aria-hidden="true">' + (VE[loai] || VE.truong)(m[1]) + '</svg></div>';
   }
-  var HERO_SVG = '<svg viewBox="0 0 480 270" role="img" aria-label="Hình minh họa ngôi trường">' +
-    '<defs><linearGradient id="gTroi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#eff6ff"/></linearGradient></defs>' +
-    '<rect width="480" height="270" fill="url(#gTroi)"/><circle cx="404" cy="58" r="30" fill="#fde68a"/>' +
-    '<g fill="#fff"><ellipse cx="110" cy="52" rx="40" ry="14"/><ellipse cx="140" cy="44" rx="26" ry="14"/><ellipse cx="320" cy="80" rx="32" ry="11"/></g>' +
-    '<rect y="222" width="480" height="48" fill="#86efac"/><polygon points="222,222 258,222 292,270 188,270" fill="#fef3c7"/>' +
-    '<rect x="120" y="118" width="240" height="106" fill="#fff"/><polygon points="104,122 240,62 376,122" fill="#1d4ed8"/>' +
-    '<rect x="214" y="88" width="52" height="24" rx="5" fill="#fff"/><text x="240" y="105" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8" font-family="Arial, sans-serif">MH</text>' +
-    [136, 170, 284, 318].map(function (x) { return [136, 176].map(function (y) { return '<rect x="' + x + '" y="' + y + '" width="26" height="22" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>'; }).join(''); }).join('') +
-    '<rect x="220" y="166" width="40" height="58" rx="3" fill="#1d4ed8"/><circle cx="252" cy="196" r="2.5" fill="#fde68a"/>' +
-    '<line x1="64" y1="88" x2="64" y2="224" stroke="#64748b" stroke-width="4"/><rect x="66" y="88" width="46" height="30" fill="#dc2626"/>' + ngoiSao(89, 103, 9, '#facc15') +
-    '<rect x="416" y="188" width="8" height="36" fill="#92400e"/><circle cx="420" cy="176" r="28" fill="#22c55e"/><circle cx="452" cy="200" r="16" fill="#16a34a"/>' +
-    '<rect x="26" y="196" width="6" height="28" fill="#92400e"/><circle cx="29" cy="186" r="18" fill="#16a34a"/></svg>';
 
   /* ---------- Dữ liệu ---------- */
   function hopLe(d) { return d && Array.isArray(d.tinTuc) && Array.isArray(d.thongBao); }
@@ -658,19 +1200,21 @@ main{flex:1;padding:24px 0 40px}
       '<div class="ngay">' + IC.lich + ngayVN(n.ngay) + '</div></li>';
   }
   function bieuDoKhoi() {
-    var d = [['Khối 6', 172], ['Khối 7', 165], ['Khối 8', 158], ['Khối 9', 147]], max = 180;
+    var d = CFG.chart, max = CFG.chartMax, col = CFG.chartColors;
+    var step = Math.floor(260 / d.length), w = Math.min(48, step - 16), x0 = Math.round((300 - d.length * step + (step - w)) / 2);
     var s = '<svg viewBox="0 0 300 150" role="img" aria-label="Biểu đồ số học sinh theo khối">';
     d.forEach(function (k, i) {
-      var h = Math.round(k[1] / max * 96), x = 22 + i * 70;
-      s += '<rect x="' + x + '" y="' + (112 - h) + '" width="44" height="' + h + '" rx="6" fill="' + (i === 0 ? '#1d4ed8' : '#60a5fa') + '"/>' +
-        '<text x="' + (x + 22) + '" y="' + (106 - h) + '" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a" font-family="Arial, sans-serif">' + k[1] + '</text>' +
-        '<text x="' + (x + 22) + '" y="134" text-anchor="middle" font-size="14" fill="#475569" font-family="Arial, sans-serif">' + k[0] + '</text>';
+      var h = Math.round(k[1] / max * 96), x = x0 + i * step;
+      s += '<rect x="' + x + '" y="' + (112 - h) + '" width="' + w + '" height="' + h + '" rx="6" fill="' + (i === 0 ? col[0] : col[1]) + '"/>' +
+        '<text x="' + (x + w / 2) + '" y="' + (106 - h) + '" text-anchor="middle" font-size="13" font-weight="700" fill="' + col[0] + '" font-family="Arial, sans-serif">' + k[1] + '</text>' +
+        '<text x="' + (x + w / 2) + '" y="134" text-anchor="middle" font-size="12" fill="#475569" font-family="Arial, sans-serif">' + esc(k[0]) + '</text>';
     });
     return s + '<line x1="10" y1="112" x2="290" y2="112" stroke="#cbd5e1" stroke-width="2"/></svg>';
   }
   function soLieu() {
-    return '<div class="so-lieu"><div class="o-so"><b>18</b>lớp học</div><div class="o-so"><b>642</b>học sinh</div>' +
-      '<div class="o-so"><b>41</b>cán bộ, giáo viên, nhân viên</div><div class="o-so"><b>8</b>câu lạc bộ</div></div>';
+    return '<div class="so-lieu">' + CFG.stats.map(function (st) {
+      return '<div class="o-so"><b>' + esc(st[0]) + '</b>' + esc(st[1]) + '</div>';
+    }).join('') + '</div>';
   }
   function dauMuc(tieuDe, moTa, phai) {
     return '<div class="dau-muc"><div><h1>' + tieuDe + '</h1><p>' + moTa + '</p></div>' + (phai || '') + '</div>';
@@ -682,20 +1226,20 @@ main{flex:1;padding:24px 0 40px}
   TRANG['trang-chu'] = function () {
     var moi = dsTin().slice(0, 3);
     var qt = dsTB().filter(function (n) { return n.quanTrong; })[0];
-    var h = '<section class="hero"><div><div class="chao">Chào mừng đến với</div><h1>Trường THCS Minh Họa</h1>' +
-      '<div class="khau-hieu">“Kỷ cương – Tình thương – Trách nhiệm”</div>' +
-      '<p class="mo">Nơi mỗi học sinh được học tập trong môi trường an toàn, thân thiện và được khơi dậy tiềm năng. Trang thông tin chính thức của nhà trường tại xã Minh Họa, tỉnh Nghệ An.</p>' +
-      '<div class="hang-nut"><a class="nut" href="#tin-tuc">Tin tức – Sự kiện</a><a class="nut phu" href="#tuyen-sinh">Tuyển sinh lớp 6</a></div></div>' +
+    var h = '<section class="hero"><div><div class="chao">Chào mừng đến với</div><h1>' + esc(CFG.school) + '</h1>' +
+      '<div class="khau-hieu">“' + esc(CFG.slogan) + '”</div>' +
+      '<p class="mo">' + esc(CFG.heroDesc) + '</p>' +
+      '<div class="hang-nut"><a class="nut" href="#tin-tuc">' + esc(CFG.heroBtn1) + '</a><a class="nut phu" href="' + CFG.heroBtn2Href + '">' + esc(CFG.heroBtn2) + '</a></div></div>' +
       '<div class="hero-anh">' + HERO_SVG + '</div></section>';
     if (qt) h += '<div class="thanh-tb"><span style="color:#b45309">' + IC.loa + '</span><div class="nd"><b>Thông báo nổi bật:</b> ' + esc(qt.tieuDe) + ' <span class="mo">(' + ngayVN(qt.ngay) + ')</span></div><a href="#thong-bao">Xem chi tiết →</a></div>';
     h += '<div class="luoi-chinh khoi"><section><div class="tieu-de-muc"><h2>Tin mới nhất</h2><a href="#tin-tuc">Xem tất cả →</a></div>' + luoiTin(moi, 'Chưa có tin tức.') + '</section>' +
-      '<aside class="cot-phu"><div class="the"><h2>Số liệu nhanh</h2>' + soLieu() + '<div style="margin-top:14px">' + bieuDoKhoi() + '</div><p class="mo" style="margin:4px 0 0">Số học sinh theo khối, năm học 2026–2027 (dữ liệu mẫu).</p></div>' +
+      '<aside class="cot-phu"><div class="the"><h2>Số liệu nhanh</h2>' + soLieu() + '<div style="margin-top:14px">' + bieuDoKhoi() + '</div><p class="mo" style="margin:4px 0 0">' + esc(CFG.chartCaption) + '</p></div>' +
       '<div class="the"><div class="tieu-de-muc"><h2>Thông báo</h2><a href="#thong-bao">Tất cả</a></div><ul class="ds-tb">' + dsTB().slice(0, 4).map(tbNgan).join('') + '</ul></div></aside></div>';
     h += '<section class="khoi"><div class="tieu-de-muc"><h2>Chuyên mục đặc thù</h2></div><div class="luoi-3">' +
-      '<a class="the the-cm" href="#tuyen-sinh">' + hinhNho('truong', 'tuyen-sinh', 64) + '<div><h3>Tuyển sinh lớp 6</h3><p class="mo">Kế hoạch, hồ sơ và mốc thời gian tuyển sinh dự kiến.</p></div></a>' +
-      '<a class="the the-cm" href="#cau-lac-bo">' + hinhNho('stem', 'cau-lac-bo', 64) + '<div><h3>Câu lạc bộ</h3><p class="mo">8 câu lạc bộ học thuật, thể thao và nghệ thuật.</p></div></a>' +
-      '<a class="the the-cm" href="#guong-sang">' + hinhNho('cup', 'guong-sang', 64) + '<div><h3>Gương sáng học đường</h3><p class="mo">Chỉ đăng khi có sự đồng ý của cha mẹ học sinh.</p></div></a></div></section>';
-    h += '<section class="khoi"><div class="bang-kenh-ngan"><div style="flex:1;min-width:240px"><h2>Kênh kết nối phụ huynh</h2><p style="margin:0">Quy định rõ mục đích, mức độ và thời gian phản hồi của từng kênh liên lạc giữa nhà trường và gia đình.</p></div><a class="nut trang" href="#ket-noi-phu-huynh">Xem quy định các kênh</a></div></section>';
+      CFG.specCards.map(function (c) {
+        return '<a class="the the-cm" href="' + c.href + '">' + hinhNho(c.icon, c.cm, 64) + '<div><h3>' + esc(c.title) + '</h3><p class="mo">' + esc(c.desc) + '</p></div></a>';
+      }).join('') + '</div></section>';
+    h += '<section class="khoi"><div class="bang-kenh-ngan"><div style="flex:1;min-width:240px"><h2>' + esc(CFG.kenhBannerTitle) + '</h2><p style="margin:0">' + esc(CFG.kenhBannerDesc) + '</p></div><a class="nut trang" href="#ket-noi-phu-huynh">' + esc(CFG.kenhBannerBtn) + '</a></div></section>';
     return h;
   };
 
@@ -745,20 +1289,18 @@ main{flex:1;padding:24px 0 40px}
 
   TRANG['gioi-thieu'] = function () {
     return duongDan('Giới thiệu') + dauMuc('Giới thiệu nhà trường', 'Lịch sử hình thành, sứ mệnh – tầm nhìn và cơ cấu tổ chức.') +
-      '<div class="luoi-chinh"><div class="the"><h2>Lịch sử hình thành</h2>' +
-      '<p>Trường THCS Minh Họa được thành lập năm 1978 trên cơ sở tách từ trường phổ thông cơ sở của địa phương. Từ những lớp học tranh tre ban đầu, đến nay nhà trường có khuôn viên khang trang với 18 phòng học, các phòng học bộ môn, thư viện và sân tập thể thao.</p>' +
-      '<p>Trải qua gần 50 năm xây dựng và phát triển, nhiều thế hệ học sinh đã trưởng thành, đóng góp cho quê hương. Nhà trường được công nhận đạt chuẩn quốc gia và liên tục giữ vững danh hiệu tập thể lao động tiên tiến (thông tin mẫu).</p>' +
+      '<div class="luoi-chinh"><div class="the"><h2>Lịch sử hình thành</h2>' + CFG.gioiThieu +
       '<h2 style="margin-top:18px">Sứ mệnh – Tầm nhìn</h2><div class="luoi-3">' +
-      '<div class="the" style="background:#eff6ff"><h3>Sứ mệnh</h3><p>Xây dựng môi trường học tập kỷ cương, an toàn, thân thiện; giúp mỗi học sinh phát triển toàn diện phẩm chất và năng lực.</p></div>' +
+      '<div class="the" style="background:var(--c4)"><h3>Sứ mệnh</h3><p>Xây dựng môi trường học tập an toàn, thân thiện; giúp mỗi học sinh phát triển toàn diện phẩm chất và năng lực.</p></div>' +
       '<div class="the" style="background:#f0fdf4"><h3>Tầm nhìn</h3><p>Trở thành trường học tiêu biểu của tỉnh về chất lượng giáo dục và chuyển đổi số trong nhà trường.</p></div>' +
-      '<div class="the" style="background:#fffbeb"><h3>Giá trị cốt lõi</h3><p>Kỷ cương – Tình thương – Trách nhiệm; trung thực, sáng tạo và hợp tác.</p></div></div></div>' +
+      '<div class="the" style="background:#fffbeb"><h3>Giá trị cốt lõi</h3><p>' + esc(CFG.slogan) + '; trung thực, sáng tạo và hợp tác.</p></div></div></div>' +
       '<aside class="cot-phu"><div class="the"><h2>Quy mô năm học 2026–2027</h2>' + soLieu() + '<div style="margin-top:14px">' + bieuDoKhoi() + '</div></div></aside></div>' +
       '<section class="the khoi"><h2>Cơ cấu tổ chức</h2><p class="mo">Chỉ ghi chức danh, không nêu họ tên cá nhân.</p><div class="so-do">' +
       '<div class="cap"><div class="o-cv phu">Chi bộ nhà trường</div><div class="o-cv phu">Hội đồng trường</div></div><div class="noi"></div>' +
       '<div class="cap"><div class="o-cv dau">Hiệu trưởng</div></div><div class="noi"></div>' +
       '<div class="cap"><div class="o-cv">Phó Hiệu trưởng phụ trách chuyên môn</div><div class="o-cv">Phó Hiệu trưởng phụ trách cơ sở vật chất</div></div><div class="noi"></div>' +
-      '<div class="cap"><div class="o-cv">Tổ Khoa học tự nhiên</div><div class="o-cv">Tổ Khoa học xã hội</div><div class="o-cv">Tổ Văn phòng</div></div><div class="noi"></div>' +
-      '<div class="cap"><div class="o-cv phu">Công đoàn</div><div class="o-cv phu">Chi đoàn Thanh niên</div><div class="o-cv phu">Liên đội Thiếu niên Tiền phong</div><div class="o-cv phu">Ban đại diện cha mẹ học sinh</div></div>' +
+      '<div class="cap">' + CFG.orgUnits.map(function (u) { return '<div class="o-cv">' + esc(u) + '</div>'; }).join('') + '</div><div class="noi"></div>' +
+      '<div class="cap"><div class="o-cv phu">Công đoàn</div><div class="o-cv phu">Chi đoàn Thanh niên</div><div class="o-cv phu">Ban đại diện cha mẹ học sinh</div></div>' +
       '</div></section>';
   };
 
@@ -774,13 +1316,13 @@ main{flex:1;padding:24px 0 40px}
   TRANG['lien-he'] = function () {
     return duongDan('Liên hệ') + dauMuc('Liên hệ – Góp ý', 'Nhà trường luôn lắng nghe ý kiến của cha mẹ học sinh và người dân.') +
       '<div class="luoi-2"><div class="the"><h2>Thông tin liên hệ</h2>' +
-      '<p><b>Địa chỉ:</b> xã Minh Họa, tỉnh Nghệ An</p><p><b>Điện thoại:</b> (số minh họa)</p><p><b>Thư điện tử:</b> lienhe@thcsminhhoa.example</p>' +
+      '<p><b>Địa chỉ:</b> xã Minh Họa, tỉnh Nghệ An</p><p><b>Điện thoại:</b> (số minh họa)</p><p><b>Thư điện tử:</b> ' + esc(CFG.email) + '</p>' +
       '<h3>Giờ làm việc</h3><table class="bang"><tbody><tr><td>Thứ Hai – Thứ Sáu</td><td>Sáng 07:00 – 11:30<br>Chiều 13:30 – 17:00</td></tr><tr><td>Thứ Bảy</td><td>Sáng 07:00 – 11:00 (trực văn phòng)</td></tr><tr><td>Chủ nhật, ngày lễ</td><td>Nghỉ</td></tr></tbody></table>' +
       '<div style="margin-top:16px;border-radius:12px;overflow:hidden;border:1px solid var(--bd)"><svg viewBox="0 0 400 170" role="img" aria-label="Sơ đồ vị trí minh họa"><rect width="400" height="170" fill="#ecfdf5"/>' +
       '<path d="M0 120 C100 100 160 140 260 110 S380 90 400 100" stroke="#93c5fd" stroke-width="14" fill="none"/><path d="M60 0 L120 170" stroke="#fff" stroke-width="16"/><path d="M0 60 L400 70" stroke="#fff" stroke-width="12"/>' +
       '<rect x="230" y="20" width="60" height="34" rx="4" fill="#dbeafe"/><rect x="300" y="110" width="50" height="40" rx="4" fill="#fef3c7"/>' +
       '<path d="M180 22c-14 0-24 10-24 23 0 18 24 42 24 42s24-24 24-42c0-13-10-23-24-23z" fill="#dc2626"/><circle cx="180" cy="45" r="8" fill="#fff"/>' +
-      '<text x="180" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a" font-family="Arial, sans-serif">Trường THCS Minh Họa</text></svg></div></div>' +
+      '<text x="180" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a" font-family="Arial, sans-serif">' + esc(CFG.school) + '</text></svg></div></div>' +
       '<div class="the"><h2>Biểu mẫu góp ý</h2><div id="ketQuaGopY"></div><form id="formGopY">' +
       '<div class="hai-o"><div class="o"><label for="gyTen">Người gửi</label><input id="gyTen" required placeholder="Ví dụ: Phụ huynh DEMO"></div>' +
       '<div class="o"><label for="gyVaiTro">Đối tượng</label><select id="gyVaiTro"><option>Cha mẹ học sinh</option><option>Học sinh</option><option>Người dân</option><option>Khác</option></select></div></div>' +
@@ -790,32 +1332,32 @@ main{flex:1;padding:24px 0 40px}
   };
 
   TRANG['tuyen-sinh'] = function () {
-    var buoc = [['Tháng 5/2027', 'Công bố kế hoạch tuyển sinh chính thức'], ['Tháng 6/2027', 'Nhận hồ sơ trực tuyến và trực tiếp'], ['Tháng 7/2027', 'Công bố danh sách trúng tuyển'], ['Tháng 8/2027', 'Học sinh tựu trường, ổn định lớp']];
-    return duongDan('Tuyển sinh lớp 6') + dauMuc('Tuyển sinh lớp 6 năm học 2027–2028', 'Thông tin dự kiến (dữ liệu mẫu), sẽ cập nhật theo kế hoạch chính thức được phê duyệt.', '<a class="nut trang" href="#lien-he">Gửi câu hỏi</a>') +
-      '<div class="luoi-3"><div class="the"><h3>Chỉ tiêu dự kiến</h3><p style="font-size:30px;font-weight:800;color:var(--c);margin:0">6 lớp</p><p class="mo">Khoảng 240 học sinh</p></div>' +
-      '<div class="the"><h3>Đối tượng</h3><p>Học sinh hoàn thành chương trình tiểu học, cư trú trên địa bàn xã Minh Họa.</p></div>' +
-      '<div class="the"><h3>Phương thức</h3><p>Xét tuyển; nộp hồ sơ trực tuyến hoặc trực tiếp tại văn phòng nhà trường.</p></div></div>' +
-      '<div class="luoi-2 khoi"><div class="the"><h2>Các mốc thời gian dự kiến</h2>' + buoc.map(function (b, i) {
-        return '<div class="tb-muc"><div class="tb-ngay" style="flex-basis:56px;height:56px"><b>' + (i + 1) + '</b></div><div><h3>' + b[0] + '</h3><p class="mo" style="margin:0">' + b[1] + '</p></div></div>';
-      }).join('') + '</div><div class="the"><h2>Hồ sơ dự kiến</h2><ul class="ds-gach"><li>Đơn đăng ký dự tuyển (theo mẫu của nhà trường)</li><li>Bản sao giấy khai sinh</li><li>Học bạ hoặc giấy xác nhận hoàn thành chương trình tiểu học</li><li>Giấy tờ xác nhận nơi cư trú (nếu có yêu cầu)</li></ul>' +
-      '<p class="mo" style="margin-top:12px">Danh mục hồ sơ chính thức thực hiện theo kế hoạch tuyển sinh được cấp có thẩm quyền phê duyệt.</p></div></div>' +
-      '<section class="khoi"><div class="tieu-de-muc"><h2>Tin tuyển sinh</h2><a href="#tin-tuc/tuyen-sinh">Xem tất cả →</a></div>' + luoiTin(dsTin('tuyen-sinh').slice(0, 3)) + '</section>';
+    var ts = CFG.tuyenSinh;
+    return duongDan(ts.navLabel) + dauMuc(ts.title, ts.desc, '<a class="nut trang" href="#lien-he">Gửi câu hỏi</a>') +
+      '<div class="luoi-3"><div class="the"><h3>Chỉ tiêu dự kiến</h3><p style="font-size:30px;font-weight:800;color:var(--c);margin:0">' + esc(ts.chiTieu) + '</p><p class="mo">' + esc(ts.chiTieuSub) + '</p></div>' +
+      '<div class="the"><h3>Đối tượng</h3><p>' + esc(ts.doiTuong) + '</p></div>' +
+      '<div class="the"><h3>Phương thức</h3><p>' + esc(ts.phuongThuc) + '</p></div></div>' +
+      '<div class="luoi-2 khoi"><div class="the"><h2>Các mốc thời gian & quy trình</h2>' + ts.buoc.map(function (b, i) {
+        return '<div class="tb-muc"><div class="tb-ngay" style="flex-basis:56px;height:56px"><b>' + (i + 1) + '</b></div><div><h3>' + esc(b[0]) + '</h3><p class="mo" style="margin:0">' + esc(b[1]) + '</p></div></div>';
+      }).join('') + '</div><div class="the"><h2>Hồ sơ dự kiến</h2><ul class="ds-gach">' + ts.hoSo.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<p class="mo" style="margin-top:12px">Danh mục hồ sơ chính thức thực hiện theo kế hoạch được cấp có thẩm quyền phê duyệt.</p></div></div>' +
+      '<section class="khoi"><div class="tieu-de-muc"><h2>Tin liên quan</h2><a href="#tin-tuc/tuyen-sinh">Xem tất cả →</a></div>' + luoiTin(dsTin('tuyen-sinh').slice(0, 3)) + '</section>';
   };
 
   TRANG['cau-lac-bo'] = function () {
-    return duongDan('Câu lạc bộ') + dauMuc('Câu lạc bộ', 'Sân chơi học thuật, thể thao và nghệ thuật giúp học sinh phát triển năng khiếu, kĩ năng.') +
+    return duongDan(CFG.clbTitle) + dauMuc(CFG.clbTitle, CFG.clbDesc) +
       '<div class="luoi-3">' + CLB.map(function (c) {
         return '<div class="the the-cm">' + hinhNho(c.icon, c.cm, 64) + '<div><h3>' + esc(c.ten) + '</h3><p class="mo" style="margin:0">Lịch sinh hoạt: ' + esc(c.lich) + '<br>Phụ trách: ' + esc(c.gv) + '<br>Số thành viên: ' + c.tv + '</p></div></div>';
-      }).join('') + '</div><section class="khoi"><div class="tieu-de-muc"><h2>Tin hoạt động câu lạc bộ</h2><a href="#tin-tuc/cau-lac-bo">Xem tất cả →</a></div>' + luoiTin(dsTin('cau-lac-bo').slice(0, 3)) + '</section>';
+      }).join('') + '</div><section class="khoi"><div class="tieu-de-muc"><h2>Tin hoạt động</h2><a href="#tin-tuc/cau-lac-bo">Xem tất cả →</a></div>' + luoiTin(dsTin('cau-lac-bo').slice(0, 3)) + '</section>';
   };
 
   TRANG['guong-sang'] = function () {
-    return duongDan('Gương sáng học đường') + dauMuc('Gương sáng học đường', 'Tôn vinh những tấm gương học tập, rèn luyện tiêu biểu của học sinh.') +
+    return duongDan(CFG.guongTitle) + dauMuc(CFG.guongTitle, CFG.guongDesc) +
       '<div class="luu-y" style="margin-bottom:18px"><b>Nguyên tắc đăng tin:</b> chỉ đăng khi có sự đồng ý của cha mẹ học sinh; sử dụng mã ẩn danh; không đăng hình ảnh, địa chỉ hay thông tin cá nhân của học sinh.</div>' +
       '<div class="luoi-4">' + GUONG.map(function (g) {
         return '<div class="the" style="text-align:center"><div style="width:76px;height:76px;border-radius:50%;margin:0 auto 10px;background:#fae8ff;color:#a21caf;display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></div>' +
           '<h3 style="margin-bottom:2px">' + esc(g.ma) + '</h3><p class="mo" style="margin-bottom:8px">Lớp ' + esc(g.lop) + '</p><p>' + esc(g.nd) + '</p><span class="nhan dong-y">' + IC.kiem + 'Đã có đồng ý của cha mẹ</span></div>';
-      }).join('') + '</div><section class="khoi"><div class="tieu-de-muc"><h2>Bài viết Gương sáng</h2><a href="#tin-tuc/guong-sang">Xem tất cả →</a></div>' + luoiTin(dsTin('guong-sang').slice(0, 3)) + '</section>';
+      }).join('') + '</div><section class="khoi"><div class="tieu-de-muc"><h2>Bài viết tiêu biểu</h2><a href="#tin-tuc/guong-sang">Xem tất cả →</a></div>' + luoiTin(dsTin('guong-sang').slice(0, 3)) + '</section>';
   };
 
   TRANG['ket-noi-phu-huynh'] = function () {
@@ -836,7 +1378,7 @@ main{flex:1;padding:24px 0 40px}
 
   /* ---------- Khu biên tập ---------- */
   var bt = { tab: 'tin', suaTin: null, suaTB: null, dangNhap: false };
-  try { bt.dangNhap = sessionStorage.getItem('bt_minhhoa') === '1'; } catch (e) { /* bỏ qua */ }
+  try { bt.dangNhap = sessionStorage.getItem('bt_minhhoa_' + LV) === '1'; } catch (e) { /* bỏ qua */ }
   function tuyChon(ds, chon) {
     return ds.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === chon ? ' selected' : '') + '>' + esc(x.ten) + '</option>'; }).join('');
   }
@@ -906,7 +1448,7 @@ main{flex:1;padding:24px 0 40px}
 
   /* ---------- Điều hướng ---------- */
   var TIEU_DE = { 'trang-chu': 'Trang chủ', 'tin-tuc': 'Tin tức – Sự kiện', 'tin': 'Tin tức', 'thong-bao': 'Thông báo', 'gioi-thieu': 'Giới thiệu', 'cong-khai': 'Công khai',
-    'lien-he': 'Liên hệ', 'tuyen-sinh': 'Tuyển sinh lớp 6', 'cau-lac-bo': 'Câu lạc bộ', 'guong-sang': 'Gương sáng học đường', 'ket-noi-phu-huynh': 'Kênh kết nối phụ huynh', 'bien-tap': 'Khu biên tập' };
+    'lien-he': 'Liên hệ', 'tuyen-sinh': CFG.tuyenSinh.navLabel, 'cau-lac-bo': CFG.clbTitle, 'guong-sang': CFG.guongTitle, 'ket-noi-phu-huynh': 'Kênh kết nối phụ huynh', 'bien-tap': 'Khu biên tập' };
   function phanTich() {
     var h = (location.hash || '').replace(/^#\/?/, '');
     var i = h.indexOf('/');
@@ -933,7 +1475,7 @@ main{flex:1;padding:24px 0 40px}
     $('nutMenu').setAttribute('aria-expanded', 'false');
     var td = TIEU_DE[r.trang];
     if (r.trang === 'tin') { var t = timTin(r.tham); if (t) td = t.tieuDe; }
-    document.title = td + ' – Trường THCS Minh Họa';
+    document.title = td + ' – ' + CFG.school;
     if (!giuViTri) window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', function () { ve(false); });
@@ -947,7 +1489,7 @@ main{flex:1;padding:24px 0 40px}
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
   function xuat() {
-    var ten = 'du-lieu-web-thcs-minh-hoa-' + homNay() + '.json';
+    var ten = 'du-lieu-web-' + LV.toLowerCase() + '-' + homNay() + '.json';
     taiTep(ten, JSON.stringify(db, null, 2), 'application/json');
     bao('Đã xuất dữ liệu ra tệp ' + ten + '.');
   }
@@ -990,13 +1532,13 @@ main{flex:1;padding:24px 0 40px}
         var c = CONG_KHAI[Number(el.getAttribute('data-i'))];
         if (c) {
           taiTep('cong-khai-' + (Number(el.getAttribute('data-i')) + 1) + '-tep-mau.txt',
-            'TỆP ĐÍNH KÈM MẪU\nTrường THCS Minh Họa – xã Minh Họa, tỉnh Nghệ An\n\nNội dung công khai: ' + c.ten + '\nNăm học: ' + c.namHoc + '\nNgày cập nhật: ' + ngayVN(c.capNhat) + '\n\nĐây là tệp minh họa phục vụ tập huấn, không phải văn bản chính thức.\n', 'text/plain;charset=utf-8');
+            'TỆP ĐÍNH KÈM MẪU\n' + CFG.school + ' – xã Minh Họa, tỉnh Nghệ An\n\nNội dung công khai: ' + c.ten + '\nNăm học: ' + c.namHoc + '\nNgày cập nhật: ' + ngayVN(c.capNhat) + '\n\nĐây là tệp minh họa phục vụ tập huấn, không phải văn bản chính thức.\n', 'text/plain;charset=utf-8');
           bao('Đã tải tệp mẫu: ' + c.ten + '.');
         }
         break;
       case 'tab': bt.tab = el.getAttribute('data-tab'); ve(true); break;
       case 'dang-xuat':
-        bt.dangNhap = false; try { sessionStorage.removeItem('bt_minhhoa'); } catch (er) { /* bỏ qua */ }
+        bt.dangNhap = false; try { sessionStorage.removeItem('bt_minhhoa_' + LV); } catch (er) { /* bỏ qua */ }
         location.hash = '#trang-chu'; bao('Đã thoát khu biên tập.'); break;
       case 'sua-tin': bt.suaTin = id; ve(true); var ft = $('formTin'); if (ft) ft.scrollIntoView({ behavior: 'smooth', block: 'start' }); break;
       case 'sua-tb': bt.suaTB = id; ve(true); var fb = $('formTB'); if (fb) fb.scrollIntoView({ behavior: 'smooth', block: 'start' }); break;
@@ -1054,7 +1596,7 @@ main{flex:1;padding:24px 0 40px}
     if (f.id === 'formDangNhap') {
       e.preventDefault();
       if ($('matKhau').value === MAT_KHAU) {
-        bt.dangNhap = true; try { sessionStorage.setItem('bt_minhhoa', '1'); } catch (er) { /* bỏ qua */ }
+        bt.dangNhap = true; try { sessionStorage.setItem('bt_minhhoa_' + LV, '1'); } catch (er) { /* bỏ qua */ }
         ve(true); bao('Đã vào khu biên tập.');
       } else { bao('Mật khẩu chưa đúng. Mật khẩu mẫu: bientap2026.'); $('matKhau').select(); }
     } else if (f.id === 'formTin') {

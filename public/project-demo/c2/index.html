@@ -5,15 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Khu nội bộ – Trường THCS Minh Họa</title>
 <style>
-:root{--p:#1d4ed8;--pd:#1e3a8a;--pl:#eff6ff;--bg:#f4f7fc;--tx:#0f172a;--mu:#475569;--bd:#dbe3ef;--ok:#15803d;--okl:#dcfce7;--er:#b91c1c;--erl:#fee2e2;--wa:#92400e;--wal:#fef3c7}
+:root{--p:#1d4ed8;--pd:#1e3a8a;--pl:#eff6ff;--bg:#f4f7fc;--accent:#22c55e;--ft:#0f2a6b;--tx:#0f172a;--mu:#475569;--bd:#dbe3ef;--ok:#15803d;--okl:#dcfce7;--er:#b91c1c;--erl:#fee2e2;--wa:#92400e;--wal:#fef3c7}
 *{box-sizing:border-box}
 html{font-size:16px;scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:16px;line-height:1.5;color:var(--tx);background:var(--bg);overflow-x:hidden}
 a{color:var(--p)}
 svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.top{background:linear-gradient(120deg,#1d4ed8 0%,#1e40af 100%);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(15,23,42,.18)}
+.top{background:linear-gradient(120deg,var(--p) 0%,var(--pd) 100%);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(15,23,42,.18)}
 .top .wrap{display:flex;align-items:center;gap:14px;max-width:1320px;margin:0 auto;padding:10px 20px;position:relative}
-.logo{width:48px;height:48px;border-radius:12px;background:#fff;color:var(--p);font-weight:800;display:grid;place-items:center;font-size:18px;letter-spacing:.5px;flex:none;box-shadow:inset 0 0 0 3px #bfdbfe;text-decoration:none}
+.logo{width:48px;height:48px;border-radius:12px;background:#fff;color:var(--p);font-weight:800;display:grid;place-items:center;font-size:18px;letter-spacing:.5px;flex:none;box-shadow:inset 0 0 0 3px var(--pl);text-decoration:none}
+.lv-accent{display:inline-flex;align-items:center;flex:none;opacity:.95}
+@media (max-width:480px){.lv-accent{display:none}}
 .brand{display:flex;flex-direction:column;min-width:0;color:#fff;text-decoration:none}
 .brand b{font-size:20px;line-height:1.2;white-space:nowrap}
 .brand span{font-size:16px;opacity:.9;white-space:nowrap}
@@ -114,7 +116,7 @@ th.over{background:#fff1f2!important}
 .do{background:#f0fdf4;border:1px solid #bbf7d0}
 .dont{background:#fff1f2;border:1px solid #fecdd3}
 .do b{color:var(--ok)}.dont b{color:var(--er)}
-.commit{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:center;background:linear-gradient(120deg,#eff6ff,#fff);border:1px solid #bfdbfe}
+.commit{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:center;background:linear-gradient(120deg,var(--pl),#fff);border:1px solid var(--bd)}
 .commit h2{margin:0 0 4px;font-size:20px}
 .commit .row{justify-content:flex-end}
 .commit-done{display:flex;gap:10px;align-items:center;background:var(--okl);color:var(--ok);border-radius:12px;padding:10px 12px;font-weight:600}
@@ -124,7 +126,7 @@ th.over{background:#fff1f2!important}
 .plan-top{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
 .ring{width:120px;height:120px}
 .bar{height:16px;border-radius:999px;background:#e2e8f0;overflow:hidden}
-.bar>div{height:100%;background:linear-gradient(90deg,#1d4ed8,#22c55e);border-radius:999px;transition:width .4s}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--p),var(--accent));border-radius:999px;transition:width .4s}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .stat{border-radius:10px;padding:4px 12px;font-weight:600}
 .plan th,.plan td{padding:8px 5px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:middle}
@@ -133,7 +135,7 @@ th.over{background:#fff1f2!important}
 .plan tr.late td{background:#fff7ed}
 .st-0{background:#f1f5f9}.st-1{background:var(--wal);color:var(--wa)}.st-2{background:var(--okl);color:var(--ok)}
 /* home */
-.hero{background:linear-gradient(120deg,#1d4ed8,#3b82f6);color:#fff;border-radius:20px;padding:32px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center}
+.hero{background:linear-gradient(120deg,var(--p),var(--pd));color:#fff;border-radius:20px;padding:32px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center}
 .hero h1{margin:0 0 8px;font-size:32px;line-height:1.2}
 .hero p{margin:0 0 16px;font-size:18px;opacity:.95}
 .hero .btn{background:#fff;color:var(--p);border-color:#fff;font-weight:600}
@@ -147,7 +149,7 @@ th.over{background:#fff1f2!important}
 .login label{display:block;font-weight:600;margin:12px 0 4px}
 .login .field{width:100%}
 .err{color:var(--er);min-height:24px;margin-top:6px}
-footer{background:#0f2a6b;color:#e2e8f0;margin-top:20px}
+footer{background:var(--ft);color:#e2e8f0;margin-top:20px}
 footer .wrap{max-width:1320px;margin:0 auto;padding:24px 20px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px}
 footer h4{margin:0 0 8px;color:#fff;font-size:18px}
 footer a{color:#bfdbfe;text-decoration:none}
@@ -200,13 +202,24 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
  .print-title{display:block!important}
 }
 .print-title{display:none}
+[data-lv="MN"] .card,[data-lv="MN"] .side,[data-lv="MN"] .rule,[data-lv="MN"] .alert,[data-lv="MN"] .table-wrap,[data-lv="MN"] .lg{border-radius:18px}
+[data-lv="MN"] .hero{border-radius:24px}
+[data-lv="MN"] .logo{border-radius:16px}
+[data-lv="THPT"] .card,[data-lv="THPT"] .rule{transition:transform .2s ease,box-shadow .2s ease}
+[data-lv="THPT"] .card:hover,[data-lv="THPT"] .rule:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(49,46,129,.08)}
+@keyframes thptPulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.18)}}
+@keyframes thptWave{0%{transform:translateX(0)}100%{transform:translateX(-24px)}}
+.thpt-node{transform-origin:center;animation:thptPulse 3s ease-in-out infinite}
+.thpt-node.d2{animation-delay:1s}.thpt-node.d3{animation-delay:2s}
+.thpt-wave{animation:thptWave 6s linear infinite}
 </style>
 </head>
 <body>
 <header class="top">
  <div class="wrap">
-  <a class="brand-logo logo" href="#trang-chu" aria-label="Trang chủ">MH</a>
-  <a class="brand" href="#trang-chu"><b>Trường THCS Minh Họa</b><span>Kỷ cương – Tình thương – Trách nhiệm</span></a>
+  <a class="brand-logo logo" id="hdrLogo" href="#trang-chu" aria-label="Trang chủ">MH</a>
+  <a class="brand" href="#trang-chu"><b id="hdrName">Trường THCS Minh Họa</b><span id="hdrSlogan">Kỷ cương – Tình thương – Trách nhiệm</span></a>
+  <span class="lv-accent" id="hdrAccent" aria-hidden="true"></span>
   <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <nav class="main" id="mainNav">
    <a href="#trang-chu" data-nav="trang-chu"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Trang chủ</a>
@@ -222,10 +235,11 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
    <div class="hero">
     <div>
      <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">Xã Minh Họa, tỉnh Nghệ An</span>
-     <h1>Trường THCS Minh Họa</h1>
-     <p>Kỷ cương – Tình thương – Trách nhiệm. Nhà trường đẩy mạnh chuyển đổi số trong quản trị, dạy học và kết nối với cha mẹ học sinh.</p>
+     <h1 id="heroTitle">Trường THCS Minh Họa</h1>
+     <p id="heroDesc">Kỷ cương – Tình thương – Trách nhiệm. Nhà trường đẩy mạnh chuyển đổi số trong quản trị, dạy học và kết nối với cha mẹ học sinh.</p>
      <a class="btn" href="#raci">Vào khu nội bộ</a>
     </div>
+    <div id="heroSvg">
     <svg viewBox="0 0 320 200" role="img" aria-label="Hình vẽ ngôi trường" style="width:100%;max-height:220px">
      <rect x="40" y="70" width="240" height="110" rx="8" fill="#fff" opacity=".95"/>
      <polygon points="30,75 160,20 290,75" fill="#bfdbfe"/>
@@ -234,9 +248,10 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
      <circle cx="160" cy="58" r="12" fill="#1d4ed8"/><text x="160" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">MH</text>
      <rect x="0" y="180" width="320" height="8" rx="4" fill="#dbeafe"/>
     </svg>
+    </div>
    </div>
    <h2 style="margin:24px 0 12px">Tin tức mới</h2>
-   <div class="grid3">
+   <div class="grid3" id="newsGrid">
     <article class="card news"><div class="thumb" style="background:#dbeafe"><svg class="i" viewBox="0 0 24 24" style="width:48px;height:48px;color:#1d4ed8"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></div><time>15/12/2026</time><h3>Công khai kết quả tuyển sinh lớp 6 năm học 2026–2027</h3><p class="muted">Danh sách được công bố theo mã hồ sơ ẩn danh, bảo đảm quyền riêng tư của học sinh.</p></article>
     <article class="card news"><div class="thumb" style="background:#dcfce7"><svg class="i" viewBox="0 0 24 24" style="width:48px;height:48px;color:#15803d"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></div><time>10/12/2026</time><h3>Tập huấn bộ quy tắc văn hóa số cho cán bộ, giáo viên</h3><p class="muted">Toàn thể cán bộ, giáo viên tham gia và ký cam kết thực hiện.</p></article>
     <article class="card news"><div class="thumb" style="background:#fef3c7"><svg class="i" viewBox="0 0 24 24" style="width:48px;height:48px;color:#92400e"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></div><time>05/12/2026</time><h3>Liên đội phát động phong trào "Học sinh an toàn trên không gian mạng"</h3><p class="muted">Tổng phụ trách Đội phối hợp giáo viên chủ nhiệm triển khai tới các chi đội.</p></article>
@@ -350,9 +365,9 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
 <footer>
  <div class="wrap">
   <div>
-   <h4>Trường THCS Minh Họa</h4>
+   <h4 id="ftTitle">Trường THCS Minh Họa</h4>
    <div>Xã Minh Họa, tỉnh Nghệ An</div>
-   <div>Khẩu hiệu: Kỷ cương – Tình thương – Trách nhiệm</div>
+   <div id="ftSlogan">Khẩu hiệu: Kỷ cương – Tình thương – Trách nhiệm</div>
   </div>
   <div>
    <h4>Liên kết</h4>
@@ -363,17 +378,219 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
    <ul><li><a href="#raci">Ma trận phân công RACI</a></li><li><a href="#van-hoa-so">Bộ quy tắc văn hóa số</a></li><li><a href="#ke-hoach-30-ngay">Kế hoạch thắng lợi 30 ngày</a></li></ul>
   </div>
  </div>
- <div class="copy">© 2026 Trường THCS Minh Họa · Sản phẩm minh họa phục vụ tập huấn, dữ liệu hoàn toàn ẩn danh.</div>
+ <div class="copy" id="ftCopy">© 2026 Trường THCS Minh Họa · Sản phẩm minh họa phục vụ tập huấn, dữ liệu hoàn toàn ẩn danh.</div>
 </footer>
 <div class="toast" id="toast"></div>
 
 <script>
 (function(){
 'use strict';
-var KEY='thcsmh_c2_du_lieu';
-var AUTH='thcsmh_c2_dang_nhap';
+const RAW_LV=(new URLSearchParams(location.search).get('lv')||'THCS').toUpperCase();
+const LV=['MN','TH','THCS','THPT'].indexOf(RAW_LV)>=0?RAW_LV:'THCS';
+var LV_DATA={
+ MN:{
+  school:'Trường Mầm non Hoa Sen',initials:'HS',slogan:'An toàn – Yêu thương – Chơi mà học',
+  p:'#ea580c',pd:'#c2410c',pl:'#ffedd5',bg:'#fffbeb',accent:'#16a34a',ft:'#9a3412',
+  hdrSvg:'<svg viewBox="0 0 40 40" width="34" height="34"><circle cx="20" cy="20" r="10" fill="#fde047"/><path d="M16 19a1.2 1.2 0 1 0 0 .1M24 19a1.2 1.2 0 1 0 0 .1" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/><path d="M16 23c1.5 2 6.5 2 8 0" fill="none" stroke="#9a3412" stroke-width="1.8" stroke-linecap="round"/><path d="M20 4v4M20 32v4M4 20h4M32 20h4M9 9l3 3M28 28l3 3M31 9l-3 3M12 28l-3 3" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  heroDesc:'An toàn – Yêu thương – Chơi mà học. Nhà trường đẩy mạnh chuyển đổi số trong chăm sóc, nuôi dưỡng, giáo dục trẻ và kết nối cùng cha mẹ.',
+  heroSvg:'<svg viewBox="0 0 320 200" role="img" aria-label="Hình vẽ trường mầm non" style="width:100%;max-height:220px"><path d="M40 165 A120 120 0 0 1 280 165" fill="none" stroke="#fed7aa" stroke-width="10" stroke-linecap="round" opacity=".6"/><path d="M55 165 A105 105 0 0 1 265 165" fill="none" stroke="#bbf7d0" stroke-width="8" stroke-linecap="round" opacity=".65"/><circle cx="268" cy="44" r="18" fill="#fde047"/><path d="M262 42h.1M274 42h.1" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/><path d="M262 49c2 2.5 10 2.5 12 0" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/><rect x="55" y="82" width="210" height="98" rx="14" fill="#fff" opacity=".96"/><polygon points="45,86 160,34 275,86" fill="#fed7aa"/><rect x="140" y="126" width="40" height="54" rx="8" fill="#ea580c"/><g fill="#fdba74"><rect x="75" y="102" width="32" height="24" rx="6"/><rect x="213" y="102" width="32" height="24" rx="6"/></g><circle cx="160" cy="64" r="13" fill="#16a34a"/><text x="160" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">HS</text><circle cx="34" cy="166" r="10" fill="#f472b6"/><circle cx="34" cy="166" r="4" fill="#fde047"/><circle cx="288" cy="166" r="10" fill="#4ade80"/><rect x="0" y="180" width="320" height="8" rx="4" fill="#ffedd5"/></svg>',
+  news:[
+   {bg:'#ffedd5',col:'#ea580c',ic:'M4 6h16M4 12h16M4 18h10',date:'15/12/2026',t:'Công khai thực đơn bán trú tuần 16 và định lượng dinh dưỡng cho trẻ',d:'Thực đơn, khẩu phần ăn và lưu ý dị ứng thực phẩm được cập nhật trên góc cha mẹ.'},
+   {bg:'#dcfce7',col:'#16a34a',ic:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',date:'10/12/2026',t:'Tập huấn góc cha mẹ và quy ước trao đổi thông tin giờ đón trả trẻ',d:'100% giáo viên, nhân viên nuôi dưỡng ký cam kết bảo vệ hình ảnh và sức khỏe trẻ.'},
+   {bg:'#fef3c7',col:'#d97706',ic:'M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z',date:'05/12/2026',t:'Ngày hội "Bé vui khỏe – Chơi mà học" tại các lớp Mẫu giáo',d:'Hoạt động bé được ghi nhận bằng ảnh toàn cảnh, bảo đảm an toàn thông tin.'}
+  ],
+  roles:['Hiệu trưởng','Phó hiệu trưởng','Tổ trưởng chuyên môn','Giáo viên mầm non','Nhân viên nuôi dưỡng','Nhân viên y tế','Văn thư'],
+  matrices:[
+   {name:'Công khai thực đơn bán trú và theo dõi dị ứng trẻ',roles:['Hiệu trưởng','Phó hiệu trưởng','Tổ trưởng chuyên môn','Giáo viên mầm non','Nhân viên nuôi dưỡng','Nhân viên y tế','Văn thư'],steps:[
+    {name:'Lập thực đơn tuần bảo đảm định lượng dinh dưỡng',cells:['I','A','C','','R','C','']},
+    {name:'Rà soát danh sách trẻ dị ứng thực phẩm, chế độ ăn riêng',cells:['','A','','R','C','R','']},
+    {name:'Phê duyệt thực đơn bán trú tuần',cells:['A','R','I','','I','I','']},
+    {name:'Đăng thực đơn lên góc cha mẹ và bảng tin lớp',cells:['I','A','I','R','C','','R']},
+    {name:'Theo dõi bữa ăn, ghi nhận tình trạng sức khỏe trẻ',cells:['','I','C','R','R','C','']},
+    {name:'Lưu trữ hồ sơ dinh dưỡng và minh chứng kiểm thực 3 bước',cells:['','','I','','R','C','R']}
+   ]},
+   {name:'Quản lý hoạt động bé và trao đổi góc cha mẹ hằng ngày',roles:['Hiệu trưởng','Phó hiệu trưởng','Tổ trưởng chuyên môn','Giáo viên mầm non','Nhân viên nuôi dưỡng','Nhân viên y tế','Văn thư'],steps:[
+    {name:'Chuẩn bị nội dung hoạt động chơi mà học theo chủ đề',cells:['I','A','R','R','','','']},
+    {name:'Kiểm tra hình ảnh toàn cảnh, bảo đảm có sự đồng ý của cha mẹ',cells:['','A','R','R','','','C']},
+    {name:'Đăng nhật ký hoạt động bé lên góc cha mẹ chính thức',cells:['I','A','I','R','','','']},
+    {name:'Tiếp nhận phản hồi sức khỏe, dặn thuốc từ cha mẹ',cells:['','I','','R','C','R','']}
+   ]}
+  ],
+  plan:[
+   {name:'Ban hành quy ước trao đổi thông tin trên góc cha mẹ',owner:'Hiệu trưởng',due:'2026-12-03',ev:'Quy ước đã ký, gửi tới 100% lớp',st:2},
+   {name:'Thống nhất ma trận RACI thực đơn bán trú và dị ứng trẻ',owner:'Phó hiệu trưởng',due:'2026-12-06',ev:'Bảng RACI đã phê duyệt',st:2},
+   {name:'Tập huấn bảo vệ hình ảnh trẻ mầm non cho giáo viên',owner:'Tổ trưởng chuyên môn',due:'2026-12-10',ev:'Danh sách cam kết, ảnh tập huấn',st:2},
+   {name:'Công khai thực đơn bán trú tuần 15–16 trên kênh số',owner:'Nhân viên nuôi dưỡng',due:'2026-12-15',ev:'Đường dẫn thực đơn 2 tuần',st:2},
+   {name:'Chuẩn hóa phiếu theo dõi dị ứng và sức khỏe trẻ theo mã ẩn danh',owner:'Nhân viên y tế',due:'2026-12-19',ev:'Biểu mẫu mã HS_DEMO chuẩn hóa',st:1},
+   {name:'Rà soát thư mục lưu trữ ảnh hoạt động bé dùng chung',owner:'Văn thư',due:'2026-12-22',ev:'Sơ đồ thư mục theo lớp',st:1},
+   {name:'Tổ chức khảo sát mức độ hài lòng của cha mẹ về góc cha mẹ',owner:'Giáo viên mầm non',due:'2026-12-24',ev:'Báo cáo tổng hợp ý kiến',st:0},
+   {name:'Sơ kết 30 ngày chuyển đổi số chăm sóc – nuôi dưỡng trẻ',owner:'Hiệu trưởng',due:'2026-12-30',ev:'Biên bản sơ kết',st:0}
+  ],
+  rule2d:'Dùng mã ẩn danh (ví dụ HS_DEMO_01) khi trao đổi thông tin dị ứng, sức khỏe trẻ.',
+  rule5d:'Chọn ảnh toàn cảnh hoạt động bé, chỉ đăng khi cha mẹ đồng ý.',
+  rule10t:'Lan tỏa hình ảnh đẹp của trường mầm non',
+  rule10c:'Chủ động chia sẻ hoạt động tích cực theo tinh thần "An toàn – Yêu thương – Chơi mà học".'
+ },
+ TH:{
+  school:'Trường Tiểu học Minh Họa',initials:'TH',slogan:'Học vui – Sáng tạo – Thân thiện',
+  p:'#0d9488',pd:'#115e59',pl:'#ccfbf1',bg:'#f0fdfa',accent:'#d97706',ft:'#134e4a',
+  hdrSvg:'<svg viewBox="0 0 40 40" width="34" height="34"><path d="M8 10h10a2 2 0 0 1 2 2v17a2 2 0 0 0-2-2H8zM32 10H22a2 2 0 0 0-2 2v17a2 2 0 0 1 2-2h10z" fill="#fff" opacity=".92"/><path d="M20 4l1.5 3 3.3.5-2.4 2.3.6 3.2-3-1.6-3 1.6.6-3.2-2.4-2.3 3.3-.5z" fill="#fbbf24"/></svg>',
+  heroDesc:'Học vui – Sáng tạo – Thân thiện. Nhà trường ứng dụng công nghệ số trong quản lý học bạ số theo Thông tư 27/2020, câu lạc bộ 4C và quy ước giáo viên – phụ huynh.',
+  heroSvg:'<svg viewBox="0 0 320 200" role="img" aria-label="Hình vẽ trường tiểu học" style="width:100%;max-height:220px"><path d="M45 45l3 6 6.5 1-4.7 4.6 1.1 6.4-5.9-3.1-5.9 3.1 1.1-6.4-4.7-4.6 6.5-1z" fill="#fbbf24"/><path d="M275 38l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" fill="#fbbf24"/><rect x="44" y="72" width="232" height="108" rx="10" fill="#fff" opacity=".96"/><polygon points="34,76 160,22 286,76" fill="#99f6e4"/><rect x="140" y="122" width="40" height="58" rx="4" fill="#0d9488"/><g fill="#5eead4"><rect x="66" y="94" width="32" height="24" rx="4"/><rect x="66" y="132" width="32" height="24" rx="4"/><rect x="222" y="94" width="32" height="24" rx="4"/><rect x="222" y="132" width="32" height="24" rx="4"/></g><circle cx="160" cy="58" r="13" fill="#d97706"/><text x="160" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">TH</text><rect x="0" y="180" width="320" height="8" rx="4" fill="#ccfbf1"/></svg>',
+  news:[
+   {bg:'#ccfbf1',col:'#0d9488',ic:'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z',date:'15/12/2026',t:'Triển khai học bạ số theo Thông tư 27/2020/TT-BGDĐT năm học 2026–2027',d:'Chuẩn hóa nhận xét thường xuyên, đánh giá định kỳ và ký số học bạ tiểu học.'},
+   {bg:'#fef3c7',col:'#d97706',ic:'M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z',date:'10/12/2026',t:'Ra mắt Câu lạc bộ 4C (Giao tiếp – Hợp tác – Tư duy – Sáng tạo) khối 3–5',d:'Học sinh thực hành kỹ năng số an toàn qua các dự án học vui sáng tạo.'},
+   {bg:'#dcfce7',col:'#15803d',ic:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',date:'05/12/2026',t:'Thống nhất quy ước phối hợp giáo viên – phụ huynh trên kênh số chính thức',d:'Đặt khung giờ trao đổi hợp lý, bảo mật thông tin học sinh tiểu học.'}
+  ],
+  roles:['Hiệu trưởng','Phó hiệu trưởng','Tổ trưởng','Giáo viên chủ nhiệm','Giáo viên Tin học','Văn thư','Tổng phụ trách Đội'],
+  matrices:[
+   {name:'Cập nhật và xác thực học bạ số theo Thông tư 27/2020',roles:['Hiệu trưởng','Phó hiệu trưởng','Tổ trưởng','Giáo viên chủ nhiệm','Giáo viên Tin học','Văn thư','Tổng phụ trách Đội'],steps:[
+    {name:'Nhập nhận xét thường xuyên và mức đạt phẩm chất, năng lực',cells:['I','A','C','R','C','','']},
+    {name:'Rà soát chuẩn dữ liệu học bạ số theo Thông tư 27/2020',cells:['','A','R','C','R','','']},
+    {name:'Kiểm tra mã học sinh ẩn danh và thông tin cá nhân',cells:['','A','C','R','','R','']},
+    {name:'Ký số xác nhận học bạ điện tử của lớp',cells:['A','R','I','R','','I','']},
+    {name:'Đóng dấu phát hành và lưu trữ học bạ số',cells:['I','A','','I','C','R','']},
+    {name:'Hướng dẫn cha mẹ xem nhận xét định kỳ của con',cells:['','I','','R','C','','I']}
+   ]},
+   {name:'Tổ chức Câu lạc bộ 4C và thực hiện quy ước GV–PH',roles:['Hiệu trưởng','Phó hiệu trưởng','Tổ trưởng','Giáo viên chủ nhiệm','Giáo viên Tin học','Văn thư','Tổng phụ trách Đội'],steps:[
+    {name:'Xây dựng lịch sinh hoạt Câu lạc bộ 4C hằng tuần',cells:['I','A','R','C','R','','R']},
+    {name:'Phổ biến quy ước GV–PH tới từng lớp đầu học kì',cells:['','A','I','R','','','C']},
+    {name:'Phê duyệt nội dung truyền thông hoạt động 4C',cells:['A','R','I','','','I','C']},
+    {name:'Tổng hợp minh chứng sản phẩm học sinh theo mã lớp',cells:['','I','C','R','R','','R']}
+   ]}
+  ],
+  plan:[
+   {name:'Ban hành quy ước phối hợp giáo viên – phụ huynh trên kênh số',owner:'Hiệu trưởng',due:'2026-12-03',ev:'Quy ước đã ký, gửi tới 100% lớp',st:2},
+   {name:'Thống nhất ma trận RACI học bạ số theo Thông tư 27/2020',owner:'Phó hiệu trưởng',due:'2026-12-06',ev:'Bảng RACI đã phê duyệt',st:2},
+   {name:'Tập huấn bộ quy tắc văn hóa số và sử dụng học bạ số',owner:'Giáo viên Tin học',due:'2026-12-10',ev:'Danh sách cam kết, ảnh tập huấn',st:2},
+   {name:'Tổ chức buổi sinh hoạt đầu tiên của Câu lạc bộ 4C',owner:'Tổng phụ trách Đội',due:'2026-12-15',ev:'Ảnh toàn cảnh và sản phẩm mẫu',st:2},
+   {name:'Rà soát dữ liệu học bạ số giữa kì khối 1–5 theo TT 27/2020',owner:'Tổ trưởng',due:'2026-12-19',ev:'Biên bản rà soát dữ liệu',st:1},
+   {name:'Chuẩn hóa thư mục minh chứng đánh giá thường xuyên',owner:'Văn thư',due:'2026-12-22',ev:'Cây thư mục dùng chung',st:1},
+   {name:'Triển khai góc "Học vui – An toàn số" cho học sinh tiểu học',owner:'Giáo viên chủ nhiệm',due:'2026-12-24',ev:'Bài tuyên truyền tại lớp',st:0},
+   {name:'Sơ kết 30 ngày áp dụng học bạ số và quy ước GV–PH',owner:'Hiệu trưởng',due:'2026-12-30',ev:'Biên bản sơ kết',st:0}
+  ],
+  rule2d:'Dùng mã ẩn danh (ví dụ HS_DEMO_01) khi trao đổi số liệu học bạ số Thông tư 27/2020.',
+  rule5d:'Chọn ảnh toàn cảnh hoạt động CLB 4C, không nhận diện cận mặt khi chưa được đồng ý.',
+  rule10t:'Lan tỏa hình ảnh đẹp của nhà trường',
+  rule10c:'Chủ động chia sẻ hoạt động tích cực theo tinh thần "Học vui – Sáng tạo – Thân thiện".'
+ },
+ THCS:{
+  school:'Trường THCS Minh Họa',initials:'MH',slogan:'Kỷ cương – Tình thương – Trách nhiệm',
+  p:'#1d4ed8',pd:'#1e3a8a',pl:'#eff6ff',bg:'#f4f7fc',accent:'#22c55e',ft:'#0f2a6b',
+  hdrSvg:'',
+  heroDesc:'Kỷ cương – Tình thương – Trách nhiệm. Nhà trường đẩy mạnh chuyển đổi số trong quản trị, dạy học và kết nối với cha mẹ học sinh.',
+  heroSvg:'<svg viewBox="0 0 320 200" role="img" aria-label="Hình vẽ ngôi trường" style="width:100%;max-height:220px"><rect x="40" y="70" width="240" height="110" rx="8" fill="#fff" opacity=".95"/><polygon points="30,75 160,20 290,75" fill="#bfdbfe"/><rect x="140" y="120" width="40" height="60" rx="4" fill="#1d4ed8"/><g fill="#93c5fd"><rect x="62" y="92" width="34" height="26" rx="4"/><rect x="62" y="132" width="34" height="26" rx="4"/><rect x="224" y="92" width="34" height="26" rx="4"/><rect x="224" y="132" width="34" height="26" rx="4"/></g><circle cx="160" cy="58" r="12" fill="#1d4ed8"/><text x="160" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">MH</text><rect x="0" y="180" width="320" height="8" rx="4" fill="#dbeafe"/></svg>',
+  news:[
+   {bg:'#dbeafe',col:'#1d4ed8',ic:'M5 21V4h11l-2 4 2 4H5',date:'15/12/2026',t:'Công khai kết quả tuyển sinh lớp 6 năm học 2026–2027',d:'Danh sách được công bố theo mã hồ sơ ẩn danh, bảo đảm quyền riêng tư của học sinh.'},
+   {bg:'#dcfce7',col:'#15803d',ic:'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z',date:'10/12/2026',t:'Tập huấn bộ quy tắc văn hóa số cho cán bộ, giáo viên',d:'Toàn thể cán bộ, giáo viên tham gia và ký cam kết thực hiện.'},
+   {bg:'#fef3c7',col:'#92400e',ic:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',date:'05/12/2026',t:'Liên đội phát động phong trào "Học sinh an toàn trên không gian mạng"',d:'Tổng phụ trách Đội phối hợp giáo viên chủ nhiệm triển khai tới các chi đội.'}
+  ],
+  roles:['Hiệu trưởng','Phó hiệu trưởng','Tổ trưởng','Giáo viên chủ nhiệm','Văn thư','Giáo viên Tin học','Tổng phụ trách Đội'],
+  matrices:[
+   {name:'Cập nhật tin tức lên website nhà trường',roles:['Hiệu trưởng','Phó hiệu trưởng','Tổ trưởng','Giáo viên chủ nhiệm','Văn thư','Giáo viên Tin học','Tổng phụ trách Đội'],steps:[
+    {name:'Đề xuất chủ đề, thu thập thông tin sự kiện',cells:['I','A','R','C','','','C']},
+    {name:'Viết bài, chọn ảnh minh họa đã được đồng ý',cells:['','A','R','R','','C','C']},
+    {name:'Rà soát nội dung, chính tả và dữ liệu cá nhân',cells:['','A','C','','R','C','']},
+    {name:'Phê duyệt nội dung đăng tải',cells:['A','R','I','','','I','']},
+    {name:'Đăng bài lên website và kênh chính thức',cells:['I','A','I','I','C','R','I']},
+    {name:'Lưu trữ minh chứng, thống kê lượt xem',cells:['','','I','','R','R','']}
+   ]},
+   {name:'Công khai kết quả tuyển sinh lớp 6',roles:['Hiệu trưởng','Phó hiệu trưởng','Tổ trưởng','Giáo viên chủ nhiệm','Văn thư','Giáo viên Tin học','Tổng phụ trách Đội'],steps:[
+    {name:'Tổng hợp danh sách trúng tuyển theo mã hồ sơ',cells:['I','A','C','','R','R','']},
+    {name:'Kiểm tra, đối chiếu số liệu với hồ sơ gốc',cells:['','A','R','C','R','','']},
+    {name:'Phê duyệt kết quả tuyển sinh',cells:['A','R','I','I','','','I']},
+    {name:'Đăng công khai trên website và bảng tin',cells:['I','A','','I','R','R','I']},
+    {name:'Tiếp nhận phản hồi, giải đáp cha mẹ học sinh',cells:['I','A','C','R','R','','C']}
+   ]}
+  ],
+  plan:[
+   {name:'Ban hành quyết định thành lập nhóm chuyển đổi số',owner:'Hiệu trưởng',due:'2026-12-03',ev:'Quyết định đã ký, lưu thư mục dùng chung',st:2},
+   {name:'Thống nhất ma trận RACI cập nhật tin tức',owner:'Phó hiệu trưởng',due:'2026-12-06',ev:'Bảng RACI đã phê duyệt',st:2},
+   {name:'Tập huấn bộ quy tắc văn hóa số',owner:'Giáo viên Tin học',due:'2026-12-10',ev:'Danh sách cam kết, ảnh buổi tập huấn',st:2},
+   {name:'Đăng 4 tin hoạt động theo quy trình mới',owner:'Tổ trưởng',due:'2026-12-15',ev:'Đường dẫn 4 bài đăng',st:2},
+   {name:'Công khai kết quả tuyển sinh lớp 6 dạng ẩn danh',owner:'Văn thư',due:'2026-12-19',ev:'Trang công khai, biên bản kiểm tra',st:1},
+   {name:'Chuẩn hóa thư mục lưu trữ minh chứng dùng chung',owner:'Văn thư',due:'2026-12-22',ev:'Sơ đồ cây thư mục chuẩn',st:1},
+   {name:'Tuyên truyền an toàn trên không gian mạng cho học sinh',owner:'Tổng phụ trách Đội',due:'2026-12-24',ev:'Kế hoạch, bài tin hoạt động',st:0},
+   {name:'Sơ kết 30 ngày, đánh giá và điều chỉnh',owner:'Hiệu trưởng',due:'2026-12-30',ev:'Biên bản sơ kết',st:0}
+  ],
+  rule2d:'Dùng mã ẩn danh (ví dụ HS_DEMO_01) khi trao đổi số liệu chung.',
+  rule5d:'Chọn ảnh toàn cảnh, không nhận diện rõ khuôn mặt học sinh.',
+  rule10t:'Lan tỏa hình ảnh đẹp của nhà trường',
+  rule10c:'Chủ động chia sẻ hoạt động tích cực, gương người tốt việc tốt theo tinh thần "Kỷ cương – Tình thương – Trách nhiệm".'
+ },
+ THPT:{
+  school:'Trường THPT Minh Họa',initials:'PT',slogan:'Tri thức – Bản lĩnh – Hội nhập',
+  p:'#312e81',pd:'#1e1b4b',pl:'#e0e7ff',bg:'#f8fafc',accent:'#0284c7',ft:'#0f172a',
+  hdrSvg:'<svg viewBox="0 0 44 36" width="38" height="32"><path d="M4 24 C12 12, 20 30, 28 16 S38 10, 42 14" fill="none" stroke="#38bdf8" stroke-width="2" class="thpt-wave"/><circle cx="10" cy="18" r="3" fill="#a5b4fc" class="thpt-node"/><circle cx="24" cy="20" r="3.5" fill="#38bdf8" class="thpt-node d2"/><circle cx="36" cy="12" r="3" fill="#e0e7ff" class="thpt-node d3"/></svg>',
+  heroDesc:'Tri thức – Bản lĩnh – Hội nhập. Nhà trường tiên phong quản trị số qua eOffice chữ ký số, phân tích phổ điểm thi thử tốt nghiệp và tư vấn hướng nghiệp.',
+  heroSvg:'<svg viewBox="0 0 320 200" role="img" aria-label="Hình vẽ trường THPT" style="width:100%;max-height:220px"><path d="M20 155 Q90 120 160 145 T300 115" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity=".45" class="thpt-wave"/><circle cx="55" cy="52" r="5" fill="#38bdf8" class="thpt-node"/><circle cx="265" cy="48" r="5" fill="#a5b4fc" class="thpt-node d2"/><circle cx="285" cy="95" r="4" fill="#38bdf8" class="thpt-node d3"/><line x1="55" y1="52" x2="160" y2="24" stroke="#818cf8" stroke-width="1.2" opacity=".5"/><line x1="265" y1="48" x2="160" y2="24" stroke="#38bdf8" stroke-width="1.2" opacity=".5"/><rect x="42" y="72" width="236" height="108" rx="8" fill="#fff" opacity=".96"/><polygon points="32,76 160,22 288,76" fill="#c7d2fe"/><rect x="140" y="120" width="40" height="60" rx="4" fill="#312e81"/><g fill="#818cf8"><rect x="64" y="92" width="34" height="26" rx="4"/><rect x="64" y="132" width="34" height="26" rx="4"/><rect x="222" y="92" width="34" height="26" rx="4"/><rect x="222" y="132" width="34" height="26" rx="4"/></g><circle cx="160" cy="58" r="13" fill="#0284c7"/><text x="160" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">PT</text><rect x="0" y="180" width="320" height="8" rx="4" fill="#e0e7ff"/></svg>',
+  news:[
+   {bg:'#e0e7ff',col:'#312e81',ic:'M5 21V4h11l-2 4 2 4H5',date:'15/12/2026',t:'Công bố kế hoạch tuyển sinh lớp 10 và tổ hợp môn lựa chọn 2026–2027',d:'Thông tin xét tuyển, đăng ký tổ hợp môn được công khai minh bạch theo mã hồ sơ.'},
+   {bg:'#e0f2fe',col:'#0284c7',ic:'M4 20V10M10 20V4M16 20v-7M22 20H2',date:'10/12/2026',t:'Phân tích phổ điểm thi thử tốt nghiệp THPT đợt 1 khối 12',d:'Số liệu phổ điểm theo tổ hợp môn được tổng hợp ẩn danh để điều chỉnh kế hoạch ôn tập.'},
+   {bg:'#dcfce7',col:'#15803d',ic:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',date:'05/12/2026',t:'Vận hành eOffice chữ ký số và cổng tư vấn hướng nghiệp',d:'100% văn bản điều hành nội bộ được xử lý, trình ký số trên hệ thống eOffice.'}
+  ],
+  roles:['Hiệu trưởng','Phó hiệu trưởng','Tổ trưởng chuyên môn','Giáo viên chủ nhiệm','Giáo viên Tin học','Văn thư','Bí thư Đoàn trường'],
+  matrices:[
+   {name:'Xử lý văn bản và trình ký trên eOffice chữ ký số',roles:['Hiệu trưởng','Phó hiệu trưởng','Tổ trưởng chuyên môn','Giáo viên chủ nhiệm','Giáo viên Tin học','Văn thư','Bí thư Đoàn trường'],steps:[
+    {name:'Tiếp nhận văn bản đến, phân loại luồng xử lý trên eOffice',cells:['I','I','','','','R','']},
+    {name:'Tham mưu phương án giải quyết, dự thảo văn bản đi',cells:['','A','R','C','','C','C']},
+    {name:'Rà soát thể thức văn bản và tính bảo mật dữ liệu',cells:['','A','C','','C','R','']},
+    {name:'Ký số phê duyệt trên hệ thống eOffice',cells:['A','R','I','','','I','']},
+    {name:'Cấp số, ký số cơ quan và phát hành văn bản',cells:['I','I','I','I','','R','I']},
+    {name:'Lưu trữ hồ sơ điện tử và theo dõi thực hiện',cells:['','','I','','R','R','']}
+   ]},
+   {name:'Phân tích phổ điểm thi thử tốt nghiệp và hướng nghiệp',roles:['Hiệu trưởng','Phó hiệu trưởng','Tổ trưởng chuyên môn','Giáo viên chủ nhiệm','Giáo viên Tin học','Văn thư','Bí thư Đoàn trường'],steps:[
+    {name:'Tổng hợp điểm thi thử tốt nghiệp theo mã HS_DEMO',cells:['I','A','R','C','R','','']},
+    {name:'Xuất biểu đồ phổ điểm theo tổ hợp môn thi',cells:['','A','R','','R','','']},
+    {name:'Phê duyệt báo cáo phân tích và định hướng ôn tập',cells:['A','R','I','I','','','I']},
+    {name:'Tư vấn hướng nghiệp, chọn ngành phù hợp năng lực học sinh',cells:['I','A','C','R','','','R']}
+   ]}
+  ],
+  plan:[
+   {name:'Ban hành quy chế vận hành eOffice chữ ký số toàn trường',owner:'Hiệu trưởng',due:'2026-12-03',ev:'Quyết định ký số trên eOffice',st:2},
+   {name:'Thống nhất ma trận RACI trình ký văn bản eOffice',owner:'Phó hiệu trưởng',due:'2026-12-06',ev:'Bảng RACI đã phê duyệt',st:2},
+   {name:'Tập huấn chữ ký số và bảo mật phổ điểm thi thử',owner:'Giáo viên Tin học',due:'2026-12-10',ev:'Danh sách cam kết, ảnh tập huấn',st:2},
+   {name:'Công bố phổ điểm thi thử tốt nghiệp đợt 1 dạng ẩn danh',owner:'Tổ trưởng chuyên môn',due:'2026-12-15',ev:'Báo cáo phổ điểm theo mã HS_DEMO',st:2},
+   {name:'Chuẩn hóa dữ liệu tuyển sinh lớp 10 và tổ hợp môn',owner:'Văn thư',due:'2026-12-19',ev:'Bảng tổng hợp hồ sơ ẩn danh',st:1},
+   {name:'Mở cổng tư vấn hướng nghiệp – tuyển sinh đại học trực tuyến',owner:'Bí thư Đoàn trường',due:'2026-12-22',ev:'Lịch tư vấn và tài liệu hướng nghiệp',st:1},
+   {name:'Rà soát nhật ký truy cập eOffice và phân quyền cuối kì',owner:'Giáo viên Tin học',due:'2026-12-24',ev:'Biên bản rà soát phân quyền',st:0},
+   {name:'Sơ kết 30 ngày vận hành eOffice và định hướng học kì II',owner:'Hiệu trưởng',due:'2026-12-30',ev:'Biên bản sơ kết',st:0}
+  ],
+  rule2d:'Dùng mã ẩn danh (ví dụ HS_DEMO_01) khi phân tích phổ điểm thi thử tốt nghiệp và tuyển sinh lớp 10.',
+  rule5d:'Chọn ảnh toàn cảnh hoạt động hướng nghiệp, không nhận diện rõ khuôn mặt khi chưa được đồng ý.',
+  rule10t:'Lan tỏa hình ảnh đẹp của nhà trường',
+  rule10c:'Chủ động chia sẻ hoạt động tích cực theo tinh thần "Tri thức – Bản lĩnh – Hội nhập".'
+ }
+};
+var L=LV_DATA[LV];
+(function applyLevelTheme(){
+ var r=document.documentElement;
+ r.setAttribute('data-lv',LV);
+ r.style.setProperty('--p',L.p);
+ r.style.setProperty('--pd',L.pd);
+ r.style.setProperty('--pl',L.pl);
+ r.style.setProperty('--bg',L.bg);
+ r.style.setProperty('--accent',L.accent);
+ r.style.setProperty('--ft',L.ft);
+ document.title='Khu nội bộ – '+L.school;
+ document.getElementById('hdrLogo').textContent=L.initials;
+ document.getElementById('hdrName').textContent=L.school;
+ document.getElementById('hdrSlogan').textContent=L.slogan;
+ document.getElementById('hdrAccent').innerHTML=L.hdrSvg;
+ document.getElementById('heroTitle').textContent=L.school;
+ document.getElementById('heroDesc').textContent=L.heroDesc;
+ document.getElementById('heroSvg').innerHTML=L.heroSvg;
+ document.getElementById('newsGrid').innerHTML=L.news.map(function(n){
+  return '<article class="card news"><div class="thumb" style="background:'+n.bg+'"><svg class="i" viewBox="0 0 24 24" style="width:48px;height:48px;color:'+n.col+'"><path d="'+n.ic+'"/></svg></div><time>'+n.date+'</time><h3>'+n.t+'</h3><p class="muted">'+n.d+'</p></article>';
+ }).join('');
+ document.getElementById('ftTitle').textContent=L.school;
+ document.getElementById('ftSlogan').textContent='Khẩu hiệu: '+L.slogan;
+ document.getElementById('ftCopy').textContent='© 2026 '+L.school+' · Sản phẩm minh họa phục vụ tập huấn, dữ liệu hoàn toàn ẩn danh.';
+})();
+var KEY='thcsmh_c2_du_lieu_'+LV;
+var AUTH='thcsmh_c2_dang_nhap_'+LV;
 var PASS='minhhoa2026';
-var ROLES=['Hiệu trưởng','Phó hiệu trưởng','Tổ trưởng','Giáo viên chủ nhiệm','Văn thư','Giáo viên Tin học','Tổng phụ trách Đội'];
+var ROLES=L.roles.slice();
 var STATUS=['Chưa bắt đầu','Đang thực hiện','Hoàn thành'];
 var ICONS={
  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
@@ -393,50 +610,25 @@ var ICONS={
 function ic(n,st){return '<svg class="i" viewBox="0 0 24 24"'+(st?' style="'+st+'"':'')+'>'+ICONS[n]+'</svg>';}
 var RULES=[
  {ic:'shield',t:'Dùng kênh chính thức cho công việc',c:'Trao đổi công việc qua các kênh do nhà trường quy định như thư điện tử công vụ, nhóm làm việc chính thức của trường và tổ chuyên môn.',d:'Gửi kế hoạch, văn bản qua nhóm làm việc chính thức của tổ.',n:'Gửi tài liệu công việc qua tài khoản cá nhân không do nhà trường quản lý.'},
- {ic:'lock',t:'Bảo vệ dữ liệu cá nhân của học sinh',c:'Chỉ chia sẻ thông tin học sinh khi cần thiết cho công việc, đúng người, đúng phạm vi.',d:'Dùng mã ẩn danh (ví dụ HS_DEMO_01) khi trao đổi số liệu chung.',n:'Đăng bảng điểm kèm họ tên, ngày sinh học sinh lên nhóm đông thành viên.'},
+ {ic:'lock',t:'Bảo vệ dữ liệu cá nhân của học sinh',c:'Chỉ chia sẻ thông tin học sinh khi cần thiết cho công việc, đúng người, đúng phạm vi.',d:L.rule2d,n:'Đăng bảng điểm kèm họ tên, ngày sinh học sinh lên nhóm đông thành viên.'},
  {ic:'chat',t:'Ngôn từ chuẩn mực, tôn trọng',c:'Giao tiếp trên kênh số lịch sự như giao tiếp trực tiếp; câu chữ rõ ràng, đúng chính tả.',d:'Phản hồi cha mẹ học sinh có lời chào, nội dung ngắn gọn, rõ ràng.',n:'Dùng từ ngữ thiếu tôn trọng, viết tắt khó hiểu, biểu tượng cảm xúc tùy tiện.'},
  {ic:'clock',t:'Tôn trọng thời gian nghỉ ngơi',c:'Gửi thông tin công việc trong khung giờ hợp lý; việc khẩn cấp thì gọi điện trực tiếp.',d:'Gửi tin nhắn công việc trong khoảng 7 giờ – 21 giờ.',n:'Giao việc lúc nửa đêm và yêu cầu phản hồi ngay.'},
- {ic:'image',t:'Hình ảnh đúng mục đích, có sự đồng ý',c:'Hình ảnh hoạt động có học sinh chỉ được đăng tải khi có sự đồng ý của cha mẹ học sinh.',d:'Chọn ảnh toàn cảnh, không nhận diện rõ khuôn mặt học sinh.',n:'Đăng ảnh cận mặt học sinh khi chưa được cha mẹ đồng ý.'},
+ {ic:'image',t:'Hình ảnh đúng mục đích, có sự đồng ý',c:'Hình ảnh hoạt động có học sinh chỉ được đăng tải khi có sự đồng ý của cha mẹ học sinh.',d:L.rule5d,n:'Đăng ảnh cận mặt học sinh khi chưa được cha mẹ đồng ý.'},
  {ic:'eye',t:'Kiểm chứng trước khi chia sẻ',c:'Chỉ chia sẻ thông tin đã được xác thực từ nguồn chính thống.',d:'Đối chiếu với văn bản chính thức trước khi chuyển tiếp.',n:'Chia sẻ tin đồn, tin chưa kiểm chứng về nhà trường và ngành giáo dục.'},
  {ic:'key',t:'Bảo mật tài khoản',c:'Mỗi người tự quản lý tài khoản của mình; đặt mật khẩu mạnh và thay đổi định kỳ.',d:'Bật xác thực hai lớp; đăng xuất khi dùng máy tính chung.',n:'Dán mật khẩu lên màn hình máy tính tại phòng làm việc chung.'},
  {ic:'mail',t:'Phản hồi đúng hạn',c:'Xác nhận đã nhận việc và báo cáo tiến độ đúng thời hạn được giao.',d:'Xác nhận "Đã nhận" trong ngày làm việc khi được giao việc.',n:'Im lặng, không phản hồi khi được giao việc qua kênh số.'},
  {ic:'book',t:'Lưu trữ khoa học, có minh chứng',c:'Tài liệu được lưu đúng thư mục dùng chung, đặt tên theo quy ước thống nhất.',d:'Đặt tên tệp: Năm học_Tổ_Nội dung_Ngày (ví dụ 2026-2027_ToanTin_KHBD_18-12).',n:'Lưu tài liệu rải rác trên máy cá nhân, đặt tên tệp tùy ý.'},
- {ic:'heart',t:'Lan tỏa hình ảnh đẹp của nhà trường',c:'Chủ động chia sẻ hoạt động tích cực, gương người tốt việc tốt theo tinh thần "Kỷ cương – Tình thương – Trách nhiệm".',d:'Chia sẻ bài viết chính thức của nhà trường về hoạt động học sinh.',n:'Tranh luận gay gắt, phàn nàn việc nội bộ trên mạng xã hội công khai.'}
+ {ic:'heart',t:L.rule10t,c:L.rule10c,d:'Chia sẻ bài viết chính thức của nhà trường về hoạt động học sinh.',n:'Tranh luận gay gắt, phàn nàn việc nội bộ trên mạng xã hội công khai.'}
 ];
 function sample(){
  return {
   version:1,
   active:0,
   maxR:3,
-  matrices:[
-   {name:'Cập nhật tin tức lên website nhà trường',roles:ROLES.slice(),steps:[
-    {name:'Đề xuất chủ đề, thu thập thông tin sự kiện',cells:['I','A','R','C','','','C']},
-    {name:'Viết bài, chọn ảnh minh họa đã được đồng ý',cells:['','A','R','R','','C','C']},
-    {name:'Rà soát nội dung, chính tả và dữ liệu cá nhân',cells:['','A','C','','R','C','']},
-    {name:'Phê duyệt nội dung đăng tải',cells:['A','R','I','','','I','']},
-    {name:'Đăng bài lên website và kênh chính thức',cells:['I','A','I','I','C','R','I']},
-    {name:'Lưu trữ minh chứng, thống kê lượt xem',cells:['','','I','','R','R','']}
-   ]},
-   {name:'Công khai kết quả tuyển sinh lớp 6',roles:ROLES.slice(),steps:[
-    {name:'Tổng hợp danh sách trúng tuyển theo mã hồ sơ',cells:['I','A','C','','R','R','']},
-    {name:'Kiểm tra, đối chiếu số liệu với hồ sơ gốc',cells:['','A','R','C','R','','']},
-    {name:'Phê duyệt kết quả tuyển sinh',cells:['A','R','I','I','','','I']},
-    {name:'Đăng công khai trên website và bảng tin',cells:['I','A','','I','R','R','I']},
-    {name:'Tiếp nhận phản hồi, giải đáp cha mẹ học sinh',cells:['I','A','C','R','R','','C']}
-   ]}
-  ],
+  matrices:JSON.parse(JSON.stringify(L.matrices)),
   commits:[{who:'GV_DEMO_02',at:'2026-12-10T09:15'},{who:'GV_DEMO_03',at:'2026-12-10T09:20'},{who:'GV_DEMO_05',at:'2026-12-11T14:02'}],
   myCommit:null,
-  plan:[
-   {name:'Ban hành quyết định thành lập nhóm chuyển đổi số',owner:'Hiệu trưởng',due:'2026-12-03',ev:'Quyết định đã ký, lưu thư mục dùng chung',st:2},
-   {name:'Thống nhất ma trận RACI cập nhật tin tức',owner:'Phó hiệu trưởng',due:'2026-12-06',ev:'Bảng RACI đã phê duyệt',st:2},
-   {name:'Tập huấn bộ quy tắc văn hóa số',owner:'Giáo viên Tin học',due:'2026-12-10',ev:'Danh sách cam kết, ảnh buổi tập huấn',st:2},
-   {name:'Đăng 4 tin hoạt động theo quy trình mới',owner:'Tổ trưởng',due:'2026-12-15',ev:'Đường dẫn 4 bài đăng',st:2},
-   {name:'Công khai kết quả tuyển sinh lớp 6 dạng ẩn danh',owner:'Văn thư',due:'2026-12-19',ev:'Trang công khai, biên bản kiểm tra',st:1},
-   {name:'Chuẩn hóa thư mục lưu trữ minh chứng dùng chung',owner:'Văn thư',due:'2026-12-22',ev:'Sơ đồ cây thư mục chuẩn',st:1},
-   {name:'Tuyên truyền an toàn trên không gian mạng cho học sinh',owner:'Tổng phụ trách Đội',due:'2026-12-24',ev:'Kế hoạch, bài tin hoạt động',st:0},
-   {name:'Sơ kết 30 ngày, đánh giá và điều chỉnh',owner:'Hiệu trưởng',due:'2026-12-30',ev:'Biên bản sơ kết',st:0}
-  ]
+  plan:JSON.parse(JSON.stringify(L.plan))
  };
 }
 var S=load();
@@ -517,7 +709,7 @@ function renderRaci(){
  sel.innerHTML=S.matrices.map(function(m,i){return '<option value="'+i+'"'+(i===S.active?' selected':'')+'>'+esc(m.name)+'</option>';}).join('');
  $('maxR').value=S.maxR;
  var m=cur();
- $('printTitle').textContent='Ma trận RACI – '+m.name+' – Trường THCS Minh Họa';
+ $('printTitle').textContent='Ma trận RACI – '+m.name+' – '+L.school;
  var rc=m.roles.map(function(_,j){return m.steps.reduce(function(n,s){return n+(s.cells[j]==='R'?1:0);},0);});
  var h='<thead><tr><th>Bước công việc</th>';
  m.roles.forEach(function(r,j){
@@ -608,7 +800,7 @@ function renderPlanTop(){
  var pct=n?Math.round(done*100/n):0;
  var start=new Date(2026,11,1),now=new Date();var day=Math.floor((now-start)/86400000)+1;day=Math.max(0,Math.min(30,day));
  var C=2*Math.PI*50,off=C*(1-pct/100);
- $('planTop').innerHTML='<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Tiến độ '+pct+'%"><circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1d4ed8" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="24" font-weight="800" fill="#0f172a">'+pct+'%</text></svg>'
+ $('planTop').innerHTML='<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Tiến độ '+pct+'%"><circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="'+L.p+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="24" font-weight="800" fill="#0f172a">'+pct+'%</text></svg>'
  +'<div><h2 style="margin:0 0 6px;font-size:20px">Tiến độ tổng: hoàn thành '+done+'/'+n+' việc</h2><div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><div style="width:'+pct+'%"></div></div>'
  +'<div class="stats"><span class="stat st-2">Hoàn thành: '+done+'</span><span class="stat st-1">Đang thực hiện: '+doing+'</span><span class="stat st-0">Chưa bắt đầu: '+(n-done-doing)+'</span>'+(late?'<span class="stat" style="background:var(--erl);color:var(--er)">Quá hạn: '+late+'</span>':'')+'<span class="stat" style="background:var(--pl);color:var(--p)">'+(day>0?'Ngày thứ '+day+'/30':'Chưa đến thời gian thực hiện')+'</span></div></div>';
 }
@@ -641,7 +833,7 @@ $('planTable').addEventListener('click',function(e){var b=e.target.closest('butt
 $('btnAddTask').addEventListener('click',function(){S.plan.push({name:'Việc mới',owner:'',due:todayISO(),ev:'',st:0});save();renderPlan();var ins=document.querySelectorAll('#planTable [data-f="name"]');var l=ins[ins.length-1];if(l){l.focus();l.select();}});
 
 /* ---------- Xuất / nhập dữ liệu ---------- */
-$('btnExport').addEventListener('click',function(){download('du-lieu-khu-noi-bo-THCS-Minh-Hoa.json',JSON.stringify(S,null,2),'application/json');toast('Đã xuất dữ liệu ra tệp JSON.');});
+$('btnExport').addEventListener('click',function(){download('du-lieu-khu-noi-bo-'+LV+'.json',JSON.stringify(S,null,2),'application/json');toast('Đã xuất dữ liệu ra tệp JSON.');});
 $('btnImport').addEventListener('click',function(){$('fileImport').click();});
 $('fileImport').addEventListener('change',function(){
  var f=this.files[0];if(!f)return;var rd=new FileReader();

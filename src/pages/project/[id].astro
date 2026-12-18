@@ -59,16 +59,16 @@ const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
     <div class="shots">
       <figure class="shot desk">
         <div class="frame"><span></span><span></span><span></span></div>
-        <img src={u(`/images/project/${s.id}-desk.jpg`)} alt={`Ảnh chụp kết quả mẫu Chặng ${s.order} trên màn hình máy tính`} loading="lazy" width="1280" height="800" />
+        <img id="shot-desk" data-base={u(`/images/project/${s.id}-desk.jpg`).replace(/\.jpg$/, '')} src={u(`/images/project/${s.id}-desk.jpg`)} alt={`Ảnh chụp kết quả mẫu Chặng ${s.order} trên màn hình máy tính`} loading="lazy" width="1280" height="800" />
       </figure>
       <figure class="shot mob">
-        <img src={u(`/images/project/${s.id}-mob.jpg`)} alt={`Ảnh chụp kết quả mẫu Chặng ${s.order} trên điện thoại`} loading="lazy" width="390" height="844" />
+        <img id="shot-mob" data-base={u(`/images/project/${s.id}-mob.jpg`).replace(/\.jpg$/, '')} src={u(`/images/project/${s.id}-mob.jpg`)} alt={`Ảnh chụp kết quả mẫu Chặng ${s.order} trên điện thoại`} loading="lazy" width="390" height="844" />
       </figure>
       <div class="shot-note">
         <strong>Kết quả mẫu</strong>
-        <p>Ảnh chụp sản phẩm do tác tử AI tạo từ <em>câu lệnh bản độc lập</em> của chặng này với tham số mặc định (cấp THCS, dữ liệu giả lập).</p>
+        <p id="shot-desc">Ảnh chụp sản phẩm do tác tử AI tạo từ <em>câu lệnh bản độc lập</em> của chặng này với tham số mặc định (cấp THCS, dữ liệu giả lập).</p>
         <p>Sản phẩm của bạn sẽ khác về bố cục, màu sắc; điều quan trọng là đạt đủ danh sách nghiệm thu.</p>
-        <a class="btn" href={u(`/project-demo/${s.id}/`)} target="_blank" rel="noopener">Mở bản mẫu chạy thử ↗</a>
+        <a id="demo-open" class="btn" data-base={u(`/project-demo/${s.id}/`)} href={u(`/project-demo/${s.id}/`)} target="_blank" rel="noopener">Mở bản mẫu chạy thử ↗</a>
       </div>
     </div>
   </section>
@@ -269,19 +269,35 @@ const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
 </style>
 
 <script>
-  import { bindSettings, getChecks, setChecks, copyText } from '../../lib/projectClient';
+  import { bindSettings, applyStageLevelDefaults, getChecks, setChecks, copyText } from '../../lib/projectClient';
+  const stageId = (document.querySelector<HTMLElement>('.acc')?.dataset.stage) || '';
+  const LV_NAMES: Record<string, string> = { MN: 'cấp Mầm non', TH: 'cấp Tiểu học', THCS: 'cấp THCS', THPT: 'cấp THPT' };
+  const shotDesk = document.getElementById('shot-desk') as HTMLImageElement | null;
+  const shotMob = document.getElementById('shot-mob') as HTMLImageElement | null;
+  const shotDesc = document.getElementById('shot-desc');
+  const demoOpen = document.getElementById('demo-open') as HTMLAnchorElement | null;
   const pre = document.getElementById('pp-preview') as HTMLElement;
   const desk = document.getElementById('pp-desktop') as HTMLElement;
   const solo = document.getElementById('pp-solo') as HTMLElement;
   const params = Array.from(document.querySelectorAll<HTMLInputElement>('[data-stage-param]'));
   const notes = JSON.parse(pre.dataset.notes || '{}');
   let settings: ReturnType<typeof bindSettings>;
+  let prevLv = '';
   const render = () => {
+    const lv = settings.level();
+    if (lv !== prevLv) {
+      applyStageLevelDefaults(stageId, lv, params);
+      prevLv = lv;
+    }
+    const suf = lv === 'THCS' ? '.jpg' : `-${lv.toLowerCase()}.jpg`;
+    if (shotDesk) shotDesk.src = (shotDesk.dataset.base || '') + suf;
+    if (shotMob) shotMob.src = (shotMob.dataset.base || '') + suf;
+    if (shotDesc) shotDesc.innerHTML = `Ảnh chụp sản phẩm do tác tử AI tạo từ <em>câu lệnh bản độc lập</em> của chặng này với tham số mặc định (${LV_NAMES[lv] || lv}, dữ liệu giả lập).`;
+    if (demoOpen) demoOpen.href = (demoOpen.dataset.base || '') + (lv === 'THCS' ? '' : `?lv=${lv}`);
     const extra = Object.fromEntries(params.map((p) => [p.dataset.stageParam || '', p.value.trim() || `[${p.dataset.stageParam}]`]));
     pre.textContent = settings.fill(pre.dataset.raw || '', extra, notes);
     desk.textContent = settings.fill(desk.dataset.raw || '', extra, notes);
     solo.textContent = settings.fill(solo.dataset.raw || '', extra, notes);
-    const lv = settings.level();
     document.querySelectorAll<HTMLElement>('.lv').forEach((el) => el.classList.toggle('active', el.dataset.lv === lv));
   };
   settings = bindSettings(render);

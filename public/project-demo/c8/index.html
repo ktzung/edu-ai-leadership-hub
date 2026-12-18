@@ -4,12 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đề án chuyển đổi số và AI 2026–2030 – Trường THCS Minh Họa</title>
+<script>
+(function(){
+  var r = (new URLSearchParams(location.search).get('lv') || 'THCS').toUpperCase();
+  window.__LV = ['MN','TH','THCS','THPT'].indexOf(r) >= 0 ? r : 'THCS';
+  document.documentElement.setAttribute('data-lv', window.__LV);
+})();
+</script>
 <style>
   :root{
-    --primary:#1d4ed8; --primary-dark:#1e3a8a; --primary-soft:#e8efff; --bg:#f4f7fd;
-    --card:#fff; --text:#1f2937; --muted:#5b6474; --line:#dbe3f0;
+    --primary:#1d4ed8; --primary-dark:#1e3a8a; --primary-soft:#e8efff; --accent:#2563eb; --bg:#f4f7fd;
+    --card:#fff; --text:#1f2937; --muted:#5b6474; --line:#dbe3f0; --logo-ring:#bfd3ff; --footer-bg:#0f2a6b;
     --green:#15803d; --green-soft:#e3f6e8; --amber:#b45309; --amber-soft:#fff3dc; --red:#dc2626; --red-soft:#fde8e8;
     --radius:14px; --shadow:0 4px 18px rgba(29,78,216,.08);
+  }
+  html[data-lv="MN"]{
+    --primary:#ea580c; --primary-dark:#c2410c; --primary-soft:#ffedd5; --accent:#16a34a; --bg:#fffbeb;
+    --line:#fed7aa; --logo-ring:#fed7aa; --footer-bg:#9a3412;
+    --radius:18px; --shadow:0 6px 20px rgba(234,88,12,.10);
+  }
+  html[data-lv="TH"]{
+    --primary:#0d9488; --primary-dark:#0f766e; --primary-soft:#ccfbf1; --accent:#d97706; --bg:#f0fdfa;
+    --line:#bce8e1; --logo-ring:#99f6e4; --footer-bg:#115e59;
+    --radius:16px; --shadow:0 4px 18px rgba(13,148,136,.09);
+  }
+  html[data-lv="THPT"]{
+    --primary:#312e81; --primary-dark:#1e1b4b; --primary-soft:#e0e7ff; --accent:#0284c7; --bg:#f8fafc;
+    --line:#cbd5e1; --logo-ring:#a5b4fc; --footer-bg:#1e1b4b;
+    --radius:14px; --shadow:0 4px 20px rgba(49,46,129,.09);
   }
   *{box-sizing:border-box}
   html{font-size:16px; scroll-behavior:smooth}
@@ -19,10 +41,10 @@
   a{color:var(--primary)}
 
   /* Đầu trang */
-  .site-header{background:linear-gradient(120deg,var(--primary-dark),var(--primary) 60%,#2563eb); color:#fff; position:sticky; top:0; z-index:50; box-shadow:0 2px 12px rgba(0,0,0,.15)}
+  .site-header{background:linear-gradient(120deg,var(--primary-dark),var(--primary) 60%,var(--accent)); color:#fff; position:sticky; top:0; z-index:50; box-shadow:0 2px 12px rgba(0,0,0,.15)}
   .header-inner{max-width:1240px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; gap:16px; position:relative}
   .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff; min-width:0}
-  .logo{flex:0 0 auto; width:50px; height:50px; border-radius:50%; background:#fff; color:var(--primary); display:grid; place-items:center; font-weight:800; font-size:18px; border:3px solid #bfd3ff}
+  .logo{flex:0 0 auto; width:50px; height:50px; border-radius:50%; background:#fff; color:var(--primary); display:grid; place-items:center; font-weight:800; font-size:18px; border:3px solid var(--logo-ring)}
   .brand-name{font-weight:800; font-size:19px; white-space:nowrap}
   .brand-sub{font-size:16px; opacity:.9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .brand > div:last-child{min-width:0}
@@ -77,8 +99,19 @@
   .table-wrap{overflow-x:auto; max-width:100%}
 
   /* Đề án */
-  .hero{background:linear-gradient(135deg,var(--primary-dark),var(--primary)); color:#fff; border-radius:18px; padding:22px 24px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px; align-items:center; box-shadow:0 10px 30px rgba(29,78,216,.25); position:relative; overflow:hidden}
+  .hero{background:linear-gradient(135deg,var(--primary-dark),var(--primary) 70%,var(--accent)); color:#fff; border-radius:var(--radius); padding:22px 24px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px; align-items:center; box-shadow:0 10px 30px rgba(15,23,42,.18); position:relative; overflow:hidden}
   .hero::after{content:""; position:absolute; right:-60px; top:-60px; width:240px; height:240px; border-radius:50%; background:rgba(255,255,255,.07)}
+  .hero-decor{position:absolute; right:18px; bottom:8px; pointer-events:none; opacity:.92; z-index:0}
+  .hero-decor svg{width:160px; height:90px; display:block}
+  html[data-lv="MN"] .hero{border-radius:22px}
+  html[data-lv="MN"] .btn, html[data-lv="MN"] .field input, html[data-lv="MN"] .field select, html[data-lv="MN"] .field textarea, html[data-lv="MN"] .kitem, html[data-lv="MN"] .prompt{border-radius:16px}
+  html[data-lv="THPT"] .card, html[data-lv="THPT"] .pcard, html[data-lv="THPT"] .stat, html[data-lv="THPT"] .stage{transition:transform .2s ease, box-shadow .2s ease}
+  html[data-lv="THPT"] .card:hover, html[data-lv="THPT"] .pcard:hover, html[data-lv="THPT"] .stat:hover, html[data-lv="THPT"] .stage:hover{transform:translateY(-2px); box-shadow:0 10px 26px rgba(49,46,129,.12)}
+  @keyframes lvFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @keyframes lvPulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+  .lv-anim-float{animation:lvFloat 4s ease-in-out infinite}
+  .lv-anim-node{animation:lvPulse 3s ease-in-out infinite; transform-origin:center}
+  @media (max-width:720px){.hero-decor{opacity:.25; right:6px; bottom:4px}}
   .hero h1{font-size:28px; margin:6px 0}
   .hero p{margin:0; opacity:.95}
   .hero-kicker{display:inline-flex; gap:8px; align-items:center; background:rgba(255,255,255,.16); border-radius:12px; padding:2px 12px; font-weight:600}
@@ -124,7 +157,7 @@
   /* Sản phẩm */
   .prog-wrap{display:flex; align-items:center; gap:16px; flex-wrap:wrap}
   .prog{flex:1; min-width:200px; height:14px; background:#e5eaf3; border-radius:99px; overflow:hidden}
-  .prog span{display:block; height:100%; background:linear-gradient(90deg,#3b82f6,var(--primary)); border-radius:99px; transition:width .3s}
+  .prog span{display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--primary)); border-radius:99px; transition:width .3s}
   .products{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:16px}
   .pcard{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:8px; position:relative}
   .pcard.done{border-color:#a7dcb5}
@@ -183,7 +216,7 @@
   .steps li::before{counter-increment:s; content:counter(s); width:40px; height:40px; border-radius:50%; background:var(--primary); color:#fff; font-weight:800; display:grid; place-items:center}
   .form-inline{display:grid; grid-template-columns:2fr 1fr 1fr auto; gap:10px; align-items:end}
 
-  .site-footer{background:#0f2a6b; color:#dbe6ff; margin-top:10px}
+  .site-footer{background:var(--footer-bg); color:#dbe6ff; margin-top:10px}
   .footer-inner{max-width:1240px; margin:0 auto; padding:24px 20px; display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:20px}
   .site-footer h3{color:#fff; font-size:17px; margin-bottom:6px}
   .site-footer p{margin:2px 0}
@@ -305,10 +338,10 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="#de-an" aria-label="Trang đề án">
-      <div class="logo" aria-hidden="true">MH</div>
+      <div class="logo" id="brandLogo" aria-hidden="true">MH</div>
       <div>
-        <div class="brand-name">Trường THCS Minh Họa</div>
-        <div class="brand-sub">Kỷ cương – Tình thương – Trách nhiệm</div>
+        <div class="brand-name" id="brandName">Trường THCS Minh Họa</div>
+        <div class="brand-sub" id="brandSub">Kỷ cương – Tình thương – Trách nhiệm</div>
       </div>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Mở danh mục" aria-expanded="false">
@@ -341,10 +374,11 @@
   <!-- ĐỀ ÁN (P7) -->
   <section class="view" id="view-de-an">
     <div class="hero no-print">
+      <div class="hero-decor" id="heroDecor" aria-hidden="true"></div>
       <div style="position:relative; z-index:1">
-        <span class="hero-kicker">Sản phẩm P7 · Dự thảo trình Hội đồng trường</span>
-        <h1>Đề án ứng dụng chuyển đổi số và trí tuệ nhân tạo giai đoạn 2026–2030</h1>
-        <p>Trường THCS Minh Họa, xã Minh Họa, tỉnh Nghệ An – trọng tâm: dạy học số, đánh giá, quản trị dữ liệu học sinh, giáo dục công dân số.</p>
+        <span class="hero-kicker" id="heroKicker">Sản phẩm P7 · Dự thảo trình Hội đồng trường</span>
+        <h1 id="heroTitle">Đề án ứng dụng chuyển đổi số và trí tuệ nhân tạo giai đoạn 2026–2030</h1>
+        <p id="heroDesc">Trường THCS Minh Họa, xã Minh Họa, tỉnh Nghệ An – trọng tâm: dạy học số, đánh giá, quản trị dữ liệu học sinh, giáo dục công dân số.</p>
         <div class="hero-meta">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="capNhat">Cập nhật: 18/12/2026</span></span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>10 mục nội dung</span>
@@ -367,7 +401,7 @@
       <article class="card doc" id="doc">
         <div class="print-head">
           <div style="display:flex; justify-content:space-between; gap:20px; text-align:center">
-            <div><strong>TRƯỜNG THCS MINH HỌA</strong><br>Xã Minh Họa, tỉnh Nghệ An</div>
+            <div id="printSchool"><strong>TRƯỜNG THCS MINH HỌA</strong><br>Xã Minh Họa, tỉnh Nghệ An</div>
             <div><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><br><strong>Độc lập – Tự do – Hạnh phúc</strong></div>
           </div>
           <h2 style="margin-top:18px; font-size:16pt">ĐỀ ÁN<br>ỨNG DỤNG CHUYỂN ĐỔI SỐ VÀ TRÍ TUỆ NHÂN TẠO GIAI ĐOẠN 2026–2030</h2>
@@ -585,9 +619,9 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <div>
-      <h3>Trường THCS Minh Họa</h3>
-      <p>Xã Minh Họa, tỉnh Nghệ An</p>
-      <p>Kỷ cương – Tình thương – Trách nhiệm</p>
+      <h3 id="footSchool">Trường THCS Minh Họa</h3>
+      <p id="footAddr">Xã Minh Họa, tỉnh Nghệ An</p>
+      <p id="footSlogan">Kỷ cương – Tình thương – Trách nhiệm</p>
     </div>
     <div>
       <h3>Truy cập nhanh</h3>
@@ -601,7 +635,7 @@
       <p><a href="#" id="footExport">Xuất dữ liệu</a> · <a href="#" id="footImport">Nhập dữ liệu</a></p>
     </div>
   </div>
-  <div class="footer-bottom">© 2026 Trường THCS Minh Họa · Đề án ứng dụng chuyển đổi số và trí tuệ nhân tạo</div>
+  <div class="footer-bottom" id="footCopy">© 2026 Trường THCS Minh Họa · Đề án ứng dụng chuyển đổi số và trí tuệ nhân tạo</div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -609,13 +643,479 @@
 <script>
 (function(){
   'use strict';
-  var KEY = 'thcsMinhHoa_deAn_v2';
+  const _rawLv = (new URLSearchParams(location.search).get('lv') || 'THCS').toUpperCase();
+  const LV = ['MN','TH','THCS','THPT'].indexOf(_rawLv) >= 0 ? _rawLv : 'THCS';
+  document.documentElement.setAttribute('data-lv', LV);
+
+  var KEY = 'thcsMinhHoa_deAn_v2_' + LV;
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function fmtDate(d){ var p = String(d || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : (d || ''); }
   function today(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
   function num(v){ return (Math.round(v * 10) / 10).toLocaleString('vi-VN'); }
   function opts(list, sel){ return list.map(function(o){ return '<option' + (o === sel ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join(''); }
+
+  var LV_DATA = {
+    MN: {
+      school: 'Trường Mầm non Hoa Sen',
+      initials: 'HS',
+      slogan: 'An toàn – Yêu thương – Chơi mà học',
+      addr: 'Phường Hoa Sen, tỉnh Nghệ An',
+      exportSlug: 'Mam-non-Hoa-Sen',
+      readmeFolder: 'DeAn_CDS_MamNon_HoaSen',
+      heroDesc: 'Trường Mầm non Hoa Sen, tỉnh Nghệ An – trọng tâm: thực đơn bán trú, theo dõi dị ứng – sức khỏe trẻ, hoạt động bé chơi mà học và góc cha mẹ an toàn.',
+      decorSvg: '<svg viewBox="0 0 160 90" fill="none" aria-hidden="true"><path d="M18 76a38 38 0 0 1 76 0" stroke="rgba(255,255,255,.38)" stroke-width="7" stroke-linecap="round"/><path d="M28 76a28 28 0 0 1 56 0" stroke="rgba(254,240,138,.55)" stroke-width="6" stroke-linecap="round"/><path d="M38 76a18 18 0 0 1 36 0" stroke="rgba(134,239,172,.55)" stroke-width="5" stroke-linecap="round"/><circle class="lv-anim-float" cx="126" cy="30" r="16" fill="#fde047" stroke="#fff" stroke-width="2.5"/><path d="M120 28h.01M132 28h.01M121 34c3 2.5 7 2.5 10 0" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="24" r="5" fill="#fbcfe8"/><circle cx="32" cy="19" r="3.5" fill="#f9a8d4"/><circle cx="16" cy="19" r="3.5" fill="#f9a8d4"/></svg>',
+      prio: [
+        {t:'Theo dõi dị ứng & thực đơn bán trú', d:'Sổ ăn uống, dị ứng thực phẩm cập nhật rời rạc, khó đối chiếu nhanh giữa bếp và lớp.', code:'P4', route:'du-lieu', c:'#dc2626', bg:'#fde8e8', p:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'},
+        {t:'Góc cha mẹ & nhật ký bé phân tán', d:'Thông tin ăn ngủ, hoạt động bé gửi qua nhiều nhóm chat, phụ huynh dễ bỏ sót.', code:'P1', route:'tu-danh-gia', c:'#ea580c', bg:'#ffedd5', p:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'},
+        {t:'Báo cáo nuôi dưỡng – sức khỏe thủ công', d:'Tổng hợp khẩu phần bán trú, cân nặng – chiều cao hằng tháng mất nhiều thời gian.', code:'P3', route:'bang-cong-viec', c:'#16a34a', bg:'#e3f6e8', p:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'}
+      ],
+      doiTuongOpts: ['Toàn trường','Khối Nhà trẻ','Khối Mầm (3–4 tuổi)','Khối Chồi (4–5 tuổi)','Khối Lá (5–6 tuổi)'],
+      lopOpts: ['Nhà trẻ 1','Mầm 1','Chồi 1','Chồi 2','Lá 1','Lá 2'],
+      monOpts: ['Khám phá khoa học','Phát triển ngôn ngữ','Âm nhạc & Vận động','Tạo hình','Chăm sóc – Nuôi dưỡng'],
+      secNeed: '<p>Chuyển đổi số ở bậc mầm non hướng tới chăm sóc, nuôi dưỡng và giáo dục trẻ an toàn, khoa học, giảm áp lực sổ sách cho giáo viên để dành thời gian cho trẻ.</p><p>Qua tự đánh giá, Trường Mầm non Hoa Sen xác định ba vấn đề ưu tiên trong giai đoạn 2026–2030:</p><ul><li>Hồ sơ dị ứng thực phẩm, sức khỏe và thực đơn bán trú cần được chuẩn hóa, phân quyền chặt chẽ.</li><li>Góc cha mẹ và nhật ký hoạt động bé còn phân tán qua nhiều nhóm tin nhắn.</li><li>Báo cáo nuôi dưỡng, khẩu phần ăn và tăng trưởng của trẻ thực hiện thủ công.</li></ul>',
+      secGoal: '<h4>Mục tiêu chung</h4><p>Đến năm 2030, Trường Mầm non Hoa Sen vận hành mô hình trường mầm non thông minh, an toàn – yêu thương – chơi mà học: thực đơn bán trú minh bạch, hồ sơ dị ứng – sức khỏe trẻ được theo dõi chính xác, góc cha mẹ thống nhất.</p><h4>Mục tiêu cụ thể</h4><ul><li>100% trẻ có hồ sơ sức khỏe, dị ứng và biểu đồ tăng trưởng số hóa an toàn.</li><li>100% thực đơn bán trú và nhật ký hoạt động bé cập nhật qua góc cha mẹ chính thức.</li><li>100% giáo viên ứng dụng học liệu trực quan an toàn thị giác (giới hạn thời gian màn hình).</li><li>Giảm 70% thời gian lập báo cáo nuôi dưỡng, bán trú định kì.</li><li>0 sự cố lộ lọt hình ảnh, thông tin cá nhân của trẻ.</li></ul>',
+      secTask: '<h4>1. Hoạt động chơi mà học an toàn</h4><p>Xây dựng kho tranh ảnh, bài hát, trò chơi tương tác phù hợp từng độ tuổi; giới hạn thời gian nhìn màn hình và dùng thư viện câu lệnh (P5) hỗ trợ soạn kế hoạch chủ đề.</p><h4>2. Theo dõi bán trú & sức khỏe trẻ</h4><p>Chuẩn hóa thực đơn bán trú, cảnh báo dị ứng thực phẩm, cân nặng – chiều cao theo quy chế dữ liệu sạch (P4).</p><h4>3. Góc cha mẹ thống nhất</h4><p>Vận hành góc cha mẹ (P1) làm kênh duy nhất gửi thực đơn bán trú, hoạt động bé và thông báo đón trả trẻ.</p><h4>4. Quản trị nuôi dưỡng & giảm sổ sách</h4><p>Chuẩn hóa bảng công việc, biểu mẫu bán trú và quy trình báo cáo (P3).</p><h4>5. Phát triển năng lực đội ngũ</h4><p>Bồi dưỡng kỹ năng số và sử dụng AI an toàn cho giáo viên, nhân viên nuôi dưỡng (P6).</p>',
+      tuDanhGia: [
+        {ten:'Hạ tầng và thiết bị an toàn cho trẻ', diem:3},
+        {ten:'Hồ sơ sức khỏe, dị ứng và bảo mật ảnh trẻ', diem:2},
+        {ten:'Năng lực số của giáo viên & nuôi dưỡng', diem:3},
+        {ten:'Tổ chức hoạt động chơi mà học', diem:3},
+        {ten:'Quản trị bán trú và nuôi dưỡng', diem:2},
+        {ten:'Góc cha mẹ và kết nối gia đình', diem:2}
+      ],
+      thongBao: [
+        {tieuDe:'Thực đơn bán trú tuần 3 tháng 12 và lưu ý dị ứng', ngay:'2026-12-16', doiTuong:'Toàn trường', noiDung:'Phụ huynh DEMO xem thực đơn bán trú chi tiết; lớp có trẻ dị ứng tôm/sữa đã có suất ăn riêng.'},
+        {tieuDe:'Hoạt động bé trải nghiệm ngày hội Bé khéo tay', ngay:'2026-12-12', doiTuong:'Khối Lá (5–6 tuổi)', noiDung:'Giáo viên cập nhật nhật ký hoạt động bé vào 16g30 trên Góc cha mẹ chính thức.'},
+        {tieuDe:'Quy ước bảo mật hình ảnh trẻ trên góc cha mẹ', ngay:'2026-12-05', doiTuong:'Toàn trường', noiDung:'Chỉ xem ảnh hoạt động trong kênh nội bộ lớp, không chia sẻ công khai thông tin riêng của trẻ.'}
+      ],
+      raciRoles: ['Hiệu trưởng','Phó Hiệu trưởng','Tổ trưởng chuyên môn','Giáo viên lớp','Nhân viên nuôi dưỡng – Y tế','Ban đại diện cha mẹ trẻ'],
+      raciTasks: ['Xây dựng và phê duyệt đề án','Đầu tư thiết bị an toàn thị giác','Quản lí hồ sơ dị ứng & sức khỏe trẻ','Bồi dưỡng kỹ năng số mầm non','Tổ chức hoạt động chơi mà học','Cập nhật thực đơn bán trú hằng tuần','Vận hành góc cha mẹ chính thức','Chuẩn hóa báo cáo nuôi dưỡng'],
+      vanHoaSo: [
+        'Chỉ gửi nhật ký hoạt động bé và thực đơn bán trú qua Góc cha mẹ chính thức.',
+        'Tuyệt đối không đưa ảnh cận mặt hoặc hồ sơ sức khỏe trẻ lên công cụ AI công cộng.',
+        'Trao đổi với phụ huynh trong giờ hành chính, trừ trường hợp khẩn cấp về sức khỏe trẻ.',
+        'Kiểm tra kỹ danh sách dị ứng thực phẩm trước mỗi bữa ăn bán trú.',
+        'Phản hồi thắc mắc của phụ huynh nhẹ nhàng, tôn trọng trong ngày.'
+      ],
+      keHoach30: [
+        {tuan:'Tuần 1', ten:'Thành lập Ban chuyển đổi số, công bố ma trận RACI', xong:true},
+        {tuan:'Tuần 1', ten:'Rà soát 100% hồ sơ dị ứng thực phẩm và sức khỏe trẻ', xong:true},
+        {tuan:'Tuần 2', ten:'Thống nhất Góc cha mẹ là kênh gửi thực đơn bán trú duy nhất', xong:true},
+        {tuan:'Tuần 2', ten:'Chuẩn hóa bảng kiểm tra an toàn thiết bị tại các lớp', xong:false},
+        {tuan:'Tuần 3', ten:'Áp dụng biểu mẫu báo cáo suất ăn bán trú thống nhất', xong:false},
+        {tuan:'Tuần 3', ten:'Tập huấn giáo viên dùng thư viện câu lệnh soạn truyện/trò chơi', xong:false},
+        {tuan:'Tuần 4', ten:'Tổng kết, cập nhật bảng điều khiển chỉ số mầm non', xong:false}
+      ],
+      congViec: [
+        {ten:'Cập nhật thực đơn bán trú tuần mới lên Góc cha mẹ', nguoi:'NV_DEMO_01', han:'2026-12-20', tt:0},
+        {ten:'Đối chiếu danh sách trẻ dị ứng thực phẩm tháng 12', nguoi:'NV_DEMO_02', han:'2026-12-22', tt:1},
+        {ten:'Tổng hợp biểu đồ cân nặng – chiều cao khối Lá', nguoi:'GV_DEMO_03', han:'2026-12-24', tt:1},
+        {ten:'Đăng nhật ký hoạt động bé tuần 2 tháng 12', nguoi:'GV_DEMO_01', han:'2026-12-14', tt:2},
+        {ten:'Kiểm tra sao lưu hồ sơ sức khỏe trẻ hằng tuần', nguoi:'NV_DEMO_02', han:'2026-12-15', tt:2}
+      ],
+      bieuMau: [
+        {ten:'Báo cáo suất ăn & thực đơn bán trú', ky:'Hằng tuần', nguon:'Sổ điểm danh & bếp bán trú', nguoi:'Nhân viên nuôi dưỡng'},
+        {ten:'Theo dõi sức khỏe, dị ứng trẻ', ky:'Hằng tháng', nguon:'Hồ sơ y tế học đường', nguoi:'Nhân viên y tế'},
+        {ten:'Đánh giá phát triển trẻ theo chủ đề', ky:'Cuối chủ đề', nguon:'Nhật ký hoạt động bé', nguoi:'Tổ trưởng chuyên môn'},
+        {ten:'Báo cáo tiến độ đề án', ky:'Mỗi học kì', nguon:'Bảng điều khiển chỉ số', nguoi:'Ban chuyển đổi số'}
+      ],
+      duLieu: [
+        {ma:'HS_DEMO_01', lop:'Lá 1', tt:'Đã làm sạch', ghiChu:'Không dị ứng, đủ hồ sơ sức khỏe'},
+        {ma:'HS_DEMO_02', lop:'Lá 1', tt:'Thiếu thông tin', ghiChu:'Cần bổ sung ghi chú dị ứng thực phẩm'},
+        {ma:'HS_DEMO_03', lop:'Chồi 2', tt:'Đã làm sạch', ghiChu:'Lưu ý dị ứng tôm – có suất riêng'},
+        {ma:'HS_DEMO_04', lop:'Mầm 1', tt:'Trùng lặp', ghiChu:'Trùng mã hồ sơ tiêm chủng'},
+        {ma:'HS_DEMO_05', lop:'Nhà trẻ 1', tt:'Đã làm sạch', ghiChu:'Đầy đủ thông tin'},
+        {ma:'HS_DEMO_06', lop:'Lá 2', tt:'Sai định dạng', ghiChu:'Ngày khám sức khỏe sai định dạng'}
+      ],
+      cauLenh: [
+        {ten:'Kể chuyện chơi mà học cho trẻ', nhom:'Dạy học', nd:'Hãy đóng vai giáo viên mầm non lớp [4–5 tuổi]. Viết một câu chuyện ngắn 150 chữ về [chủ đề rau củ/an toàn] kèm 3 câu hỏi tương tác cho trẻ.'},
+        {ten:'Gợi ý nhật ký hoạt động bé', nhom:'Kết nối phụ huynh', nd:'Từ ghi chú ẩn danh về HS_DEMO_01: [ăn hết suất, thích xếp hình]. Viết 2 câu nhật ký ấm áp gửi Góc cha mẹ.'},
+        {ten:'Kiểm tra thực đơn bán trú cân đối', nhom:'Quản lí', nd:'Gợi ý thực đơn bán trú 5 ngày cho trẻ mầm non bảo đảm đủ nhóm chất và có món thay thế cho trẻ dị ứng [hải sản/sữa].'},
+        {ten:'Trò chơi vận động không màn hình', nhom:'Dạy học', nd:'Thiết kế 2 trò chơi vận động 10 phút giúp trẻ nhận biết [màu sắc/chữ cái] mà không cần nhìn màn hình.'},
+        {ten:'Nhắc phụ huynh phòng bệnh giao mùa', nhom:'Kết nối phụ huynh', nd:'Soạn thông báo ngắn dưới 100 chữ gửi Phụ huynh DEMO về giữ ấm và theo dõi sức khỏe trẻ khi giao mùa.'},
+        {ten:'Nguyên tắc an toàn ảnh trẻ', nhom:'Công dân số', nd:'Liệt kê 5 quy tắc đơn giản để giáo viên mầm non bảo vệ hình ảnh và dữ liệu của trẻ khi dùng điện thoại lớp.'}
+      ],
+      chiSo: [
+        {ten:'Tỉ lệ giáo viên ứng dụng học liệu số an toàn', donVi:'%', hienTai:50, mucTieu:100, giam:false},
+        {ten:'Tỉ lệ giờ dự hoạt động bé đạt mức Tốt', donVi:'%', hienTai:42, mucTieu:75, giam:false},
+        {ten:'Tỉ lệ trẻ có hồ sơ sức khỏe, dị ứng làm sạch', donVi:'%', hienTai:60, mucTieu:100, giam:false},
+        {ten:'Thời gian tổng hợp báo cáo bán trú mỗi tháng', donVi:'giờ', hienTai:10, mucTieu:4, giam:true},
+        {ten:'Tỉ lệ phụ huynh theo dõi Góc cha mẹ chính thức', donVi:'%', hienTai:62, mucTieu:95, giam:false},
+        {ten:'Tỉ lệ lớp thực hiện quy tắc giới hạn màn hình', donVi:'%', hienTai:70, mucTieu:100, giam:false}
+      ],
+      duGio: [
+        {ma:'PDG_DEMO_01', gv:'GV_DEMO_01', lop:'Lá 1', mon:'Khám phá khoa học', ngay:'2026-10-14', muc:'Tốt'},
+        {ma:'PDG_DEMO_02', gv:'GV_DEMO_02', lop:'Chồi 2', mon:'Phát triển ngôn ngữ', ngay:'2026-10-21', muc:'Khá'},
+        {ma:'PDG_DEMO_03', gv:'GV_DEMO_03', lop:'Mầm 1', mon:'Âm nhạc & Vận động', ngay:'2026-10-28', muc:'Tốt'},
+        {ma:'PDG_DEMO_04', gv:'GV_DEMO_04', lop:'Nhà trẻ 1', mon:'Chăm sóc – Nuôi dưỡng', ngay:'2026-11-04', muc:'Tốt'},
+        {ma:'PDG_DEMO_05', gv:'GV_DEMO_01', lop:'Lá 2', mon:'Tạo hình', ngay:'2026-11-11', muc:'Khá'}
+      ],
+      loTrinh: [
+        {thoiGian:'2026–2027', ten:'Chuẩn hóa bán trú & Góc cha mẹ', mucTieu:'Số hóa hồ sơ sức khỏe – dị ứng trẻ; thống nhất Góc cha mẹ và công khai thực đơn bán trú.', viec:'Phủ sóng wifi; làm sạch hồ sơ dị ứng; ban hành quy chế bảo mật ảnh trẻ; vận hành Góc cha mẹ.', chiSo:'100% trẻ có hồ sơ dị ứng số; 100% giáo viên được tập huấn an toàn số.', nguoi:'Hiệu trưởng; Phó Hiệu trưởng', ns:130, xhh:50},
+        {thoiGian:'2027–2028', ten:'Hoạt động bé chơi mà học', mucTieu:'Phát triển kho học liệu trực quan an toàn thị giác và báo cáo nuôi dưỡng tự động.', viec:'Trang bị màn hình an toàn lớp mẫu giáo; nhật ký bé điện tử; chuẩn hóa biểu mẫu bán trú.', chiSo:'≥ 60% giờ dự đạt mức Tốt; giảm 50% thời gian tổng hợp sổ bán trú.', nguoi:'Phó Hiệu trưởng; tổ trưởng chuyên môn', ns:200, xhh:80},
+        {thoiGian:'2028–2030', ten:'Mầm non thông minh, yêu thương', mucTieu:'Vận hành đồng bộ trường mầm non an toàn, thân thiện, kết nối chặt chẽ gia đình – nhà trường.', viec:'100% lớp đạt chuẩn an toàn số; cảnh báo sớm dinh dưỡng; chia sẻ mô hình.', chiSo:'≥ 75% giờ dự đạt mức Tốt; ≥ 95% phụ huynh hài lòng.', nguoi:'Hội đồng trường; Ban chuyển đổi số', ns:290, xhh:110}
+      ],
+      guides: [
+        {t:'Ban giám hiệu', c:'#ea580c', bg:'#ffedd5', p:'<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>', s:['Hoàn thiện Đề án 2026–2030 cho Trường Mầm non Hoa Sen.','Kiểm tra hồ sơ dị ứng, sức khỏe trẻ tại P4 và chỉ số P6.','Phê duyệt thực đơn bán trú và lịch công tác hằng tuần.','In đề án trình Hội đồng trường.']},
+        {t:'Tổ trưởng chuyên môn', c:'#16a34a', bg:'#e3f6e8', p:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3.5 3-5 6-5s5.2 1.5 6 5"/>', s:['Dự giờ hoạt động chơi mà học tại P7, lưu ý thời gian nhìn màn hình.','Chia sẻ câu lệnh kể chuyện, trò chơi vận động tại P5.','Theo dõi tiến độ hồ sơ chủ đề tại P3.']},
+        {t:'Giáo viên mầm non', c:'#0d9488', bg:'#ccfbf1', p:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>', s:['Cập nhật nhật ký hoạt động bé lên Góc cha mẹ đúng khung giờ.','Kiểm tra danh sách dị ứng thực phẩm của lớp mỗi ngày.','Không đưa ảnh hay thông tin trẻ lên công cụ AI công cộng.']},
+        {t:'Nhân viên nuôi dưỡng – Y tế', c:'#b45309', bg:'#fff3dc', p:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>', s:['Công khai thực đơn bán trú hằng tuần trên Góc cha mẹ (P1).','Cập nhật dữ liệu cân nặng, chiều cao, dị ứng tại P4.','Sao lưu dữ liệu định kì bằng Xuất dữ liệu JSON.']},
+        {t:'Phụ huynh', c:'#db2777', bg:'#fdeaf3', p:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>', s:['Theo dõi thực đơn bán trú và hoạt động bé trên Góc cha mẹ chính thức.','Cập nhật kịp thời tình trạng sức khỏe, dị ứng của trẻ cho giáo viên.','Không chia sẻ hình ảnh lớp học ra ngoài nhóm chính thức.']},
+        {t:'Lưu ý chung về dữ liệu', c:'#0e7490', bg:'#e0f4f8', p:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>', s:['Chỉ dùng mã ẩn danh (HS_DEMO_01, GV_DEMO_01, Phụ huynh DEMO).','Không nhập họ tên thật, số điện thoại của trẻ và phụ huynh.','Thường xuyên xuất tệp JSON để sao lưu dữ liệu.']}
+      ]
+    },
+
+    TH: {
+      school: 'Trường Tiểu học Minh Họa',
+      initials: 'TH',
+      slogan: 'Học vui – Sáng tạo – Thân thiện',
+      addr: 'Xã Minh Họa, tỉnh Nghệ An',
+      exportSlug: 'Tieu-hoc-Minh-Hoa',
+      readmeFolder: 'DeAn_CDS_TieuHoc_MinhHoa',
+      heroDesc: 'Trường Tiểu học Minh Họa, xã Minh Họa, tỉnh Nghệ An – trọng tâm: Học bạ số Thông tư 27/2020, Câu lạc bộ 4C, quy ước GV–PH và an toàn số cho học sinh.',
+      decorSvg: '<svg viewBox="0 0 160 90" fill="none" aria-hidden="true"><path d="M24 68V28c14-5 30-5 44 3v40c-14-6-30-6-44-3z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M112 68V28c-14-5-30-5-44 3v40c14-6 30-6 44-3z" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path class="lv-anim-float" d="M130 16l3.5 7 7.7 1.1-5.6 5.4 1.3 7.7-6.9-3.6-6.9 3.6 1.3-7.7-5.6-5.4 7.7-1.1z" fill="#fbbf24" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M36 40h18M36 49h14M78 40h18M78 49h14" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/></svg>',
+      prio: [
+        {t:'Quy ước GV–PH & kênh tin chưa thống nhất', d:'Tin nhắn giao bài và nhận xét gửi qua nhiều nhóm, gây áp lực ngoài giờ cho cả GV và PH.', code:'P1', route:'tu-danh-gia', c:'#0d9488', bg:'#ccfbf1', p:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'},
+        {t:'Học bạ số TT 27/2020 & dữ liệu chưa sạch', d:'Minh chứng đánh giá thường xuyên còn rời rạc, thiếu phân quyền truy cập rõ ràng.', code:'P4', route:'du-lieu', c:'#dc2626', bg:'#fde8e8', p:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'},
+        {t:'Báo cáo chuyên môn & CLB 4C thủ công', d:'Tổng hợp hoạt động Câu lạc bộ 4C và nhận xét định kì tốn nhiều thời gian.', code:'P3', route:'bang-cong-viec', c:'#d97706', bg:'#fff3dc', p:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'}
+      ],
+      doiTuongOpts: ['Toàn trường','Khối 1','Khối 2','Khối 3','Khối 4','Khối 5'],
+      lopOpts: ['1A1','2A3','3A1','4A1','5A1','5A2'],
+      monOpts: ['Toán','Tiếng Việt','Tin học','Tự nhiên và Xã hội','Tiếng Anh','Hoạt động trải nghiệm (CLB 4C)'],
+      secNeed: '<p>Chuyển đổi số ở bậc tiểu học giúp việc học trở nên vui tươi, trực quan, đồng thời hỗ trợ giáo viên thực hiện hiệu quả đánh giá thường xuyên theo Thông tư 27/2020/TT-BGDĐT và giảm tải công việc hành chính.</p><p>Qua tự đánh giá, Trường Tiểu học Minh Họa xác định ba vấn đề ưu tiên giai đoạn 2026–2030:</p><ul><li>Quy ước trao đổi giữa giáo viên và phụ huynh (GV–PH) chưa thống nhất trên một kênh chính thức.</li><li>Dữ liệu phục vụ Học bạ số theo Thông tư 27/2020 còn phân tán, cần làm sạch và phân quyền.</li><li>Báo cáo chuyên môn và hoạt động Câu lạc bộ 4C còn làm thủ công.</li></ul>',
+      secGoal: '<h4>Mục tiêu chung</h4><p>Đến năm 2030, Trường Tiểu học Minh Họa vận hành mô hình trường tiểu học thông minh – Học vui, Sáng tạo, Thân thiện: 100% lớp học triển khai Học bạ số theo Thông tư 27/2020, duy trì Câu lạc bộ 4C và thực hiện nghiêm quy ước GV–PH.</p><h4>Mục tiêu cụ thể</h4><ul><li>100% hồ sơ học sinh và Học bạ số theo Thông tư 27/2020 được làm sạch, phân quyền an toàn.</li><li>100% khối lớp duy trì hoạt động Câu lạc bộ 4C gắn với học liệu số và trò chơi học tập.</li><li>Ít nhất 70% tiết dự giờ đạt mức Tốt về ứng dụng công nghệ phù hợp lứa tuổi tiểu học.</li><li>Giảm 75% thời gian lập báo cáo chuyên môn định kì.</li><li>≥ 92% phụ huynh hài lòng và thực hiện đúng quy ước GV–PH.</li></ul>',
+      secTask: '<h4>1. Dạy học số & Câu lạc bộ 4C</h4><p>Tổ chức trò chơi học tập tương tác, hoạt động nhóm phát triển năng lực 4C (Giao tiếp, Hợp tác, Phản biện, Sáng tạo); dùng thư viện câu lệnh (P5) và phiếu dự giờ (P7).</p><h4>2. Đánh giá theo Thông tư 27/2020 & Học bạ số</h4><p>Lưu minh chứng nhận xét thường xuyên khích lệ, theo dõi tiến bộ từng học sinh để liên thông Học bạ số.</p><h4>3. Quản trị dữ liệu & giảm báo cáo</h4><p>Làm sạch dữ liệu, ban hành ma trận phân quyền (P4); chuẩn hóa biểu mẫu, bảng công việc (P3).</p><h4>4. Quy ước GV–PH & Công dân số</h4><p>Thực hiện quy tắc văn hóa số (P2) và kênh kết nối chính thức (P1); giáo dục học sinh kỹ năng an toàn mạng cơ bản.</p><h4>5. Phát triển năng lực đội ngũ</h4><p>Bồi dưỡng kỹ năng số tiểu học và AI an toàn theo bảng điều khiển (P6).</p>',
+      tuDanhGia: [
+        {ten:'Hạ tầng và thiết bị lớp học', diem:3},
+        {ten:'Học bạ số TT 27/2020 và an toàn dữ liệu', diem:2},
+        {ten:'Năng lực số của giáo viên tiểu học', diem:3},
+        {ten:'Dạy học số và hoạt động CLB 4C', diem:3},
+        {ten:'Quản trị nhà trường', diem:2},
+        {ten:'Thực hiện quy ước GV–PH', diem:2}
+      ],
+      thongBao: [
+        {tieuDe:'Thống nhất quy ước GV–PH học kì I năm học 2026–2027', ngay:'2026-12-16', doiTuong:'Toàn trường', noiDung:'Phụ huynh DEMO theo dõi thông báo và nhận xét học tập trên kênh chính thức trong khung giờ hành chính.'},
+        {tieuDe:'Lịch sinh hoạt Câu lạc bộ 4C cấp trường tháng 12', ngay:'2026-12-12', doiTuong:'Khối 4', noiDung:'Học sinh khối 4–5 tham gia sân chơi Sáng tạo số vào chiều thứ Sáu.'},
+        {tieuDe:'Hoàn tất đối chiếu Học bạ số theo Thông tư 27/2020', ngay:'2026-12-05', doiTuong:'Toàn trường', noiDung:'Giáo viên chủ nhiệm rà soát nhận xét thường xuyên và thông tin mã học sinh trước khi khóa sổ.'}
+      ],
+      raciRoles: ['Hiệu trưởng','Phó Hiệu trưởng','Tổ trưởng khối','Giáo viên chủ nhiệm','Nhân viên văn phòng','Ban đại diện cha mẹ HS'],
+      raciTasks: ['Phê duyệt đề án & Học bạ số','Đầu tư thiết bị lớp học','Làm sạch dữ liệu & Học bạ số TT 27/2020','Bồi dưỡng kỹ năng AI tiểu học','Tổ chức dạy học số & CLB 4C','Giáo dục an toàn mạng tiểu học','Vận hành quy ước GV–PH','Chuẩn hóa báo cáo định kì'],
+      vanHoaSo: [
+        'Thực hiện nghiêm quy ước GV–PH: chỉ nhắn tin trên kênh chính thức của nhà trường.',
+        'Không gửi nhận xét tiêu cực hoặc ảnh bài làm chưa đạt của học sinh lên nhóm chung.',
+        'Trao đổi trong giờ hành chính, tôn trọng thời gian nghỉ ngơi của giáo viên và gia đình.',
+        'Không đưa họ tên, ảnh học sinh tiểu học lên các công cụ AI bên ngoài.',
+        'Luôn dùng lời nhận xét khích lệ theo tinh thần Thông tư 27/2020.'
+      ],
+      keHoach30: [
+        {tuan:'Tuần 1', ten:'Thành lập Ban chuyển đổi số, công bố ma trận RACI', xong:true},
+        {tuan:'Tuần 1', ten:'Công bố Quy ước GV–PH đến 100% lớp học', xong:true},
+        {tuan:'Tuần 2', ten:'Rà soát dữ liệu chuẩn bị liên thông Học bạ số TT 27/2020', xong:true},
+        {tuan:'Tuần 2', ten:'Ra mắt Câu lạc bộ 4C tại các khối 3, 4, 5', xong:false},
+        {tuan:'Tuần 3', ten:'Áp dụng biểu mẫu báo cáo tháng thống nhất', xong:false},
+        {tuan:'Tuần 3', ten:'Tập huấn giáo viên dùng thư viện câu lệnh nhận xét TT 27/2020', xong:false},
+        {tuan:'Tuần 4', ten:'Tổng kết, cập nhật bảng điều khiển chỉ số tiểu học', xong:false}
+      ],
+      congViec: [
+        {ten:'Rà soát nhận xét Học bạ số TT 27/2020 khối 5', nguoi:'GV_DEMO_03', han:'2026-12-20', tt:1},
+        {ten:'Tổng hợp sản phẩm Câu lạc bộ 4C tháng 12', nguoi:'GV_DEMO_02', han:'2026-12-24', tt:0},
+        {ten:'Gửi thông báo quy ước GV–PH kì nghỉ Tết', nguoi:'NV_DEMO_01', han:'2026-12-26', tt:0},
+        {ten:'Báo cáo sĩ số và chuyên cần tháng 11', nguoi:'NV_DEMO_01', han:'2026-12-05', tt:2},
+        {ten:'Kiểm tra sao lưu Học bạ số hằng tuần', nguoi:'NV_DEMO_02', han:'2026-12-14', tt:2}
+      ],
+      bieuMau: [
+        {ten:'Báo cáo Học bạ số (TT 27/2020)', ky:'Giữa kì & Cuối kì', nguon:'Hệ thống Học bạ số', nguoi:'Phó Hiệu trưởng'},
+        {ten:'Báo cáo hoạt động CLB 4C', ky:'Hằng tháng', nguon:'Phiếu dự giờ & kế hoạch tổ', nguoi:'Tổ trưởng khối'},
+        {ten:'Báo cáo sĩ số, chuyên cần', ky:'Hằng tháng', nguon:'Sổ điểm danh điện tử', nguoi:'Nhân viên văn phòng'},
+        {ten:'Báo cáo tiến độ đề án', ky:'Mỗi học kì', nguon:'Bảng điều khiển chỉ số', nguoi:'Ban chuyển đổi số'}
+      ],
+      duLieu: [
+        {ma:'HS_DEMO_01', lop:'4A1', tt:'Đã làm sạch', ghiChu:'Đủ dữ liệu Học bạ số TT 27/2020'},
+        {ma:'HS_DEMO_02', lop:'4A1', tt:'Thiếu thông tin', ghiChu:'Thiếu mã định danh học sinh'},
+        {ma:'HS_DEMO_03', lop:'5A2', tt:'Đã làm sạch', ghiChu:'Đầy đủ thông tin'},
+        {ma:'HS_DEMO_04', lop:'3A1', tt:'Trùng lặp', ghiChu:'Trùng mã hồ sơ lớp cũ'},
+        {ma:'HS_DEMO_05', lop:'2A3', tt:'Đã làm sạch', ghiChu:'Đầy đủ thông tin'},
+        {ma:'HS_DEMO_06', lop:'1A1', tt:'Sai định dạng', ghiChu:'Ngày sinh sai định dạng'}
+      ],
+      cauLenh: [
+        {ten:'Viết nhận xét theo Thông tư 27/2020', nhom:'Đánh giá', nd:'Dựa trên ghi chú ẩn danh về HS_DEMO_01: [tính nhẩm nhanh, cần rèn chữ viết]. Viết nhận xét khích lệ 2–3 câu theo tinh thần Thông tư 27/2020.'},
+        {ten:'Thiết kế hoạt động CLB 4C', nhom:'Dạy học', nd:'Thiết kế hoạt động 35 phút cho Câu lạc bộ 4C lớp [4/5] về chủ đề [bảo vệ môi trường], làm nổi bật Giao tiếp và Hợp tác.'},
+        {ten:'Soạn thông báo theo quy ước GV–PH', nhom:'Kết nối phụ huynh', nd:'Soạn thông báo ngắn, thân thiện dưới 100 chữ gửi Phụ huynh DEMO về [lịch họp/ngoại khóa], nhắc phối hợp đọc sách cùng con.'},
+        {ten:'Tạo trò chơi học tập ngắn', nhom:'Dạy học', nd:'Tạo 5 câu đố vui Toán/Tiếng Việt lớp [3] về [chủ đề] có đáp án để làm trò chơi khởi động 5 phút.'},
+        {ten:'Kỹ năng an toàn mạng cho tiểu học', nhom:'Công dân số', nd:'Viết 4 quy tắc ngắn gọn, dễ nhớ cho học sinh lớp 4 về không chia sẻ mật khẩu và hỏi người lớn khi thấy tin lạ.'},
+        {ten:'Tóm tắt công văn chuyên môn', nhom:'Quản lí', nd:'Tóm tắt văn bản sau thành 4 gạch đầu dòng dễ hiểu cho giáo viên tiểu học: [nội dung]. Cần đối chiếu văn bản gốc.'}
+      ],
+      chiSo: [
+        {ten:'Tỉ lệ lớp vận hành Học bạ số TT 27/2020 chuẩn hóa', donVi:'%', hienTai:60, mucTieu:100, giam:false},
+        {ten:'Tỉ lệ tiết dự giờ đạt mức Tốt', donVi:'%', hienTai:45, mucTieu:70, giam:false},
+        {ten:'Tỉ lệ khối lớp duy trì CLB 4C thường xuyên', donVi:'%', hienTai:60, mucTieu:100, giam:false},
+        {ten:'Thời gian lập báo cáo định kì mỗi tháng', donVi:'giờ', hienTai:9, mucTieu:4, giam:true},
+        {ten:'Tỉ lệ phụ huynh thực hiện đúng quy ước GV–PH', donVi:'%', hienTai:68, mucTieu:95, giam:false},
+        {ten:'Tỉ lệ học sinh hoàn thành bài học công dân số', donVi:'%', hienTai:30, mucTieu:100, giam:false}
+      ],
+      duGio: [
+        {ma:'PDG_DEMO_01', gv:'GV_DEMO_01', lop:'4A1', mon:'Toán', ngay:'2026-10-14', muc:'Tốt'},
+        {ma:'PDG_DEMO_02', gv:'GV_DEMO_02', lop:'5A2', mon:'Tin học', ngay:'2026-10-21', muc:'Tốt'},
+        {ma:'PDG_DEMO_03', gv:'GV_DEMO_03', lop:'3A1', mon:'Tiếng Việt', ngay:'2026-10-28', muc:'Khá'},
+        {ma:'PDG_DEMO_04', gv:'GV_DEMO_04', lop:'2A3', mon:'Tự nhiên và Xã hội', ngay:'2026-11-04', muc:'Đạt'},
+        {ma:'PDG_DEMO_05', gv:'GV_DEMO_01', lop:'5A1', mon:'Hoạt động trải nghiệm (CLB 4C)', ngay:'2026-11-11', muc:'Tốt'}
+      ],
+      loTrinh: [
+        {thoiGian:'2026–2027', ten:'Học bạ số & Quy ước GV–PH', mucTieu:'Chuẩn hóa dữ liệu Học bạ số theo Thông tư 27/2020 và áp dụng đồng bộ quy ước GV–PH.', viec:'Phủ sóng wifi; làm sạch dữ liệu học sinh; ban hành quy ước GV–PH; tập huấn nhận xét số.', chiSo:'100% lớp dùng Học bạ số; 100% giáo viên được bồi dưỡng.', nguoi:'Hiệu trưởng; Phó Hiệu trưởng', ns:160, xhh:60},
+        {thoiGian:'2027–2028', ten:'Lan tỏa CLB 4C & Dạy học số', mucTieu:'Phát triển Câu lạc bộ 4C gắn với trò chơi học tập và đánh giá thường xuyên dựa trên dữ liệu.', viec:'Phòng Tin học thông minh; kho học liệu CLB 4C; chuẩn hóa biểu mẫu báo cáo.', chiSo:'≥ 55% tiết dự giờ đạt mức Tốt; 100% khối duy trì CLB 4C.', nguoi:'Phó Hiệu trưởng; tổ trưởng khối', ns:250, xhh:100},
+        {thoiGian:'2028–2030', ten:'Trường Tiểu học thông minh', mucTieu:'Vận hành trường tiểu học thân thiện, sáng tạo, hỗ trợ kịp thời nhịp học của từng học sinh.', viec:'100% phòng học thông minh; phân tích tiến bộ học sinh; công dân số tiểu học.', chiSo:'≥ 70% tiết dự giờ đạt mức Tốt; ≥ 92% phụ huynh hài lòng.', nguoi:'Hội đồng trường; Ban chuyển đổi số', ns:370, xhh:150}
+      ],
+      guides: [
+        {t:'Ban giám hiệu', c:'#0d9488', bg:'#ccfbf1', p:'<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>', s:['Hoàn thiện Đề án 2026–2030 cho Trường Tiểu học Minh Họa.','Theo dõi tiến độ Học bạ số TT 27/2020 và CLB 4C tại P6.','Ban hành quy ước GV–PH tại P2 và in đề án trình Hội đồng trường.']},
+        {t:'Tổ trưởng khối', c:'#d97706', bg:'#fff3dc', p:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3.5 3-5 6-5s5.2 1.5 6 5"/>', s:['Ghi phiếu dự giờ và theo dõi lộ trình tại P7.','Tổng hợp câu lệnh viết nhận xét TT 27/2020 và hoạt động CLB 4C tại P5.','Kiểm tra tiến độ báo cáo tại P3.']},
+        {t:'Giáo viên', c:'#15803d', bg:'#e3f6e8', p:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>', s:['Thực hiện nghiêm quy ước GV–PH (P2) khi trao đổi trên kênh chính thức.','Dùng câu lệnh mẫu (P5) với mã ẩn danh HS_DEMO_01.','Cập nhật nhận xét thường xuyên phục vụ Học bạ số.']},
+        {t:'Nhân viên văn phòng', c:'#b45309', bg:'#fff3dc', p:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>', s:['Đăng thông báo chung trên kênh kết nối phụ huynh (P1).','Làm sạch dữ liệu Học bạ số, phân quyền và sao lưu (P4).','Định kì xuất tệp JSON để sao lưu.']},
+        {t:'Phụ huynh', c:'#db2777', bg:'#fdeaf3', p:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>', s:['Thực hiện quy ước GV–PH, theo dõi thông báo trên kênh chính thức.','Đồng hành cùng con đọc sách và sử dụng mạng an toàn.']},
+        {t:'Lưu ý chung về dữ liệu', c:'#0e7490', bg:'#e0f4f8', p:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>', s:['Chỉ dùng mã ẩn danh (HS_DEMO_01, GV_DEMO_01, Phụ huynh DEMO).','Văn bản chưa đối chiếu phải giữ trạng thái “Cần kiểm tra lại”.']}
+      ]
+    },
+
+    THCS: {
+      school: 'Trường THCS Minh Họa',
+      initials: 'MH',
+      slogan: 'Kỷ cương – Tình thương – Trách nhiệm',
+      addr: 'Xã Minh Họa, tỉnh Nghệ An',
+      exportSlug: 'THCS-Minh-Hoa',
+      readmeFolder: 'DeAn_CDS_THCS_MinhHoa',
+      heroDesc: 'Trường THCS Minh Họa, xã Minh Họa, tỉnh Nghệ An – trọng tâm: dạy học số, đánh giá, quản trị dữ liệu học sinh, giáo dục công dân số.',
+      decorSvg: '',
+      prio: [
+        {t:'Thông tin với phụ huynh phân tán', d:'Tin nhắn gửi qua nhiều nhóm, khó kiểm soát, phụ huynh dễ bỏ sót.', code:'P1', route:'tu-danh-gia', c:'#db2777', bg:'#fdeaf3', p:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'},
+        {t:'Báo cáo thủ công mất nhiều thời gian', d:'Số liệu tổng hợp bằng tay từ nhiều nguồn, dễ sai sót, chậm tiến độ.', code:'P3', route:'bang-cong-viec', c:'#b45309', bg:'#fff3dc', p:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'},
+        {t:'Dữ liệu học sinh chưa được bảo vệ đầy đủ', d:'Chưa phân quyền truy cập rõ ràng, chưa có quy trình sao lưu định kì.', code:'P4', route:'du-lieu', c:'#dc2626', bg:'#fde8e8', p:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'}
+      ],
+      doiTuongOpts: ['Toàn trường','Khối 6','Khối 7','Khối 8','Khối 9'],
+      lopOpts: ['6A','7A','7B','8C','9A'],
+      monOpts: ['Toán','Ngữ văn','Khoa học tự nhiên','Tiếng Anh','Tin học','Lịch sử và Địa lí'],
+      secNeed: '<p>Chuyển đổi số là yêu cầu tất yếu để nâng cao chất lượng dạy học và hiệu quả quản trị nhà trường. Trí tuệ nhân tạo (AI) mở ra cơ hội cá nhân hóa việc học, đồng thời đặt ra yêu cầu mới về an toàn thông tin và đạo đức sử dụng.</p><p>Qua tự đánh giá, Trường THCS Minh Họa xác định ba vấn đề ưu tiên cần giải quyết trong giai đoạn 2026–2030:</p><ul><li>Thông tin với phụ huynh phân tán qua nhiều kênh không chính thức.</li><li>Báo cáo định kì thực hiện thủ công, mất nhiều thời gian của giáo viên và cán bộ quản lí.</li><li>Dữ liệu học sinh chưa được bảo vệ đầy đủ, chưa phân quyền truy cập rõ ràng.</li></ul>',
+      secGoal: '<h4>Mục tiêu chung</h4><p>Đến năm 2030, Trường THCS Minh Họa vận hành theo mô hình trường học thông minh: dạy học số trở thành thường xuyên, đánh giá dựa trên dữ liệu, dữ liệu học sinh được bảo vệ an toàn, học sinh có năng lực công dân số.</p><h4>Mục tiêu cụ thể</h4><ul><li>100% giáo viên ứng dụng thành thạo công nghệ thông tin và AI trong dạy học.</li><li>Ít nhất 70% tiết dự giờ đạt mức Tốt về ứng dụng công nghệ.</li><li>100% hồ sơ học sinh được làm sạch, phân quyền truy cập và sao lưu định kì.</li><li>Giảm 75% thời gian lập báo cáo định kì.</li><li>100% học sinh hoàn thành nội dung giáo dục công dân số.</li></ul>',
+      secTask: '<h4>1. Dạy học số</h4><p>Xây dựng kho học liệu số dùng chung; tăng hoạt động học sinh trực tiếp thao tác, thí nghiệm ảo, bài tập tương tác; dùng thư viện câu lệnh (P5) và phiếu dự giờ điện tử (P7) để hỗ trợ chuyên môn.</p><h4>2. Đánh giá</h4><p>Ứng dụng công cụ kiểm tra nhanh, ngân hàng câu hỏi số; theo dõi tiến bộ của học sinh bằng dữ liệu, kịp thời hỗ trợ học sinh gặp khó khăn.</p><h4>3. Quản trị dữ liệu học sinh</h4><p>Làm sạch dữ liệu, ban hành ma trận phân quyền, quy chế bảo vệ dữ liệu và danh sách kiểm tra sự cố (P4); chuẩn hóa bảng công việc, biểu mẫu và quy trình báo cáo (P3) để giảm báo cáo thủ công.</p><h4>4. Giáo dục công dân số</h4><p>Thực hiện quy tắc văn hóa số (P2); tổ chức nội dung về an toàn trên mạng, kiểm chứng thông tin, sử dụng AI có trách nhiệm cho học sinh tất cả các khối.</p><h4>5. Kết nối phụ huynh</h4><p>Vận hành kênh kết nối phụ huynh (P1) làm kênh thông báo chính thức duy nhất của nhà trường.</p><h4>6. Phát triển năng lực đội ngũ</h4><p>Bồi dưỡng kỹ năng AI theo kết quả theo dõi trên bảng điều khiển (P6).</p>',
+      tuDanhGia: [
+        {ten:'Hạ tầng và thiết bị', diem:3},
+        {ten:'Dữ liệu và an toàn thông tin', diem:2},
+        {ten:'Năng lực số của đội ngũ', diem:3},
+        {ten:'Dạy học và đánh giá', diem:3},
+        {ten:'Quản trị nhà trường', diem:2},
+        {ten:'Kết nối phụ huynh và cộng đồng', diem:2}
+      ],
+      thongBao: [
+        {tieuDe:'Lịch họp phụ huynh cuối học kì I', ngay:'2026-12-16', doiTuong:'Toàn trường', noiDung:'Phụ huynh DEMO dự họp tại lớp theo lịch của giáo viên chủ nhiệm.'},
+        {tieuDe:'Lịch kiểm tra cuối học kì I khối 9', ngay:'2026-12-12', doiTuong:'Khối 9', noiDung:'Học sinh xem lịch chi tiết trên kênh thông báo chính thức; ôn tập theo đề cương.'},
+        {tieuDe:'Hướng dẫn sử dụng tài khoản học tập an toàn', ngay:'2026-12-05', doiTuong:'Toàn trường', noiDung:'Không chia sẻ mật khẩu; phụ huynh đồng hành cùng học sinh khi học trực tuyến.'}
+      ],
+      raciRoles: ['Hiệu trưởng','Phó Hiệu trưởng','Tổ trưởng chuyên môn','Giáo viên','Nhân viên văn phòng','Ban đại diện cha mẹ học sinh'],
+      raciTasks: ['Xây dựng và phê duyệt đề án','Đầu tư hạ tầng, thiết bị','Quản lí và bảo vệ dữ liệu học sinh','Bồi dưỡng kỹ năng AI cho giáo viên','Dạy học số và đánh giá','Giáo dục công dân số','Thông tin với phụ huynh','Chuẩn hóa báo cáo định kì'],
+      vanHoaSo: [
+        'Chỉ dùng kênh thông báo chính thức của nhà trường để trao đổi công việc với phụ huynh.',
+        'Trao đổi trong giờ hành chính, trừ trường hợp khẩn cấp.',
+        'Không đăng hình ảnh, thông tin cá nhân của học sinh khi chưa có sự đồng ý.',
+        'Kiểm chứng thông tin trước khi chia sẻ; ghi rõ nội dung có sử dụng AI hỗ trợ.',
+        'Dùng ngôn ngữ lịch sự, tôn trọng; phản hồi phụ huynh trong vòng một ngày làm việc.'
+      ],
+      keHoach30: [
+        {tuan:'Tuần 1', ten:'Thành lập Ban chuyển đổi số, công bố ma trận RACI', xong:true},
+        {tuan:'Tuần 1', ten:'Hoàn thành tự đánh giá chuyển đổi số', xong:true},
+        {tuan:'Tuần 2', ten:'Thống nhất kênh thông báo chính thức với phụ huynh', xong:true},
+        {tuan:'Tuần 2', ten:'Rà soát, làm sạch dữ liệu học sinh khối 6', xong:false},
+        {tuan:'Tuần 3', ten:'Áp dụng biểu mẫu báo cáo tháng thống nhất', xong:false},
+        {tuan:'Tuần 3', ten:'Hướng dẫn giáo viên sử dụng thư viện câu lệnh', xong:false},
+        {tuan:'Tuần 4', ten:'Tổng kết, cập nhật bảng điều khiển chỉ số', xong:false}
+      ],
+      congViec: [
+        {ten:'Tổng hợp sĩ số tháng 12', nguoi:'NV_DEMO_01', han:'2026-12-20', tt:0},
+        {ten:'Gửi thông báo lịch nghỉ Tết qua kênh chính thức', nguoi:'NV_DEMO_01', han:'2026-12-26', tt:0},
+        {ten:'Cập nhật điểm giữa kì lên hệ thống', nguoi:'GV_DEMO_03', han:'2026-12-22', tt:1},
+        {ten:'Rà soát dữ liệu học sinh khối 7', nguoi:'GV_DEMO_02', han:'2026-12-24', tt:1},
+        {ten:'Báo cáo chuyên môn tháng 11', nguoi:'GV_DEMO_01', han:'2026-12-05', tt:2},
+        {ten:'Kiểm tra sao lưu dữ liệu hằng tuần', nguoi:'NV_DEMO_02', han:'2026-12-14', tt:2}
+      ],
+      bieuMau: [
+        {ten:'Báo cáo sĩ số, chuyên cần', ky:'Hằng tháng', nguon:'Sổ điểm danh điện tử', nguoi:'Nhân viên văn phòng'},
+        {ten:'Báo cáo hoạt động chuyên môn', ky:'Hằng tháng', nguon:'Phiếu dự giờ, kế hoạch tổ', nguoi:'Tổ trưởng chuyên môn'},
+        {ten:'Báo cáo kết quả học tập', ky:'Cuối học kì', nguon:'Sổ điểm điện tử', nguoi:'Phó Hiệu trưởng'},
+        {ten:'Báo cáo tiến độ đề án', ky:'Mỗi học kì', nguon:'Bảng điều khiển chỉ số', nguoi:'Ban chuyển đổi số'}
+      ],
+      duLieu: [
+        {ma:'HS_DEMO_01', lop:'6A', tt:'Đã làm sạch', ghiChu:'Đầy đủ thông tin'},
+        {ma:'HS_DEMO_02', lop:'6A', tt:'Thiếu thông tin', ghiChu:'Thiếu ngày sinh'},
+        {ma:'HS_DEMO_03', lop:'7B', tt:'Đã làm sạch', ghiChu:'Đầy đủ thông tin'},
+        {ma:'HS_DEMO_04', lop:'7B', tt:'Trùng lặp', ghiChu:'Trùng với HS_DEMO_03'},
+        {ma:'HS_DEMO_05', lop:'8C', tt:'Đã làm sạch', ghiChu:'Đầy đủ thông tin'},
+        {ma:'HS_DEMO_06', lop:'9A', tt:'Sai định dạng', ghiChu:'Ngày sinh sai định dạng'}
+      ],
+      cauLenh: [
+        {ten:'Soạn phiếu học tập phân hóa', nhom:'Dạy học', nd:'Hãy đóng vai giáo viên Toán lớp 7. Soạn phiếu học tập về [chủ đề] gồm 3 mức: nhận biết, thông hiểu, vận dụng; mỗi mức 3 câu, kèm đáp án ngắn gọn.'},
+        {ten:'Gợi ý nhận xét học sinh', nhom:'Đánh giá', nd:'Dựa trên ghi chép sau về HS_DEMO_01 (không có thông tin cá nhân): [ghi chép]. Viết nhận xét 3 câu, nêu điểm mạnh, điểm cần cố gắng và một gợi ý cụ thể.'},
+        {ten:'Soạn thông báo gửi phụ huynh', nhom:'Kết nối phụ huynh', nd:'Soạn thông báo ngắn, trang trọng gửi Phụ huynh DEMO về [nội dung], tối đa 120 chữ, nêu rõ thời gian, địa điểm và đầu mối liên hệ của nhà trường.'},
+        {ten:'Tóm tắt văn bản chỉ đạo', nhom:'Quản lí', nd:'Tóm tắt văn bản sau thành 5 ý chính, nêu rõ nhiệm vụ của nhà trường và thời hạn thực hiện: [nội dung]. Lưu ý: cần đối chiếu lại với văn bản gốc.'},
+        {ten:'Hoạt động kiểm chứng thông tin', nhom:'Công dân số', nd:'Thiết kế hoạt động 45 phút cho học sinh lớp 8 về kiểm chứng thông tin trên mạng, gồm mục tiêu, tiến trình và câu hỏi thảo luận.'},
+        {ten:'Phân tích kết quả kiểm tra', nhom:'Đánh giá', nd:'Từ bảng điểm ẩn danh sau (HS_DEMO_01, HS_DEMO_02…), chỉ ra câu hỏi có tỉ lệ sai cao nhất và đề xuất 3 biện pháp hỗ trợ: [bảng điểm].'}
+      ],
+      chiSo: [
+        {ten:'Tỉ lệ giáo viên ứng dụng công nghệ và AI thường xuyên', donVi:'%', hienTai:45, mucTieu:100, giam:false},
+        {ten:'Tỉ lệ tiết dự giờ đạt mức Tốt về ứng dụng công nghệ', donVi:'%', hienTai:38, mucTieu:70, giam:false},
+        {ten:'Tỉ lệ hồ sơ học sinh được làm sạch và phân quyền', donVi:'%', hienTai:50, mucTieu:100, giam:false},
+        {ten:'Thời gian lập báo cáo định kì mỗi tháng', donVi:'giờ', hienTai:9, mucTieu:4, giam:true},
+        {ten:'Tỉ lệ phụ huynh nhận thông tin qua kênh chính thức', donVi:'%', hienTai:55, mucTieu:95, giam:false},
+        {ten:'Tỉ lệ học sinh hoàn thành nội dung công dân số', donVi:'%', hienTai:20, mucTieu:100, giam:false}
+      ],
+      duGio: [
+        {ma:'PDG_DEMO_01', gv:'GV_DEMO_01', lop:'6A', mon:'Toán', ngay:'2026-10-14', muc:'Tốt'},
+        {ma:'PDG_DEMO_02', gv:'GV_DEMO_02', lop:'7A', mon:'Ngữ văn', ngay:'2026-10-21', muc:'Khá'},
+        {ma:'PDG_DEMO_03', gv:'GV_DEMO_03', lop:'8C', mon:'Khoa học tự nhiên', ngay:'2026-10-28', muc:'Tốt'},
+        {ma:'PDG_DEMO_04', gv:'GV_DEMO_04', lop:'9A', mon:'Tiếng Anh', ngay:'2026-11-04', muc:'Đạt'},
+        {ma:'PDG_DEMO_05', gv:'GV_DEMO_01', lop:'7B', mon:'Toán', ngay:'2026-11-11', muc:'Khá'},
+        {ma:'PDG_DEMO_06', gv:'GV_DEMO_02', lop:'6A', mon:'Ngữ văn', ngay:'2026-11-18', muc:'Chưa đạt'},
+        {ma:'PDG_DEMO_07', gv:'GV_DEMO_03', lop:'9A', mon:'Tin học', ngay:'2026-11-25', muc:'Tốt'},
+        {ma:'PDG_DEMO_08', gv:'GV_DEMO_04', lop:'8C', mon:'Lịch sử và Địa lí', ngay:'2026-12-02', muc:'Khá'}
+      ],
+      loTrinh: [
+        {thoiGian:'2026–2027', ten:'Xây nền tảng', mucTieu:'Hoàn thiện hạ tầng cơ bản, làm sạch dữ liệu, bồi dưỡng kỹ năng số cho toàn bộ đội ngũ.', viec:'Phủ sóng mạng không dây; làm sạch hồ sơ học sinh; ban hành quy chế và ma trận phân quyền; vận hành kênh kết nối phụ huynh.', chiSo:'100% hồ sơ học sinh được làm sạch; 100% giáo viên được bồi dưỡng.', nguoi:'Hiệu trưởng; Phó Hiệu trưởng', ns:180, xhh:70},
+        {thoiGian:'2027–2028', ten:'Mở rộng ứng dụng', mucTieu:'Ứng dụng công nghệ và AI thường xuyên trong dạy học, đánh giá, quản trị.', viec:'Phòng học thông minh khối 9; thí nghiệm ảo; ngân hàng câu hỏi số; báo cáo theo biểu mẫu và quy trình chuẩn.', chiSo:'≥ 50% tiết dự giờ đạt mức Tốt; giảm 50% thời gian lập báo cáo.', nguoi:'Phó Hiệu trưởng; tổ trưởng chuyên môn', ns:280, xhh:120},
+        {thoiGian:'2028–2030', ten:'Trường học thông minh', mucTieu:'Vận hành đồng bộ, ra quyết định dựa trên dữ liệu, chia sẻ mô hình.', viec:'100% phòng học thông minh; phân tích dữ liệu học tập; giáo dục công dân số cho mọi học sinh.', chiSo:'≥ 70% tiết dự giờ đạt mức Tốt; 100% học sinh hoàn thành nội dung công dân số.', nguoi:'Hội đồng trường; Ban chuyển đổi số', ns:420, xhh:180}
+      ],
+      guides: [
+        {t:'Ban giám hiệu', c:'#1d4ed8', bg:'#e8efff', p:'<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>', s:['Mở “Đề án 2026–2030”, bấm “Chỉnh sửa” để hoàn thiện nội dung.','Theo dõi chỉ số và kỹ năng AI tại “Bảng điều khiển” (P6).','Kiểm tra phân công và kế hoạch 30 ngày tại P2.','Bấm “In đề án” để xuất văn bản trình Hội đồng trường.']},
+        {t:'Tổ trưởng chuyên môn', c:'#7c3aed', bg:'#f1eafe', p:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3.5 3-5 6-5s5.2 1.5 6 5M15 15c2.5 0 4.5 1.3 5.5 4"/>', s:['Ghi phiếu dự giờ và cập nhật lộ trình tại P7.','Chia sẻ câu lệnh hiệu quả vào thư viện câu lệnh (P5).','Theo dõi báo cáo chuyên môn trên bảng công việc (P3).','Đánh dấu hoàn thành sản phẩm tại “Sản phẩm P1–P7”.']},
+        {t:'Giáo viên', c:'#15803d', bg:'#e3f6e8', p:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>', s:['Dùng thư viện câu lệnh (P5); không đưa dữ liệu cá nhân của học sinh vào AI.','Thực hiện quy tắc văn hóa số (P2) khi trao đổi với phụ huynh.','Cập nhật trạng thái công việc được giao tại P3.','Đọc mục “Nhiệm vụ và giải pháp” để nắm yêu cầu dạy học số.']},
+        {t:'Nhân viên văn phòng', c:'#b45309', bg:'#fff3dc', p:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>', s:['Đăng thông báo trên kênh kết nối phụ huynh (P1).','Rà soát dữ liệu sạch, kiểm tra phân quyền và sao lưu (P4).','Cập nhật sổ tay pháp quy (P5) sau khi đối chiếu văn bản gốc.','Định kì dùng “Xuất dữ liệu” để sao lưu tệp JSON.']},
+        {t:'Phụ huynh', c:'#db2777', bg:'#fdeaf3', p:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>', s:['Theo dõi thông báo trên kênh kết nối phụ huynh chính thức của nhà trường.','Đồng hành cùng con khi học trực tuyến, không chia sẻ mật khẩu.','Phản hồi với giáo viên chủ nhiệm qua kênh chính thức.']},
+        {t:'Lưu ý chung về dữ liệu', c:'#0e7490', bg:'#e0f4f8', p:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>', s:['Chỉ dùng mã ẩn danh (HS_DEMO_01, GV_DEMO_01, Phụ huynh DEMO).','Không nhập họ tên, số điện thoại, địa chỉ thật.','Dữ liệu lưu trên trình duyệt; xóa dữ liệu trình duyệt sẽ mất dữ liệu nếu chưa sao lưu.']}
+      ]
+    },
+
+    THPT: {
+      school: 'Trường THPT Minh Họa',
+      initials: 'PT',
+      slogan: 'Tri thức – Bản lĩnh – Hội nhập',
+      addr: 'Xã Minh Họa, tỉnh Nghệ An',
+      exportSlug: 'THPT-Minh-Hoa',
+      readmeFolder: 'DeAn_CDS_THPT_MinhHoa',
+      heroDesc: 'Trường THPT Minh Họa, xã Minh Họa, tỉnh Nghệ An – trọng tâm: tuyển sinh lớp 10, phân tích phổ điểm thi thử tốt nghiệp, hướng nghiệp số và văn phòng điện tử eOffice chữ ký số.',
+      decorSvg: '<svg viewBox="0 0 160 90" fill="none" aria-hidden="true"><path d="M16 74Q52 56 84 42T146 16" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/><path d="M26 30L84 42L122 60L146 16" stroke="rgba(165,180,252,.6)" stroke-width="1.6" stroke-dasharray="4 3"/><circle class="lv-anim-node" cx="26" cy="30" r="5" fill="#a5b4fc"/><circle class="lv-anim-node" style="animation-delay:.6s" cx="84" cy="42" r="6" fill="#38bdf8"/><circle class="lv-anim-node" style="animation-delay:1.2s" cx="122" cy="60" r="5" fill="#a5b4fc"/><circle class="lv-anim-node" style="animation-delay:1.8s" cx="146" cy="16" r="5.5" fill="#fff"/></svg>',
+      prio: [
+        {t:'Phân tích phổ điểm thi thử tốt nghiệp chậm', d:'Tổng hợp phổ điểm theo tổ hợp môn mất nhiều ngày, khó điều chỉnh ôn tập kịp thời.', code:'P6', route:'bang-dieu-khien', c:'#0284c7', bg:'#e0f2fe', p:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'},
+        {t:'Hồ sơ tuyển sinh lớp 10 & eOffice chữ ký số', d:'Quy trình ký duyệt văn bản và xử lí dữ liệu đầu vào lớp 10 cần chuẩn hóa, phân quyền.', code:'P3', route:'bang-cong-viec', c:'#312e81', bg:'#e0e7ff', p:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'},
+        {t:'An toàn dữ liệu & liêm chính AI học thuật', d:'Cần quy chế bảo vệ dữ liệu thi cử, hướng nghiệp và hướng dẫn trích nguồn AI cho học sinh.', code:'P4', route:'du-lieu', c:'#dc2626', bg:'#fde8e8', p:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'}
+      ],
+      doiTuongOpts: ['Toàn trường','Khối 10','Khối 11','Khối 12','Ban Tuyển sinh lớp 10'],
+      lopOpts: ['10A1','10A2','11A1','11A4','12A1','12A3'],
+      monOpts: ['Toán','Ngữ văn','Vật lí','Hóa học','Tiếng Anh','Tin học','Hướng nghiệp'],
+      secNeed: '<p>Chuyển đổi số ở bậc THPT đòi hỏi năng lực quản trị dựa trên dữ liệu lớn hơn: từ công tác tuyển sinh lớp 10, phân tích phổ điểm thi thử tốt nghiệp, tư vấn hướng nghiệp đến vận hành eOffice chữ ký số.</p><p>Qua tự đánh giá, Trường THPT Minh Họa xác định ba vấn đề ưu tiên giai đoạn 2026–2030:</p><ul><li>Phân tích phổ điểm thi thử tốt nghiệp và khảo sát chất lượng còn thủ công, chậm phân hóa học sinh.</li><li>Vận hành văn bản eOffice chữ ký số và hồ sơ tuyển sinh lớp 10 chưa đồng bộ quy trình.</li><li>Cần siết chặt phân quyền dữ liệu thí sinh và hướng dẫn liêm chính học thuật khi học sinh dùng AI.</li></ul>',
+      secGoal: '<h4>Mục tiêu chung</h4><p>Đến năm 2030, Trường THPT Minh Họa vận hành mô hình trường THPT thông minh – Tri thức, Bản lĩnh, Hội nhập: điều hành trên eOffice chữ ký số, dạy học phân hóa theo phổ điểm thi thử tốt nghiệp, tư vấn hướng nghiệp số cho 100% học sinh.</p><h4>Mục tiêu cụ thể</h4><ul><li>100% văn bản điều hành và hồ sơ chuyên môn thực hiện qua eOffice chữ ký số.</li><li>100% kỳ thi thử tốt nghiệp được phân tích phổ điểm tự động theo từng môn, từng tổ hợp.</li><li>100% hồ sơ tuyển sinh lớp 10 trực tuyến được làm sạch, phân quyền và sao lưu an toàn.</li><li>Ít nhất 75% tiết dự giờ đạt mức Tốt; 100% học sinh lớp 11–12 có hồ sơ hướng nghiệp số.</li><li>Giảm 75% thời gian tổng hợp báo cáo và phổ điểm.</li></ul>',
+      secTask: '<h4>1. Dạy học phân hóa & mô phỏng chuyên sâu</h4><p>Phân hóa bài tập dựa trên phổ điểm thi thử tốt nghiệp; tăng thí nghiệm ảo, mô phỏng STEM và dùng thư viện câu lệnh (P5), phiếu dự giờ (P7).</p><h4>2. Tuyển sinh lớp 10 & Khảo thí số</h4><p>Chuẩn hóa dữ liệu tuyển sinh lớp 10, bảng điều khiển phổ điểm thi thử tốt nghiệp (P6) để điều chỉnh kế hoạch ôn tập.</p><h4>3. Quản trị eOffice chữ ký số</h4><p>Triển khai quy trình ký duyệt văn bản trên eOffice chữ ký số, bảng công việc và biểu mẫu chuẩn (P3); bảo vệ dữ liệu theo ma trận phân quyền (P4).</p><h4>4. Hướng nghiệp & Liêm chính AI</h4><p>Xây dựng hồ sơ hướng nghiệp gắn với chọn tổ hợp môn; ban hành quy tắc văn hóa số (P2) về trích dẫn và kiểm chứng AI học thuật.</p><h4>5. Phát triển năng lực đội ngũ</h4><p>Bồi dưỡng giáo viên phân tích dữ liệu khảo thí và sử dụng AI an toàn (P6).</p>',
+      tuDanhGia: [
+        {ten:'Hạ tầng phòng học và phòng thi thử số', diem:3},
+        {ten:'Bảo mật dữ liệu tuyển sinh 10 & phổ điểm', diem:2},
+        {ten:'Năng lực số và phân tích dữ liệu của GV', diem:3},
+        {ten:'Dạy học phân hóa và thí nghiệm mô phỏng', diem:3},
+        {ten:'Vận hành eOffice chữ ký số', diem:3},
+        {ten:'Tư vấn hướng nghiệp và kết nối phụ huynh', diem:2}
+      ],
+      thongBao: [
+        {tieuDe:'Công bố phổ điểm thi thử tốt nghiệp đợt 1 khối 12', ngay:'2026-12-16', doiTuong:'Khối 12', noiDung:'Phụ huynh DEMO và học sinh xem phân tích phổ điểm theo tổ hợp môn trên kênh chính thức.'},
+        {tieuDe:'Hướng dẫn đăng ký tổ hợp môn và hồ sơ tuyển sinh lớp 10', ngay:'2026-12-12', doiTuong:'Ban Tuyển sinh lớp 10', noiDung:'Thí sinh kiểm tra thông tin mã hồ sơ trực tuyến trước khi xác nhận nhập học.'},
+        {tieuDe:'Áp dụng ký duyệt kế hoạch bài dạy trên eOffice chữ ký số', ngay:'2026-12-05', doiTuong:'Toàn trường', noiDung:'Các tổ chuyên môn nộp và ký duyệt hồ sơ đúng thời hạn trên hệ thống eOffice.'}
+      ],
+      raciRoles: ['Hiệu trưởng','Phó Hiệu trưởng','Tổ trưởng chuyên môn','Giáo viên','Văn thư – eOffice','Ban đại diện cha mẹ HS'],
+      raciTasks: ['Phê duyệt đề án & quy chế eOffice','Quản lí tuyển sinh lớp 10 trực tuyến','Bảo mật dữ liệu thi thử & học sinh','Bồi dưỡng phân tích phổ điểm & AI','Dạy học phân hóa theo phổ điểm','Tư vấn hướng nghiệp số','Ký duyệt văn bản trên eOffice chữ ký số','Chuẩn hóa báo cáo định kì'],
+      vanHoaSo: [
+        '100% văn bản nội bộ phát hành và ký duyệt qua eOffice chữ ký số.',
+        'Học sinh sử dụng AI tham khảo phải kiểm chứng số liệu và ghi rõ phần AI hỗ trợ.',
+        'Không đưa dữ liệu tuyển sinh lớp 10, bảng điểm thi thử lên công cụ AI công cộng.',
+        'Thông tin hướng nghiệp và lịch thi gửi thống nhất qua kênh chính thức của trường.',
+        'Phản hồi phụ huynh và học sinh trong giờ hành chính, chuẩn mực, tôn trọng.'
+      ],
+      keHoach30: [
+        {tuan:'Tuần 1', ten:'Thành lập Ban chuyển đổi số, công bố ma trận RACI', xong:true},
+        {tuan:'Tuần 1', ten:'Rà soát 100% tài khoản eOffice chữ ký số của cán bộ, giáo viên', xong:true},
+        {tuan:'Tuần 2', ten:'Chuẩn hóa quy trình phân tích phổ điểm thi thử tốt nghiệp', xong:true},
+        {tuan:'Tuần 2', ten:'Làm sạch dữ liệu đầu vào khối 10 sau tuyển sinh lớp 10', xong:false},
+        {tuan:'Tuần 3', ten:'Triển khai tư vấn hướng nghiệp số cho khối 11–12', xong:false},
+        {tuan:'Tuần 3', ten:'Tập huấn quy tắc liêm chính học thuật khi dùng AI', xong:false},
+        {tuan:'Tuần 4', ten:'Tổng kết, cập nhật bảng điều khiển chỉ số THPT', xong:false}
+      ],
+      congViec: [
+        {ten:'Xuất báo cáo phổ điểm thi thử tốt nghiệp đợt 1', nguoi:'GV_DEMO_03', han:'2026-12-20', tt:1},
+        {ten:'Ký duyệt kế hoạch tuần trên eOffice chữ ký số', nguoi:'NV_DEMO_01', han:'2026-12-22', tt:0},
+        {ten:'Chuẩn bị cổng tra cứu tuyển sinh lớp 10', nguoi:'NV_DEMO_02', han:'2026-12-26', tt:0},
+        {ten:'Tổng hợp nhu cầu hướng nghiệp khối 12', nguoi:'GV_DEMO_02', han:'2026-12-14', tt:2},
+        {ten:'Kiểm tra sao lưu cơ sở dữ liệu khảo thí', nguoi:'NV_DEMO_02', han:'2026-12-15', tt:2}
+      ],
+      bieuMau: [
+        {ten:'Báo cáo phổ điểm thi thử tốt nghiệp', ky:'Sau mỗi đợt thi', nguon:'Hệ thống chấm thi trắc nghiệm', nguoi:'Phó Hiệu trưởng'},
+        {ten:'Báo cáo tuyển sinh lớp 10', ky:'Đầu năm học', nguon:'Cổng tuyển sinh trực tuyến', nguoi:'Ban Tuyển sinh'},
+        {ten:'Thống kê văn bản eOffice chữ ký số', ky:'Hằng tháng', nguon:'Hệ thống eOffice', nguoi:'Văn thư'},
+        {ten:'Báo cáo tiến độ đề án', ky:'Mỗi học kì', nguon:'Bảng điều khiển chỉ số', nguoi:'Ban chuyển đổi số'}
+      ],
+      duLieu: [
+        {ma:'HS_DEMO_01', lop:'10A1', tt:'Đã làm sạch', ghiChu:'Đủ hồ sơ tuyển sinh lớp 10'},
+        {ma:'HS_DEMO_02', lop:'10A2', tt:'Thiếu thông tin', ghiChu:'Thiếu xác nhận tổ hợp môn'},
+        {ma:'HS_DEMO_03', lop:'12A1', tt:'Đã làm sạch', ghiChu:'Đủ dữ liệu thi thử tốt nghiệp'},
+        {ma:'HS_DEMO_04', lop:'12A3', tt:'Trùng lặp', ghiChu:'Trùng mã báo danh thi thử'},
+        {ma:'HS_DEMO_05', lop:'11A1', tt:'Đã làm sạch', ghiChu:'Đã cập nhật hồ sơ hướng nghiệp'},
+        {ma:'HS_DEMO_06', lop:'11A4', tt:'Sai định dạng', ghiChu:'Mã học bạ số sai định dạng'}
+      ],
+      cauLenh: [
+        {ten:'Phân tích phổ điểm thi thử tốt nghiệp', nhom:'Đánh giá', nd:'Từ dữ liệu ẩn danh sau (HS_DEMO_01..): [tỉ lệ đúng từng câu]. Hãy chỉ ra 3 chuyên đề có điểm trung bình thấp nhất và gợi ý kế hoạch ôn tập phân hóa.'},
+        {ten:'Tư vấn hướng nghiệp theo tổ hợp môn', nhom:'Dạy học', nd:'Gợi ý 5 nhóm ngành đại học/cao đẳng phù hợp cho học sinh có thế mạnh tổ hợp [Toán – Lí – Anh] kèm kỹ năng cần chuẩn bị.'},
+        {ten:'Tóm tắt văn bản ký duyệt eOffice', nhom:'Quản lí', nd:'Tóm tắt công văn sau thành 5 ý chính kèm đầu việc và hạn hoàn thành để đính kèm phiếu trình eOffice chữ ký số: [nội dung].'},
+        {ten:'Thiết kế câu hỏi phân hóa lớp 12', nhom:'Dạy học', nd:'Soạn 4 câu hỏi trắc nghiệm môn [Vật lí/Toán] theo cấu trúc đề thi tốt nghiệp mới (gồm đúng/sai và trả lời ngắn) về [chủ đề].'},
+        {ten:'Kiểm chứng lập luận AI học thuật', nhom:'Công dân số', nd:'Hãy đóng vai phản biện: kiểm tra 3 điểm có thể sai hoặc thiếu nguồn trong đoạn văn nghị luận sau: [đoạn văn].'},
+        {ten:'Thông báo tuyển sinh lớp 10', nhom:'Kết nối phụ huynh', nd:'Soạn thông báo trang trọng dưới 130 chữ gửi Phụ huynh DEMO về lịch nộp hồ sơ tuyển sinh lớp 10 trực tuyến.'}
+      ],
+      chiSo: [
+        {ten:'Tỉ lệ văn bản xử lí qua eOffice chữ ký số', donVi:'%', hienTai:68, mucTieu:100, giam:false},
+        {ten:'Tỉ lệ tiết dự giờ đạt mức Tốt', donVi:'%', hienTai:48, mucTieu:75, giam:false},
+        {ten:'Tỉ lệ hồ sơ tuyển sinh 10 & khảo thí làm sạch', donVi:'%', hienTai:65, mucTieu:100, giam:false},
+        {ten:'Thời gian tổng hợp phổ điểm thi thử mỗi đợt', donVi:'giờ', hienTai:8, mucTieu:2, giam:true},
+        {ten:'Tỉ lệ học sinh lớp 11–12 có hồ sơ hướng nghiệp số', donVi:'%', hienTai:40, mucTieu:100, giam:false},
+        {ten:'Tỉ lệ học sinh hoàn thành nội dung công dân số', donVi:'%', hienTai:35, mucTieu:100, giam:false}
+      ],
+      duGio: [
+        {ma:'PDG_DEMO_01', gv:'GV_DEMO_01', lop:'12A1', mon:'Toán', ngay:'2026-10-14', muc:'Tốt'},
+        {ma:'PDG_DEMO_02', gv:'GV_DEMO_02', lop:'11A1', mon:'Vật lí', ngay:'2026-10-21', muc:'Tốt'},
+        {ma:'PDG_DEMO_03', gv:'GV_DEMO_03', lop:'10A2', mon:'Tin học', ngay:'2026-10-28', muc:'Khá'},
+        {ma:'PDG_DEMO_04', gv:'GV_DEMO_04', lop:'12A3', mon:'Ngữ văn', ngay:'2026-11-04', muc:'Tốt'},
+        {ma:'PDG_DEMO_05', gv:'GV_DEMO_01', lop:'11A4', mon:'Hướng nghiệp', ngay:'2026-11-11', muc:'Khá'}
+      ],
+      loTrinh: [
+        {thoiGian:'2026–2027', ten:'eOffice chữ ký số & Tuyển sinh 10', mucTieu:'Vận hành eOffice chữ ký số, số hóa tuyển sinh lớp 10 và làm sạch dữ liệu khảo thí.', viec:'Phủ sóng wifi tốc độ cao; triển khai eOffice chữ ký số; làm sạch dữ liệu tuyển sinh lớp 10; quy chế bảo mật.', chiSo:'100% văn bản ký trên eOffice; 100% hồ sơ tuyển sinh 10 trực tuyến.', nguoi:'Hiệu trưởng; Phó Hiệu trưởng', ns:210, xhh:90},
+        {thoiGian:'2027–2028', ten:'Phổ điểm thi thử & Hướng nghiệp số', mucTieu:'Phân tích phổ điểm thi thử tốt nghiệp tự động và triển khai tư vấn hướng nghiệp số.', viec:'Bảng điều khiển phổ điểm; phòng mô phỏng STEM; hồ sơ hướng nghiệp khối 11–12.', chiSo:'≥ 60% tiết dự giờ đạt mức Tốt; giảm 60% thời gian tổng hợp phổ điểm.', nguoi:'Phó Hiệu trưởng; tổ trưởng chuyên môn', ns:340, xhh:140},
+        {thoiGian:'2028–2030', ten:'Trường THPT thông minh', mucTieu:'Vận hành trường THPT thông minh, học sinh tự chủ tri thức, bản lĩnh và sẵn sàng hội nhập.', viec:'100% phòng học thông minh; cá nhân hóa ôn tập tốt nghiệp; liên thông dữ liệu toàn trường.', chiSo:'≥ 75% tiết dự giờ đạt mức Tốt; 100% học sinh đạt chuẩn công dân số.', nguoi:'Hội đồng trường; Ban chuyển đổi số', ns:500, xhh:200}
+      ],
+      guides: [
+        {t:'Ban giám hiệu', c:'#312e81', bg:'#e0e7ff', p:'<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>', s:['Hoàn thiện Đề án 2026–2030 cho Trường THPT Minh Họa.','Theo dõi phổ điểm, tuyển sinh 10 và kỹ năng AI tại P6.','Ký duyệt văn bản và chỉ đạo trên eOffice chữ ký số.','In đề án trình Hội đồng trường.']},
+        {t:'Tổ trưởng chuyên môn', c:'#0284c7', bg:'#e0f2fe', p:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3.5 3-5 6-5s5.2 1.5 6 5"/>', s:['Ghi phiếu dự giờ phân hóa theo phổ điểm tại P7.','Chia sẻ câu lệnh phân tích phổ điểm, hướng nghiệp tại P5.','Theo dõi tiến độ hồ sơ chuyên môn tại P3.']},
+        {t:'Giáo viên', c:'#15803d', bg:'#e3f6e8', p:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>', s:['Khai thác dữ liệu phổ điểm thi thử để giao bài tập phân hóa.','Hướng dẫn học sinh kiểm chứng nguồn và liêm chính AI.','Nộp và ký duyệt hồ sơ trên eOffice chữ ký số.']},
+        {t:'Văn thư – eOffice', c:'#b45309', bg:'#fff3dc', p:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>', s:['Vận hành luồng văn bản eOffice chữ ký số và đăng thông báo (P1).','Làm sạch dữ liệu tuyển sinh lớp 10, phân quyền và sao lưu (P4).','Định kì dùng Xuất dữ liệu để sao lưu tệp JSON.']},
+        {t:'Phụ huynh & Học sinh', c:'#db2777', bg:'#fdeaf3', p:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>', s:['Theo dõi phổ điểm thi thử tốt nghiệp và thông báo tuyển sinh 10 trên kênh chính thức.','Chủ động xây dựng hồ sơ hướng nghiệp và tuân thủ liêm chính AI.']},
+        {t:'Lưu ý chung về dữ liệu', c:'#0e7490', bg:'#e0f4f8', p:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>', s:['Chỉ dùng mã ẩn danh (HS_DEMO_01, GV_DEMO_01, Phụ huynh DEMO).','Không đưa dữ liệu thi cử, tuyển sinh lên công cụ AI công cộng.']}
+      ]
+    }
+  };
+
+  var CFG = LV_DATA[LV];
+  document.title = 'Đề án chuyển đổi số và AI 2026–2030 – ' + CFG.school;
+  $('brandLogo').textContent = CFG.initials;
+  $('brandName').textContent = CFG.school;
+  $('brandSub').textContent = CFG.slogan;
+  $('heroDesc').textContent = CFG.heroDesc;
+  $('heroDecor').innerHTML = CFG.decorSvg || '';
+  $('printSchool').innerHTML = '<strong>' + esc(CFG.school.toUpperCase()) + '</strong><br>' + esc(CFG.addr);
+  $('footSchool').textContent = CFG.school;
+  $('footAddr').textContent = CFG.addr;
+  $('footSlogan').textContent = CFG.slogan;
+  $('footCopy').textContent = '© 2026 ' + CFG.school + ' · Đề án ứng dụng chuyển đổi số và trí tuệ nhân tạo';
+  $('tb_doiTuong').innerHTML = opts(CFG.doiTuongOpts);
+  $('dg_lop').innerHTML = opts(CFG.lopOpts);
+  $('dg_mon').innerHTML = opts(CFG.monOpts);
 
   var PRODUCTS = [
     {code:'P1', ten:'Tự đánh giá chuyển đổi số và kênh kết nối phụ huynh', menu:'Tự đánh giá và kết nối phụ huynh', moTa:'Đánh giá mức độ chuyển đổi số theo 6 lĩnh vực và vận hành kênh thông báo chính thức với phụ huynh.', route:'tu-danh-gia', mau:'#7c3aed', nhom:'Đánh giá và tổ chức'},
@@ -626,11 +1126,7 @@
     {code:'P6', ten:'Bảng điều khiển chỉ số và kỹ năng AI', menu:'Bảng điều khiển và kỹ năng AI', moTa:'Theo dõi chỉ số đề án so với mục tiêu 2030 và mức độ thành thạo kỹ năng AI của đội ngũ.', route:'bang-dieu-khien', mau:'#15803d', nhom:'Năng lực và giám sát'},
     {code:'P7', ten:'Phiếu dự giờ, lộ trình và đề án 2026–2030', menu:'Phiếu dự giờ và lộ trình', moTa:'Phiếu dự giờ ứng dụng công nghệ, lộ trình 3 giai đoạn và văn bản đề án tổng hợp từ P1–P6.', route:'lo-trinh', mau:'#1e3a8a', nhom:'Lộ trình và đề án', them:{route:'de-an', txt:'Mở đề án'}}
   ];
-  var PRIO = [
-    {t:'Thông tin với phụ huynh phân tán', d:'Tin nhắn gửi qua nhiều nhóm, khó kiểm soát, phụ huynh dễ bỏ sót.', code:'P1', route:'tu-danh-gia', c:'#db2777', bg:'#fdeaf3', p:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'},
-    {t:'Báo cáo thủ công mất nhiều thời gian', d:'Số liệu tổng hợp bằng tay từ nhiều nguồn, dễ sai sót, chậm tiến độ.', code:'P3', route:'bang-cong-viec', c:'#b45309', bg:'#fff3dc', p:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'},
-    {t:'Dữ liệu học sinh chưa được bảo vệ đầy đủ', d:'Chưa phân quyền truy cập rõ ràng, chưa có quy trình sao lưu định kì.', code:'P4', route:'du-lieu', c:'#dc2626', bg:'#fde8e8', p:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'}
-  ];
+  var PRIO = CFG.prio;
   var TT_CV = ['Cần làm','Đang làm','Hoàn thành'];
   var TT_DL = ['Đã làm sạch','Thiếu thông tin','Trùng lặp','Sai định dạng'];
   var MUC_PQ = ['Không','Xem','Sửa','Toàn quyền'];
@@ -640,11 +1136,11 @@
   // ---------- Dữ liệu mẫu ----------
   function sampleSections(){
     return {
-      'can-thiet':'<p>Chuyển đổi số là yêu cầu tất yếu để nâng cao chất lượng dạy học và hiệu quả quản trị nhà trường. Trí tuệ nhân tạo (AI) mở ra cơ hội cá nhân hóa việc học, đồng thời đặt ra yêu cầu mới về an toàn thông tin và đạo đức sử dụng.</p><p>Qua tự đánh giá, Trường THCS Minh Họa xác định ba vấn đề ưu tiên cần giải quyết trong giai đoạn 2026–2030:</p><ul><li>Thông tin với phụ huynh phân tán qua nhiều kênh không chính thức.</li><li>Báo cáo định kì thực hiện thủ công, mất nhiều thời gian của giáo viên và cán bộ quản lí.</li><li>Dữ liệu học sinh chưa được bảo vệ đầy đủ, chưa phân quyền truy cập rõ ràng.</li></ul>',
+      'can-thiet':CFG.secNeed,
       'phap-ly':'<p>Đề án chỉ nêu các văn bản đã có trong Sổ tay pháp quy của nhà trường (sản phẩm P5). Văn bản chưa đối chiếu được bản gốc ghi rõ <strong>“Cần kiểm tra lại”</strong> và phải được xác minh trước khi trình ký.</p>',
       'thuc-trang':'<p>Kết quả tự đánh giá chuyển đổi số (sản phẩm P1) cho thấy nhà trường đã có nền tảng ban đầu về hạ tầng và năng lực số của đội ngũ; tuy nhiên lĩnh vực dữ liệu – an toàn thông tin, quản trị nhà trường và kết nối phụ huynh còn ở mức thấp, cần được ưu tiên đầu tư.</p>',
-      'muc-tieu':'<h4>Mục tiêu chung</h4><p>Đến năm 2030, Trường THCS Minh Họa vận hành theo mô hình trường học thông minh: dạy học số trở thành thường xuyên, đánh giá dựa trên dữ liệu, dữ liệu học sinh được bảo vệ an toàn, học sinh có năng lực công dân số.</p><h4>Mục tiêu cụ thể</h4><ul><li>100% giáo viên ứng dụng thành thạo công nghệ thông tin và AI trong dạy học.</li><li>Ít nhất 70% tiết dự giờ đạt mức Tốt về ứng dụng công nghệ.</li><li>100% hồ sơ học sinh được làm sạch, phân quyền truy cập và sao lưu định kì.</li><li>Giảm 75% thời gian lập báo cáo định kì.</li><li>100% học sinh hoàn thành nội dung giáo dục công dân số.</li></ul>',
-      'nhiem-vu':'<h4>1. Dạy học số</h4><p>Xây dựng kho học liệu số dùng chung; tăng hoạt động học sinh trực tiếp thao tác, thí nghiệm ảo, bài tập tương tác; dùng thư viện câu lệnh (P5) và phiếu dự giờ điện tử (P7) để hỗ trợ chuyên môn.</p><h4>2. Đánh giá</h4><p>Ứng dụng công cụ kiểm tra nhanh, ngân hàng câu hỏi số; theo dõi tiến bộ của học sinh bằng dữ liệu, kịp thời hỗ trợ học sinh gặp khó khăn.</p><h4>3. Quản trị dữ liệu học sinh</h4><p>Làm sạch dữ liệu, ban hành ma trận phân quyền, quy chế bảo vệ dữ liệu và danh sách kiểm tra sự cố (P4); chuẩn hóa bảng công việc, biểu mẫu và quy trình báo cáo (P3) để giảm báo cáo thủ công.</p><h4>4. Giáo dục công dân số</h4><p>Thực hiện quy tắc văn hóa số (P2); tổ chức nội dung về an toàn trên mạng, kiểm chứng thông tin, sử dụng AI có trách nhiệm cho học sinh tất cả các khối.</p><h4>5. Kết nối phụ huynh</h4><p>Vận hành kênh kết nối phụ huynh (P1) làm kênh thông báo chính thức duy nhất của nhà trường.</p><h4>6. Phát triển năng lực đội ngũ</h4><p>Bồi dưỡng kỹ năng AI theo kết quả theo dõi trên bảng điều khiển (P6).</p>',
+      'muc-tieu':CFG.secGoal,
+      'nhiem-vu':CFG.secTask,
       'lo-trinh':'<p>Đề án được triển khai theo lộ trình 3 giai đoạn (sản phẩm P7), mỗi giai đoạn có mục tiêu, việc chính, chỉ số đo được và người chịu trách nhiệm cụ thể.</p>',
       'kinh-phi':'<p>Kinh phí thực hiện đề án được bố trí từ ngân sách chi thường xuyên của nhà trường và nguồn xã hội hóa theo quy định; sử dụng đúng mục đích, công khai, minh bạch. Tổng hợp dự kiến theo lộ trình (P7) như sau:</p>',
       'to-chuc':'<p>Thành lập Ban chuyển đổi số do Hiệu trưởng làm Trưởng ban. Việc phân công được thể hiện trong ma trận RACI (sản phẩm P2); mỗi nhiệm vụ có một bộ phận chịu trách nhiệm cuối cùng. Kế hoạch 30 ngày đầu và quy tắc văn hóa số được công bố cùng ma trận. Định kì mỗi học kì, Ban chuyển đổi số báo cáo Hội đồng trường kết quả thực hiện.</p>',
@@ -671,23 +1167,12 @@
       deAn:{sec:sampleSections(), capNhat:'2026-12-18'},
       sanPham:{P1:true, P2:true, P3:true, P4:true, P5:true, P6:true, P7:false},
       // P1
-      tuDanhGia:[
-        {ten:'Hạ tầng và thiết bị', diem:3},
-        {ten:'Dữ liệu và an toàn thông tin', diem:2},
-        {ten:'Năng lực số của đội ngũ', diem:3},
-        {ten:'Dạy học và đánh giá', diem:3},
-        {ten:'Quản trị nhà trường', diem:2},
-        {ten:'Kết nối phụ huynh và cộng đồng', diem:2}
-      ],
-      thongBao:[
-        {tieuDe:'Lịch họp phụ huynh cuối học kì I', ngay:'2026-12-16', doiTuong:'Toàn trường', noiDung:'Phụ huynh DEMO dự họp tại lớp theo lịch của giáo viên chủ nhiệm.'},
-        {tieuDe:'Lịch kiểm tra cuối học kì I khối 9', ngay:'2026-12-12', doiTuong:'Khối 9', noiDung:'Học sinh xem lịch chi tiết trên kênh thông báo chính thức; ôn tập theo đề cương.'},
-        {tieuDe:'Hướng dẫn sử dụng tài khoản học tập an toàn', ngay:'2026-12-05', doiTuong:'Toàn trường', noiDung:'Không chia sẻ mật khẩu; phụ huynh đồng hành cùng học sinh khi học trực tuyến.'}
-      ],
+      tuDanhGia: CFG.tuDanhGia.slice(),
+      thongBao: CFG.thongBao.slice(),
       // P2
       raci:{
-        vaiTro:['Hiệu trưởng','Phó Hiệu trưởng','Tổ trưởng chuyên môn','Giáo viên','Nhân viên văn phòng','Ban đại diện cha mẹ học sinh'],
-        viec:['Xây dựng và phê duyệt đề án','Đầu tư hạ tầng, thiết bị','Quản lí và bảo vệ dữ liệu học sinh','Bồi dưỡng kỹ năng AI cho giáo viên','Dạy học số và đánh giá','Giáo dục công dân số','Thông tin với phụ huynh','Chuẩn hóa báo cáo định kì'],
+        vaiTro: CFG.raciRoles.slice(),
+        viec: CFG.raciTasks.slice(),
         o:[
           ['A','R','C','I','I','C'],
           ['A','R','C','I','R','I'],
@@ -699,37 +1184,11 @@
           ['I','A','C','I','R','-']
         ]
       },
-      vanHoaSo:[
-        'Chỉ dùng kênh thông báo chính thức của nhà trường để trao đổi công việc với phụ huynh.',
-        'Trao đổi trong giờ hành chính, trừ trường hợp khẩn cấp.',
-        'Không đăng hình ảnh, thông tin cá nhân của học sinh khi chưa có sự đồng ý.',
-        'Kiểm chứng thông tin trước khi chia sẻ; ghi rõ nội dung có sử dụng AI hỗ trợ.',
-        'Dùng ngôn ngữ lịch sự, tôn trọng; phản hồi phụ huynh trong vòng một ngày làm việc.'
-      ],
-      keHoach30:[
-        {tuan:'Tuần 1', ten:'Thành lập Ban chuyển đổi số, công bố ma trận RACI', xong:true},
-        {tuan:'Tuần 1', ten:'Hoàn thành tự đánh giá chuyển đổi số', xong:true},
-        {tuan:'Tuần 2', ten:'Thống nhất kênh thông báo chính thức với phụ huynh', xong:true},
-        {tuan:'Tuần 2', ten:'Rà soát, làm sạch dữ liệu học sinh khối 6', xong:false},
-        {tuan:'Tuần 3', ten:'Áp dụng biểu mẫu báo cáo tháng thống nhất', xong:false},
-        {tuan:'Tuần 3', ten:'Hướng dẫn giáo viên sử dụng thư viện câu lệnh', xong:false},
-        {tuan:'Tuần 4', ten:'Tổng kết, cập nhật bảng điều khiển chỉ số', xong:false}
-      ],
+      vanHoaSo: CFG.vanHoaSo.slice(),
+      keHoach30: CFG.keHoach30.slice(),
       // P3
-      congViec:[
-        {ten:'Tổng hợp sĩ số tháng 12', nguoi:'NV_DEMO_01', han:'2026-12-20', tt:0},
-        {ten:'Gửi thông báo lịch nghỉ Tết qua kênh chính thức', nguoi:'NV_DEMO_01', han:'2026-12-26', tt:0},
-        {ten:'Cập nhật điểm giữa kì lên hệ thống', nguoi:'GV_DEMO_03', han:'2026-12-22', tt:1},
-        {ten:'Rà soát dữ liệu học sinh khối 7', nguoi:'GV_DEMO_02', han:'2026-12-24', tt:1},
-        {ten:'Báo cáo chuyên môn tháng 11', nguoi:'GV_DEMO_01', han:'2026-12-05', tt:2},
-        {ten:'Kiểm tra sao lưu dữ liệu hằng tuần', nguoi:'NV_DEMO_02', han:'2026-12-14', tt:2}
-      ],
-      bieuMau:[
-        {ten:'Báo cáo sĩ số, chuyên cần', ky:'Hằng tháng', nguon:'Sổ điểm danh điện tử', nguoi:'Nhân viên văn phòng'},
-        {ten:'Báo cáo hoạt động chuyên môn', ky:'Hằng tháng', nguon:'Phiếu dự giờ, kế hoạch tổ', nguoi:'Tổ trưởng chuyên môn'},
-        {ten:'Báo cáo kết quả học tập', ky:'Cuối học kì', nguon:'Sổ điểm điện tử', nguoi:'Phó Hiệu trưởng'},
-        {ten:'Báo cáo tiến độ đề án', ky:'Mỗi học kì', nguon:'Bảng điều khiển chỉ số', nguoi:'Ban chuyển đổi số'}
-      ],
+      congViec: CFG.congViec.slice(),
+      bieuMau: CFG.bieuMau.slice(),
       quyTrinh:[
         'Bộ phận phụ trách lấy số liệu từ hệ thống dữ liệu dùng chung, không nhập lại thủ công.',
         'Điền vào biểu mẫu thống nhất; ghi rõ nguồn và thời điểm lấy số liệu.',
@@ -744,14 +1203,7 @@
         {ten:'Tỉ lệ báo cáo phải chỉnh sửa', donVi:'%', truoc:40, sau:15, giam:true}
       ],
       // P4
-      duLieu:[
-        {ma:'HS_DEMO_01', lop:'6A', tt:'Đã làm sạch', ghiChu:'Đầy đủ thông tin'},
-        {ma:'HS_DEMO_02', lop:'6A', tt:'Thiếu thông tin', ghiChu:'Thiếu ngày sinh'},
-        {ma:'HS_DEMO_03', lop:'7B', tt:'Đã làm sạch', ghiChu:'Đầy đủ thông tin'},
-        {ma:'HS_DEMO_04', lop:'7B', tt:'Trùng lặp', ghiChu:'Trùng với HS_DEMO_03'},
-        {ma:'HS_DEMO_05', lop:'8C', tt:'Đã làm sạch', ghiChu:'Đầy đủ thông tin'},
-        {ma:'HS_DEMO_06', lop:'9A', tt:'Sai định dạng', ghiChu:'Ngày sinh sai định dạng'}
-      ],
+      duLieu: CFG.duLieu.slice(),
       phanQuyen:{
         vaiTro:['Hiệu trưởng','Phó Hiệu trưởng','Giáo viên chủ nhiệm','Giáo viên bộ môn','Nhân viên văn phòng'],
         loai:['Hồ sơ học sinh','Điểm số, đánh giá','Thông tin liên hệ phụ huynh','Báo cáo tổng hợp'],
@@ -779,14 +1231,7 @@
         {ten:'Lập biên bản, rút kinh nghiệm, cập nhật quy chế', xong:false}
       ],
       // P5
-      cauLenh:[
-        {ten:'Soạn phiếu học tập phân hóa', nhom:'Dạy học', nd:'Hãy đóng vai giáo viên Toán lớp 7. Soạn phiếu học tập về [chủ đề] gồm 3 mức: nhận biết, thông hiểu, vận dụng; mỗi mức 3 câu, kèm đáp án ngắn gọn.'},
-        {ten:'Gợi ý nhận xét học sinh', nhom:'Đánh giá', nd:'Dựa trên ghi chép sau về HS_DEMO_01 (không có thông tin cá nhân): [ghi chép]. Viết nhận xét 3 câu, nêu điểm mạnh, điểm cần cố gắng và một gợi ý cụ thể.'},
-        {ten:'Soạn thông báo gửi phụ huynh', nhom:'Kết nối phụ huynh', nd:'Soạn thông báo ngắn, trang trọng gửi Phụ huynh DEMO về [nội dung], tối đa 120 chữ, nêu rõ thời gian, địa điểm và đầu mối liên hệ của nhà trường.'},
-        {ten:'Tóm tắt văn bản chỉ đạo', nhom:'Quản lí', nd:'Tóm tắt văn bản sau thành 5 ý chính, nêu rõ nhiệm vụ của nhà trường và thời hạn thực hiện: [nội dung]. Lưu ý: cần đối chiếu lại với văn bản gốc.'},
-        {ten:'Hoạt động kiểm chứng thông tin', nhom:'Công dân số', nd:'Thiết kế hoạt động 45 phút cho học sinh lớp 8 về kiểm chứng thông tin trên mạng, gồm mục tiêu, tiến trình và câu hỏi thảo luận.'},
-        {ten:'Phân tích kết quả kiểm tra', nhom:'Đánh giá', nd:'Từ bảng điểm ẩn danh sau (HS_DEMO_01, HS_DEMO_02…), chỉ ra câu hỏi có tỉ lệ sai cao nhất và đề xuất 3 biện pháp hỗ trợ: [bảng điểm].'}
-      ],
+      cauLenh: CFG.cauLenh.slice(),
       soTay:[
         {ten:'Luật Bảo vệ dữ liệu cá nhân', so:'91/2025/QH15', linhVuc:'Dữ liệu học sinh', tt:'Cần kiểm tra lại'},
         {ten:'Nghị định hướng dẫn Luật Bảo vệ dữ liệu cá nhân', so:'356/2025/NĐ-CP', linhVuc:'Dữ liệu học sinh', tt:'Cần kiểm tra lại'},
@@ -795,14 +1240,7 @@
         {ten:'Văn bản về huy động xã hội hóa trong giáo dục', so:'', linhVuc:'Kinh phí', tt:'Cần kiểm tra lại'}
       ],
       // P6
-      chiSo:[
-        {ten:'Tỉ lệ giáo viên ứng dụng công nghệ và AI thường xuyên', donVi:'%', hienTai:45, mucTieu:100, giam:false},
-        {ten:'Tỉ lệ tiết dự giờ đạt mức Tốt về ứng dụng công nghệ', donVi:'%', hienTai:38, mucTieu:70, giam:false},
-        {ten:'Tỉ lệ hồ sơ học sinh được làm sạch và phân quyền', donVi:'%', hienTai:50, mucTieu:100, giam:false},
-        {ten:'Thời gian lập báo cáo định kì mỗi tháng', donVi:'giờ', hienTai:9, mucTieu:4, giam:true},
-        {ten:'Tỉ lệ phụ huynh nhận thông tin qua kênh chính thức', donVi:'%', hienTai:55, mucTieu:95, giam:false},
-        {ten:'Tỉ lệ học sinh hoàn thành nội dung công dân số', donVi:'%', hienTai:20, mucTieu:100, giam:false}
-      ],
+      chiSo: CFG.chiSo.slice(),
       kyNangAI:[
         {ten:'Viết câu lệnh rõ ràng, đúng mục đích', tiLe:55},
         {ten:'Kiểm chứng kết quả do AI tạo ra', tiLe:40},
@@ -812,21 +1250,8 @@
         {ten:'Hướng dẫn học sinh dùng AI có trách nhiệm', tiLe:25}
       ],
       // P7
-      duGio:[
-        {ma:'PDG_DEMO_01', gv:'GV_DEMO_01', lop:'6A', mon:'Toán', ngay:'2026-10-14', muc:'Tốt'},
-        {ma:'PDG_DEMO_02', gv:'GV_DEMO_02', lop:'7A', mon:'Ngữ văn', ngay:'2026-10-21', muc:'Khá'},
-        {ma:'PDG_DEMO_03', gv:'GV_DEMO_03', lop:'8C', mon:'Khoa học tự nhiên', ngay:'2026-10-28', muc:'Tốt'},
-        {ma:'PDG_DEMO_04', gv:'GV_DEMO_04', lop:'9A', mon:'Tiếng Anh', ngay:'2026-11-04', muc:'Đạt'},
-        {ma:'PDG_DEMO_05', gv:'GV_DEMO_01', lop:'7B', mon:'Toán', ngay:'2026-11-11', muc:'Khá'},
-        {ma:'PDG_DEMO_06', gv:'GV_DEMO_02', lop:'6A', mon:'Ngữ văn', ngay:'2026-11-18', muc:'Chưa đạt'},
-        {ma:'PDG_DEMO_07', gv:'GV_DEMO_03', lop:'9A', mon:'Tin học', ngay:'2026-11-25', muc:'Tốt'},
-        {ma:'PDG_DEMO_08', gv:'GV_DEMO_04', lop:'8C', mon:'Lịch sử và Địa lí', ngay:'2026-12-02', muc:'Khá'}
-      ],
-      loTrinh:[
-        {thoiGian:'2026–2027', ten:'Xây nền tảng', mucTieu:'Hoàn thiện hạ tầng cơ bản, làm sạch dữ liệu, bồi dưỡng kỹ năng số cho toàn bộ đội ngũ.', viec:'Phủ sóng mạng không dây; làm sạch hồ sơ học sinh; ban hành quy chế và ma trận phân quyền; vận hành kênh kết nối phụ huynh.', chiSo:'100% hồ sơ học sinh được làm sạch; 100% giáo viên được bồi dưỡng.', nguoi:'Hiệu trưởng; Phó Hiệu trưởng', ns:180, xhh:70},
-        {thoiGian:'2027–2028', ten:'Mở rộng ứng dụng', mucTieu:'Ứng dụng công nghệ và AI thường xuyên trong dạy học, đánh giá, quản trị.', viec:'Phòng học thông minh khối 9; thí nghiệm ảo; ngân hàng câu hỏi số; báo cáo theo biểu mẫu và quy trình chuẩn.', chiSo:'≥ 50% tiết dự giờ đạt mức Tốt; giảm 50% thời gian lập báo cáo.', nguoi:'Phó Hiệu trưởng; tổ trưởng chuyên môn', ns:280, xhh:120},
-        {thoiGian:'2028–2030', ten:'Trường học thông minh', mucTieu:'Vận hành đồng bộ, ra quyết định dựa trên dữ liệu, chia sẻ mô hình.', viec:'100% phòng học thông minh; phân tích dữ liệu học tập; giáo dục công dân số cho mọi học sinh.', chiSo:'≥ 70% tiết dự giờ đạt mức Tốt; 100% học sinh hoàn thành nội dung công dân số.', nguoi:'Hội đồng trường; Ban chuyển đổi số', ns:420, xhh:180}
-      ]
+      duGio: CFG.duGio.slice(),
+      loTrinh: CFG.loTrinh.slice()
     };
   }
 
@@ -1171,7 +1596,7 @@
   });
   $('dl_add').addEventListener('click', function(){
     var n = state.duLieu.length + 1;
-    state.duLieu.push({ma:'HS_DEMO_' + String(n).padStart(2, '0'), lop:'6A', tt:'Thiếu thông tin', ghiChu:'Bản ghi mới, cần rà soát'});
+    state.duLieu.push({ma:'HS_DEMO_' + String(n).padStart(2, '0'), lop:CFG.lopOpts[0], tt:'Thiếu thông tin', ghiChu:'Bản ghi mới, cần rà soát'});
     save(); renderP4(); toast('Đã thêm bản ghi mẫu ẩn danh.');
   });
   $('pqTable').addEventListener('change', function(e){
@@ -1296,14 +1721,7 @@
   });
 
   // ---------- Hướng dẫn ----------
-  var GUIDES = [
-    {t:'Ban giám hiệu', c:'#1d4ed8', bg:'#e8efff', p:'<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>', s:['Mở “Đề án 2026–2030”, bấm “Chỉnh sửa” để hoàn thiện nội dung.','Theo dõi chỉ số và kỹ năng AI tại “Bảng điều khiển” (P6).','Kiểm tra phân công và kế hoạch 30 ngày tại P2.','Bấm “In đề án” để xuất văn bản trình Hội đồng trường.']},
-    {t:'Tổ trưởng chuyên môn', c:'#7c3aed', bg:'#f1eafe', p:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3.5 3-5 6-5s5.2 1.5 6 5M15 15c2.5 0 4.5 1.3 5.5 4"/>', s:['Ghi phiếu dự giờ và cập nhật lộ trình tại P7.','Chia sẻ câu lệnh hiệu quả vào thư viện câu lệnh (P5).','Theo dõi báo cáo chuyên môn trên bảng công việc (P3).','Đánh dấu hoàn thành sản phẩm tại “Sản phẩm P1–P7”.']},
-    {t:'Giáo viên', c:'#15803d', bg:'#e3f6e8', p:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>', s:['Dùng thư viện câu lệnh (P5); không đưa dữ liệu cá nhân của học sinh vào AI.','Thực hiện quy tắc văn hóa số (P2) khi trao đổi với phụ huynh.','Cập nhật trạng thái công việc được giao tại P3.','Đọc mục “Nhiệm vụ và giải pháp” để nắm yêu cầu dạy học số.']},
-    {t:'Nhân viên văn phòng', c:'#b45309', bg:'#fff3dc', p:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>', s:['Đăng thông báo trên kênh kết nối phụ huynh (P1).','Rà soát dữ liệu sạch, kiểm tra phân quyền và sao lưu (P4).','Cập nhật sổ tay pháp quy (P5) sau khi đối chiếu văn bản gốc.','Định kì dùng “Xuất dữ liệu” để sao lưu tệp JSON.']},
-    {t:'Phụ huynh', c:'#db2777', bg:'#fdeaf3', p:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>', s:['Theo dõi thông báo trên kênh kết nối phụ huynh chính thức của nhà trường.','Đồng hành cùng con khi học trực tuyến, không chia sẻ mật khẩu.','Phản hồi với giáo viên chủ nhiệm qua kênh chính thức.']},
-    {t:'Lưu ý chung về dữ liệu', c:'#0e7490', bg:'#e0f4f8', p:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>', s:['Chỉ dùng mã ẩn danh (HS_DEMO_01, GV_DEMO_01, Phụ huynh DEMO).','Không nhập họ tên, số điện thoại, địa chỉ thật.','Dữ liệu lưu trên trình duyệt; xóa dữ liệu trình duyệt sẽ mất dữ liệu nếu chưa sao lưu.']}
-  ];
+  var GUIDES = CFG.guides;
   function renderGuides(){
     $('guides').innerHTML = GUIDES.map(function(g){
       return '<div class="card guide"><div class="guide-head"><div class="guide-ic" style="background:' + g.bg + ';color:' + g.c + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + g.p + '</svg></div><h2 style="margin:0">' + g.t + '</h2></div><ol>' + g.s.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>';
@@ -1313,7 +1731,7 @@
   // ---------- Cài đặt ----------
   var README = [
     'HƯỚNG DẪN CÀI ĐẶT VÀ CHẠY MÃ NGUỒN',
-    'Ứng dụng: Đề án chuyển đổi số và AI 2026–2030 – Trường THCS Minh Họa',
+    'Ứng dụng: Đề án chuyển đổi số và AI 2026–2030 – ' + CFG.school,
     '',
     '1. YÊU CẦU',
     '   - Máy tính hoặc điện thoại có trình duyệt web phiên bản mới.',
@@ -1321,7 +1739,7 @@
     '',
     '2. CÀI ĐẶT',
     '   - Lưu toàn bộ mã nguồn thành tệp index.html (mã hóa UTF-8).',
-    '   - Đặt tệp trong một thư mục riêng, ví dụ: DeAn_CDS_THCS_MinhHoa.',
+    '   - Đặt tệp trong một thư mục riêng, ví dụ: ' + CFG.readmeFolder + '.',
     '',
     '3. CHẠY ỨNG DỤNG',
     '   - Nhấp đúp vào tệp index.html để mở bằng trình duyệt.',
@@ -1360,7 +1778,7 @@
   $('btnReadme').addEventListener('click', function(){ download('HUONG_DAN_CAI_DAT.txt', '\ufeff' + README, 'text/plain;charset=utf-8'); toast('Đã tải tệp hướng dẫn cài đặt.'); });
 
   // ---------- Xuất / nhập ----------
-  function doExport(e){ e.preventDefault(); download('du-lieu-de-an-THCS-Minh-Hoa-' + today() + '.json', JSON.stringify(state, null, 2), 'application/json'); toast('Đã xuất dữ liệu ra tệp JSON.'); closeDD(); }
+  function doExport(e){ e.preventDefault(); download('du-lieu-de-an-' + CFG.exportSlug + '-' + today() + '.json', JSON.stringify(state, null, 2), 'application/json'); toast('Đã xuất dữ liệu ra tệp JSON.'); closeDD(); }
   function doImport(e){ e.preventDefault(); $('fileImport').value = ''; $('fileImport').click(); closeDD(); }
   $('navExport').addEventListener('click', doExport); $('footExport').addEventListener('click', doExport);
   $('navImport').addEventListener('click', doImport); $('footImport').addEventListener('click', doImport);

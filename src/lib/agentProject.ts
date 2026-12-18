@@ -128,16 +128,17 @@ Yêu cầu:
 - Có nút Bắt đầu, Tạm dừng, Đặt lại; cho phép nhập số phút.
 - Khi hết giờ: hiển thị thông báo lớn "Hết thời gian" và đổi màu nền nhẹ.
 - Không cần đăng nhập, không lưu dữ liệu cá nhân.
+- Điều chỉnh theo cấp học: {{yeu_cau_cap_hoc}}
 Sau khi tạo xong, giải thích ngắn gọn ứng dụng gồm những tệp nào và mỗi tệp làm gì.`,
     followUps: [
       { label: 'Chỉnh sửa nhỏ', prompt: 'Đổi màu nút Bắt đầu sang xanh lá, tăng cỡ chữ đồng hồ lên gấp đôi. Giữ nguyên các phần khác.' },
       { label: 'Yêu cầu giải thích', prompt: 'Giải thích cho người không biết lập trình: khi tôi bấm nút Bắt đầu thì ứng dụng xử lý theo những bước nào?' },
     ],
     levelNotes: {
-      MN: 'Chuẩn bị nội dung mẫu: thực đơn tuần, hoạt động của bé, lịch đón trả trẻ, góc cha mẹ.',
-      TH: 'Chuẩn bị nội dung mẫu: thời khóa biểu, câu lạc bộ, hoạt động trải nghiệm, thông báo bán trú.',
-      THCS: 'Chuẩn bị nội dung mẫu: tuyển sinh lớp 6, lịch kiểm tra định kỳ, hoạt động Đội, câu lạc bộ.',
-      THPT: 'Chuẩn bị nội dung mẫu: tuyển sinh lớp 10, tư vấn hướng nghiệp, lịch thi, hoạt động Đoàn.',
+      MN: 'Chuẩn bị nội dung mẫu: thực đơn tuần, hoạt động của bé, lịch đón trả trẻ, góc cha mẹ. Giao diện đồng hồ dùng màu cam ấm, góc bo tròn lớn, biểu tượng mặt trời hoặc hoa lá đáng yêu.',
+      TH: 'Chuẩn bị nội dung mẫu: thời khóa biểu, câu lạc bộ 4C, hoạt động trải nghiệm, thông báo bán trú. Giao diện đồng hồ dùng màu xanh ngọc tươi sáng, huy hiệu sao cổ vũ.',
+      THCS: 'Chuẩn bị nội dung mẫu: tuyển sinh lớp 6, lịch kiểm tra định kỳ, hoạt động Đội, câu lạc bộ. Giao diện đồng hồ gọn, rõ, dễ đọc từ cuối lớp.',
+      THPT: 'Chuẩn bị nội dung mẫu: tuyển sinh lớp 10, tư vấn hướng nghiệp, lịch thi, hoạt động Đoàn. Giao diện đồng hồ hiện đại, có vòng tiến độ SVG chuyển động mượt.',
     },
     acceptance: ['Đăng nhập và mở được chế độ Build.', 'Tạo được ứng dụng thử nghiệm và bấm thử trong khung xem trước.', 'Đã thử khôi phục về một điểm khôi phục trước đó.', 'Có tệp hồ sơ nội dung mẫu ẩn danh.'],
     troubles: [
@@ -268,10 +269,10 @@ Trước khi viết mã, hãy hỏi tôi tối đa 3 câu để làm rõ yêu c�
       { label: 'Giải thích cảnh báo', prompt: 'Khi có cảnh báo trên một dòng RACI, hiển thị gợi ý cách sửa bằng một câu ngắn (ví dụ: "Chọn một người duy nhất chịu trách nhiệm cuối cùng").' },
     ],
     levelNotes: {
-      MN: 'Hoạt động gợi ý: đăng thực đơn và hoạt động của bé; vai trò có thêm Nhân viên cấp dưỡng, Nhân viên y tế.',
-      TH: 'Hoạt động gợi ý: thông báo bán trú, hoạt động trải nghiệm; vai trò có thêm Tổng phụ trách Đội.',
-      THCS: 'Hoạt động gợi ý: công khai kết quả tuyển sinh lớp 6; vai trò có thêm Tổng phụ trách Đội.',
-      THPT: 'Hoạt động gợi ý: thông tin tư vấn hướng nghiệp, lịch thi; vai trò có thêm Bí thư Đoàn trường.',
+      MN: 'Hoạt động gợi ý: quản lý khẩu phần ăn bán trú và thu học phí không tiền mặt; vai trò gồm BGH, Kế toán, Y tế, Nhân viên bếp, GVMN. Bộ quy tắc nhấn mạnh xin đồng ý của cha mẹ trước khi đăng ảnh trẻ (Luật 91/2025). Giao diện khu nội bộ thân thiện, thẻ bo tròn ấm áp.',
+      TH: 'Hoạt động gợi ý: triển khai Học bạ số theo TT 27/2020 & TT 70/2026; vai trò gồm BGH, Văn thư, Tổ trưởng, GVCN, GV bộ môn. Bộ quy tắc nhấn mạnh quy ước giờ nhắn tin với phụ huynh. Giao diện trực quan, nhãn màu rõ ràng.',
+      THCS: 'Hoạt động gợi ý: triển khai Sổ điểm điện tử, Học bạ số (TT 70/2026) và KHBD điện tử thay sổ giấy; vai trò có Tổng phụ trách Đội. Bộ quy tắc nhấn mạnh giao tiếp chuẩn mực trên nhóm công vụ và nhóm lớp.',
+      THPT: 'Hoạt động gợi ý: quản lý hồ sơ tuyển sinh lớp 10, học bạ số liên thông xét tốt nghiệp/ĐH; vai trò có Bí thư Đoàn và Tổ Công nghệ số nòng cốt. Giao diện hiện đại, có thanh tiến độ 30 ngày trực quan.',
     },
     acceptance: ['Phần công khai không thay đổi so với Chặng 1.', 'Ma trận mẫu hiển thị đủ bước và vai trò.', 'Cảnh báo xuất hiện đúng khi một dòng có 2 "A" hoặc không có "R".', 'Bộ quy tắc có ví dụ nên và không nên cho từng quy tắc.', 'Kế hoạch 30 ngày có người phụ trách và hạn cho mỗi việc.'],
     troubles: [
@@ -325,10 +326,10 @@ Trước khi viết mã, hãy hỏi tôi tối đa 3 câu để làm rõ yêu c�
       { label: 'Mẫu việc lặp lại', prompt: 'Thêm chức năng tạo việc từ mẫu lặp lại hằng tuần (ví dụ "Nộp báo cáo tuần"), tự sinh thẻ mới mỗi thứ Hai.' },
     ],
     levelNotes: {
-      MN: 'Quy trình gợi ý: báo cáo tuần của các nhóm lớp (sĩ số, suất ăn, sức khỏe trẻ, sự cố an toàn).',
-      TH: 'Quy trình gợi ý: báo cáo tuần của khối (chuyên cần, bán trú, hoạt động trải nghiệm).',
-      THCS: 'Quy trình gợi ý: báo cáo tuần của tổ chuyên môn (tiến độ chương trình, kế hoạch bài dạy, nề nếp).',
-      THPT: 'Quy trình gợi ý: báo cáo tuần của tổ chuyên môn (tiến độ ôn tập, kiểm tra, hướng nghiệp).',
+      MN: 'Quy trình gợi ý: báo cáo hằng ngày của các nhóm lớp (sĩ số ăn bán trú, sức khỏe, cân nặng/chiều cao định kỳ, kiểm thực VSATTP); Kanban quản lý ngày hội của trẻ. Biểu mẫu gọn nhẹ để GVMN thao tác nhanh trên điện thoại.',
+      TH: 'Quy trình gợi ý: báo cáo tuần 5 khối lớp (chuyên cần, bán trú, tiến độ nhập nhận xét Học bạ số TT 27/2020, hoạt động 4C). Bảng tổng hợp có nhãn màu phân biệt 5 khối.',
+      THCS: 'Quy trình gợi ý: báo cáo tuần các tổ chuyên môn (tiến độ chương trình, KHBD đã duyệt, kiểm tra giữa kỳ, ôn thi vào 10). SOP thể hiện rõ luồng từ GV → Tổ trưởng → PHT chuyên môn.',
+      THPT: 'Quy trình gợi ý: trình ký kế hoạch dạy học không giấy (eOffice + chữ ký số) và tổng hợp kết quả ôn thi Tốt nghiệp THPT, thi HSG. Biểu đồ trước – sau có chuyển động mượt và trực quan hóa hiệu quả giảm tải.',
     },
     acceptance: ['Kéo thả thẻ hoạt động; thẻ quá hạn đổi màu.', 'Tổng hợp báo cáo hiển thị đúng tổ đã nộp và chưa nộp từ 3 báo cáo mẫu.', 'Trang SOP có đủ: người làm, việc làm, thời điểm, sản phẩm.', 'Biểu đồ trước – sau ghi rõ nguồn số liệu và cách tính.'],
     troubles: [
@@ -382,10 +383,10 @@ Trước khi viết mã, hãy hỏi tôi tối đa 3 câu để làm rõ yêu c�
       { label: 'Bảo vệ khu nội bộ tốt hơn', prompt: 'Giải thích vì sao mật khẩu đặt trong mã nguồn không an toàn khi xuất bản thật, và đề xuất 2 phương án đăng nhập an toàn phù hợp trường học (không viết mã).' },
     ],
     levelNotes: {
-      MN: 'Chú ý dữ liệu sức khỏe, dị ứng của trẻ; hình ảnh trẻ; danh sách người được đón trẻ.',
-      TH: 'Chú ý ảnh học sinh trong tin tức, danh sách lớp trong nhóm nhắn tin, dữ liệu bán trú.',
-      THCS: 'Chú ý tài khoản học sinh trên các nền tảng học tập, dữ liệu nề nếp, kỷ luật.',
-      THPT: 'Chú ý dữ liệu tuyển sinh, kết quả thi, hồ sơ tư vấn hướng nghiệp.',
+      MN: 'Dữ liệu trọng tâm: mã trẻ, dị ứng thực phẩm, lịch tiêm chủng, người được đón trả, hình ảnh trẻ. Quy chế nêu rõ yêu cầu đồng ý của cha mẹ (Điều 24 Luật 91/2025/QH15); nhân viên bếp chỉ thấy cảnh báo dị ứng theo mã.',
+      TH: 'Dữ liệu trọng tâm: mã học sinh, hồ sơ điện tử theo TT 27/2020, danh sách SĐT phụ huynh. Quy chế nhấn mạnh bảo mật SĐT phụ huynh chống giả mạo lừa đảo cấp cứu/thu phí.',
+      THCS: 'Dữ liệu trọng tâm: mã học sinh (HS_DEMO), trạng thái chuyển đi/đến, chuyên cần, nề nếp. Danh sách sự cố có kịch bản phối hợp GVCN – Tư vấn tâm lý – Gia đình phòng chống bắt nạt trực tuyến.',
+      THPT: 'Dữ liệu trọng tâm: hồ sơ định danh học sinh lớp 12 (ẩn danh mẫu) phục vụ thi Tốt nghiệp & xét tuyển ĐH, dữ liệu khảo thí. Ma trận quyền bổ sung phương án sao lưu 3-2-1.',
     },
     acceptance: ['Tệp mẫu có lỗi được phát hiện đủ các loại lỗi; tệp sau làm sạch tải về được.', 'Giao diện ghi rõ dữ liệu không rời khỏi trình duyệt.', 'Ma trận phân quyền cảnh báo đúng các trường hợp rủi ro.', 'Quy chế có đủ các phần và ghi chú đối chiếu văn bản.', 'Đã nhận báo cáo rà soát dữ liệu cá nhân và sửa các điểm rủi ro cao.'],
     troubles: [
@@ -436,10 +437,10 @@ Trước khi viết mã, hãy hỏi tôi tối đa 3 câu để làm rõ yêu c�
       { label: 'Kết nối NotebookLM', prompt: 'Thêm hướng dẫn 5 bước dùng NotebookLM với bộ văn bản trong sổ tay: tạo sổ ghi chép, tải văn bản, đặt câu hỏi có trích dẫn, kiểm tra nguồn, lưu câu trả lời. Chỉ là trang hướng dẫn, không tích hợp.' },
     ],
     levelNotes: {
-      MN: 'Câu lệnh gợi ý thêm: soạn thực đơn cân đối theo độ tuổi, thông báo dặn dò cha mẹ, kế hoạch chăm sóc trẻ.',
-      TH: 'Câu lệnh gợi ý thêm: nhận xét định kỳ theo mẫu, kế hoạch hoạt động trải nghiệm.',
-      THCS: 'Câu lệnh gợi ý thêm: ma trận đề kiểm tra, kế hoạch sinh hoạt chuyên môn.',
-      THPT: 'Câu lệnh gợi ý thêm: tư vấn chọn tổ hợp môn, kế hoạch ôn thi tốt nghiệp.',
+      MN: 'Câu lệnh gợi ý: soạn thực đơn cân đối theo độ tuổi, kế hoạch ngày hội bé đến trường, bài đăng Zalo OA dặn dò cha mẹ. Sổ tay pháp lý nạp Điều lệ trường MN (TT 51/2020), QĐ 1904/QĐ-BGDĐT, quy định VSATTP, Luật 91/2025.',
+      TH: 'Câu lệnh gợi ý: viết nhận xét học bạ tích cực theo TT 27/2020, kế hoạch bồi dưỡng đồng đẳng, báo cáo sơ kết 5 tổ khối. Sổ tay pháp lý nạp Điều lệ trường TH, TT 27/2020, TT 70/2026, TT 18/2026, QĐ 4725.',
+      THCS: 'Câu lệnh gợi ý: biên bản họp Hội đồng sư phạm, thông báo tuyển sinh lớp 6, giải đáp tình huống xét lên lớp/thi lại khi nghỉ quá 45 buổi. Sổ tay pháp lý nạp TT 15/2026, TT 22/2021, TT 70/2026, TT 18/2026, TT 09/2024.',
+      THPT: 'Câu lệnh gợi ý: phân tích SWOT báo cáo năm học, kế hoạch ôn thi tốt nghiệp, tư vấn chọn tổ hợp môn. Sổ tay pháp lý nạp TT 15/2026, TT 22/2021, Quy chế thi Tốt nghiệp THPT, TT 18/2026, Luật 91/2025.',
     },
     acceptance: ['Đủ 10 câu lệnh, mỗi câu có bản tốt, bản chưa tốt và giải thích.', 'Ô tham số thay đổi được và nút sao chép lấy đúng nội dung đã thay.', 'Sổ tay có ghi chú "Cần kiểm tra lại" ở mục chưa chắc; không có số hiệu tự tạo.', 'Mọi câu lệnh có dòng nhắc không nhập dữ liệu cá nhân.'],
     troubles: [
@@ -487,10 +488,10 @@ Trước khi viết mã, hãy hỏi tôi tối đa 3 câu để làm rõ yêu c�
       { label: 'Bản in giao ban', prompt: 'Thêm nút "Bản in giao ban" xuất bảng điều khiển thành một trang A4 ngang gọn gàng.' },
     ],
     levelNotes: {
-      MN: 'Chỉ số gợi ý: tỷ lệ trẻ đi học chuyên cần, tỷ lệ trẻ được theo dõi tăng trưởng, số suất ăn, sự cố an toàn.',
-      TH: 'Chỉ số gợi ý: chuyên cần, mức hoàn thành theo môn (tổng hợp), số học sinh bán trú.',
-      THCS: 'Chỉ số gợi ý: chuyên cần, kết quả kiểm tra định kỳ (tổng hợp), nề nếp, kế hoạch bài dạy đã duyệt.',
-      THPT: 'Chỉ số gợi ý: chuyên cần, kết quả thi thử (tổng hợp), tiến độ ôn tập, tỷ lệ học sinh được tư vấn hướng nghiệp.',
+      MN: 'Chỉ số gợi ý: tỷ lệ trẻ đi học chuyên cần, theo dõi tăng trưởng (cân nặng/chiều cao), số suất ăn bán trú, sự cố an toàn. Kỹ năng AI gợi ý: “Tư vấn nhập học Mầm non & Gợi ý hoạt động Chơi mà học không màn hình”. Biểu đồ màu ấm, dễ đọc.',
+      TH: 'Chỉ số gợi ý: chuyên cần theo lớp, phổ điểm Toán – Tiếng Việt cuối kỳ (ẩn danh), tiến độ Học bạ số TT 27/2020. Kỹ năng AI gợi ý: “Hỗ trợ viết nhận xét học bạ tích cực & Gợi ý trò chơi củng cố bài học 4C”.',
+      THCS: 'Chỉ số gợi ý: chuyên cần theo lớp, so sánh chất lượng giữa các lớp/môn (cảnh báo học sinh dưới chuẩn từ 2 môn), tỷ lệ KHBD đã duyệt. Kỹ năng AI gợi ý: “Tạo ma trận đề kiểm tra 4 mức độ theo TT 22/2021”.',
+      THPT: 'Chỉ số gợi ý: phổ điểm thi thử Tốt nghiệp THPT theo tổ hợp môn, dự báo học sinh cần hỗ trợ ôn tập, tiến độ ký số eOffice. Kỹ năng AI gợi ý: “Tư vấn tuyển sinh lớp 10 & chọn tổ hợp môn”. Biểu đồ SVG có chuyển động mượt và trực quan hóa xu hướng.',
     },
     acceptance: ['Mỗi biểu đồ ghi đủ tử số, mẫu số, nguồn, thời điểm.', 'Bộ lọc thay đổi đúng số liệu.', 'Không có tên học sinh trên bảng điều khiển.', 'Thẻ kỹ năng AI đủ các mục; bảng kiểm thử có 5 tình huống và tỷ lệ đạt.'],
     troubles: [
@@ -537,10 +538,10 @@ Trước khi viết mã, hãy hỏi tôi tối đa 3 câu để làm rõ yêu c�
       { label: 'Gắn lộ trình với chỉ số', prompt: 'Liên kết mỗi chỉ số trong lộ trình với bảng điều khiển ở Chặng 6 (nếu chỉ số đã có), hiển thị giá trị hiện tại cạnh mục tiêu.' },
     ],
     levelNotes: {
-      MN: 'Tiêu chí quan sát hoạt động chơi, trải nghiệm của trẻ; thời lượng dùng thiết bị màn hình phù hợp lứa tuổi.',
-      TH: 'Tiêu chí quan sát mức độ tham gia, hợp tác của học sinh; học liệu số trực quan.',
-      THCS: 'Tiêu chí quan sát học tập theo nhóm, thí nghiệm ảo, bài tập tương tác.',
-      THPT: 'Tiêu chí quan sát năng lực tự học, dự án có dữ liệu, sử dụng AI có trách nhiệm.',
+      MN: 'Tiêu chí dự giờ quan sát hoạt động chơi, trải nghiệm với đồ dùng thật, ngôn ngữ và cảm xúc của trẻ; đảm bảo không lạm dụng màn hình. Lộ trình tập trung số hóa bán trú, y tế, kết nối cha mẹ và kho học liệu Chơi mà học.',
+      TH: 'Tiêu chí dự giờ quan sát mức độ tham gia, hợp tác 4C, cách giáo viên phản hồi phân hóa cho học sinh cần hỗ trợ. Lộ trình tập trung 100% Học bạ số TT 27/2020, bồi dưỡng đồng đẳng năng lực số.',
+      THCS: 'Tiêu chí dự giờ quan sát hoạt động nhóm, thí nghiệm ảo KHTN, bài tập tương tác và cách học sinh sử dụng AI có trách nhiệm. Lộ trình tập trung quản trị chuyên môn tinh gọn, phòng học STEM và công dân số (TT 02/2025).',
+      THPT: 'Tiêu chí dự giờ quan sát năng lực tự học, dự án nghiên cứu nhỏ có trực quan hóa dữ liệu, cách học sinh trích nguồn và kiểm chứng AI. Lộ trình tập trung Trường THPT thông minh Mức 3, trực quan hóa tri thức và an toàn dữ liệu khảo thí.',
     },
     acceptance: ['Điền được phiếu dự giờ trên điện thoại.', 'Tổng hợp đúng từ 3 phiếu mẫu.', 'Lộ trình có đủ 3 giai đoạn, mỗi giai đoạn có chỉ số đo được và người chịu trách nhiệm.'],
     troubles: [

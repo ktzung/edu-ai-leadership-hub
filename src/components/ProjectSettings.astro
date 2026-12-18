@@ -1,0 +1,27 @@
+---
+import { PROJECT_GLOBALS } from '../lib/agentProject';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<section class={`card proj-settings ${compact ? 'compact' : ''}`} aria-labelledby="ps-title">
+  <h2 id="ps-title">{compact ? 'Thông tin chung của trường' : 'Thông tin chung của trường (điền một lần)'}</h2>
+  {!compact && <p class="hint">Tự động điền vào câu lệnh của cả 9 chặng và lưu trên trình duyệt của bạn. Chỉ dùng tên trường giả lập hoặc thông tin công khai.</p>}
+  <div class="ps-grid">
+    <label><span>Cấp học</span>
+      <select data-proj-level>
+        <option value="MN">Mầm non</option><option value="TH">Tiểu học</option><option value="THCS" selected>THCS</option><option value="THPT">THPT</option>
+      </select>
+    </label>
+    {PROJECT_GLOBALS.map((p) => (
+      <label><span>{p.label}</span><input type="text" data-proj-global={p.key} value={p.defaultVal} /></label>
+    ))}
+  </div>
+</section>
+
+<style>
+  .proj-settings h2 { margin-top:0; font-size:1.1rem; }
+  .ps-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:.6rem 1rem; }
+  .compact .ps-grid { grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); }
+  .ps-grid label { display:flex; flex-direction:column; gap:.25rem; font-size:.85rem; font-weight:600; }
+  .ps-grid input, .ps-grid select { font:inherit; font-weight:400; padding:.42rem .55rem; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); min-width:0; }
+</style>

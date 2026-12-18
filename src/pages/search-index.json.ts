@@ -6,6 +6,7 @@ import { isLabReady } from '../lib/labsReady';
 import { RACI_MATRICES, ADKAR_CASES, KOTTER_PLANS } from '../lib/handbooksData';
 import catalog49 from '../../content/apps/catalog49.json';
 import { SYSTEMS, DOMAINS } from '../lib/schoolSystems';
+import { STAGES } from '../lib/agentProject';
 
 /** Chỉ mục tìm kiếm tĩnh, sinh khi build. Không chứa dữ liệu người dùng. */
 export const GET: APIRoute = async () => {
@@ -57,6 +58,9 @@ export const GET: APIRoute = async () => {
   }
   for (const m of RACI_MATRICES) {
     docs.push({ id: m.id.toUpperCase(), type: 'resource', title: `Ma trận RACI: ${m.title}`, url: u('/handbooks/raci'), summary: `${m.domain} · ${m.legalRef}`, tags: ['RACI', 'sổ tay', m.domain], levels: [m.level], text: m.rows.map((r) => r.step).join(' ') + ' ' + m.note });
+  }
+  for (const st of STAGES) {
+    docs.push({ id: `CHANG-${st.order}`, type: 'lab', title: `Dự án tác tử AI · Chặng ${st.order}: ${st.title}`, url: u(`/project/${st.id}`), summary: st.goal, tags: ['tác tử AI', 'AI Studio', ...(st.portfolio ? [st.portfolio] : [])], levels: [], text: st.modules.join(' ') + ' ' + st.steps.map((x) => x.title).join(' ') });
   }
   for (const s of SYSTEMS) {
     docs.push({ id: s.id, type: 'resource', title: `Hệ thống số: ${s.name}`, url: u(`/systems#${s.id}`), summary: `${s.purpose} (${DOMAINS[s.domain].label}, giai đoạn ${s.wave})`, tags: ['hệ thống số', 'câu lệnh tổng', DOMAINS[s.domain].label], levels: [...s.levels], text: s.mvp.join(' ') + ' ' + s.goals.join(' ') });

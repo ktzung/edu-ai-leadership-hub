@@ -86,6 +86,14 @@ const sessionSamples = plain
       </section>
     )}
 
+    <a class="card" href={u(`/project/c${d.order}`)} style="display:flex; flex-wrap:wrap; align-items:center; gap:.9rem; margin:1.1rem 0; border:1px dashed #2563eb; background:#f5f9ff; text-decoration:none">
+      <span style="flex:0 0 auto; width:46px; height:46px; border-radius:12px; background:linear-gradient(135deg,#1d4ed8,#0d9488); color:#fff; display:grid; place-items:center; font-weight:800">{d.order}</span>
+      <span style="flex:1 1 300px">
+        <strong style="display:block; color:var(--navy)">Dự án tác tử AI · Chặng {d.order} →</strong>
+        <span style="font-size:.9rem; color:var(--ink)">Bổ sung khu chức năng của buổi này vào cổng thông tin số của trường bằng Google AI Studio (chế độ Build): câu lệnh có tham số, các bước, danh sách nghiệm thu.</span>
+      </span>
+    </a>
+
     {/* 3. CÔNG CỤ CHẠY THỬ TRỰC TIẾP (LAB DEMO) */}
     {labs.length > 0 && (
       <section id="practice" style="margin:1.25rem 0">

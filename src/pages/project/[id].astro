@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectSettings from '../../components/ProjectSettings.astro';
+import { u } from '../../lib/url';
+import { STAGES, stagePrompt, type Stage } from '../../lib/agentProject';
+import { LEVEL_LABEL } from '../../lib/schoolSystems';
+
+export function getStaticPaths() {
+  return STAGES.map((s, i) => ({ params: { id: s.id }, props: { s, prev: STAGES[i - 1], next: STAGES[i + 1] } }));
+}
+interface Props { s: Stage; prev?: Stage; next?: Stage }
+const { s, prev, next } = Astro.props;
+const prompt = stagePrompt(s);
+const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
+---
+<BaseLayout
+  title={`Chặng ${s.order}: ${s.title}`}
+  section="lab"
+  description={s.goal}
+  breadcrumb={[{ label: 'Phòng thực hành', href: '/lab' }, { label: 'Dự án tác tử AI', href: '/project' }, { label: `Chặng ${s.order}` }]}
+>
+  <header class="st-head">
+    <div class="st-num">{s.order}</div>
+    <div>
+      <div class="st-tags">
+        <span class="tag">{s.session ? `Buổi ${s.order}` : 'Trước khóa học'}</span>
+        {s.portfolio && <span class="tag p">Sản phẩm {s.portfolio}</span>}
+        <span class="tag">≈ {s.minutes} phút</span>
+        <span class="tag">Google AI Studio · chế độ Build</span>
+      </div>
+      <h1>Chặng {s.order}: {s.title}</h1>
+      <p class="lead">{s.goal}</p>
+      {s.session && <p class="mini">Học lý thuyết tại <a href={u(`/academy/session/${s.session}`)}>Buổi {s.order}</a>{s.portfolio && <> · Nộp minh chứng tại <a href={u('/portfolio')}>Hồ sơ sản phẩm {s.portfolio}</a></>}.</p>}
+    </div>
+  </header>
+
+  <section class="modules" aria-label="Thành phần được bổ sung">
+    <strong>Sau chặng này, cổng có thêm:</strong>
+    <ul>{s.modules.map((m) => <li>{m}</li>)}</ul>
+  </section>
+
+  <div class="st-main">
+    <section class="steps" aria-labelledby="steps-h">
+      <h2 id="steps-h">Các bước thực hiện</h2>
+      <ol class="step-list">
+        {s.steps.map((st) => (
+          <li>
+            <h3>{st.title}</h3>
+            <ul>{st.detail.map((d) => <li>{d}</li>)}</ul>
+            {st.tip && <p class="tip"><strong>Lưu ý:</strong> {st.tip}</p>}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="prompt-panel" aria-labelledby="prompt-h">
+      <h2 id="prompt-h">Câu lệnh chính của chặng</h2>
+      <div class="pp-params">
+        <strong>Tham số của chặng</strong>
+        {s.params.map((p) => (
+          <label><span>{p.label}</span><input type="text" data-stage-param={p.key} value={p.defaultVal} /></label>
+        ))}
+        <p class="hint">Tên trường, cấp học, khẩu hiệu, màu chủ đạo: sửa ở khung “Thông tin chung” bên dưới.</p>
+      </div>
+      <div class="pp-bar">
+        <button type="button" class="btn" id="copy-main">Sao chép câu lệnh</button>
+        <span class="hint">Dán vào ô mô tả của chế độ Build rồi nhấn gửi.</span>
+      </div>
+      <pre class="pp-preview" id="pp-preview" data-raw={prompt} data-notes={JSON.stringify(s.levelNotes)}>{prompt}</pre>
+    </section>
+  </div>
+
+  <ProjectSettings compact />
+
+  {s.followUps.length > 0 && (
+    <section aria-labelledby="fu-h">
+      <h2 id="fu-h">Câu lệnh bổ sung (gửi sau khi câu lệnh chính chạy xong)</h2>
+      <div class="fu-grid">
+        {s.followUps.map((f) => (
+          <div class="fu">
+            <div class="fu-top"><strong>{f.label}</strong><button type="button" class="btn secondary small" data-copy={f.prompt}>Sao chép</button></div>
+            <p>{f.prompt}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <div class="st-two">
+    <section class="card" aria-labelledby="acc-h">
+      <h2 id="acc-h" style="margin-top:0">Danh sách nghiệm thu</h2>
+      <p class="hint" id="acc-count" aria-live="polite"></p>
+      <ul class="acc" data-stage={s.id}>
+        {s.acceptance.map((a, i) => (
+          <li><label><input type="checkbox" data-acc={String(i)} /> <span>{a}</span></label></li>
+        ))}
+      </ul>
+      <p class="mini"><strong>Minh chứng cần lưu:</strong></p>
+      <ul class="evi">{s.evidence.map((e) => <li>{e}</li>)}</ul>
+    </section>
+
+    <section class="card" aria-labelledby="lv-h">
+      <h2 id="lv-h" style="margin-top:0">Điều chỉnh theo cấp học</h2>
+      <p class="hint">Nội dung của cấp học đang chọn đã được đưa vào câu lệnh.</p>
+      <div class="lv-list">
+        {levels.map((l) => <div class="lv" data-lv={l}><strong>{LEVEL_LABEL[l]}</strong><span>{s.levelNotes[l]}</span></div>)}
+      </div>
+    </section>
+  </div>
+
+  <section aria-labelledby="tr-h">
+    <h2 id="tr-h">Lỗi thường gặp và cách xử lý</h2>
+    <div class="tr-grid">
+      {s.troubles.map((t) => (
+        <div class="tr"><p class="tr-q">{t.issue}</p><p class="tr-a">{t.fix}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <nav class="st-nav" aria-label="Chuyển chặng">
+    {prev ? <a class="btn secondary" href={u(`/project/${prev.id}`)}>← Chặng {prev.order}: {prev.title}</a> : <a class="btn secondary" href={u('/project')}>← Tổng quan dự án</a>}
+    {next ? <a class="btn" href={u(`/project/${next.id}`)}>Chặng {next.order}: {next.title} →</a> : <a class="btn" href={u('/portfolio')}>Nộp hồ sơ sản phẩm →</a>}
+  </nav>
+</BaseLayout>
+
+<style>
+  .st-head { display:flex; gap:1.1rem; align-items:flex-start; margin-bottom:1rem; }
+  .st-num { flex:0 0 auto; width:64px; height:64px; border-radius:16px; background:linear-gradient(135deg, #1d4ed8, #0d9488); color:#fff; display:grid; place-items:center; font-size:1.8rem; font-weight:800; }
+  .st-head h1 { margin:.35rem 0 .4rem; }
+  .st-tags { display:flex; flex-wrap:wrap; gap:.35rem; }
+  .tag { font-size:.76rem; padding:.15rem .55rem; border-radius:999px; border:1px dashed var(--line); background:var(--paper-soft, #f8fafc); }
+  .tag.p { background:#eff6ff; border-color:#93c5fd; color:#1d4ed8; font-weight:700; }
+  .mini { font-size:.9rem; margin:.2rem 0 0; }
+  .modules { border:1px dashed #93c5fd; background:#f5f9ff; border-radius:12px; padding:.7rem 1rem; margin-bottom:1.2rem; }
+  .modules ul { list-style:none; padding:0; margin:.4rem 0 0; display:flex; flex-wrap:wrap; gap:.4rem; }
+  .modules li { background:#fff; border:1px solid #bfdbfe; border-radius:8px; padding:.2rem .6rem; font-size:.86rem; }
+  .modules li::before { content:'＋ '; color:#1d4ed8; font-weight:700; }
+
+  .st-main { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:1.4rem; align-items:start; margin-bottom:1.2rem; }
+  .step-list { list-style:none; counter-reset:s; padding:0; margin:0; display:grid; gap:.7rem; }
+  .step-list > li { counter-increment:s; position:relative; padding:.8rem 1rem .8rem 3.3rem; border:1px solid var(--line); border-radius:12px; background:#fff; }
+  .step-list > li::before { content:counter(s); position:absolute; left:.9rem; top:.85rem; width:1.8rem; height:1.8rem; border-radius:50%; background:#0d9488; color:#fff; display:grid; place-items:center; font-weight:700; }
+  .step-list h3 { margin:0 0 .3rem; font-size:1rem; color:var(--navy); }
+  .step-list ul { margin:0; padding-left:1.1rem; font-size:.92rem; }
+  .step-list ul li { margin-bottom:.2rem; }
+  .tip { margin:.45rem 0 0; font-size:.85rem; border-left:3px solid #f59e0b; background:#fffbeb; padding:.35rem .6rem; border-radius:0 6px 6px 0; }
+
+  .prompt-panel { position:sticky; top:80px; border:1px solid var(--line); border-radius:12px; background:#fff; padding:1rem; }
+  .prompt-panel h2 { margin-top:0; font-size:1.1rem; }
+  .pp-params { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:.5rem .8rem; padding:.7rem; border:1px dashed var(--line); border-radius:10px; background:var(--paper-soft, #f8fafc); }
+  .pp-params > strong, .pp-params > .hint { grid-column:1 / -1; margin:0; font-size:.86rem; }
+  .pp-params label { display:flex; flex-direction:column; gap:.2rem; font-size:.84rem; font-weight:600; }
+  .pp-params input { font:inherit; font-weight:400; padding:.4rem .55rem; border:1px solid var(--line); border-radius:6px; background:#fff; min-width:0; }
+  .pp-bar { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin:.7rem 0; }
+  .pp-bar .hint { margin:0; font-size:.82rem; }
+  .pp-preview { margin:0; padding:.85rem 1rem; border:1px solid var(--line); border-radius:10px; background:#fbfdff; font-family:inherit; font-size:.85rem; line-height:1.6; white-space:pre-wrap; word-break:break-word; max-height:520px; overflow:auto; color:var(--ink); }
+
+  .fu-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:.7rem; margin-bottom:1.2rem; }
+  .fu { border:1px dashed var(--line); border-radius:10px; padding:.7rem .85rem; background:#fff; }
+  .fu-top { display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
+  .fu p { margin:.35rem 0 0; font-size:.88rem; }
+  .btn.small { padding:.28rem .65rem; font-size:.8rem; white-space:nowrap; flex:0 0 auto; }
+
+  .st-two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem; margin:1rem 0 1.2rem; }
+  .acc { list-style:none; padding:0; margin:0 0 .8rem; display:grid; gap:.35rem; }
+  .acc label { display:flex; gap:.55rem; align-items:flex-start; padding:.45rem .6rem; border:1px dashed var(--line); border-radius:8px; cursor:pointer; font-size:.92rem; }
+  .acc input { margin-top:.25rem; width:1.05rem; height:1.05rem; flex:0 0 auto; }
+  .acc label:has(input:checked) { background:#f0fdfa; border-color:#5eead4; }
+  .evi { margin:.2rem 0 0; padding-left:1.1rem; font-size:.9rem; }
+  .lv-list { display:grid; gap:.5rem; }
+  .lv { border:1px dashed var(--line); border-radius:8px; padding:.5rem .7rem; display:flex; flex-direction:column; gap:.15rem; font-size:.9rem; }
+  .lv.active { border:2px solid #0d9488; background:#f0fdfa; }
+  .tr-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:.7rem; margin-bottom:1.2rem; }
+  .tr { border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#fff; }
+  .tr p { margin:0; padding:.55rem .8rem; font-size:.9rem; }
+  .tr-q { background:#fef2f2; color:#991b1b; font-weight:600; }
+  .tr-q::before { content:'Sự cố: '; }
+  .tr-a::before { content:'Cách xử lý: '; font-weight:700; color:#0f766e; }
+  .st-nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem; margin-top:1.4rem; }
+  @media (max-width: 960px) { .st-main, .st-two { grid-template-columns:1fr; } .prompt-panel { position:static; } }
+  @media (max-width: 600px) { .st-head { flex-direction:column; } .st-num { width:48px; height:48px; font-size:1.4rem; } }
+</style>
+
+<script>
+  import { bindSettings, getChecks, setChecks, copyText } from '../../lib/projectClient';
+  const pre = document.getElementById('pp-preview') as HTMLElement;
+  const params = Array.from(document.querySelectorAll<HTMLInputElement>('[data-stage-param]'));
+  const notes = JSON.parse(pre.dataset.notes || '{}');
+  let settings: ReturnType<typeof bindSettings>;
+  const render = () => {
+    const extra = Object.fromEntries(params.map((p) => [p.dataset.stageParam || '', p.value.trim() || `[${p.dataset.stageParam}]`]));
+    pre.textContent = settings.fill(pre.dataset.raw || '', extra, notes);
+    const lv = settings.level();
+    document.querySelectorAll<HTMLElement>('.lv').forEach((el) => el.classList.toggle('active', el.dataset.lv === lv));
+  };
+  settings = bindSettings(render);
+  params.forEach((p) => p.addEventListener('input', render));
+  render();
+  const main = document.getElementById('copy-main') as HTMLButtonElement;
+  main.addEventListener('click', () => copyText(main, pre.textContent || ''));
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', () => copyText(b, b.dataset.copy || '')));
+
+  const list = document.querySelector<HTMLElement>('.acc');
+  const stage = list?.dataset.stage || '';
+  const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('[data-acc]'));
+  const count = document.getElementById('acc-count');
+  const saved = new Set(getChecks(stage));
+  const upd = () => { const n = boxes.filter((b) => b.checked).length; if (count) count.textContent = `Đã đạt ${n}/${boxes.length} mục${n === boxes.length ? ' · Hoàn thành chặng' : ''}.`; };
+  boxes.forEach((b) => {
+    b.checked = saved.has(Number(b.dataset.acc));
+    b.addEventListener('change', () => { setChecks(stage, boxes.filter((x) => x.checked).map((x) => Number(x.dataset.acc))); upd(); });
+  });
+  upd();
+</script>

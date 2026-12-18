@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StudioDiagram from '../../components/StudioDiagram.astro';
+import ProjectSettings from '../../components/ProjectSettings.astro';
+import { u } from '../../lib/url';
+import { STAGES } from '../../lib/agentProject';
+
+const totalMin = STAGES.reduce((a, s) => a + s.minutes, 0);
+const rules = [
+  { t: 'Mỗi lần một yêu cầu', d: 'Gửi một thay đổi, kiểm tra xong mới gửi thay đổi tiếp theo.' },
+  { t: 'Luôn có điểm khôi phục', d: 'Trước thay đổi lớn, ghi nhớ điểm khôi phục ổn định gần nhất.' },
+  { t: 'Mô tả kết quả, không mô tả mã', d: 'Nói rõ người dùng cần thấy gì, làm được gì; để tác tử chọn cách viết mã.' },
+  { t: 'Nghiệm thu bằng danh sách', d: 'Đối chiếu từng mục nghiệm thu, không chỉ nhìn giao diện đẹp.' },
+  { t: 'Chỉ dùng dữ liệu mẫu', d: 'Không đưa họ tên, ảnh, số điện thoại thật của học sinh, phụ huynh.' },
+  { t: 'Sao lưu cuối mỗi chặng', d: 'Tải mã nguồn (tệp nén) và xuất dữ liệu mẫu về máy.' },
+];
+const rescues = [
+  { label: 'Sửa lỗi', prompt: 'Ứng dụng đang báo lỗi sau: [dán nguyên văn lỗi]. Hãy tìm nguyên nhân, sửa lỗi và giữ nguyên các chức năng khác. Giải thích ngắn gọn nguyên nhân.' },
+  { label: 'Tóm tắt hiện trạng', prompt: 'Tóm tắt cấu trúc ứng dụng hiện tại trong tối đa 15 dòng: các trang, các khu chức năng, nơi lưu dữ liệu, các tệp chính. Không thay đổi mã.' },
+  { label: 'Chỉ báo cáo, chưa sửa', prompt: 'Kiểm tra lại toàn bộ yêu cầu tôi đã gửi trong chặng này; liệt kê yêu cầu nào đã làm, yêu cầu nào chưa làm hoặc làm chưa đúng. Chưa sửa mã.' },
+  { label: 'Giải thích dễ hiểu', prompt: 'Giải thích cho người không biết lập trình: chức năng [tên chức năng] hoạt động thế nào, dữ liệu được lưu ở đâu, ai có thể xem.' },
+];
+---
+<BaseLayout
+  title="Dự án tác tử AI: cổng thông tin số nhà trường"
+  section="lab"
+  description="Lộ trình 9 chặng hướng dẫn giáo viên dùng tác tử AI xây website tin tức của nhà trường rồi mở rộng thành các công cụ đầu ra P1–P7."
+  breadcrumb={[{ label: 'Phòng thực hành', href: '/lab' }, { label: 'Dự án tác tử AI' }]}
+>
+  <section class="pj-hero">
+    <div>
+      <span class="badge ok">DỰ ÁN XUYÊN SUỐT KHÓA HỌC</span>
+      <h1>Xây cổng thông tin số của nhà trường cùng tác tử AI</h1>
+      <p class="lead">Bắt đầu từ một <strong>website tin tức theo cấp học</strong>, mỗi buổi học bổ sung một khu chức năng. Kết thúc khóa học, mỗi học viên có một ứng dụng chứa đủ các sản phẩm đầu ra P1–P7, tự xây bằng câu lệnh tiếng Việt, không cần biết lập trình.</p>
+      <div class="pj-facts">
+        <div><strong>{STAGES.length}</strong><span>chặng (1 chặng chuẩn bị và 8 chặng theo 8 buổi)</span></div>
+        <div><strong>≈ {Math.round(totalMin / 60)} giờ</strong><span>thực hành có hướng dẫn</span></div>
+        <div><strong>Miễn phí</strong><span>Google AI Studio, chế độ Build, chạy trên trình duyệt</span></div>
+      </div>
+      <div class="pj-cta">
+        <a class="btn" href={u('/project/c0')}>Bắt đầu từ Chặng 0</a>
+        <a class="btn secondary" href={u('/project/c1')}>Đến Chặng 1: Website tin tức</a>
+      </div>
+    </div>
+    <div class="grow" aria-label="Sơ đồ phát triển cổng thông tin số">
+      <div class="grow-core">Website tin tức<small>Chặng 1 · P1</small></div>
+      <div class="grow-ring">
+        {STAGES.filter((s) => s.order >= 2).map((s) => (
+          <a href={u(`/project/${s.id}`)}><b>{s.portfolio}</b>{s.title.split(':')[0]}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ProjectSettings />
+
+  <section aria-labelledby="road-h">
+    <h2 id="road-h">Lộ trình 9 chặng</h2>
+    <ol class="stage-road">
+      {STAGES.map((s) => (
+        <li data-stage={s.id} data-total={String(s.acceptance.length)}>
+          <a href={u(`/project/${s.id}`)}>
+            <span class="num">{s.order}</span>
+            <span class="meta">{s.session ? `Buổi ${s.order}` : 'Trước khóa học'}{s.portfolio ? ` · ${s.portfolio}` : ''} · {s.minutes} phút</span>
+            <strong>{s.title}</strong>
+            <span class="short">{s.short}</span>
+            <span class="prog"><i style="width:0%"></i></span>
+            <span class="prog-text">Chưa bắt đầu</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="ui-h">
+    <h2 id="ui-h" style="margin-top:0">Làm quen với màn hình làm việc</h2>
+    <StudioDiagram />
+  </section>
+
+  <div class="pj-two">
+    <section class="card" aria-labelledby="rule-h">
+      <h2 id="rule-h" style="margin-top:0">6 nguyên tắc làm việc với tác tử AI</h2>
+      <ol class="rules">{rules.map((r) => <li><strong>{r.t}</strong><span>{r.d}</span></li>)}</ol>
+    </section>
+    <section class="card" aria-labelledby="rescue-h">
+      <h2 id="rescue-h" style="margin-top:0">Câu lệnh hỗ trợ khi gặp sự cố</h2>
+      <p class="hint">Dùng được ở mọi chặng. Thay phần trong ngoặc vuông trước khi gửi.</p>
+      <div class="rescues">
+        {rescues.map((r) => (
+          <div class="rescue">
+            <div class="rescue-top"><strong>{r.label}</strong><button type="button" class="btn secondary small" data-copy={r.prompt}>Sao chép</button></div>
+            <p>{r.prompt}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <section class="card note-trainer" aria-labelledby="org-h">
+    <h2 id="org-h" style="margin-top:0">Tổ chức thực hành trên lớp</h2>
+    <ul>
+      <li><strong>Trước buổi học:</strong> học viên hoàn thành Chặng 0 (30 phút) để buổi học không mất thời gian đăng nhập, làm quen.</li>
+      <li><strong>Trong buổi học:</strong> sau phần lý thuyết, dành thời lượng của chặng tương ứng để thực hành; làm theo cặp, một người thao tác, một người đối chiếu danh sách nghiệm thu.</li>
+      <li><strong>Cuối buổi học:</strong> mỗi học viên lưu ảnh chụp minh chứng vào Hồ sơ sản phẩm (<a href={u('/portfolio')}>P1–P7</a>) và tải mã nguồn sao lưu.</li>
+      <li><strong>Phân hóa:</strong> học viên làm nhanh dùng các câu lệnh mở rộng; học viên gặp khó dùng câu lệnh hỗ trợ khi gặp sự cố hoặc khôi phục về điểm ổn định.</li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .pj-hero { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:1.6rem; align-items:center; margin-bottom:1.2rem; }
+  .pj-hero h1 { margin:.4rem 0 .5rem; }
+  .pj-facts { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:.6rem; margin:1rem 0; }
+  .pj-facts div { border:1px dashed var(--line); border-radius:10px; padding:.6rem .75rem; background:var(--paper-soft, #f8fafc); display:flex; flex-direction:column; }
+  .pj-facts strong { font-size:1.35rem; color:var(--navy); }
+  .pj-facts span { font-size:.82rem; color:var(--muted, #475569); }
+  .pj-cta { display:flex; flex-wrap:wrap; gap:.6rem; }
+
+  .grow { position:relative; display:grid; place-items:center; padding:1rem; }
+  .grow-core { width:170px; height:170px; border-radius:50%; background:linear-gradient(135deg, #1d4ed8, #0d9488); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-weight:700; font-size:1.1rem; box-shadow:0 10px 30px rgba(29,78,216,.25); z-index:1; }
+  .grow-core small { font-weight:500; font-size:.8rem; opacity:.9; margin-top:.2rem; }
+  .grow-ring { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:.5rem; margin-top:1rem; width:100%; }
+  .grow-ring a { display:flex; align-items:center; gap:.5rem; padding:.45rem .6rem; border:1px dashed var(--line); border-radius:10px; background:#fff; font-size:.86rem; text-decoration:none; color:var(--ink); }
+  .grow-ring a:hover { border-color:#2563eb; }
+  .grow-ring b { flex:0 0 auto; font-size:.75rem; background:#eff6ff; color:#1d4ed8; border-radius:6px; padding:.1rem .4rem; }
+
+  .stage-road { list-style:none; padding:0; margin:.6rem 0 1.4rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap:.8rem; }
+  .stage-road a { position:relative; display:flex; flex-direction:column; gap:.25rem; height:100%; padding:1rem 1rem .9rem 1rem; border:1px solid var(--line); border-radius:12px; background:#fff; text-decoration:none; color:var(--ink); transition:border-color .15s, transform .15s; }
+  .stage-road a:hover { border-color:#2563eb; transform:translateY(-2px); }
+  .stage-road .num { position:absolute; top:.8rem; right:.9rem; width:2rem; height:2rem; border-radius:50%; background:#eff6ff; color:#1d4ed8; display:grid; place-items:center; font-weight:800; }
+  .stage-road .meta { font-size:.75rem; color:var(--muted, #475569); font-weight:600; padding-right:2.4rem; }
+  .stage-road strong { color:var(--navy); font-size:1rem; padding-right:2rem; }
+  .stage-road .short { font-size:.85rem; color:var(--muted, #475569); flex:1; }
+  .prog { height:6px; border-radius:3px; background:#e2e8f0; overflow:hidden; margin-top:.4rem; }
+  .prog i { display:block; height:100%; background:#0d9488; }
+  .prog-text { font-size:.75rem; color:var(--muted, #475569); }
+  li.done .num { background:#0d9488; color:#fff; }
+
+  .pj-two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem; margin:1rem 0; }
+  .rules { margin:0; padding-left:1.3rem; display:grid; gap:.45rem; }
+  .rules li span { display:block; font-size:.88rem; color:var(--muted, #475569); }
+  .rescues { display:grid; gap:.6rem; }
+  .rescue { border:1px dashed var(--line); border-radius:10px; padding:.6rem .75rem; }
+  .rescue-top { display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
+  .rescue p { margin:.3rem 0 0; font-size:.86rem; }
+  .btn.small { padding:.28rem .65rem; font-size:.8rem; }
+  .note-trainer ul { margin:0; padding-left:1.1rem; columns:2 340px; column-gap:2rem; }
+  .note-trainer li { margin-bottom:.45rem; break-inside:avoid; }
+  @media (max-width: 900px) { .pj-hero, .pj-two { grid-template-columns:1fr; } .pj-facts { grid-template-columns:1fr; } }
+</style>
+
+<script>
+  import { bindSettings, getChecks, copyText } from '../../lib/projectClient';
+  bindSettings(() => {});
+  document.querySelectorAll<HTMLLIElement>('.stage-road li').forEach((li) => {
+    const total = Number(li.dataset.total || 0);
+    const n = getChecks(li.dataset.stage || '').length;
+    const pct = total ? Math.round((n / total) * 100) : 0;
+    const bar = li.querySelector<HTMLElement>('.prog i');
+    const txt = li.querySelector<HTMLElement>('.prog-text');
+    if (bar) bar.style.width = `${pct}%`;
+    if (txt) txt.textContent = n === 0 ? 'Chưa bắt đầu' : n >= total ? 'Đã hoàn thành nghiệm thu' : `Nghiệm thu ${n}/${total} mục`;
+    if (total && n >= total) li.classList.add('done');
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', () => copyText(b, b.dataset.copy || '')));
+</script>

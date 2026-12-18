@@ -103,6 +103,26 @@ export const STAGE_BRIEF: Record<string, StageBrief> = {
     ],
     standaloneIntro: 'trang đề án ứng dụng chuyển đổi số và AI giai đoạn 2026–2030 của nhà trường kèm trang tổng hợp 7 sản phẩm P1–P7',
   },
+  c9: {
+    inputs: ['15–20 câu hỏi mẫu phân loại theo môn, khối và mức độ.', 'Thông số ma trận đề: số câu từng mức độ và số mã đề cần trộn.'],
+    objectives: ['Quản lý ngân hàng câu hỏi tập trung có phân quyền duyệt.', 'Tự động sinh nhiều mã đề trộn câu hỏi và phương án A/B/C/D theo ma trận.', 'Xuất và in được đề thi kèm bảng đáp án chuẩn khổ giấy A4.'],
+    outputs: [
+      { name: 'Ngân hàng câu hỏi (CRUD & duyệt)', desc: 'Bảng lọc theo môn, khối, mức độ, trạng thái; form thêm/sửa chi tiết, duyệt câu hỏi.' },
+      { name: 'Cấu hình ma trận & Sinh đề', desc: 'Chọn số câu theo từng mức độ, sinh {{so_ma_de}} mã đề trộn tự động kèm bảng đáp án.' },
+      { name: 'Bản in đề thi A4', desc: 'Xem trước khổ giấy A4, tiêu đề trường, mã đề, trang đáp án riêng; bấm In (PDF) gọn sạch.' },
+    ],
+    standaloneIntro: 'ứng dụng quản lý ngân hàng câu hỏi, cấu hình ma trận, sinh nhiều mã đề trộn tự động và in đề thi khổ A4',
+  },
+  c10: {
+    inputs: ['Bộ 10–15 câu hỏi trắc nghiệm và 3–5 ô chữ theo chủ đề bài học.', 'Tên các đội/nhóm chơi và thời gian mỗi câu.'],
+    objectives: ['Tổ chức hoạt động ôn tập, kiểm tra nhẹ nhàng bằng trò chơi tương tác trên lớp.', 'Tự biên soạn và dùng chung kho câu hỏi cho nhiều trò chơi khác nhau.', 'Điều khiển điểm số, thời gian và hiệu ứng trực tiếp trên máy chiếu.'],
+    outputs: [
+      { name: 'Ai là triệu phú', desc: 'Thang điểm, 4 phương án, đồng hồ đếm ngược và 4 quyền trợ giúp (50:50, Khán giả SVG, Người thân, Đổi câu).' },
+      { name: 'Đường lên đỉnh Olympia', desc: 'Bảng điểm 4 đội + 4 vòng thi (Khởi động, Vượt chướng ngại vật, Tăng tốc, Về đích).' },
+      { name: 'Chiếc nón kì diệu & Kho câu hỏi', desc: 'Vòng quay SVG mượt, bảng ô chữ tiếng Việt, bàn phím chữ cái và kho câu hỏi CRUD dùng chung.' },
+    ],
+    standaloneIntro: 'bộ 3 trò chơi giảng dạy tương tác (Ai là triệu phú, Đường lên đỉnh Olympia, Chiếc nón kì diệu) dùng chung kho câu hỏi',
+  },
 };
 
 export const STANDALONE_RULES = `YÊU CẦU KỸ THUẬT VÀ TRÌNH BÀY

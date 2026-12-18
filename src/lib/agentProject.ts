@@ -96,6 +96,16 @@ export const STAGE_LEVEL_PARAMS: Record<string, Partial<Record<LevelKey, Record<
     TH: { van_de_uu_tien: 'áp lực tin nhắn ngoài giờ cho GVCN; nhập nhận xét học bạ điện tử mất nhiều thời gian; thiếu học liệu trực quan 4C' },
     THPT: { van_de_uu_tien: 'phân tích phổ điểm thi thử còn thủ công; duyệt hồ sơ giấy tốn thời gian; cần thư viện Kỹ năng AI dùng chung và bảo mật dữ liệu lớp 12' },
   },
+  c9: {
+    MN: { mon_hoc: 'Khám phá & Nhận biết', dang_cau_hoi: 'chọn hình đúng, ghép cặp, câu hỏi gợi mở', so_ma_de: '2' },
+    TH: { mon_hoc: 'Toán & Tiếng Việt', dang_cau_hoi: 'nhiều lựa chọn, điền khuyết, tự luận ngắn', so_ma_de: '2' },
+    THPT: { mon_hoc: 'Toán / Ngữ văn / Tổ hợp', dang_cau_hoi: 'nhiều lựa chọn, đúng/sai, trả lời ngắn', so_ma_de: '4' },
+  },
+  c10: {
+    MN: { chu_de_tro_choi: 'Thế giới động vật, hoa quả và an toàn giao thông', so_doi_choi: '2', thoi_luong_cau: '30 giây' },
+    TH: { chu_de_tro_choi: 'Ôn tập Toán – Tiếng Việt – Khoa học vui 4C', so_doi_choi: '4', thoi_luong_cau: '20 giây' },
+    THPT: { chu_de_tro_choi: 'Chinh phục kiến thức ôn thi Tốt nghiệp & Hướng nghiệp', so_doi_choi: '4', thoi_luong_cau: '15 giây' },
+  },
 };
 
 /** Ràng buộc chung được nối vào cuối mọi câu lệnh chính. */
@@ -601,6 +611,126 @@ Trước khi viết mã, hãy hỏi tôi tối đa 3 câu để làm rõ yêu c�
       { issue: 'Liên kết giữa các khu bị hỏng.', fix: 'Gửi: "Liệt kê mọi liên kết nội bộ và kiểm tra từng liên kết; sửa liên kết hỏng."' },
     ],
     evidence: ['Bản in đề án.', 'Ảnh chụp trang tổng hợp P1–P7.', 'Tệp mã nguồn bản cuối.'],
+  },
+  {
+    id: 'c9', order: 9, session: null, portfolio: null, minutes: 90,
+    title: 'Ngân hàng câu hỏi và sinh đề, in đề thi',
+    short: 'Quản lý ngân hàng câu hỏi, cấu hình ma trận, trộn nhiều mã đề và in đề thi A4',
+    goal: 'Bổ sung ứng dụng quản lý ngân hàng câu hỏi theo yêu cầu cần đạt và mức độ; cho phép cấu hình ma trận đề, tự động trộn sinh nhiều mã đề kèm đáp án và in đề thi chuẩn A4.',
+    modules: ['Ngân hàng câu hỏi (CRUD & duyệt)', 'Cấu hình ma trận đề', 'Sinh nhiều mã đề trộn tự động', 'Bản in đề thi & đáp án A4'],
+    steps: [
+      { title: 'Chuẩn bị bộ câu hỏi mẫu', detail: ['Chọn 1 môn/lĩnh vực và soạn sẵn 15–20 câu hỏi mẫu (không chứa dữ liệu học sinh).', 'Phân loại theo chủ đề, mức độ (Biết – Hiểu – Vận dụng) và dạng câu hỏi.'] },
+      { title: 'Gửi câu lệnh chính', detail: ['Chọn cấp học ở Thông tin chung, sửa môn học và số mã đề trong Tham số của chặng.', 'Sao chép câu lệnh (tab Google AI Studio, Tác tử máy tính hoặc Bản độc lập) và gửi.'] },
+      { title: 'Thử cấu hình và sinh đề', detail: ['Thêm thử 2 câu hỏi mới, duyệt câu hỏi vào ngân hàng.', 'Cấu hình ma trận (chọn số câu theo từng mức độ), bấm Sinh đề thi để kiểm tra các mã đề trộn khác nhau.'] },
+      { title: 'Kiểm tra bản in A4', detail: ['Mở mục In đề thi, bấm In / Xuất PDF để kiểm tra đề thi và bảng đáp án tách trang rõ ràng, không dính nút bấm.'] },
+    ],
+    params: [
+      P('mon_hoc', 'Môn học / Lĩnh vực', 'Toán'),
+      P('dang_cau_hoi', 'Dạng câu hỏi', 'nhiều lựa chọn, đúng/sai, trả lời ngắn, tự luận'),
+      P('so_ma_de', 'Số mã đề trộn', '4'),
+    ],
+    prompt: `Tiếp tục phát triển khu nội bộ của website {{ten_truong}} ({{cap_hoc}}). Thêm nhóm "Ngân hàng đề thi" vào menu khu nội bộ.
+
+1. QUẢN LÝ NGÂN HÀNG CÂU HỎI (CRUD & PHÊ DUYỆT)
+- Môn học mặc định: {{mon_hoc}}; dạng câu hỏi: {{dang_cau_hoi}}.
+- Bảng câu hỏi có bộ lọc theo: môn/chủ đề, khối lớp, mức độ (Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao), dạng câu hỏi, trạng thái (Bản nháp, Chờ duyệt, Đã duyệt).
+- Biểu mẫu Thêm / Sửa câu hỏi chi tiết: nội dung câu hỏi, đáp án/phương án lựa chọn, đáp án đúng, giải thích ngắn, mức độ, yêu cầu cần đạt.
+- Phân quyền: Giáo viên soạn/sửa câu hỏi của mình; Tổ trưởng/PHT duyệt vào ngân hàng hoặc xóa.
+
+2. CẤU HÌNH MA TRẬN VÀ SINH ĐỀ THI
+- Cho phép nhập tên kỳ kiểm tra, thời gian làm bài, chọn khối/môn, số lượng câu cho từng mức độ và số mã đề cần sinh ({{so_ma_de}} mã đề, ví dụ 101, 102, 103, 104).
+- Kiểm tra đủ số câu trong ngân hàng trước khi sinh; tự động chọn câu ngẫu nhiên theo ma trận, trộn thứ tự câu hỏi và phương án A/B/C/D cho từng mã đề.
+- Tạo bảng đáp án tổng hợp cho tất cả mã đề vừa sinh.
+
+3. IN ĐỀ THI CHUẨN A4
+- Giao diện xem trước đề thi theo khổ giấy A4 (quốc hiệu/tiêu đề trường, tên kỳ kiểm tra, ô ghi mã đề, danh sách câu hỏi, trang đáp án riêng).
+- Nút "In đề thi (PDF)" dùng CSS in chuẩn (ẩn thanh điều hướng, nút bấm khi in).
+
+4. YÊU CẦU THEO CẤP HỌC
+{{yeu_cau_cap_hoc}}
+
+{{RANG_BUOC_CHUNG}}`,
+    followUps: [
+      { label: 'Nhập/xuất ngân hàng CSV', prompt: 'Thêm nút Nhập câu hỏi từ tệp CSV (có tệp CSV mẫu tải về) và Xuất ngân hàng câu hỏi ra CSV/JSON.' },
+      { label: 'Lưu lịch sử đề đã sinh', prompt: 'Lưu danh sách các đợt sinh đề (ngày sinh, người sinh, ma trận, các mã đề) để mở lại và in lại khi cần.' },
+    ],
+    levelNotes: {
+      MN: 'Chuyển thành “Kho câu hỏi đố vui nhận biết & câu hỏi bồi dưỡng GVMN”: ưu tiên câu hỏi kèm hình vẽ SVG trực quan, màu sắc ấm áp, bo tròn dễ thương; bản in thành phiếu hoạt động trải nghiệm cho bé.',
+      TH: 'Bám Thông tư 27/2020/TT-BGDĐT: câu hỏi ngắn gọn, ngôn ngữ đơn giản cho Toán – Tiếng Việt – TNXH; bản in dạng phiếu bài tập cuối tuần có hình minh họa trực quan.',
+      THCS: 'Bám Thông tư 22/2021/TT-BGDĐT: phân hóa 4 mức độ (Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao), hỗ trợ môn tích hợp (KHTN, Lịch sử & Địa lí) và trộn 4 mã đề.',
+      THPT: 'Bám cấu trúc đề thi Tốt nghiệp THPT hiện hành (nhiều lựa chọn, đúng/sai, trả lời ngắn); giao diện phân tích ma trận trực quan, có biểu đồ tỷ trọng mức độ SVG chuyển động mượt.',
+    },
+    acceptance: [
+      'Thêm, sửa, xóa và duyệt được câu hỏi trong ngân hàng; lọc đúng theo mức độ và môn.',
+      'Cấu hình ma trận sinh đủ số câu mỗi mức độ; sinh đúng số mã đề với thứ tự câu và đáp án được trộn khác nhau.',
+      'Trang in đề thi hiển thị đầy đủ đề + bảng đáp án tách trang, khi bấm In không dính thanh menu.',
+    ],
+    troubles: [
+      { issue: 'Sinh đề báo thiếu câu hỏi dù ngân hàng có nhiều câu.', fix: 'Kiểm tra trạng thái duyệt (chỉ câu “Đã duyệt” mới được chọn) hoặc giảm số câu yêu cầu ở mức độ đang thiếu.' },
+      { issue: 'Khi in bị dính thanh điều hướng hoặc mất lề.', fix: 'Gửi: “Bổ sung quy tắc @media print ẩn toàn bộ thanh đầu trang, menu, nút bấm và đặt khổ giấy A4 lề 15mm.”' },
+    ],
+    evidence: ['Ảnh chụp bảng cấu hình ma trận & mã đề đã sinh.', 'Bản in PDF đề thi mẫu kèm bảng đáp án.'],
+  },
+  {
+    id: 'c10', order: 10, session: null, portfolio: null, minutes: 90,
+    title: 'Trò chơi giảng dạy: Triệu phú, Olympia, Chiếc nón kì diệu',
+    short: 'Bộ 3 trò chơi tương tác trên lớp dùng chung kho câu hỏi, chia đội và tính điểm',
+    goal: 'Xây dựng bộ 3 trò chơi giảng dạy tương tác trên lớp (Ai là triệu phú, Đường lên đỉnh Olympia, Chiếc nón kì diệu) dùng chung kho câu hỏi có thể tự biên soạn, chia đội chơi và điều khiển trực tiếp trên máy chiếu.',
+    modules: ['Ai là triệu phú (4 quyền trợ giúp)', 'Đường lên đỉnh Olympia (4 vòng thi)', 'Chiếc nón kì diệu (Quay nón SVG – Lật ô chữ)', 'Kho câu hỏi & Ô chữ dùng chung (CRUD)'],
+    steps: [
+      { title: 'Chuẩn bị bộ câu hỏi và ô chữ', detail: ['Soạn 10–15 câu hỏi trắc nghiệm theo chủ đề bài học và 3–5 ô chữ (từ khóa không dấu/có dấu kèm gợi ý).'] },
+      { title: 'Gửi câu lệnh chính', detail: ['Nhập chủ đề bài học, số đội chơi và thời gian mỗi câu ở Tham số của chặng.', 'Sao chép câu lệnh và gửi cho tác tử AI.'] },
+      { title: 'Chơi thử cả 3 trò chơi', detail: ['Thử Ai là triệu phú: kiểm tra 4 quyền trợ giúp (50:50, Gọi điện, Khán giả, Đổi câu).', 'Thử Olympia: nhập tên đội, bấm qua 4 vòng và cộng/trừ điểm.', 'Thử Chiếc nón kì diệu: bấm Quay nón SVG, đoán chữ cái để mở ô chữ.'] },
+      { title: 'Kiểm tra trên máy chiếu và điện thoại', detail: ['Đảm bảo chữ to, rõ ở khoảng cách xa và không vỡ vòng quay trên màn hình nhỏ.'] },
+    ],
+    params: [
+      P('chu_de_tro_choi', 'Chủ đề bài học', 'Khoa học tự nhiên và Công dân số'),
+      P('so_doi_choi', 'Số đội / nhóm chơi', '4'),
+      P('thoi_luong_cau', 'Thời gian mỗi câu', '20 giây'),
+    ],
+    prompt: `Tiếp tục phát triển website {{ten_truong}} ({{cap_hoc}}). Thêm mục "Trò chơi giảng dạy" gồm 3 trò chơi tương tác dùng trên máy chiếu và điện thoại, dùng chung một kho câu hỏi.
+
+1. TRÒ CHƠI 1: AI LÀ TRIỆU PHÚ
+- Thang điểm 10–15 mốc rõ ràng; câu hỏi 4 phương án A, B, C, D; đồng hồ đếm ngược {{thoi_luong_cau}}/câu.
+- 4 quyền trợ giúp hoạt động thật: 50:50 (ẩn 2 đáp án sai), Hỏi ý kiến khán giả (hiển thị biểu đồ cột SVG tỷ lệ %), Gợi ý người thân (hiện lời khuyên theo gợi ý), Đổi câu hỏi.
+- Có nút Bật/Tắt âm thanh (dùng Web Audio API thuần, không tải tệp ngoài).
+
+2. TRÒ CHƠI 2: ĐƯỜNG LÊN ĐỈNH OLYMPIA
+- Bảng điểm {{so_doi_choi}} đội chơi (sửa được tên đội, nút +10/+20/+30/-10 điểm nhanh).
+- 4 vòng thi: Khởi động (đếm ngược 60 giây bấm Đúng/Sai liên hoàn), Vượt chướng ngại vật (4 hàng ngang gợi ý + nút bấm trả lời từ khóa trung tâm), Tăng tốc (câu hỏi có đồng hồ), Về đích (chọn gói câu hỏi 10/20/30 điểm và Ngôi sao hy vọng).
+
+3. TRÒ CHƠI 3: CHIẾC NÓN KÌ DIỆU
+- Vòng quay SVG nhiều múi màu (100, 200, 300, 500 điểm, Nhân đôi, Thêm lượt, Mất lượt) quay mượt khi bấm nút “Quay nón”.
+- Bảng ô chữ bí mật kèm câu gợi ý; bàn phím chữ cái tiếng Việt bấm để lật chữ và tự cộng điểm theo lượt đội chơi.
+
+4. KHO CÂU HỎI & Ô CHỮ DÙNG CHUNG (CRUD)
+- Quản lý bộ câu hỏi theo chủ đề "{{chu_de_tro_choi}}": Thêm, Sửa, Xóa câu hỏi trắc nghiệm và ô chữ; lọc theo trò chơi; Xuất/Nhập JSON để giáo viên chia sẻ bộ câu hỏi với đồng nghiệp.
+
+5. YÊU CẦU THEO CẤP HỌC
+{{yeu_cau_cap_hoc}}
+
+{{RANG_BUOC_CHUNG}}`,
+    followUps: [
+      { label: 'Chế độ toàn màn hình', prompt: 'Thêm nút “Trình chiếu toàn màn hình” để ẩn thanh đầu trang và phóng to khu vực trò chơi khi dạy trên lớp.' },
+      { label: 'Nhập câu hỏi từ Ngân hàng đề', prompt: 'Thêm nút nạp nhanh câu hỏi trắc nghiệm từ kho Ngân hàng câu hỏi (Chặng 9) vào danh sách câu hỏi của trò chơi.' },
+    ],
+    levelNotes: {
+      MN: 'Thiết kế tươi sáng, đáng yêu: nút bấm lớn, màu rực rỡ, hình vẽ minh họa hoa quả/con vật; Chiếc nón kì diệu dùng từ ngắn 3–5 chữ, không trừ điểm gây áp lực cho trẻ.',
+      TH: 'Nội dung gắn trò chơi củng cố 4C (Toán, Tiếng Việt, TNXH): thưởng huy hiệu sao cho các đội, ngôn ngữ gần gũi, dễ hiểu với học sinh Tiểu học.',
+      THCS: 'Đầy đủ 3 trò chơi với bộ câu hỏi theo chủ đề môn học và giáo dục công dân số; hỗ trợ chia 4 tổ thi đua trong tiết ôn tập hoặc sinh hoạt Đội.',
+      THPT: 'Tối ưu tốc độ phản xạ và trực quan hóa: đồng hồ SVG chuyển động mượt, bảng xếp hạng đội nhóm cập nhật trực tiếp, phù hợp ôn thi tốt nghiệp và ngoại khóa.',
+    },
+    acceptance: [
+      'Ai là triệu phú chạy đủ các mốc điểm và hoạt động đúng cả 4 quyền trợ giúp.',
+      'Đường lên đỉnh Olympia chuyển được 4 vòng thi và cập nhật đúng bảng điểm các đội.',
+      'Chiếc nón kì diệu quay mượt bằng SVG và lật đúng các chữ cái tiếng Việt trên bảng ô chữ.',
+      'Thêm, sửa, xóa được câu hỏi trong Kho dùng chung và dữ liệu áp dụng ngay vào trò chơi.',
+    ],
+    troubles: [
+      { issue: 'Ô chữ tiếng Việt có dấu bị lỗi khi so sánh chữ cái.', fix: 'Gửi: “Khi người chơi bấm chữ cái cơ bản (ví dụ A, E, O), tự động mở các chữ có dấu tương ứng hoặc hiển thị bàn phím đủ dấu.”' },
+      { issue: 'Vòng quay Chiếc nón dừng không khớp ô điểm đọc được.', fix: 'Gửi: “Tính góc dừng của vòng quay theo chính xác chỉ số múi đã chọn ngẫu nhiên trước khi quay.”' },
+    ],
+    evidence: ['Ảnh chụp màn hình 3 trò chơi khi đang chơi thử.', 'Tệp JSON bộ câu hỏi bài học đã xuất.'],
   },
 ];
 

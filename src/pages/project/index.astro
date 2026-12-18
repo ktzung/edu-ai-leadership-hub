@@ -34,7 +34,7 @@ const rescues = [
       <h1>Xây cổng thông tin số của nhà trường cùng tác tử AI</h1>
       <p class="lead">Bắt đầu từ một <strong>website tin tức theo cấp học</strong>, mỗi buổi học bổ sung một khu chức năng. Kết thúc khóa học, mỗi học viên có một ứng dụng chứa đủ các sản phẩm đầu ra P1–P7, tự xây bằng câu lệnh tiếng Việt, không cần biết lập trình.</p>
       <div class="pj-facts">
-        <div><strong>{STAGES.length}</strong><span>chặng (1 chặng chuẩn bị và 8 chặng theo 8 buổi)</span></div>
+        <div><strong>{STAGES.length}</strong><span>chặng (Chuẩn bị · 8 buổi P1–P7 · 2 chặng mở rộng)</span></div>
         <div><strong>≈ {Math.round(totalMin / 60)} giờ</strong><span>thực hành có hướng dẫn</span></div>
         <div><strong>Linh hoạt</strong><span>Google AI Studio (trên web) hoặc Antigravity, Claude, ChatGPT trên máy tính</span></div>
       </div>
@@ -47,7 +47,7 @@ const rescues = [
       <div class="grow-core">Website tin tức<small>Chặng 1 · P1</small></div>
       <div class="grow-ring">
         {STAGES.filter((s) => s.order >= 2).map((s) => (
-          <a href={u(`/project/${s.id}`)}><b>{s.portfolio}</b>{s.title.split(':')[0]}</a>
+          <a href={u(`/project/${s.id}`)}><b>{s.portfolio || `C${s.order}`}</b>{s.title.split(':')[0]}</a>
         ))}
       </div>
     </div>
@@ -80,14 +80,14 @@ const rescues = [
   <LevelVisual />
 
   <section aria-labelledby="road-h">
-    <h2 id="road-h">Lộ trình 9 chặng</h2>
+    <h2 id="road-h">Lộ trình {STAGES.length} chặng</h2>
     <ol class="stage-road">
       {STAGES.map((s) => (
         <li data-stage={s.id} data-total={String(s.acceptance.length)}>
           <a href={u(`/project/${s.id}`)}>
             <img class="thumb" data-stage-thumb={s.id} data-base={u(`/images/project/${s.id}-desk.jpg`).replace(/\.jpg$/, '')} src={u(`/images/project/${s.id}-desk.jpg`)} alt={`Kết quả mẫu Chặng ${s.order}`} loading="lazy" width="1280" height="800" />
             <span class="num">{s.order}</span>
-            <span class="meta">{s.session ? `Buổi ${s.order}` : 'Trước khóa học'}{s.portfolio ? ` · ${s.portfolio}` : ''} · {s.minutes} phút</span>
+            <span class="meta">{s.session ? `Buổi ${s.order}` : s.order === 0 ? 'Trước khóa học' : 'Mở rộng'}{s.portfolio ? ` · ${s.portfolio}` : ''} · {s.minutes} phút</span>
             <strong>{s.title}</strong>
             <span class="short">{s.short}</span>
             <span class="prog"><i style="width:0%"></i></span>

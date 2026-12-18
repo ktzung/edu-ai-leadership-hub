@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="vi" data-lv="THCS">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngân hàng câu hỏi & Sinh đề thi nhiều mã – Trường THCS Minh Họa</title>
+<script>
+(function(){
+  var r = (new URLSearchParams(location.search).get('lv') || 'THCS').toUpperCase();
+  window.__LV = ['MN','TH','THCS','THPT'].indexOf(r) >= 0 ? r : 'THCS';
+  document.documentElement.setAttribute('data-lv', window.__LV);
+})();
+</script>
+<style>
+  :root{
+    --primary:#1d4ed8; --primary-dark:#1e3a8a; --primary-soft:#e8efff; --accent:#2563eb; --bg:#f4f7fd;
+    --card:#ffffff; --text:#1f2937; --muted:#5b6474; --line:#dbe3f0; --logo-ring:#bfd3ff; --footer-bg:#0f2a6b;
+    --green:#15803d; --green-soft:#e3f6e8; --amber:#b45309; --amber-soft:#fff3dc; --red:#dc2626; --red-soft:#fde8e8;
+    --purple:#6d28d9; --purple-soft:#ede9fe;
+    --radius:14px; --shadow:0 4px 18px rgba(29,78,216,.08);
+  }
+  html[data-lv="MN"]{
+    --primary:#ea580c; --primary-dark:#c2410c; --primary-soft:#ffedd5; --accent:#16a34a; --bg:#fffbeb;
+    --line:#fed7aa; --logo-ring:#fed7aa; --footer-bg:#9a3412;
+    --radius:18px; --shadow:0 6px 20px rgba(234,88,12,.10);
+  }
+  html[data-lv="TH"]{
+    --primary:#0d9488; --primary-dark:#0f766e; --primary-soft:#ccfbf1; --accent:#d97706; --bg:#f0fdfa;
+    --line:#bce8e1; --logo-ring:#99f6e4; --footer-bg:#115e59;
+    --radius:16px; --shadow:0 4px 18px rgba(13,148,136,.09);
+  }
+  html[data-lv="THPT"]{
+    --primary:#312e81; --primary-dark:#1e1b4b; --primary-soft:#e0e7ff; --accent:#0284c7; --bg:#f8fafc;
+    --line:#cbd5e1; --logo-ring:#a5b4fc; --footer-bg:#1e1b4b;
+    --radius:14px; --shadow:0 4px 20px rgba(49,46,129,.09);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{font-size:16px; scroll-behavior:smooth; overflow-x:hidden}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    font-size:15px; line-height:1.55; color:var(--text); background:var(--bg); overflow-x:hidden;
+    transition:background-color .28s ease, color .2s ease;
+  }
+  button,input,select,textarea{font:inherit; color:inherit}
+  h1,h2,h3,h4{line-height:1.3; margin:0}
+
+  /* Subtle level switch animation */
+  .lv-switching .site-header,
+  .lv-switching main{animation:lvPulse .35s ease}
+  @keyframes lvPulse{
+    0%{opacity:.78; transform:translateY(3px)}
+    100%{opacity:1; transform:none}
+  }
+
+  /* Demo Bar */
+  .demo-bar{background:#0f172a; color:#e2e8f0; border-bottom:1px solid rgba(255,255,255,.12); font-size:13.5px}
+  .demo-bar-inner{max-width:1240px; margin:0 auto; padding:7px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px 16px; flex-wrap:wrap}
+  .demo-group{display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0}
+  .demo-lbl{font-weight:700; color:#94a3b8; white-space:nowrap}
+  .lv-switch{display:inline-flex; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:9px; padding:2px; gap:2px; flex-wrap:wrap}
+  .lv-btn{background:transparent; border:0; color:#cbd5e1; padding:4px 10px; border-radius:7px; cursor:pointer; font-size:13.5px; font-weight:600; white-space:nowrap; transition:.18s}
+  .lv-btn:hover{color:#fff; background:rgba(255,255,255,.1)}
+  .lv-btn.active{background:var(--primary); color:#fff}
+  .role-badge{display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.12); color:#fde68a; border:1px solid rgba(253,230,138,.3); border-radius:99px; padding:3px 10px; font-size:13px; font-weight:600; max-width:100%}
+  .demo-btn{background:rgba(255,255,255,.1); color:#f8fafc; border:1px solid rgba(255,255,255,.25); border-radius:8px; padding:4px 10px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; transition:.15s}
+  .demo-btn:hover{background:rgba(255,255,255,.2)}
+  .demo-btn-primary{background:var(--primary); border-color:var(--primary); color:#fff}
+  .demo-btn-primary:hover{background:var(--primary-dark)}
+
+  /* Header & Nav */
+  .site-header{
+    background:linear-gradient(120deg,var(--primary-dark),var(--primary) 60%,var(--accent));
+    color:#fff; position:sticky; top:0; z-index:50; box-shadow:0 2px 12px rgba(0,0,0,.15);
+    transition:background .3s ease;
+  }
+  .header-inner{max-width:1240px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff; min-width:0; flex:1 1 auto}
+  .logo{
+    flex:0 0 auto; width:46px; height:46px; border-radius:50%; background:#fff; color:var(--primary);
+    display:grid; place-items:center; font-weight:800; font-size:15px; border:3px solid var(--logo-ring);
+    transition:color .25s, border-color .25s;
+  }
+  .brand-text{min-width:0}
+  .brand-name{font-weight:800; font-size:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .brand-sub{font-size:13.5px; opacity:.92; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .main-nav{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  .nav-link{
+    color:#fff; text-decoration:none; padding:8px 13px; border-radius:10px; font-weight:600; font-size:14.5px;
+    white-space:nowrap; display:inline-flex; align-items:center; gap:6px; transition:.15s;
+  }
+  .nav-link:hover{background:rgba(255,255,255,.16)}
+  .nav-link.active{background:#fff; color:var(--primary)}
+  .nav-link svg{width:17px; height:17px; flex:0 0 auto}
+
+  /* Main Layout */
+  main{max-width:1240px; margin:0 auto; padding:20px 16px 48px}
+  .view{display:none; animation:fadeIn .22s ease}
+  .view.active{display:block}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+
+  .guest-banner{
+    background:#fff7ed; border:1px solid #fdba74; color:#9a3412; border-radius:12px;
+    padding:10px 14px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:14px;
+  }
+  .guest-banner[hidden]{display:none}
+
+  .page-head{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:16px}
+  .page-head h1{font-size:23px; color:var(--primary-dark)}
+  .page-head p{margin:4px 0 0; color:var(--muted); font-size:14.5px}
+  .actions{display:flex; gap:8px; flex-wrap:wrap}
+
+  /* Buttons */
+  .btn{
+    border:1px solid var(--line); background:#fff; color:var(--text); border-radius:10px;
+    padding:8px 14px; cursor:pointer; font-weight:600; font-size:14px;
+    display:inline-flex; align-items:center; justify-content:center; gap:7px; text-decoration:none; white-space:nowrap; transition:.15s;
+  }
+  .btn:hover:not(:disabled){border-color:var(--primary); color:var(--primary)}
+  .btn-primary{background:var(--primary); border-color:var(--primary); color:#fff}
+  .btn-primary:hover:not(:disabled){background:var(--primary-dark); border-color:var(--primary-dark); color:#fff}
+  .btn-success{background:var(--green); border-color:var(--green); color:#fff}
+  .btn-success:hover:not(:disabled){filter:brightness(.92)}
+  .btn-danger{background:var(--red-soft); border-color:#fca5a5; color:var(--red)}
+  .btn-danger:hover:not(:disabled){background:var(--red); color:#fff; border-color:var(--red)}
+  .btn-sm{padding:5px 10px; font-size:13px; border-radius:8px}
+  .btn:disabled{opacity:.45; cursor:not-allowed}
+  .btn svg{width:16px; height:16px; flex:0 0 auto}
+
+  /* Cards & KPIs */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-bottom:16px}
+  .card-title{font-size:17px; color:var(--primary-dark); margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .kpi-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:16px}
+  .kpi-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:14px 16px; display:flex; flex-direction:column; gap:4px}
+  .kpi-label{font-size:13px; color:var(--muted); font-weight:600}
+  .kpi-val{font-size:26px; font-weight:800; color:var(--primary-dark); line-height:1.15}
+  .kpi-sub{font-size:12.5px; color:var(--muted)}
+
+  /* Forms & Filters */
+  .filter-bar{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; align-items:end}
+  .field{display:flex; flex-direction:column; gap:4px; min-width:0}
+  .field label{font-size:13px; font-weight:600; color:var(--muted)}
+  .field input,.field select,.field textarea{
+    width:100%; border:1px solid var(--line); border-radius:9px; padding:7px 10px; background:#fff; font-size:14px; outline:none; transition:.15s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-soft)}
+  .req{color:var(--red); font-weight:700; margin-left:2px}
+
+  /* Badges */
+  .badge{display:inline-flex; align-items:center; gap:4px; padding:2px 9px; border-radius:99px; font-size:12.5px; font-weight:700; white-space:nowrap}
+  .badge-nb{background:#e0f2fe; color:#0369a1}
+  .badge-th{background:#fef3c7; color:#b45309}
+  .badge-vd{background:#ede9fe; color:#6d28d9}
+  .badge-vdc{background:#fee2e2; color:#b91c1c}
+  .badge-approved{background:var(--green-soft); color:var(--green)}
+  .badge-draft{background:#f1f5f9; color:#475569; border:1px solid #cbd5e1}
+  .badge-code{background:var(--primary-soft); color:var(--primary-dark); font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+  /* Tables */
+  .table-wrap{width:100%; max-width:100%; overflow-x:auto; border:1px solid var(--line); border-radius:11px; background:#fff}
+  table{width:100%; border-collapse:collapse; font-size:14px; min-width:720px}
+  th,td{padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+  th{background:#f8fafc; color:var(--muted); font-weight:700; font-size:13px; white-space:nowrap}
+  tbody tr:hover{background:#f8fafc}
+  tbody tr:last-child td{border-bottom:0}
+  .q-stem{font-weight:600; color:var(--text); margin-bottom:4px}
+  .q-opts{font-size:13px; color:var(--muted); display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 12px}
+  .q-opt-ok{color:var(--green); font-weight:700}
+  .row-actions{display:flex; gap:6px; flex-wrap:wrap}
+
+  /* Exam Matrix & Generated Codes */
+  .grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+  .matrix-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:12px 0}
+  .matrix-box{background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:10px}
+  .matrix-box label{display:block; font-size:13px; font-weight:700; margin-bottom:4px}
+  .matrix-avail{font-size:12px; color:var(--muted); margin-top:4px}
+  .matrix-avail.low{color:var(--red); font-weight:600}
+  .code-tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+  .code-tab{
+    padding:7px 14px; border-radius:9px; border:1px solid var(--line); background:#fff; cursor:pointer; font-weight:700; font-size:14px;
+  }
+  .code-tab.active{background:var(--primary); color:#fff; border-color:var(--primary)}
+  .exam-q-item{border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px; background:#fff}
+  .exam-q-head{display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px; font-size:13px; color:var(--muted)}
+
+  /* A4 Print Preview */
+  .print-controls{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .a4-sheet{
+    background:#fff; width:100%; max-width:210mm; min-height:297mm; margin:0 auto 24px;
+    padding:16mm 18mm; border:1px solid #cbd5e1; box-shadow:0 10px 30px rgba(15,23,42,.12);
+    color:#111827; font-family:"Times New Roman",Times,serif; font-size:13.5pt; line-height:1.45;
+  }
+  .a4-header{display:grid; grid-template-columns:1fr 1.15fr; gap:14px; border-bottom:2px solid #111827; padding-bottom:10px; margin-bottom:14px}
+  .a4-org{text-align:center; font-size:11.5pt}
+  .a4-org .bold{font-weight:700; text-transform:uppercase}
+  .a4-exam-meta{text-align:center; font-size:11.5pt}
+  .a4-exam-meta .bold{font-weight:700; text-transform:uppercase}
+  .a4-code-box{
+    display:inline-block; border:2px solid #111827; padding:3px 12px; font-weight:700; font-size:12pt; margin-top:6px;
+  }
+  .a4-student-info{
+    display:grid; grid-template-columns:1.4fr 0.8fr 0.8fr; gap:10px; border:1px solid #4b5563; padding:8px 12px; margin-bottom:14px; font-size:11.5pt;
+  }
+  .a4-q{margin-bottom:12px; break-inside:avoid}
+  .a4-q-stem{margin-bottom:4px}
+  .a4-q-opts{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px 16px; padding-left:14px; font-size:12pt}
+  .a4-ans-badge{display:inline-block; font-family:sans-serif; font-size:10pt; background:#dcfce7; color:#166534; padding:1px 6px; border-radius:4px; margin-left:6px}
+  .a4-key-table{width:100%; border-collapse:collapse; font-size:11.5pt; min-width:0; margin-top:10px}
+  .a4-key-table th,.a4-key-table td{border:1px solid #374151; padding:6px 8px; text-align:center}
+  .a4-key-table th{background:#f3f4f6; color:#111827}
+
+  /* Modals & Toasts */
+  .modal-backdrop{position:fixed; inset:0; background:rgba(15,23,42,.55); display:grid; place-items:center; padding:14px; z-index:120}
+  .modal-backdrop[hidden]{display:none}
+  .modal{background:#fff; border-radius:var(--radius); border:1px solid var(--line); box-shadow:0 20px 45px rgba(15,23,42,.28); width:min(620px,100%); max-height:92vh; overflow-y:auto; padding:20px}
+  .modal-sm{width:min(440px,100%)}
+  .modal-head{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--line)}
+  .modal-head h2{font-size:18px; color:var(--primary-dark)}
+  .modal-close{background:transparent; border:0; font-size:22px; line-height:1; cursor:pointer; color:var(--muted); padding:2px 6px; border-radius:6px}
+  .modal-close:hover{background:#f1f5f9; color:var(--text)}
+  .modal-foot{display:flex; justify-content:flex-end; gap:8px; margin-top:16px; flex-wrap:wrap}
+  .modal-2col{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .form-error{background:var(--red-soft); border:1px solid #fca5a5; color:var(--red); padding:9px 12px; border-radius:9px; font-size:13.5px; font-weight:600; margin-bottom:12px}
+  .form-error[hidden]{display:none}
+  .demo-pills{display:flex; flex-wrap:wrap; gap:7px; margin:8px 0 14px}
+  .demo-user-pill{
+    display:inline-flex; align-items:center; gap:5px; padding:6px 11px; border-radius:99px;
+    border:1.5px solid var(--line); background:#f8fafc; color:var(--text); font-size:13px; font-weight:600; cursor:pointer; transition:.15s;
+  }
+  .demo-user-pill:hover{border-color:var(--primary); background:var(--primary-soft); color:var(--primary-dark)}
+
+  .toast-container{position:fixed; right:16px; bottom:16px; z-index:200; display:flex; flex-direction:column; gap:8px; max-width:min(360px,calc(100vw - 32px))}
+  .toast{
+    background:#0f172a; color:#fff; padding:10px 14px; border-radius:10px; box-shadow:0 8px 24px rgba(15,23,42,.25);
+    font-size:13.5px; font-weight:600; display:flex; align-items:center; gap:8px; animation:fadeIn .2s ease;
+  }
+  .toast.success{background:#14532d; border-left:4px solid #4ade80}
+  .toast.error{background:#7f1d1d; border-left:4px solid #f87171}
+  .toast.info{background:#1e3a8a; border-left:4px solid #60a5fa}
+
+  .site-footer{background:var(--footer-bg); color:rgba(255,255,255,.88); text-align:center; padding:16px; font-size:13.5px}
+
+  /* Responsive 390px+ */
+  @media (max-width:980px){
+    .filter-bar{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .matrix-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-2{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .filter-bar{grid-template-columns:1fr}
+    .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .modal-2col,.q-opts,.a4-q-opts,.a4-header,.a4-student-info{grid-template-columns:1fr}
+    .a4-sheet{padding:16px; min-height:auto; font-size:14px}
+    .demo-bar-inner{padding:8px 12px}
+    .header-inner{padding:10px 12px}
+    main{padding:14px 12px 36px}
+  }
+
+  /* Print CSS */
+  @media print{
+    body{background:#fff !important; color:#000 !important}
+    .demo-bar,.site-header,.site-footer,.print-controls,.guest-banner,.page-head,.toast-container,.modal-backdrop{display:none !important}
+    main{max-width:none; padding:0; margin:0}
+    .view{display:none !important}
+    #view-in-de{display:block !important}
+    .a4-sheet{border:0 !important; box-shadow:none !important; margin:0 !important; padding:0 !important; width:100% !important; max-width:none !important; min-height:auto !important}
+    .page-break{page-break-before:always}
+  }
+</style>
+</head>
+<body>
+
+<!-- Thanh điều khiển Demo -->
+<div class="demo-bar" role="region" aria-label="Thanh điều khiển Demo">
+  <div class="demo-bar-inner">
+    <div class="demo-group">
+      <span class="demo-lbl">Cấp học:</span>
+      <div class="lv-switch" role="group" aria-label="Chuyển cấp học">
+        <button type="button" class="lv-btn" data-lv-btn="MN">Mầm non</button>
+        <button type="button" class="lv-btn" data-lv-btn="TH">Tiểu học</button>
+        <button type="button" class="lv-btn active" data-lv-btn="THCS">THCS</button>
+        <button type="button" class="lv-btn" data-lv-btn="THPT">THPT</button>
+      </div>
+    </div>
+    <div class="demo-group">
+      <span class="role-badge" id="roleBadge">Đang đăng nhập: Hiệu trưởng (ht_demo)</span>
+      <button type="button" class="demo-btn demo-btn-primary" id="btnOpenLogin">Đổi tài khoản</button>
+      <button type="button" class="demo-btn" id="btnLogout">Đăng xuất</button>
+    </div>
+  </div>
+</div>
+
+<!-- Đầu trang -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#ngan-hang">
+      <div class="logo" id="schoolLogo">THCS</div>
+      <div class="brand-text">
+        <div class="brand-name" id="schoolName">Trường THCS Minh Họa</div>
+        <div class="brand-sub" id="schoolSub">Hệ thống Ngân hàng câu hỏi &amp; Sinh đề thi nhiều mã</div>
+      </div>
+    </a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a href="#ngan-hang" class="nav-link active" data-route="ngan-hang">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Ngân hàng câu hỏi
+      </a>
+      <a href="#sinh-de" class="nav-link" data-route="sinh-de">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17h7M17.5 14v7"/></svg>
+        Ma trận &amp; Sinh đề
+      </a>
+      <a href="#in-de" class="nav-link" data-route="in-de">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        In đề A4
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Banner chế độ chỉ đọc -->
+  <div class="guest-banner" id="guestBanner" hidden>
+    <span id="guestBannerText">Bạn đang ở chế độ chỉ đọc. Đăng nhập tài khoản Giáo viên, Tổ trưởng hoặc Hiệu trưởng để thao tác dữ liệu.</span>
+    <button type="button" class="btn btn-primary btn-sm" id="btnBannerLogin">Đăng nhập ngay</button>
+  </div>
+
+  <!-- VIEW 1: NGÂN HÀNG CÂU HỎI -->
+  <section class="view active" id="view-ngan-hang">
+    <div class="page-head">
+      <div>
+        <h1>Ngân hàng câu hỏi theo cấp học</h1>
+        <p id="bankSubtitle">Quản lý câu hỏi theo môn/lĩnh vực, khối lớp, mức độ nhận thức và quy trình phê duyệt.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btnAddQuestion">+ Thêm câu hỏi</button>
+        <button type="button" class="btn" id="btnExportJson">Xuất JSON</button>
+        <label class="btn" id="lblImportJson" style="cursor:pointer">
+          Nhập JSON
+          <input type="file" id="inputImportJson" accept=".json,application/json" hidden>
+        </label>
+        <button type="button" class="btn" id="btnRestoreSample">Khôi phục mẫu</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Tổng số câu hỏi</span>
+        <span class="kpi-val" id="kpiTotal">0</span>
+        <span class="kpi-sub" id="kpiLevelTag">Cấp THCS</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Đã duyệt (sẵn sàng ra đề)</span>
+        <span class="kpi-val" id="kpiApproved" style="color:var(--green)">0</span>
+        <span class="kpi-sub">Đạt chuẩn ma trận</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Nháp / Chờ duyệt</span>
+        <span class="kpi-val" id="kpiDraft" style="color:var(--amber)">0</span>
+        <span class="kpi-sub">Cần Tổ trưởng / HT duyệt</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Bộ đề đã sinh</span>
+        <span class="kpi-val" id="kpiExams">0</span>
+        <span class="kpi-sub">Có sẵn mã đề &amp; đáp án</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="filter-bar">
+        <div class="field">
+          <label for="fSubject">Môn / Lĩnh vực</label>
+          <select id="fSubject"></select>
+        </div>
+        <div class="field">
+          <label for="fGrade">Khối / Độ tuổi</label>
+          <select id="fGrade"></select>
+        </div>
+        <div class="field">
+          <label for="fDiff">Mức độ</label>
+          <select id="fDiff">
+            <option value="">Tất cả mức độ</option>
+            <option value="Nhận biết">Nhận biết</option>
+            <option value="Thông hiểu">Thông hiểu</option>
+            <option value="Vận dụng">Vận dụng</option>
+            <option value="Vận dụng cao">Vận dụng cao</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fType">Dạng câu hỏi</label>
+          <select id="fType">
+            <option value="">Tất cả dạng</option>
+            <option value="Trắc nghiệm 4 lựa chọn">Trắc nghiệm 4 lựa chọn</option>
+            <option value="Tình huống sư phạm">Tình huống sư phạm</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fStatus">Trạng thái</label>
+          <select id="fStatus">
+            <option value="">Tất cả trạng thái</option>
+            <option value="approved">Đã duyệt</option>
+            <option value="draft">Nháp</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fSearch">Tìm kiếm nội dung</label>
+          <input type="search" id="fSearch" placeholder="Từ khóa, mã câu...">
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0; overflow:hidden">
+      <div class="table-wrap" style="border:0; border-radius:0">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:78px">Mã</th>
+              <th>Nội dung câu hỏi &amp; Lựa chọn</th>
+              <th style="width:130px">Môn / Khối</th>
+              <th style="width:125px">Mức độ</th>
+              <th style="width:110px">Trạng thái</th>
+              <th style="width:170px">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="questionTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: MA TRẬN & SINH ĐỀ THI -->
+  <section class="view" id="view-sinh-de">
+    <div class="page-head">
+      <div>
+        <h1>Cấu hình ma trận &amp; Sinh đề thi nhiều mã</h1>
+        <p>Thiết lập số lượng câu hỏi theo mức độ nhận thức, tự động trộn câu hỏi và đảo đáp án A/B/C/D cho từng mã đề.</p>
+      </div>
+      <div class="actions">
+        <a href="#in-de" class="btn btn-primary">Mở bản in A4 &rarr;</a>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>1. Cấu hình ma trận đề thi</span>
+          <span class="badge badge-code" id="matrixRoleHint">Quyền: TT / HT</span>
+        </div>
+        <div class="form-error" id="matrixError" hidden></div>
+        <div class="modal-2col">
+          <div class="field">
+            <label for="mTitle">Tên kỳ kiểm tra <span class="req">*</span></label>
+            <input type="text" id="mTitle" value="Kiểm tra giữa học kỳ I">
+          </div>
+          <div class="field">
+            <label for="mDuration">Thời gian (phút) <span class="req">*</span></label>
+            <input type="number" id="mDuration" min="5" max="180" value="45">
+          </div>
+          <div class="field">
+            <label for="mSubject">Môn / Lĩnh vực</label>
+            <select id="mSubject"></select>
+          </div>
+          <div class="field">
+            <label for="mGrade">Khối / Độ tuổi</label>
+            <select id="mGrade"></select>
+          </div>
+        </div>
+
+        <div class="matrix-grid">
+          <div class="matrix-box">
+            <label for="mNB">Nhận biết</label>
+            <input type="number" id="mNB" min="0" max="50" value="4" style="width:100%; border:1px solid var(--line); border-radius:8px; padding:6px 8px">
+            <div class="matrix-avail" id="availNB">Khả dụng: 0</div>
+          </div>
+          <div class="matrix-box">
+            <label for="mTH">Thông hiểu</label>
+            <input type="number" id="mTH" min="0" max="50" value="3" style="width:100%; border:1px solid var(--line); border-radius:8px; padding:6px 8px">
+            <div class="matrix-avail" id="availTH">Khả dụng: 0</div>
+          </div>
+          <div class="matrix-box">
+            <label for="mVD">Vận dụng</label>
+            <input type="number" id="mVD" min="0" max="50" value="2" style="width:100%; border:1px solid var(--line); border-radius:8px; padding:6px 8px">
+            <div class="matrix-avail" id="availVD">Khả dụng: 0</div>
+          </div>
+          <div class="matrix-box">
+            <label for="mVDC">Vận dụng cao</label>
+            <input type="number" id="mVDC" min="0" max="50" value="1" style="width:100%; border:1px solid var(--line); border-radius:8px; padding:6px 8px">
+            <div class="matrix-avail" id="availVDC">Khả dụng: 0</div>
+          </div>
+        </div>
+
+        <div class="modal-2col" style="align-items:end">
+          <div class="field">
+            <label for="mNumCodes">Số lượng mã đề (tối đa 8 mã)</label>
+            <input type="number" id="mNumCodes" min="1" max="8" value="4">
+          </div>
+          <div class="field">
+            <label for="mStartCode">Mã đề bắt đầu</label>
+            <input type="number" id="mStartCode" min="101" max="900" value="101">
+          </div>
+        </div>
+
+        <div style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap">
+          <span class="note" id="matrixSummaryNote" style="font-size:13.5px; color:var(--muted)">Tổng số câu mỗi đề: <strong>10 câu</strong></span>
+          <button type="button" class="btn btn-primary" id="btnGenerateExam">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            Sinh đề thi
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>2. Bảng đáp án tổng hợp các mã đề</span>
+          <span class="badge badge-approved" id="examSetBadge">Đã sinh 4 mã đề</span>
+        </div>
+        <div id="combinedKeySummary" style="font-size:13.5px; color:var(--muted); margin-bottom:10px"></div>
+        <div class="table-wrap">
+          <table style="min-width:420px">
+            <thead id="combinedKeyHead"></thead>
+            <tbody id="combinedKeyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>3. Xem nhanh nội dung từng mã đề đã trộn</span>
+      </div>
+      <div class="code-tabs" id="examCodeTabs"></div>
+      <div id="examCodePreviewList"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: IN ĐỀ THI A4 -->
+  <section class="view" id="view-in-de">
+    <div class="card print-controls">
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap">
+        <div class="field" style="min-width:210px">
+          <label for="printSelectMode">Chọn nội dung hiển thị / in A4</label>
+          <select id="printSelectMode"></select>
+        </div>
+        <label style="display:inline-flex; align-items:center; gap:7px; font-size:14px; font-weight:600; cursor:pointer; margin-top:16px">
+          <input type="checkbox" id="printShowAns"> Hiển thị đáp án đánh dấu trên đề
+        </label>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btnPrintA4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          In đề thi (PDF)
+        </button>
+      </div>
+    </div>
+
+    <div id="a4PreviewContainer"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div id="footerText">Trường THCS Minh Họa – Hệ thống quản lý ngân hàng câu hỏi &amp; sinh đề thi nhiều mã (Dữ liệu mô phỏng phục vụ tập huấn)</div>
+</footer>
+
+<!-- MODAL ĐĂNG NHẬP -->
+<div class="modal-backdrop" id="loginModal" hidden>
+  <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-head">
+      <h2 id="loginModalTitle">Đăng nhập hệ thống</h2>
+      <button type="button" class="modal-close" data-close-modal="loginModal" aria-label="Đóng">&times;</button>
+    </div>
+    <p style="margin:0 0 10px; font-size:13.5px; color:var(--muted)">Chọn nhanh 1 tài khoản mẫu (mật khẩu mặc định: <code>123456</code>) hoặc nhập thủ công:</p>
+    <div class="demo-pills">
+      <button type="button" class="demo-user-pill" data-demo-user="ht_demo">Hiệu trưởng (ht_demo)</button>
+      <button type="button" class="demo-user-pill" data-demo-user="tt_demo">Tổ trưởng CM (tt_demo)</button>
+      <button type="button" class="demo-user-pill" data-demo-user="gv_demo">Giáo viên (gv_demo)</button>
+      <button type="button" class="demo-user-pill" data-demo-user="ph_demo">Phụ huynh (ph_demo)</button>
+    </div>
+    <div class="form-error" id="loginError" hidden></div>
+    <form id="loginForm">
+      <div class="field" style="margin-bottom:10px">
+        <label for="loginUsername">Tên đăng nhập <span class="req">*</span></label>
+        <input type="text" id="loginUsername" autocomplete="username" value="ht_demo">
+      </div>
+      <div class="field">
+        <label for="loginPassword">Mật khẩu <span class="req">*</span></label>
+        <input type="password" id="loginPassword" autocomplete="current-password" value="123456">
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-modal="loginModal">Hủy</button>
+        <button type="submit" class="btn btn-primary">Đăng nhập</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL THÊM / SỬA CÂU HỎI -->
+<div class="modal-backdrop" id="questionModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="qModalTitle">
+    <div class="modal-head">
+      <h2 id="qModalTitle">Thêm câu hỏi mới</h2>
+      <button type="button" class="modal-close" data-close-modal="questionModal" aria-label="Đóng">&times;</button>
+    </div>
+    <div class="form-error" id="qFormError" hidden></div>
+    <form id="questionForm">
+      <input type="hidden" id="qId">
+      <div class="modal-2col" style="margin-bottom:10px">
+        <div class="field">
+          <label for="qSubject">Môn / Lĩnh vực <span class="req">*</span></label>
+          <select id="qSubject"></select>
+        </div>
+        <div class="field">
+          <label for="qGrade">Khối / Độ tuổi <span class="req">*</span></label>
+          <select id="qGrade"></select>
+        </div>
+        <div class="field">
+          <label for="qDiff">Mức độ nhận thức <span class="req">*</span></label>
+          <select id="qDiff">
+            <option value="Nhận biết">Nhận biết</option>
+            <option value="Thông hiểu">Thông hiểu</option>
+            <option value="Vận dụng">Vận dụng</option>
+            <option value="Vận dụng cao">Vận dụng cao</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qType">Dạng câu hỏi <span class="req">*</span></label>
+          <select id="qType">
+            <option value="Trắc nghiệm 4 lựa chọn">Trắc nghiệm 4 lựa chọn</option>
+            <option value="Tình huống sư phạm">Tình huống sư phạm</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:10px">
+        <label for="qStem">Nội dung câu hỏi <span class="req">*</span></label>
+        <textarea id="qStem" rows="3" placeholder="Nhập nội dung câu hỏi..."></textarea>
+      </div>
+
+      <div class="modal-2col" style="margin-bottom:10px">
+        <div class="field">
+          <label for="qOptA">Đáp án A <span class="req">*</span></label>
+          <input type="text" id="qOptA" placeholder="Lựa chọn A">
+        </div>
+        <div class="field">
+          <label for="qOptB">Đáp án B <span class="req">*</span></label>
+          <input type="text" id="qOptB" placeholder="Lựa chọn B">
+        </div>
+        <div class="field">
+          <label for="qOptC">Đáp án C <span class="req">*</span></label>
+          <input type="text" id="qOptC" placeholder="Lựa chọn C">
+        </div>
+        <div class="field">
+          <label for="qOptD">Đáp án D <span class="req">*</span></label>
+          <input type="text" id="qOptD" placeholder="Lựa chọn D">
+        </div>
+      </div>
+
+      <div class="modal-2col" style="margin-bottom:10px">
+        <div class="field">
+          <label for="qAnswer">Đáp án đúng <span class="req">*</span></label>
+          <select id="qAnswer">
+            <option value="0">A</option>
+            <option value="1">B</option>
+            <option value="2">C</option>
+            <option value="3">D</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qStatus">Trạng thái</label>
+          <select id="qStatus">
+            <option value="draft">Nháp (Chờ duyệt)</option>
+            <option value="approved">Đã duyệt</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="qExplain">Hướng dẫn giải / Giải thích đáp án</label>
+        <textarea id="qExplain" rows="2" placeholder="Ghi chú lời giải ngắn gọn..."></textarea>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-modal="questionModal">Hủy</button>
+        <button type="submit" class="btn btn-primary">Lưu câu hỏi</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL XÁC NHẬN -->
+<div class="modal-backdrop" id="confirmModal" hidden>
+  <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-head">
+      <h2 id="confirmTitle">Xác nhận thao tác</h2>
+      <button type="button" class="modal-close" data-close-modal="confirmModal" aria-label="Đóng">&times;</button>
+    </div>
+    <p id="confirmMessage" style="margin:0 0 8px; font-size:14.5px"></p>
+    <div class="modal-foot">
+      <button type="button" class="btn" data-close-modal="confirmModal">Hủy</button>
+      <button type="button" class="btn btn-danger" id="btnConfirmOk">Xác nhận</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var ACCOUNTS = {
+    ht_demo: { username:'ht_demo', role:'HT', label:'Hiệu trưởng', pass:'123456' },
+    tt_demo: { username:'tt_demo', role:'TT', label:'Tổ trưởng CM', pass:'123456' },
+    gv_demo: { username:'gv_demo', role:'GV', label:'Giáo viên', pass:'123456' },
+    ph_demo: { username:'ph_demo', role:'PH', label:'Phụ huynh', pass:'123456' }
+  };
+
+  var LV_META = {
+    MN: {
+      code:'MN', name:'Trường Mầm non Hoa Sen', short:'MN',
+      dept:'PHÒNG GIÁO DỤC VÀ ĐÀO TẠO',
+      sub:'Ngân hàng câu hỏi & Phiếu đánh giá phát triển trẻ',
+      subjects:['Phát triển nhận thức','Phát triển ngôn ngữ','Phát triển thể chất','Phát triển thẩm mỹ & TCXH'],
+      grades:['Mẫu giáo 3–4 tuổi','Mẫu giáo 4–5 tuổi','Mẫu giáo 5–6 tuổi'],
+      defaultExamTitle:'Phiếu đánh giá nhận thức trẻ cuối học kỳ I'
+    },
+    TH: {
+      code:'TH', name:'Trường Tiểu học Minh Họa', short:'TH',
+      dept:'PHÒNG GIÁO DỤC VÀ ĐÀO TẠO',
+      sub:'Ngân hàng câu hỏi & Sinh đề kiểm tra định kỳ Tiểu học',
+      subjects:['Toán','Tiếng Việt','Tự nhiên & Xã hội / Khoa học','Tiếng Anh'],
+      grades:['Khối 1','Khối 2','Khối 3','Khối 4','Khối 5'],
+      defaultExamTitle:'Đề kiểm tra định kỳ giữa học kỳ I'
+    },
+    THCS: {
+      code:'THCS', name:'Trường THCS Minh Họa', short:'THCS',
+      dept:'PHÒNG GIÁO DỤC VÀ ĐÀO TẠO',
+      sub:'Hệ thống Ngân hàng câu hỏi & Sinh đề thi nhiều mã',
+      subjects:['Toán','Ngữ văn','Khoa học tự nhiên','Tiếng Anh'],
+      grades:['Khối 6','Khối 7','Khối 8','Khối 9'],
+      defaultExamTitle:'Đề kiểm tra giữa học kỳ I'
+    },
+    THPT: {
+      code:'THPT', name:'Trường THPT Minh Họa', short:'THPT',
+      dept:'SỞ GIÁO DỤC VÀ ĐÀO TẠO',
+      sub:'Ngân hàng câu hỏi & Ma trận đề thi chuẩn THPT',
+      subjects:['Toán học','Vật lí','Hóa học','Tiếng Anh'],
+      grades:['Khối 10','Khối 11','Khối 12'],
+      defaultExamTitle:'Đề kiểm tra đánh giá giữa học kỳ I'
+    }
+  };
+
+  function q(id, subject, grade, diff, type, stem, opts, ans, explain, status, author){
+    return { id:id, subject:subject, grade:grade, diff:diff, type:type, stem:stem, opts:opts, ans:ans, explain:explain, status:status||'approved', author:author||'tt_demo' };
+  }
+
+  var LV_DATA = {
+    MN: [
+      q('MN01','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Hình tròn có đặc điểm nào sau đây?',['Không có cạnh, lăn được','Có 3 cạnh bằng nhau','Có 4 góc vuông','Có 4 cạnh dài bằng nhau'],0,'Hình tròn có đường bao cong khép kín, không có cạnh và lăn được.'),
+      q('MN02','Phát triển nhận thức','Mẫu giáo 4–5 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Trong các nhóm quả sau, nhóm nào toàn là quả có múi?',['Cam, quýt, bưởi','Táo, lê, chuối','Dưa hấu, xoài, ổi','Nho, nhãn, vải'],0,'Cam, quýt, bưởi đều thuộc họ có múi.'),
+      q('MN03','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Số liền sau của số 6 là số nào?',['7','5','8','4'],0,'Đếm tiếp sau 6 là 7.'),
+      q('MN04','Phát triển nhận thức','Mẫu giáo 3–4 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Đèn tín hiệu giao thông màu đỏ báo hiệu điều gì?',['Dừng lại','Đi nhanh hơn','Rẽ trái','Đi chậm lại'],0,'Đèn đỏ yêu cầu mọi người dừng lại trước vạch.'),
+      q('MN05','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Thông hiểu','Trắc nghiệm 4 lựa chọn','Bé có 5 viên kẹo, cô cho thêm 2 viên nữa. Bé có tất cả bao nhiêu viên kẹo?',['7 viên','6 viên','3 viên','8 viên'],0,'5 thêm 2 bằng 7 viên kẹo.'),
+      q('MN06','Phát triển nhận thức','Mẫu giáo 4–5 tuổi','Thông hiểu','Trắc nghiệm 4 lựa chọn','Con vật nào sau đây đẻ trứng?',['Con gà','Con mèo','Con chó','Con bò'],0,'Gà là gia cầm đẻ trứng; mèo, chó, bò đẻ con.'),
+      q('MN07','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Thông hiểu','Trắc nghiệm 4 lựa chọn','Sắp xếp theo quy tắc 1–1: Hoa đỏ – Hoa vàng – Hoa đỏ – ... Tiếp theo là gì?',['Hoa vàng','Hoa đỏ','Hoa tím','Hoa trắng'],0,'Chu kỳ lặp lại xen kẽ đỏ rồi vàng.'),
+      q('MN08','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Vận dụng','Tình huống sư phạm','Khi xếp 8 khối gỗ thành hai nhóm bằng nhau, mỗi nhóm có mấy khối gỗ?',['4 khối','3 khối','5 khối','2 khối'],0,'8 chia đều thành 2 nhóm được mỗi nhóm 4 khối.'),
+      q('MN09','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Vận dụng','Tình huống sư phạm','Trời sắp mưa, dấu hiệu nào trên bầu trời giúp bé nhận biết?',['Mây đen kéo đến, gió thổi mạnh','Nắng vàng rực rỡ','Cầu vồng xuất hiện','Sương mù buổi sáng'],0,'Mây đen và gió mạnh là dấu hiệu thường gặp trước cơn mưa.'),
+      q('MN10','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Vận dụng cao','Tình huống sư phạm','Bé muốn pha nước cam ngon và vệ sinh. Thứ tự các bước đúng nhất là gì?',['Rửa tay, rửa cam, vắt lấy nước, thêm chút đường','Vắt cam ngay khi tay chưa rửa','Cho vỏ cam vào cốc rồi đổ nước lạnh','Uống trước khi rửa tay'],0,'Đảm bảo vệ sinh an toàn thực phẩm trước khi chế biến.'),
+      q('MN11','Phát triển ngôn ngữ','Mẫu giáo 4–5 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Chữ cái nào đứng đầu bảng chữ cái Tiếng Việt?',['Chữ A','Chữ B','Chữ C','Chữ O'],0,'Bảng chữ cái Tiếng Việt bắt đầu bằng chữ A.'),
+      q('MN12','Phát triển ngôn ngữ','Mẫu giáo 5–6 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Từ nào chỉ người thân trong gia đình?',['Ông bà','Cái bàn','Quyển vở','Xe đạp'],0,'Ông bà là từ chỉ người thân trong gia đình.'),
+      q('MN13','Phát triển ngôn ngữ','Mẫu giáo 4–5 tuổi','Thông hiểu','Tình huống sư phạm','Khi nhận quà từ người lớn, bé nên nói câu gì?',['Cháu xin ạ, cháu cảm ơn!','Đưa đây cho cháu!','Cháu không biết!','Lần sau mang nữa nhé!'],0,'Thể hiện lễ phép và lòng biết ơn.'),
+      q('MN14','Phát triển ngôn ngữ','Mẫu giáo 5–6 tuổi','Thông hiểu','Trắc nghiệm 4 lựa chọn','Trong câu "Bé tưới cây hoa hồng", từ nào chỉ hoạt động?',['Tưới','Bé','Cây','Hoa hồng'],0,'"Tưới" là động từ chỉ hoạt động của bé.'),
+      q('MN15','Phát triển thể chất','Mẫu giáo 4–5 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Khi nào bé cần rửa tay bằng xà phòng?',['Trước khi ăn và sau khi đi vệ sinh','Chỉ khi tay bị dính mực','Chỉ vào buổi tối trước khi ngủ','Không cần rửa nếu nhìn tay sạch'],0,'Rửa tay bằng xà phòng giúp phòng tránh vi khuẩn gây bệnh.'),
+      q('MN16','Phát triển thể chất','Mẫu giáo 5–6 tuổi','Thông hiểu','Trắc nghiệm 4 lựa chọn','Nhóm thực phẩm nào cung cấp nhiều vitamin giúp bé tăng đề kháng?',['Rau xanh và hoa quả tươi','Kẹo mút và nước ngọt có ga','Đồ chiên rán nhiều dầu','Mì ăn liền'],0,'Rau xanh và trái cây giàu vitamin và khoáng chất.'),
+      q('MN17','Phát triển thể chất','Mẫu giáo 5–6 tuổi','Vận dụng','Tình huống sư phạm','Nếu thấy bạn bị ngã trầy xước ở sân trường, bé nên làm gì?',['Báo ngay cho cô giáo đến giúp bạn','Chạy đi chỗ khác','Cười đùa với các bạn','Tự ý bôi đất vào vết thương'],0,'Báo cho cô giáo để xử lý y tế kịp thời và an toàn.'),
+      q('MN18','Phát triển thẩm mỹ & TCXH','Mẫu giáo 4–5 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Màu nào sau đây là màu cơ bản khi pha màu vẽ?',['Đỏ, vàng, xanh lam','Nâu, xám, đen','Hồng, tím nhạt, be','Bạc, đồng, chì'],0,'Ba màu cơ bản là đỏ, vàng, xanh lam.'),
+      q('MN19','Phát triển thẩm mỹ & TCXH','Mẫu giáo 5–6 tuổi','Vận dụng','Tình huống sư phạm','Sau khi chơi xong ở góc xây dựng, bé cần làm gì?',['Thu dọn đồ chơi gọn gàng vào đúng giá','Để nguyên trên sàn cho cô dọn','Mang đồ chơi về nhà','Ném đồ chơi vào góc lớp'],0,'Rèn thói quen ngăn nắp, giữ gìn đồ dùng chung.'),
+      q('MN20','Phát triển thẩm mỹ & TCXH','Mẫu giáo 5–6 tuổi','Vận dụng cao','Tình huống sư phạm','Hai bạn cùng muốn chơi một chiếc ô tô đồ chơi. Cách giải quyết tốt nhất là gì?',['Cùng chơi chung hoặc luân phiên nhường nhau','Giằng lấy chạy đi','Đánh bạn để giành đồ chơi','Khóc to và vứt đồ chơi đi'],1,'Hợp tác, chia sẻ và luân phiên là kỹ năng xã hội tích cực.', 'draft', 'gv_demo')
+    ],
+    TH: [
+      q('TH01','Toán','Khối 4','Nhận biết','Trắc nghiệm 4 lựa chọn','Số gồm 5 chục nghìn, 3 nghìn, 4 trăm và 2 đơn vị viết là:',['53 402','53 420','50 342','53 042'],0,'Hàng chục nghìn: 5, nghìn: 3, trăm: 4, chục: 0, đơn vị: 2 -> 53 402.'),
+      q('TH02','Toán','Khối 3','Nhận biết','Trắc nghiệm 4 lựa chọn','Chu vi hình vuông có cạnh 8 cm là:',['32 cm','16 cm','64 cm','24 cm'],0,'Chu vi hình vuông = cạnh × 4 = 8 × 4 = 32 cm.'),
+      q('TH03','Toán','Khối 5','Nhận biết','Trắc nghiệm 4 lựa chọn','Phân số nào sau đây bằng phân số 3/4?',['9/12','6/10','12/15','4/3'],0,'Nhân cả tử và mẫu của 3/4 với 3 được 9/12.'),
+      q('TH04','Toán','Khối 4','Thông hiểu','Trắc nghiệm 4 lựa chọn','Trung bình cộng của các số 14, 18 và 22 là:',['18','16','20','54'],0,'(14 + 18 + 22) : 3 = 54 : 3 = 18.'),
+      q('TH05','Toán','Khối 5','Thông hiểu','Trắc nghiệm 4 lựa chọn','2 giờ 15 phút đổi ra phút bằng:',['135 phút','125 phút','215 phút','150 phút'],0,'2 × 60 + 15 = 135 phút.'),
+      q('TH06','Toán','Khối 4','Vận dụng','Trắc nghiệm 4 lựa chọn','Một mảnh đất hình chữ nhật có chiều dài 24 m, chiều rộng bằng 1/3 chiều dài. Diện tích mảnh đất đó là:',['192 m²','64 m²','144 m²','96 m²'],0,'Chiều rộng = 24 : 3 = 8 m; Diện tích = 24 × 8 = 192 m².'),
+      q('TH07','Toán','Khối 5','Vận dụng','Trắc nghiệm 4 lựa chọn','Một lớp học có 32 học sinh, trong đó có 24 học sinh nữ. Tỉ số phần trăm học sinh nữ so với cả lớp là:',['75%','25%','60%','80%'],0,'24 : 32 = 0,75 = 75%.'),
+      q('TH08','Toán','Khối 5','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Tổng hai số là 84, tỉ số của hai số là 3/4. Hiệu của hai số đó là:',['12','36','48','24'],0,'Tổng số phần = 7. Giá trị 1 phần = 84 : 7 = 12. Hiệu = (4 - 3) × 12 = 12.'),
+      q('TH09','Tiếng Việt','Khối 3','Nhận biết','Trắc nghiệm 4 lựa chọn','Từ nào sau đây viết đúng chính tả?',['Sáng suốt','Xáng suốt','Sáng suốc','Xáng suốc'],0,'"Sáng suốt" viết đúng chính tả.'),
+      q('TH10','Tiếng Việt','Khối 4','Nhận biết','Trắc nghiệm 4 lựa chọn','Trong câu "Đàn chim én bay lượn trên bầu trời", từ nào là động từ?',['Bay lượn','Đàn chim','Bầu trời','Trên'],0,'"Bay lượn" là động từ chỉ hoạt động.'),
+      q('TH11','Tiếng Việt','Khối 4','Thông hiểu','Trắc nghiệm 4 lựa chọn','Từ đồng nghĩa với từ "dũng cảm" là:',['Gan dạ','Nhút nhát','Khiêm tốn','Chăm chỉ'],0,'Gan dạ đồng nghĩa với dũng cảm.'),
+      q('TH12','Tiếng Việt','Khối 5','Thông hiểu','Trắc nghiệm 4 lựa chọn','Biện pháp nghệ thuật nào được dùng trong câu: "Mặt trời thức dậy sau lũy tre làng"?',['Nhân hóa','So sánh','Điệp ngữ','Nói quá'],0,'Dùng từ "thức dậy" vốn chỉ hoạt động của người cho mặt trời là nhân hóa.'),
+      q('TH13','Tiếng Việt','Khối 5','Vận dụng','Trắc nghiệm 4 lựa chọn','Cặp quan hệ từ "Tuy ... nhưng ..." biểu thị quan hệ gì trong câu ghép?',['Tương phản','Nguyên nhân – Kết quả','Điều kiện – Kết quả','Tăng tiến'],0,'Cặp quan hệ từ "Tuy... nhưng..." biểu thị quan hệ tương phản.'),
+      q('TH14','Tự nhiên & Xã hội / Khoa học','Khối 4','Nhận biết','Trắc nghiệm 4 lựa chọn','Thực vật cần những yếu tố nào để quang hợp?',['Ánh sáng, nước, khí các-bô-níc và chất diệp lục','Chỉ cần nước và đất','Chỉ cần ánh sáng ban đêm','Chỉ cần khí ô-xi'],0,'Quá trình quang hợp cần ánh sáng, nước, CO2 và diệp lục.'),
+      q('TH15','Tự nhiên & Xã hội / Khoa học','Khối 3','Nhận biết','Trắc nghiệm 4 lựa chọn','Cơ quan nào của cơ thể thực hiện chức năng tuần hoàn máu?',['Tim và mạch máu','Phổi','Dạ dày','Thận'],0,'Hệ tuần hoàn gồm tim và hệ thống mạch máu.'),
+      q('TH16','Tự nhiên & Xã hội / Khoa học','Khối 5','Thông hiểu','Trắc nghiệm 4 lựa chọn','Để phòng tránh bệnh sốt xuất huyết, biện pháp hiệu quả nhất là:',['Diệt muỗi, diệt lăng quăng và ngủ màn','Uống nhiều nước đá','Đóng kín cửa cả ngày','Không ra khỏi nhà'],0,'Muỗi vằn truyền bệnh sốt xuất huyết nên cần diệt lăng quăng, tránh muỗi đốt.'),
+      q('TH17','Tự nhiên & Xã hội / Khoa học','Khối 5','Vận dụng','Tình huống sư phạm','Khi phát hiện dây điện bị hở vỏ bọc nhựa ở lớp học, học sinh cần làm gì?',['Tránh xa và báo ngay cho thầy cô giáo','Tự lấy tay chạm vào kiểm tra','Dùng khăn ướt lau dây điện','Kệ không nói với ai'],0,'An toàn điện: không chạm vào và báo người lớn xử lý.'),
+      q('TH18','Tiếng Anh','Khối 4','Nhận biết','Trắc nghiệm 4 lựa chọn','Chọn từ đúng điền vào chỗ trống: "She ____ to school every morning."',['goes','go','going','went'],0,'Chủ ngữ ngôi thứ ba số ít "She" ở hiện tại đơn dùng "goes".'),
+      q('TH19','Tiếng Anh','Khối 5','Thông hiểu','Trắc nghiệm 4 lựa chọn','What is the opposite of "happy"?',['Sad','Tall','Fast','Clean'],0,'"Sad" (buồn) là từ trái nghĩa với "happy" (vui).'),
+      q('TH20','Toán','Khối 5','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Một bể nước dạng hình hộp chữ nhật dài 2 m, rộng 1,5 m, cao 1 m. Bể chứa tối đa bao nhiêu lít nước?',['3000 lít','300 lít','30 lít','4500 lít'],0,'Thể tích = 2 × 1,5 × 1 = 3 m³ = 3000 dm³ = 3000 lít.','draft','gv_demo')
+    ],
+    THCS: [
+      q('CS01','Toán','Khối 8','Nhận biết','Trắc nghiệm 4 lựa chọn','Hằng đẳng thức (a + b)² bằng biểu thức nào sau đây?',['a² + 2ab + b²','a² - 2ab + b²','a² + ab + b²','a² - b²'],0,'Bình phương của một tổng: (a + b)² = a² + 2ab + b².'),
+      q('CS02','Toán','Khối 7','Nhận biết','Trắc nghiệm 4 lựa chọn','Tổng ba góc trong một tam giác bằng:',['180°','90°','360°','120°'],0,'Định lí tổng ba góc của một tam giác bằng 180°.'),
+      q('CS03','Toán','Khối 9','Nhận biết','Trắc nghiệm 4 lựa chọn','Điều kiện xác định của căn thức √(x - 3) là:',['x ≥ 3','x > 3','x ≤ 3','x ≠ 3'],0,'Biểu thức dưới dấu căn bậc hai không âm: x - 3 ≥ 0 <=> x ≥ 3.'),
+      q('CS04','Toán','Khối 8','Thông hiểu','Trắc nghiệm 4 lựa chọn','Nghiệm của phương trình 3x - 9 = 0 là:',['x = 3','x = -3','x = 6','x = 1/3'],0,'3x = 9 => x = 3.'),
+      q('CS05','Toán','Khối 8','Thông hiểu','Trắc nghiệm 4 lựa chọn','Hình thoi có hai đường chéo độ dài 6 cm và 8 cm. Diện tích hình thoi là:',['24 cm²','48 cm²','14 cm²','28 cm²'],0,'S = (d1 × d2) / 2 = (6 × 8) / 2 = 24 cm².'),
+      q('CS06','Toán','Khối 9','Vận dụng','Trắc nghiệm 4 lựa chọn','Cho tam giác ABC vuông tại A có AB = 6 cm, AC = 8 cm. Độ dài cạnh huyền BC là:',['10 cm','14 cm','12 cm','√28 cm'],0,'Theo định lí Pythagore: BC = √(6² + 8²) = √100 = 10 cm.'),
+      q('CS07','Toán','Khối 9','Vận dụng','Trắc nghiệm 4 lựa chọn','Hàm số bậc nhất y = (m - 2)x + 5 đồng biến trên ℝ khi:',['m > 2','m < 2','m ≠ 2','m ≥ 2'],0,'Hàm bậc nhất y = ax + b đồng biến khi hệ số a > 0 => m - 2 > 0 => m > 2.'),
+      q('CS08','Toán','Khối 9','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Giá trị nhỏ nhất của biểu thức P = x² - 4x + 7 là:',['3','7','2','0'],0,'P = (x - 2)² + 3 ≥ 3 với mọi x. Dấu bằng xảy ra khi x = 2.'),
+      q('CS09','Ngữ văn','Khối 7','Nhận biết','Trắc nghiệm 4 lựa chọn','Tác phẩm "Dế Mèn phiêu lưu ký" là sáng tác của nhà văn nào?',['Tô Hoài','Nam Cao','Ngô Tất Tố','Vũ Trọng Phụng'],0,'Nhà văn Tô Hoài là tác giả của "Dế Mèn phiêu lưu ký".'),
+      q('CS10','Ngữ văn','Khối 8','Thông hiểu','Trắc nghiệm 4 lựa chọn','Trong văn bản nghị luận, yếu tố nào giữ vai trò cốt lõi để thuyết phục người đọc?',['Luận điểm và lí lẽ, dẫn chứng xác thực','Lời kể chuyện ly kỳ','Miêu tả cảnh thiên nhiên','Yếu tố vần điệu'],0,'Nghị luận dựa trên hệ thống luận điểm, lí lẽ và bằng chứng.'),
+      q('CS11','Ngữ văn','Khối 9','Thông hiểu','Trắc nghiệm 4 lựa chọn','Biện pháp tu từ nào nổi bật trong câu thơ: "Ngày ngày mặt trời đi qua trên lăng / Thấy một mặt trời trong lăng rất đỏ"?',['Ẩn dụ','Hoán dụ','Đảo ngữ','Chơi chữ'],0,'"Mặt trời trong lăng" là ẩn dụ chỉ Bác Hồ.'),
+      q('CS12','Khoa học tự nhiên','Khối 7','Nhận biết','Trắc nghiệm 4 lựa chọn','Đơn vị đo cường độ dòng điện trong hệ SI là:',['Ampe (A)','Vôn (V)','Ôm (Ω)','Oát (W)'],0,'Cường độ dòng điện có đơn vị là Ampe (A).'),
+      q('CS13','Khoa học tự nhiên','Khối 8','Nhận biết','Trắc nghiệm 4 lựa chọn','Công thức hóa học của axit sunfuric là:',['H₂SO₄','HCl','HNO₃','NaOH'],0,'Axit sunfuric có công thức H₂SO₄.'),
+      q('CS14','Khoa học tự nhiên','Khối 8','Thông hiểu','Trắc nghiệm 4 lựa chọn','Khối lượng riêng của một chất được tính bằng công thức nào?',['D = m / V','D = m × V','D = V / m','D = P × V'],0,'Khối lượng riêng bằng khối lượng chia cho thể tích: D = m / V.'),
+      q('CS15','Khoa học tự nhiên','Khối 9','Vận dụng','Trắc nghiệm 4 lựa chọn','Một điện trở R = 20 Ω được mắc vào hiệu điện thế U = 12 V. Cường độ dòng điện qua điện trở là:',['0,6 A','1,67 A','240 A','8 A'],0,'Theo định luật Ôm: I = U / R = 12 / 20 = 0,6 A.'),
+      q('CS16','Khoa học tự nhiên','Khối 8','Vận dụng','Trắc nghiệm 4 lựa chọn','Đốt cháy hoàn toàn 4,8 g Magie (Mg = 24) trong khí oxi thu được bao nhiêu gam MgO (O = 16)?',['8,0 g','4,0 g','6,4 g','9,6 g'],0,'n(Mg) = 4,8/24 = 0,2 mol => n(MgO) = 0,2 mol => m(MgO) = 0,2 × 40 = 8,0 g.'),
+      q('CS17','Tiếng Anh','Khối 8','Nhận biết','Trắc nghiệm 4 lựa chọn','Choose the correct answer: "If it ____ tomorrow, we will stay at home."',['rains','rained','will rain','is raining'],0,'Câu điều kiện loại 1: mệnh đề If chia hiện tại đơn -> rains.'),
+      q('CS18','Tiếng Anh','Khối 9','Thông hiểu','Trắc nghiệm 4 lựa chọn','The book ____ I bought yesterday is very interesting.',['which','who','whom','whose'],0,'Đại từ quan hệ thay cho danh từ chỉ vật "The book" là "which".'),
+      q('CS19','Tiếng Anh','Khối 9','Vận dụng','Trắc nghiệm 4 lựa chọn','Rewrite the sentence: "They built this school in 2010." -> "This school ____ in 2010."',['was built','is built','built','has been built'],0,'Câu bị động thì quá khứ đơn với chủ ngữ số ít: was built.'),
+      q('CS20','Toán','Khối 9','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Cho phương trình x² - 5x + 6 = 0 có hai nghiệm x₁, x₂. Giá trị của biểu thức x₁² + x₂² bằng:',['13','25','19','11'],0,'Theo Vi-ét: x₁+x₂ = 5, x₁x₂ = 6. x₁²+x₂² = (x₁+x₂)² - 2x₁x₂ = 25 - 12 = 13.','draft','gv_demo')
+    ],
+    THPT: [
+      q('PT01','Toán học','Khối 12','Nhận biết','Trắc nghiệm 4 lựa chọn','Đạo hàm của hàm số y = x³ - 3x + 2 là:',['y\' = 3x² - 3','y\' = 3x² + 3','y\' = x² - 3','y\' = 3x - 3'],0,'Áp dụng công thức (xⁿ)\' = n.xⁿ⁻¹.'),
+      q('PT02','Toán học','Khối 11','Nhận biết','Trắc nghiệm 4 lựa chọn','Tập xác định của hàm số y = log₂(x - 1) là:',['(1; +∞)','[1; +∞)','ℝ \\ {1}','(0; +∞)'],0,'Điều kiện biểu thức logarit: x - 1 > 0 <=> x > 1.'),
+      q('PT03','Toán học','Khối 12','Nhận biết','Trắc nghiệm 4 lựa chọn','Nguyên hàm của hàm số f(x) = cos(x) là:',['sin(x) + C','-sin(x) + C','cos(x) + C','-cos(x) + C'],0,'∫cos(x)dx = sin(x) + C.'),
+      q('PT04','Toán học','Khối 11','Thông hiểu','Trắc nghiệm 4 lựa chọn','Cho cấp số cộng (uₙ) có u₁ = 3 và công sai d = 4. Giá trị của u₅ là:',['19','15','23','12'],0,'u₅ = u₁ + 4d = 3 + 4×4 = 19.'),
+      q('PT05','Toán học','Khối 12','Thông hiểu','Trắc nghiệm 4 lựa chọn','Số điểm cực trị của hàm số y = x⁴ - 2x² + 1 là:',['3','1','2','0'],0,'y\' = 4x³ - 4x = 0 có 3 nghiệm phân biệt x = 0, ±1 nên có 3 cực trị.'),
+      q('PT06','Toán học','Khối 12','Vận dụng','Trắc nghiệm 4 lựa chọn','Tích phân ∫₀¹ (2x + 3) dx có giá trị bằng:',['4','3','5','2'],0,'(x² + 3x)|₀¹ = (1 + 3) - 0 = 4.'),
+      q('PT07','Toán học','Khối 12','Vận dụng','Trắc nghiệm 4 lựa chọn','Trong không gian Oxyz, khoảng cách từ điểm M(1; 2; -2) đến mặt phẳng (P): 2x - y + 2z + 7 = 0 là:',['1','3','7/3','2'],0,'d = |2(1) - 2 + 2(-2) + 7| / √(2² + (-1)² + 2²) = |3| / 3 = 1.'),
+      q('PT08','Toán học','Khối 12','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Có bao nhiêu giá trị nguyên của tham số m ∈ [-10; 10] để hàm số y = x³ - 3x² + mx + 1 đồng biến trên ℝ?',['8','7','10','9'],0,'y\' = 3x² - 6x + m ≥ 0 ∀x <=> Δ\' = 9 - 3m ≤ 0 <=> m ≥ 3. Với m ∈ [-10;10] có m ∈ {3..10} -> 8 giá trị.'),
+      q('PT09','Vật lí','Khối 12','Nhận biết','Trắc nghiệm 4 lựa chọn','Một vật dao động điều hòa theo phương trình x = A cos(ωt + φ). Đại lượng ω gọi là:',['Tần số góc','Pha ban đầu','Biên độ dao động','Chu kì dao động'],0,'ω là tần số góc (rad/s).'),
+      q('PT10','Vật lí','Khối 11','Nhận biết','Trắc nghiệm 4 lựa chọn','Đơn vị đo điện dung của tụ điện là:',['Fara (F)','Henri (H)','Vôn (V)','Cu-lông (C)'],0,'Điện dung C đo bằng Fara (F).'),
+      q('PT11','Vật lí','Khối 12','Thông hiểu','Trắc nghiệm 4 lựa chọn','Con lắc lò xo có độ cứng k = 100 N/m, vật nặng m = 0,25 kg. Tần số góc dao động là:',['20 rad/s','400 rad/s','10 rad/s','5 rad/s'],0,'ω = √(k/m) = √(100/0,25) = √400 = 20 rad/s.'),
+      q('PT12','Vật lí','Khối 12','Vận dụng','Trắc nghiệm 4 lựa chọn','Mạch điện xoay chiều RLC nối tiếp có R = 30 Ω, Z_L = 70 Ω, Z_C = 30 Ω. Tổng trở của mạch là:',['50 Ω','70 Ω','130 Ω','40 Ω'],0,'Z = √(R² + (Z_L - Z_C)²) = √(30² + 40²) = 50 Ω.'),
+      q('PT13','Hóa học','Khối 11','Nhận biết','Trắc nghiệm 4 lựa chọn','Công thức phân tử của axit axetic là:',['CH₃COOH','HCOOH','C₂H₅OH','CH₃CHO'],0,'Axit axetic có công thức CH₃COOH.'),
+      q('PT14','Hóa học','Khối 12','Nhận biết','Trắc nghiệm 4 lựa chọn','Kim loại nào sau đây dẫn điện tốt nhất ở điều kiện thường?',['Bạc (Ag)','Đồng (Cu)','Vàng (Au)','Nhôm (Al)'],0,'Thứ tự dẫn điện: Ag > Cu > Au > Al > Fe.'),
+      q('PT15','Hóa học','Khối 12','Thông hiểu','Trắc nghiệm 4 lựa chọn','Thủy phân hoàn toàn este CH₃COOC₂H₅ trong dung dịch NaOH dư thu được muối nào?',['CH₃COONa','C₂H₅COONa','HCOONa','C₂H₅ONa'],0,'CH₃COOC₂H₅ + NaOH -> CH₃COONa + C₂H₅OH.'),
+      q('PT16','Hóa học','Khối 12','Vận dụng','Trắc nghiệm 4 lựa chọn','Cho 5,6 g Fe tác dụng hoàn toàn với dung dịch HCl dư. Thể tích khí H₂ thu được (đkc, 24,79 L/mol) là:',['2,479 lít','1,2395 lít','4,958 lít','3,7185 lít'],0,'n(Fe) = 5,6/56 = 0,1 mol => n(H₂) = 0,1 mol => V = 2,479 lít.'),
+      q('PT17','Tiếng Anh','Khối 11','Nhận biết','Trắc nghiệm 4 lựa chọn','Select the correct word: "Students are encouraged to ____ in extracurricular activities."',['participate','participating','participation','participant'],0,'Cấu trúc "encourage sb to + V(bare)": participate.'),
+      q('PT18','Tiếng Anh','Khối 12','Thông hiểu','Trắc nghiệm 4 lựa chọn','Had I known about the traffic jam, I ____ an earlier train.',['would have taken','will take','would take','took'],0,'Đảo ngữ câu điều kiện loại 3: Had + S + P2, S + would have + P2.'),
+      q('PT19','Tiếng Anh','Khối 12','Vận dụng','Trắc nghiệm 4 lựa chọn','The report ____ by the committee before the conference starts.',['will have been finalized','has finalized','finalizes','was finalizing'],0,'Thì tương lai hoàn thành bị động diễn tả hành động hoàn tất trước mốc tương lai.'),
+      q('PT20','Toán học','Khối 12','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Cho hình chóp S.ABCD có đáy là hình vuông cạnh a, SA ⊥ (ABCD) và SA = a√3. Góc giữa đường thẳng SC và mặt phẳng (ABCD) gần nhất với giá trị nào?',['50,8°','45°','60°','30°'],0,'tan(α) = SA / AC = (a√3)/(a√2) = √(1,5) ≈ 1,2247 => α ≈ 50,77°.','draft','gv_demo')
+    ]
+  };
+
+  // App State
+  var LV = window.__LV || 'THCS';
+  var currentUser = ACCOUNTS.ht_demo;
+  var bank = [];
+  var examSet = null;
+  var activeCodeIndex = 0;
+  var pendingConfirmAction = null;
+
+  // Helpers
+  function $(id){ return document.getElementById(id); }
+  function esc(str){
+    return String(str == null ? '' : str)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function clone(obj){ return JSON.parse(JSON.stringify(obj)); }
+  function showToast(msg, type){
+    var box = $('toastContainer');
+    var el = document.createElement('div');
+    el.className = 'toast ' + (type || 'info');
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(function(){
+      el.style.opacity = '0';
+      el.style.transition = 'opacity .25s';
+      setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 260);
+    }, 2800);
+  }
+  function openModal(id){ $(id).hidden = false; }
+  function closeModal(id){ $(id).hidden = true; }
+
+  function canManageAll(){
+    return currentUser && (currentUser.role === 'HT' || currentUser.role === 'TT');
+  }
+  function canAddQuestion(){
+    return currentUser && (currentUser.role === 'HT' || currentUser.role === 'TT' || currentUser.role === 'GV');
+  }
+  function canEditQuestion(item){
+    if(!currentUser) return false;
+    if(canManageAll()) return true;
+    if(currentUser.role === 'GV'){
+      return item.author === currentUser.username && item.status === 'draft';
+    }
+    return false;
+  }
+
+  function storageKeyBank(lv){ return 'c9_bank_v1_' + lv; }
+  function storageKeyExam(lv){ return 'c9_exam_v1_' + lv; }
+
+  function shuffleArray(arr){
+    var a = arr.slice();
+    for(var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function buildExamCodeObject(codeStr, pickedQuestions){
+    var shuffledQ = shuffleArray(pickedQuestions);
+    var items = shuffledQ.map(function(qItem){
+      var indexedOpts = qItem.opts.map(function(txt, idx){
+        return { text: txt, isCorrect: idx === qItem.ans };
+      });
+      var mixedOpts = shuffleArray(indexedOpts);
+      var newAns = 0;
+      for(var k = 0; k < mixedOpts.length; k++){
+        if(mixedOpts[k].isCorrect){ newAns = k; break; }
+      }
+      return {
+        id: qItem.id,
+        subject: qItem.subject,
+        grade: qItem.grade,
+        diff: qItem.diff,
+        stem: qItem.stem,
+        opts: mixedOpts.map(function(o){ return o.text; }),
+        ans: newAns,
+        explain: qItem.explain
+      };
+    });
+    return { code: String(codeStr), questions: items };
+  }
+
+  function createDefaultExamSet(lv, sourceBank){
+    var meta = LV_META[lv];
+    var approved = sourceBank.filter(function(item){ return item.status === 'approved'; });
+    var byDiff = {
+      'Nhận biết': approved.filter(function(x){ return x.diff === 'Nhận biết'; }),
+      'Thông hiểu': approved.filter(function(x){ return x.diff === 'Thông hiểu'; }),
+      'Vận dụng': approved.filter(function(x){ return x.diff === 'Vận dụng'; }),
+      'Vận dụng cao': approved.filter(function(x){ return x.diff === 'Vận dụng cao'; })
+    };
+    var picked = []
+      .concat(byDiff['Nhận biết'].slice(0, 4))
+      .concat(byDiff['Thông hiểu'].slice(0, 3))
+      .concat(byDiff['Vận dụng'].slice(0, 2))
+      .concat(byDiff['Vận dụng cao'].slice(0, 1));
+    if(picked.length === 0){
+      picked = approved.slice(0, Math.min(10, approved.length));
+    }
+    var codes = [];
+    for(var i = 0; i < 4; i++){
+      codes.push(buildExamCodeObject(101 + i, picked));
+    }
+    return {
+      title: meta.defaultExamTitle,
+      duration: 45,
+      subject: 'Tất cả môn/lĩnh vực',
+      grade: 'Tất cả khối',
+      createdAt: '2026-12-18 08:30',
+      createdBy: 'ht_demo',
+      counts: { nb: 4, th: 3, vd: 2, vdc: 1 },
+      codes: codes
+    };
+  }
+
+  function loadLevelData(lv){
+    try{
+      var rawBank = localStorage.getItem(storageKeyBank(lv));
+      bank = rawBank ? JSON.parse(rawBank) : clone(LV_DATA[lv]);
+    }catch(e){
+      bank = clone(LV_DATA[lv]);
+    }
+    try{
+      var rawExam = localStorage.getItem(storageKeyExam(lv));
+      examSet = rawExam ? JSON.parse(rawExam) : createDefaultExamSet(lv, bank);
+    }catch(e){
+      examSet = createDefaultExamSet(lv, bank);
+    }
+    activeCodeIndex = 0;
+  }
+
+  function saveBank(){
+    try{ localStorage.setItem(storageKeyBank(LV), JSON.stringify(bank)); }catch(e){}
+  }
+  function saveExamSet(){
+    try{ localStorage.setItem(storageKeyExam(LV), JSON.stringify(examSet)); }catch(e){}
+  }
+
+  // UI Sync for Level & Auth
+  function updateLevelUI(){
+    var meta = LV_META[LV];
+    document.documentElement.setAttribute('data-lv', LV);
+    document.title = 'Ngân hàng câu hỏi & Sinh đề thi – ' + meta.name;
+    $('schoolLogo').textContent = meta.short;
+    $('schoolName').textContent = meta.name;
+    $('schoolSub').textContent = meta.sub;
+    $('footerText').textContent = meta.name + ' – Hệ thống quản lý ngân hàng câu hỏi & sinh đề thi nhiều mã (Dữ liệu mô phỏng phục vụ tập huấn)';
+    $('kpiLevelTag').textContent = 'Cấp ' + meta.code;
+
+    document.querySelectorAll('[data-lv-btn]').forEach(function(btn){
+      btn.classList.toggle('active', btn.getAttribute('data-lv-btn') === LV);
+    });
+
+    populateLevelSelects();
+    $('mTitle').value = meta.defaultExamTitle;
+  }
+
+  function populateLevelSelects(){
+    var meta = LV_META[LV];
+    var fSub = $('fSubject'), fGrd = $('fGrade'), qSub = $('qSubject'), qGrd = $('qGrade'), mSub = $('mSubject'), mGrd = $('mGrade');
+
+    fSub.innerHTML = '<option value="">Tất cả môn/lĩnh vực</option>' + meta.subjects.map(function(s){ return '<option value="'+esc(s)+'">'+esc(s)+'</option>'; }).join('');
+    fGrd.innerHTML = '<option value="">Tất cả khối</option>' + meta.grades.map(function(g){ return '<option value="'+esc(g)+'">'+esc(g)+'</option>'; }).join('');
+
+    qSub.innerHTML = meta.subjects.map(function(s){ return '<option value="'+esc(s)+'">'+esc(s)+'</option>'; }).join('');
+    qGrd.innerHTML = meta.grades.map(function(g){ return '<option value="'+esc(g)+'">'+esc(g)+'</option>'; }).join('');
+
+    mSub.innerHTML = '<option value="">Tất cả môn/lĩnh vực</option>' + meta.subjects.map(function(s){ return '<option value="'+esc(s)+'">'+esc(s)+'</option>'; }).join('');
+    mGrd.innerHTML = '<option value="">Tất cả khối</option>' + meta.grades.map(function(g){ return '<option value="'+esc(g)+'">'+esc(g)+'</option>'; }).join('');
+  }
+
+  function updateAuthUI(){
+    var badge = $('roleBadge');
+    var btnLogout = $('btnLogout');
+    var banner = $('guestBanner');
+
+    if(!currentUser){
+      badge.textContent = 'Khách (Chỉ đọc)';
+      btnLogout.hidden = true;
+      banner.hidden = false;
+      $('guestBannerText').textContent = 'Bạn đã đăng xuất (Chế độ khách chỉ đọc). Đăng nhập lại để thêm, duyệt câu hỏi hoặc sinh đề thi.';
+    } else {
+      badge.textContent = currentUser.label + ' (' + currentUser.username + ')';
+      btnLogout.hidden = false;
+      if(currentUser.role === 'PH'){
+        banner.hidden = false;
+        $('guestBannerText').textContent = 'Tài khoản Phụ huynh chỉ có quyền xem ngân hàng câu hỏi và bản in đề mẫu.';
+      } else {
+        banner.hidden = true;
+      }
+    }
+
+    $('btnAddQuestion').disabled = !canAddQuestion();
+    $('inputImportJson').disabled = !canManageAll();
+    $('lblImportJson').style.opacity = canManageAll() ? '1' : '.45';
+    $('lblImportJson').style.pointerEvents = canManageAll() ? 'auto' : 'none';
+    $('btnRestoreSample').disabled = !canManageAll();
+    $('btnGenerateExam').disabled = !canManageAll();
+    $('matrixRoleHint').textContent = canManageAll() ? 'Quyền: Cho phép sinh đề' : 'Chỉ TT / HT được sinh đề';
+  }
+
+  // Render Question Bank
+  function diffBadgeClass(diff){
+    if(diff === 'Nhận biết') return 'badge-nb';
+    if(diff === 'Thông hiểu') return 'badge-th';
+    if(diff === 'Vận dụng') return 'badge-vd';
+    return 'badge-vdc';
+  }
+
+  function renderKPIs(){
+    var total = bank.length;
+    var approved = bank.filter(function(x){ return x.status === 'approved'; }).length;
+    var draft = total - approved;
+    $('kpiTotal').textContent = total;
+    $('kpiApproved').textContent = approved;
+    $('kpiDraft').textContent = draft;
+    $('kpiExams').textContent = examSet && examSet.codes ? examSet.codes.length : 0;
+  }
+
+  function getFilteredQuestions(){
+    var sub = $('fSubject').value;
+    var grd = $('fGrade').value;
+    var diff = $('fDiff').value;
+    var type = $('fType').value;
+    var status = $('fStatus').value;
+    var kw = $('fSearch').value.trim().toLowerCase();
+
+    return bank.filter(function(item){
+      if(sub && item.subject !== sub) return false;
+      if(grd && item.grade !== grd) return false;
+      if(diff && item.diff !== diff) return false;
+      if(type && item.type !== type) return false;
+      if(status && item.status !== status) return false;
+      if(kw){
+        var hay = (item.id + ' ' + item.stem + ' ' + item.subject + ' ' + item.opts.join(' ')).toLowerCase();
+        if(hay.indexOf(kw) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderQuestionTable(){
+    renderKPIs();
+    var list = getFilteredQuestions();
+    var tbody = $('questionTbody');
+    if(list.length === 0){
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--muted)">Không tìm thấy câu hỏi phù hợp với bộ lọc hiện tại.</td></tr>';
+      return;
+    }
+    var letters = ['A','B','C','D'];
+    tbody.innerHTML = list.map(function(item){
+      var optsHtml = item.opts.map(function(o, idx){
+        var cls = idx === item.ans ? ' class="q-opt-ok"' : '';
+        return '<div'+cls+'>'+letters[idx]+'. '+esc(o)+'</div>';
+      }).join('');
+      var statusBadge = item.status === 'approved'
+        ? '<span class="badge badge-approved">Đã duyệt</span>'
+        : '<span class="badge badge-draft">Nháp</span>';
+
+      var btns = '';
+      if(canManageAll() && item.status === 'draft'){
+        btns += '<button type="button" class="btn btn-success btn-sm" data-act="approve" data-id="'+esc(item.id)+'">Duyệt</button>';
+      }
+      if(canEditQuestion(item)){
+        btns += '<button type="button" class="btn btn-sm" data-act="edit" data-id="'+esc(item.id)+'">Sửa</button>';
+      }
+      if(canManageAll()){
+        btns += '<button type="button" class="btn btn-danger btn-sm" data-act="delete" data-id="'+esc(item.id)+'">Xóa</button>';
+      }
+      if(!btns){
+        btns = '<span style="font-size:12.5px; color:var(--muted)">Chỉ xem</span>';
+      }
+
+      return '<tr>' +
+        '<td><span class="badge badge-code">'+esc(item.id)+'</span></td>' +
+        '<td><div class="q-stem">'+esc(item.stem)+'</div><div class="q-opts">'+optsHtml+'</div></td>' +
+        '<td><div style="font-weight:600">'+esc(item.subject)+'</div><div style="font-size:12.5px; color:var(--muted)">'+esc(item.grade)+'</div></td>' +
+        '<td><span class="badge '+diffBadgeClass(item.diff)+'">'+esc(item.diff)+'</span><div style="font-size:12px; color:var(--muted); margin-top:4px">'+esc(item.type)+'</div></td>' +
+        '<td>'+statusBadge+'<div style="font-size:11.5px; color:var(--muted); margin-top:4px">Tác giả: '+esc(item.author)+'</div></td>' +
+        '<td><div class="row-actions">'+btns+'</div></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  // Matrix & Exam Generation
+  function getMatrixPool(){
+    var sub = $('mSubject').value;
+    var grd = $('mGrade').value;
+    return bank.filter(function(item){
+      if(item.status !== 'approved') return false;
+      if(sub && item.subject !== sub) return false;
+      if(grd && item.grade !== grd) return false;
+      return true;
+    });
+  }
+
+  function updateMatrixAvailability(){
+    var pool = getMatrixPool();
+    var cNB = pool.filter(function(x){ return x.diff === 'Nhận biết'; }).length;
+    var cTH = pool.filter(function(x){ return x.diff === 'Thông hiểu'; }).length;
+    var cVD = pool.filter(function(x){ return x.diff === 'Vận dụng'; }).length;
+    var cVDC = pool.filter(function(x){ return x.diff === 'Vận dụng cao'; }).length;
+
+    var rNB = parseInt($('mNB').value, 10) || 0;
+    var rTH = parseInt($('mTH').value, 10) || 0;
+    var rVD = parseInt($('mVD').value, 10) || 0;
+    var rVDC = parseInt($('mVDC').value, 10) || 0;
+
+    $('availNB').textContent = 'Khả dụng: ' + cNB + ' câu';
+    $('availNB').className = 'matrix-avail' + (rNB > cNB ? ' low' : '');
+    $('availTH').textContent = 'Khả dụng: ' + cTH + ' câu';
+    $('availTH').className = 'matrix-avail' + (rTH > cTH ? ' low' : '');
+    $('availVD').textContent = 'Khả dụng: ' + cVD + ' câu';
+    $('availVD').className = 'matrix-avail' + (rVD > cVD ? ' low' : '');
+    $('availVDC').textContent = 'Khả dụng: ' + cVDC + ' câu';
+    $('availVDC').className = 'matrix-avail' + (rVDC > cVDC ? ' low' : '');
+
+    var total = rNB + rTH + rVD + rVDC;
+    $('matrixSummaryNote').innerHTML = 'Tổng số câu mỗi đề: <strong>' + total + ' câu</strong> (từ ' + pool.length + ' câu đã duyệt)';
+    return { cNB:cNB, cTH:cTH, cVD:cVD, cVDC:cVDC, rNB:rNB, rTH:rTH, rVD:rVD, rVDC:rVDC, pool:pool, total:total };
+  }
+
+  function renderGeneratedExam(){
+    if(!examSet || !examSet.codes || examSet.codes.length === 0){
+      $('examSetBadge').textContent = 'Chưa có bộ đề';
+      $('combinedKeySummary').textContent = 'Hãy cấu hình ma trận và nhấn "Sinh đề thi".';
+      $('combinedKeyHead').innerHTML = '';
+      $('combinedKeyBody').innerHTML = '';
+      $('examCodeTabs').innerHTML = '';
+      $('examCodePreviewList').innerHTML = '';
+      return;
+    }
+
+    $('examSetBadge').textContent = 'Đã sinh ' + examSet.codes.length + ' mã đề';
+    $('combinedKeySummary').textContent = examSet.title + ' • Thời gian: ' + examSet.duration + ' phút • ' + examSet.subject + ' (' + examSet.grade + ') • Tạo lúc ' + examSet.createdAt;
+
+    var letters = ['A','B','C','D'];
+    var headHtml = '<tr><th style="width:64px">Câu</th>' + examSet.codes.map(function(c){
+      return '<th>Mã ' + esc(c.code) + '</th>';
+    }).join('') + '</tr>';
+    $('combinedKeyHead').innerHTML = headHtml;
+
+    var numQ = examSet.codes[0].questions.length;
+    var bodyRows = [];
+    for(var i = 0; i < numQ; i++){
+      var tds = '<td><strong>Câu ' + (i + 1) + '</strong></td>';
+      for(var cIdx = 0; cIdx < examSet.codes.length; cIdx++){
+        var qObj = examSet.codes[cIdx].questions[i];
+        tds += '<td><span class="badge badge-approved">' + letters[qObj.ans] + '</span> <span style="font-size:11.5px; color:var(--muted)">(' + esc(qObj.id) + ')</span></td>';
+      }
+      bodyRows.push('<tr>' + tds + '</tr>');
+    }
+    $('combinedKeyBody').innerHTML = bodyRows.join('');
+
+    if(activeCodeIndex >= examSet.codes.length) activeCodeIndex = 0;
+    $('examCodeTabs').innerHTML = examSet.codes.map(function(c, idx){
+      return '<button type="button" class="code-tab' + (idx === activeCodeIndex ? ' active' : '') + '" data-code-tab="' + idx + '">Mã đề ' + esc(c.code) + '</button>';
+    }).join('');
+
+    var curCode = examSet.codes[activeCodeIndex];
+    $('examCodePreviewList').innerHTML = curCode.questions.map(function(item, idx){
+      var optsHtml = item.opts.map(function(o, oi){
+        var cls = oi === item.ans ? ' class="q-opt-ok"' : '';
+        return '<div'+cls+'><strong>' + letters[oi] + '.</strong> ' + esc(o) + '</div>';
+      }).join('');
+      return '<div class="exam-q-item">' +
+        '<div class="exam-q-head"><span><strong>Câu ' + (idx + 1) + '</strong> • Mã gốc: ' + esc(item.id) + ' • ' + esc(item.subject) + '</span><span class="badge ' + diffBadgeClass(item.diff) + '">' + esc(item.diff) + '</span></div>' +
+        '<div class="q-stem">' + esc(item.stem) + '</div>' +
+        '<div class="q-opts">' + optsHtml + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  // Render A4 Print Preview
+  function populatePrintSelect(){
+    var sel = $('printSelectMode');
+    var prev = sel.value;
+    var html = '';
+    if(examSet && examSet.codes){
+      examSet.codes.forEach(function(c, idx){
+        html += '<option value="code_' + idx + '">Đề thi – Mã đề ' + esc(c.code) + '</option>';
+      });
+      html += '<option value="answer_key">Trang Bảng đáp án tổng hợp (tất cả mã)</option>';
+    }
+    sel.innerHTML = html;
+    if(prev && sel.querySelector('option[value="' + prev + '"]')){
+      sel.value = prev;
+    }
+  }
+
+  function renderA4Preview(){
+    var container = $('a4PreviewContainer');
+    if(!examSet || !examSet.codes || examSet.codes.length === 0){
+      container.innerHTML = '<div class="card" style="text-align:center; padding:32px; color:var(--muted)">Chưa có đề thi được sinh. Vui lòng chuyển sang mục <strong>Ma trận &amp; Sinh đề</strong>.</div>';
+      return;
+    }
+    var meta = LV_META[LV];
+    var mode = $('printSelectMode').value || 'code_0';
+    var showAns = $('printShowAns').checked;
+    var letters = ['A','B','C','D'];
+
+    if(mode === 'answer_key'){
+      var ths = '<th>Câu</th>' + examSet.codes.map(function(c){ return '<th>Mã đề ' + esc(c.code) + '</th>'; }).join('');
+      var numQ = examSet.codes[0].questions.length;
+      var trs = '';
+      for(var i = 0; i < numQ; i++){
+        trs += '<tr><td><strong>' + (i + 1) + '</strong></td>' + examSet.codes.map(function(c){
+          return '<td><strong>' + letters[c.questions[i].ans] + '</strong></td>';
+        }).join('') + '</tr>';
+      }
+      container.innerHTML =
+        '<div class="a4-sheet">' +
+          '<div class="a4-header">' +
+            '<div class="a4-org"><div>' + esc(meta.dept) + '</div><div class="bold">' + esc(meta.name) + '</div><div>──────────</div></div>' +
+            '<div class="a4-exam-meta"><div class="bold">ĐÁP ÁN CHÍNH THỨC</div><div>' + esc(examSet.title) + '</div><div>Môn/Lĩnh vực: ' + esc(examSet.subject) + '</div></div>' +
+          '</div>' +
+          '<h3 style="text-align:center; margin-bottom:12px; font-size:14pt">BẢNG ĐÁP ÁN TỔNG HỢP CÁC MÃ ĐỀ</h3>' +
+          '<table class="a4-key-table"><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table>' +
+          '<div style="margin-top:24px; display:flex; justify-content:space-between; font-size:11.5pt">' +
+            '<div><em>Ghi chú: Đáp án được sinh tự động đồng bộ theo từng mã đề.</em></div>' +
+            '<div style="text-align:center"><strong>NGƯỜI DUYỆT ĐỀ</strong><br><br><br><em>(Ký, ghi rõ họ tên)</em></div>' +
+          '</div>' +
+        '</div>';
+      return;
+    }
+
+    var idx = parseInt(mode.replace('code_',''), 10) || 0;
+    var codeObj = examSet.codes[idx] || examSet.codes[0];
+
+    var qHtml = codeObj.questions.map(function(item, qi){
+      var ansTag = showAns ? '<span class="a4-ans-badge">Đáp án: ' + letters[item.ans] + '</span>' : '';
+      var opts = item.opts.map(function(o, oi){
+        var mark = (showAns && oi === item.ans) ? ' style="font-weight:700; text-decoration:underline"' : '';
+        return '<div' + mark + '><strong>' + letters[oi] + '.</strong> ' + esc(o) + '</div>';
+      }).join('');
+      return '<div class="a4-q"><div class="a4-q-stem"><strong>Câu ' + (qi + 1) + ':</strong> ' + esc(item.stem) + ansTag + '</div><div class="a4-q-opts">' + opts + '</div></div>';
+    }).join('');
+
+    container.innerHTML =
+      '<div class="a4-sheet">' +
+        '<div class="a4-header">' +
+          '<div class="a4-org"><div>' + esc(meta.dept) + '</div><div class="bold">' + esc(meta.name) + '</div><div>──────────</div><div style="font-size:10.5pt; margin-top:4px"><em>Đề thi gồm ' + codeObj.questions.length + ' câu trắc nghiệm</em></div></div>' +
+          '<div class="a4-exam-meta"><div class="bold">' + esc(examSet.title) + '</div><div>Môn/Lĩnh vực: <strong>' + esc(examSet.subject) + '</strong> – ' + esc(examSet.grade) + '</div><div>Thời gian làm bài: ' + esc(examSet.duration) + ' phút (không kể thời gian phát đề)</div><div class="a4-code-box">MÃ ĐỀ: ' + esc(codeObj.code) + '</div></div>' +
+        '</div>' +
+        '<div class="a4-student-info">' +
+          '<div>Họ và tên: ........................................</div>' +
+          '<div>Lớp: .................</div>' +
+          '<div>SBD: ...............</div>' +
+        '</div>' +
+        '<div>' + qHtml + '</div>' +
+        '<div style="text-align:center; margin-top:18px; font-weight:700">——— HẾT ———</div>' +
+      '</div>';
+  }
+
+  // Routing
+  function setRoute(route){
+    var valid = ['ngan-hang','sinh-de','in-de'];
+    if(valid.indexOf(route) === -1) route = 'ngan-hang';
+    document.querySelectorAll('.view').forEach(function(v){
+      v.classList.toggle('active', v.id === 'view-' + route);
+    });
+    document.querySelectorAll('.nav-link').forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('data-route') === route);
+    });
+    if(route === 'sinh-de'){
+      updateMatrixAvailability();
+      renderGeneratedExam();
+    } else if(route === 'in-de'){
+      populatePrintSelect();
+      renderA4Preview();
+    }
+  }
+
+  function handleHash(){
+    var h = (location.hash || '#ngan-hang').replace('#','');
+    setRoute(h);
+  }
+
+  // Switch Level
+  function switchLevel(newLv){
+    if(['MN','TH','THCS','THPT'].indexOf(newLv) === -1 || newLv === LV) return;
+    LV = newLv;
+    document.body.classList.add('lv-switching');
+    setTimeout(function(){ document.body.classList.remove('lv-switching'); }, 360);
+    loadLevelData(LV);
+    updateLevelUI();
+    updateAuthUI();
+    renderQuestionTable();
+    updateMatrixAvailability();
+    renderGeneratedExam();
+    populatePrintSelect();
+    renderA4Preview();
+    showToast('Đã chuyển sang dữ liệu ' + LV_META[LV].name, 'info');
+  }
+
+  // Event Bindings
+  document.querySelectorAll('[data-lv-btn]').forEach(function(btn){
+    btn.addEventListener('click', function(){ switchLevel(btn.getAttribute('data-lv-btn')); });
+  });
+
+  document.querySelectorAll('[data-close-modal]').forEach(function(btn){
+    btn.addEventListener('click', function(){ closeModal(btn.getAttribute('data-close-modal')); });
+  });
+
+  // Login Modal
+  $('btnOpenLogin').addEventListener('click', function(){
+    $('loginError').hidden = true;
+    openModal('loginModal');
+  });
+  $('btnBannerLogin').addEventListener('click', function(){
+    $('loginError').hidden = true;
+    openModal('loginModal');
+  });
+  $('btnLogout').addEventListener('click', function(){
+    currentUser = null;
+    updateAuthUI();
+    renderQuestionTable();
+    showToast('Đã đăng xuất. Đang ở chế độ khách chỉ đọc.', 'info');
+  });
+
+  document.querySelectorAll('[data-demo-user]').forEach(function(pill){
+    pill.addEventListener('click', function(){
+      var u = pill.getAttribute('data-demo-user');
+      var acc = ACCOUNTS[u];
+      if(!acc) return;
+      currentUser = acc;
+      closeModal('loginModal');
+      updateAuthUI();
+      renderQuestionTable();
+      showToast('Đã đăng nhập: ' + acc.label + ' (' + acc.username + ')', 'success');
+    });
+  });
+
+  $('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var u = $('loginUsername').value.trim();
+    var p = $('loginPassword').value;
+    var err = $('loginError');
+    if(!u || !p){
+      err.textContent = 'Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.';
+      err.hidden = false;
+      return;
+    }
+    var acc = ACCOUNTS[u];
+    if(!acc || acc.pass !== p){
+      err.textContent = 'Sai tên đăng nhập hoặc mật khẩu (mật khẩu mẫu: 123456).';
+      err.hidden = false;
+      return;
+    }
+    currentUser = acc;
+    err.hidden = true;
+    closeModal('loginModal');
+    updateAuthUI();
+    renderQuestionTable();
+    showToast('Đăng nhập thành công: ' + acc.label, 'success');
+  });
+
+  // Filters
+  ['fSubject','fGrade','fDiff','fType','fStatus'].forEach(function(id){
+    $(id).addEventListener('change', renderQuestionTable);
+  });
+  $('fSearch').addEventListener('input', renderQuestionTable);
+
+  // Add / Edit Question
+  $('btnAddQuestion').addEventListener('click', function(){
+    if(!canAddQuestion()){ showToast('Bạn không có quyền thêm câu hỏi.', 'error'); return; }
+    $('qModalTitle').textContent = 'Thêm câu hỏi mới';
+    $('qFormError').hidden = true;
+    $('qId').value = '';
+    $('qStem').value = '';
+    $('qOptA').value = '';
+    $('qOptB').value = '';
+    $('qOptC').value = '';
+    $('qOptD').value = '';
+    $('qAnswer').value = '0';
+    $('qExplain').value = '';
+    $('qStatus').value = canManageAll() ? 'approved' : 'draft';
+    $('qStatus').disabled = !canManageAll();
+    openModal('questionModal');
+  });
+
+  $('questionTbody').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-act]');
+    if(!btn) return;
+    var act = btn.getAttribute('data-act');
+    var id = btn.getAttribute('data-id');
+    var idx = bank.findIndex(function(x){ return x.id === id; });
+    if(idx === -1) return;
+    var item = bank[idx];
+
+    if(act === 'approve'){
+      if(!canManageAll()) return;
+      item.status = 'approved';
+      saveBank();
+      renderQuestionTable();
+      updateMatrixAvailability();
+      showToast('Đã duyệt câu hỏi ' + id, 'success');
+    } else if(act === 'edit'){
+      if(!canEditQuestion(item)) return;
+      $('qModalTitle').textContent = 'Chỉnh sửa câu hỏi ' + id;
+      $('qFormError').hidden = true;
+      $('qId').value = item.id;
+      $('qSubject').value = item.subject;
+      $('qGrade').value = item.grade;
+      $('qDiff').value = item.diff;
+      $('qType').value = item.type;
+      $('qStem').value = item.stem;
+      $('qOptA').value = item.opts[0] || '';
+      $('qOptB').value = item.opts[1] || '';
+      $('qOptC').value = item.opts[2] || '';
+      $('qOptD').value = item.opts[3] || '';
+      $('qAnswer').value = String(item.ans);
+      $('qExplain').value = item.explain || '';
+      $('qStatus').value = item.status;
+      $('qStatus').disabled = !canManageAll();
+      openModal('questionModal');
+    } else if(act === 'delete'){
+      if(!canManageAll()) return;
+      $('confirmTitle').textContent = 'Xác nhận xóa câu hỏi';
+      $('confirmMessage').textContent = 'Bạn có chắc chắn muốn xóa câu hỏi "' + id + '" khỏi ngân hàng? Thao tác này không thể hoàn tác.';
+      pendingConfirmAction = function(){
+        bank.splice(idx, 1);
+        saveBank();
+        renderQuestionTable();
+        updateMatrixAvailability();
+        showToast('Đã xóa câu hỏi ' + id, 'info');
+      };
+      openModal('confirmModal');
+    }
+  });
+
+  $('questionForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var err = $('qFormError');
+    var stem = $('qStem').value.trim();
+    var oA = $('qOptA').value.trim();
+    var oB = $('qOptB').value.trim();
+    var oC = $('qOptC').value.trim();
+    var oD = $('qOptD').value.trim();
+    if(!stem || !oA || !oB || !oC || !oD){
+      err.textContent = 'Vui lòng điền đầy đủ nội dung câu hỏi và cả 4 lựa chọn A, B, C, D.';
+      err.hidden = false;
+      return;
+    }
+    err.hidden = true;
+    var existingId = $('qId').value;
+    var payload = {
+      id: existingId || (LV_META[LV].short + String(Math.floor(100 + Math.random() * 900))),
+      subject: $('qSubject').value,
+      grade: $('qGrade').value,
+      diff: $('qDiff').value,
+      type: $('qType').value,
+      stem: stem,
+      opts: [oA, oB, oC, oD],
+      ans: parseInt($('qAnswer').value, 10) || 0,
+      explain: $('qExplain').value.trim(),
+      status: canManageAll() ? $('qStatus').value : 'draft',
+      author: currentUser ? currentUser.username : 'gv_demo'
+    };
+
+    if(existingId){
+      var idx = bank.findIndex(function(x){ return x.id === existingId; });
+      if(idx >= 0){
+        payload.author = bank[idx].author;
+        bank[idx] = payload;
+      }
+      showToast('Đã cập nhật câu hỏi ' + payload.id, 'success');
+    } else {
+      bank.unshift(payload);
+      showToast('Đã thêm câu hỏi mới ' + payload.id, 'success');
+    }
+    saveBank();
+    closeModal('questionModal');
+    renderQuestionTable();
+    updateMatrixAvailability();
+  });
+
+  // Confirm Modal
+  $('btnConfirmOk').addEventListener('click', function(){
+    closeModal('confirmModal');
+    if(typeof pendingConfirmAction === 'function'){
+      var fn = pendingConfirmAction;
+      pendingConfirmAction = null;
+      fn();
+    }
+  });
+
+  // Export / Import / Restore
+  $('btnExportJson').addEventListener('click', function(){
+    var blob = new Blob([JSON.stringify(bank, null, 2)], { type:'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'ngan-hang-cau-hoi-' + LV.toLowerCase() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('Đã xuất tệp JSON ngân hàng câu hỏi ' + LV, 'success');
+  });
+
+  $('inputImportJson').addEventListener('change', function(e){
+    var file = e.target.files[0];
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var parsed = JSON.parse(reader.result);
+        if(!Array.isArray(parsed) || parsed.length === 0) throw new Error('Invalid');
+        bank = parsed;
+        saveBank();
+        renderQuestionTable();
+        updateMatrixAvailability();
+        showToast('Đã nhập ' + parsed.length + ' câu hỏi từ JSON.', 'success');
+      }catch(err){
+        showToast('Tệp JSON không đúng định dạng ngân hàng câu hỏi.', 'error');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  $('btnRestoreSample').addEventListener('click', function(){
+    if(!canManageAll()) return;
+    $('confirmTitle').textContent = 'Khôi phục dữ liệu mẫu';
+    $('confirmMessage').textContent = 'Khôi phục lại 20 câu hỏi mẫu và bộ đề mặc định cho cấp ' + LV + '? Các thay đổi hiện tại của cấp này sẽ được đặt lại.';
+    pendingConfirmAction = function(){
+      localStorage.removeItem(storageKeyBank(LV));
+      localStorage.removeItem(storageKeyExam(LV));
+      loadLevelData(LV);
+      renderQuestionTable();
+      updateMatrixAvailability();
+      renderGeneratedExam();
+      populatePrintSelect();
+      renderA4Preview();
+      showToast('Đã khôi phục dữ liệu mẫu cấp ' + LV, 'success');
+    };
+    openModal('confirmModal');
+  });
+
+  // Matrix events
+  ['mSubject','mGrade','mNB','mTH','mVD','mVDC'].forEach(function(id){
+    $(id).addEventListener('input', updateMatrixAvailability);
+    $(id).addEventListener('change', updateMatrixAvailability);
+  });
+
+  $('btnGenerateExam').addEventListener('click', function(){
+    if(!canManageAll()){
+      showToast('Chỉ Tổ trưởng CM hoặc Hiệu trưởng mới có quyền sinh đề chính thức.', 'error');
+      return;
+    }
+    var errEl = $('matrixError');
+    var title = $('mTitle').value.trim();
+    var duration = parseInt($('mDuration').value, 10);
+    var numCodes = parseInt($('mNumCodes').value, 10);
+    var startCode = parseInt($('mStartCode').value, 10) || 101;
+    var info = updateMatrixAvailability();
+
+    if(!title || isNaN(duration) || duration < 5){
+      errEl.textContent = 'Vui lòng nhập tên kỳ kiểm tra và thời gian làm bài hợp lệ (>= 5 phút).';
+      errEl.hidden = false;
+      return;
+    }
+    if(info.total <= 0){
+      errEl.textContent = 'Tổng số câu hỏi trong ma trận phải lớn hơn 0.';
+      errEl.hidden = false;
+      return;
+    }
+    if(isNaN(numCodes) || numCodes < 1 || numCodes > 8){
+      errEl.textContent = 'Số lượng mã đề phải từ 1 đến 8.';
+      errEl.hidden = false;
+      return;
+    }
+    var shortages = [];
+    if(info.rNB > info.cNB) shortages.push('Nhận biết (cần ' + info.rNB + ', có ' + info.cNB + ')');
+    if(info.rTH > info.cTH) shortages.push('Thông hiểu (cần ' + info.rTH + ', có ' + info.cTH + ')');
+    if(info.rVD > info.cVD) shortages.push('Vận dụng (cần ' + info.rVD + ', có ' + info.cVD + ')');
+    if(info.rVDC > info.cVDC) shortages.push('Vận dụng cao (cần ' + info.rVDC + ', có ' + info.cVDC + ')');
+
+    if(shortages.length > 0){
+      errEl.textContent = 'Ngân hàng câu hỏi đã duyệt không đủ theo ma trận: ' + shortages.join('; ') + '.';
+      errEl.hidden = false;
+      showToast('Không đủ câu hỏi đã duyệt theo ma trận!', 'error');
+      return;
+    }
+    errEl.hidden = true;
+
+    var poolNB = shuffleArray(info.pool.filter(function(x){ return x.diff === 'Nhận biết'; })).slice(0, info.rNB);
+    var poolTH = shuffleArray(info.pool.filter(function(x){ return x.diff === 'Thông hiểu'; })).slice(0, info.rTH);
+    var poolVD = shuffleArray(info.pool.filter(function(x){ return x.diff === 'Vận dụng'; })).slice(0, info.rVD);
+    var poolVDC = shuffleArray(info.pool.filter(function(x){ return x.diff === 'Vận dụng cao'; })).slice(0, info.rVDC);
+    var selectedBase = poolNB.concat(poolTH, poolVD, poolVDC);
+
+    var codes = [];
+    for(var i = 0; i < numCodes; i++){
+      codes.push(buildExamCodeObject(startCode + i, selectedBase));
+    }
+
+    var now = new Date();
+    var ts = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0') + ' ' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+    examSet = {
+      title: title,
+      duration: duration,
+      subject: $('mSubject').value || 'Tất cả môn/lĩnh vực',
+      grade: $('mGrade').value || 'Tất cả khối',
+      createdAt: ts,
+      createdBy: currentUser.username,
+      counts: { nb: info.rNB, th: info.rTH, vd: info.rVD, vdc: info.rVDC },
+      codes: codes
+    };
+    activeCodeIndex = 0;
+    saveExamSet();
+    renderKPIs();
+    renderGeneratedExam();
+    populatePrintSelect();
+    renderA4Preview();
+    showToast('Đã sinh thành công ' + numCodes + ' mã đề (' + startCode + '–' + (startCode + numCodes - 1) + ')!', 'success');
+  });
+
+  $('examCodeTabs').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-code-tab]');
+    if(!btn) return;
+    activeCodeIndex = parseInt(btn.getAttribute('data-code-tab'), 10) || 0;
+    renderGeneratedExam();
+  });
+
+  // Print View events
+  $('printSelectMode').addEventListener('change', renderA4Preview);
+  $('printShowAns').addEventListener('change', renderA4Preview);
+  $('btnPrintA4').addEventListener('click', function(){
+    window.print();
+  });
+
+  // Init
+  window.addEventListener('hashchange', handleHash);
+  loadLevelData(LV);
+  updateLevelUI();
+  updateAuthUI();
+  renderQuestionTable();
+  updateMatrixAvailability();
+  renderGeneratedExam();
+  populatePrintSelect();
+  renderA4Preview();
+  handleHash();
+})();
+</script>
+</body>
+</html>

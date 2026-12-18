@@ -4,9 +4,9 @@ import { promptKeys } from '../../src/lib/schoolSystems';
 import { STAGE_BRIEF, standalonePrompt, desktopAgentPrompt } from '../../src/lib/agentProjectBrief';
 
 describe('Dự án tác tử AI 9 chặng', () => {
-  it('có 9 chặng liên tiếp, chặng 1–8 gắn buổi b1–b8', () => {
-    expect(STAGES.map((s) => s.order)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
-    STAGES.filter((s) => s.order > 0).forEach((s) => expect(s.session).toBe(`b${s.order}`));
+  it('có 11 chặng liên tiếp, chặng 1–8 gắn buổi b1–b8', () => {
+    expect(STAGES.map((s) => s.order)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    STAGES.filter((s) => s.order >= 1 && s.order <= 8).forEach((s) => expect(s.session).toBe(`b${s.order}`));
   });
 
   it('mọi tham số trong câu lệnh đều có ô nhập; không có tham số thừa', () => {

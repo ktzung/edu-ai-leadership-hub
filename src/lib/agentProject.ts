@@ -97,9 +97,9 @@ export const STAGE_LEVEL_PARAMS: Record<string, Partial<Record<LevelKey, Record<
     THPT: { van_de_uu_tien: 'phân tích phổ điểm thi thử còn thủ công; duyệt hồ sơ giấy tốn thời gian; cần thư viện Kỹ năng AI dùng chung và bảo mật dữ liệu lớp 12' },
   },
   c9: {
-    MN: { mon_hoc: 'Khám phá & Nhận biết', dang_cau_hoi: 'chọn hình đúng, ghép cặp, câu hỏi gợi mở', so_ma_de: '2' },
-    TH: { mon_hoc: 'Toán & Tiếng Việt', dang_cau_hoi: 'nhiều lựa chọn, điền khuyết, tự luận ngắn', so_ma_de: '2' },
-    THPT: { mon_hoc: 'Toán / Ngữ văn / Tổ hợp', dang_cau_hoi: 'nhiều lựa chọn, đúng/sai, trả lời ngắn', so_ma_de: '4' },
+    MN: { mon_hoc: 'Phát triển nhận thức / Ngôn ngữ / Thể chất / Thẩm mỹ', dang_cau_hoi: 'chọn hình đúng, ghép cặp, tình huống sư phạm, câu hỏi mở', so_ma_de: '2' },
+    TH: { mon_hoc: 'Toán / Tiếng Việt / Khoa học / Tiếng Anh / Tin học', dang_cau_hoi: 'nhiều lựa chọn, đúng/sai, trả lời ngắn, tự luận', so_ma_de: '2' },
+    THPT: { mon_hoc: 'Toán học / Vật lí / Hóa học / Ngữ văn / Tiếng Anh / Tin học', dang_cau_hoi: 'nhiều lựa chọn, đúng/sai, trả lời ngắn, tự luận', so_ma_de: '4' },
   },
   c10: {
     MN: { chu_de_tro_choi: 'Thế giới động vật, hoa quả và an toàn giao thông', so_doi_choi: '2', thoi_luong_cau: '30 giây' },
@@ -625,25 +625,27 @@ Trước khi viết mã, hãy hỏi tôi tối đa 3 câu để làm rõ yêu c�
       { title: 'Kiểm tra bản in A4', detail: ['Mở mục In đề thi, bấm In / Xuất PDF để kiểm tra đề thi và bảng đáp án tách trang rõ ràng, không dính nút bấm.'] },
     ],
     params: [
-      P('mon_hoc', 'Môn học / Lĩnh vực', 'Toán'),
+      P('mon_hoc', 'Môn học / Lĩnh vực', 'Toán / Ngữ văn / KHTN / Lịch sử & Địa lí / Tiếng Anh / Tin học'),
       P('dang_cau_hoi', 'Dạng câu hỏi', 'nhiều lựa chọn, đúng/sai, trả lời ngắn, tự luận'),
       P('so_ma_de', 'Số mã đề trộn', '4'),
     ],
     prompt: `Tiếp tục phát triển khu nội bộ của website {{ten_truong}} ({{cap_hoc}}). Thêm nhóm "Ngân hàng đề thi" vào menu khu nội bộ.
 
-1. QUẢN LÝ NGÂN HÀNG CÂU HỎI (CRUD & PHÊ DUYỆT)
-- Môn học mặc định: {{mon_hoc}}; dạng câu hỏi: {{dang_cau_hoi}}.
-- Bảng câu hỏi có bộ lọc theo: môn/chủ đề, khối lớp, mức độ (Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao), dạng câu hỏi, trạng thái (Bản nháp, Chờ duyệt, Đã duyệt).
-- Biểu mẫu Thêm / Sửa câu hỏi chi tiết: nội dung câu hỏi, đáp án/phương án lựa chọn, đáp án đúng, giải thích ngắn, mức độ, yêu cầu cần đạt.
-- Phân quyền: Giáo viên soạn/sửa câu hỏi của mình; Tổ trưởng/PHT duyệt vào ngân hàng hoặc xóa.
+1. QUẢN LÝ NGÂN HÀNG CÂU HỎI (ĐA MÔN · ≥ 100 CÂU/MÔN/KHỐI · PHÂN TRANG)
+- Môn học hỗ trợ: {{mon_hoc}}; dạng câu hỏi: {{dang_cau_hoi}}.
+- Tạo sẵn ngân hàng câu hỏi mẫu phong phú (bảo đảm mỗi môn × mỗi khối có tối thiểu 100 câu trắc nghiệm đã duyệt chia đều 4 mức độ và tối thiểu 4 câu Tự luận cho các môn đặc thù); bảng câu hỏi có phân trang 25 câu/trang để hiển thị nhanh.
+- Bộ lọc theo: môn/chủ đề, khối lớp, mức độ (Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao), dạng câu hỏi (kể cả Tự luận), trạng thái (Bản nháp, Đã duyệt).
+- Biểu mẫu Thêm / Sửa câu hỏi chi tiết: khi chọn dạng "Tự luận", ẩn 4 phương án A/B/C/D và chuyển ô giải thích thành "Hướng dẫn chấm / Gợi ý đáp án".
+- Phân quyền: Giáo viên soạn/sửa câu hỏi nháp của mình; Tổ trưởng/Hiệu trưởng duyệt vào ngân hàng hoặc xóa.
 
-2. CẤU HÌNH MA TRẬN VÀ SINH ĐỀ THI
-- Cho phép nhập tên kỳ kiểm tra, thời gian làm bài, chọn khối/môn, số lượng câu cho từng mức độ và số mã đề cần sinh ({{so_ma_de}} mã đề, ví dụ 101, 102, 103, 104).
-- Kiểm tra đủ số câu trong ngân hàng trước khi sinh; tự động chọn câu ngẫu nhiên theo ma trận, trộn thứ tự câu hỏi và phương án A/B/C/D cho từng mã đề.
-- Tạo bảng đáp án tổng hợp cho tất cả mã đề vừa sinh.
+2. CẤU HÌNH MA TRẬN, TIÊU NGỮ VÀ SINH ĐỀ THI (TRẮC NGHIỆM + TỰ LUẬN)
+- Cho phép chỉnh sửa thông tin tiêu đề đề thi theo mô hình chính quyền 2 cấp (không còn Phòng Giáo dục): Cơ quan chủ quản (mặc định "SỞ GIÁO DỤC VÀ ĐÀO TẠO"), Tên trường, Quốc hiệu ("CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"), Tiêu ngữ ("Độc lập - Tự do - Hạnh phúc"), Năm học.
+- Có nút chọn nhanh mẫu ma trận (Đề 15 phút, Đề giữa kỳ, Đề cuối kỳ), ô nhập số câu cho 4 mức độ Trắc nghiệm và ô "Số câu Tự luận" (mặc định 2 câu với Ngữ văn/Tiếng Việt); nhập số mã đề cần sinh ({{so_ma_de}} mã đề, ví dụ 101–104).
+- Kiểm tra đủ số câu khả dụng trước khi sinh; tự động trộn thứ tự câu hỏi và phương án A/B/C/D cho Phần I (Trắc nghiệm) và kèm Phần II (Tự luận).
+- Tạo bảng đáp án tổng hợp cho tất cả mã đề kèm Hướng dẫn chấm Phần II Tự luận.
 
 3. IN ĐỀ THI CHUẨN A4
-- Giao diện xem trước đề thi theo khổ giấy A4 (quốc hiệu/tiêu đề trường, tên kỳ kiểm tra, ô ghi mã đề, danh sách câu hỏi, trang đáp án riêng).
+- Giao diện xem trước đề thi theo khổ giấy A4 hiển thị đúng Cơ quan chủ quản, Tên trường, Quốc hiệu, Tiêu ngữ, Năm học, tách rõ PHẦN I. TRẮC NGHIỆM và PHẦN II. TỰ LUẬN, kèm trang đáp án riêng.
 - Nút "In đề thi (PDF)" dùng CSS in chuẩn (ẩn thanh điều hướng, nút bấm khi in).
 
 4. YÊU CẦU THEO CẤP HỌC

@@ -104,14 +104,14 @@ export const STAGE_BRIEF: Record<string, StageBrief> = {
     standaloneIntro: 'trang đề án ứng dụng chuyển đổi số và AI giai đoạn 2026–2030 của nhà trường kèm trang tổng hợp 7 sản phẩm P1–P7',
   },
   c9: {
-    inputs: ['15–20 câu hỏi mẫu phân loại theo môn, khối và mức độ.', 'Thông số ma trận đề: số câu từng mức độ và số mã đề cần trộn.'],
-    objectives: ['Quản lý ngân hàng câu hỏi tập trung có phân quyền duyệt.', 'Tự động sinh nhiều mã đề trộn câu hỏi và phương án A/B/C/D theo ma trận.', 'Xuất và in được đề thi kèm bảng đáp án chuẩn khổ giấy A4.'],
+    inputs: ['Ngân hàng câu hỏi nhiều môn, nhiều khối (hoặc sinh dữ liệu mẫu ≥ 100 câu/môn/khối).', 'Thông số ma trận đề (4 mức độ trắc nghiệm + số câu tự luận) và thông tin tiêu ngữ, cơ quan chủ quản (Sở GD&ĐT và Trường).'],
+    objectives: ['Quản lý ngân hàng câu hỏi tập trung có phân quyền duyệt và phân trang nhanh.', 'Cấu hình ma trận gồm cả Phần I Trắc nghiệm và Phần II Tự luận; tự động trộn nhiều mã đề.', 'Chỉnh sửa tiêu ngữ, cơ quan chủ quản theo mô hình chính quyền 2 cấp và in đề thi A4 kèm hướng dẫn chấm.'],
     outputs: [
-      { name: 'Ngân hàng câu hỏi (CRUD & duyệt)', desc: 'Bảng lọc theo môn, khối, mức độ, trạng thái; form thêm/sửa chi tiết, duyệt câu hỏi.' },
-      { name: 'Cấu hình ma trận & Sinh đề', desc: 'Chọn số câu theo từng mức độ, sinh {{so_ma_de}} mã đề trộn tự động kèm bảng đáp án.' },
-      { name: 'Bản in đề thi A4', desc: 'Xem trước khổ giấy A4, tiêu đề trường, mã đề, trang đáp án riêng; bấm In (PDF) gọn sạch.' },
+      { name: 'Ngân hàng câu hỏi (≥ 100 câu/môn/khối)', desc: 'Bảng phân trang 25 câu/trang, lọc đa tiêu chí, form thêm/sửa hỗ trợ cả câu Trắc nghiệm và Tự luận.' },
+      { name: 'Cấu hình ma trận, Tiêu ngữ & Sinh đề', desc: 'Sửa được Cơ quan chủ quản (Sở GD&ĐT), Tên trường, Quốc hiệu, Tiêu ngữ; sinh {{so_ma_de}} mã đề + Phần II Tự luận.' },
+      { name: 'Bản in đề thi A4', desc: 'Hiển thị rõ Phần I Trắc nghiệm, Phần II Tự luận, bảng đáp án tổng hợp và hướng dẫn chấm tự luận.' },
     ],
-    standaloneIntro: 'ứng dụng quản lý ngân hàng câu hỏi, cấu hình ma trận, sinh nhiều mã đề trộn tự động và in đề thi khổ A4',
+    standaloneIntro: 'ứng dụng quản lý ngân hàng câu hỏi (≥ 100 câu/môn/khối, có Tự luận), cấu hình ma trận & tiêu ngữ (Sở GD&ĐT – Trường), sinh nhiều mã đề và in đề thi khổ A4',
   },
   c10: {
     inputs: ['Bộ 10–15 câu hỏi trắc nghiệm và 3–5 ô chữ theo chủ đề bài học.', 'Tên các đội/nhóm chơi và thời gian mỗi câu.'],

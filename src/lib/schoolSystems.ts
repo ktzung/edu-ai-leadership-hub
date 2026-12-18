@@ -81,7 +81,7 @@ export const SYSTEMS: SchoolSystem[] = [
     icon: 'M3 4h18v16H3zM3 9h18M7 6.5h.01M10 6.5h.01M7 13h6m-6 3h4M16 13h2v3h-2z',
     purpose: 'Kênh thông tin chính thức: tin tức, công khai theo quy định, tuyển sinh, liên hệ.',
     users: ['Ban giám hiệu', 'Tổ Văn phòng', 'Phụ huynh, cộng đồng'],
-    checkFirst: 'Kiểm tra trường đã có tên miền và trang thông tin do Sở hoặc Phòng cấp chưa; nếu có, chỉ bổ sung chuyên mục còn thiếu.',
+    checkFirst: 'Kiểm tra trường đã có tên miền và trang thông tin do Sở Giáo dục hoặc địa phương cấp chưa; nếu có, chỉ bổ sung chuyên mục còn thiếu.',
     problem: 'Thông tin của trường đang phân tán trên mạng xã hội, khó tra cứu; các nội dung công khai bắt buộc chưa được cập nhật đúng hạn. Trường cần một website chính thức tại địa chỉ {{ten_mien}}.',
     goals: [
       'Phụ huynh tìm được thông tin cần thiết trong không quá 3 lần bấm.',
@@ -141,7 +141,7 @@ export const SYSTEMS: SchoolSystem[] = [
     icon: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13l2 2 4-4M9 18h6',
     purpose: 'Nhận hồ sơ, kiểm tra điều kiện, thông báo kết quả tuyển sinh minh bạch.',
     users: ['Hội đồng tuyển sinh', 'Tổ Văn phòng', 'Phụ huynh, thí sinh'],
-    checkFirst: 'Nhiều địa phương đã có cổng tuyển sinh tập trung của Sở hoặc Phòng. Chỉ xây khi địa phương cho phép trường tự tổ chức, hoặc dùng làm công cụ hỗ trợ nội bộ.',
+    checkFirst: 'Nhiều địa phương đã có cổng tuyển sinh tập trung của Sở Giáo dục. Chỉ xây khi địa phương cho phép trường tự tổ chức, hoặc dùng làm công cụ hỗ trợ nội bộ.',
     problem: 'Mùa tuyển sinh phụ huynh xếp hàng nộp hồ sơ giấy; việc đối chiếu tuyến, độ tuổi tốn nhiều công. Trường cần hỗ trợ tuyển sinh {{khoi_tuyen}} với chỉ tiêu {{chi_tieu}}.',
     goals: ['Phụ huynh nộp hồ sơ và tra cứu trạng thái trực tuyến.', 'Hội đồng lọc hồ sơ theo điều kiện, phát hiện hồ sơ trùng.', 'Công bố kết quả đúng thời gian theo kế hoạch.'],
     roles: ['Chủ tịch hội đồng: phê duyệt danh sách, công bố kết quả.', 'Thư ký, cán bộ tiếp nhận: kiểm tra hồ sơ, yêu cầu bổ sung.', 'Phụ huynh: nộp hồ sơ, tra cứu trạng thái của hồ sơ mình.'],
@@ -157,7 +157,7 @@ export const SYSTEMS: SchoolSystem[] = [
     privacy: ['Minh chứng cư trú, giấy khai sinh là dữ liệu cá nhân: giới hạn quyền xem cho cán bộ tiếp nhận; xóa bản sao sau thời hạn lưu trữ quy định.', 'Trang tra cứu chỉ trả kết quả khi nhập đúng mã hồ sơ và ngày sinh.'],
     legal: ['Quy chế tuyển sinh hiện hành của Bộ Giáo dục và Đào tạo và kế hoạch tuyển sinh năm học của địa phương.'],
     acceptance: ['Nộp thử 30 hồ sơ mẫu, trong đó 3 hồ sơ trùng: hệ thống cảnh báo đủ 3.', 'Danh sách xuất ra khớp mẫu báo cáo, không sai lệch cột.'],
-    params: [P('khoi_tuyen', 'Khối tuyển sinh', 'lớp 6'), P('chi_tieu', 'Chỉ tiêu', '270 học sinh (6 lớp)'), P('mau_bao_cao', 'Mẫu báo cáo cần xuất', 'mẫu danh sách trúng tuyển của Phòng Giáo dục')],
+    params: [P('khoi_tuyen', 'Khối tuyển sinh', 'lớp 6'), P('chi_tieu', 'Chỉ tiêu', '270 học sinh (6 lớp)'), P('mau_bao_cao', 'Mẫu báo cáo cần xuất', 'mẫu danh sách trúng tuyển của Sở Giáo dục và Đào tạo')],
   },
 
   // ───────────── B. CHUYÊN MÔN & DẠY HỌC ─────────────
@@ -259,7 +259,7 @@ export const SYSTEMS: SchoolSystem[] = [
     icon: 'M3 6l9 6 9-6M3 6h18v12H3zM15 15l2 2 4-4',
     purpose: 'Vào sổ văn bản đến, đi; giao xử lý, theo dõi hạn; trình ký và lưu trữ điện tử.',
     users: ['Văn thư', 'Ban giám hiệu', 'Tổ trưởng, cá nhân được giao xử lý'],
-    checkFirst: 'Nếu Sở hoặc Phòng đã triển khai hệ thống quản lý văn bản và điều hành dùng chung, sử dụng hệ thống đó; chỉ xây công cụ theo dõi hạn xử lý nội bộ.',
+    checkFirst: 'Nếu Sở Giáo dục đã triển khai hệ thống quản lý văn bản và điều hành dùng chung, sử dụng hệ thống đó; chỉ xây công cụ theo dõi hạn xử lý nội bộ.',
     problem: 'Văn bản đến qua thư điện tử, hệ thống của cấp trên và bản giấy; khó theo dõi ai xử lý, còn hạn bao lâu. Trường cần sổ văn bản điện tử với khoảng {{so_van_ban}} văn bản mỗi năm.',
     goals: ['Không văn bản nào quá hạn xử lý mà không được cảnh báo.', 'Tra cứu văn bản theo số, ngày, cơ quan ban hành, trích yếu trong vài giây.', 'Lưu trữ điện tử đúng quy định công tác văn thư.'],
     roles: ['Văn thư: vào sổ, phân loại, đóng dấu số.', 'Hiệu trưởng: phân công xử lý, ký duyệt.', 'Người được giao: cập nhật tiến độ, nộp kết quả.'],

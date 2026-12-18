@@ -5,7 +5,7 @@ const { compact = false } = Astro.props;
 ---
 <section class={`card proj-settings ${compact ? 'compact' : ''}`} aria-labelledby="ps-title">
   <h2 id="ps-title">{compact ? 'Thông tin chung của trường' : 'Thông tin chung của trường (điền một lần)'}</h2>
-  {!compact && <p class="hint">Tự động điền vào câu lệnh của cả 9 chặng và lưu trên trình duyệt của bạn. Chỉ dùng tên trường giả lập hoặc thông tin công khai.</p>}
+  {!compact && <p class="hint">Tự động điền vào câu lệnh của cả 11 chặng và lưu trên trình duyệt của bạn. Chỉ dùng tên trường giả lập hoặc thông tin công khai.</p>}
   <div class="ps-grid">
     <label><span>Cấp học</span>
       <select data-proj-level>

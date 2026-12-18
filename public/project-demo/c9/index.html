@@ -391,6 +391,8 @@
           <select id="fType">
             <option value="">Tất cả dạng</option>
             <option value="Trắc nghiệm 4 lựa chọn">Trắc nghiệm 4 lựa chọn</option>
+            <option value="Đúng / Sai">Đúng / Sai</option>
+            <option value="Trả lời ngắn">Trả lời ngắn</option>
             <option value="Tình huống sư phạm">Tình huống sư phạm</option>
           </select>
         </div>
@@ -464,6 +466,13 @@
             <label for="mGrade">Khối / Độ tuổi</label>
             <select id="mGrade"></select>
           </div>
+        </div>
+
+        <div style="margin-top:12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+          <span style="font-size:12.5px; font-weight:600; color:var(--muted)">Mẫu nhanh:</span>
+          <button type="button" class="btn btn-sm" data-matrix-preset="15p">Đề 15 phút (8 câu)</button>
+          <button type="button" class="btn btn-sm" data-matrix-preset="gk">Đề giữa kỳ (12 câu)</button>
+          <button type="button" class="btn btn-sm" data-matrix-preset="ck">Đề cuối kỳ (20 câu)</button>
         </div>
 
         <div class="matrix-grid">
@@ -625,6 +634,8 @@
           <label for="qType">Dạng câu hỏi <span class="req">*</span></label>
           <select id="qType">
             <option value="Trắc nghiệm 4 lựa chọn">Trắc nghiệm 4 lựa chọn</option>
+            <option value="Đúng / Sai">Đúng / Sai</option>
+            <option value="Trả lời ngắn">Trả lời ngắn</option>
             <option value="Tình huống sư phạm">Tình huống sư phạm</option>
           </select>
         </div>
@@ -727,7 +738,7 @@
       code:'TH', name:'Trường Tiểu học Minh Họa', short:'TH',
       dept:'PHÒNG GIÁO DỤC VÀ ĐÀO TẠO',
       sub:'Ngân hàng câu hỏi & Sinh đề kiểm tra định kỳ Tiểu học',
-      subjects:['Toán','Tiếng Việt','Tự nhiên & Xã hội / Khoa học','Tiếng Anh'],
+      subjects:['Toán','Tiếng Việt','Tự nhiên & Xã hội / Khoa học','Tiếng Anh','Tin học & Công nghệ'],
       grades:['Khối 1','Khối 2','Khối 3','Khối 4','Khối 5'],
       defaultExamTitle:'Đề kiểm tra định kỳ giữa học kỳ I'
     },
@@ -735,7 +746,7 @@
       code:'THCS', name:'Trường THCS Minh Họa', short:'THCS',
       dept:'PHÒNG GIÁO DỤC VÀ ĐÀO TẠO',
       sub:'Hệ thống Ngân hàng câu hỏi & Sinh đề thi nhiều mã',
-      subjects:['Toán','Ngữ văn','Khoa học tự nhiên','Tiếng Anh'],
+      subjects:['Toán','Ngữ văn','Khoa học tự nhiên','Lịch sử & Địa lí','Tiếng Anh','Tin học'],
       grades:['Khối 6','Khối 7','Khối 8','Khối 9'],
       defaultExamTitle:'Đề kiểm tra giữa học kỳ I'
     },
@@ -743,7 +754,7 @@
       code:'THPT', name:'Trường THPT Minh Họa', short:'THPT',
       dept:'SỞ GIÁO DỤC VÀ ĐÀO TẠO',
       sub:'Ngân hàng câu hỏi & Ma trận đề thi chuẩn THPT',
-      subjects:['Toán học','Vật lí','Hóa học','Tiếng Anh'],
+      subjects:['Toán học','Vật lí','Hóa học','Ngữ văn','Tiếng Anh','Tin học'],
       grades:['Khối 10','Khối 11','Khối 12'],
       defaultExamTitle:'Đề kiểm tra đánh giá giữa học kỳ I'
     }
@@ -755,92 +766,271 @@
 
   var LV_DATA = {
     MN: [
+      // Phát triển nhận thức (12)
       q('MN01','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Hình tròn có đặc điểm nào sau đây?',['Không có cạnh, lăn được','Có 3 cạnh bằng nhau','Có 4 góc vuông','Có 4 cạnh dài bằng nhau'],0,'Hình tròn có đường bao cong khép kín, không có cạnh và lăn được.'),
       q('MN02','Phát triển nhận thức','Mẫu giáo 4–5 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Trong các nhóm quả sau, nhóm nào toàn là quả có múi?',['Cam, quýt, bưởi','Táo, lê, chuối','Dưa hấu, xoài, ổi','Nho, nhãn, vải'],0,'Cam, quýt, bưởi đều thuộc họ có múi.'),
-      q('MN03','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Số liền sau của số 6 là số nào?',['7','5','8','4'],0,'Đếm tiếp sau 6 là 7.'),
+      q('MN03','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Nhận biết','Trả lời ngắn','Số liền sau của số 6 là số nào?',['7','5','8','4'],0,'Đếm tiếp sau 6 là 7.'),
       q('MN04','Phát triển nhận thức','Mẫu giáo 3–4 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Đèn tín hiệu giao thông màu đỏ báo hiệu điều gì?',['Dừng lại','Đi nhanh hơn','Rẽ trái','Đi chậm lại'],0,'Đèn đỏ yêu cầu mọi người dừng lại trước vạch.'),
-      q('MN05','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Thông hiểu','Trắc nghiệm 4 lựa chọn','Bé có 5 viên kẹo, cô cho thêm 2 viên nữa. Bé có tất cả bao nhiêu viên kẹo?',['7 viên','6 viên','3 viên','8 viên'],0,'5 thêm 2 bằng 7 viên kẹo.'),
+      q('MN05','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Thông hiểu','Trả lời ngắn','Bé có 5 viên kẹo, cô cho thêm 2 viên nữa. Bé có tất cả bao nhiêu viên kẹo?',['7 viên','6 viên','3 viên','8 viên'],0,'5 thêm 2 bằng 7 viên kẹo.'),
       q('MN06','Phát triển nhận thức','Mẫu giáo 4–5 tuổi','Thông hiểu','Trắc nghiệm 4 lựa chọn','Con vật nào sau đây đẻ trứng?',['Con gà','Con mèo','Con chó','Con bò'],0,'Gà là gia cầm đẻ trứng; mèo, chó, bò đẻ con.'),
       q('MN07','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Thông hiểu','Trắc nghiệm 4 lựa chọn','Sắp xếp theo quy tắc 1–1: Hoa đỏ – Hoa vàng – Hoa đỏ – ... Tiếp theo là gì?',['Hoa vàng','Hoa đỏ','Hoa tím','Hoa trắng'],0,'Chu kỳ lặp lại xen kẽ đỏ rồi vàng.'),
-      q('MN08','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Vận dụng','Tình huống sư phạm','Khi xếp 8 khối gỗ thành hai nhóm bằng nhau, mỗi nhóm có mấy khối gỗ?',['4 khối','3 khối','5 khối','2 khối'],0,'8 chia đều thành 2 nhóm được mỗi nhóm 4 khối.'),
-      q('MN09','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Vận dụng','Tình huống sư phạm','Trời sắp mưa, dấu hiệu nào trên bầu trời giúp bé nhận biết?',['Mây đen kéo đến, gió thổi mạnh','Nắng vàng rực rỡ','Cầu vồng xuất hiện','Sương mù buổi sáng'],0,'Mây đen và gió mạnh là dấu hiệu thường gặp trước cơn mưa.'),
-      q('MN10','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Vận dụng cao','Tình huống sư phạm','Bé muốn pha nước cam ngon và vệ sinh. Thứ tự các bước đúng nhất là gì?',['Rửa tay, rửa cam, vắt lấy nước, thêm chút đường','Vắt cam ngay khi tay chưa rửa','Cho vỏ cam vào cốc rồi đổ nước lạnh','Uống trước khi rửa tay'],0,'Đảm bảo vệ sinh an toàn thực phẩm trước khi chế biến.'),
-      q('MN11','Phát triển ngôn ngữ','Mẫu giáo 4–5 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Chữ cái nào đứng đầu bảng chữ cái Tiếng Việt?',['Chữ A','Chữ B','Chữ C','Chữ O'],0,'Bảng chữ cái Tiếng Việt bắt đầu bằng chữ A.'),
-      q('MN12','Phát triển ngôn ngữ','Mẫu giáo 5–6 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Từ nào chỉ người thân trong gia đình?',['Ông bà','Cái bàn','Quyển vở','Xe đạp'],0,'Ông bà là từ chỉ người thân trong gia đình.'),
-      q('MN13','Phát triển ngôn ngữ','Mẫu giáo 4–5 tuổi','Thông hiểu','Tình huống sư phạm','Khi nhận quà từ người lớn, bé nên nói câu gì?',['Cháu xin ạ, cháu cảm ơn!','Đưa đây cho cháu!','Cháu không biết!','Lần sau mang nữa nhé!'],0,'Thể hiện lễ phép và lòng biết ơn.'),
-      q('MN14','Phát triển ngôn ngữ','Mẫu giáo 5–6 tuổi','Thông hiểu','Trắc nghiệm 4 lựa chọn','Trong câu "Bé tưới cây hoa hồng", từ nào chỉ hoạt động?',['Tưới','Bé','Cây','Hoa hồng'],0,'"Tưới" là động từ chỉ hoạt động của bé.'),
-      q('MN15','Phát triển thể chất','Mẫu giáo 4–5 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Khi nào bé cần rửa tay bằng xà phòng?',['Trước khi ăn và sau khi đi vệ sinh','Chỉ khi tay bị dính mực','Chỉ vào buổi tối trước khi ngủ','Không cần rửa nếu nhìn tay sạch'],0,'Rửa tay bằng xà phòng giúp phòng tránh vi khuẩn gây bệnh.'),
-      q('MN16','Phát triển thể chất','Mẫu giáo 5–6 tuổi','Thông hiểu','Trắc nghiệm 4 lựa chọn','Nhóm thực phẩm nào cung cấp nhiều vitamin giúp bé tăng đề kháng?',['Rau xanh và hoa quả tươi','Kẹo mút và nước ngọt có ga','Đồ chiên rán nhiều dầu','Mì ăn liền'],0,'Rau xanh và trái cây giàu vitamin và khoáng chất.'),
-      q('MN17','Phát triển thể chất','Mẫu giáo 5–6 tuổi','Vận dụng','Tình huống sư phạm','Nếu thấy bạn bị ngã trầy xước ở sân trường, bé nên làm gì?',['Báo ngay cho cô giáo đến giúp bạn','Chạy đi chỗ khác','Cười đùa với các bạn','Tự ý bôi đất vào vết thương'],0,'Báo cho cô giáo để xử lý y tế kịp thời và an toàn.'),
-      q('MN18','Phát triển thẩm mỹ & TCXH','Mẫu giáo 4–5 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Màu nào sau đây là màu cơ bản khi pha màu vẽ?',['Đỏ, vàng, xanh lam','Nâu, xám, đen','Hồng, tím nhạt, be','Bạc, đồng, chì'],0,'Ba màu cơ bản là đỏ, vàng, xanh lam.'),
-      q('MN19','Phát triển thẩm mỹ & TCXH','Mẫu giáo 5–6 tuổi','Vận dụng','Tình huống sư phạm','Sau khi chơi xong ở góc xây dựng, bé cần làm gì?',['Thu dọn đồ chơi gọn gàng vào đúng giá','Để nguyên trên sàn cho cô dọn','Mang đồ chơi về nhà','Ném đồ chơi vào góc lớp'],0,'Rèn thói quen ngăn nắp, giữ gìn đồ dùng chung.'),
-      q('MN20','Phát triển thẩm mỹ & TCXH','Mẫu giáo 5–6 tuổi','Vận dụng cao','Tình huống sư phạm','Hai bạn cùng muốn chơi một chiếc ô tô đồ chơi. Cách giải quyết tốt nhất là gì?',['Cùng chơi chung hoặc luân phiên nhường nhau','Giằng lấy chạy đi','Đánh bạn để giành đồ chơi','Khóc to và vứt đồ chơi đi'],1,'Hợp tác, chia sẻ và luân phiên là kỹ năng xã hội tích cực.', 'draft', 'gv_demo')
+      q('MN08','Phát triển nhận thức','Mẫu giáo 4–5 tuổi','Thông hiểu','Đúng / Sai','Phát biểu nào ĐÚNG về cây xanh?',['Cây xanh cần nước và ánh sáng để lớn lên','Cây xanh không cần nước vẫn sống tốt','Rễ cây mọc ở trên ngọn cây','Lá cây luôn có màu tím'],0,'Cây xanh cần nước, ánh sáng và chất dinh dưỡng để phát triển.'),
+      q('MN09','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Vận dụng','Tình huống sư phạm','Khi xếp 8 khối gỗ thành hai nhóm bằng nhau, mỗi nhóm có mấy khối gỗ?',['4 khối','3 khối','5 khối','2 khối'],0,'8 chia đều thành 2 nhóm được mỗi nhóm 4 khối.'),
+      q('MN10','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Vận dụng','Tình huống sư phạm','Trời sắp mưa, dấu hiệu nào trên bầu trời giúp bé nhận biết?',['Mây đen kéo đến, gió thổi mạnh','Nắng vàng rực rỡ','Cầu vồng xuất hiện','Sương mù buổi sáng'],0,'Mây đen và gió mạnh là dấu hiệu thường gặp trước cơn mưa.'),
+      q('MN11','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Vận dụng cao','Tình huống sư phạm','Bé muốn pha nước cam ngon và vệ sinh. Thứ tự các bước đúng nhất là gì?',['Rửa tay, rửa cam, vắt lấy nước, thêm chút đường','Vắt cam ngay khi tay chưa rửa','Cho vỏ cam vào cốc rồi đổ nước lạnh','Uống trước khi rửa tay'],0,'Đảm bảo vệ sinh an toàn thực phẩm trước khi chế biến.'),
+      q('MN12','Phát triển nhận thức','Mẫu giáo 5–6 tuổi','Vận dụng cao','Trả lời ngắn','Có 9 bông hoa, bé cắm 4 bông vào lọ thứ nhất, số còn lại cắm vào lọ thứ hai. Lọ thứ hai có mấy bông?',['5 bông','4 bông','6 bông','3 bông'],0,'9 bớt 4 còn 5 bông hoa.'),
+
+      // Phát triển ngôn ngữ (12)
+      q('MN13','Phát triển ngôn ngữ','Mẫu giáo 4–5 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Chữ cái nào đứng đầu bảng chữ cái Tiếng Việt?',['Chữ A','Chữ B','Chữ C','Chữ O'],0,'Bảng chữ cái Tiếng Việt bắt đầu bằng chữ A.'),
+      q('MN14','Phát triển ngôn ngữ','Mẫu giáo 5–6 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Từ nào chỉ người thân trong gia đình?',['Ông bà','Cái bàn','Quyển vở','Xe đạp'],0,'Ông bà là từ chỉ người thân trong gia đình.'),
+      q('MN15','Phát triển ngôn ngữ','Mẫu giáo 3–4 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Tiếng kêu "gâu gâu" là của con vật nào?',['Con chó','Con vịt','Con mèo','Con lợn'],0,'Con chó sủa "gâu gâu".'),
+      q('MN16','Phát triển ngôn ngữ','Mẫu giáo 5–6 tuổi','Nhận biết','Đúng / Sai','Chọn nhận định ĐÚNG về chữ cái "o, ô, ơ":',['Chữ ô có dấu mũ ở trên, chữ ơ có dấu râu bên phải','Cả ba chữ đều giống hệt nhau','Chữ o có dấu móc ở dưới','Chữ ơ không có nét cong tròn'],0,'Phân biệt hình dạng đặc trưng của o, ô, ơ.'),
+      q('MN17','Phát triển ngôn ngữ','Mẫu giáo 4–5 tuổi','Thông hiểu','Tình huống sư phạm','Khi nhận quà từ người lớn, bé nên nói câu gì?',['Cháu xin ạ, cháu cảm ơn!','Đưa đây cho cháu!','Cháu không biết!','Lần sau mang nữa nhé!'],0,'Thể hiện lễ phép và lòng biết ơn.'),
+      q('MN18','Phát triển ngôn ngữ','Mẫu giáo 5–6 tuổi','Thông hiểu','Trắc nghiệm 4 lựa chọn','Trong câu "Bé tưới cây hoa hồng", từ nào chỉ hoạt động?',['Tưới','Bé','Cây','Hoa hồng'],0,'"Tưới" là động từ chỉ hoạt động của bé.'),
+      q('MN19','Phát triển ngôn ngữ','Mẫu giáo 4–5 tuổi','Thông hiểu','Trắc nghiệm 4 lựa chọn','Trong truyện "Cô bé quàng khăn đỏ", cô bé mang bánh đến thăm ai?',['Bà ngoại','Cô giáo','Bác thợ săn','Chú gấu'],0,'Cô bé quàng khăn đỏ mang bánh sang rừng thăm bà ngoại bị ốm.'),
+      q('MN20','Phát triển ngôn ngữ','Mẫu giáo 5–6 tuổi','Thông hiểu','Trả lời ngắn','Tìm tiếng có vần giống với tiếng "hoa":',['loa','bàn','cây','nhà'],0,'"Loa" và "hoa" đều có vần "oa".'),
+      q('MN21','Phát triển ngôn ngữ','Mẫu giáo 5–6 tuổi','Vận dụng','Tình huống sư phạm','Khi muốn mượn bút màu của bạn, bé nên nói như thế nào?',['Cho tớ mượn bút màu một lát nhé, cảm ơn bạn!','Đưa bút màu đây cho tớ!','Tớ lấy luôn không cần hỏi','Cậu không được dùng bút nữa'],0,'Giao tiếp lịch sự, tôn trọng bạn bè.'),
+      q('MN22','Phát triển ngôn ngữ','Mẫu giáo 5–6 tuổi','Vận dụng','Trắc nghiệm 4 lựa chọn','Sắp xếp các từ "em / đi / học / bé" thành câu có nghĩa:',['Em bé đi học','Đi học em bé','Học đi bé em','Bé em học đi'],0,'Câu đúng ngữ pháp Tiếng Việt: "Em bé đi học".'),
+      q('MN23','Phát triển ngôn ngữ','Mẫu giáo 5–6 tuổi','Vận dụng cao','Tình huống sư phạm','Khi nghe bạn kể một câu chuyện, bé cần làm gì để thể hiện sự tôn trọng?',['Chú ý lắng nghe, không ngắt lời bạn','Nói chuyện riêng thật to','Quay lưng đi chỗ khác','Cười nhạo khi bạn nói nhầm'],0,'Lắng nghe tích cực là kỹ năng giao tiếp quan trọng ở tuổi mầm non.'),
+      q('MN24','Phát triển ngôn ngữ','Mẫu giáo 5–6 tuổi','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Qua truyện "Nhổ củ cải", bài học lớn nhất mà bé rút ra là gì?',['Đoàn kết giúp đỡ nhau sẽ làm được việc khó','Một mình làm sẽ nhanh hơn','Không cần nghe lời ông bà','Chỉ cần nhổ thật mạnh là được'],0,'Câu chuyện đề cao tinh thần đoàn kết, hợp tác.'),
+
+      // Phát triển thể chất (12)
+      q('MN25','Phát triển thể chất','Mẫu giáo 4–5 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Khi nào bé cần rửa tay bằng xà phòng?',['Trước khi ăn và sau khi đi vệ sinh','Chỉ khi tay bị dính mực','Chỉ vào buổi tối trước khi ngủ','Không cần rửa nếu nhìn tay sạch'],0,'Rửa tay bằng xà phòng giúp phòng tránh vi khuẩn gây bệnh.'),
+      q('MN26','Phát triển thể chất','Mẫu giáo 3–4 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Mỗi ngày bé cần đánh răng ít nhất mấy lần để bảo vệ răng miệng?',['2 lần (sáng sau khi dậy và tối trước khi ngủ)','1 lần vào buổi trưa','1 tuần 1 lần','Không cần đánh răng sữa'],0,'Đánh răng sáng và tối giúp phòng ngừa sâu răng.'),
+      q('MN27','Phát triển thể chất','Mẫu giáo 4–5 tuổi','Nhận biết','Đúng / Sai','Chọn thói quen ĐÚNG khi ngồi ăn cơm:',['Ngồi ngay ngắn, nhai kỹ, không vừa ăn vừa chạy nhảy','Vừa ăn vừa cười đùa lớn tiếng','Ngậm thức ăn thật lâu trong miệng','Bỏ hết rau xanh ra ngoài'],0,'Ngồi ăn đúng tư thế giúp tiêu hóa tốt và tránh hóc, sặc.'),
+      q('MN28','Phát triển thể chất','Mẫu giáo 5–6 tuổi','Thông hiểu','Trắc nghiệm 4 lựa chọn','Nhóm thực phẩm nào cung cấp nhiều vitamin giúp bé tăng đề kháng?',['Rau xanh và hoa quả tươi','Kẹo mút và nước ngọt có ga','Đồ chiên rán nhiều dầu','Mì ăn liền'],0,'Rau xanh và trái cây giàu vitamin và khoáng chất.'),
+      q('MN29','Phát triển thể chất','Mẫu giáo 4–5 tuổi','Thông hiểu','Trắc nghiệm 4 lựa chọn','Trước khi tập thể dục buổi sáng, cô giáo thường cho bé khởi động để làm gì?',['Làm nóng cơ thể, tránh bị đau khớp hoặc chuột rút','Để bé mệt nhanh hơn','Để không phải tập bài chính','Để bé buồn ngủ'],0,'Khởi động giúp cơ bắp và khớp linh hoạt, an toàn khi vận động.'),
+      q('MN30','Phát triển thể chất','Mẫu giáo 5–6 tuổi','Thông hiểu','Trắc nghiệm 4 lựa chọn','Loại đồ uống nào tốt nhất cho cơ thể bé hàng ngày?',['Nước lọc đun sôi để nguội và sữa tươi','Nước ngọt có ga','Trà sữa nhiều đường','Cà phê sữa'],0,'Nước lọc và sữa cung cấp nước và canxi thiết yếu cho trẻ.'),
+      q('MN31','Phát triển thể chất','Mẫu giáo 5–6 tuổi','Thông hiểu','Đúng / Sai','Nhận định nào ĐÚNG về giấc ngủ trưa ở trường mầm non?',['Ngủ trưa đủ giấc giúp bé khỏe mạnh và tỉnh táo buổi chiều','Không cần ngủ trưa vẫn tốt như nhau','Nên xem điện thoại trước khi ngủ trưa','Nằm sấp úp mặt xuống gối là tư thế tốt nhất'],0,'Giấc ngủ trưa giúp trẻ phục hồi năng lượng và phát triển trí não.'),
+      q('MN32','Phát triển thể chất','Mẫu giáo 5–6 tuổi','Vận dụng','Tình huống sư phạm','Nếu thấy bạn bị ngã trầy xước ở sân trường, bé nên làm gì?',['Báo ngay cho cô giáo đến giúp bạn','Chạy đi chỗ khác','Cười đùa với các bạn','Tự ý bôi đất vào vết thương'],0,'Báo cho cô giáo để xử lý y tế kịp thời và an toàn.'),
+      q('MN33','Phát triển thể chất','Mẫu giáo 5–6 tuổi','Vận dụng','Tình huống sư phạm','Khi trời nắng gắt ra sân chơi, bé cần chuẩn bị gì để bảo vệ sức khỏe?',['Đội mũ rộng vành và uống đủ nước','Mặc áo khoác bông thật dày','Chạy thật nhanh dưới nắng không nghỉ','Không đội mũ để tóc thoáng'],0,'Đội mũ và bù nước giúp tránh say nắng.'),
+      q('MN34','Phát triển thể chất','Mẫu giáo 4–5 tuổi','Vận dụng','Tình huống sư phạm','Nếu có người lạ cho bé kẹo và rủ đi theo ra cổng trường, bé phải làm gì?',['Từ chối, không nhận và chạy vào báo ngay cho cô giáo','Cầm kẹo rồi đi theo xem sao','Im lặng đi cùng người đó','Lấy kẹo giấu vào túi'],0,'Kỹ năng phòng tránh nguy cơ bị xâm hại hoặc bắt cóc.'),
+      q('MN35','Phát triển thể chất','Mẫu giáo 5–6 tuổi','Vận dụng cao','Tình huống sư phạm','Trong trò chơi "Bò chui qua cổng", bé cần phối hợp tay chân như thế nào để không chạm đầu vào cổng?',['Cúi thấp đầu, bò bằng hai bàn tay và cẳng chân nhịp nhàng','Đứng thẳng chạy qua','Ngửa đầu lên nhìn trần nhà','Nằm lăn qua cổng'],0,'Rèn kỹ năng vận động thô và giữ thăng bằng.'),
+      q('MN36','Phát triển thể chất','Mẫu giáo 5–6 tuổi','Vận dụng cao','Tình huống sư phạm','Khi phát hiện ổ điện bị hở hoặc nước tràn ra sàn nhà, bé cần làm gì?',['Không chạm vào, tránh xa và báo ngay cho người lớn','Dùng tay lau nước gần ổ điện','Cắm thử đồ chơi vào ổ điện','Giẫm lên vũng nước để đùa nghịch'],0,'Phòng tránh tai nạn điện giật và trơn trượt.','draft','gv_demo'),
+
+      // Phát triển thẩm mỹ & TCXH (12)
+      q('MN37','Phát triển thẩm mỹ & TCXH','Mẫu giáo 4–5 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Màu nào sau đây là màu cơ bản khi pha màu vẽ?',['Đỏ, vàng, xanh lam','Nâu, xám, đen','Hồng, tím nhạt, be','Bạc, đồng, chì'],0,'Ba màu cơ bản là đỏ, vàng, xanh lam.'),
+      q('MN38','Phát triển thẩm mỹ & TCXH','Mẫu giáo 3–4 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Nhạc cụ gõ nào quen thuộc trong lớp học mầm non?',['Xắc xô, phách tre, trống lắc','Đàn piano điện tử','Kèn saxophone','Đàn bầu'],0,'Xắc xô, phách tre là nhạc cụ gõ đơn giản giúp trẻ giữ nhịp.'),
+      q('MN39','Phát triển thẩm mỹ & TCXH','Mẫu giáo 4–5 tuổi','Nhận biết','Trắc nghiệm 4 lựa chọn','Ngày Nhà giáo Việt Nam được tổ chức vào ngày nào hàng năm?',['20/11','01/06','08/03','02/09'],0,'20/11 là Ngày Nhà giáo Việt Nam.'),
+      q('MN40','Phát triển thẩm mỹ & TCXH','Mẫu giáo 5–6 tuổi','Thông hiểu','Trắc nghiệm 4 lựa chọn','Khi pha màu đỏ với màu vàng theo tỉ lệ bằng nhau, ta được màu gì?',['Màu cam','Màu xanh lá','Màu tím','Màu nâu'],0,'Đỏ + Vàng = Cam.'),
+      q('MN41','Phát triển thẩm mỹ & TCXH','Mẫu giáo 5–6 tuổi','Thông hiểu','Trắc nghiệm 4 lựa chọn','Khi hát bài "Cháu yêu bà", bé nên thể hiện sắc thái như thế nào?',['Nhẹ nhàng, tình cảm, vui tươi','Hét thật to và nhanh','Nhăn mặt khó chịu','Đọc đều đều không theo nhịp'],0,'Biểu cảm phù hợp với nội dung bài hát tình cảm gia đình.'),
+      q('MN42','Phát triển thẩm mỹ & TCXH','Mẫu giáo 4–5 tuổi','Thông hiểu','Đúng / Sai','Chọn hành vi ĐÚNG khi tham quan công viên:',['Không bẻ cành, ngắt hoa, bỏ rác đúng nơi quy định','Ngắt hoa đẹp mang về nhà','Vứt vỏ bánh kẹo xuống thảm cỏ','Trèo lên tượng đá chụp ảnh'],0,'Giáo dục ý thức bảo vệ môi trường và cảnh quan chung.'),
+      q('MN43','Phát triển thẩm mỹ & TCXH','Mẫu giáo 5–6 tuổi','Thông hiểu','Trắc nghiệm 4 lựa chọn','Để nặn một quả cam tròn bằng đất nặn, kỹ năng chính bé cần dùng là gì?',['Làm mềm đất và xoay tròn trong lòng bàn tay','Lăn dài thành sợi mảnh','Ấn dẹt như chiếc bánh','Xé vụn đất thành nhiều mảnh'],0,'Kỹ năng xoay tròn tạo khối cầu.'),
+      q('MN44','Phát triển thẩm mỹ & TCXH','Mẫu giáo 5–6 tuổi','Vận dụng','Tình huống sư phạm','Sau khi chơi xong ở góc xây dựng, bé cần làm gì?',['Thu dọn đồ chơi gọn gàng vào đúng giá','Để nguyên trên sàn cho cô dọn','Mang đồ chơi về nhà','Ném đồ chơi vào góc lớp'],0,'Rèn thói quen ngăn nắp, giữ gìn đồ dùng chung.'),
+      q('MN45','Phát triển thẩm mỹ & TCXH','Mẫu giáo 4–5 tuổi','Vận dụng','Tình huống sư phạm','Khi lỡ tay làm đổ hộp màu của bạn, bé nên làm gì?',['Nói lời xin lỗi và cùng bạn nhặt lại gọn gàng','Đổ lỗi cho bạn khác ngồi cạnh','Chạy trốn ra ngoài','Cười lớn rồi bỏ đi'],0,'Biết nhận lỗi và sửa lỗi thể hiện trung thực, thân thiện.'),
+      q('MN46','Phát triển thẩm mỹ & TCXH','Mẫu giáo 5–6 tuổi','Vận dụng','Tình huống sư phạm','Trong lớp có bạn mới chuyển đến còn rụt rè, bé nên làm gì?',['Chủ động làm quen và rủ bạn cùng chơi','Không chơi cùng vì chưa quen','Trêu chọc bạn','Đứng nhìn từ xa'],0,'Thể hiện sự thân thiện, hòa đồng với bạn mới.'),
+      q('MN47','Phát triển thẩm mỹ & TCXH','Mẫu giáo 5–6 tuổi','Vận dụng cao','Tình huống sư phạm','Hai bạn cùng muốn chơi một chiếc ô tô đồ chơi. Cách giải quyết tốt nhất là gì?',['Cùng chơi chung hoặc luân phiên nhường nhau','Giằng lấy chạy đi','Đánh bạn để giành đồ chơi','Khóc to và vứt đồ chơi đi'],0,'Hợp tác, chia sẻ và luân phiên là kỹ năng xã hội tích cực.'),
+      q('MN48','Phát triển thẩm mỹ & TCXH','Mẫu giáo 5–6 tuổi','Vận dụng cao','Tình huống sư phạm','Nhóm của bé làm sản phẩm tạo hình từ lá cây khô nhưng chưa kịp hoàn thành. Bé nên đề xuất với nhóm thế nào?',['Phân công mỗi bạn một việc nhỏ để cùng làm nhanh và đẹp','Để một bạn làm hết còn các bạn ngồi xem','Bỏ dở đi chơi trò khác','Xé bỏ bài làm lại từ đầu'],0,'Biết hợp tác nhóm và phân công nhiệm vụ phù hợp.','draft','gv_demo')
     ],
+
     TH: [
+      // Toán (14)
       q('TH01','Toán','Khối 4','Nhận biết','Trắc nghiệm 4 lựa chọn','Số gồm 5 chục nghìn, 3 nghìn, 4 trăm và 2 đơn vị viết là:',['53 402','53 420','50 342','53 042'],0,'Hàng chục nghìn: 5, nghìn: 3, trăm: 4, chục: 0, đơn vị: 2 -> 53 402.'),
-      q('TH02','Toán','Khối 3','Nhận biết','Trắc nghiệm 4 lựa chọn','Chu vi hình vuông có cạnh 8 cm là:',['32 cm','16 cm','64 cm','24 cm'],0,'Chu vi hình vuông = cạnh × 4 = 8 × 4 = 32 cm.'),
+      q('TH02','Toán','Khối 3','Nhận biết','Trả lời ngắn','Chu vi hình vuông có cạnh 8 cm là:',['32 cm','16 cm','64 cm','24 cm'],0,'Chu vi hình vuông = cạnh × 4 = 8 × 4 = 32 cm.'),
       q('TH03','Toán','Khối 5','Nhận biết','Trắc nghiệm 4 lựa chọn','Phân số nào sau đây bằng phân số 3/4?',['9/12','6/10','12/15','4/3'],0,'Nhân cả tử và mẫu của 3/4 với 3 được 9/12.'),
-      q('TH04','Toán','Khối 4','Thông hiểu','Trắc nghiệm 4 lựa chọn','Trung bình cộng của các số 14, 18 và 22 là:',['18','16','20','54'],0,'(14 + 18 + 22) : 3 = 54 : 3 = 18.'),
-      q('TH05','Toán','Khối 5','Thông hiểu','Trắc nghiệm 4 lựa chọn','2 giờ 15 phút đổi ra phút bằng:',['135 phút','125 phút','215 phút','150 phút'],0,'2 × 60 + 15 = 135 phút.'),
-      q('TH06','Toán','Khối 4','Vận dụng','Trắc nghiệm 4 lựa chọn','Một mảnh đất hình chữ nhật có chiều dài 24 m, chiều rộng bằng 1/3 chiều dài. Diện tích mảnh đất đó là:',['192 m²','64 m²','144 m²','96 m²'],0,'Chiều rộng = 24 : 3 = 8 m; Diện tích = 24 × 8 = 192 m².'),
-      q('TH07','Toán','Khối 5','Vận dụng','Trắc nghiệm 4 lựa chọn','Một lớp học có 32 học sinh, trong đó có 24 học sinh nữ. Tỉ số phần trăm học sinh nữ so với cả lớp là:',['75%','25%','60%','80%'],0,'24 : 32 = 0,75 = 75%.'),
-      q('TH08','Toán','Khối 5','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Tổng hai số là 84, tỉ số của hai số là 3/4. Hiệu của hai số đó là:',['12','36','48','24'],0,'Tổng số phần = 7. Giá trị 1 phần = 84 : 7 = 12. Hiệu = (4 - 3) × 12 = 12.'),
-      q('TH09','Tiếng Việt','Khối 3','Nhận biết','Trắc nghiệm 4 lựa chọn','Từ nào sau đây viết đúng chính tả?',['Sáng suốt','Xáng suốt','Sáng suốc','Xáng suốc'],0,'"Sáng suốt" viết đúng chính tả.'),
-      q('TH10','Tiếng Việt','Khối 4','Nhận biết','Trắc nghiệm 4 lựa chọn','Trong câu "Đàn chim én bay lượn trên bầu trời", từ nào là động từ?',['Bay lượn','Đàn chim','Bầu trời','Trên'],0,'"Bay lượn" là động từ chỉ hoạt động.'),
-      q('TH11','Tiếng Việt','Khối 4','Thông hiểu','Trắc nghiệm 4 lựa chọn','Từ đồng nghĩa với từ "dũng cảm" là:',['Gan dạ','Nhút nhát','Khiêm tốn','Chăm chỉ'],0,'Gan dạ đồng nghĩa với dũng cảm.'),
-      q('TH12','Tiếng Việt','Khối 5','Thông hiểu','Trắc nghiệm 4 lựa chọn','Biện pháp nghệ thuật nào được dùng trong câu: "Mặt trời thức dậy sau lũy tre làng"?',['Nhân hóa','So sánh','Điệp ngữ','Nói quá'],0,'Dùng từ "thức dậy" vốn chỉ hoạt động của người cho mặt trời là nhân hóa.'),
-      q('TH13','Tiếng Việt','Khối 5','Vận dụng','Trắc nghiệm 4 lựa chọn','Cặp quan hệ từ "Tuy ... nhưng ..." biểu thị quan hệ gì trong câu ghép?',['Tương phản','Nguyên nhân – Kết quả','Điều kiện – Kết quả','Tăng tiến'],0,'Cặp quan hệ từ "Tuy... nhưng..." biểu thị quan hệ tương phản.'),
-      q('TH14','Tự nhiên & Xã hội / Khoa học','Khối 4','Nhận biết','Trắc nghiệm 4 lựa chọn','Thực vật cần những yếu tố nào để quang hợp?',['Ánh sáng, nước, khí các-bô-níc và chất diệp lục','Chỉ cần nước và đất','Chỉ cần ánh sáng ban đêm','Chỉ cần khí ô-xi'],0,'Quá trình quang hợp cần ánh sáng, nước, CO2 và diệp lục.'),
-      q('TH15','Tự nhiên & Xã hội / Khoa học','Khối 3','Nhận biết','Trắc nghiệm 4 lựa chọn','Cơ quan nào của cơ thể thực hiện chức năng tuần hoàn máu?',['Tim và mạch máu','Phổi','Dạ dày','Thận'],0,'Hệ tuần hoàn gồm tim và hệ thống mạch máu.'),
-      q('TH16','Tự nhiên & Xã hội / Khoa học','Khối 5','Thông hiểu','Trắc nghiệm 4 lựa chọn','Để phòng tránh bệnh sốt xuất huyết, biện pháp hiệu quả nhất là:',['Diệt muỗi, diệt lăng quăng và ngủ màn','Uống nhiều nước đá','Đóng kín cửa cả ngày','Không ra khỏi nhà'],0,'Muỗi vằn truyền bệnh sốt xuất huyết nên cần diệt lăng quăng, tránh muỗi đốt.'),
-      q('TH17','Tự nhiên & Xã hội / Khoa học','Khối 5','Vận dụng','Tình huống sư phạm','Khi phát hiện dây điện bị hở vỏ bọc nhựa ở lớp học, học sinh cần làm gì?',['Tránh xa và báo ngay cho thầy cô giáo','Tự lấy tay chạm vào kiểm tra','Dùng khăn ướt lau dây điện','Kệ không nói với ai'],0,'An toàn điện: không chạm vào và báo người lớn xử lý.'),
-      q('TH18','Tiếng Anh','Khối 4','Nhận biết','Trắc nghiệm 4 lựa chọn','Chọn từ đúng điền vào chỗ trống: "She ____ to school every morning."',['goes','go','going','went'],0,'Chủ ngữ ngôi thứ ba số ít "She" ở hiện tại đơn dùng "goes".'),
-      q('TH19','Tiếng Anh','Khối 5','Thông hiểu','Trắc nghiệm 4 lựa chọn','What is the opposite of "happy"?',['Sad','Tall','Fast','Clean'],0,'"Sad" (buồn) là từ trái nghĩa với "happy" (vui).'),
-      q('TH20','Toán','Khối 5','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Một bể nước dạng hình hộp chữ nhật dài 2 m, rộng 1,5 m, cao 1 m. Bể chứa tối đa bao nhiêu lít nước?',['3000 lít','300 lít','30 lít','4500 lít'],0,'Thể tích = 2 × 1,5 × 1 = 3 m³ = 3000 dm³ = 3000 lít.','draft','gv_demo')
+      q('TH04','Toán','Khối 2','Nhận biết','Trả lời ngắn','Kết quả của phép tính 45 + 37 là:',['82','72','92','81'],0,'45 + 37 = 82.'),
+      q('TH05','Toán','Khối 5','Nhận biết','Đúng / Sai','Chọn khẳng định ĐÚNG về số thập phân 12,05:',['Chữ số 5 thuộc hàng phần trăm','Chữ số 5 thuộc hàng phần mười','Giá trị của chữ số 2 là 20','12,05 lớn hơn 12,5'],0,'Trong 12,05: 0 ở hàng phần mười, 5 ở hàng phần trăm.'),
+      q('TH06','Toán','Khối 4','Thông hiểu','Trả lời ngắn','Trung bình cộng của các số 14, 18 và 22 là:',['18','16','20','54'],0,'(14 + 18 + 22) : 3 = 54 : 3 = 18.'),
+      q('TH07','Toán','Khối 5','Thông hiểu','Trắc nghiệm 4 lựa chọn','2 giờ 15 phút đổi ra phút bằng:',['135 phút','125 phút','215 phút','150 phút'],0,'2 × 60 + 15 = 135 phút.'),
+      q('TH08','Toán','Khối 3','Thông hiểu','Trắc nghiệm 4 lựa chọn','Tìm x biết: x × 6 = 54.',['x = 9','x = 8','x = 7','x = 48'],0,'x = 54 : 6 = 9.'),
+      q('TH09','Toán','Khối 4','Thông hiểu','Đúng / Sai','Khẳng định nào ĐÚNG về hình thoi?',['Hình thoi có hai cặp cạnh đối diện song song và bốn cạnh bằng nhau','Hình thoi có bốn góc vuông','Hai đường chéo hình thoi luôn bằng nhau','Hình thoi chỉ có một cặp cạnh song song'],0,'Tính chất cơ bản của hình thoi.'),
+      q('TH10','Toán','Khối 4','Vận dụng','Trắc nghiệm 4 lựa chọn','Một mảnh đất hình chữ nhật có chiều dài 24 m, chiều rộng bằng 1/3 chiều dài. Diện tích mảnh đất đó là:',['192 m²','64 m²','144 m²','96 m²'],0,'Chiều rộng = 24 : 3 = 8 m; Diện tích = 24 × 8 = 192 m².'),
+      q('TH11','Toán','Khối 5','Vận dụng','Trả lời ngắn','Một lớp học có 32 học sinh, trong đó có 24 học sinh nữ. Tỉ số phần trăm học sinh nữ so với cả lớp là:',['75%','25%','60%','80%'],0,'24 : 32 = 0,75 = 75%.'),
+      q('TH12','Toán','Khối 5','Vận dụng','Trắc nghiệm 4 lựa chọn','Một ô tô đi với vận tốc 54 km/giờ trong 1 giờ 20 phút. Quãng đường ô tô đi được là:',['72 km','64,8 km','81 km','60 km'],0,'1 giờ 20 phút = 4/3 giờ. S = 54 × 4/3 = 72 km.'),
+      q('TH13','Toán','Khối 5','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Tổng hai số là 84, tỉ số của hai số là 3/4. Hiệu của hai số đó là:',['12','36','48','24'],0,'Tổng số phần = 7. Giá trị 1 phần = 84 : 7 = 12. Hiệu = (4 - 3) × 12 = 12.'),
+      q('TH14','Toán','Khối 5','Vận dụng cao','Trả lời ngắn','Một bể nước dạng hình hộp chữ nhật dài 2 m, rộng 1,5 m, cao 1 m. Bể chứa tối đa bao nhiêu lít nước?',['3000 lít','300 lít','30 lít','4500 lít'],0,'Thể tích = 2 × 1,5 × 1 = 3 m³ = 3000 dm³ = 3000 lít.','draft','gv_demo'),
+
+      // Tiếng Việt (12)
+      q('TH15','Tiếng Việt','Khối 3','Nhận biết','Trắc nghiệm 4 lựa chọn','Từ nào sau đây viết đúng chính tả?',['Sáng suốt','Xáng suốt','Sáng suốc','Xáng suốc'],0,'"Sáng suốt" viết đúng chính tả.'),
+      q('TH16','Tiếng Việt','Khối 4','Nhận biết','Trắc nghiệm 4 lựa chọn','Trong câu "Đàn chim én bay lượn trên bầu trời", từ nào là động từ?',['Bay lượn','Đàn chim','Bầu trời','Trên'],0,'"Bay lượn" là động từ chỉ hoạt động.'),
+      q('TH17','Tiếng Việt','Khối 2','Nhận biết','Trắc nghiệm 4 lựa chọn','Dấu câu nào dùng để kết thúc câu kể?',['Dấu chấm (.)','Dấu chấm hỏi (?)','Dấu chấm than (!)','Dấu phẩy (,)'],0,'Câu kể thường kết thúc bằng dấu chấm.'),
+      q('TH18','Tiếng Việt','Khối 4','Thông hiểu','Trắc nghiệm 4 lựa chọn','Từ đồng nghĩa với từ "dũng cảm" là:',['Gan dạ','Nhút nhát','Khiêm tốn','Chăm chỉ'],0,'Gan dạ đồng nghĩa với dũng cảm.'),
+      q('TH19','Tiếng Việt','Khối 5','Thông hiểu','Trắc nghiệm 4 lựa chọn','Biện pháp nghệ thuật nào được dùng trong câu: "Mặt trời thức dậy sau lũy tre làng"?',['Nhân hóa','So sánh','Điệp ngữ','Nói quá'],0,'Dùng từ "thức dậy" vốn chỉ hoạt động của người cho mặt trời là nhân hóa.'),
+      q('TH20','Tiếng Việt','Khối 4','Thông hiểu','Đúng / Sai','Chọn nhận định ĐÚNG về từ láy:',['Từ láy là từ gồm các tiếng có quan hệ với nhau về âm (âm đầu, vần hoặc cả hai)','Từ láy chỉ có 1 tiếng','Mọi từ có 2 tiếng đều là từ láy','Từ "sách vở" là từ láy'],0,'"Sách vở" là từ ghép tổng hợp, không phải từ láy.'),
+      q('TH21','Tiếng Việt','Khối 5','Thông hiểu','Trắc nghiệm 4 lựa chọn','Từ "chạy" trong câu nào được dùng với nghĩa gốc?',['Các bạn đang chạy trên sân trường','Chiếc đồng hồ chạy rất đúng giờ','Xe máy chạy hết tốc lực','Gia đình chạy gạo từng bữa'],0,'Nghĩa gốc của "chạy" là di chuyển nhanh bằng chân.'),
+      q('TH22','Tiếng Việt','Khối 5','Vận dụng','Trắc nghiệm 4 lựa chọn','Cặp quan hệ từ "Tuy ... nhưng ..." biểu thị quan hệ gì trong câu ghép?',['Tương phản','Nguyên nhân – Kết quả','Điều kiện – Kết quả','Tăng tiến'],0,'Cặp quan hệ từ "Tuy... nhưng..." biểu thị quan hệ tương phản.'),
+      q('TH23','Tiếng Việt','Khối 4','Vận dụng','Trả lời ngắn','Chủ ngữ trong câu "Những cánh đồng lúa chín vàng ươm trải dài tít tắp." là:',['Những cánh đồng lúa chín vàng ươm','Những cánh đồng','Trải dài tít tắp','Chín vàng ươm'],0,'Bộ phận trả lời câu hỏi "Cái gì trải dài tít tắp?".'),
+      q('TH24','Tiếng Việt','Khối 5','Vận dụng','Trắc nghiệm 4 lựa chọn','Điền quan hệ từ thích hợp: "____ trời mưa to ____ đường phố bị ngập."',['Vì ... nên ...','Tuy ... nhưng ...','Nếu ... thì ...','Không những ... mà còn ...'],0,'Biểu thị quan hệ nguyên nhân – kết quả.'),
+      q('TH25','Tiếng Việt','Khối 5','Vận dụng cao','Tình huống sư phạm','Khi viết đoạn văn tả cảnh buổi sáng trên quê hương, cách mở bài nào giúp đoạn văn sinh động và giàu cảm xúc nhất?',['Mở bài gián tiếp gợi âm thanh, ánh sáng đặc trưng buổi sớm','Chỉ ghi tên địa danh và thời gian','Liệt kê đồ vật trong nhà','Chép lại nguyên văn một bài thơ'],0,'Mở bài gián tiếp tạo ấn tượng và cảm xúc tự nhiên cho bài văn miêu tả.'),
+      q('TH26','Tiếng Việt','Khối 5','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Thành ngữ nào nói về tinh thần vượt khó, kiên trì?',['Có công mài sắt, có ngày nên kim','Nước chảy đá mòn','Lá lành đùm lá rách','Uống nước nhớ nguồn'],0,'"Có công mài sắt, có ngày nên kim" khuyên rèn luyện kiên trì.'),
+
+      // Tự nhiên & Xã hội / Khoa học (10)
+      q('TH27','Tự nhiên & Xã hội / Khoa học','Khối 4','Nhận biết','Trắc nghiệm 4 lựa chọn','Thực vật cần những yếu tố nào để quang hợp?',['Ánh sáng, nước, khí các-bô-níc và chất diệp lục','Chỉ cần nước và đất','Chỉ cần ánh sáng ban đêm','Chỉ cần khí ô-xi'],0,'Quá trình quang hợp cần ánh sáng, nước, CO₂ và diệp lục.'),
+      q('TH28','Tự nhiên & Xã hội / Khoa học','Khối 3','Nhận biết','Trắc nghiệm 4 lựa chọn','Cơ quan nào của cơ thể thực hiện chức năng tuần hoàn máu?',['Tim và mạch máu','Phổi','Dạ dày','Thận'],0,'Hệ tuần hoàn gồm tim và hệ thống mạch máu.'),
+      q('TH29','Tự nhiên & Xã hội / Khoa học','Khối 4','Nhận biết','Đúng / Sai','Chọn phát biểu ĐÚNG về không khí:',['Không khí trong suốt, không màu, không mùi, không vị và có thể nén lại','Không khí có màu xanh nhạt','Không khí không chiếm không gian','Không khí chỉ gồm khí ô-xi'],0,'Tính chất vật lý cơ bản của không khí.'),
+      q('TH30','Tự nhiên & Xã hội / Khoa học','Khối 5','Thông hiểu','Trắc nghiệm 4 lựa chọn','Để phòng tránh bệnh sốt xuất huyết, biện pháp hiệu quả nhất là:',['Diệt muỗi, diệt lăng quăng và ngủ màn','Uống nhiều nước đá','Đóng kín cửa cả ngày','Không ra khỏi nhà'],0,'Muỗi vằn truyền bệnh sốt xuất huyết nên cần diệt lăng quăng, tránh muỗi đốt.'),
+      q('TH31','Tự nhiên & Xã hội / Khoa học','Khối 4','Thông hiểu','Trắc nghiệm 4 lựa chọn','Âm thanh KHÔNG thể truyền qua môi trường nào sau đây?',['Chân không','Chất rắn','Chất lỏng','Chất khí'],0,'Âm thanh cần môi trường vật chất để truyền đi, không truyền được trong chân không.'),
+      q('TH32','Tự nhiên & Xã hội / Khoa học','Khối 5','Thông hiểu','Trắc nghiệm 4 lựa chọn','Chất nào sau đây có thể hòa tan hoàn toàn trong nước ở nhiệt độ thường?',['Muối ăn và đường kính','Cát sạch','Dầu ăn','Mạt sắt'],0,'Muối và đường tan trong nước tạo dung dịch.'),
+      q('TH33','Tự nhiên & Xã hội / Khoa học','Khối 5','Vận dụng','Tình huống sư phạm','Khi phát hiện dây điện bị hở vỏ bọc nhựa ở lớp học, học sinh cần làm gì?',['Tránh xa và báo ngay cho thầy cô giáo','Tự lấy tay chạm vào kiểm tra','Dùng khăn ướt lau dây điện','Kệ không nói với ai'],0,'An toàn điện: không chạm vào và báo người lớn xử lý.'),
+      q('TH34','Tự nhiên & Xã hội / Khoa học','Khối 4','Vận dụng','Tình huống sư phạm','Để tiết kiệm nước sạch và bảo vệ nguồn nước ở gia đình, em nên làm gì?',['Khóa vòi nước ngay sau khi dùng và tái sử dụng nước rửa rau tưới cây','Mở vòi nước chảy liên tục khi đánh răng','Đổ dầu thừa xuống bồn rửa','Tắm vòi sen thật lâu mỗi ngày'],0,'Sử dụng nước tiết kiệm và không gây ô nhiễm nguồn nước.'),
+      q('TH35','Tự nhiên & Xã hội / Khoa học','Khối 5','Vận dụng cao','Tình huống sư phạm','Khi xảy ra cháy nhỏ do chập điện trong phòng, tuyệt đối KHÔNG dùng cách nào để dập lửa?',['Tạt nước trực tiếp vào ổ điện đang có điện','Ngắt cầu dao điện tổng trước','Dùng bình chữa cháy chuyên dụng CO₂','Hô hoán và gọi 114'],0,'Nước dẫn điện, tạt nước khi chưa ngắt điện gây nguy hiểm điện giật.'),
+      q('TH36','Tự nhiên & Xã hội / Khoa học','Khối 5','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Trong chuỗi thức ăn: Cỏ → Châu chấu → Ếch → Rắn. Nếu số lượng ếch giảm mạnh đột ngột thì điều gì dễ xảy ra trước tiên?',['Số lượng châu chấu tăng lên','Số lượng cỏ tăng mạnh','Số lượng rắn tăng nhanh','Không có thay đổi gì'],0,'Ếch ăn châu chấu, nên ếch giảm thì châu chấu tăng.'),
+
+      // Tiếng Anh (8)
+      q('TH37','Tiếng Anh','Khối 4','Nhận biết','Trắc nghiệm 4 lựa chọn','Chọn từ đúng điền vào chỗ trống: "She ____ to school every morning."',['goes','go','going','went'],0,'Chủ ngữ ngôi thứ ba số ít "She" ở hiện tại đơn dùng "goes".'),
+      q('TH38','Tiếng Anh','Khối 3','Nhận biết','Trắc nghiệm 4 lựa chọn','Which one is a school thing?',['Ruler','Banana','Tiger','Doctor'],0,'"Ruler" (thước kẻ) là đồ dùng học tập.'),
+      q('TH39','Tiếng Anh','Khối 4','Nhận biết','Trắc nghiệm 4 lựa chọn','How many days are there in a week?',['Seven','Five','Six','Twelve'],0,'Một tuần có 7 ngày.'),
+      q('TH40','Tiếng Anh','Khối 5','Thông hiểu','Trắc nghiệm 4 lựa chọn','What is the opposite of "happy"?',['Sad','Tall','Fast','Clean'],0,'"Sad" (buồn) là từ trái nghĩa với "happy" (vui).'),
+      q('TH41','Tiếng Anh','Khối 4','Thông hiểu','Trắc nghiệm 4 lựa chọn','Choose the correct question for the answer: "I am ten years old."',['How old are you?','What is your name?','Where are you from?','How are you?'],0,'Hỏi tuổi dùng "How old are you?".'),
+      q('TH42','Tiếng Anh','Khối 5','Vận dụng','Trắc nghiệm 4 lựa chọn','Rearrange the words: "like / reading / I / comic books."',['I like reading comic books.','I reading like comic books.','Comic books like I reading.','Reading I like comic books.'],0,'Cấu trúc: S + like + V-ing + O.'),
+      q('TH43','Tiếng Anh','Khối 5','Vận dụng','Đúng / Sai','Chọn câu đúng ngữ pháp Tiếng Anh:',['There are twenty students in my classroom.','There is twenty students in my classroom.','There are a student in my classroom.','There have twenty students in my classroom.'],0,'Danh từ số nhiều "twenty students" đi với "There are".'),
+      q('TH44','Tiếng Anh','Khối 5','Vận dụng cao','Tình huống sư phạm','A foreign friend asks you: "Excuse me, where is the library?" What is the most polite response?',['Go straight ahead, then turn left. It is next to the lab.','I do not care.','Library is book.','Go away!'],0,'Chỉ đường rõ ràng và lịch sự bằng Tiếng Anh.'),
+
+      // Tin học & Công nghệ (8)
+      q('TH45','Tin học & Công nghệ','Khối 3','Nhận biết','Trắc nghiệm 4 lựa chọn','Bộ phận nào của máy tính dùng để hiển thị hình ảnh và văn bản cho người dùng xem?',['Màn hình','Bàn phím','Chuột máy tính','Loa'],0,'Màn hình là thiết bị ra hiển thị thông tin.'),
+      q('TH46','Tin học & Công nghệ','Khối 4','Nhận biết','Trắc nghiệm 4 lựa chọn','Để gõ chữ in hoa khi soạn thảo văn bản, em có thể giữ phím nào cùng phím chữ?',['Phím Shift','Phím Space','Phím Esc','Phím Tab'],0,'Giữ phím Shift (hoặc bật Caps Lock) để gõ chữ hoa.'),
+      q('TH47','Tin học & Công nghệ','Khối 4','Nhận biết','Đúng / Sai','Chọn nguyên tắc ĐÚNG khi ngồi học với máy tính:',['Ngồi thẳng lưng, mắt cách màn hình khoảng 50–80 cm','Ngồi sát màn hình dưới 20 cm','Đặt bàn phím lên đùi khi gõ','Ngồi trong phòng tối hoàn toàn'],0,'Tư thế ngồi đúng giúp bảo vệ mắt và cột sống.'),
+      q('TH48','Tin học & Công nghệ','Khối 5','Thông hiểu','Trắc nghiệm 4 lựa chọn','Trong phần mềm lập trình trực quan Scratch, khối lệnh "Lặp lại 10 lần" thuộc nhóm lệnh nào?',['Điều khiển (Control)','Chuyển động (Motion)','Âm thanh (Sound)','Hiển thị (Looks)'],0,'Khối lệnh lặp nằm trong nhóm Điều khiển.'),
+      q('TH49','Tin học & Công nghệ','Khối 4','Thông hiểu','Trắc nghiệm 4 lựa chọn','Tổ hợp phím Ctrl + C trong soạn thảo văn bản dùng để làm gì?',['Sao chép nội dung đã chọn','Xóa toàn bộ văn bản','In văn bản ra giấy','Đóng phần mềm'],0,'Ctrl + C là lệnh Copy (sao chép).'),
+      q('TH50','Tin học & Công nghệ','Khối 5','Vận dụng','Tình huống sư phạm','Khi đang tìm tài liệu trên Internet, xuất hiện cửa sổ lạ yêu cầu nhập số điện thoại của bố mẹ để nhận quà. Em nên làm gì?',['Đóng cửa sổ đó lại và báo cho bố mẹ hoặc thầy cô','Nhập ngay số điện thoại để nhận quà','Tải tệp đính kèm về máy','Gửi đường link cho các bạn cùng bấm'],0,'Phòng tránh lừa đảo và bảo vệ thông tin cá nhân trên mạng.'),
+      q('TH51','Tin học & Công nghệ','Khối 5','Vận dụng','Trắc nghiệm 4 lựa chọn','Để lưu bài trình chiếu PowerPoint mới tạo vào thư mục riêng, em chọn lệnh nào?',['File → Save As','File → Print','View → Slide Show','Insert → Pictures'],0,'Save As cho phép chọn thư mục và đặt tên tệp khi lưu.'),
+      q('TH52','Tin học & Công nghệ','Khối 5','Vận dụng cao','Tình huống sư phạm','Em muốn tạo một câu chuyện ngắn bằng Scratch có hai nhân vật đối thoại lần lượt mà không nói đè lên nhau. Cách làm hợp lý nhất là gì?',['Dùng khối lệnh phát tin (Broadcast) hoặc đợi (Wait) xen kẽ giữa hai nhân vật','Cho cả hai nhân vật nói cùng một lúc khi bấm cờ xanh','Xóa bớt một nhân vật','Chỉ dùng một nhân vật duy nhất'],0,'Phối hợp Broadcast/Wait giúp đồng bộ hội thoại giữa các nhân vật.','draft','gv_demo')
     ],
+
     THCS: [
+      // Toán (14)
       q('CS01','Toán','Khối 8','Nhận biết','Trắc nghiệm 4 lựa chọn','Hằng đẳng thức (a + b)² bằng biểu thức nào sau đây?',['a² + 2ab + b²','a² - 2ab + b²','a² + ab + b²','a² - b²'],0,'Bình phương của một tổng: (a + b)² = a² + 2ab + b².'),
-      q('CS02','Toán','Khối 7','Nhận biết','Trắc nghiệm 4 lựa chọn','Tổng ba góc trong một tam giác bằng:',['180°','90°','360°','120°'],0,'Định lí tổng ba góc của một tam giác bằng 180°.'),
+      q('CS02','Toán','Khối 7','Nhận biết','Trả lời ngắn','Tổng ba góc trong một tam giác bằng:',['180°','90°','360°','120°'],0,'Định lí tổng ba góc của một tam giác bằng 180°.'),
       q('CS03','Toán','Khối 9','Nhận biết','Trắc nghiệm 4 lựa chọn','Điều kiện xác định của căn thức √(x - 3) là:',['x ≥ 3','x > 3','x ≤ 3','x ≠ 3'],0,'Biểu thức dưới dấu căn bậc hai không âm: x - 3 ≥ 0 <=> x ≥ 3.'),
-      q('CS04','Toán','Khối 8','Thông hiểu','Trắc nghiệm 4 lựa chọn','Nghiệm của phương trình 3x - 9 = 0 là:',['x = 3','x = -3','x = 6','x = 1/3'],0,'3x = 9 => x = 3.'),
-      q('CS05','Toán','Khối 8','Thông hiểu','Trắc nghiệm 4 lựa chọn','Hình thoi có hai đường chéo độ dài 6 cm và 8 cm. Diện tích hình thoi là:',['24 cm²','48 cm²','14 cm²','28 cm²'],0,'S = (d1 × d2) / 2 = (6 × 8) / 2 = 24 cm².'),
-      q('CS06','Toán','Khối 9','Vận dụng','Trắc nghiệm 4 lựa chọn','Cho tam giác ABC vuông tại A có AB = 6 cm, AC = 8 cm. Độ dài cạnh huyền BC là:',['10 cm','14 cm','12 cm','√28 cm'],0,'Theo định lí Pythagore: BC = √(6² + 8²) = √100 = 10 cm.'),
-      q('CS07','Toán','Khối 9','Vận dụng','Trắc nghiệm 4 lựa chọn','Hàm số bậc nhất y = (m - 2)x + 5 đồng biến trên ℝ khi:',['m > 2','m < 2','m ≠ 2','m ≥ 2'],0,'Hàm bậc nhất y = ax + b đồng biến khi hệ số a > 0 => m - 2 > 0 => m > 2.'),
-      q('CS08','Toán','Khối 9','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Giá trị nhỏ nhất của biểu thức P = x² - 4x + 7 là:',['3','7','2','0'],0,'P = (x - 2)² + 3 ≥ 3 với mọi x. Dấu bằng xảy ra khi x = 2.'),
-      q('CS09','Ngữ văn','Khối 7','Nhận biết','Trắc nghiệm 4 lựa chọn','Tác phẩm "Dế Mèn phiêu lưu ký" là sáng tác của nhà văn nào?',['Tô Hoài','Nam Cao','Ngô Tất Tố','Vũ Trọng Phụng'],0,'Nhà văn Tô Hoài là tác giả của "Dế Mèn phiêu lưu ký".'),
-      q('CS10','Ngữ văn','Khối 8','Thông hiểu','Trắc nghiệm 4 lựa chọn','Trong văn bản nghị luận, yếu tố nào giữ vai trò cốt lõi để thuyết phục người đọc?',['Luận điểm và lí lẽ, dẫn chứng xác thực','Lời kể chuyện ly kỳ','Miêu tả cảnh thiên nhiên','Yếu tố vần điệu'],0,'Nghị luận dựa trên hệ thống luận điểm, lí lẽ và bằng chứng.'),
-      q('CS11','Ngữ văn','Khối 9','Thông hiểu','Trắc nghiệm 4 lựa chọn','Biện pháp tu từ nào nổi bật trong câu thơ: "Ngày ngày mặt trời đi qua trên lăng / Thấy một mặt trời trong lăng rất đỏ"?',['Ẩn dụ','Hoán dụ','Đảo ngữ','Chơi chữ'],0,'"Mặt trời trong lăng" là ẩn dụ chỉ Bác Hồ.'),
-      q('CS12','Khoa học tự nhiên','Khối 7','Nhận biết','Trắc nghiệm 4 lựa chọn','Đơn vị đo cường độ dòng điện trong hệ SI là:',['Ampe (A)','Vôn (V)','Ôm (Ω)','Oát (W)'],0,'Cường độ dòng điện có đơn vị là Ampe (A).'),
-      q('CS13','Khoa học tự nhiên','Khối 8','Nhận biết','Trắc nghiệm 4 lựa chọn','Công thức hóa học của axit sunfuric là:',['H₂SO₄','HCl','HNO₃','NaOH'],0,'Axit sunfuric có công thức H₂SO₄.'),
-      q('CS14','Khoa học tự nhiên','Khối 8','Thông hiểu','Trắc nghiệm 4 lựa chọn','Khối lượng riêng của một chất được tính bằng công thức nào?',['D = m / V','D = m × V','D = V / m','D = P × V'],0,'Khối lượng riêng bằng khối lượng chia cho thể tích: D = m / V.'),
-      q('CS15','Khoa học tự nhiên','Khối 9','Vận dụng','Trắc nghiệm 4 lựa chọn','Một điện trở R = 20 Ω được mắc vào hiệu điện thế U = 12 V. Cường độ dòng điện qua điện trở là:',['0,6 A','1,67 A','240 A','8 A'],0,'Theo định luật Ôm: I = U / R = 12 / 20 = 0,6 A.'),
-      q('CS16','Khoa học tự nhiên','Khối 8','Vận dụng','Trắc nghiệm 4 lựa chọn','Đốt cháy hoàn toàn 4,8 g Magie (Mg = 24) trong khí oxi thu được bao nhiêu gam MgO (O = 16)?',['8,0 g','4,0 g','6,4 g','9,6 g'],0,'n(Mg) = 4,8/24 = 0,2 mol => n(MgO) = 0,2 mol => m(MgO) = 0,2 × 40 = 8,0 g.'),
-      q('CS17','Tiếng Anh','Khối 8','Nhận biết','Trắc nghiệm 4 lựa chọn','Choose the correct answer: "If it ____ tomorrow, we will stay at home."',['rains','rained','will rain','is raining'],0,'Câu điều kiện loại 1: mệnh đề If chia hiện tại đơn -> rains.'),
-      q('CS18','Tiếng Anh','Khối 9','Thông hiểu','Trắc nghiệm 4 lựa chọn','The book ____ I bought yesterday is very interesting.',['which','who','whom','whose'],0,'Đại từ quan hệ thay cho danh từ chỉ vật "The book" là "which".'),
-      q('CS19','Tiếng Anh','Khối 9','Vận dụng','Trắc nghiệm 4 lựa chọn','Rewrite the sentence: "They built this school in 2010." -> "This school ____ in 2010."',['was built','is built','built','has been built'],0,'Câu bị động thì quá khứ đơn với chủ ngữ số ít: was built.'),
-      q('CS20','Toán','Khối 9','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Cho phương trình x² - 5x + 6 = 0 có hai nghiệm x₁, x₂. Giá trị của biểu thức x₁² + x₂² bằng:',['13','25','19','11'],0,'Theo Vi-ét: x₁+x₂ = 5, x₁x₂ = 6. x₁²+x₂² = (x₁+x₂)² - 2x₁x₂ = 25 - 12 = 13.','draft','gv_demo')
+      q('CS04','Toán','Khối 6','Nhận biết','Trắc nghiệm 4 lựa chọn','Trong các số sau, số nào là số nguyên tố?',['17','15','21','27'],0,'17 chỉ có hai ước là 1 và 17.'),
+      q('CS05','Toán','Khối 8','Thông hiểu','Trả lời ngắn','Nghiệm của phương trình 3x - 9 = 0 là:',['x = 3','x = -3','x = 6','x = 1/3'],0,'3x = 9 => x = 3.'),
+      q('CS06','Toán','Khối 8','Thông hiểu','Trắc nghiệm 4 lựa chọn','Hình thoi có hai đường chéo độ dài 6 cm và 8 cm. Diện tích hình thoi là:',['24 cm²','48 cm²','14 cm²','28 cm²'],0,'S = (d₁ × d₂) / 2 = (6 × 8) / 2 = 24 cm².'),
+      q('CS07','Toán','Khối 7','Thông hiểu','Đúng / Sai','Chọn phát biểu ĐÚNG về hai góc đối đỉnh:',['Hai góc đối đỉnh thì bằng nhau','Hai góc đối đỉnh có tổng bằng 90°','Hai góc bằng nhau thì luôn đối đỉnh','Hai góc đối đỉnh luôn kề nhau'],0,'Tính chất cơ bản của hai góc đối đỉnh.'),
+      q('CS08','Toán','Khối 8','Thông hiểu','Trắc nghiệm 4 lựa chọn','Phân tích đa thức x² - 9 thành nhân tử được kết quả là:',['(x - 3)(x + 3)','(x - 3)²','(x + 3)²','x(x - 9)'],0,'Áp dụng hiệu hai bình phương a² - b² = (a - b)(a + b).'),
+      q('CS09','Toán','Khối 9','Vận dụng','Trả lời ngắn','Cho tam giác ABC vuông tại A có AB = 6 cm, AC = 8 cm. Độ dài cạnh huyền BC là:',['10 cm','14 cm','12 cm','√28 cm'],0,'Theo định lí Pythagore: BC = √(6² + 8²) = √100 = 10 cm.'),
+      q('CS10','Toán','Khối 9','Vận dụng','Trắc nghiệm 4 lựa chọn','Hàm số bậc nhất y = (m - 2)x + 5 đồng biến trên ℝ khi:',['m > 2','m < 2','m ≠ 2','m ≥ 2'],0,'Hàm bậc nhất y = ax + b đồng biến khi hệ số a > 0 => m - 2 > 0 => m > 2.'),
+      q('CS11','Toán','Khối 9','Vận dụng','Trắc nghiệm 4 lựa chọn','Nghiệm của hệ phương trình { x + y = 7; x - y = 1 } là:',['(x = 4; y = 3)','(x = 3; y = 4)','(x = 5; y = 2)','(x = 2; y = 5)'],0,'Cộng hai phương trình: 2x = 8 => x = 4 => y = 3.'),
+      q('CS12','Toán','Khối 9','Vận dụng cao','Trả lời ngắn','Giá trị nhỏ nhất của biểu thức P = x² - 4x + 7 là:',['3','7','2','0'],0,'P = (x - 2)² + 3 ≥ 3 với mọi x. Dấu bằng xảy ra khi x = 2.'),
+      q('CS13','Toán','Khối 9','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Một cột cờ có bóng trên mặt đất dài 6 m khi tia nắng mặt trời tạo với mặt đất góc 60°. Chiều cao cột cờ gần nhất với giá trị nào?',['10,39 m','3,46 m','6,00 m','12,00 m'],0,'h = 6 × tan(60°) = 6√3 ≈ 10,39 m.'),
+      q('CS14','Toán','Khối 9','Vận dụng cao','Trả lời ngắn','Cho phương trình x² - 5x + 6 = 0 có hai nghiệm x₁, x₂. Giá trị của biểu thức x₁² + x₂² bằng:',['13','25','19','11'],0,'Theo Vi-ét: x₁+x₂ = 5, x₁x₂ = 6. x₁²+x₂² = (x₁+x₂)² - 2x₁x₂ = 25 - 12 = 13.','draft','gv_demo'),
+
+      // Ngữ văn (10)
+      q('CS15','Ngữ văn','Khối 7','Nhận biết','Trắc nghiệm 4 lựa chọn','Tác phẩm "Dế Mèn phiêu lưu ký" là sáng tác của nhà văn nào?',['Tô Hoài','Nam Cao','Ngô Tất Tố','Vũ Trọng Phụng'],0,'Nhà văn Tô Hoài là tác giả của "Dế Mèn phiêu lưu ký".'),
+      q('CS16','Ngữ văn','Khối 8','Nhận biết','Trắc nghiệm 4 lựa chọn','Văn bản "Hịch tướng sĩ" của Trần Quốc Tuấn được viết theo thể loại nào?',['Hịch','Chiếu','Cáo','Phú'],0,'Hịch là thể văn nghị luận cổ dùng để cổ vũ tinh thần chiến đấu.'),
+      q('CS17','Ngữ văn','Khối 6','Nhận biết','Đúng / Sai','Chọn nhận định ĐÚNG về truyền thuyết:',['Là truyện dân gian kể về các nhân vật và sự kiện liên quan đến lịch sử quá khứ, thường có yếu tố kì ảo','Là truyện hoàn toàn có thật không có yếu tố tưởng tượng','Là truyện chỉ viết về các loài vật','Là thể loại thơ lục bát'],0,'Đặc trưng cơ bản của truyền thuyết dân gian.'),
+      q('CS18','Ngữ văn','Khối 8','Thông hiểu','Trắc nghiệm 4 lựa chọn','Trong văn bản nghị luận, yếu tố nào giữ vai trò cốt lõi để thuyết phục người đọc?',['Luận điểm và lí lẽ, dẫn chứng xác thực','Lời kể chuyện ly kỳ','Miêu tả cảnh thiên nhiên','Yếu tố vần điệu'],0,'Nghị luận dựa trên hệ thống luận điểm, lí lẽ và bằng chứng.'),
+      q('CS19','Ngữ văn','Khối 9','Thông hiểu','Trắc nghiệm 4 lựa chọn','Biện pháp tu từ nào nổi bật trong câu thơ: "Ngày ngày mặt trời đi qua trên lăng / Thấy một mặt trời trong lăng rất đỏ"?',['Ẩn dụ','Hoán dụ','Đảo ngữ','Chơi chữ'],0,'"Mặt trời trong lăng" là ẩn dụ chỉ Bác Hồ.'),
+      q('CS20','Ngữ văn','Khối 8','Thông hiểu','Trắc nghiệm 4 lựa chọn','Câu "Cả lớp im lặng lắng nghe." sử dụng biện pháp tu từ nào ở từ "Cả lớp"?',['Hoán dụ','Ẩn dụ','So sánh','Nói quá'],0,'Lấy vật chứa đựng (lớp) gọi vật bị chứa đựng (học sinh trong lớp).'),
+      q('CS21','Ngữ văn','Khối 9','Vận dụng','Trắc nghiệm 4 lựa chọn','Trong "Truyện Kiều", hai câu thơ "Buồn trông cửa bể chiều hôm / Thuyền ai thấp thoáng cánh buồm xa xa" sử dụng nghệ thuật gì?',['Tả cảnh ngụ tình và điệp ngữ "Buồn trông"','Tự sự thuần túy','Liệt kê sự kiện lịch sử','Đối thoại kịch tính'],0,'Cảnh thiên nhiên gợi tâm trạng cô đơn, nhớ nhà của Thúy Kiều.'),
+      q('CS22','Ngữ văn','Khối 8','Vận dụng','Trắc nghiệm 4 lựa chọn','Khi viết bài văn nghị luận về một vấn đề đời sống (ví dụ: rác thải nhựa), bước nào cần làm ngay sau khi tìm hiểu đề?',['Lập dàn ý xác định luận điểm, lí lẽ và bằng chứng','Viết ngay phần kết bài','Chép lại định nghĩa từ điển','Tìm các câu thơ không liên quan'],0,'Lập dàn ý giúp bài viết mạch lạc, đủ ý.'),
+      q('CS23','Ngữ văn','Khối 9','Vận dụng cao','Tình huống sư phạm','Khi phân tích một nhân vật văn học, làm thế nào để bài viết có chiều sâu thay vì chỉ kể lại cốt truyện?',['Phân tích chi tiết nghệ thuật, tâm lí nhân vật và ý nghĩa tư tưởng tác phẩm','Kể lại tuần tự mọi sự kiện từ đầu đến cuối','Chỉ nêu tên tác giả và năm sinh','Trích dẫn thật dài không bình luận'],0,'Nghị luận văn học đòi hỏi phân tích nghệ thuật và thông điệp.'),
+      q('CS24','Ngữ văn','Khối 9','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Ý nghĩa sâu sắc nhất của hình tượng "Bếp lửa" trong bài thơ cùng tên của Bằng Việt là gì?',['Biểu tượng cho tình bà cháu ấm áp, quê hương và niềm tin bền bỉ','Chỉ là dụng cụ nấu ăn ở nông thôn','Biểu tượng cho sự giàu sang vật chất','Nỗi sợ hãi trước thiên tai'],0,'Hình ảnh bếp lửa mang ý nghĩa biểu tượng giàu chất trữ tình.'),
+
+      // Khoa học tự nhiên (12)
+      q('CS25','Khoa học tự nhiên','Khối 7','Nhận biết','Trắc nghiệm 4 lựa chọn','Đơn vị đo cường độ dòng điện trong hệ SI là:',['Ampe (A)','Vôn (V)','Ôm (Ω)','Oát (W)'],0,'Cường độ dòng điện có đơn vị là Ampe (A).'),
+      q('CS26','Khoa học tự nhiên','Khối 8','Nhận biết','Trắc nghiệm 4 lựa chọn','Công thức hóa học của axit sunfuric là:',['H₂SO₄','HCl','HNO₃','NaOH'],0,'Axit sunfuric có công thức H₂SO₄.'),
+      q('CS27','Khoa học tự nhiên','Khối 6','Nhận biết','Trắc nghiệm 4 lựa chọn','Bào quan nào chỉ có ở tế bào thực vật mà không có ở tế bào động vật?',['Lục lạp và thành tế bào','Nhân tế bào','Tế bào chất','Màng sinh chất'],0,'Lục lạp giúp thực vật quang hợp và thành xenlulozơ bảo vệ tế bào.'),
+      q('CS28','Khoa học tự nhiên','Khối 8','Thông hiểu','Trắc nghiệm 4 lựa chọn','Khối lượng riêng của một chất được tính bằng công thức nào?',['D = m / V','D = m × V','D = V / m','D = P × V'],0,'Khối lượng riêng bằng khối lượng chia cho thể tích: D = m / V.'),
+      q('CS29','Khoa học tự nhiên','Khối 8','Thông hiểu','Đúng / Sai','Chọn phát biểu ĐÚNG về bazơ (kiềm):',['Dung dịch bazơ làm quỳ tím chuyển sang màu xanh','Dung dịch bazơ làm quỳ tím hóa đỏ','Mọi bazơ đều tan tốt trong nước','Bazơ không phản ứng với axit'],0,'Tính chất nhận biết dung dịch kiềm bằng quỳ tím.'),
+      q('CS30','Khoa học tự nhiên','Khối 7','Thông hiểu','Trắc nghiệm 4 lựa chọn','Tốc độ trung bình của một người đi xe đạp đi được quãng đường 18 km trong 1,5 giờ là:',['12 km/h','27 km/h','15 km/h','9 km/h'],0,'v = s / t = 18 / 1,5 = 12 km/h.'),
+      q('CS31','Khoa học tự nhiên','Khối 9','Thông hiểu','Trắc nghiệm 4 lựa chọn','Hiện tượng khúc xạ ánh sáng xảy ra khi tia sáng truyền xiên góc qua:',['Mặt phân cách giữa hai môi trường trong suốt khác nhau','Một gương phẳng đặt trong không khí','Một tấm bìa đen đục','Bề mặt kim loại đánh bóng'],0,'Tia sáng bị gãy khúc tại mặt phân cách giữa hai môi trường trong suốt.'),
+      q('CS32','Khoa học tự nhiên','Khối 9','Vận dụng','Trả lời ngắn','Một điện trở R = 20 Ω được mắc vào hiệu điện thế U = 12 V. Cường độ dòng điện qua điện trở là:',['0,6 A','1,67 A','240 A','8 A'],0,'Theo định luật Ôm: I = U / R = 12 / 20 = 0,6 A.'),
+      q('CS33','Khoa học tự nhiên','Khối 8','Vận dụng','Trả lời ngắn','Đốt cháy hoàn toàn 4,8 g Magie (Mg = 24) trong khí oxi thu được bao nhiêu gam MgO (O = 16)?',['8,0 g','4,0 g','6,4 g','9,6 g'],0,'n(Mg) = 4,8/24 = 0,2 mol => n(MgO) = 0,2 mol => m(MgO) = 0,2 × 40 = 8,0 g.'),
+      q('CS34','Khoa học tự nhiên','Khối 9','Vận dụng','Trắc nghiệm 4 lựa chọn','Một vật khối lượng 2 kg rơi tự do từ độ cao 5 m (lấy g = 10 m/s²). Thế năng trọng trường ban đầu của vật là:',['100 J','50 J','200 J','10 J'],0,'W_t = P.h = m.g.h = 2 × 10 × 5 = 100 J.'),
+      q('CS35','Khoa học tự nhiên','Khối 8','Vận dụng cao','Tình huống sư phạm','Trong phòng thí nghiệm, khi pha loãng axit sunfuric đặc (H₂SO₄ đặc), thao tác an toàn bắt buộc là gì?',['Rót từ từ axit đặc vào nước và khuấy nhẹ bằng đũa thủy tinh','Rót nhanh nước vào axit đặc','Dùng tay không lắc bình','Đun nóng axit trước khi đổ nước'],0,'H₂SO₄ đặc háo nước và tỏa nhiệt mạnh, rót nước vào axit gây bắn bỏng nguy hiểm.'),
+      q('CS36','Khoa học tự nhiên','Khối 9','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Cho 100 ml dung dịch HCl 1M tác dụng vừa đủ với dung dịch NaOH 0,5M. Thể tích dung dịch NaOH cần dùng là:',['200 ml','100 ml','50 ml','400 ml'],0,'n(HCl) = 0,1 mol => n(NaOH) = 0,1 mol => V = 0,1 / 0,5 = 0,2 lít = 200 ml.'),
+
+      // Lịch sử & Địa lí (8)
+      q('CS37','Lịch sử & Địa lí','Khối 7','Nhận biết','Trắc nghiệm 4 lựa chọn','Chiến thắng Bạch Đằng năm 938 gắn liền với tên tuổi của vị anh hùng dân tộc nào?',['Ngô Quyền','Lý Thường Kiệt','Trần Hưng Đạo','Lê Lợi'],0,'Ngô Quyền đánh tan quân Nam Hán trên sông Bạch Đằng năm 938.'),
+      q('CS38','Lịch sử & Địa lí','Khối 6','Nhận biết','Trắc nghiệm 4 lựa chọn','Trái Đất tự quay quanh trục theo hướng nào?',['Từ Tây sang Đông','Từ Đông sang Tây','Từ Bắc xuống Nam','Từ Nam lên Bắc'],0,'Trái Đất tự quay quanh trục từ Tây sang Đông.'),
+      q('CS39','Lịch sử & Địa lí','Khối 8','Nhận biết','Đúng / Sai','Chọn nhận định ĐÚNG về vị trí địa lí Việt Nam:',['Việt Nam nằm ở rìa phía Đông bán đảo Đông Dương, gần trung tâm khu vực Đông Nam Á','Việt Nam nằm hoàn toàn ở bán cầu Nam','Việt Nam không giáp biển','Lãnh thổ Việt Nam nằm ở múi giờ số 0'],0,'Việt Nam thuộc khu vực Đông Nam Á, múi giờ GMT+7.'),
+      q('CS40','Lịch sử & Địa lí','Khối 8','Thông hiểu','Trắc nghiệm 4 lựa chọn','Vì sao sông ngòi nước ta có hai mùa nước (mùa lũ và mùa cạn) rõ rệt?',['Do chế độ mưa theo mùa của khí hậu nhiệt đới ẩm gió mùa','Do nước biển dâng hàng ngày','Do băng tuyết tan trên đỉnh núi','Do địa hình hoàn toàn bằng phẳng'],0,'Chế độ nước sông phụ thuộc trực tiếp vào chế độ mưa gió mùa.'),
+      q('CS41','Lịch sử & Địa lí','Khối 9','Thông hiểu','Trắc nghiệm 4 lựa chọn','Sự kiện nào đánh dấu mốc lịch sử chấm dứt hoàn toàn chế độ thực dân kiểu cũ của Pháp ở Đông Dương năm 1954?',['Chiến thắng Điện Biên Phủ và Hiệp định Giơ-ne-vơ','Cách mạng tháng Tám 1945','Chiến dịch Biên giới 1950','Chiến dịch Hồ Chí Minh 1975'],0,'Chiến thắng Điện Biên Phủ 7/5/1954 buộc Pháp ký Hiệp định Giơ-ne-vơ.'),
+      q('CS42','Lịch sử & Địa lí','Khối 8','Vận dụng','Trả lời ngắn','Trên bản đồ có tỉ lệ 1 : 500 000, khoảng cách giữa hai điểm là 4 cm. Khoảng cách thực tế ngoài địa hình là bao nhiêu km?',['20 km','2 km','200 km','5 km'],0,'4 × 500 000 = 2 000 000 cm = 20 km.'),
+      q('CS43','Lịch sử & Địa lí','Khối 9','Vận dụng','Trắc nghiệm 4 lựa chọn','Để phát triển kinh tế biển bền vững ở vùng Duyên hải Nam Trung Bộ, giải pháp trọng tâm là gì?',['Kết hợp đánh bắt xa bờ, nuôi trồng thủy sản, du lịch biển và bảo vệ môi trường','Khai thác cạn kiệt tài nguyên ven bờ','San lấp toàn bộ rừng ngập mặn','Chỉ phát triển công nghiệp nặng'],0,'Phát triển tổng hợp kinh tế biển gắn với bảo vệ hệ sinh thái.'),
+      q('CS44','Lịch sử & Địa lí','Khối 9','Vận dụng cao','Tình huống sư phạm','Khi tìm hiểu một sự kiện lịch sử, việc đối chiếu nhiều nguồn tư liệu khác nhau (chính sử, hiện vật, nhân chứng) có tác dụng gì?',['Đảm bảo tính khách quan, chân thực và tránh phiến diện','Làm bài viết dài hơn một cách hình thức','Thay thế hoàn toàn việc học mốc thời gian','Chỉ để trang trí bài thuyết trình'],0,'Phương pháp lịch sử đòi hỏi kiểm chứng đa nguồn.'),
+
+      // Tiếng Anh (8)
+      q('CS45','Tiếng Anh','Khối 8','Nhận biết','Trắc nghiệm 4 lựa chọn','Choose the correct answer: "If it ____ tomorrow, we will stay at home."',['rains','rained','will rain','is raining'],0,'Câu điều kiện loại 1: mệnh đề If chia hiện tại đơn -> rains.'),
+      q('CS46','Tiếng Anh','Khối 7','Nhận biết','Trắc nghiệm 4 lựa chọn','My brother enjoys ____ badminton in his free time.',['playing','play','to play','played'],0,'Cấu trúc: enjoy + V-ing.'),
+      q('CS47','Tiếng Anh','Khối 9','Thông hiểu','Trắc nghiệm 4 lựa chọn','The book ____ I bought yesterday is very interesting.',['which','who','whom','whose'],0,'Đại từ quan hệ thay cho danh từ chỉ vật "The book" là "which".'),
+      q('CS48','Tiếng Anh','Khối 8','Thông hiểu','Trắc nghiệm 4 lựa chọn','She has lived in Ha Noi ____ 2018.',['since','for','in','at'],0,'"since" + mốc thời gian trong thì hiện tại hoàn thành.'),
+      q('CS49','Tiếng Anh','Khối 9','Thông hiểu','Đúng / Sai','Chọn câu sử dụng đúng câu bị động thì hiện tại đơn:',['English is spoken all over the world.','English speaks all over the world.','English is speaking all over the world.','English was spoken every day.'],0,'Cấu trúc bị động hiện tại đơn: am/is/are + V3/ed.'),
+      q('CS50','Tiếng Anh','Khối 9','Vận dụng','Trắc nghiệm 4 lựa chọn','Rewrite the sentence: "They built this school in 2010." -> "This school ____ in 2010."',['was built','is built','built','has been built'],0,'Câu bị động thì quá khứ đơn với chủ ngữ số ít: was built.'),
+      q('CS51','Tiếng Anh','Khối 9','Vận dụng','Trắc nghiệm 4 lựa chọn','Tom said: "I am doing my homework now." -> Tom said he ____ his homework then.',['was doing','is doing','did','has done'],0,'Câu tường thuật lùi thì: am doing -> was doing; now -> then.'),
+      q('CS52','Tiếng Anh','Khối 9','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Although the traffic was heavy, ____.',['they arrived at the meeting on time','but they arrived on time','so they were late','because it rained'],0,'Không dùng "but" sau mệnh đề có "Although".'),
+
+      // Tin học (8)
+      q('CS53','Tin học','Khối 6','Nhận biết','Trắc nghiệm 4 lựa chọn','Thiết bị nào sau đây dùng để kết nối các máy tính trong mạng LAN có dây?',['Switch (Bộ chuyển mạch)','Máy in','Máy chiếu','Tai nghe'],0,'Switch kết nối các thiết bị trong mạng cục bộ LAN.'),
+      q('CS54','Tin học','Khối 7','Nhận biết','Trắc nghiệm 4 lựa chọn','Trong bảng tính Excel, công thức luôn bắt đầu bằng dấu nào?',['Dấu bằng (=)','Dấu cộng (+)','Dấu thăng (#)','Dấu hai chấm (:)'],0,'Mọi công thức/hàm trong Excel bắt đầu bằng dấu =.'),
+      q('CS55','Tin học','Khối 8','Nhận biết','Đúng / Sai','Chọn phát biểu ĐÚNG về thông tin số và bản quyền:',['Khi sử dụng hình ảnh, bài viết trên mạng cần tôn trọng bản quyền và ghi nguồn trích dẫn','Mọi tài liệu trên Internet đều miễn phí và tự do sao chép không cần xin phép','Có thể lấy bài của bạn nộp dưới tên mình','Mật khẩu mạnh chỉ cần gồm 4 chữ số'],0,'Tuân thủ đạo đức, pháp luật và văn hóa trong môi trường số.'),
+      q('CS56','Tin học','Khối 7','Thông hiểu','Trắc nghiệm 4 lựa chọn','Trong Excel, hàm =AVERAGE(A1:A4) thực hiện chức năng gì?',['Tính trung bình cộng các giá trị từ ô A1 đến A4','Tính tổng các giá trị từ A1 đến A4','Tìm giá trị lớn nhất trong vùng A1:A4','Đếm số ô trống'],0,'AVERAGE là hàm tính trung bình cộng.'),
+      q('CS57','Tin học','Khối 8','Thông hiểu','Trắc nghiệm 4 lựa chọn','Cấu trúc điều khiển nào dùng để thực hiện một khối lệnh khi điều kiện còn đúng?',['Cấu trúc lặp (Loop)','Cấu trúc tuần tự','Khai báo biến','Chú thích mã nguồn'],0,'Vòng lặp (while/for) lặp lại thao tác theo điều kiện.'),
+      q('CS58','Tin học','Khối 9','Vận dụng','Trả lời ngắn','Cho đoạn mã giả: a = 5; b = 3; Nếu a > b thì s = a * 2 ngược lại s = b * 2. Giá trị của s là:',['10','6','8','15'],0,'Vì 5 > 3 đúng nên s = 5 * 2 = 10.'),
+      q('CS59','Tin học','Khối 9','Vận dụng','Tình huống sư phạm','Khi nhận được email thông báo trúng thưởng lớn kèm đường link lạ yêu cầu đăng nhập tài khoản ngân hàng, em nên làm gì?',['Xóa email hoặc đánh dấu lừa đảo (phishing), tuyệt đối không bấm link','Đăng nhập thử để kiểm tra','Chuyển tiếp cho cả lớp cùng xem','Trả lời email cung cấp mật khẩu'],0,'Nhận diện và phòng tránh tấn công lừa đảo trực tuyến (Phishing).'),
+      q('CS60','Tin học','Khối 9','Vận dụng cao','Tình huống sư phạm','Để trình bày báo cáo khảo sát thói quen đọc sách của học sinh toàn trường một cách trực quan, nên kết hợp bảng tính như thế nào?',['Dùng hàm thống kê (COUNTIF, SUM) và vẽ biểu đồ cột/tròn kèm nhận xét','Chỉ gõ toàn bộ số liệu thành một đoạn văn dài','Chụp ảnh giấy nháp đưa vào báo cáo','Không cần xử lý số liệu thô'],0,'Xử lý dữ liệu bằng hàm và trực quan hóa bằng biểu đồ giúp ra quyết định nhanh.','draft','gv_demo')
     ],
+
     THPT: [
+      // Toán học (14)
       q('PT01','Toán học','Khối 12','Nhận biết','Trắc nghiệm 4 lựa chọn','Đạo hàm của hàm số y = x³ - 3x + 2 là:',['y\' = 3x² - 3','y\' = 3x² + 3','y\' = x² - 3','y\' = 3x - 3'],0,'Áp dụng công thức (xⁿ)\' = n.xⁿ⁻¹.'),
       q('PT02','Toán học','Khối 11','Nhận biết','Trắc nghiệm 4 lựa chọn','Tập xác định của hàm số y = log₂(x - 1) là:',['(1; +∞)','[1; +∞)','ℝ \\ {1}','(0; +∞)'],0,'Điều kiện biểu thức logarit: x - 1 > 0 <=> x > 1.'),
       q('PT03','Toán học','Khối 12','Nhận biết','Trắc nghiệm 4 lựa chọn','Nguyên hàm của hàm số f(x) = cos(x) là:',['sin(x) + C','-sin(x) + C','cos(x) + C','-cos(x) + C'],0,'∫cos(x)dx = sin(x) + C.'),
-      q('PT04','Toán học','Khối 11','Thông hiểu','Trắc nghiệm 4 lựa chọn','Cho cấp số cộng (uₙ) có u₁ = 3 và công sai d = 4. Giá trị của u₅ là:',['19','15','23','12'],0,'u₅ = u₁ + 4d = 3 + 4×4 = 19.'),
-      q('PT05','Toán học','Khối 12','Thông hiểu','Trắc nghiệm 4 lựa chọn','Số điểm cực trị của hàm số y = x⁴ - 2x² + 1 là:',['3','1','2','0'],0,'y\' = 4x³ - 4x = 0 có 3 nghiệm phân biệt x = 0, ±1 nên có 3 cực trị.'),
-      q('PT06','Toán học','Khối 12','Vận dụng','Trắc nghiệm 4 lựa chọn','Tích phân ∫₀¹ (2x + 3) dx có giá trị bằng:',['4','3','5','2'],0,'(x² + 3x)|₀¹ = (1 + 3) - 0 = 4.'),
-      q('PT07','Toán học','Khối 12','Vận dụng','Trắc nghiệm 4 lựa chọn','Trong không gian Oxyz, khoảng cách từ điểm M(1; 2; -2) đến mặt phẳng (P): 2x - y + 2z + 7 = 0 là:',['1','3','7/3','2'],0,'d = |2(1) - 2 + 2(-2) + 7| / √(2² + (-1)² + 2²) = |3| / 3 = 1.'),
-      q('PT08','Toán học','Khối 12','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Có bao nhiêu giá trị nguyên của tham số m ∈ [-10; 10] để hàm số y = x³ - 3x² + mx + 1 đồng biến trên ℝ?',['8','7','10','9'],0,'y\' = 3x² - 6x + m ≥ 0 ∀x <=> Δ\' = 9 - 3m ≤ 0 <=> m ≥ 3. Với m ∈ [-10;10] có m ∈ {3..10} -> 8 giá trị.'),
-      q('PT09','Vật lí','Khối 12','Nhận biết','Trắc nghiệm 4 lựa chọn','Một vật dao động điều hòa theo phương trình x = A cos(ωt + φ). Đại lượng ω gọi là:',['Tần số góc','Pha ban đầu','Biên độ dao động','Chu kì dao động'],0,'ω là tần số góc (rad/s).'),
-      q('PT10','Vật lí','Khối 11','Nhận biết','Trắc nghiệm 4 lựa chọn','Đơn vị đo điện dung của tụ điện là:',['Fara (F)','Henri (H)','Vôn (V)','Cu-lông (C)'],0,'Điện dung C đo bằng Fara (F).'),
-      q('PT11','Vật lí','Khối 12','Thông hiểu','Trắc nghiệm 4 lựa chọn','Con lắc lò xo có độ cứng k = 100 N/m, vật nặng m = 0,25 kg. Tần số góc dao động là:',['20 rad/s','400 rad/s','10 rad/s','5 rad/s'],0,'ω = √(k/m) = √(100/0,25) = √400 = 20 rad/s.'),
-      q('PT12','Vật lí','Khối 12','Vận dụng','Trắc nghiệm 4 lựa chọn','Mạch điện xoay chiều RLC nối tiếp có R = 30 Ω, Z_L = 70 Ω, Z_C = 30 Ω. Tổng trở của mạch là:',['50 Ω','70 Ω','130 Ω','40 Ω'],0,'Z = √(R² + (Z_L - Z_C)²) = √(30² + 40²) = 50 Ω.'),
-      q('PT13','Hóa học','Khối 11','Nhận biết','Trắc nghiệm 4 lựa chọn','Công thức phân tử của axit axetic là:',['CH₃COOH','HCOOH','C₂H₅OH','CH₃CHO'],0,'Axit axetic có công thức CH₃COOH.'),
-      q('PT14','Hóa học','Khối 12','Nhận biết','Trắc nghiệm 4 lựa chọn','Kim loại nào sau đây dẫn điện tốt nhất ở điều kiện thường?',['Bạc (Ag)','Đồng (Cu)','Vàng (Au)','Nhôm (Al)'],0,'Thứ tự dẫn điện: Ag > Cu > Au > Al > Fe.'),
-      q('PT15','Hóa học','Khối 12','Thông hiểu','Trắc nghiệm 4 lựa chọn','Thủy phân hoàn toàn este CH₃COOC₂H₅ trong dung dịch NaOH dư thu được muối nào?',['CH₃COONa','C₂H₅COONa','HCOONa','C₂H₅ONa'],0,'CH₃COOC₂H₅ + NaOH -> CH₃COONa + C₂H₅OH.'),
-      q('PT16','Hóa học','Khối 12','Vận dụng','Trắc nghiệm 4 lựa chọn','Cho 5,6 g Fe tác dụng hoàn toàn với dung dịch HCl dư. Thể tích khí H₂ thu được (đkc, 24,79 L/mol) là:',['2,479 lít','1,2395 lít','4,958 lít','3,7185 lít'],0,'n(Fe) = 5,6/56 = 0,1 mol => n(H₂) = 0,1 mol => V = 2,479 lít.'),
-      q('PT17','Tiếng Anh','Khối 11','Nhận biết','Trắc nghiệm 4 lựa chọn','Select the correct word: "Students are encouraged to ____ in extracurricular activities."',['participate','participating','participation','participant'],0,'Cấu trúc "encourage sb to + V(bare)": participate.'),
-      q('PT18','Tiếng Anh','Khối 12','Thông hiểu','Trắc nghiệm 4 lựa chọn','Had I known about the traffic jam, I ____ an earlier train.',['would have taken','will take','would take','took'],0,'Đảo ngữ câu điều kiện loại 3: Had + S + P2, S + would have + P2.'),
-      q('PT19','Tiếng Anh','Khối 12','Vận dụng','Trắc nghiệm 4 lựa chọn','The report ____ by the committee before the conference starts.',['will have been finalized','has finalized','finalizes','was finalizing'],0,'Thì tương lai hoàn thành bị động diễn tả hành động hoàn tất trước mốc tương lai.'),
-      q('PT20','Toán học','Khối 12','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Cho hình chóp S.ABCD có đáy là hình vuông cạnh a, SA ⊥ (ABCD) và SA = a√3. Góc giữa đường thẳng SC và mặt phẳng (ABCD) gần nhất với giá trị nào?',['50,8°','45°','60°','30°'],0,'tan(α) = SA / AC = (a√3)/(a√2) = √(1,5) ≈ 1,2247 => α ≈ 50,77°.','draft','gv_demo')
+      q('PT04','Toán học','Khối 10','Nhận biết','Trắc nghiệm 4 lựa chọn','Trong mặt phẳng Oxy, vectơ pháp tuyến của đường thẳng d: 3x - 4y + 5 = 0 là:',['n = (3; -4)','n = (4; 3)','n = (-4; 3)','n = (3; 4)'],0,'Đường thẳng ax + by + c = 0 có VTPT n = (a; b).'),
+      q('PT05','Toán học','Khối 11','Thông hiểu','Trả lời ngắn','Cho cấp số cộng (uₙ) có u₁ = 3 và công sai d = 4. Giá trị của u₅ là:',['19','15','23','12'],0,'u₅ = u₁ + 4d = 3 + 4×4 = 19.'),
+      q('PT06','Toán học','Khối 12','Thông hiểu','Trả lời ngắn','Số điểm cực trị của hàm số y = x⁴ - 2x² + 1 là:',['3','1','2','0'],0,'y\' = 4x³ - 4x = 0 có 3 nghiệm phân biệt x = 0, ±1 nên có 3 cực trị.'),
+      q('PT07','Toán học','Khối 12','Thông hiểu','Đúng / Sai','Cho hàm số y = (2x - 1)/(x + 1). Khẳng định nào sau đây ĐÚNG?',['Đồ thị hàm số có tiệm cận đứng x = -1 và tiệm cận ngang y = 2','Đồ thị có tiệm cận ngang y = -1','Hàm số nghịch biến trên từng khoảng xác định','Đồ thị đi qua gốc tọa độ O(0; 0)'],0,'TCĐ: x = -1; TCN: y = 2/1 = 2; y\' = 3/(x+1)² > 0 nên đồng biến.'),
+      q('PT08','Toán học','Khối 10','Thông hiểu','Trắc nghiệm 4 lựa chọn','Có bao nhiêu cách xếp 4 học sinh thành một hàng ngang?',['24','16','12','4'],0,'Số hoán vị của 4 phần tử: 4! = 24.'),
+      q('PT09','Toán học','Khối 12','Vận dụng','Trả lời ngắn','Tích phân ∫₀¹ (2x + 3) dx có giá trị bằng:',['4','3','5','2'],0,'(x² + 3x)|₀¹ = (1 + 3) - 0 = 4.'),
+      q('PT10','Toán học','Khối 12','Vận dụng','Trả lời ngắn','Trong không gian Oxyz, khoảng cách từ điểm M(1; 2; -2) đến mặt phẳng (P): 2x - y + 2z + 7 = 0 là:',['1','3','7/3','2'],0,'d = |2(1) - 2 + 2(-2) + 7| / √(2² + (-1)² + 2²) = |3| / 3 = 1.'),
+      q('PT11','Toán học','Khối 11','Vận dụng','Trắc nghiệm 4 lựa chọn','Gieo ngẫu nhiên một con xúc xắc cân đối đồng chất hai lần. Xác suất để tổng số chấm xuất hiện bằng 7 là:',['1/6','1/12','1/9','5/36'],0,'Có 6 cặp (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) trên 36 kết quả => 6/36 = 1/6.'),
+      q('PT12','Toán học','Khối 12','Vận dụng cao','Trả lời ngắn','Có bao nhiêu giá trị nguyên của tham số m ∈ [-10; 10] để hàm số y = x³ - 3x² + mx + 1 đồng biến trên ℝ?',['8','7','10','9'],0,'y\' = 3x² - 6x + m ≥ 0 ∀x <=> Δ\' = 9 - 3m ≤ 0 <=> m ≥ 3. Với m ∈ [-10;10] có m ∈ {3..10} -> 8 giá trị.'),
+      q('PT13','Toán học','Khối 12','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Cho hình chóp S.ABCD có đáy là hình vuông cạnh a, SA ⊥ (ABCD) và SA = a√3. Góc giữa đường thẳng SC và mặt phẳng (ABCD) gần nhất với giá trị nào?',['50,8°','45°','60°','30°'],0,'tan(α) = SA / AC = (a√3)/(a√2) = √(1,5) ≈ 1,2247 => α ≈ 50,77°.','draft','gv_demo'),
+      q('PT14','Toán học','Khối 12','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Diện tích hình phẳng giới hạn bởi đồ thị hàm số y = x² và đường thẳng y = 2x là:',['4/3','2/3','8/3','1/3'],0,'Hoành độ giao điểm x = 0, x = 2. S = ∫₀² (2x - x²) dx = (x² - x³/3)|₀² = 4 - 8/3 = 4/3.'),
+
+      // Vật lí (10)
+      q('PT15','Vật lí','Khối 12','Nhận biết','Trắc nghiệm 4 lựa chọn','Một vật dao động điều hòa theo phương trình x = A cos(ωt + φ). Đại lượng ω gọi là:',['Tần số góc','Pha ban đầu','Biên độ dao động','Chu kì dao động'],0,'ω là tần số góc (rad/s).'),
+      q('PT16','Vật lí','Khối 11','Nhận biết','Trắc nghiệm 4 lựa chọn','Đơn vị đo điện dung của tụ điện là:',['Fara (F)','Henri (H)','Vôn (V)','Cu-lông (C)'],0,'Điện dung C đo bằng Fara (F).'),
+      q('PT17','Vật lí','Khối 10','Nhận biết','Trắc nghiệm 4 lựa chọn','Theo định luật II Newton, gia tốc của một vật có độ lớn:',['Tỉ lệ thuận với lực tác dụng và tỉ lệ nghịch với khối lượng của vật','Tỉ lệ nghịch với lực tác dụng','Không phụ thuộc vào khối lượng','Luôn bằng gia tốc trọng trường'],0,'Công thức a = F / m.'),
+      q('PT18','Vật lí','Khối 12','Thông hiểu','Trả lời ngắn','Con lắc lò xo có độ cứng k = 100 N/m, vật nặng m = 0,25 kg. Tần số góc dao động là:',['20 rad/s','400 rad/s','10 rad/s','5 rad/s'],0,'ω = √(k/m) = √(100/0,25) = √400 = 20 rad/s.'),
+      q('PT19','Vật lí','Khối 12','Thông hiểu','Đúng / Sai','Chọn phát biểu ĐÚNG về sóng cơ học:',['Sóng cơ học truyền được trong chất rắn, lỏng, khí nhưng không truyền được trong chân không','Sóng cơ học truyền nhanh nhất trong chân không','Sóng dọc có phương dao động vuông góc với phương truyền sóng','Tần số sóng thay đổi khi truyền từ không khí vào nước'],0,'Sóng cơ cần môi trường vật chất đàn hồi; tần số không đổi khi truyền qua các môi trường.'),
+      q('PT20','Vật lí','Khối 11','Thông hiểu','Trắc nghiệm 4 lựa chọn','Hai điện tích điểm q₁, q₂ đặt cách nhau khoảng r trong chân không. Nếu tăng khoảng cách lên gấp đôi thì lực tương tác tĩnh điện sẽ:',['Giảm đi 4 lần','Giảm đi 2 lần','Tăng lên 4 lần','Tăng lên 2 lần'],0,'Định luật Coulomb: F tỉ lệ nghịch với r².'),
+      q('PT21','Vật lí','Khối 12','Vận dụng','Trả lời ngắn','Mạch điện xoay chiều RLC nối tiếp có R = 30 Ω, Z_L = 70 Ω, Z_C = 30 Ω. Tổng trở của mạch là:',['50 Ω','70 Ω','130 Ω','40 Ω'],0,'Z = √(R² + (Z_L - Z_C)²) = √(30² + 40²) = 50 Ω.'),
+      q('PT22','Vật lí','Khối 12','Vận dụng','Trắc nghiệm 4 lựa chọn','Trong thí nghiệm Y-âng về giao thoa ánh sáng, khoảng cách hai khe a = 1 mm, khoảng cách đến màn D = 2 m, bước sóng λ = 0,6 μm. Khoảng vân i bằng:',['1,2 mm','0,6 mm','2,4 mm','0,3 mm'],0,'i = λD / a = (0,6 × 2) / 1 = 1,2 mm.'),
+      q('PT23','Vật lí','Khối 12','Vận dụng cao','Trắc nghiệm 4 lựa chọn','Một con lắc đơn chiều dài 1 m dao động điều hòa tại nơi có g = π² m/s². Chu kì dao động nhỏ của con lắc là:',['2 s','1 s','4 s','0,5 s'],0,'T = 2π√(l/g) = 2π√(1/π²) = 2 s.'),
+      q('PT24','Vật lí','Khối 12','Vận dụng cao','Trả lời ngắn','Đặt điện áp u = 200√2 cos(100πt) V vào hai đầu đoạn mạch chỉ có điện trở R = 100 Ω. Công suất tiêu thụ của đoạn mạch là:',['400 W','200 W','800 W','100 W'],0,'U = 200 V => P = U² / R = 200² / 100 = 400 W.'),
+
+      // Hóa học (10)
+      q('PT25','Hóa học','Khối 11','Nhận biết','Trắc nghiệm 4 lựa chọn','Công thức phân tử của axit axetic là:',['CH₃COOH','HCOOH','C₂H₅OH','CH₃CHO'],0,'Axit axetic có công thức CH₃COOH.'),
+      q('PT26','Hóa học','Khối 12','Nhận biết','Trắc nghiệm 4 lựa chọn','Kim loại nào sau đây dẫn điện tốt nhất ở điều kiện thường?',['Bạc (Ag)','Đồng (Cu)','Vàng (Au)','Nhôm (Al)'],0,'Thứ tự dẫn điện: Ag > Cu > Au > Al > Fe.'),
+      q('PT27','Hóa học','Khối 10','Nhận biết','Trắc nghiệm 4 lựa chọn','Liên kết hóa học trong phân tử NaCl chủ yếu là liên kết gì?',['Liên kết ion','Liên kết cộng hóa trị không phân cực','Liên kết hiđro','Liên kết kim loại'],0,'Na nhường electron cho Cl tạo thành liên kết ion.'),
+      q('PT28','Hóa học','Khối 12','Thông hiểu','Trắc nghiệm 4 lựa chọn','Thủy phân hoàn toàn este CH₃COOC₂H₅ trong dung dịch NaOH dư thu được muối nào?',['CH₃COONa','C₂H₅COONa','HCOONa','C₂H₅ONa'],0,'CH₃COOC₂H₅ + NaOH -> CH₃COONa + C₂H₅OH.'),
+      q('PT29','Hóa học','Khối 12','Thông hiểu','Đúng / Sai','Chọn nhận định ĐÚNG về Glucozơ (C₆H₁₂O₆):',['Glucozơ có phản ứng tráng bạc với dung dịch AgNO₃/NH₃','Glucozơ không tan trong nước','Glucozơ bị thủy phân thành tinh bột','Glucozơ là đisaccarit'],0,'Glucozơ là monosaccarit, có nhóm -CHO nên tham gia phản ứng tráng bạc.'),
+      q('PT30','Hóa học','Khối 11','Thông hiểu','Trắc nghiệm 4 lựa chọn','Dung dịch chất nào sau đây có pH < 7?',['HCl 0,1M','NaOH 0,1M','NaCl 0,1M','KOH 0,1M'],0,'Dung dịch axit HCl có pH < 7.'),
+      q('PT31','Hóa học','Khối 12','Vận dụng','Trả lời ngắn','Cho 5,6 g Fe tác dụng hoàn toàn với dung dịch HCl dư. Thể tích khí H₂ thu được (đkc, 24,79 L/mol) là:',['2,479 lít','1,2395 lít','4,958 lít','3,7185 lít'],0,'n(Fe) = 5,6/56 = 0,1 mol => n(H₂) = 0,1 mol => V = 2,479 lít.'),
+      q('PT32','Hóa học','Khối 12','Vận dụng','Trắc nghiệm 4 lựa chọn','Cho 18 g glucozơ (M = 180) lên men thành ancol etylic với hiệu suất 80%. Khối lượng ancol etylic (M = 46) thu được là:',['7,36 g','9,20 g','14,72 g','4,60 g'],0,'n(Glu) = 0,1 mol => n(C₂H₅OH) = 0,1 × 2 × 0,8 = 0,16 mol => m = 0,16 × 46 = 7,36 g.'),
+      q('PT33','Hóa học','Khối 12','Vận dụng cao','Trả lời ngắn','Hòa tan hoàn toàn 11 g hỗn hợp Al và Fe trong dung dịch H₂SO₄ loãng dư thu được 8,6765 lít khí H₂ (đkc, 24,79 L/mol). Phần trăm khối lượng của Al trong hỗn hợp là:',['49,09%','50,91%','24,55%','75,45%'],0,'n(H₂) = 0,35 mol. Giải hệ 27x + 56y = 11 và 1,5x + y = 0,35 được x = 0,2 mol => m(Al) = 5,4 g => 5,4/11 ≈ 49,09%.'),
+      q('PT34','Hóa học','Khối 12','Vận dụng cao','Tình huống sư phạm','Trong quá trình sản xuất, người ta cần làm sạch khí CO₂ có lẫn tạp chất khí HCl. Phương pháp hóa học tối ưu là dẫn hỗn hợp khí qua bình đựng dung dịch nào?',['Dung dịch NaHCO₃ bão hòa dư','Dung dịch NaOH đặc','Nước vôi trong Ca(OH)₂ dư','Dung dịch H₂SO₄ loãng'],0,'NaHCO₃ giữ lại HCl và sinh thêm CO₂ tinh khiết, không hấp thụ CO₂.'),
+
+      // Ngữ văn (8)
+      q('PT35','Ngữ văn','Khối 12','Nhận biết','Trắc nghiệm 4 lựa chọn','Tác phẩm "Vợ nhặt" của nhà văn Kim Lân lấy bối cảnh nạn đói năm nào?',['Năm 1945','Năm 1930','Năm 1954','Năm 1975'],0,'Truyện ngắn "Vợ nhặt" lấy bối cảnh nạn đói khủng khiếp năm 1945.'),
+      q('PT36','Ngữ văn','Khối 11','Nhận biết','Trắc nghiệm 4 lựa chọn','Bài thơ "Đây thôn Vĩ Dạ" là sáng tác của nhà thơ nào?',['Hàn Mặc Tử','Xuân Diệu','Huy Cận','Chế Lan Viên'],0,'Hàn Mặc Tử sáng tác "Đây thôn Vĩ Dạ" năm 1938.'),
+      q('PT37','Ngữ văn','Khối 10','Nhận biết','Đúng / Sai','Chọn nhận định ĐÚNG về văn bản "Bình Ngô đại cáo" (Nguyễn Trãi):',['Là bản tuyên ngôn độc lập hào hùng khẳng định chủ quyền dân tộc và tư tưởng nhân nghĩa','Là một bài thơ đường luật thất ngôn tứ tuyệt','Được viết sau chiến thắng Bạch Đằng năm 938','Không đề cập đến vai trò của nhân dân'],0,'Bình Ngô đại cáo tổng kết thắng lợi cuộc khởi nghĩa Lam Sơn.'),
+      q('PT38','Ngữ văn','Khối 12','Thông hiểu','Trắc nghiệm 4 lựa chọn','Hình ảnh "Sóng" trong bài thơ cùng tên của Xuân Quỳnh biểu tượng cho điều gì?',['Tâm trạng và khát vọng tình yêu vừa hồn nhiên, vừa sâu sắc của người phụ nữ','Cảnh bão biển miền Trung','Nỗi buồn chia ly thời chiến','Cuộc sống lao động của ngư dân'],0,'Cặp hình tượng sóng – em song hành diễn tả cung bậc tình yêu.'),
+      q('PT39','Ngữ văn','Khối 12','Thông hiểu','Trắc nghiệm 4 lựa chọn','Phong cách nghệ thuật nổi bật của Nguyễn Tuân trong "Người lái đò Sông Đà" là gì?',['Tài hoa, uyên bác, tiếp cận con người ở phương diện nghệ sĩ','Hài hước châm biếm nhẹ nhàng','Hiện thực phê phán lạnh lùng','Thơ mộng giản dị dân gian'],0,'Nguyễn Tuân khám phá vẻ đẹp "chất vàng mười" của người lao động.'),
+      q('PT40','Ngữ văn','Khối 12','Vận dụng','Trắc nghiệm 4 lựa chọn','Trong đoạn văn nghị luận xã hội 200 chữ về "Trí tuệ nhân tạo và trách nhiệm học sinh", cách lập luận nào hiệu quả nhất?',['Nêu rõ cơ hội – thách thức, đưa dẫn chứng thực tế và rút ra hành động cụ thể','Chỉ ca ngợi AI không nêu mặt trái','Chỉ trích công nghệ một chiều','Viết lan man như bài văn kể chuyện'],0,'Nghị luận xã hội cần lập luận cân bằng, dẫn chứng xác thực và bài học hành động.'),
+      q('PT41','Ngữ văn','Khối 12','Vận dụng','Trắc nghiệm 4 lựa chọn','Chi tiết "bát cháo hành" trong truyện ngắn "Chí Phèo" (Nam Cao) có giá trị nghệ thuật gì?',['Thức tỉnh phần lương thiện, khát vọng làm người lương thiện của Chí Phèo','Chỉ là chi tiết tả thực bữa ăn nghèo','Thể hiện sự giàu có của Thị Nở','Tạo tình huống hài hước'],0,'Bát cháo hành là biểu tượng của tình người mộc mạc.'),
+      q('PT42','Ngữ văn','Khối 12','Vận dụng cao','Tình huống sư phạm','Khi đánh giá một bài nghị luận văn học theo Chương trình GDPT 2018 (ngữ liệu ngoài sách giáo khoa), tiêu chí quan trọng nhất là gì?',['Năng lực đọc hiểu trực tiếp văn bản mới và lập luận có căn cứ từ ngữ liệu','Học thuộc lòng bài văn mẫu có sẵn','Chép lại tiểu sử tác giả càng dài càng tốt','Chỉ đếm số dòng viết được'],0,'Chương trình 2018 chú trọng năng lực đọc hiểu và tạo lập văn bản độc lập.'),
+
+      // Tiếng Anh (8)
+      q('PT43','Tiếng Anh','Khối 11','Nhận biết','Trắc nghiệm 4 lựa chọn','Select the correct word: "Students are encouraged to ____ in extracurricular activities."',['participate','participating','participation','participant'],0,'Cấu trúc "encourage sb to + V(bare)": participate.'),
+      q('PT44','Tiếng Anh','Khối 12','Nhận biết','Trắc nghiệm 4 lựa chọn','Choose the word closest in meaning to "sustainable":',['eco-friendly and long-lasting','temporary','harmful','expensive'],0,'Sustainable = bền vững, duy trì lâu dài không hại môi trường.'),
+      q('PT45','Tiếng Anh','Khối 12','Thông hiểu','Trắc nghiệm 4 lựa chọn','Had I known about the traffic jam, I ____ an earlier train.',['would have taken','will take','would take','took'],0,'Đảo ngữ câu điều kiện loại 3: Had + S + P2, S + would have + P2.'),
+      q('PT46','Tiếng Anh','Khối 12','Thông hiểu','Trắc nghiệm 4 lựa chọn','Not only ____ the project on time, but she also presented it brilliantly.',['did she finish','she finished','finished she','had finished she'],0,'Đảo ngữ với "Not only" ở đầu câu: Not only + trợ động từ + S + V.'),
+      q('PT47','Tiếng Anh','Khối 11','Thông hiểu','Đúng / Sai','Choose the grammatically CORRECT sentence:',['The number of electric cars is increasing rapidly.','The number of electric cars are increasing rapidly.','A number of electric cars is increasing rapidly.','Number of electric cars are increasing.'],0,'"The number of + N(plural)" chia động từ số ít.'),
+      q('PT48','Tiếng Anh','Khối 12','Vận dụng','Trắc nghiệm 4 lựa chọn','The report ____ by the committee before the conference starts.',['will have been finalized','has finalized','finalizes','was finalizing'],0,'Thì tương lai hoàn thành bị động diễn tả hành động hoàn tất trước mốc tương lai.'),
+      q('PT49','Tiếng Anh','Khối 12','Vận dụng','Trắc nghiệm 4 lựa chọn','____ by the breathtaking scenery, the tourists decided to stay two more days.',['Captivated','Captivating','Having captivate','To captivate'],0,'Rút gọn mệnh đề trạng ngữ dạng bị động dùng quá khứ phân từ (V3/ed).'),
+      q('PT50','Tiếng Anh','Khối 12','Vận dụng cao','Trắc nghiệm 4 lựa chọn','It is imperative that every student ____ aware of digital safety.',['be','is','was','to be'],0,'Thức giả định (Subjunctive): It is imperative that + S + V(bare).'),
+
+      // Tin học (8)
+      q('PT51','Tin học','Khối 10','Nhận biết','Trắc nghiệm 4 lựa chọn','Trong ngôn ngữ Python, lệnh nào dùng để hiển thị kết quả ra màn hình?',['print()','input()','len()','range()'],0,'Hàm print() xuất dữ liệu ra màn hình chuẩn.'),
+      q('PT52','Tin học','Khối 11','Nhận biết','Trắc nghiệm 4 lựa chọn','Trong cơ sở dữ liệu quan hệ, khóa chính (Primary Key) có đặc điểm gì?',['Xác định duy nhất mỗi bản ghi và không được chứa giá trị NULL','Có thể trùng lặp giữa nhiều bản ghi','Luôn phải là kiểu văn bản dài','Không cần thiết khi tạo bảng'],0,'Khóa chính đảm bảo tính duy nhất (Unique) và NOT NULL.'),
+      q('PT53','Tin học','Khối 12','Nhận biết','Đúng / Sai','Chọn phát biểu ĐÚNG về Trí tuệ nhân tạo (AI) tạo sinh:',['AI tạo sinh có thể hỗ trợ soạn thảo, gợi ý ý tưởng nhưng con người cần kiểm chứng độ chính xác','Mọi thông tin AI tạo ra luôn đúng 100%','AI có thể thay thế hoàn toàn trách nhiệm pháp lý của con người','Không cần bảo mật dữ liệu cá nhân khi dùng AI'],0,'Sử dụng AI có trách nhiệm đòi hỏi kiểm chứng và bảo vệ dữ liệu.'),
+      q('PT54','Tin học','Khối 10','Thông hiểu','Trả lời ngắn','Trong Python, biểu thức `17 // 5 + 17 % 5` cho kết quả bằng bao nhiêu?',['5','3','2','7'],0,'17 // 5 = 3 (chia nguyên), 17 % 5 = 2 (chia dư); 3 + 2 = 5.'),
+      q('PT55','Tin học','Khối 11','Thông hiểu','Trắc nghiệm 4 lựa chọn','Câu lệnh SQL nào dùng để lấy danh sách học sinh có điểm Toán ≥ 8.0 từ bảng `HocSinh`?',['SELECT * FROM HocSinh WHERE DiemToan >= 8.0;','GET * FROM HocSinh IF DiemToan >= 8.0;','INSERT INTO HocSinh WHERE DiemToan >= 8.0;','UPDATE HocSinh SET DiemToan >= 8.0;'],0,'Truy vấn dữ liệu dùng SELECT ... FROM ... WHERE ....'),
+      q('PT56','Tin học','Khối 12','Vận dụng','Trắc nghiệm 4 lựa chọn','Trong thiết kế trang web bằng HTML/CSS, thuộc tính CSS nào dùng để căn chỉnh các phần tử con theo hàng ngang linh hoạt?',['display: flex;','font-weight: bold;','text-decoration: underline;','list-style: none;'],0,'Flexbox (display: flex) là mô hình bố cục 1 chiều mạnh mẽ trong CSS.'),
+      q('PT57','Tin học','Khối 10','Vận dụng','Trả lời ngắn','Cho danh sách Python `a = [2, 4, 6, 8]`. Kết quả của `sum(a[1:3])` là:',['10','12','14','6'],0,'a[1:3] lấy các phần tử chỉ số 1 và 2 là [4, 6]; tổng = 4 + 6 = 10.'),
+      q('PT58','Tin học','Khối 12','Vận dụng cao','Tình huống sư phạm','Khi xây dựng hệ thống quản lý điểm cho trường học, vì sao cần tách bảng `HocSinh` và bảng `BangDiem` rồi liên kết qua `MaHS` thay vì gộp chung một bảng?',['Tránh dư thừa dữ liệu, dễ cập nhật thông tin học sinh và đảm bảo toàn vẹn dữ liệu','Để làm cơ sở dữ liệu phức tạp hơn','Để không thể dùng câu lệnh SELECT','Vì SQL không cho phép bảng có quá 5 cột'],0,'Chuẩn hóa cơ sở dữ liệu quan hệ giúp giảm trùng lặp và tránh dị thường cập nhật.','draft','gv_demo')
     ]
   };
 
@@ -890,8 +1080,8 @@
     return false;
   }
 
-  function storageKeyBank(lv){ return 'c9_bank_v1_' + lv; }
-  function storageKeyExam(lv){ return 'c9_exam_v1_' + lv; }
+  function storageKeyBank(lv){ return 'c9_bank_v2_' + lv; }
+  function storageKeyExam(lv){ return 'c9_exam_v2_' + lv; }
 
   function shuffleArray(arr){
     var a = arr.slice();
@@ -1570,7 +1760,7 @@
   $('btnRestoreSample').addEventListener('click', function(){
     if(!canManageAll()) return;
     $('confirmTitle').textContent = 'Khôi phục dữ liệu mẫu';
-    $('confirmMessage').textContent = 'Khôi phục lại 20 câu hỏi mẫu và bộ đề mặc định cho cấp ' + LV + '? Các thay đổi hiện tại của cấp này sẽ được đặt lại.';
+    $('confirmMessage').textContent = 'Khôi phục lại ngân hàng câu hỏi mẫu và bộ đề mặc định cho cấp ' + LV + '? Các thay đổi hiện tại của cấp này sẽ được đặt lại.';
     pendingConfirmAction = function(){
       localStorage.removeItem(storageKeyBank(LV));
       localStorage.removeItem(storageKeyExam(LV));
@@ -1589,6 +1779,27 @@
   ['mSubject','mGrade','mNB','mTH','mVD','mVDC'].forEach(function(id){
     $(id).addEventListener('input', updateMatrixAvailability);
     $(id).addEventListener('change', updateMatrixAvailability);
+  });
+
+  var MATRIX_PRESETS = {
+    '15p': { title:'Kiểm tra 15 phút', duration:15, nb:3, th:3, vd:2, vdc:0 },
+    'gk':  { title:'Kiểm tra giữa học kỳ I', duration:45, nb:4, th:4, vd:3, vdc:1 },
+    'ck':  { title:'Kiểm tra cuối học kỳ I', duration:60, nb:7, th:6, vd:5, vdc:2 }
+  };
+  document.querySelectorAll('[data-matrix-preset]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-matrix-preset');
+      var p = MATRIX_PRESETS[key];
+      if(!p) return;
+      $('mTitle').value = p.title;
+      $('mDuration').value = p.duration;
+      $('mNB').value = p.nb;
+      $('mTH').value = p.th;
+      $('mVD').value = p.vd;
+      $('mVDC').value = p.vdc;
+      updateMatrixAvailability();
+      showToast('Đã áp dụng mẫu: ' + btn.textContent, 'info');
+    });
   });
 
   $('btnGenerateExam').addEventListener('click', function(){

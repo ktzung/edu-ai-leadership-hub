@@ -33,7 +33,7 @@
     --line:#cbd5e1; --logo-ring:#a5b4fc; --footer-bg:#1e1b4b;
     --radius:14px; --shadow:0 4px 20px rgba(49,46,129,.09);
   }
-  *{box-sizing:border-box}
+  *,*::before,*::after{box-sizing:border-box}
   html{font-size:16px; scroll-behavior:smooth}
   body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif; font-size:16px; line-height:1.55; color:var(--text); background:var(--bg); overflow-x:hidden}
   button,input,select,textarea{font:inherit; font-size:16px; color:inherit}
@@ -53,7 +53,20 @@
   .role-badge{display:inline-block; background:rgba(255,255,255,.12); color:#fde68a; border:1px solid rgba(253,230,138,.3); border-radius:99px; padding:2px 10px; font-size:13px; font-weight:600; max-width:100%}
   .demo-btn{background:rgba(255,255,255,.1); color:#f8fafc; border:1px solid rgba(255,255,255,.25); border-radius:8px; padding:4px 10px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap}
   .demo-btn:hover{background:rgba(255,255,255,.2)}
+  .demo-btn-primary{background:var(--primary); border-color:var(--primary); color:#fff}
+  .demo-btn-primary:hover{background:var(--primary-dark)}
   .demo-btn:disabled,.btn:disabled,.item-actions button:disabled{opacity:.45; cursor:not-allowed}
+  .req{color:var(--red); font-weight:700; margin-left:2px}
+  .form-error{background:var(--red-soft); border:1px solid #fca5a5; color:var(--red); padding:9px 12px; border-radius:10px; font-size:14px; font-weight:600; margin-bottom:12px}
+  .form-error[hidden]{display:none}
+  .field-invalid{border-color:var(--red) !important; background:#fffafa !important}
+  .demo-note{background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:9px 12px; font-size:14px; color:var(--muted); margin-bottom:12px}
+  .demo-pills{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 14px}
+  .demo-user-pill{display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:99px; border:1.5px solid var(--line); background:#f8fafc; color:var(--text); font-size:14px; font-weight:600; cursor:pointer; transition:.15s}
+  .demo-user-pill:hover{border-color:var(--primary); background:var(--primary-soft); color:var(--primary-dark)}
+  .guest-banner{background:#fff7ed; border:1px solid #fdba74; color:#9a3412; border-radius:12px; padding:10px 14px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .guest-banner[hidden]{display:none}
+  .modal-2col{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
   .b-draft{background:#f1f5f9; color:#475569}
   .b-pending{background:var(--amber-soft); color:#a15c00}
   .b-approved{background:var(--green-soft); color:var(--green)}
@@ -193,7 +206,8 @@
   table{width:100%; border-collapse:collapse}
   th,td{text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:middle}
   th{color:var(--muted); font-weight:600}
-  .table-wrap{overflow-x:auto}
+  .grid-main > *,.grid-2 > *,.grid-3 > *,.stack > *,.page-head > div,.card,.modal-2col > *{min-width:0}
+  .table-wrap{overflow-x:auto; max-width:100%; -webkit-overflow-scrolling:touch}
   .score-svg{width:120px; height:14px; display:block}
   .rank{display:grid; gap:10px; margin:0; padding:0; list-style:none}
   .rank li{display:grid; grid-template-columns:34px minmax(0,1fr) auto; gap:10px; align-items:center}
@@ -273,6 +287,9 @@
     .footer-inner{grid-template-columns:1fr}
     .work{grid-template-columns:1fr}
     .work dt{padding-top:6px}
+    .modal{width:min(560px,calc(100vw - 20px)); padding:16px}
+    .modal-2col{grid-template-columns:1fr}
+    .demo-bar-inner{padding:8px 12px}
     .save-bar{position:sticky}
     .save-bar .btn{flex:1; justify-content:center}
   }
@@ -307,14 +324,10 @@
       </div>
     </div>
     <div class="demo-group">
-      <label class="demo-lbl" for="roleSelect">Vai trò:</label>
-      <select class="role-select" id="roleSelect">
-        <option value="principal">Hiệu trưởng / Quản trị</option>
-        <option value="editor">Tổ trưởng / Biên tập viên</option>
-        <option value="teacher">Giáo viên</option>
-        <option value="parent">Phụ huynh / Khách</option>
-      </select>
+      <span class="demo-lbl" id="sessionStatus">Đang đăng nhập: <strong style="color:#fff">Hiệu trưởng</strong> (<code>ht_demo</code>)</span>
       <span class="role-badge" id="roleBadge"></span>
+      <button type="button" class="demo-btn demo-btn-primary" id="btnOpenLogin">Đổi tài khoản / Đăng nhập</button>
+      <button type="button" class="demo-btn" id="btnLogout">Đăng xuất</button>
       <button type="button" class="demo-btn" id="btnResetAll">Khôi phục dữ liệu mẫu</button>
     </div>
   </div>
@@ -351,6 +364,10 @@
 </header>
 
 <main>
+  <div class="guest-banner no-print" id="guestBanner" hidden>
+    <span><strong>Chế độ Khách (chỉ xem):</strong> Bạn chưa đăng nhập nên các nút Tạo mới, Lưu, Duyệt, Xóa đã được khóa.</span>
+    <button type="button" class="btn btn-primary" id="btnGuestLogin" style="padding:6px 12px; font-size:14px">Đăng nhập ngay</button>
+  </div>
   <!-- PHIẾU DỰ GIỜ -->
   <section class="view" id="view-phieu-du-gio" aria-labelledby="t-phieu">
     <div class="lv-decor no-print" id="lvDecor" hidden></div>
@@ -373,6 +390,7 @@
       <form class="card" id="phieuForm" autocomplete="off" onsubmit="return false">
         <div class="print-title" id="printPhieuTitle"><strong>TRƯỜNG THCS MINH HỌA</strong><br>PHIẾU DỰ GIỜ – ỨNG DỤNG CÔNG NGHỆ THÔNG TIN VÀ AI</div>
         <div class="banner no-print" id="formBanner"></div>
+        <div class="form-error" id="phieuFormError" hidden></div>
         <h2>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
           <span id="formSecTitle">Thông tin tiết dạy</span>
@@ -441,11 +459,12 @@
     <div class="grid-main">
       <form class="card" id="paForm" autocomplete="off" onsubmit="return false">
         <div class="banner no-print" id="paBanner"></div>
+        <div class="form-error" id="paFormError" hidden></div>
         <div class="info-grid">
-          <div class="field"><label for="pa_gv">Giáo viên (mã)</label><input id="pa_gv" placeholder="GV_DEMO_.."></div>
-          <div class="field"><label for="pa_lop">Lớp / Nhóm</label><input id="pa_lop" placeholder="Ví dụ: 8A1"></div>
-          <div class="field"><label for="pa_ngay">Ngày dạy</label><input id="pa_ngay" type="date"></div>
-          <div class="field wide"><label for="pa_bai">Tên bài dạy / Hoạt động</label><input id="pa_bai" placeholder="Tên bài dạy"></div>
+          <div class="field"><label for="pa_gv">Giáo viên (mã) <span class="req">*</span></label><input id="pa_gv" placeholder="Ví dụ: GV_DEMO_01"></div>
+          <div class="field"><label for="pa_lop">Lớp / Nhóm <span class="req">*</span></label><input id="pa_lop" placeholder="Ví dụ: 8A1"></div>
+          <div class="field"><label for="pa_ngay">Ngày dạy <span class="req">*</span></label><input id="pa_ngay" type="date"></div>
+          <div class="field wide"><label for="pa_bai">Tên bài dạy / Hoạt động <span class="req">*</span></label><input id="pa_bai" placeholder="Nhập tên bài dạy hoặc hoạt động"></div>
           <div class="field"><label for="pa_muc">Tự đánh giá</label><select id="pa_muc"><option>Tốt</option><option>Khá tự tin</option><option>Cần hỗ trợ</option></select></div>
         </div>
         <div class="grid-2" style="margin-top:12px">
@@ -586,11 +605,48 @@
       <h2 id="modalTitle">Chỉnh sửa</h2>
       <button type="button" class="btn" id="modalClose" aria-label="Đóng">Đóng</button>
     </div>
+    <div class="form-error" id="modalError" hidden></div>
     <div id="modalBody"></div>
     <div class="modal-foot">
       <button type="button" class="btn" id="modalCancel">Hủy</button>
       <button type="button" class="btn btn-primary" id="modalSave">Lưu</button>
     </div>
+  </div>
+</div>
+
+<div class="modal-backdrop no-print" id="loginModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-head">
+      <h2 id="loginModalTitle">Đăng nhập tài khoản minh họa</h2>
+      <button type="button" class="btn" id="loginClose" aria-label="Đóng">Đóng</button>
+    </div>
+    <div class="demo-note">
+      <strong>Lưu ý:</strong> Tài khoản mẫu chỉ dùng minh họa, không dùng cho hệ thống thật. Mật khẩu mẫu: <code>123456</code>.
+    </div>
+    <div style="font-weight:700; font-size:14px; color:var(--primary-dark)">Chọn nhanh tài khoản mẫu (1 chạm):</div>
+    <div class="demo-pills" id="demoLoginPills">
+      <button type="button" class="demo-user-pill" data-demo-user="ht_demo">Hiệu trưởng (ht_demo)</button>
+      <button type="button" class="demo-user-pill" data-demo-user="tt_demo">Tổ trưởng / Biên tập (tt_demo)</button>
+      <button type="button" class="demo-user-pill" data-demo-user="gv_demo">Giáo viên (gv_demo)</button>
+      <button type="button" class="demo-user-pill" data-demo-user="ph_demo">Phụ huynh (ph_demo)</button>
+    </div>
+    <form id="loginForm" autocomplete="off" novalidate>
+      <div class="form-error" id="loginError" hidden></div>
+      <div class="stack" style="gap:10px">
+        <div class="field">
+          <label for="loginUser">Tên đăng nhập <span class="req">*</span></label>
+          <input id="loginUser" placeholder="ht_demo, tt_demo, gv_demo hoặc ph_demo" required>
+        </div>
+        <div class="field">
+          <label for="loginPass">Mật khẩu <span class="req">*</span></label>
+          <input id="loginPass" type="password" placeholder="Nhập 123456" required>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="loginCancel">Hủy</button>
+        <button type="submit" class="btn btn-primary" id="loginSubmit">Đăng nhập</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -602,15 +658,41 @@
   document.documentElement.setAttribute('data-lv', LV);
 
   var KEY = 'thcsMinhHoa_duGio_v1_' + LV;
+  var SESSION_KEY = 'thcsMinhHoa_session_c7_v1';
   var MUC = ['Chưa đạt','Đạt','Tốt'];
   var ROLES = {
-    principal: {label:'Hiệu trưởng / Quản trị', badge:'Toàn quyền: Thêm · Sửa · Duyệt · Xóa · Khôi phục', create:true, edit:true, approve:true, del:true, reset:true, road:true},
-    editor:    {label:'Tổ trưởng / Biên tập viên', badge:'Chuyên môn: Tạo · Sửa · Duyệt · Góp ý', create:true, edit:true, approve:true, del:false, reset:false, road:true},
-    teacher:   {label:'Giáo viên', badge:'Cá nhân: Tạo & sửa phiếu, tự phản ánh của mình', create:true, editOwn:true, approve:false, delOwn:true, reset:false, road:false},
-    parent:    {label:'Phụ huynh / Khách', badge:'Chỉ xem: Thống kê & dữ liệu công khai', create:false, edit:false, approve:false, del:false, reset:false, road:false}
+    principal: {label:'Hiệu trưởng', fullLabel:'Hiệu trưởng / Quản trị', badge:'Toàn quyền: Thêm · Sửa · Duyệt · Xóa · Khôi phục', create:true, edit:true, approve:true, del:true, reset:true, road:true},
+    editor:    {label:'Tổ trưởng / Biên tập', fullLabel:'Tổ trưởng / Biên tập viên', badge:'Chuyên môn: Tạo · Sửa · Duyệt · Góp ý', create:true, edit:true, approve:true, del:false, reset:false, road:true},
+    teacher:   {label:'Giáo viên', fullLabel:'Giáo viên', badge:'Cá nhân: Tạo & sửa phiếu, tự phản ánh của mình', create:true, editOwn:true, approve:false, delOwn:true, reset:false, road:false},
+    parent:    {label:'Phụ huynh', fullLabel:'Phụ huynh', badge:'Chỉ xem: Thống kê & dữ liệu công khai', create:false, edit:false, approve:false, del:false, reset:false, road:false},
+    guest:     {label:'Khách / Chưa đăng nhập', fullLabel:'Khách / Chưa đăng nhập', badge:'Chỉ xem · Đăng nhập để thêm, sửa, duyệt hoặc xóa', create:false, edit:false, approve:false, del:false, reset:false, road:false}
   };
-  var currentRole = 'principal';
-  function roleCfg(){ return ROLES[currentRole] || ROLES.principal; }
+  var DEMO_ACCOUNTS = {
+    ht_demo: {user:'ht_demo', pass:'123456', role:'principal', label:'Hiệu trưởng'},
+    tt_demo: {user:'tt_demo', pass:'123456', role:'editor',    label:'Tổ trưởng / Biên tập'},
+    gv_demo: {user:'gv_demo', pass:'123456', role:'teacher',   label:'Giáo viên'},
+    ph_demo: {user:'ph_demo', pass:'123456', role:'parent',    label:'Phụ huynh'}
+  };
+  function loadSession(){
+    try{
+      var raw = localStorage.getItem(SESSION_KEY);
+      if(raw === 'guest') return null;
+      if(raw){
+        var s = JSON.parse(raw);
+        if(s && s.user && DEMO_ACCOUNTS[s.user]) return DEMO_ACCOUNTS[s.user];
+      }
+    }catch(e){}
+    return DEMO_ACCOUNTS.ht_demo;
+  }
+  function saveSession(acc){
+    try{
+      if(!acc) localStorage.setItem(SESSION_KEY, 'guest');
+      else localStorage.setItem(SESSION_KEY, JSON.stringify({user:acc.user, role:acc.role}));
+    }catch(e){}
+  }
+  var currentSession = loadSession();
+  var currentRole = currentSession ? currentSession.role : 'guest';
+  function roleCfg(){ return ROLES[currentRole] || ROLES.guest; }
 
   var LV_DATA = {
     MN: {
@@ -1215,7 +1297,8 @@
       } else {
         input = '<input id="f_' + f.k + '" type="' + f.type + '"' + (f.ph ? ' placeholder="' + esc(f.ph) + '"' : '') + '>';
       }
-      return '<div class="field' + (f.wide ? ' wide' : '') + '"><label for="f_' + f.k + '">' + f.label + '</label>' + input + '</div>';
+      var req = (f.k === 'lop' || f.k === 'mon' || f.k === 'nguoiDay' || f.k === 'ngay') ? ' <span class="req">*</span>' : '';
+      return '<div class="field' + (f.wide ? ' wide' : '') + '"><label for="f_' + f.k + '">' + f.label + req + '</label>' + input + '</div>';
     }).join('');
 
     var html = '', lastGroup = '';
@@ -1241,7 +1324,7 @@
   }
   document.getElementById('critList').addEventListener('change', updateProgress);
   document.getElementById('chipList').addEventListener('click', function(e){
-    if(currentRole === 'parent'){ toast('Vai trò Phụ huynh / Khách chỉ được xem.'); return; }
+    if(currentRole === 'parent' || currentRole === 'guest'){ toast('Vai trò hiện tại chỉ có quyền xem. Vui lòng đăng nhập tài khoản có quyền.'); return; }
     var b = e.target.closest('.chip'); if(!b) return;
     var txt = DE_XUAT_MAU[+b.getAttribute('data-i')];
     var ta = document.getElementById('f_deXuat');
@@ -1278,7 +1361,19 @@
       b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Phiếu mới: điền thông tin tiết dạy, chọn mức cho từng tiêu chí và ghi minh chứng quan sát được.</span>';
     }
     updateProgress();
+    clearFormErrors('phieuForm', 'phieuFormError');
     renderList();
+  }
+  function clearFormErrors(formId, errId){
+    var err = document.getElementById(errId);
+    if(err){ err.hidden = true; err.textContent = ''; }
+    var form = document.getElementById(formId);
+    if(form) Array.prototype.forEach.call(form.querySelectorAll('.field-invalid'), function(el){ el.classList.remove('field-invalid'); });
+  }
+  function showFormError(errId, msg, ids){
+    var err = document.getElementById(errId);
+    if(err){ err.textContent = msg; err.hidden = false; }
+    (ids || []).forEach(function(id){ var el = document.getElementById(id); if(el && !el.value.trim()) el.classList.add('field-invalid'); });
   }
 
   function readForm(){
@@ -1381,10 +1476,15 @@
   });
 
   document.getElementById('btnSave').addEventListener('click', function(){
+    clearFormErrors('phieuForm', 'phieuFormError');
     var existing = currentId ? state.phieu.filter(function(x){ return x.id === currentId; })[0] : null;
     if(!canEditPhieu(existing)){ toast('Vai trò hiện tại không có quyền lưu/sửa phiếu này.'); return; }
     var p = readForm();
-    if(!p.lop || !p.mon || !p.nguoiDay){ toast('Vui lòng nhập đủ lớp, môn học và mã người dạy.'); return; }
+    if(!p.lop || !p.mon || !p.nguoiDay || !p.ngay){
+      showFormError('phieuFormError', 'Vui lòng nhập đầy đủ các trường bắt buộc (*): Lớp/Nhóm, Môn học, Ngày dự và Mã người dạy.', ['f_lop','f_mon','f_nguoiDay','f_ngay']);
+      toast('Vui lòng nhập đủ thông tin bắt buộc.');
+      return;
+    }
     if(p.id){
       p.status = existing ? existing.status : 'Chờ duyệt';
       state.phieu = state.phieu.map(function(x){ return x.id === p.id ? p : x; });
@@ -1424,6 +1524,7 @@
     b.innerHTML = pa.id
       ? '<span>Đang xem tự phản ánh: <strong>' + esc(pa.gv) + ' · ' + esc(pa.lop) + '</strong> (' + esc(pa.status) + ')</span>'
       : '<span>Thêm tự phản ánh mới sau tiết dạy.</span>';
+    clearFormErrors('paForm', 'paFormError');
     renderPAList();
   }
   function renderPAList(){
@@ -1459,6 +1560,7 @@
     fillPAForm(pa || emptyPA());
   });
   document.getElementById('btnSavePA').addEventListener('click', function(){
+    clearFormErrors('paForm', 'paFormError');
     var r = roleCfg();
     var existing = currentPAId ? state.phanAnh.filter(function(x){ return x.id === currentPAId; })[0] : null;
     if(!r.edit && !(r.editOwn && (!existing || existing.status !== 'Đã duyệt'))){
@@ -1467,7 +1569,12 @@
     var gv = document.getElementById('pa_gv').value.trim();
     var lop = document.getElementById('pa_lop').value.trim();
     var bai = document.getElementById('pa_bai').value.trim();
-    if(!gv || !lop || !bai){ toast('Vui lòng nhập mã giáo viên, lớp và tên bài dạy.'); return; }
+    var ngay = document.getElementById('pa_ngay').value;
+    if(!gv || !lop || !bai || !ngay){
+      showFormError('paFormError', 'Vui lòng nhập đầy đủ các trường bắt buộc (*): Mã giáo viên, Lớp/Nhóm, Ngày dạy và Tên bài dạy.', ['pa_gv','pa_lop','pa_ngay','pa_bai']);
+      toast('Vui lòng nhập đủ thông tin bắt buộc.');
+      return;
+    }
     var gopY = document.getElementById('pa_gopY').value.trim();
     var st = existing ? existing.status : 'Mới gửi';
     if(r.approve && gopY && st === 'Mới gửi') st = 'Đã góp ý';
@@ -1649,13 +1756,19 @@
 
   // ---------- Modal Thêm giai đoạn lộ trình ----------
   var modalEl = document.getElementById('crudModal'), modalOnSave = null;
+  function showModalError(msg){
+    var e = document.getElementById('modalError');
+    if(!msg){ e.hidden = true; e.textContent = ''; return; }
+    e.textContent = msg; e.hidden = false;
+  }
   function openModal(title, html, onSave){
     document.getElementById('modalTitle').textContent = title;
     document.getElementById('modalBody').innerHTML = html;
+    showModalError('');
     modalOnSave = onSave;
     modalEl.hidden = false;
   }
-  function closeModal(){ modalEl.hidden = true; modalOnSave = null; }
+  function closeModal(){ modalEl.hidden = true; modalOnSave = null; showModalError(''); }
   document.getElementById('modalClose').addEventListener('click', closeModal);
   document.getElementById('modalCancel').addEventListener('click', closeModal);
   document.getElementById('modalSave').addEventListener('click', function(){ if(modalOnSave && modalOnSave() !== false) closeModal(); });
@@ -1663,23 +1776,41 @@
     if(!roleCfg().road){ toast('Vai trò hiện tại không có quyền thêm giai đoạn.'); return; }
     openModal('Thêm giai đoạn lộ trình',
       '<div class="stack" style="gap:10px">' +
-      '<div class="field"><label for="mr_tg">Thời gian</label><input id="mr_tg" value="2030–2031" placeholder="Ví dụ: 2030–2031"></div>' +
-      '<div class="field"><label for="mr_ten">Tên giai đoạn</label><input id="mr_ten" placeholder="Ví dụ: Giai đoạn 4: Nhân rộng mô hình"></div>' +
-      '<div class="field"><label for="mr_mt">Mục tiêu</label><textarea id="mr_mt" rows="2"></textarea></div>' +
-      '<div class="field"><label for="mr_cs">Chỉ số đo được</label><textarea id="mr_cs" rows="2"></textarea></div>' +
-      '<div class="field"><label for="mr_ng">Người chịu trách nhiệm</label><input id="mr_ng" value="Ban chuyển đổi số nhà trường"></div>' +
-      '<div class="field"><label for="mr_kp">Kinh phí dự kiến</label><input id="mr_kp" value="Theo dự toán hằng năm"></div>' +
+      '<div class="modal-2col">' +
+        '<div class="field"><label for="mr_tg">Thời gian <span class="req">*</span></label><input id="mr_tg" value="2030–2031" placeholder="Ví dụ: 2030–2031"></div>' +
+        '<div class="field"><label for="mr_ten">Tên giai đoạn <span class="req">*</span></label><input id="mr_ten" placeholder="Ví dụ: Giai đoạn 4: Nhân rộng mô hình"></div>' +
+      '</div>' +
+      '<div class="field"><label for="mr_mt">Mục tiêu trọng tâm <span class="req">*</span></label><textarea id="mr_mt" rows="2" placeholder="Mô tả mục tiêu cần đạt của giai đoạn..."></textarea></div>' +
+      '<div class="modal-2col">' +
+        '<div class="field"><label for="mr_haTang">Hạ tầng</label><input id="mr_haTang" value="Duy trì và nâng cấp hạ tầng số." placeholder="Thiết bị, mạng..."></div>' +
+        '<div class="field"><label for="mr_duLieu">Dữ liệu</label><input id="mr_duLieu" value="Chuẩn hóa dữ liệu liên thông." placeholder="Hồ sơ, học bạ số..."></div>' +
+        '<div class="field"><label for="mr_doiNgu">Đội ngũ</label><input id="mr_doiNgu" value="Bồi dưỡng nâng cao năng lực số." placeholder="Tập huấn GV..."></div>' +
+        '<div class="field"><label for="mr_dayHoc">Dạy học</label><input id="mr_dayHoc" value="Mở rộng học liệu số dùng chung." placeholder="Kho học liệu, AI..."></div>' +
+      '</div>' +
+      '<div class="field"><label for="mr_quanTri">Quản trị</label><input id="mr_quanTri" value="Quản trị số tinh gọn, minh bạch." placeholder="Quy trình điều hành..."></div>' +
+      '<div class="field"><label for="mr_cs">Chỉ số đo được</label><textarea id="mr_cs" rows="2" placeholder="Ví dụ: ≥ 80% tiết dự giờ đạt mức Tốt"></textarea></div>' +
+      '<div class="modal-2col">' +
+        '<div class="field"><label for="mr_ng">Người chịu trách nhiệm</label><input id="mr_ng" value="Ban chuyển đổi số nhà trường" placeholder="Ví dụ: Ban giám hiệu"></div>' +
+        '<div class="field"><label for="mr_kp">Kinh phí dự kiến</label><input id="mr_kp" value="Theo dự toán hằng năm" placeholder="Ví dụ: Ngân sách + xã hội hóa"></div>' +
+      '</div>' +
       '</div>',
       function(){
+        var tg = document.getElementById('mr_tg').value.trim();
         var ten = document.getElementById('mr_ten').value.trim();
-        if(!ten){ toast('Vui lòng nhập tên giai đoạn.'); return false; }
+        var mt = document.getElementById('mr_mt').value.trim();
+        if(!tg || !ten || !mt){
+          showModalError('Vui lòng nhập đầy đủ Thời gian, Tên giai đoạn và Mục tiêu trọng tâm.');
+          return false;
+        }
         state.loTrinh.push({
-          thoiGian: document.getElementById('mr_tg').value.trim() || '2030–2031',
+          thoiGian: tg,
           ten: ten,
-          mucTieu: document.getElementById('mr_mt').value.trim() || 'Đang cập nhật mục tiêu.',
-          haTang:'Duy trì và nâng cấp hạ tầng số.', duLieu:'Chuẩn hóa dữ liệu liên thông.',
-          doiNgu:'Bồi dưỡng nâng cao năng lực số.', dayHoc:'Mở rộng học liệu số dùng chung.',
-          quanTri:'Quản trị số tinh gọn.',
+          mucTieu: mt,
+          haTang: document.getElementById('mr_haTang').value.trim() || 'Duy trì và nâng cấp hạ tầng số.',
+          duLieu: document.getElementById('mr_duLieu').value.trim() || 'Chuẩn hóa dữ liệu liên thông.',
+          doiNgu: document.getElementById('mr_doiNgu').value.trim() || 'Bồi dưỡng nâng cao năng lực số.',
+          dayHoc: document.getElementById('mr_dayHoc').value.trim() || 'Mở rộng học liệu số dùng chung.',
+          quanTri: document.getElementById('mr_quanTri').value.trim() || 'Quản trị số tinh gọn.',
           chiSo: document.getElementById('mr_cs').value.trim() || '≥ 80% tiết dự giờ đạt mức Tốt',
           nguoi: document.getElementById('mr_ng').value.trim() || 'Ban chuyển đổi số',
           kinhPhi: document.getElementById('mr_kp').value.trim() || 'Theo dự toán hằng năm'
@@ -1716,10 +1847,24 @@
     r.readAsText(f, 'utf-8');
   });
 
-  // ---------- Chuyển cấp học & Vai trò (RBAC) ----------
+  // ---------- Chuyển cấp học & Đăng nhập / Vai trò (RBAC) ----------
   function applyRoleUI(){
     var r = roleCfg();
-    document.getElementById('roleSelect').value = currentRole;
+    var ss = document.getElementById('sessionStatus');
+    var btnLogin = document.getElementById('btnOpenLogin');
+    var btnLogout = document.getElementById('btnLogout');
+    var guestBanner = document.getElementById('guestBanner');
+    if(currentSession){
+      ss.innerHTML = 'Đang đăng nhập: <strong style="color:#fff">' + esc(currentSession.label) + '</strong> (<code>' + esc(currentSession.user) + '</code>)';
+      btnLogin.textContent = 'Đổi tài khoản / Đăng nhập';
+      btnLogout.hidden = false;
+      guestBanner.hidden = true;
+    } else {
+      ss.innerHTML = 'Trạng thái: <strong style="color:#fde68a">Khách / Chưa đăng nhập</strong>';
+      btnLogin.textContent = 'Đăng nhập';
+      btnLogout.hidden = true;
+      guestBanner.hidden = false;
+    }
     document.getElementById('roleBadge').textContent = r.badge;
     document.getElementById('btnNew').disabled = !r.create;
     document.getElementById('btnSave').disabled = !r.create && !r.edit && !r.editOwn;
@@ -1733,6 +1878,59 @@
     renderPAList();
     renderRoad();
   }
+  var loginModal = document.getElementById('loginModal');
+  function openLoginModal(){
+    var err = document.getElementById('loginError');
+    err.hidden = true; err.textContent = '';
+    document.getElementById('loginUser').value = currentSession ? currentSession.user : '';
+    document.getElementById('loginPass').value = '';
+    loginModal.hidden = false;
+    setTimeout(function(){ document.getElementById('loginUser').focus(); }, 30);
+  }
+  function closeLoginModal(){ loginModal.hidden = true; }
+  function signInAccount(acc){
+    currentSession = acc;
+    currentRole = acc.role;
+    saveSession(acc);
+    applyRoleUI();
+    closeLoginModal();
+    toast('Đã đăng nhập: ' + acc.label + ' (' + acc.user + ')');
+  }
+  document.getElementById('btnOpenLogin').addEventListener('click', openLoginModal);
+  document.getElementById('btnGuestLogin').addEventListener('click', openLoginModal);
+  document.getElementById('loginClose').addEventListener('click', closeLoginModal);
+  document.getElementById('loginCancel').addEventListener('click', closeLoginModal);
+  document.getElementById('demoLoginPills').addEventListener('click', function(e){
+    var b = e.target.closest('[data-demo-user]'); if(!b) return;
+    var acc = DEMO_ACCOUNTS[b.getAttribute('data-demo-user')];
+    if(!acc) return;
+    document.getElementById('loginUser').value = acc.user;
+    document.getElementById('loginPass').value = acc.pass;
+    signInAccount(acc);
+  });
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var u = document.getElementById('loginUser').value.trim();
+    var p = document.getElementById('loginPass').value.trim();
+    var err = document.getElementById('loginError');
+    if(!u || !p){
+      err.textContent = 'Vui lòng nhập đầy đủ Tên đăng nhập và Mật khẩu.';
+      err.hidden = false; return;
+    }
+    var acc = DEMO_ACCOUNTS[u];
+    if(!acc || p !== acc.pass){
+      err.textContent = 'Tên đăng nhập hoặc mật khẩu không đúng. Dùng tài khoản mẫu (ht_demo, tt_demo, gv_demo, ph_demo) với mật khẩu 123456.';
+      err.hidden = false; return;
+    }
+    signInAccount(acc);
+  });
+  document.getElementById('btnLogout').addEventListener('click', function(){
+    currentSession = null;
+    currentRole = 'guest';
+    saveSession(null);
+    applyRoleUI();
+    toast('Đã đăng xuất. Đang xem ở chế độ Khách (chỉ đọc).');
+  });
   function applyLevel(newLv){
     if(LV_DATA[newLv] === undefined || newLv === LV) return;
     LV = newLv;
@@ -1762,11 +1960,6 @@
   document.getElementById('lvSwitch').addEventListener('click', function(e){
     var b = e.target.closest('[data-lv-btn]'); if(!b) return;
     applyLevel(b.getAttribute('data-lv-btn'));
-  });
-  document.getElementById('roleSelect').addEventListener('change', function(e){
-    currentRole = e.target.value;
-    applyRoleUI();
-    toast('Đã chuyển vai trò: ' + roleCfg().label);
   });
   document.getElementById('btnResetAll').addEventListener('click', function(){
     if(!roleCfg().reset){ toast('Chỉ Hiệu trưởng / Quản trị được khôi phục dữ liệu mẫu.'); return; }

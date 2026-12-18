@@ -42,9 +42,9 @@ html[data-lv="THPT"] .the:hover{transform:translateY(-2px);box-shadow:0 8px 24px
 .pt-node{transform-box:fill-box;transform-origin:center;animation:ptPulse 3s ease-in-out infinite}
 .pt-wave{animation:ptWave 5s ease-in-out infinite}
 .lv-accent{display:inline-flex;align-items:center;flex:0 0 auto}
-*{box-sizing:border-box}
-html{font-size:16px;scroll-behavior:smooth}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:16px;line-height:1.55;color:var(--txt);background:var(--bg);transition:background-color .6s;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:16px;scroll-behavior:smooth;max-width:100%;overflow-x:hidden}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:16px;line-height:1.55;color:var(--txt);background:var(--bg);transition:background-color .6s;min-height:100vh;display:flex;flex-direction:column;max-width:100%;overflow-x:hidden}
 body.het-gio{background:#fff1f2}
 a{color:var(--c)}
 button,input,select,textarea{font:inherit;font-size:16px}
@@ -59,8 +59,12 @@ svg{display:block}
 .lv-btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#f8fafc;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700;cursor:pointer;line-height:1.3;transition:background .15s,border-color .15s}
 .lv-btn:hover{background:rgba(255,255,255,.16)}
 .lv-btn.on{background:var(--c);border-color:#fff;color:#fff}
-.role-sel{background:#1e293b;color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600;max-width:100%}
-.role-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);color:#bae6fd;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+.role-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);color:#bae6fd;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;max-width:100%;flex-wrap:wrap}
+.role-badge.khach{background:rgba(248,113,113,.15);border-color:rgba(248,113,113,.4);color:#fecaca}
+.demo-btn{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#f8fafc;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700;cursor:pointer;line-height:1.3;transition:background .15s,border-color .15s;white-space:nowrap}
+.demo-btn:hover{background:rgba(255,255,255,.2)}
+.demo-btn.out{border-color:rgba(248,113,113,.45);color:#fecaca;background:rgba(248,113,113,.1)}
+.demo-btn.out:hover{background:rgba(248,113,113,.22)}
 .rbac-note{background:var(--c4);border:1px solid var(--c3);color:var(--c2);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:15px;font-weight:600}
 .tao-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#f1f5f9;color:#475569;margin-left:6px}
 
@@ -99,6 +103,7 @@ h3{font-size:18px}
 @keyframes hien{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .luoi{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
 .luoi3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.luoi>*,.luoi3>*,.cot-phai>*,.the,.wrap{min-width:0}
 
 /* Đồng hồ */
 .dong-ho{text-align:center;padding:26px 22px 24px}
@@ -144,16 +149,37 @@ h3{font-size:18px}
 .cot-phai{display:flex;flex-direction:column;gap:22px}
 
 /* Bảng, biểu mẫu */
+.table-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .bang{width:100%;border-collapse:collapse}
 .bang th,.bang td{text-align:left;padding:12px;border-bottom:1px solid var(--bd);vertical-align:top}
 .bang th{background:var(--c4);color:var(--c2)}
-.nhan{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:16px}
+.nhan{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:14px}
 .nhan.xanh{background:#dcfce7;color:var(--ok)}
 .nhan.vang{background:#fef3c7;color:#92400e}
-.o{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.o{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;min-width:0}
 .o label{font-weight:700}
-.o input,.o textarea{padding:10px 12px;border:2px solid var(--bd);border-radius:12px;width:100%}
+.req{color:var(--bad);margin-left:2px}
+.o input,.o select,.o textarea{padding:10px 12px;border:2px solid var(--bd);border-radius:12px;width:100%;background:#fff;color:var(--txt)}
+.o select:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 3px var(--c3)}
+.o.loi input,.o.loi select,.o.loi textarea{border-color:var(--bad);background:#fef2f2}
+.field-err{color:var(--bad);font-size:13px;font-weight:600;display:none}
+.o.loi .field-err{display:block}
+.hai-o{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.o-chon{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-bottom:14px;cursor:pointer}
+.o-chon input{width:20px;height:20px;flex:0 0 auto;margin-top:2px}
 .hang-nut{display:flex;flex-wrap:wrap;gap:10px}
+/* Hộp thoại */
+.hop-thoai{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:80;display:none;align-items:flex-start;justify-content:center;padding:28px 16px;overflow-y:auto}
+.hop-thoai.on{display:flex}
+.hop-noi{background:#fff;border-radius:18px;max-width:540px;width:100%;padding:24px;position:relative;animation:hien .2s ease;box-shadow:0 20px 50px rgba(15,23,42,.25)}
+.dong-hop{position:absolute;right:14px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:#f1f5f9;cursor:pointer;font-size:22px;line-height:1;color:var(--txt)}
+.dong-hop:hover{background:#e2e8f0}
+.demo-pills{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
+.demo-pill{border:1px solid var(--c3);background:var(--c4);color:var(--c2);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;cursor:pointer;text-align:left;transition:background .15s,border-color .15s}
+.demo-pill:hover{background:var(--c3);border-color:var(--c)}
+.demo-pill span{display:block;font-weight:500;font-size:12px;color:var(--mut);margin-top:2px}
+.auth-note{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:14px}
+.form-alert{background:#fef2f2;border:1px solid #fecaca;color:var(--bad);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600;margin-bottom:12px}
 .buoc{counter-reset:b;list-style:none;padding:0;margin:0}
 .buoc li{counter-increment:b;position:relative;padding:0 0 14px 50px}
 .buoc li::before{content:counter(b);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
@@ -186,7 +212,10 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
 }
 @media (max-width:760px){
   .demo-bar .wrap{gap:6px}
-  .role-badge{width:100%;border-radius:8px}
+  .demo-nhom{width:100%}
+  .role-badge{border-radius:8px}
+  .hai-o,.demo-pills{grid-template-columns:1fr}
+  .hop-noi{padding:18px}
   .nut-menu{display:inline-flex}
   .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--c);flex-direction:column;padding:8px 16px 16px;box-shadow:0 10px 20px rgba(0,0,0,.15)}
   .menu.mo-ra{display:flex}
@@ -225,14 +254,9 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
       <button type="button" class="lv-btn" data-lv-btn="THPT">THPT</button>
     </div>
     <div class="demo-nhom">
-      <label class="demo-nhan" for="roleSelect">Vai trò:</label>
-      <select id="roleSelect" class="role-sel">
-        <option value="hieu-truong">Hiệu trưởng / Quản trị</option>
-        <option value="to-truong">Tổ trưởng / Biên tập viên</option>
-        <option value="giao-vien">Giáo viên</option>
-        <option value="phu-huynh">Phụ huynh / Khách</option>
-      </select>
       <span class="role-badge" id="roleBadge"></span>
+      <button type="button" class="demo-btn" id="btnLogin">Đổi tài khoản / Đăng nhập</button>
+      <button type="button" class="demo-btn out" id="btnLogout">Đăng xuất</button>
     </div>
   </div>
 </div>
@@ -321,17 +345,62 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
         <div class="the">
           <h1>Kịch bản thảo luận</h1>
           <p class="mo">Danh sách hoạt động và thời lượng dự kiến của buổi tập huấn. Dữ liệu được lưu trong bộ nhớ trình duyệt.</p>
-          <table class="bang">
-            <thead><tr><th>STT</th><th>Hoạt động</th><th>Thời lượng</th><th>Thao tác</th></tr></thead>
-            <tbody id="bangKichBan"></tbody>
-          </table>
+          <div class="table-wrap">
+            <table class="bang">
+              <thead><tr><th>STT</th><th>Hoạt động</th><th>Thời lượng</th><th>Thao tác</th></tr></thead>
+              <tbody id="bangKichBan"></tbody>
+            </table>
+          </div>
         </div>
         <div class="cot-phai">
-          <form class="the" id="formThem">
+          <form class="the" id="formThem" novalidate>
             <h2 id="formThemTitle">Thêm hoạt động</h2>
-            <div class="o"><label for="kbTen">Tên hoạt động</label><input id="kbTen" required maxlength="90" placeholder="Ví dụ: Thảo luận nhóm về kế hoạch dạy học"></div>
-            <div class="o"><label for="kbPhut">Số phút</label><input id="kbPhut" type="number" min="1" max="180" value="10" required></div>
-            <div class="o"><label for="kbGhiChu">Ghi chú</label><textarea id="kbGhiChu" rows="2" maxlength="160" placeholder="Yêu cầu sản phẩm của nhóm"></textarea></div>
+            <div class="o" id="wrapKbTen">
+              <label for="kbTen">Tên hoạt động <span class="req" aria-hidden="true">*</span></label>
+              <input id="kbTen" required maxlength="90" placeholder="Ví dụ: Thảo luận nhóm về kế hoạch dạy học">
+              <span class="field-err" id="errKbTen">Vui lòng nhập tên hoạt động (tối thiểu 3 ký tự).</span>
+            </div>
+            <div class="hai-o">
+              <div class="o">
+                <label for="kbLoai">Loại hoạt động</label>
+                <select id="kbLoai">
+                  <option value="Thảo luận nhóm">Thảo luận nhóm</option>
+                  <option value="Khởi động">Khởi động</option>
+                  <option value="Thực hành sản phẩm">Thực hành sản phẩm</option>
+                  <option value="Trình bày – Góp ý">Trình bày – Góp ý</option>
+                  <option value="Tổng kết">Tổng kết</option>
+                </select>
+              </div>
+              <div class="o">
+                <label for="kbNhom">Nhóm / Đối tượng</label>
+                <select id="kbNhom">
+                  <option value="Toàn thể buổi tập huấn">Toàn thể buổi tập huấn</option>
+                  <option value="Các tổ chuyên môn">Các tổ chuyên môn</option>
+                  <option value="Nhóm giáo viên">Nhóm giáo viên</option>
+                  <option value="Đại diện nhóm">Đại diện nhóm</option>
+                </select>
+              </div>
+            </div>
+            <div class="hai-o">
+              <div class="o" id="wrapKbPhut">
+                <label for="kbPhut">Thời lượng (phút) <span class="req" aria-hidden="true">*</span></label>
+                <input id="kbPhut" type="number" min="1" max="180" value="10" required inputmode="numeric">
+                <span class="field-err" id="errKbPhut">Vui lòng nhập số phút từ 1 đến 180.</span>
+              </div>
+              <div class="o">
+                <label for="kbCanhBao">Cảnh báo sắp hết giờ</label>
+                <select id="kbCanhBao">
+                  <option value="60">60 giây cuối</option>
+                  <option value="30">30 giây cuối</option>
+                  <option value="0">Không cảnh báo sớm</option>
+                </select>
+              </div>
+            </div>
+            <div class="o">
+              <label for="kbGhiChu">Ghi chú &amp; yêu cầu sản phẩm</label>
+              <textarea id="kbGhiChu" rows="2" maxlength="160" placeholder="Ví dụ: Ghi kết quả vào phiếu học tập số 1 hoặc trình bày trên giấy A0"></textarea>
+            </div>
+            <label class="o-chon"><input type="checkbox" id="kbNapNgay"> Tự động nạp vào đồng hồ ngay sau khi lưu</label>
             <div class="hang-nut">
               <button class="nut" type="submit" id="nutLuuKB">Thêm vào kịch bản</button>
               <button class="nut phu" type="button" id="nutHuySuaKB" hidden>Hủy sửa</button>
@@ -359,10 +428,12 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
           <button class="nut do nho" id="nutXoaNhatKy">Xóa toàn bộ nhật ký</button>
         </div>
         <p class="mo">Ghi lại các lượt đếm giờ đã hoàn thành (không ghi thông tin cá nhân).</p>
-        <table class="bang">
-          <thead><tr><th>Thời điểm</th><th>Hoạt động</th><th>Thời lượng</th><th>Kết quả</th><th>Thao tác</th></tr></thead>
-          <tbody id="bangNhatKy"></tbody>
-        </table>
+        <div class="table-wrap">
+          <table class="bang">
+            <thead><tr><th>Thời điểm</th><th>Hoạt động</th><th>Thời lượng</th><th>Kết quả</th><th>Thao tác</th></tr></thead>
+            <tbody id="bangNhatKy"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -439,6 +510,50 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
 
 <div class="thong-diep" id="thongDiep" role="status"></div>
 <input type="file" id="tepNhap" accept="application/json,.json" hidden>
+
+<!-- Modal Đăng nhập -->
+<div class="hop-thoai" id="modalLogin" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="hop-noi">
+    <button type="button" class="dong-hop" id="closeLogin" aria-label="Đóng">×</button>
+    <h2 id="loginTitle" style="margin-bottom:6px">Đăng nhập hệ thống</h2>
+    <p class="mo" style="margin-top:0;margin-bottom:12px">Chọn nhanh một tài khoản mẫu hoặc nhập thông tin để kiểm thử phân quyền (RBAC).</p>
+    <div class="auth-note">Tài khoản mẫu chỉ dùng minh họa, không dùng cho hệ thống thật. Mật khẩu chung: <b>123456</b></div>
+    <div class="demo-pills" id="demoPills">
+      <button type="button" class="demo-pill" data-acc="ht_demo">Hiệu trưởng (ht_demo)<span>Toàn quyền quản trị &amp; khôi phục</span></button>
+      <button type="button" class="demo-pill" data-acc="tt_demo">Tổ trưởng / Biên tập (tt_demo)<span>Thêm, sửa, xóa hoạt động &amp; nhật ký</span></button>
+      <button type="button" class="demo-pill" data-acc="gv_demo">Giáo viên (gv_demo)<span>Chạy đồng hồ; sửa mục của mình</span></button>
+      <button type="button" class="demo-pill" data-acc="ph_demo">Phụ huynh (ph_demo)<span>Chỉ xem, không chỉnh sửa</span></button>
+    </div>
+    <form id="formLogin" novalidate>
+      <div class="form-alert" id="loginErr" hidden></div>
+      <div class="o" id="wrapLoginUser">
+        <label for="loginUser">Tên đăng nhập <span class="req" aria-hidden="true">*</span></label>
+        <input id="loginUser" autocomplete="username" placeholder="Ví dụ: ht_demo, tt_demo, gv_demo, ph_demo">
+      </div>
+      <div class="o" id="wrapLoginPass">
+        <label for="loginPass">Mật khẩu <span class="req" aria-hidden="true">*</span></label>
+        <input id="loginPass" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu (123456)">
+      </div>
+      <div class="hang-nut">
+        <button type="submit" class="nut">Đăng nhập</button>
+        <button type="button" class="nut phu" id="cancelLogin">Hủy</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Xác nhận -->
+<div class="hop-thoai" id="modalConfirm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="hop-noi" style="max-width:440px">
+    <button type="button" class="dong-hop" id="closeConfirm" aria-label="Đóng">×</button>
+    <h2 id="confirmTitle" style="margin-bottom:8px">Xác nhận thao tác</h2>
+    <p id="confirmMsg" class="mo" style="margin-top:0;margin-bottom:18px"></p>
+    <div class="hang-nut">
+      <button type="button" class="nut do" id="confirmOk">Xác nhận</button>
+      <button type="button" class="nut phu" id="confirmCancel">Hủy bỏ</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -550,14 +665,34 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
 
   var CFG = LV_DATA[LV];
   var KHOA = 'dongho_thaoluan_minhhoa_v1_' + LV;
+  var SESSION_KEY = 'dongho_session_v1';
   var MAU = CFG.mau;
-  var ROLE = 'hieu-truong';
-  var ROLES = {
-    'hieu-truong': { label: 'Hiệu trưởng / Quản trị', badge: 'Toàn quyền: Thêm, Sửa, Xóa, Quản trị dữ liệu', timer: true, addKB: true, editAny: true, delAny: true, delLog: true, clearLog: true, restore: true, imp: true, exp: true },
-    'to-truong': { label: 'Tổ trưởng / Biên tập viên', badge: 'Thêm, Sửa, Xóa hoạt động & dòng nhật ký', timer: true, addKB: true, editAny: true, delAny: true, delLog: true, clearLog: false, restore: false, imp: true, exp: true },
-    'giao-vien': { label: 'Giáo viên', badge: 'Chạy đồng hồ; Thêm & Sửa/Xóa mục của mình (GV)', timer: true, addKB: true, editAny: false, delAny: false, delLog: false, clearLog: false, restore: false, imp: false, exp: true },
-    'phu-huynh': { label: 'Phụ huynh / Khách', badge: 'Chỉ xem (không thao tác đồng hồ hay chỉnh sửa)', timer: false, addKB: false, editAny: false, delAny: false, delLog: false, clearLog: false, restore: false, imp: false, exp: false }
+  var ACCOUNTS = {
+    ht_demo: { user: 'ht_demo', pass: '123456', role: 'hieu-truong', roleName: 'Hiệu trưởng' },
+    tt_demo: { user: 'tt_demo', pass: '123456', role: 'to-truong', roleName: 'Tổ trưởng / Biên tập' },
+    gv_demo: { user: 'gv_demo', pass: '123456', role: 'giao-vien', roleName: 'Giáo viên' },
+    ph_demo: { user: 'ph_demo', pass: '123456', role: 'phu-huynh', roleName: 'Phụ huynh' }
   };
+  var ROLES = {
+    'hieu-truong': { label: 'Hiệu trưởng', badge: 'Toàn quyền: Thêm, Sửa, Xóa, Quản trị dữ liệu', timer: true, addKB: true, editAny: true, delAny: true, delLog: true, clearLog: true, restore: true, imp: true, exp: true },
+    'to-truong': { label: 'Tổ trưởng / Biên tập', badge: 'Thêm, Sửa, Xóa hoạt động & dòng nhật ký', timer: true, addKB: true, editAny: true, delAny: true, delLog: true, clearLog: false, restore: false, imp: true, exp: true },
+    'giao-vien': { label: 'Giáo viên', badge: 'Chạy đồng hồ; Thêm & Sửa/Xóa mục của mình (GV)', timer: true, addKB: true, editAny: false, delAny: false, delLog: false, clearLog: false, restore: false, imp: false, exp: true },
+    'phu-huynh': { label: 'Phụ huynh', badge: 'Chỉ xem (không thao tác đồng hồ hay chỉnh sửa)', timer: false, addKB: false, editAny: false, delAny: false, delLog: false, clearLog: false, restore: false, imp: false, exp: false },
+    'khach': { label: 'Khách / Chưa đăng nhập', badge: 'Chế độ chỉ xem – Vui lòng đăng nhập để thao tác', timer: false, addKB: false, editAny: false, delAny: false, delLog: false, clearLog: false, restore: false, imp: false, exp: false }
+  };
+  function taiPhien() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      if (s && s.user === 'khach') return { user: 'khach', role: 'khach', roleName: 'Khách / Chưa đăng nhập' };
+      if (s && ACCOUNTS[s.user]) return ACCOUNTS[s.user];
+    } catch (e) { /* bỏ qua */ }
+    return ACCOUNTS.ht_demo;
+  }
+  function luuPhien(acc) {
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify({ user: acc.user, role: acc.role })); } catch (e) { /* bỏ qua */ }
+  }
+  var SESSION = taiPhien();
+  var ROLE = SESSION.role;
   var suaKBId = null;
 
   function capNhatKhungTruong() {
@@ -592,7 +727,16 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
     d.kichBan.forEach(function (k, i) {
       var p = Number(k && k.phut);
       if (!k || !k.ten || !(p > 0)) return;
-      r.kichBan.push({ id: String(k.id || ('kb' + Date.now() + i)), ten: String(k.ten).slice(0, 90), phut: Math.min(180, Math.max(1, Math.round(p))), ghiChu: String(k.ghiChu || '').slice(0, 160), nguoiTao: String(k.nguoiTao || 'BGH') });
+      r.kichBan.push({
+        id: String(k.id || ('kb' + Date.now() + i)),
+        ten: String(k.ten).slice(0, 90),
+        loai: String(k.loai || 'Thảo luận nhóm').slice(0, 50),
+        nhom: String(k.nhom || 'Toàn thể buổi tập huấn').slice(0, 50),
+        phut: Math.min(180, Math.max(1, Math.round(p))),
+        canhBao: [0, 30, 60].indexOf(Number(k.canhBao)) >= 0 ? Number(k.canhBao) : 60,
+        ghiChu: String(k.ghiChu || '').slice(0, 160),
+        nguoiTao: String(k.nguoiTao || 'BGH')
+      });
     });
     d.nhatKy.forEach(function (n) {
       if (!n || !n.ten) return;
@@ -622,7 +766,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
 
   /* ---------- Đồng hồ ---------- */
   var CHU_VI = 2 * Math.PI * 88;
-  var T = { tong: 900, conLai: 900, trangThai: 'cho', ketThuc: 0, ten: CFG.defaultTitle, hen: null };
+  var T = { tong: 900, conLai: 900, trangThai: 'cho', ketThuc: 0, ten: CFG.defaultTitle, canhBao: 60, hen: null };
   $('vongTien').setAttribute('stroke-dasharray', CHU_VI.toFixed(2));
 
   function dinhDang(giay) {
@@ -639,7 +783,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
     $('vongTien').setAttribute('stroke-dashoffset', (CHU_VI * (1 - tiLe)).toFixed(2));
     var v = $('vong');
     v.classList.toggle('het', T.trangThai === 'het');
-    v.classList.toggle('canh-bao', T.trangThai !== 'het' && T.conLai <= 60 && T.conLai < T.tong);
+    v.classList.toggle('canh-bao', T.trangThai !== 'het' && T.canhBao > 0 && T.conLai <= T.canhBao && T.conLai < T.tong);
     var tt = $('trangThai');
     var nhan = { cho: 'Sẵn sàng', chay: 'Đang đếm ngược', dung: 'Đang tạm dừng', het: 'Hết thời gian' };
     tt.textContent = nhan[T.trangThai];
@@ -659,7 +803,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
     document.body.classList.remove('het-gio');
     $('lopHetGio').classList.remove('on');
   }
-  function datThoiGian(phut, ten) {
+  function datThoiGian(phut, ten, canhBao) {
     var p = Number(phut);
     if (!(p > 0)) { bao('Vui lòng nhập số phút lớn hơn 0.'); return false; }
     p = Math.min(180, Math.max(1, Math.round(p)));
@@ -667,6 +811,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
     anHetGio();
     T.tong = p * 60; T.conLai = T.tong; T.trangThai = 'cho';
     if (ten) T.ten = ten;
+    if (typeof canhBao === 'number') T.canhBao = canhBao;
     $('oPhut').value = p;
     ve();
     return true;
@@ -756,23 +901,123 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
   });
 
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      $('lopHetGio').classList.remove('on');
+      dongModalLogin();
+      dongXacNhan();
+      return;
+    }
     var tag = (e.target && e.target.tagName) || '';
-    if (/INPUT|TEXTAREA|SELECT|BUTTON/.test(tag)) { if (e.key !== 'Escape') return; }
-    if (e.key === 'Escape') { $('lopHetGio').classList.remove('on'); return; }
+    if (/INPUT|TEXTAREA|SELECT|BUTTON/.test(tag)) return;
     if (trangHienTai() !== 'dong-ho') return;
     if (e.key === ' ' || e.code === 'Space') { e.preventDefault(); if (T.trangThai === 'chay') tamDung(); else batDau(); }
     else if (e.key === 'r' || e.key === 'R') { datLai(); }
   });
 
+  /* ---------- Modal Đăng nhập & Xác nhận ---------- */
+  var confirmCallback = null;
+  function moXacNhan(tieuDe, noiDung, onOk, okText) {
+    $('confirmTitle').textContent = tieuDe || 'Xác nhận thao tác';
+    $('confirmMsg').textContent = noiDung || '';
+    $('confirmOk').textContent = okText || 'Xác nhận';
+    confirmCallback = typeof onOk === 'function' ? onOk : null;
+    $('modalConfirm').classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function dongXacNhan() {
+    $('modalConfirm').classList.remove('on');
+    document.body.style.overflow = '';
+    confirmCallback = null;
+  }
+  $('confirmOk').addEventListener('click', function () {
+    var cb = confirmCallback;
+    dongXacNhan();
+    if (cb) cb();
+  });
+  $('confirmCancel').addEventListener('click', dongXacNhan);
+  $('closeConfirm').addEventListener('click', dongXacNhan);
+  $('modalConfirm').addEventListener('click', function (e) { if (e.target === $('modalConfirm')) dongXacNhan(); });
+
+  function moModalLogin() {
+    $('loginErr').hidden = true;
+    $('loginErr').textContent = '';
+    $('loginUser').value = SESSION.user !== 'khach' ? SESSION.user : '';
+    $('loginPass').value = '';
+    $('modalLogin').classList.add('on');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { $('loginUser').focus(); }, 50);
+  }
+  function dongModalLogin() {
+    $('modalLogin').classList.remove('on');
+    document.body.style.overflow = '';
+  }
+  function thucHienDangNhap(acc) {
+    SESSION = acc;
+    ROLE = acc.role;
+    luuPhien(acc);
+    if (!ROLES[ROLE].timer && T.trangThai === 'chay') tamDung();
+    datCheDoSuaKB(null);
+    apDungQuyen();
+    dongModalLogin();
+    bao('Đã đăng nhập: ' + acc.roleName + ' (' + acc.user + ')');
+  }
+  $('btnLogin').addEventListener('click', moModalLogin);
+  $('closeLogin').addEventListener('click', dongModalLogin);
+  $('cancelLogin').addEventListener('click', dongModalLogin);
+  $('modalLogin').addEventListener('click', function (e) { if (e.target === $('modalLogin')) dongModalLogin(); });
+  $('demoPills').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-acc]');
+    if (!btn) return;
+    var acc = ACCOUNTS[btn.getAttribute('data-acc')];
+    if (!acc) return;
+    $('loginUser').value = acc.user;
+    $('loginPass').value = acc.pass;
+    thucHienDangNhap(acc);
+  });
+  $('formLogin').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var u = $('loginUser').value.trim();
+    var p = $('loginPass').value;
+    var err = $('loginErr');
+    if (!u || !p) {
+      err.textContent = 'Vui lòng nhập đầy đủ Tên đăng nhập và Mật khẩu.';
+      err.hidden = false;
+      return;
+    }
+    var acc = ACCOUNTS[u];
+    if (!acc || acc.pass !== p) {
+      err.textContent = 'Tên đăng nhập hoặc mật khẩu không đúng (gợi ý: dùng ht_demo / 123456 hoặc bấm chọn nhanh ở trên).';
+      err.hidden = false;
+      return;
+    }
+    thucHienDangNhap(acc);
+  });
+  $('btnLogout').addEventListener('click', function () {
+    SESSION = { user: 'khach', role: 'khach', roleName: 'Khách / Chưa đăng nhập' };
+    ROLE = 'khach';
+    luuPhien(SESSION);
+    if (T.trangThai === 'chay') tamDung();
+    datCheDoSuaKB(null);
+    apDungQuyen();
+    bao('Đã đăng xuất. Đang ở chế độ Khách (chỉ xem).');
+  });
+
   /* ---------- Kịch bản ---------- */
-  function chonKichBan(id) {
-    if (!ROLES[ROLE].timer) { bao('Chế độ Phụ huynh / Khách chỉ được xem kịch bản.'); return; }
+  function chonKichBan(id, sauKhiChuyen) {
+    if (!ROLES[ROLE].timer) { bao('Chế độ hiện tại chỉ được xem kịch bản. Vui lòng đăng nhập tài khoản phù hợp.'); return; }
     var k = db.kichBan.filter(function (x) { return x.id === id; })[0];
     if (!k) return;
-    if (T.trangThai === 'chay' && !confirm('Đồng hồ đang chạy. Chuyển sang hoạt động “' + k.ten + '”?')) return;
-    datThoiGian(k.phut, k.ten);
-    db.caiDat.chonId = id; luu();
-    veDanhSachNhanh();
+    var apDungChon = function () {
+      datThoiGian(k.phut, k.ten, typeof k.canhBao === 'number' ? k.canhBao : 60);
+      db.caiDat.chonId = id; luu();
+      veDanhSachNhanh();
+      if (typeof sauKhiChuyen === 'function') sauKhiChuyen();
+    };
+    if (T.trangThai === 'chay') {
+      moXacNhan('Chuyển hoạt động đang chạy?', 'Đồng hồ đang chạy. Bạn có muốn dừng lượt hiện tại và chuyển sang hoạt động “' + k.ten + '”?', apDungChon, 'Chuyển hoạt động');
+      return;
+    }
+    apDungChon();
   }
   function veDanhSachNhanh() {
     var ul = $('dsPhienNhanh');
@@ -804,6 +1049,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
       var canE = coQuyenSuaKB(k), canD = coQuyenXoaKB(k);
       var tag = k.nguoiTao === 'GV' ? 'GV_DEMO_01' : (k.nguoiTao === 'TT' ? 'Tổ trưởng' : 'Ban giám hiệu');
       return '<tr><td data-nhan="STT">' + (i + 1) + '</td><td data-nhan="Hoạt động"><b>' + esc(k.ten) + '</b><span class="tao-tag">' + tag + '</span>' +
+        (k.loai || k.nhom ? '<div class="mo" style="font-size:13px">' + esc(k.loai || 'Thảo luận nhóm') + (k.nhom ? ' · ' + esc(k.nhom) : '') + '</div>' : '') +
         (k.ghiChu ? '<div class="mo">' + esc(k.ghiChu) + '</div>' : '') + '</td><td data-nhan="Thời lượng">' + k.phut + ' phút</td>' +
         '<td data-nhan="Thao tác"><div class="hang-nut">' +
         '<button class="nut nho" data-dung="' + esc(k.id) + '"' + (!r.timer ? ' disabled title="Vai trò hiện tại chỉ được xem"' : '') + '>Dùng</button>' +
@@ -811,13 +1057,22 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
         '<button class="nut do nho" data-xoa="' + esc(k.id) + '"' + (!canD ? ' disabled title="Không có quyền xóa mục này"' : '') + '>Xóa</button></div></td></tr>';
     }).join('') || '<tr><td colspan="4" class="mo">Chưa có hoạt động nào.</td></tr>';
   }
+  function xoaLoiFormKB() {
+    $('wrapKbTen').classList.remove('loi');
+    $('wrapKbPhut').classList.remove('loi');
+  }
   function datCheDoSuaKB(id) {
+    xoaLoiFormKB();
     suaKBId = id || null;
     var k = suaKBId ? db.kichBan.filter(function (x) { return x.id === suaKBId; })[0] : null;
     if (k) {
       $('kbTen').value = k.ten;
+      $('kbLoai').value = k.loai || 'Thảo luận nhóm';
+      $('kbNhom').value = k.nhom || 'Toàn thể buổi tập huấn';
       $('kbPhut').value = k.phut;
+      $('kbCanhBao').value = String(typeof k.canhBao === 'number' ? k.canhBao : 60);
       $('kbGhiChu').value = k.ghiChu || '';
+      $('kbNapNgay').checked = false;
       $('formThemTitle').textContent = 'Cập nhật hoạt động';
       $('nutLuuKB').textContent = 'Lưu thay đổi';
       $('nutHuySuaKB').hidden = false;
@@ -826,6 +1081,7 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
       suaKBId = null;
       $('formThem').reset();
       $('kbPhut').value = 10;
+      $('kbCanhBao').value = '60';
       $('formThemTitle').textContent = 'Thêm hoạt động';
       $('nutLuuKB').textContent = 'Thêm vào kịch bản';
       $('nutHuySuaKB').hidden = true;
@@ -835,48 +1091,68 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
   $('bangKichBan').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || b.disabled) return;
     var idDung = b.getAttribute('data-dung'), idSua = b.getAttribute('data-sua'), idXoa = b.getAttribute('data-xoa');
-    if (idDung) { chonKichBan(idDung); location.hash = '#dong-ho'; }
+    if (idDung) { chonKichBan(idDung, function () { location.hash = '#dong-ho'; }); }
     if (idSua) {
       var ks = db.kichBan.filter(function (x) { return x.id === idSua; })[0];
       if (ks && coQuyenSuaKB(ks)) datCheDoSuaKB(idSua);
     }
     if (idXoa) {
       var k = db.kichBan.filter(function (x) { return x.id === idXoa; })[0];
-      if (k && coQuyenXoaKB(k) && confirm('Xóa hoạt động “' + k.ten + '”?')) {
-        db.kichBan = db.kichBan.filter(function (x) { return x.id !== idXoa; });
-        if (db.caiDat.chonId === idXoa) db.caiDat.chonId = null;
-        if (suaKBId === idXoa) datCheDoSuaKB(null);
-        luu(); veTatCa(); bao('Đã xóa hoạt động.');
+      if (k && coQuyenXoaKB(k)) {
+        moXacNhan('Xóa hoạt động?', 'Bạn có chắc muốn xóa hoạt động “' + k.ten + '” khỏi kịch bản?', function () {
+          db.kichBan = db.kichBan.filter(function (x) { return x.id !== idXoa; });
+          if (db.caiDat.chonId === idXoa) db.caiDat.chonId = null;
+          if (suaKBId === idXoa) datCheDoSuaKB(null);
+          luu(); veTatCa(); bao('Đã xóa hoạt động.');
+        }, 'Xóa hoạt động');
       }
     }
   });
   $('formThem').addEventListener('submit', function (e) {
     e.preventDefault();
     if (!ROLES[ROLE].addKB) { bao('Vai trò hiện tại không có quyền thêm/sửa hoạt động.'); return; }
+    xoaLoiFormKB();
     var ten = $('kbTen').value.trim(), phut = Number($('kbPhut').value);
-    if (!ten || !(phut > 0)) { bao('Vui lòng nhập tên hoạt động và số phút hợp lệ.'); return; }
+    var coLoi = false;
+    if (ten.length < 3) { $('wrapKbTen').classList.add('loi'); coLoi = true; }
+    if (!(phut >= 1 && phut <= 180)) { $('wrapKbPhut').classList.add('loi'); coLoi = true; }
+    if (coLoi) { bao('Vui lòng kiểm tra lại các trường bắt buộc (*).'); return; }
     var p = Math.min(180, Math.max(1, Math.round(phut)));
+    var loai = $('kbLoai').value;
+    var nhom = $('kbNhom').value;
+    var canhBao = Number($('kbCanhBao').value) || 0;
     var gc = $('kbGhiChu').value.trim().slice(0, 160);
+    var napNgay = $('kbNapNgay').checked;
+    var targetId = suaKBId;
     if (suaKBId) {
       var k = db.kichBan.filter(function (x) { return x.id === suaKBId; })[0];
       if (k && coQuyenSuaKB(k)) {
-        k.ten = ten.slice(0, 90); k.phut = p; k.ghiChu = gc;
-        if (db.caiDat.chonId === k.id && T.trangThai === 'cho') datThoiGian(k.phut, k.ten);
+        k.ten = ten.slice(0, 90); k.loai = loai; k.nhom = nhom; k.phut = p; k.canhBao = canhBao; k.ghiChu = gc;
+        if ((napNgay || db.caiDat.chonId === k.id) && T.trangThai === 'cho') {
+          db.caiDat.chonId = k.id;
+          datThoiGian(k.phut, k.ten, k.canhBao);
+        }
         bao('Đã cập nhật hoạt động.');
       }
       datCheDoSuaKB(null);
     } else {
       var nguoi = ROLE === 'giao-vien' ? 'GV' : (ROLE === 'to-truong' ? 'TT' : 'BGH');
-      db.kichBan.push({ id: 'kb' + Date.now(), ten: ten.slice(0, 90), phut: p, ghiChu: gc, nguoiTao: nguoi });
-      this.reset(); $('kbPhut').value = 10;
+      targetId = 'kb' + Date.now();
+      db.kichBan.push({ id: targetId, ten: ten.slice(0, 90), loai: loai, nhom: nhom, phut: p, canhBao: canhBao, ghiChu: gc, nguoiTao: nguoi });
+      this.reset(); $('kbPhut').value = 10; $('kbCanhBao').value = '60';
+      if (napNgay && T.trangThai === 'cho') {
+        db.caiDat.chonId = targetId;
+        datThoiGian(p, ten.slice(0, 90), canhBao);
+      }
       bao('Đã thêm hoạt động vào kịch bản.');
     }
     luu(); veTatCa();
   });
   $('nutMau').addEventListener('click', function () {
-    if (!ROLES[ROLE].restore) { bao('Chỉ Hiệu trưởng / Quản trị được khôi phục dữ liệu mẫu.'); return; }
-    if (!confirm('Khôi phục dữ liệu mẫu? Kịch bản và nhật ký hiện tại sẽ bị thay thế.')) return;
-    db = saoChep(MAU); datCheDoSuaKB(null); luu(); khoiDongDongHo(); veTatCa(); bao('Đã khôi phục dữ liệu mẫu.');
+    if (!ROLES[ROLE].restore) { bao('Chỉ Hiệu trưởng được khôi phục dữ liệu mẫu.'); return; }
+    moXacNhan('Khôi phục dữ liệu mẫu?', 'Kịch bản và nhật ký hiện tại sẽ bị thay thế bằng dữ liệu mẫu ban đầu.', function () {
+      db = saoChep(MAU); datCheDoSuaKB(null); luu(); khoiDongDongHo(); veTatCa(); bao('Đã khôi phục dữ liệu mẫu.');
+    }, 'Khôi phục');
   });
 
   /* ---------- Nhật ký ---------- */
@@ -897,14 +1173,18 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
     var b = e.target.closest('button[data-xoa-nk]');
     if (!b || b.disabled || !ROLES[ROLE].delLog) return;
     var idx = Number(b.getAttribute('data-xoa-nk'));
-    if (idx >= 0 && idx < db.nhatKy.length && confirm('Xóa dòng nhật ký này?')) {
-      db.nhatKy.splice(idx, 1); luu(); veNhatKy(); bao('Đã xóa dòng nhật ký.');
+    if (idx >= 0 && idx < db.nhatKy.length) {
+      moXacNhan('Xóa dòng nhật ký?', 'Xóa lượt đếm giờ “' + db.nhatKy[idx].ten + '” khỏi nhật ký?', function () {
+        db.nhatKy.splice(idx, 1); luu(); veNhatKy(); bao('Đã xóa dòng nhật ký.');
+      }, 'Xóa dòng');
     }
   });
   $('nutXoaNhatKy').addEventListener('click', function () {
-    if (!ROLES[ROLE].clearLog) { bao('Chỉ Hiệu trưởng / Quản trị được xóa toàn bộ nhật ký.'); return; }
+    if (!ROLES[ROLE].clearLog) { bao('Chỉ Hiệu trưởng được xóa toàn bộ nhật ký.'); return; }
     if (!db.nhatKy.length) return;
-    if (confirm('Xóa toàn bộ nhật ký?')) { db.nhatKy = []; luu(); veNhatKy(); bao('Đã xóa toàn bộ nhật ký.'); }
+    moXacNhan('Xóa toàn bộ nhật ký?', 'Toàn bộ lịch sử các lượt đếm giờ sẽ bị xóa vĩnh viễn.', function () {
+      db.nhatKy = []; luu(); veNhatKy(); bao('Đã xóa toàn bộ nhật ký.');
+    }, 'Xóa toàn bộ');
   });
 
   /* ---------- Cài đặt ---------- */
@@ -960,18 +1240,28 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
 
   function apDungQuyen() {
     var r = ROLES[ROLE];
-    $('roleBadge').textContent = r.badge;
+    var isGuest = ROLE === 'khach';
+    var badge = $('roleBadge');
+    badge.classList.toggle('khach', isGuest);
+    badge.textContent = isGuest ? 'Chưa đăng nhập: Khách (chỉ xem)' : ('Đang đăng nhập: ' + SESSION.roleName + ' (' + SESSION.user + ')');
+    $('btnLogin').textContent = isGuest ? 'Đăng nhập' : 'Đổi tài khoản / Đăng nhập';
+    $('btnLogout').hidden = isGuest;
+
     $('rbacDongHo').hidden = r.timer;
-    if (!r.timer) $('rbacDongHo').textContent = 'Chế độ Phụ huynh / Khách: Chỉ xem đồng hồ và kịch bản thảo luận, không điều khiển thời gian.';
+    if (!r.timer) $('rbacDongHo').textContent = isGuest ? 'Bạn chưa đăng nhập (chế độ Khách): Chỉ xem đồng hồ và kịch bản. Hãy bấm Đăng nhập để điều khiển.' : 'Chế độ Phụ huynh: Chỉ xem đồng hồ và kịch bản thảo luận, không điều khiển thời gian.';
     $('rbacKichBan').hidden = r.addKB && r.restore;
-    if (!r.addKB) $('rbacKichBan').textContent = 'Chế độ Phụ huynh / Khách: Chỉ xem danh sách kịch bản, không thêm/sửa/xóa.';
+    if (!r.addKB) $('rbacKichBan').textContent = isGuest ? 'Bạn chưa đăng nhập (chế độ Khách): Chỉ xem danh sách kịch bản. Hãy đăng nhập để thêm/sửa/xóa.' : 'Chế độ Phụ huynh: Chỉ xem danh sách kịch bản, không thêm/sửa/xóa.';
     else if (ROLE === 'giao-vien') $('rbacKichBan').textContent = 'Quyền Giáo viên: Có thể thêm mới và sửa/xóa hoạt động do Giáo viên tạo (GV_DEMO_01).';
-    else if (ROLE === 'to-truong') $('rbacKichBan').textContent = 'Quyền Tổ trưởng / Biên tập viên: Thêm, sửa, xóa hoạt động kịch bản (chỉ Hiệu trưởng được khôi phục dữ liệu mẫu).';
+    else if (ROLE === 'to-truong') $('rbacKichBan').textContent = 'Quyền Tổ trưởng / Biên tập: Thêm, sửa, xóa hoạt động kịch bản (chỉ Hiệu trưởng được khôi phục dữ liệu mẫu).';
     $('rbacNhatKy').hidden = r.clearLog;
     if (!r.clearLog) $('rbacNhatKy').textContent = r.delLog ? 'Quyền Tổ trưởng: Có thể xóa từng dòng nhật ký (chỉ Hiệu trưởng được xóa toàn bộ).' : 'Quyền hiện tại: Chỉ xem nhật ký đếm giờ.';
     $('kbTen').disabled = !r.addKB;
+    $('kbLoai').disabled = !r.addKB;
+    $('kbNhom').disabled = !r.addKB;
     $('kbPhut').disabled = !r.addKB;
+    $('kbCanhBao').disabled = !r.addKB;
     $('kbGhiChu').disabled = !r.addKB;
+    $('kbNapNgay').disabled = !r.addKB;
     $('nutLuuKB').disabled = !r.addKB;
     $('nutMau').disabled = !r.restore;
     $('nutXoaNhatKy').disabled = !r.clearLog;
@@ -1008,17 +1298,11 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:3px;border-r
   Array.prototype.forEach.call(document.querySelectorAll('[data-lv-btn]'), function (b) {
     b.addEventListener('click', function () { chuyenCapHoc(this.getAttribute('data-lv-btn')); });
   });
-  $('roleSelect').addEventListener('change', function () {
-    ROLE = this.value;
-    if (!ROLES[ROLE].timer && T.trangThai === 'chay') tamDung();
-    datCheDoSuaKB(null);
-    apDungQuyen();
-    bao('Đã chuyển vai trò: ' + ROLES[ROLE].label);
-  });
 
   function khoiDongDongHo() {
     var k = db.kichBan.filter(function (x) { return x.id === db.caiDat.chonId; })[0];
-    if (k) datThoiGian(k.phut, k.ten); else datThoiGian(15, CFG.defaultTitle);
+    if (k) datThoiGian(k.phut, k.ten, typeof k.canhBao === 'number' ? k.canhBao : 60);
+    else datThoiGian(15, CFG.defaultTitle, 60);
   }
   function veTatCa() { veDanhSachNhanh(); $('oAmBao').checked = !!db.caiDat.amBao; apDungQuyen(); }
 

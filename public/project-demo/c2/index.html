@@ -6,9 +6,9 @@
 <title>Khu nội bộ – Trường THCS Minh Họa</title>
 <style>
 :root{--p:#1d4ed8;--pd:#1e3a8a;--pl:#eff6ff;--bg:#f4f7fc;--accent:#22c55e;--ft:#0f2a6b;--tx:#0f172a;--mu:#475569;--bd:#dbe3ef;--ok:#15803d;--okl:#dcfce7;--er:#b91c1c;--erl:#fee2e2;--wa:#92400e;--wal:#fef3c7}
-*{box-sizing:border-box}
-html{font-size:16px;scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:16px;line-height:1.5;color:var(--tx);background:var(--bg);overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:16px;scroll-behavior:smooth;max-width:100%;overflow-x:hidden}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:16px;line-height:1.5;color:var(--tx);background:var(--bg);max-width:100%;overflow-x:hidden}
 a{color:var(--p)}
 svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .btn:disabled,.xbtn:disabled,.cell:disabled,select:disabled,input:disabled,textarea:disabled{opacity:.52;cursor:not-allowed}
@@ -20,16 +20,36 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .lv-pill{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 10px;cursor:pointer;font:inherit;font-size:14px;font-weight:500;line-height:1.3}
 .lv-pill:hover{background:rgba(255,255,255,.25)}
 .lv-pill.active{background:#fff;color:var(--p);border-color:#fff;font-weight:700}
-.role-sel{background:#fff;color:var(--tx);border:none;border-radius:8px;padding:4px 8px;font:inherit;font-size:14px;font-weight:600;max-width:100%}
-.role-badge{border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;background:rgba(255,255,255,.18);color:#fff;max-width:100%}
-.rbac-note{background:var(--wal);color:var(--wa);border:1px solid #fcd34d;border-radius:12px;padding:8px 12px;margin-bottom:12px;display:flex;align-items:center;gap:8px;font-weight:500}
-.modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:90;padding:16px}
+.session-pill{border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;background:rgba(255,255,255,.18);color:#fff;max-width:100%;overflow-wrap:anywhere}
+.session-pill.out{background:rgba(254,243,199,.95);color:#92400e}
+.session-pill code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:rgba(15,23,42,.25);padding:1px 5px;border-radius:4px}
+.demo-btn{background:#fff;color:var(--p);border:1px solid #fff;border-radius:8px;padding:3px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;line-height:1.35;white-space:nowrap}
+.demo-btn:hover{background:var(--pl)}
+.demo-btn.ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)}
+.demo-btn.ghost:hover{background:rgba(255,255,255,.26)}
+.rbac-note{background:var(--wal);color:var(--wa);border:1px solid #fcd34d;border-radius:12px;padding:10px 12px;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:500}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.48);display:none;align-items:center;justify-content:center;z-index:90;padding:12px}
 .modal.show{display:flex}
-.modal .box{background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:20px}
-.modal h2{margin:0 0 12px}
-.fgrid{display:grid;grid-template-columns:1fr;gap:10px}
-.fgrid label{display:block;font-weight:600;margin-bottom:4px}
-.fgrid .field{width:100%}
+.modal .box{background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:92vh;overflow-y:auto;padding:20px;box-shadow:0 20px 50px rgba(15,23,42,.28)}
+.modal-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.modal-hd h2{margin:0;font-size:20px;line-height:1.3}
+.modal-close{background:none;border:none;color:var(--mu);font-size:20px;line-height:1;padding:4px 8px;border-radius:8px;cursor:pointer}
+.modal-close:hover{background:var(--pl);color:var(--p)}
+.fgrid{display:grid;grid-template-columns:1fr;gap:12px}
+.fgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fgrid2 .full{grid-column:1/-1}
+.fgrid label,.fgrid2 label{display:block;font-weight:600;margin-bottom:4px;font-size:15px}
+.fgrid .field,.fgrid2 .field{width:100%}
+.req{color:var(--er);margin-left:2px}
+.ferr{color:var(--er);font-size:14px;margin-top:4px;min-height:18px}
+.field.invalid{border-color:var(--er);background:#fff5f5}
+.demo-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.demo-pill{border:1px solid var(--bd);background:#f8fafc;color:var(--tx);border-radius:10px;padding:8px 10px;text-align:left;cursor:pointer;font:inherit;font-size:14px;display:flex;flex-direction:column;gap:2px;transition:.15s}
+.demo-pill:hover{border-color:var(--p);background:var(--pl);color:var(--p)}
+.demo-pill b{font-size:14px}
+.demo-pill span{font-size:12px;color:var(--mu)}
+.divider{display:flex;align-items:center;gap:10px;color:var(--mu);font-size:13px;margin:10px 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--bd)}
 .rule-acts{display:flex;gap:6px;margin-left:auto;flex:none}
 .top{background:linear-gradient(120deg,var(--p) 0%,var(--pd) 100%);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(15,23,42,.18)}
 .top .wrap{display:flex;align-items:center;gap:14px;max-width:1320px;margin:0 auto;padding:10px 20px;position:relative}
@@ -37,8 +57,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .lv-accent{display:inline-flex;align-items:center;flex:none;opacity:.95}
 @media (max-width:480px){.lv-accent{display:none}}
 .brand{display:flex;flex-direction:column;min-width:0;color:#fff;text-decoration:none}
-.brand b{font-size:20px;line-height:1.2;white-space:nowrap}
-.brand span{font-size:16px;opacity:.9;white-space:nowrap}
+.brand b{font-size:20px;line-height:1.2}
+.brand span{font-size:15px;opacity:.9}
 nav.main{margin-left:auto;display:flex;gap:4px;align-items:center}
 nav.main a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:10px;display:flex;align-items:center;gap:8px;font-weight:500}
 nav.main a:hover{background:rgba(255,255,255,.12)}
@@ -80,7 +100,7 @@ select,input,textarea{font:inherit;font-size:16px;color:var(--tx)}
 .alert{border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:flex-start;margin:12px 0}
 .alert.bad{background:var(--erl);color:var(--er)}
 .alert.good{background:var(--okl);color:var(--ok)}
-.table-wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;-webkit-overflow-scrolling:touch}
+.table-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--bd);border-radius:12px;-webkit-overflow-scrolling:touch}
 table{border-collapse:collapse;width:100%}
 .raci th,.raci td{border-bottom:1px solid var(--bd);padding:8px 6px;text-align:center;vertical-align:middle}
 .raci thead th{background:#f8fafc;font-weight:600;vertical-align:bottom}
@@ -198,14 +218,20 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
  footer .wrap{grid-template-columns:1fr}
 }
 @media (max-width:600px){
+ .demo-wrap{padding:6px 12px}
+ .top .wrap{padding:8px 12px;gap:10px}
+ .container{padding:12px}
  .brand span{display:none}
- .brand b{font-size:18px}
- .logo{width:42px;height:42px;font-size:16px}
+ .brand b{font-size:17px}
+ .logo{width:40px;height:40px;font-size:15px}
  .page-head h1{font-size:22px}
  .legend{grid-template-columns:1fr}
  .dodont{grid-template-columns:1fr}
- .hero{padding:22px}.hero h1{font-size:26px}
- .raci th:first-child,.raci td:first-child{min-width:190px}
+ .fgrid2,.demo-pills{grid-template-columns:1fr}
+ .fgrid2 .full{grid-column:auto}
+ .modal .box{padding:16px}
+ .hero{padding:20px}.hero h1{font-size:24px}
+ .raci th:first-child,.raci td:first-child{min-width:170px}
  .plan-top{grid-template-columns:1fr;justify-items:center}
  .plan thead{display:none}
  .plan tr{display:block;border-bottom:2px solid var(--bd);padding:8px 0}
@@ -247,16 +273,7 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
      <button type="button" class="lv-pill" data-lv-btn="THPT">THPT</button>
     </div>
    </div>
-   <div class="demo-grp">
-    <label class="demo-lbl" for="roleSel">Vai trò:</label>
-    <select class="role-sel" id="roleSel">
-     <option value="admin">Hiệu trưởng / Quản trị</option>
-     <option value="editor">Tổ trưởng / Biên tập viên</option>
-     <option value="teacher">Giáo viên</option>
-     <option value="guest">Phụ huynh / Khách</option>
-    </select>
-    <span class="role-badge" id="roleBadge"></span>
-   </div>
+   <div class="demo-grp" id="sessionBar"></div>
   </div>
  </div>
  <div class="wrap">
@@ -299,21 +316,6 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
     <article class="card news"><div class="thumb" style="background:#dcfce7"><svg class="i" viewBox="0 0 24 24" style="width:48px;height:48px;color:#15803d"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></div><time>10/12/2026</time><h3>Tập huấn bộ quy tắc văn hóa số cho cán bộ, giáo viên</h3><p class="muted">Toàn thể cán bộ, giáo viên tham gia và ký cam kết thực hiện.</p></article>
     <article class="card news"><div class="thumb" style="background:#fef3c7"><svg class="i" viewBox="0 0 24 24" style="width:48px;height:48px;color:#92400e"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></div><time>05/12/2026</time><h3>Liên đội phát động phong trào "Học sinh an toàn trên không gian mạng"</h3><p class="muted">Tổng phụ trách Đội phối hợp giáo viên chủ nhiệm triển khai tới các chi đội.</p></article>
    </div>
-  </div>
- </section>
-
- <!-- ĐĂNG NHẬP -->
- <section class="view" id="v-dang-nhap">
-  <div class="container">
-   <form class="card login" id="loginForm" autocomplete="off">
-    <h1>Đăng nhập khu nội bộ</h1>
-    <p class="muted">Khu nội bộ dành cho cán bộ, giáo viên nhà trường.</p>
-    <label for="pw">Mật khẩu</label>
-    <input class="field" id="pw" type="password" placeholder="Nhập mật khẩu">
-    <div class="demo-note">Mật khẩu minh họa (dùng chung với khu biên tập): <b>minhhoa2026</b>. Chỉ dùng để minh họa, không áp dụng cho hệ thống thật.</div>
-    <div class="err" id="loginErr"></div>
-    <button class="btn pri" type="submit" style="width:100%;justify-content:center">Đăng nhập</button>
-   </form>
   </div>
  </section>
 
@@ -419,7 +421,7 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
   </div>
   <div>
    <h4>Liên kết</h4>
-   <ul><li><a href="#trang-chu">Trang chủ</a></li><li><a href="#raci">Khu nội bộ</a> (mật khẩu minh họa)</li></ul>
+   <ul><li><a href="#trang-chu">Trang chủ</a></li><li><a href="#raci">Khu nội bộ</a> (tài khoản mẫu minh họa)</li></ul>
   </div>
   <div>
    <h4>Khu nội bộ</h4>
@@ -429,20 +431,122 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
  <div class="copy" id="ftCopy">© 2026 Trường THCS Minh Họa · Sản phẩm minh họa phục vụ tập huấn, dữ liệu hoàn toàn ẩn danh.</div>
 </footer>
 <div class="modal" id="ruleModal" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
- <form class="box" id="ruleForm">
-  <h2 id="rmTitle">Thêm quy tắc văn hóa số</h2>
-  <div class="fgrid">
-   <div><label for="rmT">Tên quy tắc</label><input class="field" id="rmT" required></div>
+ <form class="box" id="ruleForm" novalidate>
+  <div class="modal-hd"><h2 id="rmTitle">Thêm quy tắc văn hóa số</h2><button type="button" class="modal-close" data-close-modal="ruleModal" aria-label="Đóng">✕</button></div>
+  <div class="fgrid2">
+   <div class="full"><label for="rmT">Tên quy tắc <span class="req">*</span></label><input class="field" id="rmT" placeholder="Ví dụ: Bảo mật thông tin học sinh trên nhóm lớp"><div class="ferr" id="rmTErr"></div></div>
    <div><label for="rmIc">Biểu tượng</label><select class="field" id="rmIc"><option value="shield">Lá chắn</option><option value="lock">Ổ khóa</option><option value="chat">Trao đổi</option><option value="clock">Thời gian</option><option value="image">Hình ảnh</option><option value="eye">Kiểm chứng</option><option value="key">Bảo mật</option><option value="mail">Phản hồi</option><option value="book">Lưu trữ</option><option value="heart">Lan tỏa</option></select></div>
-   <div><label for="rmC">Nội dung quy tắc</label><textarea class="field" id="rmC" rows="3" required></textarea></div>
-   <div><label for="rmD">Nên làm</label><textarea class="field" id="rmD" rows="2" required></textarea></div>
-   <div><label for="rmN">Không nên làm</label><textarea class="field" id="rmN" rows="2" required></textarea></div>
+   <div><label for="rmTarget">Đối tượng áp dụng</label><select class="field" id="rmTarget"><option value="Tất cả CB, GV, NV">Tất cả CB, GV, NV</option><option value="Giáo viên chủ nhiệm">Giáo viên chủ nhiệm</option><option value="Tổ chuyên môn">Tổ chuyên môn</option><option value="Văn thư & Quản trị">Văn thư & Quản trị</option></select></div>
+   <div class="full"><label for="rmC">Nội dung quy tắc <span class="req">*</span></label><textarea class="field" id="rmC" rows="3" placeholder="Mô tả ngắn gọn nguyên tắc cần tuân thủ..."></textarea><div class="ferr" id="rmCErr"></div></div>
+   <div><label for="rmD">Nên làm <span class="req">*</span></label><textarea class="field" id="rmD" rows="2" placeholder="Ví dụ: Dùng mã ẩn danh khi trao đổi..."></textarea><div class="ferr" id="rmDErr"></div></div>
+   <div><label for="rmN">Không nên làm <span class="req">*</span></label><textarea class="field" id="rmN" rows="2" placeholder="Ví dụ: Đăng ảnh cận mặt chưa xin phép..."></textarea><div class="ferr" id="rmNErr"></div></div>
   </div>
   <div class="row" style="margin-top:16px;justify-content:flex-end">
    <button type="button" class="btn" id="rmCancel">Hủy</button>
    <button type="submit" class="btn pri">Lưu quy tắc</button>
   </div>
  </form>
+</div>
+
+<div class="modal" id="matModal" role="dialog" aria-modal="true" aria-labelledby="mmTitle">
+ <form class="box" id="matForm" novalidate>
+  <div class="modal-hd"><h2 id="mmTitle">Thêm hoạt động RACI</h2><button type="button" class="modal-close" data-close-modal="matModal" aria-label="Đóng">✕</button></div>
+  <div class="fgrid2">
+   <div class="full"><label for="mmName">Tên hoạt động / quy trình <span class="req">*</span></label><input class="field" id="mmName" placeholder="Ví dụ: Tổ chức kiểm tra cuối học kỳ I"><div class="ferr" id="mmNameErr"></div></div>
+   <div><label for="mmDomain">Lĩnh vực</label><select class="field" id="mmDomain"><option value="Chuyên môn & Khảo thí">Chuyên môn & Khảo thí</option><option value="Chuyển đổi số & CNTT">Chuyển đổi số & CNTT</option><option value="Bán trú & Y tế học đường">Bán trú & Y tế học đường</option><option value="Chủ nhiệm & Đoàn Đội">Chủ nhiệm & Đoàn Đội</option><option value="Hành chính & Tài chính">Hành chính & Tài chính</option></select></div>
+   <div><label for="mmCycle">Chu kỳ áp dụng</label><select class="field" id="mmCycle"><option value="Học kỳ I">Học kỳ I</option><option value="Học kỳ II">Học kỳ II</option><option value="Hằng tháng">Hằng tháng</option><option value="Cả năm học">Cả năm học</option></select></div>
+   <div class="full"><label for="mmNote">Mục tiêu &amp; phạm vi</label><textarea class="field" id="mmNote" rows="2" placeholder="Ghi chú ngắn về mục tiêu phối hợp giữa các bộ phận..."></textarea></div>
+  </div>
+  <div class="row" style="margin-top:16px;justify-content:flex-end">
+   <button type="button" class="btn" data-close-modal="matModal">Hủy</button>
+   <button type="submit" class="btn pri">Lưu hoạt động</button>
+  </div>
+ </form>
+</div>
+
+<div class="modal" id="roleModal" role="dialog" aria-modal="true" aria-labelledby="rolTitle">
+ <form class="box" id="roleForm" novalidate>
+  <div class="modal-hd"><h2 id="rolTitle">Thêm vai trò mới</h2><button type="button" class="modal-close" data-close-modal="roleModal" aria-label="Đóng">✕</button></div>
+  <div class="fgrid2">
+   <div class="full"><label for="rolName">Tên vai trò / chức danh <span class="req">*</span></label><input class="field" id="rolName" placeholder="Ví dụ: Nhân viên thư viện"><div class="ferr" id="rolNameErr"></div></div>
+   <div><label for="rolGroup">Thuộc khối / bộ phận</label><select class="field" id="rolGroup"><option value="Ban giám hiệu">Ban giám hiệu</option><option value="Tổ chuyên môn">Tổ chuyên môn</option><option value="Giáo viên">Giáo viên</option><option value="Nhân viên hỗ trợ">Nhân viên hỗ trợ</option><option value="Đoàn thể">Đoàn thể</option></select></div>
+   <div><label for="rolCode">Mã viết tắt (tùy chọn)</label><input class="field" id="rolCode" placeholder="Ví dụ: TV"></div>
+   <div class="full"><label for="rolDesc">Trách nhiệm chính</label><textarea class="field" id="rolDesc" rows="2" placeholder="Mô tả ngắn nhiệm vụ của vai trò này trong quy trình..."></textarea></div>
+  </div>
+  <div class="row" style="margin-top:16px;justify-content:flex-end">
+   <button type="button" class="btn" data-close-modal="roleModal">Hủy</button>
+   <button type="submit" class="btn pri">Lưu vai trò</button>
+  </div>
+ </form>
+</div>
+
+<div class="modal" id="stepModal" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+ <form class="box" id="stepForm" novalidate>
+  <div class="modal-hd"><h2 id="stTitle">Thêm bước công việc mới</h2><button type="button" class="modal-close" data-close-modal="stepModal" aria-label="Đóng">✕</button></div>
+  <div class="fgrid2">
+   <div class="full"><label for="stName">Tên bước công việc <span class="req">*</span></label><input class="field" id="stName" placeholder="Ví dụ: Rà soát danh sách và phê duyệt kế hoạch"><div class="ferr" id="stNameErr"></div></div>
+   <div><label for="stA">Người phê duyệt (A)</label><select class="field" id="stA"></select></div>
+   <div><label for="stR">Người thực hiện chính (R)</label><select class="field" id="stR"></select></div>
+   <div class="full"><label for="stPhase">Giai đoạn thực hiện</label><select class="field" id="stPhase"><option value="Chuẩn bị">Chuẩn bị</option><option value="Thực hiện">Thực hiện</option><option value="Kiểm tra &amp; Phê duyệt">Kiểm tra &amp; Phê duyệt</option><option value="Lưu trữ &amp; Tổng kết">Lưu trữ &amp; Tổng kết</option></select></div>
+  </div>
+  <div class="row" style="margin-top:16px;justify-content:flex-end">
+   <button type="button" class="btn" data-close-modal="stepModal">Hủy</button>
+   <button type="submit" class="btn pri">Thêm bước</button>
+  </div>
+ </form>
+</div>
+
+<div class="modal" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="tkTitle">
+ <form class="box" id="taskForm" novalidate>
+  <div class="modal-hd"><h2 id="tkTitle">Thêm việc vào kế hoạch 30 ngày</h2><button type="button" class="modal-close" data-close-modal="taskModal" aria-label="Đóng">✕</button></div>
+  <div class="fgrid2">
+   <div class="full"><label for="tkName">Tên công việc <span class="req">*</span></label><input class="field" id="tkName" placeholder="Ví dụ: Tập huấn quy tắc văn hóa số cho GVCN"><div class="ferr" id="tkNameErr"></div></div>
+   <div><label for="tkOwner">Người phụ trách <span class="req">*</span></label><input class="field" id="tkOwner" list="roleList" placeholder="Chọn hoặc nhập chức danh"><div class="ferr" id="tkOwnerErr"></div></div>
+   <div><label for="tkDue">Hạn hoàn thành <span class="req">*</span></label><input class="field" id="tkDue" type="date"><div class="ferr" id="tkDueErr"></div></div>
+   <div><label for="tkSt">Trạng thái</label><select class="field" id="tkSt"><option value="0">Chưa bắt đầu</option><option value="1">Đang thực hiện</option><option value="2">Hoàn thành</option></select></div>
+   <div><label for="tkPri">Mức độ ưu tiên</label><select class="field" id="tkPri"><option value="Cao">Cao</option><option value="Trung bình" selected>Trung bình</option><option value="Thấp">Thấp</option></select></div>
+   <div class="full"><label for="tkEv">Minh chứng dự kiến</label><textarea class="field" id="tkEv" rows="2" placeholder="Ví dụ: Biên bản họp, danh sách ký cam kết, ảnh chụp..."></textarea></div>
+  </div>
+  <div class="row" style="margin-top:16px;justify-content:flex-end">
+   <button type="button" class="btn" data-close-modal="taskModal">Hủy</button>
+   <button type="submit" class="btn pri">Lưu công việc</button>
+  </div>
+ </form>
+</div>
+
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+ <form class="box" id="loginModalForm" novalidate autocomplete="off">
+  <div class="modal-hd"><h2 id="loginModalTitle">Đăng nhập tài khoản minh họa</h2><button type="button" class="modal-close" data-close-modal="loginModal" aria-label="Đóng">✕</button></div>
+  <p class="muted" style="margin:0 0 10px">Chọn nhanh 1 trong 4 vai trò bên dưới hoặc nhập tài khoản mẫu:</p>
+  <div class="demo-pills" id="loginDemoPills">
+   <button type="button" class="demo-pill" data-demo-user="ht_demo"><b>Hiệu trưởng (ht_demo)</b><span>Toàn quyền quản trị</span></button>
+   <button type="button" class="demo-pill" data-demo-user="tt_demo"><b>Tổ trưởng / Biên tập (tt_demo)</b><span>Thêm, sửa, duyệt nội dung</span></button>
+   <button type="button" class="demo-pill" data-demo-user="gv_demo"><b>Giáo viên (gv_demo)</b><span>Thực hiện &amp; ký cam kết</span></button>
+   <button type="button" class="demo-pill" data-demo-user="ph_demo"><b>Phụ huynh (ph_demo)</b><span>Chỉ xem dữ liệu công khai</span></button>
+  </div>
+  <div class="divider">hoặc nhập tài khoản</div>
+  <div class="fgrid">
+   <div><label for="loginUser">Tên đăng nhập <span class="req">*</span></label><input class="field" id="loginUser" placeholder="Ví dụ: ht_demo, tt_demo, gv_demo, ph_demo"></div>
+   <div><label for="loginPass">Mật khẩu <span class="req">*</span></label><input class="field" id="loginPass" type="password" placeholder="Nhập mật khẩu (123456)"></div>
+  </div>
+  <div class="ferr" id="loginModalErr"></div>
+  <div class="demo-note" style="margin-top:8px"><i>Tài khoản mẫu chỉ dùng minh họa, không dùng cho hệ thống thật.</i> (Mật khẩu chung: <b>123456</b>)</div>
+  <div class="row" style="margin-top:14px;justify-content:flex-end">
+   <button type="button" class="btn" data-close-modal="loginModal">Hủy</button>
+   <button type="submit" class="btn pri">Đăng nhập</button>
+  </div>
+ </form>
+</div>
+
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="cfmTitle">
+ <div class="box" style="max-width:440px">
+  <div class="modal-hd"><h2 id="cfmTitle">Xác nhận thao tác</h2><button type="button" class="modal-close" data-close-modal="confirmModal" aria-label="Đóng">✕</button></div>
+  <p id="cfmMsg" style="margin:0 0 16px"></p>
+  <div class="row" style="justify-content:flex-end">
+   <button type="button" class="btn" id="cfmCancel">Hủy</button>
+   <button type="button" class="btn pri" id="cfmOk">Xác nhận</button>
+  </div>
+ </div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -451,18 +555,23 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);text-align:center;paddin
 'use strict';
 const RAW_LV=(new URLSearchParams(location.search).get('lv')||'THCS').toUpperCase();
 var LV=['MN','TH','THCS','THPT'].indexOf(RAW_LV)>=0?RAW_LV:'THCS';
-var ROLE_KEY='thcsmh_demo_role_c2';
-var ROLE_DEFS={
- admin:{label:'Hiệu trưởng / Quản trị',badge:'Toàn quyền: thêm, sửa, duyệt, xóa, quản trị'},
- editor:{label:'Tổ trưởng / Biên tập viên',badge:'Biên tập & duyệt: thêm/sửa/duyệt; không xóa cấu trúc'},
- teacher:{label:'Giáo viên',badge:'Thực hiện: sửa ô RACI, ký cam kết, cập nhật việc'},
- guest:{label:'Phụ huynh / Khách',badge:'Chỉ xem: xem công khai & xem trước chỉ đọc'}
+var SESSION_KEY='thcsmh_session_c2';
+var ACCOUNTS={
+ ht_demo:{user:'ht_demo',pass:'123456',role:'admin',label:'Hiệu trưởng',badge:'Toàn quyền: thêm, sửa, duyệt, xóa, quản trị'},
+ tt_demo:{user:'tt_demo',pass:'123456',role:'editor',label:'Tổ trưởng / Biên tập',badge:'Biên tập & duyệt: thêm/sửa/duyệt; không xóa cấu trúc'},
+ gv_demo:{user:'gv_demo',pass:'123456',role:'teacher',label:'Giáo viên',badge:'Thực hiện: sửa ô RACI, ký cam kết, cập nhật việc'},
+ ph_demo:{user:'ph_demo',pass:'123456',role:'guest',label:'Phụ huynh',badge:'Chỉ xem: xem công khai & xem trước chỉ đọc'}
 };
-var ROLE=localStorage.getItem(ROLE_KEY)||'admin';
-if(!ROLE_DEFS[ROLE])ROLE='admin';
+var SESSION=(function(){
+ var raw=localStorage.getItem(SESSION_KEY);
+ if(raw===null){try{localStorage.setItem(SESSION_KEY,'ht_demo');}catch(e){}return ACCOUNTS.ht_demo;}
+ if(raw==='__OUT__')return null;
+ return ACCOUNTS[raw]||ACCOUNTS.ht_demo;
+})();
+var ROLE=SESSION?SESSION.role:'loggedOut';
 function can(act){
  if(ROLE==='admin')return true;
- if(ROLE==='guest')return false;
+ if(ROLE==='guest'||ROLE==='loggedOut')return false;
  if(ROLE==='editor'){
   return ['raci_edit','raci_add_step','raci_add_mat','raci_add_role','rule_add','rule_edit','commit','plan_add','plan_edit','plan_status','import'].indexOf(act)>=0;
  }
@@ -755,25 +864,126 @@ function autosize(sel){document.querySelectorAll(sel).forEach(fit);}
 document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')fit(e.target);});
 window.addEventListener('resize',function(){autosize('main textarea');});
 
-/* ---------- Điều hướng & Vai trò / Cấp học ---------- */
+/* ---------- Điều hướng & Phiên đăng nhập / Cấp học ---------- */
+function closeModalById(id){var el=$(id);if(el)el.classList.remove('show');}
+document.addEventListener('click',function(e){
+ var btn=e.target.closest('[data-close-modal]');
+ if(btn){closeModalById(btn.getAttribute('data-close-modal'));return;}
+ if(e.target.classList&&e.target.classList.contains('modal')){e.target.classList.remove('show');}
+});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){document.querySelectorAll('.modal.show').forEach(function(m){m.classList.remove('show');});}
+});
+var _cfmCb=null;
+function askConfirm(title,msg,onOk,okLabel,isDanger){
+ $('cfmTitle').textContent=title||'Xác nhận thao tác';
+ $('cfmMsg').textContent=msg;
+ var okBtn=$('cfmOk');
+ okBtn.textContent=okLabel||'Xác nhận';
+ okBtn.className='btn '+(isDanger?'danger':'pri');
+ _cfmCb=onOk;
+ $('confirmModal').classList.add('show');
+}
+$('cfmCancel').addEventListener('click',function(){_cfmCb=null;closeModalById('confirmModal');});
+$('cfmOk').addEventListener('click',function(){var cb=_cfmCb;_cfmCb=null;closeModalById('confirmModal');if(cb)cb();});
+function clearErrs(form){
+ form.querySelectorAll('.ferr').forEach(function(e){e.textContent='';});
+ form.querySelectorAll('.field.invalid').forEach(function(f){f.classList.remove('invalid');});
+}
+function setFieldErr(fieldId,errId,msg){
+ var f=$(fieldId),e=$(errId);
+ if(f)f.classList.add('invalid');
+ if(e)e.textContent=msg;
+}
+
+function renderSessionBar(){
+ var sb=$('sessionBar');
+ if(SESSION){
+  sb.innerHTML='<span class="session-pill">Đang đăng nhập: <b>'+esc(SESSION.label)+'</b> (<code>'+esc(SESSION.user)+'</code>)</span>'
+   +'<button type="button" class="demo-btn" id="btnOpenLogin">Đổi tài khoản</button>'
+   +'<button type="button" class="demo-btn ghost" id="btnTopLogout">Đăng xuất</button>';
+ }else{
+  sb.innerHTML='<span class="session-pill out">Khách / Chưa đăng nhập (Chỉ xem)</span>'
+   +'<button type="button" class="demo-btn" id="btnOpenLogin">Đăng nhập</button>';
+ }
+}
 function applyRoleUI(){
- $('roleSel').value=ROLE;
- $('roleBadge').textContent=ROLE_DEFS[ROLE].badge;
+ ROLE=SESSION?SESSION.role:'loggedOut';
+ renderSessionBar();
  var b=$('rbacBanner');
  if(b){
-  b.innerHTML=ROLE==='guest'
-   ?'<div class="rbac-note no-print">'+ic('eye')+'<span><b>Chế độ Chỉ xem (Phụ huynh / Khách):</b> Bạn có thể xem trước dữ liệu mẫu; các nút Thêm, Sửa, Duyệt, Xóa và Nhập dữ liệu đang được khóa.</span></div>'
-   :'';
+  if(ROLE==='loggedOut'){
+   b.innerHTML='<div class="rbac-note no-print">'+ic('eye')+'<span><b>Khách / Chưa đăng nhập (Chỉ xem):</b> Bạn đang xem dữ liệu mẫu ở chế độ chỉ đọc. Vui lòng đăng nhập để thêm, sửa, duyệt hoặc xóa.</span><button type="button" class="btn sm pri" id="btnBannerLogin" style="margin-left:auto">Đăng nhập</button></div>';
+  }else if(ROLE==='guest'){
+   b.innerHTML='<div class="rbac-note no-print">'+ic('eye')+'<span><b>Đang đăng nhập: Phụ huynh (ph_demo) – Chỉ xem:</b> Bạn có thể xem trước dữ liệu mẫu; các nút Thêm, Sửa, Duyệt, Xóa và Nhập dữ liệu đang được khóa.</span></div>';
+  }else{
+   b.innerHTML='';
+  }
  }
  $('btnImport').disabled=!can('import');
  $('btnReset').disabled=!can('reset');
+ $('btnLogout').style.display=SESSION?'':'none';
 }
+function openLoginModal(){
+ clearErrs($('loginModalForm'));
+ $('loginModalErr').textContent='';
+ $('loginUser').value=SESSION?SESSION.user:'';
+ $('loginPass').value='';
+ $('loginModal').classList.add('show');
+ setTimeout(function(){$('loginUser').focus();},30);
+}
+function loginAs(username){
+ var acc=ACCOUNTS[username];
+ if(!acc)return false;
+ SESSION=acc;
+ ROLE=acc.role;
+ try{localStorage.setItem(SESSION_KEY,acc.user);}catch(e){}
+ closeModalById('loginModal');
+ applyRoleUI();
+ route();
+ toast('Đã đăng nhập: '+acc.label+' ('+acc.user+').');
+ return true;
+}
+function logout(){
+ SESSION=null;
+ ROLE='loggedOut';
+ try{localStorage.setItem(SESSION_KEY,'__OUT__');}catch(e){}
+ applyRoleUI();
+ route();
+ toast('Đã đăng xuất. Hiện đang ở chế độ Khách / Chưa đăng nhập.');
+}
+$('sessionBar').addEventListener('click',function(e){
+ if(e.target.closest('#btnOpenLogin'))openLoginModal();
+ if(e.target.closest('#btnTopLogout'))logout();
+});
+document.addEventListener('click',function(e){
+ if(e.target.closest('#btnBannerLogin'))openLoginModal();
+});
+$('loginDemoPills').addEventListener('click',function(e){
+ var p=e.target.closest('[data-demo-user]');if(!p)return;
+ var u=p.getAttribute('data-demo-user');
+ $('loginUser').value=u;$('loginPass').value='123456';
+ loginAs(u);
+});
+$('loginModalForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ clearErrs(this);
+ $('loginModalErr').textContent='';
+ var u=$('loginUser').value.trim(),pw=$('loginPass').value;
+ if(!u){setFieldErr('loginUser','loginModalErr','Vui lòng nhập tên đăng nhập.');$('loginUser').focus();return;}
+ if(!pw){setFieldErr('loginPass','loginModalErr','Vui lòng nhập mật khẩu.');$('loginPass').focus();return;}
+ var acc=ACCOUNTS[u];
+ if(!acc||acc.pass!==pw){
+  $('loginModalErr').textContent='Tên đăng nhập hoặc mật khẩu chưa đúng (mật khẩu mẫu: 123456).';
+  return;
+ }
+ loginAs(u);
+});
 function setLevel(lv){
  if(['MN','TH','THCS','THPT'].indexOf(lv)<0||lv===LV)return;
  LV=lv;
  L=LV_DATA[LV];
  KEY='thcsmh_c2_du_lieu_'+LV;
- AUTH='thcsmh_c2_dang_nhap_'+LV;
  ROLES=L.roles.slice();
  try{history.replaceState(null,'','?lv='+LV+(location.hash||''));}catch(e){}
  applyLevelTheme();
@@ -781,46 +991,29 @@ function setLevel(lv){
  route();
  toast('Đã chuyển sang '+L.school);
 }
-function setRole(r){
- if(!ROLE_DEFS[r])return;
- ROLE=r;
- try{localStorage.setItem(ROLE_KEY,ROLE);}catch(e){}
- applyRoleUI();
- route();
- toast('Vai trò hiện tại: '+ROLE_DEFS[ROLE].label);
-}
 $('lvPills').addEventListener('click',function(e){var b=e.target.closest('[data-lv-btn]');if(b)setLevel(b.getAttribute('data-lv-btn'));});
-$('roleSel').addEventListener('change',function(){setRole(this.value);});
 
-var VIEWS={'trang-chu':{el:'v-trang-chu'},'dang-nhap':{el:'v-dang-nhap'},'raci':{el:'v-raci',inner:true},'van-hoa-so':{el:'v-van-hoa-so',inner:true},'ke-hoach-30-ngay':{el:'v-ke-hoach-30-ngay',inner:true}};
-var pending='raci';
-function authed(){return localStorage.getItem(AUTH)!=='0';}
+var VIEWS={'trang-chu':{el:'v-trang-chu'},'raci':{el:'v-raci',inner:true},'van-hoa-so':{el:'v-van-hoa-so',inner:true},'ke-hoach-30-ngay':{el:'v-ke-hoach-30-ngay',inner:true}};
 function route(){
  applyRoleUI();
  var h=decodeURIComponent(location.hash.replace(/^#/,''))||'raci';
+ if(h==='dang-nhap'){h='raci';history.replaceState(null,'',location.search+'#raci');openLoginModal();}
  if(!VIEWS[h])h='raci';
- if(VIEWS[h].inner&&!authed()&&ROLE!=='guest'){pending=h;h='dang-nhap';history.replaceState(null,'',location.search+'#dang-nhap');}
  var v=VIEWS[h];
  document.querySelectorAll('main > .view, #internal .content > .view').forEach(function(x){x.classList.remove('show');});
  if(v.inner){$('internal').classList.add('show');}
  $(v.el).classList.add('show');
  document.querySelectorAll('[data-side]').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-side')===h);});
- document.querySelectorAll('[data-nav]').forEach(function(a){var n=a.getAttribute('data-nav');a.classList.toggle('active',n===h||(n==='internal'&&(v.inner||h==='dang-nhap')));});
+ document.querySelectorAll('[data-nav]').forEach(function(a){var n=a.getAttribute('data-nav');a.classList.toggle('active',n===h||(n==='internal'&&v.inner));});
  $('mainNav').classList.remove('open');$('burger').setAttribute('aria-expanded','false');
  if(h==='raci')renderRaci();
  if(h==='van-hoa-so')renderCulture();
  if(h==='ke-hoach-30-ngay')renderPlan();
- if(h==='dang-nhap')setTimeout(function(){$('pw').focus();},50);
  window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
 $('burger').addEventListener('click',function(){var o=$('mainNav').classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');});
-$('loginForm').addEventListener('submit',function(e){
- e.preventDefault();
- if($('pw').value===PASS){localStorage.setItem(AUTH,'1');$('pw').value='';$('loginErr').textContent='';location.hash='#'+(pending||'raci');toast('Đăng nhập thành công.');}
- else{$('loginErr').textContent='Mật khẩu chưa đúng. Vui lòng thử lại.';}
-});
-$('btnLogout').addEventListener('click',function(){localStorage.setItem(AUTH,'0');location.hash='#trang-chu';toast('Đã đăng xuất khỏi khu nội bộ.');});
+$('btnLogout').addEventListener('click',logout);
 
 /* ---------- RACI ---------- */
 function cur(){return S.matrices[S.active];}
@@ -887,19 +1080,134 @@ $('raciTable').addEventListener('input',function(e){
  var t=e.target;
  if(t.matches('.stepname')){cur().steps[+t.dataset.step].name=t.value;save();}
 });
+var matMode='add',roleEditIdx=null;
 $('raciTable').addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;var m=cur();
- if(b.dataset.delstep!==undefined){if(!can('raci_del_step'))return;var i=+b.dataset.delstep;if(confirm('Xóa bước "'+m.steps[i].name+'"?')){m.steps.splice(i,1);save();renderRaci();}}
- if(b.dataset.editrole!==undefined){if(!can('raci_add_role'))return;var j=+b.dataset.editrole;var nr=prompt('Đổi tên vai trò:',m.roles[j]);if(nr&&nr.trim()){m.roles[j]=nr.trim();save();renderRaci();toast('Đã đổi tên vai trò.');}}
- if(b.dataset.delrole!==undefined){if(!can('raci_del_role'))return;var j2=+b.dataset.delrole;if(m.roles.length<=1){toast('Ma trận cần ít nhất một vai trò.');return;}if(confirm('Xóa vai trò "'+m.roles[j2]+'" khỏi ma trận?')){m.roles.splice(j2,1);m.steps.forEach(function(s){s.cells.splice(j2,1);});save();renderRaci();}}
+ if(b.dataset.delstep!==undefined){
+  if(!can('raci_del_step'))return;
+  var i=+b.dataset.delstep;
+  askConfirm('Xóa bước công việc','Xóa bước "'+m.steps[i].name+'" khỏi ma trận RACI?',function(){m.steps.splice(i,1);save();renderRaci();toast('Đã xóa bước công việc.');},'Xóa bước',true);
+ }
+ if(b.dataset.editrole!==undefined){
+  if(!can('raci_add_role'))return;
+  roleEditIdx=+b.dataset.editrole;
+  clearErrs($('roleForm'));
+  $('rolTitle').textContent='Cập nhật vai trò';
+  $('rolName').value=m.roles[roleEditIdx];
+  $('rolGroup').value='Tổ chuyên môn';
+  $('rolCode').value='';
+  $('rolDesc').value='';
+  $('roleModal').classList.add('show');
+  setTimeout(function(){$('rolName').focus();$('rolName').select();},30);
+ }
+ if(b.dataset.delrole!==undefined){
+  if(!can('raci_del_role'))return;
+  var j2=+b.dataset.delrole;
+  if(m.roles.length<=1){toast('Ma trận cần ít nhất một vai trò.');return;}
+  askConfirm('Xóa vai trò','Xóa vai trò "'+m.roles[j2]+'" khỏi ma trận này?',function(){
+   m.roles.splice(j2,1);m.steps.forEach(function(s){s.cells.splice(j2,1);});save();renderRaci();toast('Đã xóa vai trò.');
+  },'Xóa vai trò',true);
+ }
 });
 $('matSel').addEventListener('change',function(){S.active=+this.value;save();renderRaci();});
 $('maxR').addEventListener('change',function(){if(!can('raci_edit'))return;var v=parseInt(this.value,10);S.maxR=v>0?v:3;save();renderRaci();});
-$('btnAddStep').addEventListener('click',function(){if(!can('raci_add_step'))return;var m=cur();m.steps.push({name:'Bước mới',cells:m.roles.map(function(){return '';})});save();renderRaci();var ins=document.querySelectorAll('.stepname');var last=ins[ins.length-1];if(last){last.focus();last.select();}});
-$('btnAddRole').addEventListener('click',function(){if(!can('raci_add_role'))return;var n=prompt('Nhập tên vai trò mới:','');if(!n||!n.trim())return;var m=cur();m.roles.push(n.trim());m.steps.forEach(function(s){s.cells.push('');});save();renderRaci();toast('Đã thêm vai trò "'+n.trim()+'".');});
-$('btnAddMat').addEventListener('click',function(){if(!can('raci_add_mat'))return;var n=prompt('Nhập tên hoạt động mới:','');if(!n||!n.trim())return;S.matrices.push({name:n.trim(),roles:ROLES.slice(),steps:[{name:'Bước 1',cells:ROLES.map(function(){return '';})}]});S.active=S.matrices.length-1;save();renderRaci();toast('Đã tạo ma trận mới.');});
-$('btnEditMat').addEventListener('click',function(){if(!can('raci_add_mat'))return;var m=cur();var n=prompt('Đổi tên hoạt động:',m.name);if(!n||!n.trim())return;m.name=n.trim();save();renderRaci();toast('Đã đổi tên hoạt động.');});
-$('btnDelMat').addEventListener('click',function(){if(!can('raci_del_mat'))return;if(S.matrices.length<=1){toast('Cần giữ lại ít nhất một hoạt động.');return;}if(confirm('Xóa ma trận "'+cur().name+'"?')){S.matrices.splice(S.active,1);S.active=0;save();renderRaci();}});
+$('btnAddStep').addEventListener('click',function(){
+ if(!can('raci_add_step'))return;
+ var m=cur();
+ clearErrs($('stepForm'));
+ $('stName').value='';
+ var opts='<option value="">-- Chưa gán --</option>'+m.roles.map(function(r,idx){return '<option value="'+idx+'">'+esc(r)+'</option>';}).join('');
+ $('stA').innerHTML=opts;
+ $('stR').innerHTML=opts;
+ if(m.roles.length)$('stA').value='0';
+ if(m.roles.length>1)$('stR').value='1';
+ $('stepModal').classList.add('show');
+ setTimeout(function(){$('stName').focus();},30);
+});
+$('stepForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ if(!can('raci_add_step'))return;
+ clearErrs(this);
+ var name=$('stName').value.trim();
+ if(!name){setFieldErr('stName','stNameErr','Vui lòng nhập tên bước công việc.');$('stName').focus();return;}
+ var m=cur(),cells=m.roles.map(function(){return '';});
+ var aIdx=$('stA').value,rIdx=$('stR').value;
+ if(aIdx!=='')cells[+aIdx]='A';
+ if(rIdx!==''&&rIdx!==aIdx)cells[+rIdx]='R';
+ else if(rIdx!==''&&rIdx===aIdx&&m.roles.length>1){cells[+rIdx]='A';}
+ m.steps.push({name:name,cells:cells});
+ save();closeModalById('stepModal');renderRaci();toast('Đã thêm bước "'+name+'".');
+});
+$('btnAddRole').addEventListener('click',function(){
+ if(!can('raci_add_role'))return;
+ roleEditIdx=null;
+ clearErrs($('roleForm'));
+ $('rolTitle').textContent='Thêm vai trò mới';
+ $('rolName').value='';$('rolCode').value='';$('rolDesc').value='';
+ $('roleModal').classList.add('show');
+ setTimeout(function(){$('rolName').focus();},30);
+});
+$('roleForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ if(!can('raci_add_role'))return;
+ clearErrs(this);
+ var n=$('rolName').value.trim();
+ if(!n){setFieldErr('rolName','rolNameErr','Vui lòng nhập tên vai trò.');$('rolName').focus();return;}
+ var m=cur();
+ if(roleEditIdx!==null){
+  m.roles[roleEditIdx]=n;
+  toast('Đã cập nhật vai trò "'+n+'".');
+ }else{
+  m.roles.push(n);m.steps.forEach(function(s){s.cells.push('');});
+  toast('Đã thêm vai trò "'+n+'".');
+ }
+ save();closeModalById('roleModal');renderRaci();roleEditIdx=null;
+});
+$('btnAddMat').addEventListener('click',function(){
+ if(!can('raci_add_mat'))return;
+ matMode='add';
+ clearErrs($('matForm'));
+ $('mmTitle').textContent='Thêm hoạt động RACI mới';
+ $('mmName').value='';$('mmNote').value='';
+ $('matModal').classList.add('show');
+ setTimeout(function(){$('mmName').focus();},30);
+});
+$('btnEditMat').addEventListener('click',function(){
+ if(!can('raci_add_mat'))return;
+ matMode='edit';
+ var m=cur();
+ clearErrs($('matForm'));
+ $('mmTitle').textContent='Cập nhật thông tin hoạt động';
+ $('mmName').value=m.name;$('mmNote').value=m.note||'';
+ if(m.domain)$('mmDomain').value=m.domain;
+ if(m.cycle)$('mmCycle').value=m.cycle;
+ $('matModal').classList.add('show');
+ setTimeout(function(){$('mmName').focus();$('mmName').select();},30);
+});
+$('matForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ if(!can('raci_add_mat'))return;
+ clearErrs(this);
+ var n=$('mmName').value.trim();
+ if(!n){setFieldErr('mmName','mmNameErr','Vui lòng nhập tên hoạt động.');$('mmName').focus();return;}
+ var dom=$('mmDomain').value,cyc=$('mmCycle').value,note=$('mmNote').value.trim();
+ if(matMode==='edit'){
+  var m=cur();m.name=n;m.domain=dom;m.cycle=cyc;m.note=note;
+  toast('Đã cập nhật hoạt động.');
+ }else{
+  S.matrices.push({name:n,domain:dom,cycle:cyc,note:note,roles:ROLES.slice(),steps:[{name:'Bước 1: Lập kế hoạch & phân công',cells:ROLES.map(function(){return '';})}]});
+  S.active=S.matrices.length-1;
+  toast('Đã tạo ma trận mới.');
+ }
+ save();closeModalById('matModal');renderRaci();
+});
+$('btnDelMat').addEventListener('click',function(){
+ if(!can('raci_del_mat'))return;
+ if(S.matrices.length<=1){toast('Cần giữ lại ít nhất một hoạt động.');return;}
+ askConfirm('Xóa ma trận RACI','Xóa ma trận "'+cur().name+'"? Dữ liệu phân công của hoạt động này sẽ bị xóa.',function(){
+  S.matrices.splice(S.active,1);S.active=0;save();renderRaci();toast('Đã xóa ma trận.');
+ },'Xóa ma trận',true);
+});
 $('btnPrint').addEventListener('click',function(){window.print();});
 function csvCell(v){v=String(v==null?'':v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
 $('btnCsv').addEventListener('click',function(){
@@ -929,18 +1237,25 @@ function renderCulture(){
 }
 function openRuleModal(idx){
  editingRule=(idx!==undefined&&idx!==null)?idx:null;
- var r=editingRule!==null?S.rules[editingRule]:{ic:'shield',t:'',c:'',d:'',n:''};
+ clearErrs($('ruleForm'));
+ var r=editingRule!==null?S.rules[editingRule]:{ic:'shield',target:'Tất cả CB, GV, NV',t:'',c:'',d:'',n:''};
  $('rmTitle').textContent=editingRule!==null?'Sửa quy tắc văn hóa số':'Thêm quy tắc văn hóa số';
- $('rmT').value=r.t;$('rmIc').value=r.ic||'shield';$('rmC').value=r.c;$('rmD').value=r.d;$('rmN').value=r.n;
+ $('rmT').value=r.t;$('rmIc').value=r.ic||'shield';$('rmTarget').value=r.target||'Tất cả CB, GV, NV';$('rmC').value=r.c;$('rmD').value=r.d;$('rmN').value=r.n;
  $('ruleModal').classList.add('show');setTimeout(function(){$('rmT').focus();},30);
 }
 function closeRuleModal(){$('ruleModal').classList.remove('show');editingRule=null;}
 $('btnAddRule').addEventListener('click',function(){if(can('rule_add'))openRuleModal(null);});
 $('rmCancel').addEventListener('click',closeRuleModal);
-$('ruleModal').addEventListener('click',function(e){if(e.target===this)closeRuleModal();});
 $('ruleForm').addEventListener('submit',function(e){
  e.preventDefault();
- var item={ic:$('rmIc').value,t:$('rmT').value.trim(),c:$('rmC').value.trim(),d:$('rmD').value.trim(),n:$('rmN').value.trim()};
+ clearErrs(this);
+ var t=$('rmT').value.trim(),c=$('rmC').value.trim(),d=$('rmD').value.trim(),n=$('rmN').value.trim(),ok=true;
+ if(!t){setFieldErr('rmT','rmTErr','Vui lòng nhập tên quy tắc.');ok=false;}
+ if(!c){setFieldErr('rmC','rmCErr','Vui lòng nhập nội dung quy tắc.');ok=false;}
+ if(!d){setFieldErr('rmD','rmDErr','Vui lòng nhập việc nên làm.');ok=false;}
+ if(!n){setFieldErr('rmN','rmNErr','Vui lòng nhập việc không nên làm.');ok=false;}
+ if(!ok)return;
+ var item={ic:$('rmIc').value,target:$('rmTarget').value,t:t,c:c,d:d,n:n};
  if(editingRule!==null){if(!can('rule_edit'))return;S.rules[editingRule]=item;toast('Đã cập nhật quy tắc.');}
  else{if(!can('rule_add'))return;S.rules.push(item);toast('Đã thêm quy tắc mới.');}
  save();closeRuleModal();renderCulture();
@@ -951,7 +1266,9 @@ $('rules').addEventListener('click',function(e){
  if(b.dataset.delrule!==undefined){
   if(!can('rule_del'))return;
   var i=+b.dataset.delrule;
-  if(confirm('Xóa quy tắc "'+S.rules[i].t+'"?')){S.rules.splice(i,1);save();renderCulture();toast('Đã xóa quy tắc.');}
+  askConfirm('Xóa quy tắc văn hóa số','Xóa quy tắc "'+S.rules[i].t+'"?',function(){
+   S.rules.splice(i,1);save();renderCulture();toast('Đã xóa quy tắc.');
+  },'Xóa quy tắc',true);
  }
 });
 $('commitBox').addEventListener('click',function(e){
@@ -1008,8 +1325,33 @@ $('planTable').addEventListener('change',function(e){
  p[t.dataset.f]=t.dataset.f==='st'?+t.value:t.value;save();
  if(t.dataset.f==='st'||t.dataset.f==='due')renderPlan();else renderPlanTop();
 });
-$('planTable').addEventListener('click',function(e){if(!can('plan_del'))return;var b=e.target.closest('button[data-del]');if(!b)return;var i=+b.dataset.del;if(confirm('Xóa việc "'+S.plan[i].name+'"?')){S.plan.splice(i,1);save();renderPlan();}});
-$('btnAddTask').addEventListener('click',function(){if(!can('plan_add'))return;S.plan.push({name:'Việc mới',owner:'',due:todayISO(),ev:'',st:0});save();renderPlan();var ins=document.querySelectorAll('#planTable [data-f="name"]');var l=ins[ins.length-1];if(l){l.focus();l.select();}});
+$('planTable').addEventListener('click',function(e){
+ if(!can('plan_del'))return;
+ var b=e.target.closest('button[data-del]');if(!b)return;
+ var i=+b.dataset.del;
+ askConfirm('Xóa công việc','Xóa việc "'+S.plan[i].name+'" khỏi kế hoạch 30 ngày?',function(){
+  S.plan.splice(i,1);save();renderPlan();toast('Đã xóa việc.');
+ },'Xóa việc',true);
+});
+$('btnAddTask').addEventListener('click',function(){
+ if(!can('plan_add'))return;
+ clearErrs($('taskForm'));
+ $('tkName').value='';$('tkOwner').value=ROLES[0]||'';$('tkDue').value=todayISO();$('tkSt').value='0';$('tkPri').value='Trung bình';$('tkEv').value='';
+ $('taskModal').classList.add('show');
+ setTimeout(function(){$('tkName').focus();},30);
+});
+$('taskForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ if(!can('plan_add'))return;
+ clearErrs(this);
+ var name=$('tkName').value.trim(),owner=$('tkOwner').value.trim(),due=$('tkDue').value,ok=true;
+ if(!name){setFieldErr('tkName','tkNameErr','Vui lòng nhập tên công việc.');ok=false;}
+ if(!owner){setFieldErr('tkOwner','tkOwnerErr','Vui lòng nhập người phụ trách.');ok=false;}
+ if(!due){setFieldErr('tkDue','tkDueErr','Vui lòng chọn hạn hoàn thành.');ok=false;}
+ if(!ok)return;
+ S.plan.push({name:name,owner:owner,due:due,ev:$('tkEv').value.trim(),st:+$('tkSt').value,pri:$('tkPri').value});
+ save();closeModalById('taskModal');renderPlan();toast('Đã thêm việc vào kế hoạch.');
+});
 
 /* ---------- Xuất / nhập dữ liệu ---------- */
 $('btnExport').addEventListener('click',function(){download('du-lieu-khu-noi-bo-'+LV+'.json',JSON.stringify(S,null,2),'application/json');toast('Đã xuất dữ liệu ra tệp JSON.');});
@@ -1020,7 +1362,12 @@ $('fileImport').addEventListener('change',function(){
  rd.onload=function(){try{var d=JSON.parse(rd.result);if(!d||!Array.isArray(d.matrices)||!d.matrices.length)throw new Error('sai');S=normalize(d);save();route();toast('Đã nhập dữ liệu thành công.');}catch(err){toast('Tệp không hợp lệ. Vui lòng chọn tệp JSON được xuất từ ứng dụng này.');}};
  rd.readAsText(f);this.value='';
 });
-$('btnReset').addEventListener('click',function(){if(!can('reset'))return;if(confirm('Khôi phục toàn bộ dữ liệu mẫu? Dữ liệu hiện tại sẽ bị thay thế.')){S=sample();save();route();toast('Đã khôi phục dữ liệu mẫu.');}});
+$('btnReset').addEventListener('click',function(){
+ if(!can('reset'))return;
+ askConfirm('Khôi phục dữ liệu mẫu','Khôi phục toàn bộ dữ liệu mẫu? Dữ liệu hiện tại sẽ bị thay thế.',function(){
+  S=sample();save();route();toast('Đã khôi phục dữ liệu mẫu.');
+ },'Khôi phục',true);
+});
 
 route();
 })();

@@ -52,9 +52,9 @@ html[data-lv="THPT"] .the:hover{transform:translateY(-2px);box-shadow:0 10px 24p
 .pt-node{transform-box:fill-box;transform-origin:center;animation:ptPulse 3s ease-in-out infinite}
 .pt-wave{animation:ptWave 5s ease-in-out infinite}
 .lv-accent{display:inline-flex;align-items:center;flex:0 0 auto}
-*{box-sizing:border-box}
-html{font-size:16px}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:16px;line-height:1.6;color:var(--txt);background:var(--bg);overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:16px;max-width:100%;overflow-x:hidden}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:16px;line-height:1.6;color:var(--txt);background:var(--bg);max-width:100%;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
 a{color:var(--c)}
 button,input,select,textarea{font:inherit;font-size:16px}
 img,svg{display:block;max-width:100%}
@@ -74,8 +74,12 @@ p{margin:0 0 12px}
 .lv-btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#f8fafc;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700;cursor:pointer;line-height:1.3;transition:background .15s,border-color .15s}
 .lv-btn:hover{background:rgba(255,255,255,.16)}
 .lv-btn.on{background:var(--c);border-color:#fff;color:#fff}
-.role-sel{background:#1e293b;color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600;max-width:100%}
-.role-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);color:#bae6fd;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+.role-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);color:#bae6fd;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;max-width:100%;flex-wrap:wrap}
+.role-badge.khach{background:rgba(248,113,113,.15);border-color:rgba(248,113,113,.4);color:#fecaca}
+.demo-btn{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#f8fafc;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700;cursor:pointer;line-height:1.3;transition:background .15s,border-color .15s;white-space:nowrap}
+.demo-btn:hover{background:rgba(255,255,255,.2)}
+.demo-btn.out{border-color:rgba(248,113,113,.45);color:#fecaca;background:rgba(248,113,113,.1)}
+.demo-btn.out:hover{background:rgba(248,113,113,.22)}
 .rbac-note{background:var(--c4);border:1px solid var(--c3);color:var(--c2);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:15px;font-weight:600}
 .nut:disabled{opacity:.45;cursor:not-allowed}
 .tt-ban-nhap{background:#f1f5f9;color:#475569}
@@ -124,6 +128,7 @@ main{flex:1;padding:24px 0 40px}
 .luoi-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .luoi-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .luoi-chinh{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+.luoi-2>*,.luoi-3>*,.luoi-4>*,.luoi-chinh>*,.hai-o>*,.cot-phu>*,.the,.wrap{min-width:0}
 .khoi{margin-top:28px}
 .vun{display:block}
 @keyframes hien{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -215,6 +220,7 @@ main{flex:1;padding:24px 0 40px}
 .noi{width:3px;height:22px;background:#93c5fd}
 
 /* Công khai, bảng */
+.table-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .bang{width:100%;border-collapse:collapse}
 .bang th,.bang td{text-align:left;padding:12px;border-bottom:1px solid var(--bd);vertical-align:top}
 .bang th{background:var(--c4);color:var(--c2)}
@@ -228,15 +234,19 @@ main{flex:1;padding:24px 0 40px}
 .ghi-chu-muc .nhan{white-space:normal}
 
 /* Biểu mẫu */
-.o{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.o{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;min-width:0}
 .o label{font-weight:700}
+.req{color:var(--do);margin-left:2px}
 .o input,.o select,.o textarea{padding:10px 12px;border:2px solid var(--bd);border-radius:12px;width:100%;background:#fff;color:var(--txt)}
 .o input:focus,.o select:focus,.o textarea:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 3px var(--c3)}
+.o.loi input,.o.loi select,.o.loi textarea{border-color:var(--do);background:#fef2f2}
+.field-err{color:var(--do);font-size:13px;font-weight:600;display:none}
+.o.loi .field-err{display:block}
 .o-chon{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-bottom:14px;cursor:pointer}
 .o-chon input{width:22px;height:22px;flex:0 0 auto;margin-top:2px}
 .hop-dong-y{background:#fdf4ff;border:1px solid #f0abfc;border-radius:12px;padding:12px}
 .thanh-cong{background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:16px;color:#166534;font-weight:600;display:flex;gap:10px;align-items:flex-start}
-.hai-o{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hai-o{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 
 /* Biên tập */
 .the-tab{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--bd);margin-bottom:18px}
@@ -247,8 +257,16 @@ main{flex:1;padding:24px 0 40px}
 /* Hộp thoại */
 .hop-thoai{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:80;display:none;align-items:flex-start;justify-content:center;padding:30px 16px;overflow-y:auto}
 .hop-thoai.on{display:flex}
-.hop-noi{background:#fff;border-radius:18px;max-width:900px;width:100%;padding:24px;position:relative;animation:hien .2s ease}
-.dong-hop{position:absolute;right:14px;top:12px;width:42px;height:42px;border-radius:50%;border:0;background:#f1f5f9;cursor:pointer;font-size:24px;line-height:1}
+.hop-noi{background:#fff;border-radius:18px;max-width:900px;width:100%;padding:24px;position:relative;animation:hien .2s ease;box-shadow:0 20px 50px rgba(15,23,42,.25)}
+.hop-noi.nho{max-width:540px}
+.dong-hop{position:absolute;right:14px;top:12px;width:42px;height:42px;border-radius:50%;border:0;background:#f1f5f9;cursor:pointer;font-size:24px;line-height:1;color:var(--txt)}
+.dong-hop:hover{background:#e2e8f0}
+.demo-pills{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
+.demo-pill{border:1px solid var(--c3);background:var(--c4);color:var(--c2);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;cursor:pointer;text-align:left;transition:background .15s,border-color .15s}
+.demo-pill:hover{background:var(--c3);border-color:var(--c)}
+.demo-pill span{display:block;font-weight:500;font-size:12px;color:var(--mut);margin-top:2px}
+.auth-note{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:14px}
+.form-alert{background:#fef2f2;border:1px solid #fecaca;color:var(--do);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600;margin-bottom:12px}
 .nhan-xem{display:inline-block;background:#fef3c7;color:#92400e;font-weight:700;border-radius:999px;padding:4px 12px;margin-bottom:14px}
 
 .thong-diep{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:var(--c2);color:#fff;padding:12px 20px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:transform .3s;z-index:90;max-width:calc(100% - 32px);text-align:center}
@@ -305,7 +323,10 @@ main{flex:1;padding:24px 0 40px}
 }
 @media (max-width:600px){
   .demo-bar .wrap{gap:6px}
-  .role-badge{width:100%;border-radius:8px}
+  .demo-nhom{width:100%}
+  .role-badge{border-radius:8px}
+  .demo-pills{grid-template-columns:1fr}
+  .hop-noi{padding:18px}
   .wrap{padding:0 14px}
   main{padding:16px 0 30px}
   .the{padding:16px}
@@ -334,14 +355,9 @@ main{flex:1;padding:24px 0 40px}
       <button type="button" class="lv-btn" data-lv-btn="THPT">THPT</button>
     </div>
     <div class="demo-nhom">
-      <label class="demo-nhan" for="roleSelect">Vai trò:</label>
-      <select id="roleSelect" class="role-sel">
-        <option value="hieu-truong">Hiệu trưởng / Quản trị</option>
-        <option value="to-truong">Tổ trưởng / Biên tập viên</option>
-        <option value="giao-vien">Giáo viên</option>
-        <option value="phu-huynh">Phụ huynh / Khách</option>
-      </select>
       <span class="role-badge" id="roleBadge"></span>
+      <button type="button" class="demo-btn" id="btnLogin">Đổi tài khoản / Đăng nhập</button>
+      <button type="button" class="demo-btn out" id="btnLogout">Đăng xuất</button>
     </div>
   </div>
 </div>
@@ -445,6 +461,50 @@ main{flex:1;padding:24px 0 40px}
 </div>
 <div class="thong-diep" id="thongDiep" role="status"></div>
 <input type="file" id="tepNhap" accept="application/json,.json" hidden>
+
+<!-- Modal Đăng nhập -->
+<div class="hop-thoai" id="modalLogin" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="hop-noi nho">
+    <button type="button" class="dong-hop" id="closeLogin" aria-label="Đóng">×</button>
+    <h2 id="loginTitle" style="margin-bottom:6px">Đăng nhập hệ thống</h2>
+    <p class="mo" style="margin-top:0;margin-bottom:12px">Chọn nhanh một tài khoản mẫu hoặc nhập thông tin để kiểm thử phân quyền (RBAC).</p>
+    <div class="auth-note">Tài khoản mẫu chỉ dùng minh họa, không dùng cho hệ thống thật. Mật khẩu chung: <b>123456</b></div>
+    <div class="demo-pills" id="demoPills">
+      <button type="button" class="demo-pill" data-acc="ht_demo">Hiệu trưởng (ht_demo)<span>Toàn quyền duyệt, xóa &amp; quản trị</span></button>
+      <button type="button" class="demo-pill" data-acc="tt_demo">Tổ trưởng / Biên tập (tt_demo)<span>Thêm, sửa, duyệt tin &amp; sửa kênh PH</span></button>
+      <button type="button" class="demo-pill" data-acc="gv_demo">Giáo viên (gv_demo)<span>Tạo bản nháp / gửi duyệt tin của mình</span></button>
+      <button type="button" class="demo-pill" data-acc="ph_demo">Phụ huynh (ph_demo)<span>Chỉ xem nội dung công khai</span></button>
+    </div>
+    <form id="formLogin" novalidate>
+      <div class="form-alert" id="loginErr" hidden></div>
+      <div class="o">
+        <label for="loginUser">Tên đăng nhập <span class="req" aria-hidden="true">*</span></label>
+        <input id="loginUser" autocomplete="username" placeholder="Ví dụ: ht_demo, tt_demo, gv_demo, ph_demo">
+      </div>
+      <div class="o">
+        <label for="loginPass">Mật khẩu <span class="req" aria-hidden="true">*</span></label>
+        <input id="loginPass" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu (123456)">
+      </div>
+      <div class="hang-nut">
+        <button type="submit" class="nut">Đăng nhập</button>
+        <button type="button" class="nut phu" id="cancelLogin">Hủy</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Xác nhận -->
+<div class="hop-thoai" id="modalConfirm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="hop-noi nho" style="max-width:440px">
+    <button type="button" class="dong-hop" id="closeConfirm" aria-label="Đóng">×</button>
+    <h2 id="confirmTitle" style="margin-bottom:8px">Xác nhận thao tác</h2>
+    <p id="confirmMsg" class="mo" style="margin-top:0;margin-bottom:18px"></p>
+    <div class="hang-nut">
+      <button type="button" class="nut do" id="confirmOk">Xác nhận</button>
+      <button type="button" class="nut phu" id="confirmCancel">Hủy bỏ</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -1036,13 +1096,33 @@ main{flex:1;padding:24px 0 40px}
   var CLB = CFG.clb;
   var GUONG = CFG.guong;
   var HERO_SVG = CFG.heroSvg;
-  var ROLE = 'hieu-truong';
-  var ROLES = {
-    'hieu-truong': { label: 'Hiệu trưởng / Quản trị', badge: 'Toàn quyền: Thêm, Sửa, Duyệt đăng, Xóa & Quản trị', editAny: true, approve: true, delAny: true, editKenh: true, delKenh: true, restore: true, imp: true, exp: true },
-    'to-truong': { label: 'Tổ trưởng / Biên tập viên', badge: 'Thêm, Sửa, Duyệt đăng tin/thông báo; Sửa kênh PH', editAny: true, approve: true, delAny: true, editKenh: true, delKenh: false, restore: false, imp: true, exp: true },
-    'giao-vien': { label: 'Giáo viên', badge: 'Tạo & Sửa nháp/chờ duyệt của mình (GV); không tự duyệt đăng', editAny: false, approve: false, delAny: false, editKenh: false, delKenh: false, restore: false, imp: false, exp: true },
-    'phu-huynh': { label: 'Phụ huynh / Khách', badge: 'Chỉ xem nội dung công khai (không vào khu biên tập)', editAny: false, approve: false, delAny: false, editKenh: false, delKenh: false, restore: false, imp: false, exp: false }
+  var SESSION_KEY = 'web_session_v1';
+  var ACCOUNTS = {
+    ht_demo: { user: 'ht_demo', pass: '123456', role: 'hieu-truong', roleName: 'Hiệu trưởng' },
+    tt_demo: { user: 'tt_demo', pass: '123456', role: 'to-truong', roleName: 'Tổ trưởng / Biên tập' },
+    gv_demo: { user: 'gv_demo', pass: '123456', role: 'giao-vien', roleName: 'Giáo viên' },
+    ph_demo: { user: 'ph_demo', pass: '123456', role: 'phu-huynh', roleName: 'Phụ huynh' }
   };
+  var ROLES = {
+    'hieu-truong': { label: 'Hiệu trưởng', badge: 'Toàn quyền: Thêm, Sửa, Duyệt đăng, Xóa & Quản trị', editAny: true, approve: true, delAny: true, editKenh: true, delKenh: true, restore: true, imp: true, exp: true },
+    'to-truong': { label: 'Tổ trưởng / Biên tập', badge: 'Thêm, Sửa, Duyệt đăng tin/thông báo; Sửa kênh PH', editAny: true, approve: true, delAny: true, editKenh: true, delKenh: false, restore: false, imp: true, exp: true },
+    'giao-vien': { label: 'Giáo viên', badge: 'Tạo & Sửa nháp/chờ duyệt của mình (GV); không tự duyệt đăng', editAny: false, approve: false, delAny: false, editKenh: false, delKenh: false, restore: false, imp: false, exp: true },
+    'phu-huynh': { label: 'Phụ huynh', badge: 'Chỉ xem nội dung công khai (không vào khu biên tập)', editAny: false, approve: false, delAny: false, editKenh: false, delKenh: false, restore: false, imp: false, exp: false },
+    'khach': { label: 'Khách / Chưa đăng nhập', badge: 'Chế độ chỉ xem – Vui lòng đăng nhập để biên tập', editAny: false, approve: false, delAny: false, editKenh: false, delKenh: false, restore: false, imp: false, exp: false }
+  };
+  function taiPhien() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      if (s && s.user === 'khach') return { user: 'khach', role: 'khach', roleName: 'Khách / Chưa đăng nhập' };
+      if (s && ACCOUNTS[s.user]) return ACCOUNTS[s.user];
+    } catch (e) { /* bỏ qua */ }
+    return ACCOUNTS.ht_demo;
+  }
+  function luuPhien(acc) {
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify({ user: acc.user, role: acc.role })); } catch (e) { /* bỏ qua */ }
+  }
+  var SESSION = taiPhien();
+  var ROLE = SESSION.role;
 
   function capNhatKhungTruong() {
     $('bieuTrung').textContent = CFG.initials;
@@ -1385,11 +1465,11 @@ main{flex:1;padding:24px 0 40px}
 
   TRANG['cong-khai'] = function () {
     return duongDan('Công khai') + dauMuc('Công khai', 'Các nội dung công khai theo quy định; mỗi mục ghi rõ năm học, ngày cập nhật và tệp đính kèm.') +
-      '<div class="the"><table class="bang bang-dong"><thead><tr><th>Nội dung công khai</th><th>Năm học</th><th>Ngày cập nhật</th><th>Tệp đính kèm</th></tr></thead><tbody>' +
+      '<div class="the"><div class="table-wrap"><table class="bang bang-dong"><thead><tr><th>Nội dung công khai</th><th>Năm học</th><th>Ngày cập nhật</th><th>Tệp đính kèm</th></tr></thead><tbody>' +
       CONG_KHAI.map(function (c, i) {
         return '<tr><td data-nhan="Nội dung"><b>' + (i + 1) + '. ' + esc(c.ten) + '</b></td><td data-nhan="Năm học">' + esc(c.namHoc) + '</td>' +
           '<td data-nhan="Ngày cập nhật">' + ngayVN(c.capNhat) + '</td><td data-nhan="Tệp đính kèm"><button class="nut phu nho" data-act="tai-tep" data-i="' + i + '">' + IC.tep + 'Tải tệp mẫu</button></td></tr>';
-      }).join('') + '</tbody></table><p class="mo" style="margin:14px 0 0">Tệp đính kèm là tệp văn bản mẫu phục vụ minh họa.</p></div>';
+      }).join('') + '</tbody></table></div><p class="mo" style="margin:14px 0 0">Tệp đính kèm là tệp văn bản mẫu phục vụ minh họa.</p></div>';
   };
 
   TRANG['lien-he'] = function () {
@@ -1402,11 +1482,12 @@ main{flex:1;padding:24px 0 40px}
       '<rect x="230" y="20" width="60" height="34" rx="4" fill="#dbeafe"/><rect x="300" y="110" width="50" height="40" rx="4" fill="#fef3c7"/>' +
       '<path d="M180 22c-14 0-24 10-24 23 0 18 24 42 24 42s24-24 24-42c0-13-10-23-24-23z" fill="#dc2626"/><circle cx="180" cy="45" r="8" fill="#fff"/>' +
       '<text x="180" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a" font-family="Arial, sans-serif">' + esc(CFG.school) + '</text></svg></div></div>' +
-      '<div class="the"><h2>Biểu mẫu góp ý</h2><div id="ketQuaGopY"></div><form id="formGopY">' +
-      '<div class="hai-o"><div class="o"><label for="gyTen">Người gửi</label><input id="gyTen" required placeholder="Ví dụ: Phụ huynh DEMO"></div>' +
-      '<div class="o"><label for="gyVaiTro">Đối tượng</label><select id="gyVaiTro"><option>Cha mẹ học sinh</option><option>Học sinh</option><option>Người dân</option><option>Khác</option></select></div></div>' +
-      '<div class="o"><label for="gyChuDe">Chủ đề</label><select id="gyChuDe"><option>Hoạt động dạy học</option><option>Cơ sở vật chất</option><option>Tuyển sinh</option><option>Kênh liên lạc</option><option>Nội dung khác</option></select></div>' +
-      '<div class="o"><label for="gyNoiDung">Nội dung góp ý</label><textarea id="gyNoiDung" rows="5" required placeholder="Xin vui lòng không ghi thông tin cá nhân nhạy cảm."></textarea></div>' +
+      '<div class="the"><h2>Biểu mẫu góp ý</h2><div id="ketQuaGopY"></div><form id="formGopY" novalidate>' +
+      '<div class="hai-o"><div class="o"><label for="gyTen">Người gửi <span class="req" aria-hidden="true">*</span></label><input id="gyTen" required placeholder="Ví dụ: Phụ huynh DEMO"><span class="field-err">Vui lòng nhập tên người gửi.</span></div>' +
+      '<div class="o"><label for="gyVaiTro">Đối tượng</label><select id="gyVaiTro"><option>Cha mẹ học sinh</option><option>Học sinh</option><option>Cán bộ, giáo viên</option><option>Người dân</option></select></div></div>' +
+      '<div class="hai-o"><div class="o"><label for="gyChuDe">Chủ đề</label><select id="gyChuDe"><option>Hoạt động dạy học</option><option>Cơ sở vật chất</option><option>Tuyển sinh</option><option>Kênh liên lạc</option><option>Nội dung khác</option></select></div>' +
+      '<div class="o"><label for="gyLienHe">Lớp / Kênh phản hồi (tùy chọn)</label><input id="gyLienHe" placeholder="Ví dụ: Lớp 7A hoặc Email/SĐT minh họa"></div></div>' +
+      '<div class="o"><label for="gyNoiDung">Nội dung góp ý <span class="req" aria-hidden="true">*</span></label><textarea id="gyNoiDung" rows="5" required placeholder="Xin vui lòng không ghi thông tin cá nhân nhạy cảm."></textarea><span class="field-err">Vui lòng nhập nội dung góp ý (tối thiểu 10 ký tự).</span></div>' +
       '<button class="nut" type="submit">Gửi góp ý</button><p class="mo" style="margin:10px 0 0">Biểu mẫu minh họa: nội dung không được gửi đi đâu.</p></form></div></div>';
   };
 
@@ -1443,14 +1524,14 @@ main{flex:1;padding:24px 0 40px}
     var btnQL = ROLES[ROLE].editKenh ? '<button class="nut trang" data-act="mo-ql-kenh">Quản lý kênh (Biên tập)</button>' : '';
     return duongDan('Kênh kết nối phụ huynh') + dauMuc('Kênh kết nối phụ huynh', 'Quy định mục đích, mức độ, nội dung được phép đăng và thời gian phản hồi của từng kênh liên lạc.', btnQL) +
       '<div class="ghi-chu-muc"><span class="nhan muc-cong-khai">● Công khai: mọi người đều xem được</span><span class="nhan muc-noi-bo">● Nội bộ: trong phạm vi lớp, trường</span><span class="nhan muc-rieng-tu">● Riêng tư: chỉ giữa nhà trường và từng gia đình</span></div>' +
-      '<div class="the"><table class="bang bang-dong"><thead><tr><th>Kênh</th><th>Mục đích</th><th>Mức độ</th><th>Được phép đăng</th><th>Không được đăng</th><th>Người chịu trách nhiệm</th><th>Phản hồi cam kết</th></tr></thead><tbody>' +
+      '<div class="the"><div class="table-wrap"><table class="bang bang-dong"><thead><tr><th>Kênh</th><th>Mức độ</th><th>Mục đích</th><th>Được phép đăng</th><th>Không được đăng</th><th>Người chịu trách nhiệm</th><th>Phản hồi cam kết</th></tr></thead><tbody>' +
       db.kenh.map(function (k) {
         var li = function (a) { return '<ul class="ds-gach">' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
-        return '<tr><td><b>' + esc(k.ten) + '</b></td><td data-nhan="Mục đích">' + esc(k.mucDich) + '</td>' +
-          '<td data-nhan="Mức độ"><span class="nhan muc-' + k.muc + '">' + TEN_MUC[k.muc] + '</span></td>' +
+        return '<tr><td><b>' + esc(k.ten) + '</b></td><td data-nhan="Mức độ"><span class="nhan muc-' + k.muc + '">' + TEN_MUC[k.muc] + '</span></td>' +
+          '<td data-nhan="Mục đích">' + esc(k.mucDich) + '</td>' +
           '<td data-nhan="Được phép đăng">' + li(k.duoc) + '</td><td data-nhan="Không được đăng">' + li(k.khong) + '</td>' +
           '<td data-nhan="Người chịu trách nhiệm">' + esc(k.nguoi) + '</td><td data-nhan="Phản hồi cam kết"><b>' + esc(k.phanHoi) + '</b></td></tr>';
-      }).join('') + '</tbody></table></div>' +
+      }).join('') + '</tbody></table></div></div>' +
       '<div class="luoi-3 khoi"><div class="the"><h3>Nguyên tắc chung</h3><p>Thông tin cá nhân của học sinh chỉ trao đổi qua kênh riêng tư.</p></div>' +
       '<div class="the"><h3>Khi cần hỗ trợ</h3><p>Cha mẹ học sinh liên hệ giáo viên chủ nhiệm trước; nếu chưa được giải quyết, gửi ý kiến qua hộp thư góp ý.</p></div>' +
       '<div class="the"><h3>Góp ý về kênh liên lạc</h3><p>Mọi ý kiến xin gửi qua <a href="#lien-he">biểu mẫu góp ý</a>.</p></div></div>';
@@ -1472,12 +1553,14 @@ main{flex:1;padding:24px 0 40px}
   }
   TRANG['bien-tap'] = function () {
     var r = ROLES[ROLE];
-    if (ROLE === 'phu-huynh') {
+    if (ROLE === 'phu-huynh' || ROLE === 'khach') {
+      var msg = ROLE === 'khach'
+        ? 'Bạn chưa đăng nhập (chế độ <b>Khách</b>). Vui lòng đăng nhập bằng tài khoản <b>Giáo viên</b>, <b>Tổ trưởng / Biên tập</b> hoặc <b>Hiệu trưởng</b> để thao tác khu biên tập.'
+        : 'Vai trò <b>Phụ huynh</b> chỉ được xem nội dung công khai trên cổng thông tin, không có quyền truy cập khu biên tập.';
       return duongDan('Khu biên tập') + dauMuc('Khu biên tập', 'Phân quyền theo vai trò người dùng trong trường học.') +
-        '<div class="the"><div class="rbac-note">Vai trò <b>Phụ huynh / Khách</b> chỉ được xem nội dung công khai trên cổng thông tin, không có quyền truy cập khu biên tập.</div>' +
-        '<p class="mo">Hãy chọn vai trò <b>Giáo viên</b>, <b>Tổ trưởng / Biên tập viên</b> hoặc <b>Hiệu trưởng / Quản trị</b> ở thanh Demo phía trên (hoặc bấm nút bên dưới) để thử nghiệm Thêm, Sửa, Duyệt, Xóa.</p>' +
-        '<div class="hang-nut"><button class="nut" data-act="doi-vai-tro" data-role="to-truong">Chuyển sang Tổ trưởng / Biên tập viên</button>' +
-        '<button class="nut phu" data-act="doi-vai-tro" data-role="hieu-truong">Chuyển sang Hiệu trưởng</button>' +
+        '<div class="the"><div class="rbac-note">' + msg + '</div>' +
+        '<p class="mo">Bấm <b>Đăng nhập</b> để chọn tài khoản mẫu (Hiệu trưởng, Tổ trưởng, Giáo viên) và thử nghiệm Thêm, Sửa, Duyệt, Xóa.</p>' +
+        '<div class="hang-nut"><button class="nut" type="button" data-act="mo-login">Đăng nhập / Đổi tài khoản</button>' +
         '<a class="nut phu" href="#trang-chu">Về trang chủ</a></div></div>';
     }
     var h = duongDan('Khu biên tập') + dauMuc('Khu biên tập (' + esc(r.label) + ')', r.badge, '<a class="nut trang" href="#trang-chu">Xem trang công khai</a>') +
@@ -1488,7 +1571,7 @@ main{flex:1;padding:24px 0 40px}
     if (bt.tab === 'tin') {
       var t = bt.suaTin ? timTin(bt.suaTin) : null;
       if (!t || !coQuyenSuaTin(t)) { bt.suaTin = null; t = { tieuDe: '', chuyenMuc: 'hoat-dong', ngay: homNay(), hinh: 'truong', tomTat: '', noiDung: '', dongY: false, trangThai: r.approve ? 'da-dang' : 'cho-duyet' }; }
-      h += '<div class="luoi-2"><div class="the"><h2>Danh sách tin tức</h2><table class="bang bang-dong"><thead><tr><th>Tiêu đề</th><th>Trạng thái</th><th>Ngày</th><th>Thao tác</th></tr></thead><tbody>' +
+      h += '<div class="luoi-2"><div class="the"><h2>Danh sách tin tức</h2><div class="table-wrap"><table class="bang bang-dong"><thead><tr><th>Tiêu đề</th><th>Trạng thái</th><th>Ngày</th><th>Thao tác</th></tr></thead><tbody>' +
         (db.tinTuc.slice().sort(theoNgay).map(function (x) {
           var canE = coQuyenSuaTin(x), canD = coQuyenXoaTin(x);
           var tag = x.nguoiTao === 'GV' ? 'GV_DEMO_01' : (x.nguoiTao === 'TT' ? 'Tổ trưởng' : 'Ban giám hiệu');
@@ -1508,45 +1591,45 @@ main{flex:1;padding:24px 0 40px}
             '<td data-nhan="Thao tác"><div class="hang-nut">' + nutDuyet +
             '<button class="nut phu nho" data-act="sua-tin" data-id="' + esc(x.id) + '"' + (!canE ? ' disabled title="Không có quyền sửa bài này"' : '') + '>Sửa</button>' +
             '<button class="nut do nho" data-act="xoa-tin" data-id="' + esc(x.id) + '"' + (!canD ? ' disabled title="Không có quyền xóa bài này"' : '') + '>Xóa</button></div></td></tr>';
-        }).join('') || '<tr><td colspan="4" class="mo">Chưa có tin.</td></tr>') + '</tbody></table></div>' +
-        '<form class="the" id="formTin"><h2>' + (bt.suaTin ? 'Sửa tin' : 'Thêm tin mới') + '</h2>' +
-        '<div class="o"><label for="fTieuDe">Tiêu đề</label><input id="fTieuDe" name="tieuDe" required maxlength="200" value="' + esc(t.tieuDe) + '"></div>' +
-        '<div class="hai-o"><div class="o"><label for="fCM">Chuyên mục</label><select id="fCM" name="chuyenMuc">' + tuyChon(CHUYEN_MUC, t.chuyenMuc) + '</select></div>' +
-        '<div class="o"><label for="fNgay">Ngày đăng</label><input id="fNgay" name="ngay" type="date" required value="' + esc(t.ngay) + '"></div></div>' +
+        }).join('') || '<tr><td colspan="4" class="mo">Chưa có tin.</td></tr>') + '</tbody></table></div></div>' +
+        '<form class="the" id="formTin" novalidate><h2>' + (bt.suaTin ? 'Sửa tin' : 'Thêm tin mới') + '</h2>' +
+        '<div class="o"><label for="fTieuDe">Tiêu đề bài viết <span class="req" aria-hidden="true">*</span></label><input id="fTieuDe" name="tieuDe" required maxlength="200" placeholder="Ví dụ: Tổng kết phong trào thi đua học kỳ I" value="' + esc(t.tieuDe) + '"><span class="field-err">Vui lòng nhập tiêu đề bài viết.</span></div>' +
+        '<div class="hai-o"><div class="o"><label for="fCM">Chuyên mục <span class="req" aria-hidden="true">*</span></label><select id="fCM" name="chuyenMuc">' + tuyChon(CHUYEN_MUC, t.chuyenMuc) + '</select></div>' +
+        '<div class="o"><label for="fNgay">Ngày đăng <span class="req" aria-hidden="true">*</span></label><input id="fNgay" name="ngay" type="date" required value="' + esc(t.ngay) + '"><span class="field-err">Vui lòng chọn ngày đăng.</span></div></div>' +
         '<div class="hai-o"><div class="o"><label for="fHinh">Hình minh họa</label><select id="fHinh" name="hinh">' + tuyChon(LOAI_HINH, t.hinh) + '</select></div>' +
         '<div class="o"><label for="fTrangThai">Trạng thái</label><select id="fTrangThai" name="trangThai">' +
         '<option value="ban-nhap"' + (t.trangThai === 'ban-nhap' ? ' selected' : '') + '>Bản nháp</option>' +
         '<option value="cho-duyet"' + (t.trangThai === 'cho-duyet' ? ' selected' : '') + '>Chờ duyệt</option>' +
         '<option value="da-dang"' + (t.trangThai === 'da-dang' ? ' selected' : '') + (!r.approve ? ' disabled' : '') + '>Đã đăng' + (!r.approve ? ' (Cần duyệt)' : '') + '</option>' +
         '</select></div></div>' +
-        '<div class="o"><label for="fTomTat">Tóm tắt</label><textarea id="fTomTat" name="tomTat" rows="2" maxlength="400">' + esc(t.tomTat) + '</textarea></div>' +
-        '<div class="o"><label for="fNoiDung">Nội dung (mỗi đoạn một dòng)</label><textarea id="fNoiDung" name="noiDung" rows="6" required>' + esc(t.noiDung) + '</textarea></div>' +
+        '<div class="o"><label for="fTomTat">Tóm tắt ngắn</label><textarea id="fTomTat" name="tomTat" rows="2" maxlength="400" placeholder="Mô tả ngắn gọn 1–2 câu hiển thị trên trang chủ...">' + esc(t.tomTat) + '</textarea></div>' +
+        '<div class="o"><label for="fNoiDung">Nội dung chi tiết (mỗi đoạn một dòng) <span class="req" aria-hidden="true">*</span></label><textarea id="fNoiDung" name="noiDung" rows="6" required placeholder="Nhập nội dung bài viết (không ghi thông tin cá nhân nhạy cảm của học sinh)...">' + esc(t.noiDung) + '</textarea><span class="field-err">Vui lòng nhập nội dung chi tiết bài viết.</span></div>' +
         '<div class="hop-dong-y" id="hopDongY"' + (t.chuyenMuc === 'guong-sang' ? '' : ' hidden') + '><label class="o-chon" style="margin:0"><input type="checkbox" name="dongY"' + (t.dongY ? ' checked' : '') + '> Đã có sự đồng ý bằng văn bản của cha mẹ học sinh (bắt buộc với chuyên mục Gương sáng học đường)</label></div>' +
         '<div class="hang-nut" style="margin-top:16px"><button class="nut phu" type="button" data-act="xem-tin">Xem trước</button><button class="nut" type="submit">' + (bt.suaTin ? 'Lưu thay đổi' : (r.approve ? 'Lưu / Đăng tin' : 'Lưu bản thảo')) + '</button>' +
         (bt.suaTin ? '<button class="nut do" type="button" data-act="huy-sua">Hủy sửa</button>' : '') + '</div></form></div>';
     } else if (bt.tab === 'tb') {
       var n = bt.suaTB ? timTB(bt.suaTB) : null;
       if (!n || !coQuyenSuaTB(n)) { bt.suaTB = null; n = { tieuDe: '', ngay: homNay(), noiDung: '', quanTrong: false }; }
-      h += '<div class="luoi-2"><div class="the"><h2>Danh sách thông báo</h2><table class="bang bang-dong"><thead><tr><th>Tiêu đề</th><th>Ngày</th><th>Thao tác</th></tr></thead><tbody>' +
+      h += '<div class="luoi-2"><div class="the"><h2>Danh sách thông báo</h2><div class="table-wrap"><table class="bang bang-dong"><thead><tr><th>Tiêu đề</th><th>Ngày</th><th>Thao tác</th></tr></thead><tbody>' +
         (dsTB().map(function (x) {
           var canE = coQuyenSuaTB(x);
           var tag = x.nguoiTao === 'GV' ? 'GV_DEMO_01' : (x.nguoiTao === 'TT' ? 'Tổ trưởng' : 'Ban giám hiệu');
           return '<tr><td><b>' + esc(x.tieuDe) + '</b><span class="tao-tag">' + tag + '</span> ' + (x.quanTrong ? '<span class="nhan qt">Quan trọng</span>' : '') + '</td><td data-nhan="Ngày">' + ngayVN(x.ngay) + '</td>' +
             '<td data-nhan="Thao tác"><div class="hang-nut"><button class="nut phu nho" data-act="sua-tb" data-id="' + esc(x.id) + '"' + (!canE ? ' disabled title="Không có quyền sửa thông báo này"' : '') + '>Sửa</button>' +
             '<button class="nut do nho" data-act="xoa-tb" data-id="' + esc(x.id) + '"' + (!canE ? ' disabled title="Không có quyền xóa thông báo này"' : '') + '>Xóa</button></div></td></tr>';
-        }).join('') || '<tr><td colspan="3" class="mo">Chưa có thông báo.</td></tr>') + '</tbody></table></div>' +
-        '<form class="the" id="formTB"><h2>' + (bt.suaTB ? 'Sửa thông báo' : 'Thêm thông báo mới') + '</h2>' +
-        '<div class="o"><label for="gTieuDe">Tiêu đề</label><input id="gTieuDe" name="tieuDe" required maxlength="200" value="' + esc(n.tieuDe) + '"></div>' +
-        '<div class="o"><label for="gNgay">Ngày đăng</label><input id="gNgay" name="ngay" type="date" required value="' + esc(n.ngay) + '"></div>' +
-        '<div class="o"><label for="gNoiDung">Nội dung</label><textarea id="gNoiDung" name="noiDung" rows="5" required>' + esc(n.noiDung) + '</textarea></div>' +
-        '<label class="o-chon"><input type="checkbox" name="quanTrong"' + (n.quanTrong ? ' checked' : '') + '> Đánh dấu “Quan trọng”</label>' +
+        }).join('') || '<tr><td colspan="3" class="mo">Chưa có thông báo.</td></tr>') + '</tbody></table></div></div>' +
+        '<form class="the" id="formTB" novalidate><h2>' + (bt.suaTB ? 'Sửa thông báo' : 'Thêm thông báo mới') + '</h2>' +
+        '<div class="o"><label for="gTieuDe">Tiêu đề thông báo <span class="req" aria-hidden="true">*</span></label><input id="gTieuDe" name="tieuDe" required maxlength="200" placeholder="Ví dụ: Lịch họp cha mẹ học sinh cuối học kỳ I" value="' + esc(n.tieuDe) + '"><span class="field-err">Vui lòng nhập tiêu đề thông báo.</span></div>' +
+        '<div class="o"><label for="gNgay">Ngày ban hành <span class="req" aria-hidden="true">*</span></label><input id="gNgay" name="ngay" type="date" required value="' + esc(n.ngay) + '"><span class="field-err">Vui lòng chọn ngày ban hành.</span></div>' +
+        '<div class="o"><label for="gNoiDung">Nội dung thông báo <span class="req" aria-hidden="true">*</span></label><textarea id="gNoiDung" name="noiDung" rows="5" required placeholder="Nhập nội dung chi tiết thông báo, thời gian, địa điểm hoặc hướng dẫn thực hiện...">' + esc(n.noiDung) + '</textarea><span class="field-err">Vui lòng nhập nội dung thông báo.</span></div>' +
+        '<label class="o-chon"><input type="checkbox" name="quanTrong"' + (n.quanTrong ? ' checked' : '') + '> Đánh dấu “Quan trọng” (hiển thị nổi bật trên trang chủ)</label>' +
         '<div class="hang-nut"><button class="nut phu" type="button" data-act="xem-tb">Xem trước</button><button class="nut" type="submit">' + (bt.suaTB ? 'Lưu thay đổi' : 'Đăng thông báo') + '</button>' +
         (bt.suaTB ? '<button class="nut do" type="button" data-act="huy-sua">Hủy sửa</button>' : '') + '</div></form></div>';
     } else if (bt.tab === 'kenh') {
       var k = bt.suaKenh ? timKenh(bt.suaKenh) : null;
       if (!k || !r.editKenh) { bt.suaKenh = null; k = { ten: '', muc: 'noi-bo', mucDich: '', duoc: [], khong: [], nguoi: '', phanHoi: '' }; }
       h += (!r.editKenh ? '<div class="rbac-note">Quyền Giáo viên: Chỉ xem danh sách Kênh kết nối phụ huynh. Chỉ Tổ trưởng hoặc Hiệu trưởng được thêm/sửa kênh; chỉ Hiệu trưởng được xóa kênh.</div>' : '') +
-        '<div class="luoi-2"><div class="the"><h2>Danh sách kênh kết nối (' + db.kenh.length + ')</h2><table class="bang bang-dong"><thead><tr><th>Kênh</th><th>Mức độ</th><th>Phản hồi</th><th>Thao tác</th></tr></thead><tbody>' +
+        '<div class="luoi-2"><div class="the"><h2>Danh sách kênh kết nối (' + db.kenh.length + ')</h2><div class="table-wrap"><table class="bang bang-dong"><thead><tr><th>Kênh</th><th>Mức độ</th><th>Phản hồi</th><th>Thao tác</th></tr></thead><tbody>' +
         (db.kenh.map(function (x) {
           return '<tr><td><b>' + esc(x.ten) + '</b><div class="mo">' + esc(x.mucDich) + '</div></td>' +
             '<td data-nhan="Mức độ"><span class="nhan muc-' + esc(x.muc) + '">' + esc(TEN_MUC[x.muc]) + '</span></td>' +
@@ -1554,18 +1637,18 @@ main{flex:1;padding:24px 0 40px}
             '<td data-nhan="Thao tác"><div class="hang-nut">' +
             '<button class="nut phu nho" data-act="sua-kenh" data-id="' + esc(x.id) + '"' + (!r.editKenh ? ' disabled title="Không có quyền sửa kênh"' : '') + '>Sửa</button>' +
             '<button class="nut do nho" data-act="xoa-kenh" data-id="' + esc(x.id) + '"' + (!r.delKenh ? ' disabled title="Chỉ Hiệu trưởng được xóa kênh"' : '') + '>Xóa</button></div></td></tr>';
-        }).join('') || '<tr><td colspan="4" class="mo">Chưa có kênh nào.</td></tr>') + '</tbody></table></div>' +
-        '<form class="the" id="formKenh"><h2>' + (bt.suaKenh ? 'Sửa kênh kết nối' : 'Thêm kênh kết nối') + '</h2>' +
-        '<div class="o"><label for="kTen">Tên kênh</label><input id="kTen" name="ten" required maxlength="120" value="' + esc(k.ten) + '"' + (!r.editKenh ? ' disabled' : '') + '></div>' +
-        '<div class="hai-o"><div class="o"><label for="kMuc">Mức độ</label><select id="kMuc" name="muc"' + (!r.editKenh ? ' disabled' : '') + '>' +
+        }).join('') || '<tr><td colspan="4" class="mo">Chưa có kênh nào.</td></tr>') + '</tbody></table></div></div>' +
+        '<form class="the" id="formKenh" novalidate><h2>' + (bt.suaKenh ? 'Sửa kênh kết nối' : 'Thêm kênh kết nối') + '</h2>' +
+        '<div class="o"><label for="kTen">Tên kênh <span class="req" aria-hidden="true">*</span></label><input id="kTen" name="ten" required maxlength="120" placeholder="Ví dụ: Sổ liên lạc điện tử" value="' + esc(k.ten) + '"' + (!r.editKenh ? ' disabled' : '') + '><span class="field-err">Vui lòng nhập tên kênh.</span></div>' +
+        '<div class="hai-o"><div class="o"><label for="kMuc">Mức độ <span class="req" aria-hidden="true">*</span></label><select id="kMuc" name="muc"' + (!r.editKenh ? ' disabled' : '') + '>' +
         '<option value="cong-khai"' + (k.muc === 'cong-khai' ? ' selected' : '') + '>Công khai</option>' +
         '<option value="noi-bo"' + (k.muc === 'noi-bo' ? ' selected' : '') + '>Nội bộ</option>' +
         '<option value="rieng-tu"' + (k.muc === 'rieng-tu' ? ' selected' : '') + '>Riêng tư</option></select></div>' +
-        '<div class="o"><label for="kPhanHoi">Phản hồi cam kết</label><input id="kPhanHoi" name="phanHoi" required maxlength="120" placeholder="Ví dụ: Trong 24 giờ" value="' + esc(k.phanHoi) + '"' + (!r.editKenh ? ' disabled' : '') + '></div></div>' +
-        '<div class="o"><label for="kMucDich">Mục đích</label><textarea id="kMucDich" name="mucDich" rows="2" required maxlength="300"' + (!r.editKenh ? ' disabled' : '') + '>' + esc(k.mucDich) + '</textarea></div>' +
-        '<div class="o"><label for="kDuoc">Được phép đăng (mỗi dòng 1 ý)</label><textarea id="kDuoc" name="duoc" rows="3"' + (!r.editKenh ? ' disabled' : '') + '>' + esc((k.duoc || []).join('\n')) + '</textarea></div>' +
-        '<div class="o"><label for="kKhong">Không được đăng (mỗi dòng 1 ý)</label><textarea id="kKhong" name="khong" rows="3"' + (!r.editKenh ? ' disabled' : '') + '>' + esc((k.khong || []).join('\n')) + '</textarea></div>' +
-        '<div class="o"><label for="kNguoi">Người chịu trách nhiệm</label><input id="kNguoi" name="nguoi" required maxlength="120" value="' + esc(k.nguoi) + '"' + (!r.editKenh ? ' disabled' : '') + '></div>' +
+        '<div class="o"><label for="kPhanHoi">Phản hồi cam kết <span class="req" aria-hidden="true">*</span></label><input id="kPhanHoi" name="phanHoi" required maxlength="120" placeholder="Ví dụ: Trong 24 giờ" value="' + esc(k.phanHoi) + '"' + (!r.editKenh ? ' disabled' : '') + '><span class="field-err">Vui lòng nhập thời gian phản hồi cam kết.</span></div></div>' +
+        '<div class="o"><label for="kMucDich">Mục đích <span class="req" aria-hidden="true">*</span></label><textarea id="kMucDich" name="mucDich" rows="2" required maxlength="300" placeholder="Mô tả phạm vi và mục đích sử dụng kênh..."' + (!r.editKenh ? ' disabled' : '') + '>' + esc(k.mucDich) + '</textarea><span class="field-err">Vui lòng nhập mục đích sử dụng kênh.</span></div>' +
+        '<div class="o"><label for="kDuoc">Được phép đăng (mỗi dòng 1 ý)</label><textarea id="kDuoc" name="duoc" rows="3" placeholder="Ví dụ: Lịch học, thông báo chung..."' + (!r.editKenh ? ' disabled' : '') + '>' + esc((k.duoc || []).join('\n')) + '</textarea></div>' +
+        '<div class="o"><label for="kKhong">Không được đăng (mỗi dòng 1 ý)</label><textarea id="kKhong" name="khong" rows="3" placeholder="Ví dụ: Bảng điểm cá nhân, số điện thoại riêng..."' + (!r.editKenh ? ' disabled' : '') + '>' + esc((k.khong || []).join('\n')) + '</textarea></div>' +
+        '<div class="o"><label for="kNguoi">Người chịu trách nhiệm <span class="req" aria-hidden="true">*</span></label><input id="kNguoi" name="nguoi" required maxlength="120" placeholder="Ví dụ: Giáo viên chủ nhiệm" value="' + esc(k.nguoi) + '"' + (!r.editKenh ? ' disabled' : '') + '><span class="field-err">Vui lòng nhập người chịu trách nhiệm.</span></div>' +
         '<div class="hang-nut"><button class="nut" type="submit"' + (!r.editKenh ? ' disabled' : '') + '>' + (bt.suaKenh ? 'Lưu thay đổi' : 'Thêm kênh') + '</button>' +
         (bt.suaKenh ? '<button class="nut do" type="button" data-act="huy-sua">Hủy sửa</button>' : '') + '</div></form></div>';
     } else {
@@ -1595,6 +1678,93 @@ main{flex:1;padding:24px 0 40px}
   }
   function moHop(html) { $('hopNoiDung').innerHTML = html; $('hopThoai').classList.add('on'); document.body.style.overflow = 'hidden'; }
   function dongHop() { $('hopThoai').classList.remove('on'); document.body.style.overflow = ''; }
+
+  var confirmCallback = null;
+  function moXacNhan(tieuDe, noiDung, onOk, okText) {
+    $('confirmTitle').textContent = tieuDe || 'Xác nhận thao tác';
+    $('confirmMsg').textContent = noiDung || '';
+    $('confirmOk').textContent = okText || 'Xác nhận';
+    confirmCallback = typeof onOk === 'function' ? onOk : null;
+    $('modalConfirm').classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function dongXacNhan() {
+    $('modalConfirm').classList.remove('on');
+    document.body.style.overflow = '';
+    confirmCallback = null;
+  }
+  $('confirmOk').addEventListener('click', function () {
+    var cb = confirmCallback;
+    dongXacNhan();
+    if (cb) cb();
+  });
+  $('confirmCancel').addEventListener('click', dongXacNhan);
+  $('closeConfirm').addEventListener('click', dongXacNhan);
+  $('modalConfirm').addEventListener('click', function (e) { if (e.target === $('modalConfirm')) dongXacNhan(); });
+
+  function moModalLogin() {
+    $('loginErr').hidden = true;
+    $('loginErr').textContent = '';
+    $('loginUser').value = SESSION.user !== 'khach' ? SESSION.user : '';
+    $('loginPass').value = '';
+    $('modalLogin').classList.add('on');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { $('loginUser').focus(); }, 50);
+  }
+  function dongModalLogin() {
+    $('modalLogin').classList.remove('on');
+    document.body.style.overflow = '';
+  }
+  function thucHienDangNhap(acc) {
+    SESSION = acc;
+    ROLE = acc.role;
+    luuPhien(acc);
+    bt.suaTin = null; bt.suaTB = null; bt.suaKenh = null;
+    apDungQuyen();
+    ve(true);
+    dongModalLogin();
+    bao('Đã đăng nhập: ' + acc.roleName + ' (' + acc.user + ')');
+  }
+  $('btnLogin').addEventListener('click', moModalLogin);
+  $('closeLogin').addEventListener('click', dongModalLogin);
+  $('cancelLogin').addEventListener('click', dongModalLogin);
+  $('modalLogin').addEventListener('click', function (e) { if (e.target === $('modalLogin')) dongModalLogin(); });
+  $('demoPills').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-acc]');
+    if (!btn) return;
+    var acc = ACCOUNTS[btn.getAttribute('data-acc')];
+    if (!acc) return;
+    $('loginUser').value = acc.user;
+    $('loginPass').value = acc.pass;
+    thucHienDangNhap(acc);
+  });
+  $('formLogin').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var u = $('loginUser').value.trim();
+    var p = $('loginPass').value;
+    var err = $('loginErr');
+    if (!u || !p) {
+      err.textContent = 'Vui lòng nhập đầy đủ Tên đăng nhập và Mật khẩu.';
+      err.hidden = false;
+      return;
+    }
+    var acc = ACCOUNTS[u];
+    if (!acc || acc.pass !== p) {
+      err.textContent = 'Tên đăng nhập hoặc mật khẩu không đúng (gợi ý: dùng ht_demo / 123456 hoặc bấm chọn nhanh ở trên).';
+      err.hidden = false;
+      return;
+    }
+    thucHienDangNhap(acc);
+  });
+  $('btnLogout').addEventListener('click', function () {
+    SESSION = { user: 'khach', role: 'khach', roleName: 'Khách / Chưa đăng nhập' };
+    ROLE = 'khach';
+    luuPhien(SESSION);
+    bt.suaTin = null; bt.suaTB = null; bt.suaKenh = null;
+    apDungQuyen();
+    ve(true);
+    bao('Đã đăng xuất. Đang ở chế độ Khách (chỉ xem).');
+  });
 
   /* ---------- Điều hướng ---------- */
   var TIEU_DE = { 'trang-chu': 'Trang chủ', 'tin-tuc': 'Tin tức – Sự kiện', 'tin': 'Tin tức', 'thong-bao': 'Thông báo', 'gioi-thieu': 'Giới thiệu', 'cong-khai': 'Công khai',
@@ -1692,10 +1862,7 @@ main{flex:1;padding:24px 0 40px}
         break;
       case 'tab': bt.tab = el.getAttribute('data-tab'); ve(true); break;
       case 'mo-ql-kenh': bt.tab = 'kenh'; location.hash = '#bien-tap'; break;
-      case 'doi-vai-tro':
-        var nr = el.getAttribute('data-role');
-        if (ROLES[nr]) { $('roleSelect').value = nr; ROLE = nr; apDungQuyen(); ve(true); bao('Đã chuyển vai trò: ' + ROLES[nr].label); }
-        break;
+      case 'mo-login': moModalLogin(); break;
       case 'duyet-tin':
         var tDuyet = timTin(id), ttMoi = el.getAttribute('data-tt');
         if (!tDuyet) break;
@@ -1710,27 +1877,33 @@ main{flex:1;padding:24px 0 40px}
       case 'huy-sua': bt.suaTin = null; bt.suaTB = null; bt.suaKenh = null; ve(true); break;
       case 'xoa-tin':
         var tx = timTin(id);
-        if (tx && coQuyenXoaTin(tx) && confirm('Xóa tin “' + tx.tieuDe + '”?')) {
-          db.tinTuc = db.tinTuc.filter(function (x) { return x.id !== id; });
-          if (bt.suaTin === id) bt.suaTin = null;
-          luu(); ve(true); bao('Đã xóa tin.');
+        if (tx && coQuyenXoaTin(tx)) {
+          moXacNhan('Xóa bài viết?', 'Bạn có chắc muốn xóa bài viết “' + tx.tieuDe + '”?', function () {
+            db.tinTuc = db.tinTuc.filter(function (x) { return x.id !== id; });
+            if (bt.suaTin === id) bt.suaTin = null;
+            luu(); ve(true); bao('Đã xóa bài viết.');
+          }, 'Xóa bài viết');
         }
         break;
       case 'xoa-tb':
         var nx = timTB(id);
-        if (nx && coQuyenSuaTB(nx) && confirm('Xóa thông báo “' + nx.tieuDe + '”?')) {
-          db.thongBao = db.thongBao.filter(function (x) { return x.id !== id; });
-          if (bt.suaTB === id) bt.suaTB = null;
-          luu(); ve(true); bao('Đã xóa thông báo.');
+        if (nx && coQuyenSuaTB(nx)) {
+          moXacNhan('Xóa thông báo?', 'Bạn có chắc muốn xóa thông báo “' + nx.tieuDe + '”?', function () {
+            db.thongBao = db.thongBao.filter(function (x) { return x.id !== id; });
+            if (bt.suaTB === id) bt.suaTB = null;
+            luu(); ve(true); bao('Đã xóa thông báo.');
+          }, 'Xóa thông báo');
         }
         break;
       case 'xoa-kenh':
-        if (!ROLES[ROLE].delKenh) { bao('Chỉ Hiệu trưởng / Quản trị được xóa kênh.'); break; }
+        if (!ROLES[ROLE].delKenh) { bao('Chỉ Hiệu trưởng được xóa kênh.'); break; }
         var kx = timKenh(id);
-        if (kx && confirm('Xóa kênh “' + kx.ten + '”?')) {
-          db.kenh = db.kenh.filter(function (x) { return x.id !== id; });
-          if (bt.suaKenh === id) bt.suaKenh = null;
-          luu(); ve(true); bao('Đã xóa kênh kết nối.');
+        if (kx) {
+          moXacNhan('Xóa kênh kết nối?', 'Bạn có chắc muốn xóa kênh “' + kx.ten + '”?', function () {
+            db.kenh = db.kenh.filter(function (x) { return x.id !== id; });
+            if (bt.suaKenh === id) bt.suaKenh = null;
+            luu(); ve(true); bao('Đã xóa kênh kết nối.');
+          }, 'Xóa kênh');
         }
         break;
       case 'xem-tin':
@@ -1754,10 +1927,10 @@ main{flex:1;padding:24px 0 40px}
         if (form) { if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', { cancelable: true })); }
         break;
       case 'khoi-phuc':
-        if (!ROLES[ROLE].restore) { bao('Chỉ Hiệu trưởng / Quản trị được khôi phục dữ liệu mẫu.'); break; }
-        if (confirm('Khôi phục dữ liệu mẫu? Toàn bộ tin, thông báo và kênh hiện tại sẽ bị thay thế.')) {
+        if (!ROLES[ROLE].restore) { bao('Chỉ Hiệu trưởng được khôi phục dữ liệu mẫu.'); break; }
+        moXacNhan('Khôi phục dữ liệu mẫu?', 'Toàn bộ tin tức, thông báo và kênh kết nối hiện tại sẽ bị thay thế bằng dữ liệu mẫu ban đầu.', function () {
           db = chuanHoa(MAU); luu(); bt.suaTin = null; bt.suaTB = null; bt.suaKenh = null; ve(true); bao('Đã khôi phục dữ liệu mẫu.');
-        }
+        }, 'Khôi phục');
         break;
     }
   });
@@ -1766,13 +1939,27 @@ main{flex:1;padding:24px 0 40px}
       var hop = $('hopDongY'); if (hop) hop.hidden = e.target.value !== 'guong-sang';
     }
   });
+  function xoaLoiForm(f) {
+    Array.prototype.forEach.call(f.querySelectorAll('.o.loi'), function (el) { el.classList.remove('loi'); });
+  }
+  function datLoiField(el, cond) {
+    if (!el) return false;
+    var wrap = el.closest('.o');
+    if (cond) { if (wrap) wrap.classList.add('loi'); return true; }
+    return false;
+  }
   document.addEventListener('submit', function (e) {
     var f = e.target;
     if (f.id === 'formTin') {
       e.preventDefault();
-      if (ROLE === 'phu-huynh') return;
+      if (ROLE === 'phu-huynh' || ROLE === 'khach') return;
+      xoaLoiForm(f);
       var d = docFormTin(f);
-      if (!d.tieuDe || !d.noiDung) { bao('Vui lòng nhập đầy đủ tiêu đề và nội dung.'); return; }
+      var err = false;
+      if (datLoiField(f.elements.tieuDe, !d.tieuDe)) err = true;
+      if (datLoiField(f.elements.ngay, !d.ngay)) err = true;
+      if (datLoiField(f.elements.noiDung, !d.noiDung)) err = true;
+      if (err) { bao('Vui lòng nhập đầy đủ các trường bắt buộc (*).'); return; }
       if (!ROLES[ROLE].approve && d.trangThai === 'da-dang') d.trangThai = 'cho-duyet';
       if (d.chuyenMuc === 'guong-sang' && d.trangThai === 'da-dang' && !d.dongY) { bao('Chuyên mục Gương sáng học đường chỉ được duyệt đăng khi có sự đồng ý của cha mẹ học sinh.'); return; }
       if (d.chuyenMuc !== 'guong-sang') d.dongY = false;
@@ -1781,33 +1968,56 @@ main{flex:1;padding:24px 0 40px}
       bt.suaTin = null; luu(); ve(true);
     } else if (f.id === 'formTB') {
       e.preventDefault();
-      if (ROLE === 'phu-huynh') return;
+      if (ROLE === 'phu-huynh' || ROLE === 'khach') return;
+      xoaLoiForm(f);
       var n = docFormTB(f);
-      if (!n.tieuDe || !n.noiDung) { bao('Vui lòng nhập đầy đủ tiêu đề và nội dung.'); return; }
+      var errTB = false;
+      if (datLoiField(f.elements.tieuDe, !n.tieuDe)) errTB = true;
+      if (datLoiField(f.elements.ngay, !n.ngay)) errTB = true;
+      if (datLoiField(f.elements.noiDung, !n.noiDung)) errTB = true;
+      if (errTB) { bao('Vui lòng nhập đầy đủ các trường bắt buộc (*).'); return; }
       if (bt.suaTB && timTB(bt.suaTB) && coQuyenSuaTB(timTB(bt.suaTB))) { Object.assign(timTB(bt.suaTB), n); bao('Đã lưu thay đổi.'); }
       else { n.id = 'tb' + Date.now(); n.nguoiTao = ROLE === 'giao-vien' ? 'GV' : (ROLE === 'to-truong' ? 'TT' : 'BGH'); db.thongBao.push(n); bao('Đã đăng thông báo mới.'); }
       bt.suaTB = null; luu(); ve(true);
     } else if (f.id === 'formKenh') {
       e.preventDefault();
       if (!ROLES[ROLE].editKenh) { bao('Không có quyền chỉnh sửa kênh kết nối.'); return; }
+      xoaLoiForm(f);
       var dk = docFormKenh(f);
-      if (!dk.ten || !dk.mucDich) { bao('Vui lòng nhập tên kênh và mục đích.'); return; }
+      var errK = false;
+      if (datLoiField(f.elements.ten, !dk.ten)) errK = true;
+      if (datLoiField(f.elements.phanHoi, !dk.phanHoi)) errK = true;
+      if (datLoiField(f.elements.mucDich, !dk.mucDich)) errK = true;
+      if (datLoiField(f.elements.nguoi, !dk.nguoi)) errK = true;
+      if (errK) { bao('Vui lòng nhập đầy đủ các trường bắt buộc (*).'); return; }
       if (bt.suaKenh && timKenh(bt.suaKenh)) { Object.assign(timKenh(bt.suaKenh), dk); bao('Đã cập nhật kênh kết nối.'); }
       else { dk.id = 'k' + Date.now(); db.kenh.push(dk); bao('Đã thêm kênh kết nối mới.'); }
       bt.suaKenh = null; luu(); ve(true);
     } else if (f.id === 'formGopY') {
       e.preventDefault();
+      xoaLoiForm(f);
+      var gyTen = $('gyTen'), gyNd = $('gyNoiDung');
+      var errGY = false;
+      if (datLoiField(gyTen, !gyTen.value.trim())) errGY = true;
+      if (datLoiField(gyNd, gyNd.value.trim().length < 10)) errGY = true;
+      if (errGY) { bao('Vui lòng nhập tên người gửi và nội dung góp ý.'); return; }
       $('ketQuaGopY').innerHTML = '<div class="thanh-cong" style="margin-bottom:14px">' + IC.kiem + '<span>Đã gửi góp ý. Cảm ơn quý vị! (Biểu mẫu minh họa: nội dung không được gửi đi đâu.)</span></div>';
       f.reset();
+      bao('Đã gửi góp ý thành công.');
     }
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { dongHop(); $('menuCon').classList.remove('mo'); }
+    if (e.key === 'Escape') { dongHop(); dongModalLogin(); dongXacNhan(); $('menuCon').classList.remove('mo'); }
   });
 
   function apDungQuyen() {
     var r = ROLES[ROLE];
-    $('roleBadge').textContent = r.badge;
+    var isGuest = ROLE === 'khach';
+    var badge = $('roleBadge');
+    badge.classList.toggle('khach', isGuest);
+    badge.textContent = isGuest ? 'Chưa đăng nhập: Khách (chỉ xem)' : ('Đang đăng nhập: ' + SESSION.roleName + ' (' + SESSION.user + ')');
+    $('btnLogin').textContent = isGuest ? 'Đăng nhập' : 'Đổi tài khoản / Đăng nhập';
+    $('btnLogout').hidden = isGuest;
     Array.prototype.forEach.call(document.querySelectorAll('footer [data-act="xuat"]'), function (b) { b.disabled = !r.exp; });
     Array.prototype.forEach.call(document.querySelectorAll('footer [data-act="nhap"]'), function (b) { b.disabled = !r.imp; });
   }
@@ -1840,13 +2050,6 @@ main{flex:1;padding:24px 0 40px}
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-lv-btn]'), function (b) {
     b.addEventListener('click', function () { chuyenCapHoc(this.getAttribute('data-lv-btn')); });
-  });
-  $('roleSelect').addEventListener('change', function () {
-    ROLE = this.value;
-    bt.suaTin = null; bt.suaTB = null; bt.suaKenh = null;
-    apDungQuyen();
-    ve(true);
-    bao('Đã chuyển vai trò: ' + ROLES[ROLE].label);
   });
 
   apDungQuyen();

@@ -40,8 +40,8 @@ html[data-lv="THPT"]{
   --logo-ring:#bae6fd;--hover-soft:#eef2ff;--focus-ring:#bae6fd;--mark-bg:#e0e7ff;--mark-fg:#1e1b4b;
   --footer-bg:#0f172a;--footer-fg:#e2e8f0;--footer-link:#bae6fd;--footer-btn-line:#334155;--footer-copy-line:#1e293b;--footer-copy-fg:#94a3b8;
 }
-*{box-sizing:border-box}
-html{font-size:16px;-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%;overflow-x:hidden}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:var(--bg);overflow-x:hidden}
 a{color:var(--primary)}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
@@ -51,16 +51,21 @@ button{cursor:pointer}
 
 /* Demo bar */
 .demo-bar{background:#0f172a;color:#f8fafc;border-bottom:1px solid rgba(255,255,255,.12);font-size:14px}
-.demo-bar-inner{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;padding:7px 20px;flex-wrap:wrap}
-.demo-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.demo-bar-inner{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;padding:8px 20px;flex-wrap:wrap}
+.demo-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;max-width:100%}
 .demo-label{font-weight:700;color:#cbd5e1;font-size:13px;text-transform:uppercase;letter-spacing:.4px}
 .lv-switch{display:inline-flex;gap:4px;flex-wrap:wrap}
 .lv-btn{background:rgba(255,255,255,.08);color:#e2e8f0;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:4px 10px;font-size:13.5px;font-weight:600;line-height:1.3}
 .lv-btn:hover{background:rgba(255,255,255,.18)}
 .lv-btn.active{background:var(--primary);border-color:#fff;color:#fff}
-.role-select{background:#1e293b;color:#f8fafc;border:1px solid rgba(255,255,255,.24);border-radius:8px;padding:4px 10px;font-size:13.5px;font-weight:600}
-.role-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 10px;font-size:13px;color:#e2e8f0;max-width:100%}
-.role-badge b{color:#93c5fd}
+.auth-status{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 11px;font-size:13px;color:#e2e8f0;max-width:100%;flex-wrap:wrap;line-height:1.35}
+.auth-status b{color:#93c5fd}
+.auth-status.guest b{color:#fcd34d}
+.auth-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.26);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap}
+.auth-btn:hover{background:rgba(255,255,255,.22)}
+.auth-btn.primary{background:var(--primary);border-color:rgba(255,255,255,.45)}
+.guest-banner{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:15px;font-weight:600}
+.guest-banner.show{display:flex}
 .btn:disabled,.foot-btn:disabled,button:disabled{opacity:.45;cursor:not-allowed}
 
 /* Header */
@@ -221,8 +226,20 @@ mark.param{background:var(--mark-bg);color:var(--mark-fg);border-radius:6px;padd
 .modal{background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .modal h2{margin:0 0 12px;font-size:21px;color:var(--primary-dark)}
 .modal .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal .fgrid>*{min-width:0}
 .modal .full{grid-column:1/-1}
 .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+.req{color:var(--bad);font-weight:700;margin-left:2px}
+.form-err{display:none;background:var(--bad-soft);border:1px solid var(--bad-line);color:var(--bad);border-radius:10px;padding:9px 12px;font-size:15px;font-weight:600;margin-bottom:12px}
+.form-err.show{display:block}
+.field.invalid input,.field.invalid textarea,.field.invalid select{border-color:var(--bad);background:#fffafa}
+.demo-note{background:var(--primary-soft);border:1px solid var(--primary-line);color:var(--primary-dark);border-radius:10px;padding:9px 12px;font-size:14.5px;margin-bottom:12px}
+.demo-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.demo-pill{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:9px 12px;border-radius:11px;border:1px solid var(--primary-line);background:#f8fbff;color:var(--primary-dark);font-size:14.5px;font-weight:650}
+.demo-pill:hover{background:var(--primary-soft);border-color:var(--primary)}
+.demo-pill small{font-weight:500;color:var(--muted);font-size:13px}
+.bad-text,.part-text,.meta dd{overflow-wrap:anywhere;word-break:break-word}
+.table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:#0f172a;color:#fff;padding:11px 18px;border-radius:12px;font-size:16px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .view{display:none}
@@ -260,8 +277,10 @@ mark.param{background:var(--mark-bg);color:var(--mark-fg);border-radius:6px;padd
   .meta{grid-template-columns:1fr;gap:0 0}
   .meta dd{margin-bottom:6px}
   .modal .fgrid{grid-template-columns:minmax(0,1fr)}
+  .demo-pills{grid-template-columns:minmax(0,1fr)}
   .actions .btn{flex:1 1 auto;justify-content:center}
   .search{max-width:none}
+  .demo-bar-inner{padding:8px 14px}
 }
 </style>
 </head>
@@ -277,15 +296,10 @@ mark.param{background:var(--mark-bg);color:var(--mark-fg);border-radius:6px;padd
         <button type="button" class="lv-btn" data-lv-btn="THPT">THPT</button>
       </div>
     </div>
-    <div class="demo-group">
-      <label class="demo-label" for="roleSelect">Vai trò:</label>
-      <select class="role-select" id="roleSelect">
-        <option value="principal">Hiệu trưởng / Quản trị</option>
-        <option value="leader">Tổ trưởng / Biên tập viên</option>
-        <option value="teacher">Giáo viên</option>
-        <option value="parent">Phụ huynh / Khách</option>
-      </select>
-      <span class="role-badge" id="roleBadge"></span>
+    <div class="demo-group" id="authBar">
+      <span class="auth-status" id="authStatus"></span>
+      <button type="button" class="auth-btn primary" id="loginOpenBtn">Đổi tài khoản</button>
+      <button type="button" class="auth-btn" id="logoutBtn">Đăng xuất</button>
     </div>
   </div>
 </div>
@@ -310,6 +324,12 @@ mark.param{background:var(--mark-bg);color:var(--mark-fg);border-radius:6px;padd
 </header>
 
 <main>
+  <div class="wrap">
+    <div class="guest-banner" id="guestBanner" role="status">
+      <span>Bạn đang xem ở chế độ <b>Khách / Chưa đăng nhập</b> (chỉ xem &amp; sao chép tham khảo). Đăng nhập để thêm, sửa, duyệt hoặc quản trị dữ liệu.</span>
+      <button type="button" class="btn btn-primary" id="guestLoginBtn" style="padding:6px 14px;font-size:15px">Đăng nhập ngay</button>
+    </div>
+  </div>
   <!-- THƯ VIỆN -->
   <section class="view" id="view-thu-vien" aria-labelledby="h-lib">
     <div class="wrap">
@@ -451,17 +471,18 @@ mark.param{background:var(--mark-bg);color:var(--mark-fg);border-radius:6px;padd
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
 <div class="modal-back" id="lawModal" role="dialog" aria-modal="true" aria-labelledby="lawModalTitle">
-  <form class="modal" id="lawForm">
+  <form class="modal" id="lawForm" novalidate>
     <h2 id="lawModalTitle">Cập nhật văn bản</h2>
+    <div class="form-err" id="lawErr" role="alert"></div>
     <div class="fgrid">
-      <div class="field"><label for="fSo">Số hiệu (để trống nếu chưa chắc)</label><input id="fSo"></div>
+      <div class="field"><label for="fSo">Số hiệu (để trống nếu chưa chắc)</label><input id="fSo" placeholder="Ví dụ: 13/2023/NĐ-CP"></div>
       <div class="field"><label for="fHieuLuc">Ngày hiệu lực</label><input id="fHieuLuc" placeholder="ngày/tháng/năm"></div>
-      <div class="field full"><label for="fTen">Tên văn bản</label><input id="fTen" required></div>
+      <div class="field full"><label for="fTen">Tên văn bản<span class="req">*</span></label><input id="fTen" required placeholder="Nhập tên đầy đủ của văn bản quy phạm / hướng dẫn"></div>
       <div class="field"><label for="fTinhTrang">Tình trạng</label>
         <select id="fTinhTrang"><option>Còn hiệu lực</option><option>Đã được sửa đổi, bổ sung</option><option>Hết hiệu lực</option><option>Chưa xác định</option></select></div>
-      <div class="field"><label for="fNguon">Liên kết nguồn chính thức</label><input id="fNguon" type="url" placeholder="https://…"></div>
-      <div class="field full"><label for="fDieuKhoan">Điều khoản thường dùng (chỉ ghi khi đã đối chiếu văn bản gốc)</label><textarea id="fDieuKhoan"></textarea></div>
-      <div class="field full"><label for="fGhiChu">Ghi chú</label><input id="fGhiChu"></div>
+      <div class="field"><label for="fNguon">Liên kết nguồn chính thức</label><input id="fNguon" type="url" placeholder="https://vbpl.vn/…"></div>
+      <div class="field full"><label for="fDieuKhoan">Điều khoản thường dùng (chỉ ghi khi đã đối chiếu văn bản gốc)</label><textarea id="fDieuKhoan" placeholder="Ví dụ: Điều 5, Khoản 2 về bảo vệ dữ liệu cá nhân…"></textarea></div>
+      <div class="field full"><label for="fGhiChu">Ghi chú</label><input id="fGhiChu" placeholder="Ghi chú nội bộ cho tổ chuyên môn"></div>
       <label class="check full"><input type="checkbox" id="fCheck"> Gắn nhãn “Cần kiểm tra lại”</label>
     </div>
     <div class="modal-actions">
@@ -472,26 +493,60 @@ mark.param{background:var(--mark-bg);color:var(--mark-fg);border-radius:6px;padd
 </div>
 
 <div class="modal-back" id="promptModal" role="dialog" aria-modal="true" aria-labelledby="promptModalTitle">
-  <form class="modal" id="promptForm">
+  <form class="modal" id="promptForm" novalidate>
     <h2 id="promptModalTitle">Thêm câu lệnh mới</h2>
+    <div class="form-err" id="promptErr" role="alert"></div>
     <div class="fgrid">
-      <div class="field full"><label for="pTitle">Tiêu đề câu lệnh</label><input id="pTitle" required placeholder="Ví dụ: Soạn thông báo lịch trực tuần"></div>
-      <div class="field"><label for="pGroup">Nhóm việc</label><input id="pGroup" list="pGroupList" required placeholder="Truyền thông, Kế hoạch…"><datalist id="pGroupList"></datalist></div>
-      <div class="field"><label for="pBad">Câu lệnh chưa tốt (ví dụ)</label><input id="pBad" required placeholder="Viết thông báo giúp tôi."></div>
+      <div class="field full"><label for="pTitle">Tiêu đề câu lệnh<span class="req">*</span></label><input id="pTitle" required placeholder="Ví dụ: Soạn thông báo lịch trực tuần"></div>
+      <div class="field"><label for="pGroup">Nhóm việc<span class="req">*</span></label><input id="pGroup" list="pGroupList" required placeholder="Truyền thông, Kế hoạch…"><datalist id="pGroupList"></datalist></div>
+      <div class="field"><label for="pBad">Câu lệnh chưa tốt (ví dụ)<span class="req">*</span></label><input id="pBad" required placeholder="Viết thông báo giúp tôi."></div>
       <div class="field full"><label for="pIssues">Vấn đề của câu lệnh chưa tốt (mỗi dòng 1 ý)</label><textarea id="pIssues" style="min-height:66px" placeholder="Thiếu bối cảnh&#10;Không rõ định dạng"></textarea></div>
-      <div class="field full"><label for="pVaiTro">1. Vai trò (có thể dùng {{tham_so}})</label><textarea id="pVaiTro" style="min-height:60px" required></textarea></div>
-      <div class="field full"><label for="pBoiCanh">2. Bối cảnh</label><textarea id="pBoiCanh" style="min-height:66px" required></textarea></div>
-      <div class="field full"><label for="pNhiemVu">3. Nhiệm vụ</label><textarea id="pNhiemVu" style="min-height:66px" required></textarea></div>
-      <div class="field full"><label for="pDinhDang">4. Định dạng kết quả</label><textarea id="pDinhDang" style="min-height:66px" required></textarea></div>
-      <div class="field full"><label for="pGioiHan">5. Giới hạn</label><textarea id="pGioiHan" style="min-height:66px" required></textarea></div>
+      <div class="field full"><label for="pVaiTro">1. Vai trò (có thể dùng {{tham_so}})<span class="req">*</span></label><textarea id="pVaiTro" style="min-height:60px" required placeholder="Bạn là cán bộ phụ trách tại {{truong}}…"></textarea></div>
+      <div class="field full"><label for="pBoiCanh">2. Bối cảnh<span class="req">*</span></label><textarea id="pBoiCanh" style="min-height:66px" required placeholder="Mô tả tình huống, đối tượng, thời gian, địa điểm…"></textarea></div>
+      <div class="field full"><label for="pNhiemVu">3. Nhiệm vụ<span class="req">*</span></label><textarea id="pNhiemVu" style="min-height:66px" required placeholder="Nêu rõ công việc AI cần thực hiện…"></textarea></div>
+      <div class="field full"><label for="pDinhDang">4. Định dạng kết quả<span class="req">*</span></label><textarea id="pDinhDang" style="min-height:66px" required placeholder="Ví dụ: Bảng 4 cột, độ dài dưới 200 chữ…"></textarea></div>
+      <div class="field full"><label for="pGioiHan">5. Giới hạn<span class="req">*</span></label><textarea id="pGioiHan" style="min-height:66px" required placeholder="Không nhập dữ liệu cá nhân thật…"></textarea></div>
       <div class="field full"><label for="pParams">Tham số tùy chỉnh (mỗi dòng: mã | Nhãn | Giá trị mẫu)</label><textarea id="pParams" style="min-height:76px" placeholder="truong | Tên trường | Trường THCS Minh Họa&#10;lop | Lớp | lớp 8A"></textarea></div>
-      <div class="field full"><label for="pWhy">Vì sao câu lệnh tốt hiệu quả hơn? (mỗi dòng 1 ý)</label><textarea id="pWhy" style="min-height:66px"></textarea></div>
+      <div class="field full"><label for="pWhy">Vì sao câu lệnh tốt hiệu quả hơn? (mỗi dòng 1 ý)</label><textarea id="pWhy" style="min-height:66px" placeholder="Nêu rõ lý do câu lệnh 5 phần cho kết quả sát thực tế…"></textarea></div>
     </div>
     <div class="modal-actions">
       <button type="button" class="btn" data-close>Hủy</button>
       <button type="submit" class="btn btn-primary">Lưu câu lệnh</button>
     </div>
   </form>
+</div>
+
+<div class="modal-back" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+  <form class="modal" id="loginForm" novalidate style="max-width:520px">
+    <h2 id="loginModalTitle">Đăng nhập tài khoản thử nghiệm</h2>
+    <div class="demo-note"><b>Lưu ý:</b> Tài khoản mẫu chỉ dùng minh họa phân quyền trong tập huấn, không dùng cho hệ thống thật. Mật khẩu chung: <code>123456</code>.</div>
+    <div class="demo-pills" id="demoPills">
+      <button type="button" class="demo-pill" data-demo-user="ht_demo"><span>Hiệu trưởng (ht_demo)</span><small>Toàn quyền quản trị, duyệt, xóa</small></button>
+      <button type="button" class="demo-pill" data-demo-user="tt_demo"><span>Tổ trưởng / Biên tập (tt_demo)</span><small>Thêm, sửa, đối chiếu duyệt</small></button>
+      <button type="button" class="demo-pill" data-demo-user="gv_demo"><span>Giáo viên (gv_demo)</span><small>Sao chép, chỉnh tham số, thêm/sửa</small></button>
+      <button type="button" class="demo-pill" data-demo-user="ph_demo"><span>Phụ huynh (ph_demo)</span><small>Chỉ xem &amp; sao chép tham khảo</small></button>
+    </div>
+    <div class="form-err" id="loginErr" role="alert"></div>
+    <div class="fgrid">
+      <div class="field full"><label for="loginUser">Tên đăng nhập<span class="req">*</span></label><input id="loginUser" autocomplete="username" placeholder="Ví dụ: ht_demo, tt_demo, gv_demo, ph_demo"></div>
+      <div class="field full"><label for="loginPass">Mật khẩu<span class="req">*</span></label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Nhập 123456"></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn" data-close>Đóng</button>
+      <button type="submit" class="btn btn-primary">Đăng nhập</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal-back" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal" style="max-width:460px">
+    <h2 id="confirmTitle">Xác nhận thao tác</h2>
+    <p id="confirmMsg" style="margin:0 0 8px;color:var(--text)"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn" data-close>Hủy</button>
+      <button type="button" class="btn btn-danger" id="confirmOk">Xác nhận</button>
+    </div>
+  </div>
 </div>
 
 <div class="modal-back" id="runModal" role="dialog" aria-modal="true" aria-labelledby="runModalTitle">
@@ -520,17 +575,38 @@ var LV = (function(){
 var STORE_PREFIX = 'thcs-minh-hoa-p5-thu-vien-v1_';
 var STORE_KEY = STORE_PREFIX + LV;
 var KEY_STORE = 'thcs-minh-hoa-p5-gemini-key';
-var ROLE_STORE = 'thcs-minh-hoa-p5-role';
+var SESSION_STORE = 'thcs-minh-hoa-p5-session';
 var REMINDER = 'Không nhập dữ liệu cá nhân thật; kiểm tra lại kết quả trước khi sử dụng.';
 var PART_LABELS = [['vaiTro','Vai trò'],['boiCanh','Bối cảnh'],['nhiemVu','Nhiệm vụ'],['dinhDang','Định dạng kết quả'],['gioiHan','Giới hạn']];
 
 var ROLES = {
   principal: {label:'Hiệu trưởng / Quản trị', badge:'Toàn quyền: thêm, sửa, duyệt, xóa & quản trị dữ liệu', create:true, edit:true, approve:true, del:true, admin:true},
-  leader: {label:'Tổ trưởng / Biên tập viên', badge:'Biên tập: thêm, sửa, nhân bản, đối chiếu pháp quy (không xóa)', create:true, edit:true, approve:true, del:false, admin:false},
+  leader: {label:'Tổ trưởng / Biên tập', badge:'Biên tập: thêm, sửa, nhân bản, đối chiếu pháp quy (không xóa)', create:true, edit:true, approve:true, del:false, admin:false},
   teacher: {label:'Giáo viên', badge:'Sử dụng & đề xuất: sao chép, chỉnh tham số, thêm/sửa câu lệnh (không duyệt/xóa)', create:true, edit:true, approve:false, del:false, admin:false},
-  parent: {label:'Phụ huynh / Khách', badge:'Chỉ xem công khai & sao chép tham khảo (không thêm, sửa, xóa)', create:false, edit:false, approve:false, del:false, admin:false}
+  parent: {label:'Phụ huynh', badge:'Chỉ xem công khai & sao chép tham khảo (không thêm, sửa, xóa)', create:false, edit:false, approve:false, del:false, admin:false},
+  guest: {label:'Khách / Chưa đăng nhập', badge:'Chỉ xem công khai & sao chép tham khảo', create:false, edit:false, approve:false, del:false, admin:false}
 };
-var currentRole = (function(){try{var r=localStorage.getItem(ROLE_STORE);return ROLES[r]?r:'principal';}catch(e){return 'principal';}})();
+var ACCOUNTS = {
+  ht_demo: {pass:'123456', role:'principal'},
+  tt_demo: {pass:'123456', role:'leader'},
+  gv_demo: {pass:'123456', role:'teacher'},
+  ph_demo: {pass:'123456', role:'parent'}
+};
+var currentSession = (function(){
+  try{
+    var raw = localStorage.getItem(SESSION_STORE);
+    if(raw){
+      var s = JSON.parse(raw);
+      if(s && s.role === 'guest') return {user:'', role:'guest'};
+      if(s && ACCOUNTS[s.user]) return {user:s.user, role:ACCOUNTS[s.user].role};
+    }
+  }catch(e){}
+  return {user:'ht_demo', role:'principal'};
+})();
+var currentRole = currentSession.role;
+function saveSession(){
+  try{localStorage.setItem(SESSION_STORE, JSON.stringify(currentSession));}catch(e){}
+}
 function can(perm){return !!(ROLES[currentRole] && ROLES[currentRole][perm]);}
 
 function mkTruong(name){ return {key:'truong', label:'Tên trường', value:name}; }
@@ -1311,10 +1387,54 @@ function renderHandbook(){
       '<button class="btn btn-danger" data-law-del="'+esc(h.id)+'"'+disDel+'>'+ICON.trash+'Xóa</button></div></article>';
   }).join('');
 }
+function clearFormErr(errSel, formSel){
+  var err=$(errSel); if(err){err.textContent='';err.classList.remove('show');}
+  if(formSel) $all('.field.invalid', $(formSel)).forEach(function(f){f.classList.remove('invalid');});
+}
+function showFormErr(errSel, msg, els){
+  var err=$(errSel); if(err){err.textContent=msg;err.classList.add('show');}
+  if(els && els.length){
+    els.forEach(function(el){if(el && el.closest('.field')) el.closest('.field').classList.add('invalid');});
+    if(els[0]) els[0].focus();
+  }
+}
+var confirmCb=null;
+function openConfirm(msg, onOk, okLabel){
+  $('#confirmMsg').textContent=msg;
+  $('#confirmOk').textContent=okLabel||'Xác nhận';
+  confirmCb=onOk||null;
+  openModal('#confirmModal');
+}
+function openLoginModal(){
+  clearFormErr('#loginErr','#loginForm');
+  $('#loginUser').value=currentSession.user||'';
+  $('#loginPass').value='';
+  openModal('#loginModal');
+  setTimeout(function(){$('#loginUser').focus();},50);
+}
+function loginAs(username){
+  var acc=ACCOUNTS[username];
+  if(!acc) return false;
+  currentSession={user:username, role:acc.role};
+  currentRole=acc.role;
+  saveSession();
+  closeModal('#loginModal');
+  renderAll();
+  toast('Đã đăng nhập: '+ROLES[currentRole].label+' ('+username+')');
+  return true;
+}
+function logout(){
+  currentSession={user:'', role:'guest'};
+  currentRole='guest';
+  saveSession();
+  renderAll();
+  toast('Đã đăng xuất. Đang ở chế độ Khách (chỉ xem).');
+}
 var editingLaw=null;
 function openLaw(id){
   if(id && !can('edit')){toast('Vai trò hiện tại không có quyền sửa văn bản.');return;}
   if(!id && !can('create')){toast('Vai trò hiện tại không có quyền thêm văn bản.');return;}
+  clearFormErr('#lawErr','#lawForm');
   var h=null;
   state.handbook.forEach(function(x){if(x.id===id) h=x;});
   editingLaw=h?h.id:null;
@@ -1328,6 +1448,7 @@ var editingPrompt=null;
 function openPromptModal(id){
   if(id && !can('edit')){toast('Vai trò hiện tại không có quyền sửa câu lệnh.');return;}
   if(!id && !can('create')){toast('Vai trò hiện tại không có quyền thêm câu lệnh.');return;}
+  clearFormErr('#promptErr','#promptForm');
   var p=id?findPrompt(id):null;
   editingPrompt=p?p.id:null;
   $('#promptModalTitle').textContent=editingPrompt?'Cập nhật câu lệnh':'Thêm câu lệnh mới';
@@ -1439,10 +1560,19 @@ function renderDemoBar(){
     b.classList.toggle('active',active);
     b.setAttribute('aria-pressed',String(active));
   });
-  var rs=$('#roleSelect');if(rs) rs.value=currentRole;
-  var r=ROLES[currentRole]||ROLES.principal;
-  var rb=$('#roleBadge');
-  if(rb) rb.innerHTML='<b>'+esc(r.label)+':</b> '+esc(r.badge);
+  var r=ROLES[currentRole]||ROLES.guest;
+  var as=$('#authStatus'),lb=$('#loginOpenBtn'),lo=$('#logoutBtn'),gb=$('#guestBanner');
+  if(currentSession.user){
+    if(as){as.className='auth-status';as.innerHTML='Đang đăng nhập: <b>'+esc(r.label)+'</b> ('+esc(currentSession.user)+')';}
+    if(lb) lb.textContent='Đổi tài khoản';
+    if(lo) lo.style.display='';
+    if(gb) gb.classList.remove('show');
+  }else{
+    if(as){as.className='auth-status guest';as.innerHTML='Trạng thái: <b>Khách / Chưa đăng nhập</b>';}
+    if(lb) lb.textContent='Đăng nhập';
+    if(lo) lo.style.display='none';
+    if(gb) gb.classList.add('show');
+  }
 }
 function setLevel(newLv){
   if(['MN','TH','THCS','THPT'].indexOf(newLv)<0 || newLv===LV) return;
@@ -1463,14 +1593,6 @@ function setLevel(newLv){
   renderAll();
   toast('Đã chuyển sang '+CUR_LV.school);
 }
-function setRole(newRole){
-  if(!ROLES[newRole]) return;
-  currentRole=newRole;
-  try{localStorage.setItem(ROLE_STORE,currentRole);}catch(e){}
-  renderDemoBar();
-  renderAll();
-  toast('Đã chuyển vai trò: '+ROLES[currentRole].label);
-}
 function renderAll(){renderDemoBar();renderLibrary();renderHandbook();renderData();}
 function selectPrompt(id){
   state.selected=id;save();
@@ -1486,14 +1608,48 @@ $('#groupChips').addEventListener('click',function(e){var b=e.target.closest('[d
 $('#plist').addEventListener('click',function(e){var b=e.target.closest('[data-id]');if(b) selectPrompt(b.getAttribute('data-id'));});
 $('#plistSelect').addEventListener('change',function(){if(findPrompt(this.value)) selectPrompt(this.value);});
 $('#lvSwitch').addEventListener('click',function(e){var b=e.target.closest('[data-lv-btn]');if(b) setLevel(b.getAttribute('data-lv-btn'));});
-$('#roleSelect').addEventListener('change',function(){setRole(this.value);});
+$('#loginOpenBtn').addEventListener('click',openLoginModal);
+$('#guestLoginBtn').addEventListener('click',openLoginModal);
+$('#logoutBtn').addEventListener('click',logout);
+$('#demoPills').addEventListener('click',function(e){
+  var b=e.target.closest('[data-demo-user]');if(!b) return;
+  var u=b.getAttribute('data-demo-user');
+  $('#loginUser').value=u;$('#loginPass').value='123456';
+  loginAs(u);
+});
+$('#loginForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  clearFormErr('#loginErr','#loginForm');
+  var u=$('#loginUser').value.trim().toLowerCase();
+  var p=$('#loginPass').value;
+  if(!u){showFormErr('#loginErr','Vui lòng nhập tên đăng nhập (ví dụ: ht_demo, tt_demo, gv_demo, ph_demo).',[$('#loginUser')]);return;}
+  if(!p){showFormErr('#loginErr','Vui lòng nhập mật khẩu (mặc định: 123456).',[$('#loginPass')]);return;}
+  var acc=ACCOUNTS[u];
+  if(!acc || acc.pass!==p){showFormErr('#loginErr','Sai tên đăng nhập hoặc mật khẩu. Gợi ý: dùng 1 trong 4 tài khoản mẫu với mật khẩu 123456.',[$('#loginUser'),$('#loginPass')]);return;}
+  loginAs(u);
+});
+$('#confirmOk').addEventListener('click',function(){
+  closeModal('#confirmModal');
+  if(confirmCb){var fn=confirmCb;confirmCb=null;fn();}
+});
 $('#addPrompt').addEventListener('click',function(){openPromptModal(null);});
 $('#promptForm').addEventListener('submit',function(e){
   e.preventDefault();
+  clearFormErr('#promptErr','#promptForm');
   if(editingPrompt && !can('edit')){toast('Không có quyền sửa.');return;}
   if(!editingPrompt && !can('create')){toast('Không có quyền thêm.');return;}
-  var title=$('#pTitle').value.trim();
-  if(!title){toast('Vui lòng nhập tiêu đề câu lệnh.');return;}
+  var title=$('#pTitle').value.trim(), group=$('#pGroup').value.trim(), bad=$('#pBad').value.trim();
+  var vaiTro=$('#pVaiTro').value.trim(), boiCanh=$('#pBoiCanh').value.trim(), nhiemVu=$('#pNhiemVu').value.trim(), dinhDang=$('#pDinhDang').value.trim(), gioiHan=$('#pGioiHan').value.trim();
+  var miss=[];
+  if(!title) miss.push($('#pTitle'));
+  if(!group) miss.push($('#pGroup'));
+  if(!bad) miss.push($('#pBad'));
+  if(!vaiTro) miss.push($('#pVaiTro'));
+  if(!boiCanh) miss.push($('#pBoiCanh'));
+  if(!nhiemVu) miss.push($('#pNhiemVu'));
+  if(!dinhDang) miss.push($('#pDinhDang'));
+  if(!gioiHan) miss.push($('#pGioiHan'));
+  if(miss.length){showFormErr('#promptErr','Vui lòng nhập đầy đủ các trường bắt buộc có dấu (*).',miss);return;}
   var params=[];
   $('#pParams').value.split(/\r?\n/).forEach(function(line){
     var parts=line.split('|').map(function(x){return x.trim();});
@@ -1502,18 +1658,12 @@ $('#promptForm').addEventListener('submit',function(e){
   var item={
     id:editingPrompt||('prompt-'+Date.now()),
     title:title,
-    group:$('#pGroup').value.trim()||'Chung',
+    group:group,
     extra:true,
     params:params,
-    bad:$('#pBad').value.trim(),
+    bad:bad,
     issues:$('#pIssues').value.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean),
-    parts:{
-      vaiTro:$('#pVaiTro').value.trim(),
-      boiCanh:$('#pBoiCanh').value.trim(),
-      nhiemVu:$('#pNhiemVu').value.trim(),
-      dinhDang:$('#pDinhDang').value.trim(),
-      gioiHan:$('#pGioiHan').value.trim()
-    },
+    parts:{vaiTro:vaiTro,boiCanh:boiCanh,nhiemVu:nhiemVu,dinhDang:dinhDang,gioiHan:gioiHan},
     why:$('#pWhy').value.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean)
   };
   if(editingPrompt){
@@ -1556,12 +1706,12 @@ $('#detail').addEventListener('click',function(e){
     openPromptModal(p.id);
   }else if(act==='del'){
     if(!can('del')){toast('Chỉ Hiệu trưởng / Quản trị được xóa câu lệnh.');return;}
-    if(confirm('Xóa câu lệnh “'+p.title+'”?')){
+    openConfirm('Xóa câu lệnh “'+p.title+'” khỏi thư viện?', function(){
       state.prompts=state.prompts.filter(function(x){return x.id!==p.id;});
       delete state.params[p.id];
       state.selected=state.prompts.length?state.prompts[0].id:'';
       save();renderLibrary();toast('Đã xóa câu lệnh.');
-    }
+    }, 'Xóa câu lệnh');
   }else if(act==='reset-params'){
     if(!can('edit')){toast('Vai trò hiện tại không có quyền chỉnh sửa.');return;}
     delete state.params[p.id];save();renderDetail();toast('Đã khôi phục giá trị mẫu của tham số.');
@@ -1589,7 +1739,10 @@ $('#lawGrid').addEventListener('click',function(e){
   }
   if(del){
     if(!can('del')){toast('Chỉ Hiệu trưởng / Quản trị được xóa văn bản.');return;}
-    var id=del.getAttribute('data-law-del');if(confirm('Xóa văn bản này khỏi sổ tay?')){state.handbook=state.handbook.filter(function(h){return h.id!==id;});save();renderHandbook();toast('Đã xóa văn bản.');}
+    var id=del.getAttribute('data-law-del');
+    openConfirm('Xóa văn bản này khỏi sổ tay pháp quy?', function(){
+      state.handbook=state.handbook.filter(function(h){return h.id!==id;});save();renderHandbook();toast('Đã xóa văn bản.');
+    }, 'Xóa văn bản');
   }
   if(cp){var h=state.handbook.filter(function(x){return x.id===cp.getAttribute('data-law-copy');})[0];if(h){
     var t=(h.so?h.so+' – ':'')+h.ten+(h.canKiemTra?' [Cần kiểm tra lại]':'');
@@ -1597,10 +1750,16 @@ $('#lawGrid').addEventListener('click',function(e){
 });
 $('#lawForm').addEventListener('submit',function(e){
   e.preventDefault();
+  clearFormErr('#lawErr','#lawForm');
   if(editingLaw && !can('edit')){toast('Không có quyền sửa.');return;}
   if(!editingLaw && !can('create')){toast('Không có quyền thêm.');return;}
-  var item={so:$('#fSo').value.trim(),ten:$('#fTen').value.trim(),hieuLuc:$('#fHieuLuc').value.trim(),tinhTrang:$('#fTinhTrang').value,dieuKhoan:$('#fDieuKhoan').value.trim(),nguon:safeUrl($('#fNguon').value),canKiemTra:$('#fCheck').checked,ghiChu:$('#fGhiChu').value.trim()};
-  if(!item.ten){toast('Vui lòng nhập tên văn bản.');return;}
+  var rawUrl=$('#fNguon').value.trim();
+  if(rawUrl && !/^https?:\/\//i.test(rawUrl)){
+    showFormErr('#lawErr','Liên kết nguồn chính thức phải bắt đầu bằng https:// hoặc http://.',[$('#fNguon')]);
+    return;
+  }
+  var item={so:$('#fSo').value.trim(),ten:$('#fTen').value.trim(),hieuLuc:$('#fHieuLuc').value.trim(),tinhTrang:$('#fTinhTrang').value,dieuKhoan:$('#fDieuKhoan').value.trim(),nguon:safeUrl(rawUrl),canKiemTra:$('#fCheck').checked,ghiChu:$('#fGhiChu').value.trim()};
+  if(!item.ten){showFormErr('#lawErr','Vui lòng nhập tên văn bản.',[$('#fTen')]);return;}
   if(!item.so||!item.hieuLuc||!item.nguon) item.canKiemTra=item.canKiemTra||!item.so;
   if(editingLaw){state.handbook=state.handbook.map(function(h){return h.id===editingLaw?Object.assign({id:h.id},item):h;});}
   else{item.id='vb-'+Date.now();state.handbook.push(item);}
@@ -1610,7 +1769,7 @@ $('#lawForm').addEventListener('submit',function(e){
 $all('[data-act="export"]').forEach(function(b){if(!b.closest('#detail')) b.addEventListener('click',exportData);});
 $all('[data-act="import"]').forEach(function(b){if(!b.closest('#detail')) b.addEventListener('click',function(){if(!can('admin')){toast('Chỉ Hiệu trưởng / Quản trị được nhập dữ liệu.');return;}$('#importFile').value='';$('#importFile').click();});});
 $('#importFile').addEventListener('change',function(){if(this.files&&this.files[0]) importData(this.files[0]);});
-$('#resetData').addEventListener('click',function(){if(!can('admin')){toast('Chỉ Hiệu trưởng / Quản trị được khôi phục dữ liệu mẫu.');return;}if(confirm('Khôi phục dữ liệu mẫu? Các câu lệnh, tham số và văn bản đã chỉnh sẽ bị thay thế.')){state=freshState();save();renderAll();toast('Đã khôi phục dữ liệu mẫu.');}});
+$('#resetData').addEventListener('click',function(){if(!can('admin')){toast('Chỉ Hiệu trưởng / Quản trị được khôi phục dữ liệu mẫu.');return;}openConfirm('Khôi phục dữ liệu mẫu? Các câu lệnh, tham số và văn bản đã chỉnh sẽ bị thay thế.', function(){state=freshState();save();renderAll();toast('Đã khôi phục dữ liệu mẫu.');}, 'Khôi phục');});
 $('#saveKey').addEventListener('click',function(){if(!can('admin')){toast('Chỉ Hiệu trưởng / Quản trị được cấu hình khóa.');return;}var k=$('#apiKey').value.trim();try{if(k) localStorage.setItem(KEY_STORE,k);else localStorage.removeItem(KEY_STORE);}catch(e){}geminiFailed=false;renderData();renderDetail();toast(k?'Đã lưu khóa. Nút “Chạy thử” đã hiển thị.':'Chưa có khóa; nút “Chạy thử” được ẩn.');});
 $('#clearKey').addEventListener('click',function(){if(!can('admin')){toast('Chỉ Hiệu trưởng / Quản trị được xóa khóa.');return;}try{localStorage.removeItem(KEY_STORE);}catch(e){}geminiFailed=false;renderData();renderDetail();toast('Đã xóa khóa truy cập.');});
 

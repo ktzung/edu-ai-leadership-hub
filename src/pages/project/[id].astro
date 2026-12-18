@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectSettings from '../../components/ProjectSettings.astro';
+import LevelVisual from '../../components/LevelVisual.astro';
 import { u } from '../../lib/url';
 import { STAGES, stagePrompt, type Stage } from '../../lib/agentProject';
 import { LEVEL_LABEL } from '../../lib/schoolSystems';
@@ -133,6 +134,8 @@ const levels = ['MN', 'TH', 'THCS', 'THPT'] as const;
   </div>
 
   <ProjectSettings compact />
+
+  <LevelVisual compact />
 
   {s.followUps.length > 0 && (
     <section aria-labelledby="fu-h">

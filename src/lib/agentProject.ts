@@ -146,10 +146,10 @@ Trước khi viết mã, hãy hỏi tôi tối đa 3 câu để làm rõ yêu c�
       { label: 'Rà soát ngôn từ', prompt: 'Rà soát toàn bộ chữ trên giao diện: thay khẩu ngữ bằng văn phong hành chính – giáo dục chuẩn mực, thay từ tiếng Anh bằng từ tiếng Việt, thống nhất cách viết hoa. Liệt kê các thay đổi.' },
     ],
     levelNotes: {
-      MN: 'Chuyên mục ưu tiên: Thực đơn tuần, Hoạt động của bé, Góc cha mẹ, Lịch đón trả trẻ. Ngôn ngữ thân thiện với cha mẹ; ảnh hoạt động dùng hình minh họa, không lộ khuôn mặt trẻ.',
-      TH: 'Chuyên mục ưu tiên: Thời khóa biểu, Câu lạc bộ, Hoạt động trải nghiệm, Bán trú. Trình bày trực quan, nhiều biểu tượng.',
-      THCS: 'Chuyên mục ưu tiên: Tuyển sinh lớp 6, Lịch kiểm tra định kỳ, Hoạt động Đội, Gương sáng học đường (chỉ đăng khi có đồng ý của cha mẹ).',
-      THPT: 'Chuyên mục ưu tiên: Tuyển sinh lớp 10, Tư vấn hướng nghiệp, Lịch thi, Hoạt động Đoàn, Thông tin tốt nghiệp.',
+      MN: 'Chuyên mục ưu tiên: Thực đơn tuần, Hoạt động của bé, Góc cha mẹ, Lịch đón trả trẻ. Phong cách hình ảnh: màu sắc tươi sáng, ấm áp, góc bo tròn mềm mại, minh họa SVG nhí nhảnh đáng yêu (mặt trời mỉm cười, mây, hoa lá, cầu vồng, đồ chơi); không lộ khuôn mặt trẻ.',
+      TH: 'Chuyên mục ưu tiên: Thời khóa biểu, Câu lạc bộ, Hoạt động trải nghiệm, Bán trú. Phong cách hình ảnh: sinh động, thân thiện, dùng nhiều biểu tượng học cụ, huy hiệu sao thi đua và thẻ minh họa trực quan.',
+      THCS: 'Chuyên mục ưu tiên: Tuyển sinh lớp 6, Lịch kiểm tra định kỳ, Hoạt động Đội, Gương sáng học đường (chỉ đăng khi có đồng ý của cha mẹ). Phong cách hình ảnh: hiện đại, mạch lạc, kết hợp thẻ thông tin và biểu tượng khoa học – công nghệ.',
+      THPT: 'Chuyên mục ưu tiên: Tuyển sinh lớp 10, Tư vấn hướng nghiệp, Lịch thi, Hoạt động Đoàn, Thông tin tốt nghiệp. Phong cách hình ảnh: hiện đại, chuyên sâu; tích hợp chuyển động mượt (CSS/SVG animation nhẹ nhàng), sơ đồ trực quan hóa kiến thức và đồ thị phân tích dữ liệu.',
     },
     acceptance: [
       'Đủ 6 trang của menu chính và chuyên mục đặc thù; chuyển trang không lỗi.',
@@ -533,10 +533,10 @@ Trước khi viết mã, hãy hỏi tôi tối đa 3 câu để làm rõ yêu c�
       { label: 'Rà soát hiển thị', prompt: 'Kiểm tra mọi trang ở chiều rộng 390px, 768px và 1440px; sửa chỗ tràn ngang, chữ quá nhỏ, khoảng trống lãng phí trên màn hình rộng.' },
     ],
     levelNotes: {
-      MN: 'Đề án nhấn mạnh an toàn, chăm sóc – giáo dục trẻ, kết nối cha mẹ; thận trọng với thiết bị màn hình cho trẻ.',
-      TH: 'Đề án nhấn mạnh học liệu số trực quan, kỹ năng số cơ bản của học sinh, kết nối phụ huynh.',
-      THCS: 'Đề án nhấn mạnh dạy học số, đánh giá, quản trị dữ liệu học sinh, giáo dục công dân số.',
-      THPT: 'Đề án nhấn mạnh học tập cá nhân hóa, hướng nghiệp số, AI có trách nhiệm, chuẩn bị thi tốt nghiệp.',
+      MN: 'Đề án nhấn mạnh an toàn, chăm sóc – giáo dục trẻ, kết nối cha mẹ; giao diện minh họa ấm áp, đáng yêu, thân thiện; thận trọng với thiết bị màn hình cho trẻ.',
+      TH: 'Đề án nhấn mạnh học liệu số trực quan, kỹ năng số cơ bản của học sinh, kết nối phụ huynh; trình bày sinh động với biểu tượng và thẻ màu rõ ràng.',
+      THCS: 'Đề án nhấn mạnh dạy học số, đánh giá, quản trị dữ liệu học sinh, giáo dục công dân số; bố cục cân đối, có biểu đồ và sơ đồ minh họa.',
+      THPT: 'Đề án nhấn mạnh học tập cá nhân hóa, hướng nghiệp số, AI có trách nhiệm, chuẩn bị thi tốt nghiệp; tích hợp chuyển động nhẹ, sơ đồ trực quan hóa tri thức và đồ thị số liệu.',
     },
     acceptance: ['Trang đề án đủ các mục và có liên kết tới sản phẩm liên quan.', 'Trang tổng hợp P1–P7 liên kết đúng từng khu.', 'Đã chạy 3 lượt rà soát và sửa các lỗi rủi ro cao.', 'Có tệp mã nguồn bản cuối và dữ liệu mẫu đã xuất.', 'Có kịch bản trình bày 5 phút.'],
     troubles: [

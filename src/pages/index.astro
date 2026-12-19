@@ -57,6 +57,10 @@ const sessionTimelineData = sessions.map((s) => {
 });
 ---
 <BaseLayout title="Cổng Bồi dưỡng CĐS & AI Giáo dục">
+  <section class="hero-raci no-print" aria-label="Mở nhanh sổ tay">
+    <div><strong>Sổ tay RACI toàn trường</strong><p>Chọn cấp học để xem ai làm, ai chịu trách nhiệm và cần bàn giao gì.</p></div>
+    <a class="btn" href={u('/cam-nang-raci/')}>Mở sổ tay RACI <span aria-hidden="true">→</span></a>
+  </section>
   <section class="course-intro" aria-labelledby="course-heading">
     <div>
       <p class="course-kicker">Chương trình bồi dưỡng 2026 · Có sẵn sản phẩm mẫu &amp; công cụ chạy thử</p>
@@ -66,7 +70,6 @@ const sessionTimelineData = sessions.map((s) => {
         <a class="btn learning-primary" href="#level-step-h">Bắt đầu: Chọn cấp học</a>
         <a class="btn secondary" href="#continue">Học tiếp</a>
       </div>
-      <p class="hero-raci"><a href={u('/cam-nang-raci/')}>Đọc Cẩm nang ma trận RACI toàn trường →</a><span>Tra ai làm, ai chịu trách nhiệm và cần bàn giao gì.</span></p>
     </div>
     <img src={u('/workshop.png')} width="1500" height="844" alt="Minh họa giảng viên và cán bộ nhà trường cùng xem biểu đồ dữ liệu" fetchpriority="high"/>
   </section>

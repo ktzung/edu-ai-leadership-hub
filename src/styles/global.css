@@ -614,6 +614,11 @@ fieldset:has(> .opt + .opt + .opt) > :not(.opt, legend) { grid-column: 1 / -1; }
   .learning-strip a { padding-inline: .45rem; }
 }
 
-.hero-raci { margin: .8rem 0 0; padding-inline-start: .75rem; border-inline-start: 3px solid var(--teal); }
-.hero-raci a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 750; }
-.hero-raci span { display: block; color: var(--muted); font-size: .92rem; }
+.hero-raci {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem 1rem;
+  margin:0 0 1rem; padding:.7rem .9rem; background:var(--teal-bg); border:1px solid var(--line); border-inline-start:5px solid var(--teal); border-radius:9px;
+}
+.hero-raci strong { font-size:1.04rem; color:var(--navy); }
+.hero-raci p { margin:.12rem 0 0; color:var(--muted); font-size:.91rem; }
+.hero-raci .btn { min-height:44px; }
+:root[data-theme='dark'] .hero-raci .btn { color:var(--bg); }

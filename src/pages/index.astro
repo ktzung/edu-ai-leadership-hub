@@ -166,8 +166,11 @@ const sessionTimelineData = sessions.map((s) => {
   </section>
 
   <section aria-labelledby="spaces-h">
-    <h2 id="spaces-h">Các khu vực học tập</h2>
-    <p><a class="learning-inline" href={u('/resources/samples')}>Xem 168 sản phẩm mẫu (Demo) →</a></p>
+    <h2 id="spaces-h">Tra cứu theo nhu cầu</h2>
+    <p><a class="learning-inline" href={u('/resources')}>Phân biệt mẫu tham khảo, công cụ thực hành và đầu ra →</a></p>
+    <details>
+      <summary>Xem đầy đủ các khu vực và mẫu tham khảo</summary>
+      <p><a href={u('/resources/samples')}>Mở kho sản phẩm mẫu</a>. Các mẫu này dùng để đối chiếu, không phải những bài cần nộp thêm.</p>
     <div class="grid">
       {SPACES.map((s) => (
         <div class="card">
@@ -181,6 +184,7 @@ const sessionTimelineData = sessions.map((s) => {
         </div>
       ))}
     </div>
+    </details>
   </section>
 </BaseLayout>
 

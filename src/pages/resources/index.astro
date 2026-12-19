@@ -34,22 +34,22 @@ const typesPresent = Array.from(new Set(resources.map((r) => r.data.type)));
   <h1>Sổ tay &amp; Kho tài liệu bồi dưỡng</h1>
   <p class="lead">Toàn bộ học liệu được phân loại rõ thành 4 nhóm mục đích sử dụng giúp Cán bộ quản lý và Giáo viên tra cứu nhanh chóng, không bị lẫn lộn.</p>
 
+  <section class="card" aria-labelledby="tra-cuu-nhanh">
+    <h2 id="tra-cuu-nhanh" style="margin-top:0">Bạn đang cần loại nào?</h2>
+    <ul>
+      <li><a href={u('/resources/samples')}><strong>Xem mẫu</strong></a>: đối chiếu cách làm và hình dung đầu ra; không phải bài nộp.</li>
+      <li><a href={u('/lab')}><strong>Chạy thử</strong></a>: thao tác với dữ liệu giả để hiểu nghiệp vụ.</li>
+      <li><a href={u('/portfolio')}><strong>Lưu minh chứng</strong></a>: đối chiếu tiêu chí P1–P7 và ghi lại sản phẩm do bạn làm.</li>
+    </ul>
+    <p><a href={u('/management')}>Tra nghiệp vụ quản trị</a> · <a href={u('/teaching')}>Tra học liệu bài dạy</a> · <a href={u('/search')}>Tìm tất cả</a></p>
+  </section>
+
   <h2>Nhóm 1 · Sổ tay Cẩm nang Quản trị &amp; Bồi dưỡng</h2>
   <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); margin-bottom:1.4rem">
-    <a class="card" style="border-top:4px solid #0d9488" href={u('/handbooks/raci')}>
-      <span class="badge ok">16 MA TRẬN MẪU</span>
-      <h3 style="font-size:1.05rem; margin:.4rem 0 .2rem">Sổ tay Ma trận RACI</h3>
-      <p style="margin:0; font-size:.88rem">Phân công trách nhiệm cho mọi hoạt động nhà trường ở đủ 4 cấp học.</p>
-    </a>
-    <a class="card" style="border-top:4px solid #d97706" href={u('/handbooks/adkar')}>
-      <span class="badge mo-rong">CHO TỪNG CÁ NHÂN</span>
-      <h3 style="font-size:1.05rem; margin:.4rem 0 .2rem">Sổ tay Mô hình ADKAR</h3>
-      <p style="margin:0; font-size:.88rem">Phiếu chẩn đoán điểm nghẽn tương tác và kịch bản đồng hành 7 ngày.</p>
-    </a>
-    <a class="card" style="border-top:4px solid #0f294a" href={u('/handbooks/kotter')}>
-      <span class="badge goc">CHO TOÀN TRƯỜNG</span>
-      <h3 style="font-size:1.05rem; margin:.4rem 0 .2rem">Sổ tay Kotter 8 bước</h3>
-      <p style="margin:0; font-size:.88rem">Lộ trình 30–60–90 ngày và 12 thắng lợi ngắn hạn cho 4 cấp học.</p>
+    <a class="card" style="border-top:4px solid #0d9488" href={u('/handbooks')}>
+      <span class="badge ok">SỔ TAY VÀ PHIẾU THỰC HÀNH</span>
+      <h3 style="font-size:1.05rem; margin:.4rem 0 .2rem">RACI, Kotter và ADKAR</h3>
+      <p style="margin:0; font-size:.88rem">RACI để phân công; Kotter để dẫn dắt thay đổi toàn trường; ADKAR để hỗ trợ người thực hiện.</p>
     </a>
     <a class="card" style="border-top:4px solid #2563eb" href={u('/systems')}>
       <span class="badge mo-rong">16 HỆ THỐNG</span>

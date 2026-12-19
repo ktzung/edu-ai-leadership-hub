@@ -20,31 +20,31 @@ const tools = (await getCollection('lessons')).filter((l) => l.data.kind === 'to
     </ol>
   </nav>
 
-  <a class="card" href={u('/project')} style="display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin:1rem 0; border:2px solid #2563eb; background:linear-gradient(90deg,#eff6ff,#fff); text-decoration:none">
-    <span style="flex:0 0 auto; width:54px; height:54px; border-radius:14px; background:linear-gradient(135deg,#1d4ed8,#0d9488); color:#fff; display:grid; place-items:center; font-weight:800; font-size:1.2rem">11</span>
-    <span style="flex:1 1 320px">
-      <span class="badge ok">DỰ ÁN XUYÊN SUỐT</span>
-      <strong style="display:block; color:var(--navy); font-size:1.12rem; margin:.25rem 0">Xây cổng thông tin số của nhà trường cùng tác tử AI →</strong>
-      <span style="font-size:.9rem; color:var(--ink)">Bắt đầu từ website tin tức theo cấp học, mỗi buổi bổ sung một khu chức năng cho đến đủ sản phẩm P1–P7. Câu lệnh có tham số, bước làm, danh sách nghiệm thu.</span>
-    </span>
-  </a>
+  <section class="grid" aria-label="Hai cách bắt đầu thực hành">
+    <article class="card">
+      <span class="badge ok">THỬ MỘT NGHIỆP VỤ</span>
+      <h2 style="margin-top:.5rem">Điều hành đầu tiết</h2>
+      <p>Bắt đầu với EduAttendance bằng dữ liệu giả; thử ghi nhận sĩ số, rồi xem cách tổng hợp.</p>
+      <a class="btn" href={u('/lab/L16')}>Chạy thử EduAttendance</a>
+    </article>
+    <article class="card">
+      <span class="badge goc">LÀM XUYÊN SUỐT KHÓA</span>
+      <h2 style="margin-top:.5rem">Xây cổng trường từng chặng</h2>
+      <p>Dùng các công cụ và học liệu đã có để làm đầu ra P1–P7 cho một đề án chung. Đây không phải một bài nộp thứ tám.</p>
+      <a class="btn secondary" href={u('/project')}>Mở dự án xuyên suốt</a>
+    </article>
+  </section>
+  <details class="card no-print">
+    <summary>Câu lệnh, kỹ năng AI và danh mục phần mềm</summary>
+    <p>Đây là nguồn hỗ trợ khi làm bài, không phải ba lộ trình học riêng.</p>
+    <ul>
+      <li><a href={u('/prompts')}>Câu lệnh AI</a>: tham khảo cách giao một việc cho AI.</li>
+      <li><a href={u('/skills')}>Kỹ năng AI</a>: dùng lại bộ hướng dẫn và tiêu chí kiểm tra.</li>
+      <li><a href={u('/apps')}>Danh mục phần mềm</a>: so sánh công cụ phù hợp trước khi chọn.</li>
+    </ul>
+  </details>
 
-  <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); margin:1rem 0 1.2rem">
-    <a class="card" style="border-top:3px solid var(--teal)" href={u('/prompts')}>
-      <strong style="color:var(--navy)">Thư viện Câu lệnh AI (Prompt) →</strong>
-      <p style="margin:.25rem 0 0; font-size:.88rem">Câu lệnh mẫu có bộ lọc chặn thông tin cá nhân nhạy cảm.</p>
-    </a>
-    <a class="card" style="border-top:3px solid var(--navy)" href={u('/skills')}>
-      <strong style="color:var(--navy)">Thư viện Kỹ năng AI (AI Skill) →</strong>
-      <p style="margin:.25rem 0 0; font-size:.88rem">13 gói trợ lý AI đóng gói sẵn cho quản trị và dạy học.</p>
-    </a>
-    <a class="card" style="border-top:3px solid #d97706" href={u('/apps')}>
-      <strong style="color:var(--navy)">Danh mục 49 Công cụ &amp; Ứng dụng →</strong>
-      <p style="margin:.25rem 0 0; font-size:.88rem">Tra cứu phần mềm phù hợp theo mục đích và cấp học.</p>
-    </a>
-  </div>
-
-  <h2 id="lab-list">Công cụ chạy thử</h2>
+  <h2 id="lab-list">Tất cả công cụ chạy thử</h2>
   <p><strong>{ready}/{labs.length}</strong> phòng thực hành đã sẵn sàng sử dụng trực tiếp.</p>
   <div class="grid">
     {labs.map((l) => (

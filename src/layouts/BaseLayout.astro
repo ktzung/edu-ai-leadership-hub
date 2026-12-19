@@ -11,6 +11,8 @@ interface Props {
 }
 const { title, description = 'Hệ sinh thái bồi dưỡng chuyển đổi số và AI cho cán bộ quản lý, giáo viên các cấp học.', breadcrumb = [], section = '' } = Astro.props;
 
+const trainerArea = section === "trainer";
+
 const NAV = [
   { key: 'academy', label: 'Học theo lộ trình', href: '/academy', hint: 'Học theo tiến độ 4 ngày (Buổi 1–8)', icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' },
   { key: 'lab', label: 'Thực hành', href: '/lab', hint: '19 Lab tương tác, Câu lệnh AI, AI Skill & 49 Ứng dụng', icon: 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' },
@@ -40,29 +42,29 @@ const pageTitle = title === 'Cổng Bồi dưỡng CĐS & AI Giáo dục' ? titl
   </head>
   <body>
     <a class="skip" href="#main">Bỏ qua, đến nội dung chính</a>
-    <header class="site-header">
+    <header class:list={["site-header", { "trainer-mode": trainerArea }]}>
       <div class="bar">
-        <a class="brand" href={u('/')}>
+        <a class="brand" href={u(trainerArea ? '/trainer' : '/')}>
           <span class="brand-mark" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
           </span>
-          <span>Bồi dưỡng CĐS &amp; AI<small>Học viện Quản lý giáo dục (NAEM)</small></span>
+          <span>{trainerArea ? 'Khu giảng viên' : 'Bồi dưỡng CĐS & AI'}<small>{trainerArea ? 'Trình chiếu và điều phối lớp' : 'Dành cho giáo viên và cán bộ đi tập huấn'}</small></span>
         </a>
-        <form class="search-form" role="search" action={u('/search')} method="get">
+        {!trainerArea && <form class="search-form" role="search" action={u('/search')} method="get">
           <label class="sr-only" for="q-top">Tìm kiếm</label>
           <input id="q-top" type="search" name="q" placeholder="Tìm bài học, sổ tay, công cụ…" autocomplete="off" />
           <button class="btn small" type="submit">Tìm</button>
-        </form>
+        </form>}
         <div class="tools no-print" aria-label="Tùy chọn hiển thị">
           <button class="btn small secondary" type="button" data-fs="-1" aria-label="Giảm cỡ chữ">A−</button>
           <button class="btn small secondary" type="button" data-fs="1" aria-label="Tăng cỡ chữ">A+</button>
           <button class="btn small secondary" type="button" data-theme-toggle aria-pressed="false">Nền tối</button>
         </div>
-        <a class="trainer-shortcut" href={u('/trainer')}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"/></svg> Giảng viên
+        <a class="trainer-shortcut" href={u(trainerArea ? '/' : '/trainer')}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8M10 8l4 2.5-4 2.5z"/></svg> {trainerArea ? 'Về khu học viên' : 'Khu giảng viên'}
         </a>
       </div>
-      <nav class="nav" aria-label="Không gian chính">
+      {!trainerArea && <nav class="nav" aria-label="Điều hướng học viên">
         <details open>
           <summary>Menu học và thực hành</summary>
           <ul>
@@ -74,13 +76,13 @@ const pageTitle = title === 'Cổng Bồi dưỡng CĐS & AI Giáo dục' ? titl
             ))}
           </ul>
         </details>
-      </nav>
+      </nav>}
     </header>
     <main id="main" tabindex="-1">
       {breadcrumb.length > 0 && (
         <nav class="breadcrumb" aria-label="Vị trí trang">
           <ol>
-            <li><a href={u('/')}>Trang chủ</a></li>
+            <li><a href={u('/')}>{trainerArea ? 'Trang học viên' : 'Trang chủ'}</a></li>
             {breadcrumb.map((c, i) => (
               <li>{c.href && i < breadcrumb.length - 1 ? <a href={u(c.href)}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
             ))}
@@ -89,7 +91,7 @@ const pageTitle = title === 'Cổng Bồi dưỡng CĐS & AI Giáo dục' ? titl
       )}
       <slot />
     </main>
-    <footer class="site-footer">
+    {trainerArea ? <footer class="site-footer"><div class="inner"><p>Khu giảng viên đứng lớp · <a href={u('/')}>Về trang học viên</a></p></div></footer> : <footer class="site-footer">
       <div class="inner">
         <div class="footer-grid">
           <div>
@@ -123,7 +125,7 @@ const pageTitle = title === 'Cổng Bồi dưỡng CĐS & AI Giáo dục' ? titl
           <a href={u('/trainer')} style="color:rgba(255,255,255,.78); font-size:.82rem; white-space:nowrap">Cổng Giảng viên →</a>
         </div>
       </div>
-    </footer>
+    </footer>}
     <script>
       const KEY = 'edu-ai-hub:prefs';
       const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };

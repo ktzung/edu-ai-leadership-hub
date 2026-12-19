@@ -622,3 +622,8 @@ fieldset:has(> .opt + .opt + .opt) > :not(.opt, legend) { grid-column: 1 / -1; }
 .hero-raci p { margin:.12rem 0 0; color:var(--muted); font-size:.91rem; }
 .hero-raci .btn { min-height:44px; }
 :root[data-theme='dark'] .hero-raci .btn { color:var(--bg); }
+
+@media (max-width:760px) {
+  .site-header.trainer-mode .tools { position:static; order:3; flex-basis:100%; }
+  .site-header.trainer-mode .trainer-shortcut { flex-shrink:0; }
+}

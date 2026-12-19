@@ -16,7 +16,7 @@ const rows = [
 ];
 const by = (s: string) => rows.filter((r) => r.status === s).length;
 ---
-<BaseLayout title="Kiểm kê học liệu" breadcrumb={[{ label: 'Cổng Giảng viên', href: '/trainer' }, { label: 'Kiểm kê học liệu' }]}>
+<BaseLayout section="trainer" title="Kiểm kê học liệu" breadcrumb={[{ label: 'Cổng Giảng viên', href: '/trainer' }, { label: 'Kiểm kê học liệu' }]}>
   <TrainerGate title="Mở khóa Bảng kiểm kê học liệu">
   <h1>Kiểm kê trạng thái học liệu</h1>
   <p class="lead">Bảng tổng hợp toàn bộ bài học, câu lệnh mẫu, gói kỹ năng AI và văn bản pháp quy theo trạng thái rà soát.</p>

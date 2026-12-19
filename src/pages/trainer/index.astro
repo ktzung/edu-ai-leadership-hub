@@ -38,10 +38,18 @@ function slideLink(material: string, sessionId: string) {
   };
 }
 ---
-<BaseLayout title="Cổng Giảng viên đứng lớp" breadcrumb={[{ label: 'Cổng Giảng viên' }]}>
+<BaseLayout section="trainer" title="Khu giảng viên đứng lớp" breadcrumb={[{ label: 'Cổng Giảng viên' }]}>
   <TrainerGate title="Đăng nhập Cổng Giảng viên đứng lớp">
     <div class="no-print">
-      <h1>Trình chiếu bài giảng (Mạch Khái niệm → Ví dụ → Ý nghĩa)</h1>
+      <h1>Khu giảng viên đứng lớp</h1>
+      <nav class="learning-strip" aria-label="Công việc giảng viên">
+        <ol>
+          <li><a href="#trainer-slides">Trình chiếu bài giảng</a></li>
+          <li><a href="#trainer-agenda">Tiến trình và kịch bản</a></li>
+          <li><a href={u('/admin/content')}>Kiểm kê học liệu</a></li>
+        </ol>
+      </nav>
+      <h2 id="trainer-slides">Trình chiếu bài giảng</h2>
       <p class="lead">4 ngày học · {sessions.length} buổi · {totalSlides} Web Slide sư phạm (viết lại dễ hiểu cho GV/CBQL) + 4 tệp PowerPoint tham khảo</p>
       <div class="day-library">
         {[1,2,3,4].map(day => {
@@ -79,8 +87,8 @@ function slideLink(material: string, sessionId: string) {
         })}
       </div>
     </div>
-    <h2>Tiến trình và kịch bản điều phối</h2>
-    <p class="hint">Nội dung này được ẩn hoàn toàn trên trang Học viên để tránh gây nhiễu khi tập huấn.</p>
+    <h2 id="trainer-agenda">Tiến trình và kịch bản điều phối</h2>
+    <p class="hint">Dùng kịch bản này để chuẩn bị và điều phối lớp. Mở trang học viên khi cần trình diễn luồng làm bài.</p>
 
     <div class="toolbar no-print" role="tablist" aria-label="Chọn buổi học để xem tiến trình" style="margin:.8rem 0">
       {sessions.map((s, idx) => (

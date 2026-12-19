@@ -45,13 +45,16 @@ const sessionSamples = plain
           <p>{plain ? plain.tangibleOutput : `${d.portfolioId}: ${d.product}`}</p>
         </div>
       </div>
-      <div class="toolbar no-print" style="margin:0">
-        {sessionSamples.length > 0 && <a class="btn" href="#demo-samples">Xem sản phẩm mẫu (Demo) ↓</a>}
-        {primaryLab && isLabReady(primaryLab.data.id) && (
-          <a class="btn secondary" href={u(`/lab/${primaryLab.data.id}`)}>Chạy thử công cụ {primaryLab.data.id} →</a>
-        )}
-        <a class="btn secondary" href={u(`/portfolio#${d.portfolioId}`)}>Nộp {d.portfolioId}</a>
-      </div>
+      <nav class="learning-strip no-print" aria-label="Thao tác trong buổi học">
+        <ol>
+          {sessionSamples.length > 0 && <li><a href="#demo-samples">Xem sản phẩm mẫu</a></li>}
+          {plain?.buildSteps?.length > 0 && <li><a href="#how-to-build">Làm theo hướng dẫn</a></li>}
+          {primaryLab && isLabReady(primaryLab.data.id) && (
+            <li><a href={`${u(`/lab/${primaryLab.data.id}`)}?buoi=${encodeURIComponent(d.id)}`}>Chạy thử công cụ {primaryLab.data.id}</a></li>
+          )}
+          <li><a href={u(`/portfolio#${d.portfolioId}`)}>Lưu minh chứng {d.portfolioId}</a></li>
+        </ol>
+      </nav>
     </section>
 
     {/* 2. SẢN PHẨM MẪU HOÀN CHỈNH (XEM TRỰC TIẾP NGAY ĐẦU BUỔI) */}

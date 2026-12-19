@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Badges from '../../components/Badges.astro';
 import { u, lessonPath } from '../../lib/url';
 import { LAB_COMPONENTS, isLabReady } from '../../lib/labsReady';
+import { SESSION_PLAIN } from '../../lib/sessionPlain';
 
 export async function getStaticPaths() {
   const labs = (await getCollection('labs')).filter((l) => isLabReady(l.data.id));
@@ -14,13 +15,23 @@ const { lab } = Astro.props;
 const d = lab.data;
 const Comp = LAB_COMPONENTS[d.id] as any;
 const lessons = (await getCollection('lessons')).filter((l) => d.lessonIds.includes(l.data.id) || l.data.labIds.includes(d.id));
-const sessions = (await getCollection('sessions')).filter((s) => d.sessionIds.includes(s.data.id));
+const sessions = (await getCollection('sessions')).filter(({data: s}) => {
+  const plain = SESSION_PLAIN[s.id];
+  return d.sessionIds.includes(s.id) || s.labIds.includes(d.id) || plain?.primaryLabId === d.id || plain?.extraLabIds?.includes(d.id);
+}).sort((a, b) => a.data.order - b.data.order);
 const datasets = (await getCollection('resources')).filter((r) => d.datasetIds.includes(r.data.id));
 ---
 <BaseLayout title={`Lab ${d.id}: ${d.title}`} section="lab" breadcrumb={[{ label: 'AI Lab', href: '/lab' }, { label: `${d.id} ${d.title}` }]}>
   <Badges sourceTag={d.sourceTag} extra={['Ngoại tuyến', 'Dữ liệu giả lập']} />
   <h1>Lab {d.id}: {d.title}</h1>
   <p class="lead">{d.purpose}</p>
+  <nav class="learning-strip no-print" aria-label="Các bước thực hành">
+    <ol>
+      <li><a href="#lab-export-root">Bắt đầu thao tác</a></li>
+      <li><a href="#lab-export-actions">Xuất Word hoặc PDF</a></li>
+      <li><a href="#lab-evidence">Lưu minh chứng</a></li>
+    </ol>
+  </nav>
   <div class="grid lab-top no-print">
     <section class="card"><h2 style="font-size:1.1rem">Làm theo thứ tự</h2><ol>{d.instructions.map((x) => <li>{x}</li>)}</ol></section>
     <section class="card"><h2 style="font-size:1.1rem">Lab phải đúng các điều kiện</h2><ul>{d.checks.map((x) => <li>{x}</li>)}</ul></section>
@@ -32,10 +43,10 @@ const datasets = (await getCollection('resources')).filter((r) => d.datasetIds.i
     </ul></section>
   </div>
 
-  <div class="card lab-export-bar no-print" role="region" aria-label="Xuất sản phẩm thực hành">
+  <div class="card lab-export-bar no-print" id="lab-export-actions" role="region" aria-label="Xuất sản phẩm thực hành">
     <div>
       <strong>Xuất sản phẩm thực hành ({d.id})</strong>
-      <p class="hint" id="lab-export-status" style="margin:.15rem 0 0">Sau khi thao tác xong bên dưới, bấm để tải bản Word (.docx) hoặc xuất PDF nộp vào Hồ sơ sản phẩm.</p>
+      <p class="hint" id="lab-export-status" aria-live="polite" style="margin:.15rem 0 0">Sau khi thao tác xong bên dưới, bấm để tải bản Word (.docx) hoặc xuất PDF nộp vào Hồ sơ sản phẩm.</p>
     </div>
     <div class="lab-export-btns">
       <button type="button" class="btn" id="btn-export-docx" data-lab-id={d.id} data-lab-title={`${d.id}: ${d.title}`}>Xuất Word (.docx)</button>
@@ -46,6 +57,17 @@ const datasets = (await getCollection('resources')).filter((r) => d.datasetIds.i
   <div id="lab-export-root">
     <Comp />
   </div>
+
+  <section class="card lab-next no-print" id="lab-evidence" aria-labelledby="lab-evidence-h">
+    <h2 id="lab-evidence-h">Lưu sản phẩm vào hồ sơ</h2>
+    <p>Xuất Word hoặc PDF ở trên. Sau đó lưu đường dẫn hoặc ghi chú vào mục minh chứng tương ứng với buổi bạn đang học.</p>
+    {sessions.length ? <ul>
+      {sessions.map(({data: s}) => <li data-lab-session={s.id}>
+        <a href={u(`/academy/session/${s.id}`)}>Quay lại Buổi {s.order}</a>
+        <a class="btn secondary" href={u(`/portfolio#${s.portfolioId}`)}>Lưu minh chứng {s.portfolioId}</a>
+      </li>)}
+    </ul> : <a class="btn secondary" href={u('/portfolio')}>Mở hồ sơ sản phẩm</a>}
+  </section>
 </BaseLayout>
 
 <script>
@@ -54,6 +76,13 @@ const datasets = (await getCollection('resources')).filter((r) => d.datasetIds.i
   const btnPdf = document.getElementById('btn-export-pdf') as HTMLButtonElement | null;
   const root = document.getElementById('lab-export-root');
   const status = document.getElementById('lab-export-status');
+  const from = new URLSearchParams(location.search).get('buoi');
+  const matches = Array.from(document.querySelectorAll<HTMLElement>('[data-lab-session]'));
+  const active = from ? matches.find((item) => item.dataset.labSession === from) : undefined;
+  if (active) {
+    active.parentElement?.prepend(active);
+    active.classList.add('is-current');
+  }
 
   btnDocx?.addEventListener('click', () => {
     if (!root) return;

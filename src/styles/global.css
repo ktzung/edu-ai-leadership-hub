@@ -588,3 +588,28 @@ fieldset:has(> .opt + .opt + .opt) > :not(.opt, legend) { grid-column: 1 / -1; }
 
 /* Cột lưới không bị nội dung rộng kéo giãn trên điện thoại */
 .with-sidebar > * { min-width: 0; }
+
+/* Đường học chính: lối vào dễ thấy, nút đủ lớn và các mốc giữ ngữ cảnh. */
+.learning-strip { margin: 1rem 0 1.5rem; padding: .45rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.learning-strip ol { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: 0; padding: 0; }
+.learning-strip li { flex: 1 1 10rem; min-width: 0; }
+.learning-strip a, .learning-inline {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .4rem .65rem;
+  font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; border-radius: 8px;
+}
+.learning-strip a { width: 100%; color: var(--navy); text-decoration: none; }
+.learning-strip a:hover, .learning-inline:hover { background: var(--teal-bg); text-decoration: underline; }
+.learning-strip a span { flex: 0 0 auto; color: var(--teal); font-variant-numeric: tabular-nums; font-weight: 800; }
+.course-intro .learning-primary { min-height: 44px; }
+:root[data-theme='dark'] .course-intro .learning-primary { color: var(--bg); }
+#level-step-h, #timeline-h, #continue, #how-to-build, #demo-samples, #lab-list, #lab-export-root, #lab-export-actions, #lab-evidence { scroll-margin-block-start: 9rem; }
+.lab-next { margin-top: 1.5rem; border-inline-start: 4px solid var(--teal); }
+.lab-next h2 { margin-top: 0; }
+.lab-next ul { list-style: none; margin: 0; padding: 0; }
+.lab-next li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .5rem; border-radius: 8px; }
+.lab-next li.is-current { background: var(--teal-bg); }
+.lab-next .btn { min-height: 44px; }
+@media (max-width: 540px) {
+  .learning-strip ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .learning-strip a { padding-inline: .45rem; }
+}

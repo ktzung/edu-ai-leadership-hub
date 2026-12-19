@@ -63,13 +63,21 @@ const sessionTimelineData = sessions.map((s) => {
       <h1 id="course-heading">Chuyển đổi số và AI <span>trong quản trị giáo dục</span></h1>
       <p class="lead">Mỗi buổi học gắn với <strong>1 việc thật ở trường</strong>, <strong>1 sản phẩm mẫu làm sẵn theo cấp học</strong> và <strong>công cụ chạy thử ngay trên trình duyệt</strong>.</p>
       <div class="toolbar">
-        <a class="btn" href={u('/resources/samples')}>Xem 168 sản phẩm mẫu (Demo)</a>
-        <a class="btn secondary" href={u('/lab')}>Chạy thử 19 công cụ mẫu</a>
-        <a class="btn secondary" href="#timeline-h">Lộ trình 8 buổi ↓</a>
+        <a class="btn learning-primary" href="#level-step-h">Bắt đầu: Chọn cấp học</a>
+        <a class="btn secondary" href="#continue">Học tiếp</a>
       </div>
     </div>
     <img src={u('/workshop.png')} width="1500" height="844" alt="Minh họa giảng viên và cán bộ nhà trường cùng xem biểu đồ dữ liệu" fetchpriority="high"/>
   </section>
+
+  <nav class="learning-strip no-print" aria-label="Các bước học tập">
+    <ol>
+      <li><a href="#level-step-h"><span aria-hidden="true">01</span> Chọn cấp học</a></li>
+      <li><a href="#timeline-h"><span aria-hidden="true">02</span> Vào buổi học</a></li>
+      <li><a href={u('/lab')}><span aria-hidden="true">03</span> Chạy thử</a></li>
+      <li><a href={u('/portfolio')}><span aria-hidden="true">04</span> Lưu minh chứng</a></li>
+    </ol>
+  </nav>
 
   <!-- BƯỚC 1: CHỌN CẤP HỌC -->
   <section class="levels no-print" aria-labelledby="level-step-h">
@@ -84,6 +92,7 @@ const sessionTimelineData = sessions.map((s) => {
       ))}
     </div>
     <p id="level-status" class="hint" aria-live="polite">Đang hiển thị lộ trình chung. Hãy chọn một cấp học để xem nội dung riêng.</p>
+    <a class="learning-inline" href="#timeline-h">Xem lộ trình 8 buổi →</a>
   </section>
 
   <!-- BƯỚC 2: ĐI THEO MẠCH TIMELINE -->
@@ -152,12 +161,13 @@ const sessionTimelineData = sessions.map((s) => {
     <div class="grid">
       <div class="card"><h3>Người mới bắt đầu</h3><p>Mở một bài, làm theo mục <em>Hướng dẫn từng bước</em> và thực hành ngay trên trình duyệt, không cần cài đặt.</p><p><a href={u('/management/M04')}>Bắt đầu với: Báo cáo tuần không nhập lại</a></p></div>
       <div class="card"><h3>Tra cứu &amp; Triển khai</h3><p>Tìm theo công việc hoặc mã bài, tải biểu mẫu chuẩn, sử dụng kịch bản hướng dẫn lại cho tổ chuyên môn.</p><p><a href={u('/search')}>Tìm kiếm</a> · <a href={u('/resources')}>Tài nguyên</a> · <a href={u('/legal')}>Văn bản</a></p></div>
-      <div class="card" id="continue"><h3>Bài học gần nhất</h3><p class="hint" data-continue>Chưa có bài nào được đánh dấu. Tiến độ chỉ lưu trên trình duyệt này.</p></div>
+      <div class="card" id="continue"><h3>Bài học gần nhất</h3><p class="hint" data-continue>Chưa có bài nào được đánh dấu. Tiến độ chỉ lưu trên trình duyệt này.</p><a class="learning-inline" href="#timeline-h">Chọn buổi để học →</a></div>
     </div>
   </section>
 
   <section aria-labelledby="spaces-h">
     <h2 id="spaces-h">Các khu vực học tập</h2>
+    <p><a class="learning-inline" href={u('/resources/samples')}>Xem 168 sản phẩm mẫu (Demo) →</a></p>
     <div class="grid">
       {SPACES.map((s) => (
         <div class="card">

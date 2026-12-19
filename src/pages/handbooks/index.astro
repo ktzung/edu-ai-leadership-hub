@@ -13,7 +13,11 @@ import { u } from '../../lib/url';
   </p>
 
 
-<p class="learning-strip"><a class="btn" href={u('/cam-nang-raci/index.html')}>Mở cẩm nang ma trận RACI toàn trường →</a></p>
+  <section class="card" style="margin:1rem 0;border-inline-start:5px solid var(--teal)" aria-labelledby="raci-full-title">
+    <h2 id="raci-full-title" style="margin-top:0">Cẩm nang ma trận RACI toàn trường</h2>
+    <p>Cuốn chuyên RACI, có ma trận ngay trong 14 chương. Chọn cấp học, vai trò hoặc công việc để tra.</p>
+    <a class="btn" href={u('/cam-nang-raci/')}>Đọc Cẩm nang RACI →</a>
+  </section>
   <div class="card" style="margin:1rem 0;border-inline-start:5px solid var(--teal)">
     <span class="badge ok">SẢN PHẨM CUỐI KHÓA MẪU</span>
     <h2 style="margin-top:.5rem">Cẩm nang nhà trường minh bạch</h2>
@@ -44,7 +48,7 @@ import { u } from '../../lib/url';
         </ul>
       </div>
       <div class="toolbar" style="margin-top:1rem">
-        <a class="btn" href={u('/handbooks/raci')}>Mở Sổ tay RACI →</a>
+        <a class="btn secondary" href={u('/handbooks/raci')}>Xem 16 ma trận minh họa →</a>
         <a class="btn small secondary" href={u('/lab/L02')}>Thực hành Lab L02</a>
       </div>
     </section>

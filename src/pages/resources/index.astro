@@ -37,6 +37,7 @@ const typesPresent = Array.from(new Set(resources.map((r) => r.data.type)));
   <section class="card" aria-labelledby="tra-cuu-nhanh">
     <h2 id="tra-cuu-nhanh" style="margin-top:0">Bạn đang cần loại nào?</h2>
     <ul>
+      <li><a href={u('/cam-nang-raci/')}><strong>Cẩm nang ma trận RACI toàn trường</strong></a>: tra trách nhiệm theo công việc, cấp học và vai trò.</li>
       <li><a href={u('/resources/samples')}><strong>Xem mẫu</strong></a>: đối chiếu cách làm và hình dung đầu ra; không phải bài nộp.</li>
       <li><a href={u('/lab')}><strong>Chạy thử</strong></a>: thao tác với dữ liệu giả để hiểu nghiệp vụ.</li>
       <li><a href={u('/portfolio')}><strong>Lưu minh chứng</strong></a>: đối chiếu tiêu chí P1–P7 và ghi lại sản phẩm do bạn làm.</li>
@@ -48,7 +49,7 @@ const typesPresent = Array.from(new Set(resources.map((r) => r.data.type)));
   <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); margin-bottom:1.4rem">
     <a class="card" style="border-top:4px solid #0d9488" href={u('/handbooks')}>
       <span class="badge ok">SỔ TAY VÀ PHIẾU THỰC HÀNH</span>
-      <h3 style="font-size:1.05rem; margin:.4rem 0 .2rem">RACI, Kotter và ADKAR</h3>
+      <h3 style="font-size:1.05rem; margin:.4rem 0 .2rem">Sổ tay và phiếu quản trị thay đổi</h3>
       <p style="margin:0; font-size:.88rem">RACI để phân công; Kotter để dẫn dắt thay đổi toàn trường; ADKAR để hỗ trợ người thực hiện.</p>
     </a>
     <a class="card" style="border-top:4px solid #2563eb" href={u('/systems')}>

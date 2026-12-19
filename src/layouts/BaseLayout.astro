@@ -14,7 +14,7 @@ const { title, description = 'Hệ sinh thái bồi dưỡng chuyển đổi s�
 const NAV = [
   { key: 'academy', label: 'Học theo lộ trình', href: '/academy', hint: 'Học theo tiến độ 4 ngày (Buổi 1–8)', icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' },
   { key: 'lab', label: 'Thực hành', href: '/lab', hint: '19 Lab tương tác, Câu lệnh AI, AI Skill & 49 Ứng dụng', icon: 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' },
-  { key: 'resources', label: 'Tra cứu', href: '/resources', hint: 'Bộ 3 Sổ tay, Văn bản pháp quy, Sản phẩm mẫu, Từ điển', icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' },
+  { key: 'resources', label: 'Tra cứu', href: '/resources', hint: 'Cẩm nang RACI, sổ tay, văn bản và sản phẩm mẫu', icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' },
   { key: 'portfolio', label: 'Lưu minh chứng', href: '/portfolio', hint: 'Nộp 7 sản phẩm đầu ra & đánh giá khóa học', icon: 'M5 13l4 4L19 7' },
 ];
 const pageTitle = title === 'Cổng Bồi dưỡng CĐS & AI Giáo dục' ? title : `${title} · Cổng Bồi dưỡng CĐS & AI`;
@@ -50,7 +50,7 @@ const pageTitle = title === 'Cổng Bồi dưỡng CĐS & AI Giáo dục' ? titl
         </a>
         <form class="search-form" role="search" action={u('/search')} method="get">
           <label class="sr-only" for="q-top">Tìm kiếm</label>
-          <input id="q-top" type="search" name="q" placeholder="Tìm bài học, công cụ…" autocomplete="off" />
+          <input id="q-top" type="search" name="q" placeholder="Tìm bài học, sổ tay, công cụ…" autocomplete="off" />
           <button class="btn small" type="submit">Tìm</button>
         </form>
         <div class="tools no-print" aria-label="Tùy chọn hiển thị">

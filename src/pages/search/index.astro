@@ -53,6 +53,10 @@ const TYPES: Record<string, string> = { '': 'Tất cả', session: 'Buổi học
     list.innerHTML = '';
     if (!query) { status.textContent = 'Nhập từ khóa để tìm. Ví dụ: "bao cao tuan", "NĐ 13/2023", "RACI".'; return; }
     const results = search(index, query, { type: type.value || undefined, level: level.value || undefined });
+    if (/\braci\b/i.test(query)) {
+      const book = results.findIndex(({ doc }) => doc.id === 'RACI');
+      if (book > 0) results.unshift(...results.splice(book, 1));
+    }
     if (!results.length) {
       status.innerHTML = `Không có kết quả cho “${esc(query)}”. Thử bỏ bớt từ, bỏ bộ lọc cấp học, hoặc tìm theo việc (ví dụ "báo cáo", "phân quyền").`;
       return;
